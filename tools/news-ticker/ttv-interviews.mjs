@@ -185,7 +185,7 @@ Rules:
 - "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
 - The highlights run in the order of the match. When the commentators announce the end of a set (they give its score, or say he takes the set), everything said before that belongs to that set: give "set" on every note you can place this way. "games" only when they clearly call that game score near those words.
 - Never a note about one single shot or one point (a delicate touch, a great get, a fine volley): that is noise. A note describes how he played over a stretch of the match, or a moment that changed a set.
-- When a remark says only "he", work out who it is from what was just said (who had just been broken, who had just won the set). Leave it out only when that does not settle it.
+- When a remark says only "he", it is a note only if the sentence before or after names the player. If you would have to guess between the two, leave it out: a remark given to the wrong player is worse than no remark.
 - Keep every remark on how a player played in a set he won: his serve, his forehand, his depth, his returns. Those explain the set.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
 - "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
