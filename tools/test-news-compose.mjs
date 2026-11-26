@@ -392,5 +392,42 @@ await ok('a run writes at most NEWS_COMPOSE_MAX_CALLS reports and keeps 2 of the
   eq(run(e, '2026-11-18T19:00:00.000Z', 'good', '2').calls, 0);
 });
 
+// ---- match notes (founder 2026-11-26) ----
+console.log('\nmatch notes');
+await ok('a note is kept only when its words were heard, names one of the two players and carries no number of its own', async () => {
+  const { notesCheck, notesFromCommentary } = await import('./news-ticker/ttv-interviews.mjs');
+  const T = 'and that is a huge forehand down the line from Alcaraz at four all in the second set. Tiafoe calls for the physio, some strapping on that left thigh.';
+  const good = { player: 'Alcaraz', heading: 'forehand', tone: 'good', note: 'Alcaraz hurt him with the forehand down the line.', set: 2, games: '4-4', heard: 'huge forehand down the line from Alcaraz' };
+  const r = notesCheck([good, { ...good, heard: 'he looked very nervous out there' }, { ...good, note: 'Alcaraz hit 12 aces in the set.' }, { ...good, player: 'Medvedev' }, { ...good, heading: 'luck' }, { ...good, note: 'The commentators liked his forehand a lot.' }], T, ['Alcaraz', 'Tiafoe']);
+  eq(r.notes.length, 1); eq(r.notes[0].games, '4-4');
+  eq(r.dropped.map((d) => d.why.split(';')[0]), ['not heard in the transcript', 'number 12 not in the transcript', 'player', 'heading', 'wording']);
+  const reply = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ notes: [good] }) }], usage: { input_tokens: 10, output_tokens: 5 } }) });
+  const n = await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], 'k', reply);
+  eq([n.status, n.notes.length, n.usage.input], ['ok', 1, 10]);
+  eq((await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], '')).status, 'no-key');
+});
+await ok('on the sheet: the moment only when our own records back it, a note our numbers contradict is dropped, a pattern needs two earlier matches', async () => {
+  const { notesForSheet, noteVerdict, noteMoment } = await import('./news-ticker/compose.mjs');
+  const m = { p1: 'C. Alcaraz', p2: 'F. Tiafoe', finalScore: { winner: 'p1', sets: [{ p1: 6, p2: 2 }, { p1: 6, p2: 4 }] },
+    matchStats: { p1: { 'Service:1st serve points won': 82, 'Service:1st serve percentage': 70, 'Points:Return Points Won': 44 }, p2: { 'Service:1st serve points won': 60, 'Service:1st serve percentage': 50, 'Points:Return Points Won': 25 } } };
+  const shard = { sets: [{ games: [] }, { games: [{ score: '4 - 4' }] }] };
+  eq(noteMoment({ set: 2, games: '4-4' }, m, shard), 'at 4–4 in the second set');
+  eq(noteMoment({ set: 2, games: '5-5' }, m, shard), 'in the second set', 'a score our point log never reached is not printed');
+  eq(noteMoment({ set: 2, games: '5-3' }, m, shard), 'in the second set', 'an uneven score does not say who led');
+  eq(noteMoment({ set: 3 }, m, shard), '', 'a set the match did not have');
+  eq(noteVerdict({ heading: 'serve', tone: 'good' }, m.matchStats.p1, null), 'the numbers agree');
+  eq(noteVerdict({ heading: 'serve', tone: 'good' }, m.matchStats.p2, null), 'contradicted');
+  eq(noteVerdict({ heading: 'return', tone: 'bad' }, m.matchStats.p1, null), 'contradicted');
+  eq(noteVerdict({ heading: 'forehand', tone: 'good' }, {}, { fhWinners: 14, fhUnforced: 6 }), 'the numbers agree');
+  eq(noteVerdict({ heading: 'nerves', tone: 'bad' }, m.matchStats.p1, null), 'not checked');
+  const notes = [{ player: 'Alcaraz', heading: 'serve', tone: 'good', note: 'Alcaraz served very well.', set: 2, games: '4-4' }, { player: 'Tiafoe', heading: 'serve', tone: 'good', note: 'Tiafoe served well.' }, { player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his thigh strapped.' }];
+  const old = (opp) => ({ opponent: opp, round: 'the group stage', notes: [{ player: 'Alcaraz', heading: 'serve', tone: 'good', note: 'His serve was strong.' }, { player: opp, heading: 'body', tone: 'bad', note: 'not about him' }] });
+  const r = notesForSheet({ m, w: 'p1', l: 'p2', notes, shard, earlier: [old('Medvedev'), old('Cobolli')] });
+  eq(r.seen, ['Alcaraz · serve · at 4–4 in the second set: Alcaraz served very well. [our numbers agree]', 'Tiafoe · body: Tiafoe had his thigh strapped.']);
+  eq(r.dropped.length, 1);
+  eq(r.earlier, ['Against Medvedev (the group stage): serve — His serve was strong.', 'Against Cobolli (the group stage): serve — His serve was strong.', 'Pattern: the serve of Alcaraz was a strength in this match and in 2 of his earlier matches here.']);
+  yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes, shard, earlier: [old('Medvedev')] }).earlier.some((x) => /^Pattern/.test(x)), 'one earlier match is not a pattern');
+});
+
 console.log(`\n${pass} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

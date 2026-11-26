@@ -162,6 +162,62 @@ export async function summariseCommentary(transcript, players, apiKey = process.
   return ck.ok ? { status: 'ok', text: out, model: MODEL, notes: ck.notes } : { status: 'failed-check', text: null, why: ck.why, rejected: out.slice(0, COMMENTARY_MAX_CHARS) };
 }
 
+// ---- Match notes (founder 2026-11-26: "keep more of what was said") ----
+// The same transcript, kept as notes per player under fixed headings instead of three to six sentences: what the
+// commentators saw, in our own words, each with the moment it was said about (a set, a game score they called) and the
+// words it was heard in. A note is kept only when those words are in the transcript, so nothing is invented.
+export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions'];
+export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
+const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
+
+Reply with JSON only: {"notes":[{"player":"<one of the two surnames, or both>","heading":"<one of: ${NOTE_HEADINGS.join(', ')}>","tone":"good|bad|neutral","note":"<one plain sentence in your own simple words>","set":<1-5 or null>,"games":"<the game score the commentators called at that moment, like 4-4, or null>","heard":"<5 to 15 consecutive words copied exactly from the transcript that this note rests on>"}]}
+
+Rules:
+- At most ${NOTES_MAX} notes, the most telling first. One idea per note. Skip anything that says nothing (a nice point, a round of applause).
+- What matters: how each player served and returned, which shot did the damage or broke down, how he moved, anything about his body (physio, strapping, cramping, a fall), nerves on the big points, what he changed tactically, the turning points, the court and the conditions.
+- "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
+- "set" and "games" only when the commentators clearly say them near those words. Never work them out yourself.
+- The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
+- "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
+- If the transcript carries nothing worth reporting, reply {"notes":[]}`;
+const foldWords = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// -> { notes: the notes that pass, dropped: [{ note, why }] }
+// players = the two SURNAMES as the reports write them ("De Minaur")
+export function notesCheck(notes, transcript, players) {
+  const hay = ' ' + foldWords(transcript) + ' ', sur = (players || []).map((p) => String(p).trim()), okPlayer = new Set(sur.map((x) => x.toLowerCase()).concat('both'));
+  const kept = [], dropped = [];
+  for (const n of Array.isArray(notes) ? notes.slice(0, NOTES_MAX * 2) : []) {
+    const note = String((n && n.note) || '').trim(), heard = foldWords(n && n.heard), why = [];
+    if (!okPlayer.has(String((n && n.player) || '').toLowerCase())) why.push('player');
+    if (!NOTE_HEADINGS.includes(String((n && n.heading) || '').toLowerCase())) why.push('heading');
+    if (note.length < 15 || note.length > 220 || /["“”?]|\b(commentator|commentators|commentary|highlights|broadcast|I|we|our)\b/.test(note)) why.push('wording');
+    if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
+    for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ')) { why.push(`number ${d} not in the transcript`); break; }
+    for (const w of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w} not in the transcript`); break; }
+    if (why.length) { dropped.push({ note, why: why.join('; ') }); continue; }
+    if (kept.length >= NOTES_MAX) break;
+    const set = Number.isInteger(n.set) && n.set >= 1 && n.set <= 5 ? n.set : null, g = /^(\d)\s*[-–]\s*(\d)$/.exec(String(n.games || ''));
+    kept.push({ player: sur.find((x) => x.toLowerCase() === String(n.player).toLowerCase()) || 'both', heading: String(n.heading).toLowerCase(), tone: ['good', 'bad'].includes(n.tone) ? n.tone : 'neutral', note,
+      ...(set ? { set } : {}), ...(set && g ? { games: `${g[1]}-${g[2]}` } : {}), heard: String(n.heard).trim() });
+  }
+  return { notes: kept, dropped };
+}
+export async function notesFromCommentary(transcript, players, apiKey = process.env.ANTHROPIC_API_KEY, fetchFn = fetch) {
+  if (!apiKey) return { status: 'no-key', notes: [] };
+  const body = { model: MODEL, max_tokens: 4000, output_config: { effort: 'low' }, system: NOTES_SYSTEM,
+    messages: [{ role: 'user', content: `Players: ${players.join(' v ')}\n\nCommentary transcript:\n${String(transcript).slice(0, 14000)}` }] };
+  let res;
+  try { res = await fetchFn(API_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(body) }); }
+  catch (e) { return { status: 'api-error', notes: [], detail: String(e).slice(0, 200) }; }
+  if (!res.ok) return { status: 'api-error', notes: [], detail: `HTTP ${res.status}` };
+  const data = await res.json(), t = ((data.content || []).find((b) => b.type === 'text') || {}).text || '';
+  const usage = data.usage ? { input: data.usage.input_tokens || 0, output: data.usage.output_tokens || 0 } : null;
+  let raw = null; try { raw = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).notes; } catch (e) { raw = null; }
+  if (!Array.isArray(raw)) return { status: 'failed-check', notes: [], why: 'not JSON', usage };
+  const ck = notesCheck(raw, transcript, players);
+  return { status: 'ok', notes: ck.notes, dropped: ck.dropped, model: MODEL, usage };
+}
+
 // Mis-hearings the transcriber makes on tennis words. Applied to the transcript before anything reads it; listed here
 // and nowhere else. A word that is not on this list is never changed.
 export const CORRECTIONS = [[/\btoo many arrows\b/gi, 'too many errors'], [/\bmaking arrows\b/gi, 'making errors'], [/\btie ?wreck\b/gi, 'tiebreak'],

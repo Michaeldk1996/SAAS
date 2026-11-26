@@ -340,7 +340,76 @@ export function styleEarned(style, st, opp) {
   return false;
 }
 
-export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, quotes = [], path = [], styles = null, physical = [], bestOf = 3, milestones = [] }) {
+// ---- Match notes on the fact sheet (founder 2026-11-26) ----
+// The notes kept from the commentary (ttv-interviews.mjs notesFromCommentary), made usable for the writer:
+//  - the moment: a set only when the match had that set; a game score only when our own point log reached that score in
+//    that set, printed only when it is level (4–4): the commentators call a score server first, so "5–3" does not say who led;
+//  - checked against OUR numbers: a serve, return, forehand or backhand note that the box score or the stats card
+//    contradicts is dropped; one they back up is marked; anything else is "not checked" (we hold no number for it);
+//  - memory: the same player's notes from his earlier matches, so a pattern across matches can be told.
+// Thresholds are the builder's, not ruled.
+export const NOTE_SERVE_GOOD = { firstWon: 75, aces: 10, quality: 8.5 }, NOTE_SERVE_BAD = { firstIn: 55, secondWon: 45, df: 5 };
+export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOTE_WING_RATIO = 1.5;
+export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
+const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+export function noteVerdict(n, st, card) {
+  st = st || {}; card = card || {};
+  const q = (k) => numOf(st[k]), good = n.tone === 'good', bad = n.tone === 'bad';
+  if (!good && !bad) return 'not checked';
+  if (n.heading === 'serve') {
+    const fw = q('Service:1st serve points won'), fi = q('Service:1st serve percentage'), sw = q('Service:2nd serve points won'), aces = q('Service:Aces'), df = q('Service:Double Faults'), sq = numOf(card.serveQuality);
+    const strong = (fw != null && fw >= NOTE_SERVE_GOOD.firstWon) || (aces != null && aces >= NOTE_SERVE_GOOD.aces) || (sq != null && sq >= NOTE_SERVE_GOOD.quality);
+    const weak = (fi != null && fi < NOTE_SERVE_BAD.firstIn) || (sw != null && sw < NOTE_SERVE_BAD.secondWon) || (df != null && df >= NOTE_SERVE_BAD.df);
+    if (fw == null && fi == null) return 'not checked';
+    return good ? (strong ? 'the numbers agree' : weak ? 'contradicted' : 'not checked') : (weak ? 'the numbers agree' : strong && !weak ? 'contradicted' : 'not checked');
+  }
+  if (n.heading === 'return') {
+    const r = q('Points:Return Points Won'); if (r == null) return 'not checked';
+    return good ? (r >= NOTE_RETURN_GOOD ? 'the numbers agree' : r < NOTE_RETURN_BAD ? 'contradicted' : 'not checked') : (r < NOTE_RETURN_BAD ? 'the numbers agree' : r >= NOTE_RETURN_GOOD ? 'contradicted' : 'not checked');
+  }
+  if (n.heading === 'forehand' || n.heading === 'backhand') {
+    const k = n.heading === 'forehand' ? 'fh' : 'bh', w = numOf(card[k + 'Winners']), e = numOf(card[k + 'Unforced']);
+    if (w == null || e == null) return 'not checked';
+    const hot = w >= NOTE_WING_MIN && w >= e, cold = e >= NOTE_WING_MIN && e >= w * NOTE_WING_RATIO;
+    return good ? (hot ? 'the numbers agree' : cold ? 'contradicted' : 'not checked') : (cold ? 'the numbers agree' : hot && w >= e * NOTE_WING_RATIO ? 'contradicted' : 'not checked');
+  }
+  return 'not checked';
+}
+// "in the second set" / "at 4–4 in the second set", or '' when our own records do not back the moment
+export function noteMoment(n, m, shard) {
+  const sets = (m.finalScore && m.finalScore.sets) || [];
+  if (!n.set || n.set > sets.length) return '';
+  const where = `in the ${SET_WORD[n.set]} set`, g = /^(\d)-(\d)$/.exec(n.games || '');
+  if (!g || g[1] !== g[2]) return where;
+  const games = (((shard && shard.sets) || [])[n.set - 1] || {}).games || [];
+  const seen = +g[1] === 0 || games.some((x) => String(x.score).replace(/\s/g, '') === `${g[1]}-${g[2]}`);
+  return seen ? `at ${g[1]}–${g[2]} ${where}` : where;
+}
+// -> { seen: sheet lines for this match, earlier: sheet lines from the winner's earlier matches, dropped: [...] }
+export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, earlier = [] }) {
+  const sur = { [w]: surnameOf(m[w]), [l]: surnameOf(m[l]) }, side = (name) => (name === sur[w] ? w : name === sur[l] ? l : null);
+  const seen = [], dropped = [];
+  for (const n of notes) {
+    const k = side(n.player), v = k ? noteVerdict(n, (m.matchStats || {})[k], card && card[k]) : 'not checked';
+    if (v === 'contradicted') { dropped.push({ note: n.note, why: 'our numbers say the opposite' }); continue; }
+    const when = noteMoment(n, m, shard);
+    seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}`);
+  }
+  const out = [];
+  for (const e of earlier.slice(-EARLIER_MATCHES_MAX)) {
+    const mine = (e.notes || []).filter((n) => n.player === sur[w]).sort((a, b) => (/body|nerves/.test(b.heading) ? 1 : 0) - (/body|nerves/.test(a.heading) ? 1 : 0)).slice(0, EARLIER_NOTES_PER_MATCH);
+    if (mine.length) out.push(`Against ${e.opponent}${e.round ? ` (${e.round})` : ''}: ${mine.map((n) => `${n.heading} — ${n.note}`).join(' ')}`);
+  }
+  // a pattern: the same heading with the same tone in this match and in at least two of his earlier ones
+  const now = notes.filter((n) => n.player === sur[w] && n.tone !== 'neutral');
+  for (const h of [...new Set(now.map((n) => n.heading + '|' + n.tone))]) {
+    const [heading, tone] = h.split('|'), before = earlier.filter((e) => (e.notes || []).some((n) => n.player === sur[w] && n.heading === heading && n.tone === tone)).length;
+    if (before >= 2) out.push(`Pattern: the ${heading} of ${sur[w]} was ${tone === 'good' ? 'a strength' : 'a problem'} in this match and in ${before} of his earlier matches here.`);
+  }
+  return { seen, earlier: out, dropped };
+}
+
+export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, notes = null, earlierNotes = [], quotes = [], path = [], styles = null, physical = [], bestOf = 3, milestones = [] }) {
   const W = surnameOf(m[w]), L = surnameOf(m[l]), ms = m.matchStats || {}, lines = [];
   const add = (head, arr) => { const a = (arr || []).filter(Boolean); if (a.length) { lines.push(`## ${head}`); lines.push(...a); } };
   const sets = (m.finalScore.sets || []).map((s) => `${s[w]}–${s[l]}`), tbs = tiebreakScores(m.finalScore);
@@ -442,7 +511,11 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     }
     add('SHOT NUMBERS', c);
   }
-  if (commentary) add('SEEN IN THE MATCH (observations; never name where they come from)', [String(commentary).trim()]);
+  // the notes (per player, with the moment, checked against our numbers) replace the short summary where a match has them
+  const nf = notes && notes.length ? notesForSheet({ m, w, l, notes, card, shard, earlier: earlierNotes }) : null;
+  if (nf && nf.seen.length) add('SEEN IN THE MATCH (our observations, one per line: player · subject · moment. Write them in your own words and never name where they come from. "[our numbers agree]" = safe to lean on)', nf.seen);
+  else if (commentary) add('SEEN IN THE MATCH (observations; never name where they come from)', [String(commentary).trim()]);
+  if (nf && nf.earlier.length) add(`IN THE EARLIER MATCHES OF ${surnameOf(m[w]).toUpperCase()} HERE (use at most ONE link across matches, in one clause, and only when it is the same story as today: "for the third match in a row …". Never a recap of his week)`, nf.earlier);
   add('THE TOURNAMENT', bestOf === 5 ? path.map((x) => x.replace(/\bthe round of 16\b/g, 'R4')) : path);
   if (physical.length) add('PHYSICAL (tell it in ONE flowing sentence, as its own short paragraph just before "All in all")', physical);
   const cs = m.courtSpeed && m.courtSpeed.category ? String(m.courtSpeed.category).toLowerCase() : null;
@@ -618,6 +691,8 @@ How it reads:
 - Every paragraph after the first opens with a link to the one before it, not with a name and a fact.
 - After a number, stop: do not explain what the number already says. Do not link two facts with "so" when one simply follows the other.
 - The report is about the winner. The loser gets a clause or a line only when the sheet has important information about him.
+- The SEEN IN THE MATCH lines are notes, one per line (player · subject · moment). They are your material for HOW the match was played: pick the three or four that explain the result, tell each at its moment in the match, and write them in your own words. A line marked [our numbers agree] is the safest to build on. Never list them, never copy one whole.
+- When the sheet has an IN THE EARLIER MATCHES section, you may link ONE thing across his matches when it is the same story as today ("for the third match in a row his serve carried him"), in one clause.
 - No recap of anybody's week. Never invent a detail to add colour (how he walked, how he looked, what the crowd did): only what the sheet, the "seen in the match" lines and the player's own words give you.
 
 Hard rules:

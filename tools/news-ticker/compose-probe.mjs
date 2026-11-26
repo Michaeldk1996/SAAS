@@ -23,13 +23,36 @@ for (const e of eks) await get(`pbp/${e}.json`);
 for (const k of keys) if (k != null) await get(`career-history/${k}.json`);
 fs.cpSync(path.join(ROOT, 'news-quotes'), path.join(dir, 'news-quotes'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'data'))) fs.cpSync(path.join(ROOT, 'data'), path.join(dir, 'data'), { recursive: true });
+// --notes <file>: a measurement of the match notes (founder 2026-11-26). The file holds highlights transcripts
+// ({results:[{eventKey, transcript}]}); each becomes notes in the scratch commentary.json, then only those matches are
+// written. The report each match shows on the site today is printed beside the new one.
+const notesFile = arg('notes', null), before = new Map();
+if (notesFile) {
+  const { notesFromCommentary } = await import('./ttv-interviews.mjs');
+  const { surnameOf } = await import('./humanise.mjs');
+  const cf = path.join(dir, 'news-quotes', 'commentary.json'), cj = JSON.parse(fs.readFileSync(cf, 'utf8'));
+  const eksN = [];
+  for (const r of JSON.parse(fs.readFileSync(notesFile, 'utf8')).results || []) {
+    const m = cards.find((c) => String(c.id).split('-').slice(1).join('-') === String(r.eventKey));
+    if (!m || !r.transcript) { console.log(`NOTES ${r.eventKey}: no card or no transcript`); continue; }
+    const n = await notesFromCommentary(r.transcript, [surnameOf(m.p1), surnameOf(m.p2)]);
+    console.log(`\nNOTES ${r.eventKey} ${m.p1} v ${m.p2}: ${n.status}, ${n.notes.length} kept, ${(n.dropped || []).length} dropped, usage ${JSON.stringify(n.usage || null)}`);
+    for (const x of n.notes) console.log(`  + ${x.player} · ${x.heading} · ${x.tone}${x.set ? ` · set ${x.set}${x.games ? ' ' + x.games : ''}` : ''}: ${x.note}`);
+    for (const x of n.dropped || []) console.log(`  - dropped (${x.why}): ${x.note}`);
+    if (n.status === 'ok' && n.notes.length) { cj.byMatch[r.eventKey] = { ...(cj.byMatch[r.eventKey] || { at: new Date().toISOString() }), notes: n.notes }; eksN.push(String(r.eventKey)); }
+  }
+  fs.writeFileSync(cf, JSON.stringify(cj));
+  for (const t of ix.tournaments || []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, t.file), 'utf8')).items || []) if (x.type === 'report' && eksN.includes(String(x.eventKey))) before.set(x.id, x.text);
+  process.env.NEWS_COMPOSE_ONLY = eksN.join(',');
+}
 process.argv.push('--dir', dir);
 const { build } = await import('./build-news-ticker.mjs');
 const s = await build({ nowIso: new Date().toISOString(), times: null });
 for (const f of fs.readdirSync(path.join(dir, 'news-ticker'))) {
   for (const x of JSON.parse(fs.readFileSync(path.join(dir, 'news-ticker', f), 'utf8')).items || []) {
-    if (x.type !== 'report' || !x.composed) continue;
+    if (x.type !== 'report' || !x.composed || (notesFile && !before.has(x.id))) continue;
     console.log(`\n######## ${x.id} ${x.player} d. ${x.opponent} (${x.round}) — ${x.composed.status}, ${x.composed.tries} tr${x.composed.tries === 1 ? 'y' : 'ies'}${x.composed.failures ? ' — ' + x.composed.failures.join(' | ') : ''}`);
+    if (before.has(x.id)) console.log(`---- ON THE SITE TODAY ----\n${before.get(x.id)}\n---- WITH THE NOTES ----`);
     console.log(x.text);
     if (x.composed.retryWhy) console.log(`RETRYWHY ${x.id} ${JSON.stringify(x.composed.retryWhy)}`);
     if (x.composed.usage) console.log(`USAGE ${x.id} ${JSON.stringify(x.composed.usage)} words ${String(x.composed.body || '').split(/\s+/).length}`);
