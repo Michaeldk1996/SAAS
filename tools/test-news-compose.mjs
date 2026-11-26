@@ -422,6 +422,9 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ heading: 'forehand', tone: 'bad', note: 'Alcaraz struggled with his forehand timing.' }), 'KEPT', 'struggling with a shot is not the body');
   eq(why({ player: 'Tiafoe', heading: 'serve', note: 'Tiafoe served big in the second set.', heard: 'huge forehand down the line from Alcaraz' }), 'the words it rests on name the other player');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'Tiafoe calls for the physio, some strapping' }), 'KEPT', 'his own name in the words');
+  // false positives measured on Paris 2026: a shot that hurt the opponent; a note that names the other player it is about
+  eq(why({ heading: 'backhand', note: 'Alcaraz hurt Tiafoe again and again with his backhand.' }), 'KEPT', 'hurting the opponent is a shot');
+  eq(why({ heading: 'tactics', note: 'Alcaraz used the drop shot to drag Tiafoe forward.', heard: 'Tiafoe calls for the physio, some strapping' }), 'KEPT', 'the note names the other player it is about');
   const reply = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ notes: [good] }) }], usage: { input_tokens: 10, output_tokens: 5 } }) });
   const n = await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], 'k', reply);
   eq([n.status, n.notes.length, n.usage.input], ['ok', 1, 10]);

@@ -175,7 +175,7 @@ export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his 
 // a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
 // whatever its heading. Narrower than the body list, so "struggled with his forehand" stays a forehand note. "His usual
 // spring" is read as a body judgement until the founder rules on it (open since 2026-11-26).
-export const NOTE_BODY_ANY = /\b(injur\w*|fitness|fit\b|not 100|hamper\w*|tired\w*|fatigu\w*|pain\w*|sore|hurt(?:ing)?\b(?! him| his opponent)|limp\w*|discomfort|cramp\w*|leggy|heavy legs|usual spring|sluggish|physical(?:ly)? (?:struggl\w*|issues?|problems?|below|off))/i;
+export const NOTE_BODY_ANY = /\b(injur\w*|fitness|fit\b|not 100|hamper\w*|tired\w*|fatigu\w*|pain\w*|sore|limp\w*|discomfort|cramp\w*|leggy|heavy legs|usual spring|sluggish|physical(?:ly)? (?:struggl\w*|issues?|problems?|below|off))/i;
 const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
 
 Reply with JSON only: {"notes":[{"player":"<one of the two surnames, or both>","heading":"<one of: ${NOTE_HEADINGS.join(', ')}>","tone":"good|bad|neutral","note":"<one plain sentence in your own simple words>","set":<1-5 or null>,"games":"<the game score the commentators called at that moment, like 4-4, or null>","heard":"<5 to 15 consecutive words copied exactly from the transcript that this note rests on>"}]}
@@ -214,9 +214,10 @@ export function notesCheck(notes, transcript, players) {
     if (NOTE_ONE_POINT.test(note)) why.push('one shot or one point: noise');
     if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
     if (head !== 'body' && NOTE_BODY_ANY.test(note)) why.push('a judgement on his body under another heading');
-    // an unclear "he" given to the wrong player: the words it rests on name only the OTHER player
+    // an unclear "he" given to the wrong player: the words it rests on name only the OTHER player, and the note does not
+    // name him either ("Alcaraz used the drop shot to drag Fritz forward" rests on words naming Fritz and is kept)
     { const own = foldWords(who).split(' '), oth = sur.filter((x) => x.toLowerCase() !== who).flatMap((x) => foldWords(x).split(' ')), hw = ' ' + heard + ' ';
-      if (who !== 'both' && oth.length && oth.some((x) => hw.includes(' ' + x + ' ')) && !own.some((x) => hw.includes(' ' + x + ' '))) why.push('the words it rests on name the other player'); }
+      if (who !== 'both' && oth.length && oth.some((x) => hw.includes(' ' + x + ' ')) && !own.some((x) => hw.includes(' ' + x + ' ')) && !oth.some((x) => (' ' + foldWords(note) + ' ').includes(' ' + x + ' '))) why.push('the words it rests on name the other player'); }
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
     for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ')) { why.push(`number ${d} not in the transcript`); break; }
     for (const w of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w} not in the transcript`); break; }
