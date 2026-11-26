@@ -16,7 +16,11 @@ const ix = JSON.parse(fs.readFileSync(path.join(dir, 'news-ticker.json'), 'utf8'
 for (const t of ix.tournaments || []) await get(t.file);
 const cards = [...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'matches.json'), 'utf8'))), ...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'draw-matches.json'), 'utf8')).matches || {}).map((x) => x.match)]
   .filter((m) => m && m.tourBadge === 'ATP' && (!only || String(m.tournamentKey) === only));
-if (only) { const b = JSON.parse(fs.readFileSync(path.join(dir, 'matches.json'), 'utf8')); fs.writeFileSync(path.join(dir, 'matches.json'), JSON.stringify(Object.fromEntries(Object.entries(b).filter(([, m]) => m && String(m.tournamentKey) === only)))); }
+// --cards <file>: board cards rebuilt read-only for matches that left the board and the draw store (a JSON array in the
+// board's own card shape); they join the scratch board so the builder writes their reports. Nothing is published.
+const extra = arg('cards', null) ? JSON.parse(fs.readFileSync(arg('cards'), 'utf8')) : [];
+for (const m of extra) if (!cards.some((c) => c.id === m.id)) cards.push(m);
+if (only || extra.length) { const raw = JSON.parse(fs.readFileSync(path.join(dir, 'matches.json'), 'utf8')), b = Array.isArray(raw) ? raw : Object.values(raw); fs.writeFileSync(path.join(dir, 'matches.json'), JSON.stringify([...b.filter((m) => m && (!only || String(m.tournamentKey) === only)), ...extra])); }
 const keys = new Set(), eks = new Set();
 for (const m of cards) { eks.add(String(m.id).split('-').slice(1).join('-')); keys.add(m.p1Key); keys.add(m.p2Key); }
 for (const e of eks) await get(`pbp/${e}.json`);
