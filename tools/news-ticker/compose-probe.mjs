@@ -32,7 +32,9 @@ if (notesFile) {
   const { surnameOf } = await import('./humanise.mjs');
   const cf = path.join(dir, 'news-quotes', 'commentary.json'), cj = JSON.parse(fs.readFileSync(cf, 'utf8'));
   const eksN = [];
-  for (const r of JSON.parse(fs.readFileSync(notesFile, 'utf8')).results || []) {
+  // several transcript files (comma-separated); --compose <eventKeys> writes only those reports (the other matches still give their notes, for the memory across matches)
+  const writeOnly = arg('compose', null) ? arg('compose', '').split(',') : null;
+  for (const r of notesFile.split(',').flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).results || [])) {
     const m = cards.find((c) => String(c.id).split('-').slice(1).join('-') === String(r.eventKey));
     if (!m || !r.transcript) { console.log(`NOTES ${r.eventKey}: no card or no transcript`); continue; }
     const n = await notesFromCommentary(r.transcript, [surnameOf(m.p1), surnameOf(m.p2)]);
@@ -42,8 +44,8 @@ if (notesFile) {
     if (n.status === 'ok' && n.notes.length) { cj.byMatch[r.eventKey] = { ...(cj.byMatch[r.eventKey] || { at: new Date().toISOString() }), notes: n.notes }; eksN.push(String(r.eventKey)); }
   }
   fs.writeFileSync(cf, JSON.stringify(cj));
-  for (const t of ix.tournaments || []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, t.file), 'utf8')).items || []) if (x.type === 'report' && eksN.includes(String(x.eventKey))) before.set(x.id, x.text);
-  process.env.NEWS_COMPOSE_ONLY = eksN.join(',');
+  for (const t of ix.tournaments || []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, t.file), 'utf8')).items || []) if (x.type === 'report' && eksN.includes(String(x.eventKey)) && (!writeOnly || writeOnly.includes(String(x.eventKey)))) before.set(x.id, x.text);
+  process.env.NEWS_COMPOSE_ONLY = eksN.filter((e) => !writeOnly || writeOnly.includes(e)).join(',');
 }
 process.argv.push('--dir', dir);
 const { build } = await import('./build-news-ticker.mjs');
