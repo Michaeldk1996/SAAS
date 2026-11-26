@@ -168,6 +168,8 @@ export async function summariseCommentary(transcript, players, apiKey = process.
 // words it was heard in. A note is kept only when those words are in the transcript, so nothing is invented.
 export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions'];
 export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
+// founder 2026-11-26, on "Alcaraz produced a delicate touch shot on a big point": "this is just noise"
+export const NOTE_ONE_POINT = /\b(?:a|an|one) (?:\w+ ){0,2}(?:shot|volley|lob|pass|passing shot|retrieval|get|winner|drop shot|return)\b/i;
 export const NOTE_BODY_EVENT = /\b(physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*)/i;
 export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|injur\w*|freely|fresh|tired)/i;
 const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
@@ -181,7 +183,9 @@ Rules:
 - Never a note that only tells a score or a result (who won a set, who won the match, a title): those are already known. A turning point says WHAT changed, not the score.
 - The body: only what happened and was said plainly, the physio or the doctor coming out, strapping or tape, a fall, cramp, treatment, and for whom. Never a judgement on how he looked or whether he is fit, and no medical timeout without the player's name.
 - "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
-- "set" and "games" only when the commentators clearly say them near those words. Never work them out yourself.
+- The highlights run in the order of the match. When the commentators announce the end of a set (they give its score, or say he takes the set), everything said before that belongs to that set: give "set" on every note you can place this way. "games" only when they clearly call that game score near those words.
+- Never a note about one single shot or one point (a delicate touch, a great get, a fine volley): that is noise. A note describes how he played over a stretch of the match, or a moment that changed a set.
+- If it is not clear which of the two players a remark is about ("he missed a couple of easy volleys"), leave it out.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
 - "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
 - If the transcript carries nothing worth reporting, reply {"notes":[]}`;
@@ -201,6 +205,7 @@ export function notesCheck(notes, transcript, players) {
     if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
     if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
     if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /\b(won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
+    if (NOTE_ONE_POINT.test(note)) why.push('one shot or one point: noise');
     if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
     for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ')) { why.push(`number ${d} not in the transcript`); break; }

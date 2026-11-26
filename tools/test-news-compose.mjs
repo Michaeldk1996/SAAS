@@ -409,6 +409,8 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ heading: 'body', tone: 'bad', note: 'Alcaraz looked physically below his best today.' }), 'the body: an event with his name only, never a judgement');
   eq(why({ player: 'both', heading: 'body', note: 'Both players needed a medical time out.' }), '"both" is for the conditions only');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'some strapping on that left thigh' }), 'KEPT');
+  eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
+  eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
   const reply = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ notes: [good] }) }], usage: { input_tokens: 10, output_tokens: 5 } }) });
   const n = await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], 'k', reply);
   eq([n.status, n.notes.length, n.usage.input], ['ok', 1, 10]);
@@ -435,6 +437,15 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   eq(r.dropped.length, 1);
   eq(r.earlier, ['Against Medvedev (the group stage): serve — His serve was strong.', 'Against Cobolli (the group stage): serve — His serve was strong.', 'Pattern: the serve of Alcaraz was a strength in this match and in 2 of his earlier matches here.']);
   yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes, shard, earlier: [old('Medvedev')] }).earlier.some((x) => /^Pattern/.test(x)), 'one earlier match is not a pattern');
+  // a set the loser won: all his good notes of that set reach the sheet, marked; the winner's lapse there is a remark
+  const m3 = { ...m, finalScore: { winner: 'p1', sets: [{ p1: 3, p2: 6 }, { p1: 6, p2: 3 }, { p1: 7, p2: 6 }] }, matchStats: {} };
+  const n3 = [{ player: 'Tiafoe', heading: 'forehand', tone: 'good', note: 'Tiafoe struck his forehand hard.', set: 1 }, { player: 'Tiafoe', heading: 'tactics', tone: 'good', note: 'Tiafoe kept the ball deep.', set: 1 },
+    { player: 'Tiafoe', heading: 'serve', tone: 'good', note: 'Tiafoe served big.', set: 1 }, { player: 'Alcaraz', heading: 'net', tone: 'bad', note: 'Alcaraz missed easy volleys when he was broken.', set: 1 },
+    { player: 'Tiafoe', heading: 'nerves', tone: 'bad', note: 'Tiafoe got tight.', set: 3 }, { player: 'Tiafoe', heading: 'movement', tone: 'bad', note: 'Tiafoe slowed down.', set: 3 }, { player: 'Tiafoe', heading: 'return', tone: 'bad', note: 'Tiafoe missed returns.', set: 3 }];
+  const s3 = notesForSheet({ m: m3, w: 'p1', l: 'p2', notes: n3 }).seen;
+  eq(s3.filter((x) => /\[why Tiafoe won the first set\]$/.test(x)).length, 3, 'every good note of the set he won');
+  yes(s3.some((x) => /^Alcaraz · net · in the first set: .*\[a remark on the set Alcaraz lost, never "the reason" he lost it\]$/.test(x)));
+  eq(s3.filter((x) => /^Tiafoe/.test(x)).length, 5, 'and at most two other notes about the loser');
 });
 
 console.log(`\n${pass} passed, ${failed} failed`);

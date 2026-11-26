@@ -350,7 +350,7 @@ export function styleEarned(style, st, opp) {
 // Thresholds are the builder's, not ruled.
 export const NOTE_SERVE_GOOD = { firstWon: 75, aces: 10, quality: 8.5 }, NOTE_SERVE_BAD = { firstIn: 55, secondWon: 45, df: 5 };
 export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOTE_WING_RATIO = 1.5;
-export const NOTES_ON_SHEET = 8, NOTES_LOSER_MAX = 2;
+export const NOTES_ON_SHEET = 10, NOTES_LOSER_MAX = 2;
 export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
 const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 export function noteVerdict(n, st, card) {
@@ -389,14 +389,21 @@ export function noteMoment(n, m, shard) {
 // -> { seen: sheet lines for this match, earlier: sheet lines from the winner's earlier matches, dropped: [...] }
 export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, earlier = [] }) {
   const sur = { [w]: surnameOf(m[w]), [l]: surnameOf(m[l]) }, side = (name) => (name === sur[w] ? w : name === sur[l] ? l : null);
-  const seen = [], dropped = [];
-  // the winner's notes first, then at most NOTES_LOSER_MAX about the loser: the report is about the winner and stays its length
-  const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), notes.filter((n) => n.player === sur[l]).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
+  const seen = [], dropped = [], sets = (m.finalScore && m.finalScore.sets) || [];
+  const wonSet = (n) => (n.set && sets[n.set - 1] ? (sets[n.set - 1][w] > sets[n.set - 1][l] ? w : l) : null);
+  // Which notes reach the sheet (founder 2026-11-26): the winner's; the conditions; what the LOSER did well in a set he
+  // won ("why don't you mention this to highlight his first set, why he won it") — all of those; and at most
+  // NOTES_LOSER_MAX other notes about the loser. The report stays about the winner.
+  const loserSetWon = notes.filter((n) => n.player === sur[l] && n.tone === 'good' && wonSet(n) === l);
+  const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
+    notes.filter((n) => n.player === sur[l] && !loserSetWon.includes(n)).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
   for (const n of ordered) {
     const k = side(n.player), v = k ? noteVerdict(n, (m.matchStats || {})[k], card && card[k]) : 'not checked';
     if (v === 'contradicted') { dropped.push({ note: n.note, why: 'our numbers say the opposite' }); continue; }
-    const when = noteMoment(n, m, shard);
-    seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}`);
+    const when = noteMoment(n, m, shard), ws = wonSet(n);
+    // a set the loser won: his good notes explain it; a lapse of the winner there is a remark, never the reason
+    const tag = ws === l && k === l && n.tone === 'good' ? ` [why ${sur[l]} won the ${SET_WORD[n.set]} set]` : ws === l && k === w && n.tone === 'bad' ? ` [a remark on the set ${sur[w]} lost, never "the reason" he lost it]` : '';
+    seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}${tag}`);
   }
   const out = [];
   for (const e of earlier.slice(-EARLIER_MATCHES_MAX)) {
@@ -696,6 +703,7 @@ How it reads:
 - After a number, stop: do not explain what the number already says. Do not link two facts with "so" when one simply follows the other.
 - The report is about the winner. The loser gets a clause or a line only when the sheet has important information about him.
 - The SEEN IN THE MATCH lines are notes, one per line (player · subject · moment). They are your material for HOW the match was played: pick the three or four that explain the result, tell each at its moment in the match, and write them in your own words. A line marked [our numbers agree] is the safest to build on. Never list them, never copy one whole. They replace general sentences about how he played; they never add a paragraph or make the report longer than its length.
+- When the loser won a set, the sentence of that set says what he did well in it, from the lines marked [why … won the … set] ("Shelton kept the ball deep and struck his forehand hard to take the first set 6–3"). A line marked as a remark on a set the winner lost may be added in a clause ("Alcaraz also missed a couple of easy volleys in the game he was broken"), never as the reason he lost the set. A single nice shot or point is never told.
 - When the sheet has an IN THE EARLIER MATCHES section, you may link ONE thing across his matches when it is the same story as today ("for the third match in a row his serve carried him"), in one clause.
 - No recap of anybody's week. Never invent a detail to add colour (how he walked, how he looked, what the crowd did): only what the sheet, the "seen in the match" lines and the player's own words give you.
 
