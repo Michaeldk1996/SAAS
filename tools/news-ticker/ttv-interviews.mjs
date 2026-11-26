@@ -185,7 +185,8 @@ Rules:
 - "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
 - The highlights run in the order of the match. When the commentators announce the end of a set (they give its score, or say he takes the set), everything said before that belongs to that set: give "set" on every note you can place this way. "games" only when they clearly call that game score near those words.
 - Never a note about one single shot or one point (a delicate touch, a great get, a fine volley): that is noise. A note describes how he played over a stretch of the match, or a moment that changed a set.
-- If it is not clear which of the two players a remark is about ("he missed a couple of easy volleys"), leave it out.
+- When a remark says only "he", work out who it is from what was just said (who had just been broken, who had just won the set). Leave it out only when that does not settle it.
+- Keep every remark on how a player played in a set he won: his serve, his forehand, his depth, his returns. Those explain the set.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
 - "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
 - If the transcript carries nothing worth reporting, reply {"notes":[]}`;
@@ -204,7 +205,8 @@ export function notesCheck(notes, transcript, players) {
     // tightened after the first measurement (founder 2026-11-26): about the player it is filed under, never a score, the body as events only
     if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
     if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
-    if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /\b(won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
+    // a note that is ONLY a result is dropped; one that says how he played and ends "as he took the opening set" is kept
+    if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /^\S+(?: \S+)? (won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
     if (NOTE_ONE_POINT.test(note)) why.push('one shot or one point: noise');
     if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
