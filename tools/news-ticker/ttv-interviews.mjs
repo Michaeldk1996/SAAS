@@ -168,6 +168,8 @@ export async function summariseCommentary(transcript, players, apiKey = process.
 // words it was heard in. A note is kept only when those words are in the transcript, so nothing is invented.
 export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions'];
 export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
+export const NOTE_BODY_EVENT = /\b(physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*)/i;
+export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|injur\w*|freely|fresh|tired)/i;
 const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
 
 Reply with JSON only: {"notes":[{"player":"<one of the two surnames, or both>","heading":"<one of: ${NOTE_HEADINGS.join(', ')}>","tone":"good|bad|neutral","note":"<one plain sentence in your own simple words>","set":<1-5 or null>,"games":"<the game score the commentators called at that moment, like 4-4, or null>","heard":"<5 to 15 consecutive words copied exactly from the transcript that this note rests on>"}]}
@@ -175,6 +177,9 @@ Reply with JSON only: {"notes":[{"player":"<one of the two surnames, or both>","
 Rules:
 - At most ${NOTES_MAX} notes, the most telling first. One idea per note. Skip anything that says nothing (a nice point, a round of applause).
 - What matters: how each player served and returned, which shot did the damage or broke down, how he moved, anything about his body (physio, strapping, cramping, a fall), nerves on the big points, what he changed tactically, the turning points, the court and the conditions.
+- Every note is about ONE player and starts with his surname; the heading is HIS shot or quality. A return that came back off a big serve is the returner's note under "return", not the server's. Break points saved belong under "nerves", not "serve". Use "both" only for the conditions.
+- Never a note that only tells a score or a result (who won a set, who won the match, a title): those are already known. A turning point says WHAT changed, not the score.
+- The body: only what happened and was said plainly, the physio or the doctor coming out, strapping or tape, a fall, cramp, treatment, and for whom. Never a judgement on how he looked or whether he is fit, and no medical timeout without the player's name.
 - "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
 - "set" and "games" only when the commentators clearly say them near those words. Never work them out yourself.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
@@ -191,6 +196,12 @@ export function notesCheck(notes, transcript, players) {
     if (!okPlayer.has(String((n && n.player) || '').toLowerCase())) why.push('player');
     if (!NOTE_HEADINGS.includes(String((n && n.heading) || '').toLowerCase())) why.push('heading');
     if (note.length < 15 || note.length > 220 || /["“”?]|\b(commentator|commentators|commentary|highlights|broadcast|I|we|our)\b/.test(note)) why.push('wording');
+    const who = String((n && n.player) || '').toLowerCase(), head = String((n && n.heading) || '').toLowerCase();
+    // tightened after the first measurement (founder 2026-11-26): about the player it is filed under, never a score, the body as events only
+    if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
+    if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
+    if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /\b(won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
+    if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
     for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ')) { why.push(`number ${d} not in the transcript`); break; }
     for (const w of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w} not in the transcript`); break; }

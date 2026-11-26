@@ -350,6 +350,7 @@ export function styleEarned(style, st, opp) {
 // Thresholds are the builder's, not ruled.
 export const NOTE_SERVE_GOOD = { firstWon: 75, aces: 10, quality: 8.5 }, NOTE_SERVE_BAD = { firstIn: 55, secondWon: 45, df: 5 };
 export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOTE_WING_RATIO = 1.5;
+export const NOTES_ON_SHEET = 8, NOTES_LOSER_MAX = 2;
 export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
 const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 export function noteVerdict(n, st, card) {
@@ -389,7 +390,9 @@ export function noteMoment(n, m, shard) {
 export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, earlier = [] }) {
   const sur = { [w]: surnameOf(m[w]), [l]: surnameOf(m[l]) }, side = (name) => (name === sur[w] ? w : name === sur[l] ? l : null);
   const seen = [], dropped = [];
-  for (const n of notes) {
+  // the winner's notes first, then at most NOTES_LOSER_MAX about the loser: the report is about the winner and stays its length
+  const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), notes.filter((n) => n.player === sur[l]).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
+  for (const n of ordered) {
     const k = side(n.player), v = k ? noteVerdict(n, (m.matchStats || {})[k], card && card[k]) : 'not checked';
     if (v === 'contradicted') { dropped.push({ note: n.note, why: 'our numbers say the opposite' }); continue; }
     const when = noteMoment(n, m, shard);
@@ -683,6 +686,7 @@ How it reads:
 - At the ATP Finals a player plays three group matches before the semi-finals. "Reached the semi-finals" means he qualified from his group: his next opponent in the group is still a group match. Write "his next match" or "his last group match", never "the semi-final" for it and never "the next round".
 - Vary how the same kind of moment is told ("broke him at the last moment", "broke back just in time", "Shelton was not done yet", "Alcaraz did not give up").
 - One idea per sentence. A sentence with three actions joined by "and" is too hard to read. Wrong: "He made a very fast start, broke Tiafoe in the opening game and again soon after and the first set was his 6–2." Right: "He made a very fast start. He broke Tiafoe in the opening game, broke again soon after and took the first set 6–2." Still no chain of three very short sentences: vary the rhythm.
+- The last paragraph never retells his quote in other words ("He feels this win matters and he was happy with everything on the day"): the quote has been printed once, the ending is the verdict.
 - Never these formulas: "did what he had to do", "the more dangerous of the two", "the more clutch of the two", "the more reliable of the two", "That was enough to win ...", "it was not perfect but it did not need to be".
 - Say how decisive the win really was. When the OUR READ OF THE MATCH section says the points were more one-sided than the score, say so plainly ("more one-sided than two 6–4 sets suggest"); when it says they were closer, say what decided it. Pick the one or two lines of that section that matter most and leave the rest.
 - A standout number is written as a number. Never "his first serve worked very well" or "really struggled behind his second serve" without the figure. For a serving performance look at three things on the sheet before you write: the break points he faced, his first serves in and the sets he dropped.
@@ -691,7 +695,7 @@ How it reads:
 - Every paragraph after the first opens with a link to the one before it, not with a name and a fact.
 - After a number, stop: do not explain what the number already says. Do not link two facts with "so" when one simply follows the other.
 - The report is about the winner. The loser gets a clause or a line only when the sheet has important information about him.
-- The SEEN IN THE MATCH lines are notes, one per line (player · subject · moment). They are your material for HOW the match was played: pick the three or four that explain the result, tell each at its moment in the match, and write them in your own words. A line marked [our numbers agree] is the safest to build on. Never list them, never copy one whole.
+- The SEEN IN THE MATCH lines are notes, one per line (player · subject · moment). They are your material for HOW the match was played: pick the three or four that explain the result, tell each at its moment in the match, and write them in your own words. A line marked [our numbers agree] is the safest to build on. Never list them, never copy one whole. They replace general sentences about how he played; they never add a paragraph or make the report longer than its length.
 - When the sheet has an IN THE EARLIER MATCHES section, you may link ONE thing across his matches when it is the same story as today ("for the third match in a row his serve carried him"), in one clause.
 - No recap of anybody's week. Never invent a detail to add colour (how he walked, how he looked, what the crowd did): only what the sheet, the "seen in the match" lines and the player's own words give you.
 

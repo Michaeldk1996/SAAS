@@ -401,6 +401,14 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   const r = notesCheck([good, { ...good, heard: 'he looked very nervous out there' }, { ...good, note: 'Alcaraz hit 12 aces in the set.' }, { ...good, player: 'Medvedev' }, { ...good, heading: 'luck' }, { ...good, note: 'The commentators liked his forehand a lot.' }], T, ['Alcaraz', 'Tiafoe']);
   eq(r.notes.length, 1); eq(r.notes[0].games, '4-4');
   eq(r.dropped.map((d) => d.why.split(';')[0]), ['not heard in the transcript', 'number 12 not in the transcript', 'player', 'heading', 'wording']);
+  // tightened rules: the player it is filed under, no score, the body as an event with a name
+  const T2 = T + ' and that is the first set to Alcaraz six two. He does not look right physically out there today.';
+  const h1 = 'huge forehand down the line from Alcaraz', why = (n) => (notesCheck([{ ...good, heard: h1, ...n }], T2, ['Alcaraz', 'Tiafoe']).dropped[0] || { why: 'KEPT' }).why;
+  eq(why({ player: 'Tiafoe', note: 'Alcaraz hurt him with the forehand again.' }), 'does not start with the player it is filed under');
+  eq(why({ heading: 'turning point', note: 'Alcaraz won the opening set in a one-sided display.' }), 'a score or a result, which we already hold');
+  eq(why({ heading: 'body', tone: 'bad', note: 'Alcaraz looked physically below his best today.' }), 'the body: an event with his name only, never a judgement');
+  eq(why({ player: 'both', heading: 'body', note: 'Both players needed a medical time out.' }), '"both" is for the conditions only');
+  eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'some strapping on that left thigh' }), 'KEPT');
   const reply = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ notes: [good] }) }], usage: { input_tokens: 10, output_tokens: 5 } }) });
   const n = await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], 'k', reply);
   eq([n.status, n.notes.length, n.usage.input], ['ok', 1, 10]);
