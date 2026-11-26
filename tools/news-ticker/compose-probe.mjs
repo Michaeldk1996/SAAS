@@ -56,7 +56,8 @@ const { build } = await import('./build-news-ticker.mjs');
 const s = await build({ nowIso: new Date().toISOString(), times: null });
 for (const f of fs.readdirSync(path.join(dir, 'news-ticker'))) {
   for (const x of JSON.parse(fs.readFileSync(path.join(dir, 'news-ticker', f), 'utf8')).items || []) {
-    if (x.type !== 'report' || !x.composed || (notesFile && !before.has(x.id))) continue;
+    // a match written in this run is printed whether or not the site already had a report for it (Paris 2026: 5 paid reports were written and not printed)
+    if (x.type !== 'report' || !x.composed || (notesFile && !before.has(x.id) && !String(process.env.NEWS_COMPOSE_ONLY || '').split(',').includes(String(x.eventKey)))) continue;
     console.log(`\n######## ${x.id} ${x.player} d. ${x.opponent} (${x.round}) — ${x.composed.status}, ${x.composed.tries} tr${x.composed.tries === 1 ? 'y' : 'ies'}${x.composed.failures ? ' — ' + x.composed.failures.join(' | ') : ''}`);
     if (before.has(x.id)) console.log(`---- ON THE SITE TODAY ----\n${before.get(x.id)}\n---- WITH THE NOTES ----`);
     console.log(x.text);
