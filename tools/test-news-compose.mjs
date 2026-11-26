@@ -156,6 +156,11 @@ await ok('refuses a shot, the body or a title that no line of the sheet carries 
   // founder 2026-11-30: never refused for being long; a near-empty text still is
   yes(!check(GOOD + '\n\n' + Array(60).fill('Fritz served well again.').join(' ')).failures.some((f) => /words/.test(f)), 'a long report passes the length check');
   refuses('Fritz beat Musetti 6–4, 6–2 in the SF.\n\nFritz served well.\n\nNext is Tirante.', /words \(at least/);
+  // the next opponent on the sheet must be named (2026-11-26: the Paris reports sometimes dropped him)
+  eq(SHEET.next, 'Tirante');
+  refuses(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Now for the final.'), /the next opponent \(Tirante\) is not named/);
+  yes(!check(GOOD).failures.some((f) => /next opponent/.test(f)), 'named: no failure');
+  yes(!checkComposed(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Now for the final.'), { ...SHEET, isFinal: true }, { surnames: SUR }).failures.some((f) => /next opponent/.test(f)), 'a final has no next opponent');
 });
 await ok('refuses a comma before "but" or "and" (founder 2026-11-14) — outside a quotation only', () => {
   refuses(GOOD.replace('and that was enough to take it', ', but that was enough to take it'), /comma before "but"/);
@@ -404,13 +409,19 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   // tightened rules: the player it is filed under, no score, the body as an event with a name
   const T2 = T + ' and that is the first set to Alcaraz six two. He does not look right physically out there today.';
   const h1 = 'huge forehand down the line from Alcaraz', why = (n) => (notesCheck([{ ...good, heard: h1, ...n }], T2, ['Alcaraz', 'Tiafoe']).dropped[0] || { why: 'KEPT' }).why;
-  eq(why({ player: 'Tiafoe', note: 'Alcaraz hurt him with the forehand again.' }), 'does not start with the player it is filed under');
+  eq(why({ player: 'Tiafoe', note: 'Alcaraz hurt him with the forehand again.' }).split('; ')[0], 'does not start with the player it is filed under');
   eq(why({ heading: 'turning point', note: 'Alcaraz won the opening set in a one-sided display.' }), 'a score or a result, which we already hold');
   eq(why({ heading: 'body', tone: 'bad', note: 'Alcaraz looked physically below his best today.' }), 'the body: an event with his name only, never a judgement');
   eq(why({ player: 'both', heading: 'body', note: 'Both players needed a medical time out.' }), '"both" is for the conditions only');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'some strapping on that left thigh' }), 'KEPT');
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
+  // weak spots of the Paris round (2026-11-26): a body judgement under another heading; an unclear "he" given to the wrong player
+  eq(why({ heading: 'movement', tone: 'bad', note: 'Alcaraz did not move with his usual spring.' }), 'a judgement on his body under another heading');
+  eq(why({ heading: 'serve', tone: 'bad', note: 'Alcaraz looked tired on serve late in the set.' }), 'a judgement on his body under another heading');
+  eq(why({ heading: 'forehand', tone: 'bad', note: 'Alcaraz struggled with his forehand timing.' }), 'KEPT', 'struggling with a shot is not the body');
+  eq(why({ player: 'Tiafoe', heading: 'serve', note: 'Tiafoe served big in the second set.', heard: 'huge forehand down the line from Alcaraz' }), 'the words it rests on name the other player');
+  eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'Tiafoe calls for the physio, some strapping' }), 'KEPT', 'his own name in the words');
   const reply = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: JSON.stringify({ notes: [good] }) }], usage: { input_tokens: 10, output_tokens: 5 } }) });
   const n = await notesFromCommentary(T, ['Alcaraz', 'Tiafoe'], 'k', reply);
   eq([n.status, n.notes.length, n.usage.input], ['ok', 1, 10]);

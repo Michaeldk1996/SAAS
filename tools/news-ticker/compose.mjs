@@ -38,8 +38,8 @@ export const COMPOSE_UPGRADE_HOURS = 72; // a report of an older version is writ
 // ATP Finals final went out as the plain template) is written when the model answers again, while its match data is on file
 export const COMPOSE_LATE_HOURS = 14 * 24;
 export const MAX_QUOTES = 6, QUOTE_MAX_CHARS = 520, QUOTES_IN_TEXT = 2;
-export const WORDS_LONG_MAX = 330;   // the length ASKED for, never a refusal (founder 2026-11-30); a five-setter or a match that went the distance with a turning point: up to about 250 words with the quotes (founder 2026-11-15)
-export const WORDS_MIN = 70, WORDS_MAX = 250;   // founder 2026-11-15: 150 to 180 words with the quotes; this counts the words outside quotations, with room so a first try a little over is not paid twice
+export const WORDS_LONG_MAX = 270;   // the length ASKED for, never a refusal (founder 2026-11-30); 330 until 2026-11-26 (founder: shorter is better); a five-setter or a match that went the distance with a turning point (founder 2026-11-15)
+export const WORDS_MIN = 70, WORDS_MAX = 220;   // asked, 250 until 2026-11-26; only WORDS_MIN refuses (founder 2026-11-30)
 export const STAT_NUMBERS_MAX = 4;       // founder 2026-11-15: one stat per report (with the player's average when the gap is big)
 export const SHORT_WORDS = 7, SHORT_RUN = 3;   // three sentences of 7 words or fewer in a row read like a machine
 export const PHRASES = ['The first set could easily have gone the other way.', 'From there the match turned completely.', 'It was the same story in the second set.', 'That was the moment of the match.',
@@ -523,7 +523,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   }
   // the notes (per player, with the moment, checked against our numbers) replace the short summary where a match has them
   const nf = notes && notes.length ? notesForSheet({ m, w, l, notes, card, shard, earlier: earlierNotes }) : null;
-  if (nf && nf.seen.length) add('SEEN IN THE MATCH (our observations, one per line: player · subject · moment. Write them in your own words and never name where they come from. "[our numbers agree]" = safe to lean on)', nf.seen);
+  if (nf && nf.seen.length) add('SEEN IN THE MATCH (our observations, one per line: player · subject · moment. Write them in your own words and never name where they come from. "[our numbers agree]" = safe to lean on. Use the two or three that explain the match best: they never make the report longer)', nf.seen);
   else if (commentary) add('SEEN IN THE MATCH (observations; never name where they come from)', [String(commentary).trim()]);
   if (nf && nf.earlier.length) add(`IN THE EARLIER MATCHES OF ${surnameOf(m[w]).toUpperCase()} HERE (use at most ONE link across matches, in one clause, and only when it is the same story as today: "for the third match in a row …". Never a recap of his week)`, nf.earlier);
   add('THE TOURNAMENT', bestOf === 5 ? path.map((x) => x.replace(/\bthe round of 16\b/g, 'R4')) : path);
@@ -564,7 +564,9 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   add('WORDING (phrases of the founder you may use here, two at most; none is required)', ph);
   const text = lines.join('\n');
   const hash = crypto.createHash('sha256').update(JSON.stringify([COMPOSE_VERSION, text, quotes.map((q) => q.text)])).digest('hex').slice(0, 16);
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
+  // the next opponent the sheet names: the report must name him (founder 2026-11-26: it was sometimes dropped)
+  const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -663,6 +665,7 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   // "the trophy" is the title said another way: a sheet that carries the title carries it (the report of the 2026 ATP Finals final was refused twice for this word)
   const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
+  if (sheet.next && !sheet.isFinal && !norm(full).toLowerCase().includes(norm(sheet.next).toLowerCase())) fail.push(`the next opponent (${sheet.next}) is not named`);
   return { ok: fail.length === 0, failures: [...new Set(fail)] };
 }
 
