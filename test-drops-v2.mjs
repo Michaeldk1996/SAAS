@@ -1,7 +1,7 @@
 // Dropping Odds — final design (handoff design_handoff_dropping_odds_final_2026-11-27, LOCKED; founder rulings 2026-11-28)
 // on the v2 model (sharp vs soft, founder 2026-11-23). The desktop page and the price history box are the design file's
 // markup, compiled into drops-page.js (dc/compile.mjs: dcDesk / dcDrawer) and filled by the ported view logic
-// (pageVals / drawerVals); the phone list keeps the v2 layout (the final days changed desktop only, README §7).
+// (pageVals / drawerVals); the phone page is the file's isMob block, compiled the same way (dcMob).
 // Executed on a frozen slice of the real drops feed (tools/fixtures/drops-v2.json, captured 23 Nov 2026) plus one
 // synthetic ATP selection with a board card and a Pinnacle chart. Rules: .claude/rules/drops.md.
 // Mutants: tools/test-drops-v2-mutants.js (DROPSV2_SRC / DROPSV2_CSS swap in a mutated copy).
@@ -242,12 +242,21 @@ test('Escape closes an open box menu first, then the box', async () => {
   esc(); assert.equal(p.st.drawer, null);
 });
 
-test('phone (under 820px): the v2 card list, Filters / Sort sheet; the box is the design\'s bottom sheet', async () => {
-  const p = boot({ width: 390 }); const h = await p.start();
-  assert.match(h, /<div class="do2-wrap do2-m"><div class="do2-mwrapper"><div class="do2-mtitle"><h1>Dropping Odds<\/h1><\/div>/);
-  assert.match(h, /<div class="do2-mcard" role="button"/); assert.doesNotMatch(h, /ILLUSTRATIVE|LIVE ·/);
-  await p.act('sheet'); assert.match(p.root.innerHTML, /TIER · MEN ONLY/);
-  await p.act('sheetclose'); await p.act('row', sel(p.st, /Alpha/).id);
+test('phone (under 820px): the design\'s isMob block, compiled; Filters sheet; the box is the design\'s bottom sheet', async () => {
+  const p = boot({ width: 390 }); const h = await p.start(), v = p.st.lastV;
+  assert.match(h, /^<div class="do3-wrap"><div style="padding:16px 14px 20px; display:flex;/, 'the column scrolls with the page');
+  assert.match(h, /<h1 style="[^"]*">Dropping Odds<\/h1>/); assert.doesNotMatch(h, /ILLUSTRATIVE|LIVE ·|placeholders|opened </);
+  assert.match(h, /Match winner · vs [^<]+ · <span style="white-space:nowrap;">first recorded </);
+  assert.ok(v.rows.length > 0);
+  assert.equal(v.sortLabel, 'Biggest sharp drop'); assert.equal(v.nActive, '');
+  assert.equal(v.sheetOpen, false); v.openSheet(); await p.flush(); assert.equal(p.st.lastV.sheetOpen, true);
+  assert.match(p.root.innerHTML, /TIER · MEN ONLY/); assert.match(p.root.innerHTML, /PREDICTION MARKETS/);
+  assert.match(p.root.innerHTML, new RegExp('Show ' + p.st.lastV.rows.length + ' selections'));
+  p.st.lastV.sheetGroups.find((g) => g.title === 'MIN DROP').opts[2].onClick(); await p.flush();
+  assert.equal(p.st.S.min, 10); assert.equal(p.st.lastV.nActive, '1');
+  p.st.lastV.sheetGroups.find((g) => g.title === 'SORT').opts[1].onClick(); await p.flush(); assert.equal(p.st.lastV.sortLabel, 'Latest move');
+  p.st.lastV.closeSheet(); await p.flush(); assert.equal(p.st.lastV.sheetOpen, false);
+  p.st.lastV.rows[0].onClick(); await p.flush();
   assert.equal(p.st.lastDr.top, '64px'); assert.equal(p.st.lastDr.rad, '16px 16px 0 0'); assert.equal(p.st.lastDr.maD, 'none');
 });
 

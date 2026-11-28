@@ -19,7 +19,7 @@ const MUTANTS = [
   ['js', 'Biggest soft drop ranks the sharp reading', "if (btype === 'soft') return vOf(c.soft.r);", "if (btype === 'soft') return vOf(c.sharp);"],
   ['js', 'Min drop reads the sharp reading under the soft sort', "    return btype === 'sharp' ? a : btype === 'soft' ? b : Math.max(a, b);", "    return btype === 'sharp' ? a : Math.max(a, b);"],
   ['js', 'Drops in = pts ignored', "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity;", "var x = r.d; return x != null ? x : -Infinity;"],
-  ['js', 'Drops in does not reset the sort', "function () { setS({ unit: u[0], sort: 'drop' }); }", "function () { setS({ unit: u[0] }); }"],
+  ['js', 'Drops in does not reset the sort', "function () { setS({ unit: u[0], sort: 'drop' }); }; };", "function () { setS({ unit: u[0] }); }; };"],
   // Meaningful only (isMean, Bet105 counts: founder 2026-11-28)
   ['js', 'Meaningful only does not filter', "    if (S.mean && !isMean(c)) return false;", ""],
   ['js', 'isMean without the soft-follow condition', "(sh.pts >= 2 && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes)", "(sh.pts >= 2)"],
@@ -45,6 +45,10 @@ const MUTANTS = [
   ['js', 'polling continues off the page', "    if (!st.active) return;\n    st.timer", "    st.timer"],
   ['js', 'a placeholder book on the roster', "['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];", "['Superbet', 'soft'], ['Napoleon Sports BE', 'soft'], ['Unibet', 'soft']];"],
   ['js', 'no phone layout', "  function isMobile() { try { return window.innerWidth <= MOBILE_MAX; } catch (e) { return false; } }", "  function isMobile() { return false; }"],
+  ['js', 'phone card claims "opened"', 'white-space:nowrap;">first recorded <span', 'white-space:nowrap;">opened <span'],
+  ['js', 'phone sheet without prediction markets', "bookGroup('PREDICTION MARKETS', 'pred'), ", ''],
+  ['js', 'phone Filters badge never counts', "nActive: nActive ? String(nActive) : '',", "nActive: '',"],
+  ['js', 'phone sheet never opens', "sheetOpen: !!(mobile && st.sheet),", "sheetOpen: false,"],
   ['css', 'the page drawn on border-box', "[data-page=\"drops\"] .do3-wrap *, .do3-ov, .do3-ov * { box-sizing: content-box; }", ""],
 ];
 let killed = 0; const survived = [];

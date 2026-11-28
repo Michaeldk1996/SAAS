@@ -657,6 +657,115 @@
       </div>
       `:''}
     </div>`; }
+  function dcMob(v, H, E) { return `<div style="padding:16px 14px 20px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div style="display:flex; align-items:center; gap:10px;"><h1 style="margin:0; font-size:23px; font-weight:800; letter-spacing:-0.015em;">${E(v.tabName)}</h1></div>
+        
+        ${v.disconnected?`
+          <span style="font-size:12px; color:var(--do2-grey);">Prices updated <span style="font-family:'IBM Plex Mono',monospace;">${E(v.updAgo)}</span> ago</span>
+        `:''}
+      </div>
+      ${v.disconnected?`
+        <div style="display:flex; flex-direction:column; gap:4px; padding:10px 12px; border-radius:11px; background:var(--do2-m-fill); border:1px solid var(--do2-red-35);">
+          <span style="display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.14em; color:var(--do2-meter);">FEED DISCONNECTED</span><span data-dc-click="${H(v.reconnect)}" style="font-size:12px; font-weight:700; color:var(--do2-blue); cursor:pointer; padding:6px 0;">Reconnect</span></span>
+          <span style="font-size:12px; color:var(--do2-grey);">Showing prices as of <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text);">${E(v.updatedVal)}</span>.</span>
+        </div>
+      `:''}
+      <div style="display:flex; align-items:center; gap:9px; height:44px; padding:0 12px; border-radius:10px; background:var(--do2-inner); border:1px solid var(--do2-hair);" data-search="1">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke-width="1.7" style="stroke:var(--do2-grey)"></circle><path d="M13.2 13.2 17 17" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
+        <input value="${E(v.q)}" data-dc-change="${H(v.onQ)}" placeholder="Search players" style="flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--do2-text); font-family:'Hanken Grotesk',sans-serif; font-size:14px;">
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span data-dc-click="${H(v.openSheet)}" style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); font-size:13px; font-weight:700; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>Filters${v.nActive?`<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--do2-blue-ink); background:var(--do2-blue-16); border:1px solid var(--do2-blue-30); border-radius:6px; padding:1px 6px;">${E(v.nActive)}</span>`:''}</span>
+        <span data-dc-click="${H(v.openSheet)}" style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:10px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); font-size:13px; cursor:pointer;"><span style="color:var(--do2-dim); font-weight:600;">Sort</span><span style="font-weight:700;">${E(v.sortLabel)}</span></span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <span data-dc-click="${H(v.tipToggle)}" style="display:flex; align-items:center; gap:8px; min-height:44px; font-size:12.5px; font-weight:600; color:var(--do2-text2); cursor:pointer;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style=" width:16px; height:16px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; letter-spacing:0; color:var(--do2-text2); cursor:help; flex:none; transition:color .14s ease, border-color .14s ease;" class="dxh18">?</span>How to read these figures</span>
+        ${v.tip?`<span style="position:relative; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when Pinnacle has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span></span>`:''}
+      </div>
+      <div class="dohs" style="display:flex; gap:6px; overflow-x:auto; margin:0 -14px; padding:0 14px;">
+        ${(v.mkOpts||[]).map((o)=>`
+          <span data-dc-click="${H(o.onClick)}" style="flex:none; height:34px; display:flex; align-items:center; padding:0 12px; border-radius:9px; font-size:12.5px; cursor:pointer; white-space:nowrap; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};">${E(o.label)}</span>
+        `).join('')}
+      </div>
+
+      ${v.loading?`
+        ${(v.skel||[]).map((s)=>`
+          <div style="display:grid; grid-template-columns:54px minmax(0,1fr) 70px; gap:12px; padding:12px; border-radius:12px; background:var(--do2-m-fill); border:1px solid var(--do2-hair);">
+            <span style="height:30px; border-radius:8px; background:var(--do2-hair);"></span>
+            <span style="display:flex; flex-direction:column; gap:7px;"><span style="height:11px; width:${E(s.w1)}; border-radius:4px; background:var(--do2-edge-7);"></span><span style="height:11px; width:${E(s.w2)}; border-radius:4px; background:var(--do2-edge-7);"></span><span style="height:9px; width:70%; border-radius:4px; background:var(--do2-sk-45);"></span></span>
+            <span style="height:16px; border-radius:4px; background:var(--do2-hair);"></span>
+          </div>
+        `).join('')}
+      `:''}
+      ${v.empty?`
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px; padding:40px 16px; border-radius:12px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); text-align:center;">
+          <span style="font-size:14px; font-weight:700;">No selections match these filters</span>
+          <span style="font-size:12px; color:var(--do2-dim);">${E(v.emptyDetail)}</span>
+          <span data-dc-click="${H(v.resetFilters)}" style="font-size:12.5px; font-weight:700; color:var(--do2-blue); padding:8px;">Reset filters</span>
+        </div>
+      `:''}
+      ${v.hasRows?`
+        ${(v.rows||[]).map((r)=>`
+          <div data-dc-click="${H(r.onClick)}" style="display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:12px; background:var(--do2-card); border:1px solid var(--do2-hair); cursor:pointer;">
+            <div style="min-width:0; display:flex; align-items:center; gap:12px;">
+              <span style="width:36px; height:36px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-10); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span>
+              <div style="min-width:0; display:flex; flex-direction:column; gap:4px;">
+                <span style="display:flex; align-items:center; gap:4px 8px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; display:flex; align-items:center; gap:6px; max-width:100%; box-sizing:border-box; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span>
+                <span style="font-size:11.5px; color:var(--do2-grey); line-height:1.45;">${E(r.mk)} · vs ${E(r.oName)}${E(r.evSep)} · <span style="white-space:nowrap;">first recorded <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text2);">${E(r.openAt)}</span></span></span>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start;">
+              <span style="display:flex; gap:11px; min-width:0;">
+                <span style="position:relative; width:4px; align-self:stretch; border-radius:2px; background:var(--do2-meter-trk-14); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.dropW)}; background:var(--do2-meter); border-radius:2px;"></span></span>
+                <span style="min-width:0; display:flex; flex-direction:column; gap:6px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(r.shLbl)}</span>
+                  <span style="display:flex; align-items:baseline; gap:2px 8px; flex-wrap:wrap;"><span style="font-family:'IBM Plex Mono',monospace; font-size:${E(r.sh.fsM)}; font-weight:700; letter-spacing:-0.02em; line-height:1; color:${E(r.sh.c)};">${E(r.sh.big)}<span style="font-size:11px; letter-spacing:0;">${E(r.sh.pct)}</span></span><span style="font-size:11.5px; color:var(--do2-grey);">${E(r.sh.impl)}</span></span>
+                  ${r.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:12.5px; color:var(--do2-grey); display:${E(r.sh.leadD)};">${E(r.sh.lead)}</span><span style="font-size:12.5px; color:var(--do2-grey); text-decoration:${E(r.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(r.sh.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:14px; font-weight:700; color:var(--do2-text);">${E(r.sh.now)}</span></span>`:''}
+                  ${r.sh.noP?`<span style="font-size:12px; color:var(--do2-grey); line-height:1.35;">${E(r.sh.note)}</span>`:''}
+                </span>
+              </span>
+              <span style="min-width:0; display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">Soft books</span>
+                <span style="display:flex; align-items:baseline; gap:2px 8px; flex-wrap:wrap;"><span style="font-family:'IBM Plex Mono',monospace; font-size:${E(r.so.fs)}; font-weight:700; letter-spacing:-0.02em; line-height:1; color:${E(r.so.c)};">${E(r.so.big)}<span style="font-size:11px; letter-spacing:0;">${E(r.so.pct)}</span></span><span style="font-size:11.5px; color:var(--do2-grey);">${E(r.so.impl)}</span></span>
+                  ${r.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:11.5px; color:var(--do2-grey); display:${E(r.so.leadD)};">${E(r.so.lead)}</span><span style="font-size:11.5px; color:var(--do2-grey); text-decoration:${E(r.so.deco)}; text-decoration-color:var(--do2-strike);">${E(r.so.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:11.5px; font-weight:700; color:var(--do2-text2);">${E(r.so.now)}</span></span>`:''}
+                  ${r.so.noP?`<span style="font-size:12px; color:var(--do2-grey); line-height:1.35;">${E(r.so.note)}</span>`:''}
+              </span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--do2-edge-7);">
+              <span style="display:flex; align-items:baseline; gap:7px; font-size:12px; color:var(--do2-grey);">${E(r.bestLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:var(--do2-text);">${E(r.bestPrice)}</span><span>· ${E(r.bestBook)}</span></span>
+              <span style="font-size:11.5px; color:var(--do2-grey);">${E(r.start)} · ${E(r.moved)}</span>
+            </div>
+            <span data-dotime style="display:flex; align-items:baseline; gap:3px 14px; flex-wrap:wrap; font-size:12px; color:var(--do2-grey); line-height:1.35;"><span title="${E(r.pinTitle)}" style="display:flex; align-items:baseline; gap:6px; white-space:nowrap;"><span style="font-weight:600;">Sharp</span>${r.pinHas?`<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-text2);">${E(r.pinAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinAmt)}</span>`:''}${r.pinNo?`<span>${E(r.pinNote)}</span>`:''}</span><span title="${E(r.softTitle)}" style="display:flex; align-items:baseline; gap:6px; white-space:nowrap;"><span style="font-weight:600;">Soft</span>${r.softHas?`<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-text2);">${E(r.softAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softAmt)}</span>`:''}${r.softNo?`<span>${E(r.softNote)}</span>`:''}</span></span>
+          </div>
+        `).join('')}
+      `:''}
+    </div>${v.sheetOpen?`
+    <div data-dc-click="${H(v.closeSheet)}" style="position:fixed; inset:0; z-index:40; background:var(--do2-scrim-66);"></div>
+    <div style="position:fixed; left:0; right:0; bottom:0; top:70px; z-index:41; background:var(--do2-m-fill); border-top:1px solid var(--do2-edge-12); border-radius:16px 16px 0 0; display:flex; flex-direction:column;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px;">
+        <span data-dc-click="${H(v.resetFilters)}" style="font-size:13px; font-weight:600; color:var(--do2-blue); padding:8px 0; cursor:pointer;">Reset</span>
+        <span style="font-size:15px; font-weight:800;">Filters</span>
+        <span data-dc-click="${H(v.closeSheet)}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:flex-end; color:var(--do2-grey); font-size:18px; cursor:pointer;">✕</span>
+      </div>
+      <div data-dc-scroll style="flex:1; min-height:0; overflow-y:auto; padding:4px 16px 16px; display:flex; flex-direction:column; gap:16px;">
+        ${(v.sheetGroups||[]).map((g)=>`
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:600; letter-spacing:0.14em; color:var(--do2-dim);">${E(g.title)}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${(g.opts||[]).map((o)=>`
+                <span data-dc-click="${H(o.onClick)}" style="height:38px; display:flex; align-items:center; padding:0 13px; border-radius:9px; font-size:12.5px; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};">${E(o.label)}</span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+        
+      </div>
+      <div style="padding:12px 16px 18px; border-top:1px solid var(--do2-edge-7);">
+        <span data-dc-click="${H(v.closeSheet)}" style="height:46px; display:flex; align-items:center; justify-content:center; border-radius:11px; background:var(--do2-blue-16); border:1px solid var(--do2-blue-35); color:var(--do2-text); font-size:14px; font-weight:700; cursor:pointer;">${E(v.sheetCta)}</span>
+      </div>
+    </div>
+  `:''}`; }
   function dcDrawer(v, H, E) { return `
   <div data-dc-click="${H(v.closeDrawer)}" style="position:fixed; inset:0; z-index:40; background:var(--do2-scrim);"></div>
   <div style="position:fixed; z-index:41; left:${E(v.dr.left)}; right:${E(v.dr.right)}; bottom:${E(v.dr.bottom)}; top:${E(v.dr.top)}; transform:${E(v.dr.tf)}; width:${E(v.dr.w)}; max-width:${E(v.dr.mw)}; max-height:${E(v.dr.mh)}; border-radius:${E(v.dr.rad)}; background:var(--do2-card); border:1px solid var(--do2-edge-8); box-shadow:0 30px 80px var(--do3-shadow-a55); display:flex; flex-direction:column; overflow:hidden;">
@@ -666,8 +775,8 @@
           <span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; line-height:1.2;">${E(v.dr.line)}</span>
           <span style="font-size:12.5px; color:var(--do2-grey); line-height:1.45; text-wrap:pretty;">${E(v.dr.sub)}</span>
         </div>
-        <a role="button" tabindex="0" data-dc-click="${H(v.dr.openMA)}" style="flex:none; height:30px; display:${E(v.dr.maD)}; align-items:center; padding:0 12px; border-radius:8px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); white-space:nowrap;" class="dxh18">Match analysis</a>
-        <span data-dc-click="${H(v.closeDrawer)}" style="flex:none; height:30px; display:flex; align-items:center; width:30px; justify-content:center; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12px; font-weight:600; color:var(--do2-text2); cursor:pointer; transition:background .14s ease, color .14s ease;" title="Close" class="dxh19">✕</span>
+        <a role="button" tabindex="0" data-dc-click="${H(v.dr.openMA)}" style="flex:none; height:30px; display:${E(v.dr.maD)}; align-items:center; padding:0 12px; border-radius:8px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); white-space:nowrap;" class="dxh19">Match analysis</a>
+        <span data-dc-click="${H(v.closeDrawer)}" style="flex:none; height:30px; display:flex; align-items:center; width:30px; justify-content:center; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12px; font-weight:600; color:var(--do2-text2); cursor:pointer; transition:background .14s ease, color .14s ease;" title="Close" class="dxh20">✕</span>
       </div>
     <div data-dc-scroll style="flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain; display:flex; flex-direction:column; gap:18px; padding:${E(v.dr.pad)};">
 
@@ -718,7 +827,7 @@
           <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-size:14px; font-weight:700;">Price history</span><span style="font-size:12.5px; color:var(--do2-grey);">Last 24 hours · move over the chart to read the price at any time</span></span>
           <div style="display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; margin-right:-8px;">
             <div style="position:relative; display:${E(v.dr.predD)};">
-              <span data-dc-click="${H(v.dr.predToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.predBgM)}; border:1px solid ${E(v.dr.predBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh20">
+              <span data-dc-click="${H(v.dr.predToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.predBgM)}; border:1px solid ${E(v.dr.predBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh21">
                 <span style="color:var(--do2-grey); font-weight:600;">Prediction market</span>
                 <span style="font-weight:700; color:var(--do2-text);">${E(v.dr.predVal)}</span>
                 <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
@@ -727,7 +836,7 @@
                 <div data-dc-click="${H(v.dr.predToggle)}" style="position:fixed; inset:0; z-index:50;"></div>
                 <div style="position:absolute; top:calc(100% + 6px); right:0; min-width:200px; z-index:51; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:6px; display:flex; flex-direction:column; box-shadow:0 16px 36px var(--do3-shadow-a50);">
                   ${(v.dr.predOpts||[]).map((o)=>`
-                    <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh21">
+                    <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh22">
                       <span style="flex:1;">${E(o.label)}</span>
                       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-grey);">${E(o.now)}</span>
                     </span>
@@ -736,7 +845,7 @@
               `:''}
             </div>
             <div style="position:relative; display:${E(v.dr.lineD)};">
-              <span data-dc-click="${H(v.dr.pickToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.pickBgM)}; border:1px solid ${E(v.dr.pickBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh22">
+              <span data-dc-click="${H(v.dr.pickToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.pickBgM)}; border:1px solid ${E(v.dr.pickBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh23">
                 <span style="color:var(--do2-grey); font-weight:600;">${E(v.dr.lineLbl)}</span>
                 <span style="font-weight:700; color:var(--do2-text);">${E(v.dr.selName)}</span>
                 <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
@@ -747,7 +856,7 @@
                   ${(v.dr.pickGroups||[]).map((g)=>`
                     <div style="font-size:11.5px; font-weight:600; color:var(--do2-grey); padding:8px 10px 4px;">${E(g.head)}</div>
                     ${(g.opts||[]).map((o)=>`
-                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh23">
+                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh24">
                         <span style="flex:1;">${E(o.label)}</span>
                         <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-grey);">${E(o.now)}</span>
                       </span>
@@ -760,7 +869,7 @@
         </div>
         <div data-dolegend style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           ${(v.dr.ch.legend||[]).map((l)=>`
-            <span data-dc-click="${H(l.onClick)}" title="${E(l.tip)}" style="display:flex; align-items:center; gap:7px; height:28px; box-sizing:border-box; padding:0 10px; border-radius:8px; cursor:pointer; white-space:nowrap; font-size:12.5px; background:${E(l.bg)}; border:1px solid ${E(l.bd)}; opacity:${E(l.op)}; transition:background .14s ease, opacity .14s ease, border-color .14s ease;" class="dxh24"><span style="width:8px; height:8px; border-radius:50%; background:${E(l.c)}; flex:none;"></span><span style="font-weight:700; color:var(--do2-text);">${E(l.name)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--do2-text);">${E(l.n)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:600; color:${E(l.dc)};">${E(l.d)}</span></span>
+            <span data-dc-click="${H(l.onClick)}" title="${E(l.tip)}" style="display:flex; align-items:center; gap:7px; height:28px; box-sizing:border-box; padding:0 10px; border-radius:8px; cursor:pointer; white-space:nowrap; font-size:12.5px; background:${E(l.bg)}; border:1px solid ${E(l.bd)}; opacity:${E(l.op)}; transition:background .14s ease, opacity .14s ease, border-color .14s ease;" class="dxh25"><span style="width:8px; height:8px; border-radius:50%; background:${E(l.c)}; flex:none;"></span><span style="font-weight:700; color:var(--do2-text);">${E(l.name)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--do2-text);">${E(l.n)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:600; color:${E(l.dc)};">${E(l.d)}</span></span>
           `).join('')}
         </div>
         <div style="display:flex; flex-direction:column;">
@@ -824,7 +933,7 @@
               </div>
               <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh25">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
@@ -844,7 +953,7 @@
               </div>
               <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh27">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
@@ -861,7 +970,7 @@
     </div>
   </div>
 `; }
-  var DC_HOVER_CSS = ".dxh1:hover{border-color:var(--do2-edge-14) !important}\n.dxh2:hover{background:var(--do2-hover) !important}\n.dxh3:hover{color:var(--do2-text) !important}\n.dxh4:hover{background:var(--do2-hover) !important}\n.dxh5:hover{background:var(--do2-hover) !important}\n.dxh6:hover{color:var(--do2-text) !important}\n.dxh7:hover{color:var(--do2-text) !important}\n.dxh8:hover{color:var(--do2-text) !important}\n.dxh9:hover{color:var(--do2-text) !important}\n.dxh10:hover{color:var(--do2-text) !important}\n.dxh11:hover{background:var(--do2-hover) !important}\n.dxh12:hover{color:var(--do2-text) !important}\n.dxh13:hover{color:var(--do2-text) !important}\n.dxh14:hover{color:var(--do2-text) !important}\n.dxh15:hover{color:var(--do2-text) !important}\n.dxh16:hover{background:var(--do2-hover) !important}\n.dxh17:hover{border-color:var(--do3-edge-16) !important}\n.dxh18:hover{background:var(--do2-hover) !important}\n.dxh19:hover{background:var(--do2-hover) !important;color:var(--do3-white) !important}\n.dxh20:hover{background:var(--do2-lift) !important}\n.dxh21:hover{background:var(--do2-hover) !important}\n.dxh22:hover{background:var(--do2-lift) !important}\n.dxh23:hover{background:var(--do2-hover) !important}\n.dxh24:hover{background:var(--do2-hover) !important}\n.dxh25:hover{background:{{ k.rowHov }} !important}\n.dxh26:hover{background:{{ k.rowHov }} !important}";
+  var DC_HOVER_CSS = ".dxh1:hover{border-color:var(--do2-edge-14) !important}\n.dxh2:hover{background:var(--do2-hover) !important}\n.dxh3:hover{color:var(--do2-text) !important}\n.dxh4:hover{background:var(--do2-hover) !important}\n.dxh5:hover{background:var(--do2-hover) !important}\n.dxh6:hover{color:var(--do2-text) !important}\n.dxh7:hover{color:var(--do2-text) !important}\n.dxh8:hover{color:var(--do2-text) !important}\n.dxh9:hover{color:var(--do2-text) !important}\n.dxh10:hover{color:var(--do2-text) !important}\n.dxh11:hover{background:var(--do2-hover) !important}\n.dxh12:hover{color:var(--do2-text) !important}\n.dxh13:hover{color:var(--do2-text) !important}\n.dxh14:hover{color:var(--do2-text) !important}\n.dxh15:hover{color:var(--do2-text) !important}\n.dxh16:hover{background:var(--do2-hover) !important}\n.dxh17:hover{border-color:var(--do3-edge-16) !important}\n.dxh18:hover{color:var(--do2-text) !important;border-color:var(--do2-edge-40) !important}\n.dxh19:hover{background:var(--do2-hover) !important}\n.dxh20:hover{background:var(--do2-hover) !important;color:var(--do3-white) !important}\n.dxh21:hover{background:var(--do2-lift) !important}\n.dxh22:hover{background:var(--do2-hover) !important}\n.dxh23:hover{background:var(--do2-lift) !important}\n.dxh24:hover{background:var(--do2-hover) !important}\n.dxh25:hover{background:var(--do2-hover) !important}\n.dxh26:hover{background:{{ k.rowHov }} !important}\n.dxh27:hover{background:{{ k.rowHov }} !important}";
   // ─── generated by tools/drops-dc/compile.mjs --archive from the locked archive template — do not edit by hand ───
   function dcArchive(v, H, E) { return `<div style="max-width:1200px; margin:0 auto; padding:24px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;">
 
@@ -961,6 +1070,7 @@
       big: r.kind === 'drop' ? r.d.toFixed(1) : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) : r.kind === 'flat' ? 'No move' : '—', pct: moved ? '%' : '',
       c: r.kind === 'drop' ? dropC : r.kind === 'flat' ? T.text2 : T.grey,
       fs: (r.kind === 'flat' ? Math.round(big * 0.72) : big) + 'px',
+      fsM: (r.kind === 'flat' ? 15 : 21) + 'px',
       impl: moved ? sg1(r.pts) + ' pts implied' : '', implShort: moved ? r.io.toFixed(1) + '% → ' + r.inn.toFixed(1) + '%' : '',
       shift: moved ? sg1(r.pts) + ' pts' : '', hasImpl: moved,
       note: r.kind === 'one' ? oneTxt : r.kind === 'none' ? noneTxt : '' };
@@ -1009,6 +1119,7 @@
     var o = {
       pinOpenPx: c.sharp.o != null ? f2(c.sharp.o) : c.sharp.n != null ? f2(c.sharp.n) : '',
       softOpenPx: c.soft.r.o != null ? f2(c.soft.r.o) : c.soft.r.n != null ? f2(c.soft.r.n) : '',
+      openAt: (function () { var ts = Object.keys(bk).map(function (b) { return bk[b].firstT; }).filter(isFinite); return ts.length ? stamp(Math.min.apply(null, ts), now) : '—'; })(),
       pinOpenAt: sk ? stamp(bk[sk].firstT, now) : '—', softOpenAt: softOpenT != null ? stamp(softOpenT, now) : '—',
       pinC: mean ? T.blueInk : T.grey,
       hasChip: mean, chipLbl: strong ? 'Strong sharp move' : 'Sharp move',
@@ -1202,7 +1313,12 @@
     return dr;
   }
 
-  // the page values (the file's renderVals, desktop)
+  // "12 min" / "2 h": the age of the endpoint's last read (the phone's "Prices updated … ago")
+  function updAgo(iso, now) {
+    var t = Date.parse(iso || ''); if (!isFinite(t) || now == null) return '—';
+    var m = Math.max(0, Math.round((now - t) / 60e3)); return m < 60 ? m + ' min' : Math.round(m / 60) + ' h';
+  }
+  // the page values (the file's renderVals, desktop and phone)
   function pageVals(st, now, fs, set, mobile) {
     var S = st.S, vw = window.innerWidth || 1440;
     var v = view(st.sels, S, now), list = st.everLoaded ? v.list : [];
@@ -1211,6 +1327,9 @@
     var togl = function (arr, x) { var i = arr.indexOf(x); if (i >= 0) return arr.length === 1 ? arr : arr.filter(function (y) { return y !== x; }); return arr.concat([x]); };
     var setS = function (o) { var n = {}; Object.keys(S).forEach(function (k) { n[k] = S[k]; }); Object.keys(o).forEach(function (k) { n[k] = o[k]; }); set({ S: n }); };
     var U = S.unit === 'pts' ? 'pts' : 'pct';
+    var chip = function (label, on, onClick) { return { label: label, on: on, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : T.track, bd: on ? T.e14 : T.e10 }; };
+    var UNITS = [['pct', 'Drop %'], ['pts', 'Pts implied']], unitSet = function (u) { return function () { setS({ unit: u[0], sort: 'drop' }); }; };
+    var bookGroup = function (title, cls) { return { title: title, opts: BOOKS3.filter(function (b) { return b[1] === cls; }).map(function (b) { return chip(b[0], S.books.indexOf(b[0]) >= 0, function () { setS({ books: togl(S.books, b[0]) }); }); }) }; };
     var ranked = list.map(function (s) { var c = calc(s.bk); return S.btype === 'soft' ? c.soft.r : c.sharp; }).filter(function (r) { return r.kind === 'drop'; });
     var rows = list.map(function (s) { return rowVals3(s, now, set); });
     var allBooks = S.books.length === BOOK_NAMES3().length;
@@ -1253,11 +1372,27 @@
         seg('Biggest soft drop', S.sort === 'drop' && S.btype === 'soft', function () { setS({ sort: 'drop', btype: 'soft' }); }),
         seg('Latest move', S.sort === 'recent', function () { setS({ sort: 'recent' }); }),
         seg('Starting soonest', S.sort === 'soon', function () { setS({ sort: 'soon' }); })],
-      unitOpts: [['pct', 'Drop %'], ['pts', 'Pts implied']].map(function (u) { return seg(u[1], U === u[0], function () { setS({ unit: u[0], sort: 'drop' }); }); }),
+      unitOpts: UNITS.map(function (u) { return seg(u[1], U === u[0], unitSet(u)); }),
       tip: !!st.tip, tipOn: function () { set({ tip: true }); }, tipOff: function () { set({ tip: false }); }, tipToggle: function () { set({ tip: !st.tip }); },
       loading: loading, empty: st.everLoaded && rows.length === 0, hasRows: rows.length > 0, rows: rows,
       skel: [['62%', '44%'], ['54%', '38%'], ['70%', '48%'], ['58%', '40%'], ['66%', '46%'], ['50%', '36%'], ['60%', '42%']].map(function (w) { return { w1: w[0], w2: w[1] }; }),
       emptyDetail: 'Minimum drop ' + minL + ' · ' + winL,
+      // the phone layout (the file's isMob block): market chips, the Filters sheet, "Prices updated … ago"
+      mkOpts: Object.keys(MK).map(function (k) { return chip((MK[k]), (S.mkTab || 'all') === 'all' || S.mkTab === k, function () { setS({ mkTab: 'all' }); }); }),
+      nActive: nActive ? String(nActive) : '', sortLabel: S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop',
+      updAgo: updAgo(st.status && st.status.generatedAt, now),
+      sheetOpen: !!(mobile && st.sheet), openSheet: function () { set({ sheet: true }); }, closeSheet: function () { set({ sheet: false }); },
+      sheetGroups: [
+        { title: 'TIER · MEN ONLY', opts: TIERS.map(function (t) { return chip(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t) }); }); }) },
+        { title: 'BOOK TYPE', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (b) { return chip(b[1], S.btype === b[0], function () { setS({ btype: b[0] }); }); }) },
+        { title: 'MOVEMENT', opts: MVL.map(function (m) { return chip(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }).concat([chip('Meaningful only', !!S.mean, function () { setS({ mean: !S.mean }); })]) },
+        bookGroup('BOOKMAKER · SHARP', 'sharp'), bookGroup('PREDICTION MARKETS', 'pred'), bookGroup('BOOKMAKER · SOFT', 'soft'),
+        { title: 'WINDOW', opts: WINDOWS.map(function (w) { return chip(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }) },
+        { title: 'MIN DROP', opts: MIN.map(function (m) { return chip(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }) },
+        { title: 'SORT', opts: [['drop', S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'], ['recent', 'Latest move'], ['soon', 'Starting soonest']].map(function (o) { return chip(o[1], S.sort === o[0], function () { setS({ sort: o[0] }); }); }) },
+        { title: 'DROPS IN', opts: UNITS.map(function (u) { return chip(u[1], U === u[0], unitSet(u)); }) },
+      ],
+      sheetCta: 'Show ' + rows.length + ' ' + (rows.length === 1 ? 'selection' : 'selections'),
     };
   }
 
@@ -1572,86 +1707,9 @@
   }
 
   // ─── components (one each: switch track, meter, price box, box shell) ───────
-  var SEARCH = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="var(--do2-grey)" stroke-width="1.7"></circle><path d="M13.2 13.2 17 17" stroke="var(--do2-grey)" stroke-width="1.7" stroke-linecap="round"></path></svg>';
-  function initials(name) {
-    if (typeof fhIni === 'function') return fhIni(name);   // eslint-disable-line no-undef
-    var w = String(name || '').replace(/\./g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (!w.length) return '?';
-    return w.length === 1 ? w[0].slice(0, 2).toUpperCase() : (w[0][0] + w[w.length - 1][0]).toUpperCase();
-  }
-  function avatar(s) {
-    var nm = s.dSide || s.side;
-    var ph = (s.photoKey && typeof playerPhotoImg === 'function') ? playerPhotoImg(s.photoKey, nm) : '';   // eslint-disable-line no-undef
-    return '<span class="do2-av" aria-hidden="true">' + esc(initials(nm)) + ph + '</span>';
-  }
-
-  // ─── page ───────────────────────────────────────────────────────────────────
-  var TIP = '<span class="do2-tip" role="tooltip">' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Drop %</span><span class="do2-tip-t">How far the price has fallen since we first recorded it. <span class="do2-tip-m">2.12 → 1.46</span> is a <span class="do2-tip-m">31.1%</span> drop.</span></span>' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Pts implied</span><span class="do2-tip-t">A price implies a chance of winning: 1 divided by the price. <span class="do2-tip-m">2.12</span> is <span class="do2-tip-m">47.2%</span>, <span class="do2-tip-m">1.46</span> is <span class="do2-tip-m">68.5%</span>, so the market now gives this player <span class="do2-tip-m">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span>' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Why both</span><span class="do2-tip-t">The same drop can mean very different things. <span class="do2-tip-m">5.30 → 3.65</span> is also a <span class="do2-tip-m">31.1%</span> drop, but only <span class="do2-tip-m">+8.5 pts</span>.</span></span>' +
-    // the handoff's copy word for word (the "moves first" claim confirmed by the founder, 2026-11-23)
-    '<span class="do2-tip-b"><span class="do2-tip-h">Sharp and soft</span><span class="do2-tip-t">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span></span>';
-  // ─── phone (under 820px): the export's isMob block (README "Mobile"; the top-bar Refresh / Alerts, the alerts sheet,
-  // the demo chip beside the title, the placeholder footnote and the LIVE status line are not built) ───────────────────────────
+  // ─── phone (under 820px): the design's isMob block, compiled (dcMob) like the desktop page
   var MOBILE_MAX = 819;
   function isMobile() { try { return window.innerWidth <= MOBILE_MAX; } catch (e) { return false; } }
-  function nActive(S) { return [S.tiers.length !== 3, S.books.length !== BOOK_NAMES3().length, S.win !== 'open', S.min > 0, S.mv !== 'all'].filter(Boolean).length; }
-  function sortLabel(S) { return S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'; }
-  function mChip(label, on, act, val) {
-    return '<span class="do2-mchip' + (on ? ' on' : '') + '" role="button" tabindex="0" data-act="' + act + '" data-v="' + esc(val) + '">' + esc(label) + '</span>';
-  }
-  function mCardHtml(s, now) {
-    var c = calc(s.bk), sh = sharpCell(c, 21), so = softCell(c, 15), mv = movedAtOf(s), t = startMs(s);
-    sh.fs = c.sharp.kind === 'flat' ? '15px' : '21px';   // the export's fsM
-    var sub = ['Match winner', 'vs ' + (s.dOpp || s.opp), s.event].filter(Boolean).join(' · ');
-    var px = function (x, cls) { return x.hasP ? '<span class="do2-m-px ' + cls + '">' + (x.lead ? '<span class="do2-lead">' + esc(x.lead) + '</span>' : '') +
-      '<span class="do2-open' + (x.strike ? ' strike' : '') + '">' + esc(x.open) + '</span><span class="do2-arr">→</span><span class="do2-now">' + esc(x.now) + '</span></span>' : '<span class="do2-m-note">' + esc(x.note) + '</span>'; };
-    return '<div class="do2-mcard" role="button" tabindex="0" data-act="row" data-v="' + esc(s.id) + '">' +
-      '<div class="do2-m-who">' + avatar(s) + '<div class="do2-c-in"><span class="do2-m-sel">' + esc((s.dSide || s.side) + ' to win') + '</span><span class="do2-m-sub">' + esc(sub) + '</span></div></div>' +
-      '<div class="do2-m-grid"><span class="do2-m-sharp"><span class="do2-m-meter"><span style="height:' + meterH(c.sharp) + '"></span></span><span class="do2-m-col">' +
-      '<span class="do2-m-lbl">' + (c.sharp.src === 'Bet105' ? 'Sharp · Bet105 (no margin)' : 'Sharp · Pinnacle') + '</span>' +
-      '<span class="do2-m-fig"><span class="do2-sh-fig ' + sh.tone + '" style="font-size:' + sh.fs + '">' + esc(sh.big) + '<span class="do2-m-pct">' + sh.pct + '</span></span><span class="do2-m-impl">' + esc(sh.impl) + '</span></span>' + px(sh, 'sh') + '</span></span>' +
-      '<span class="do2-m-col"><span class="do2-m-lbl">Soft books</span>' +
-      '<span class="do2-m-fig"><span class="do2-so-fig ' + so.tone + '" style="font-size:' + so.fs + '">' + esc(so.big) + '<span class="do2-m-pct">' + so.pct + '</span></span><span class="do2-m-impl">' + esc(so.impl) + '</span></span>' + px(so, 'so') +
-      (c.soft.two > 0 ? '<span class="do2-m-count">' + esc(softCount(c)) + '</span>' : '') + '</span></div>' +
-      '<div class="do2-m-foot"><span class="do2-m-best">' + (c.best && c.best.n > 1 ? 'Best now' : 'Now') + '<span class="do2-m-bestp">' + (c.best ? f2(c.best.price) : '—') + '</span><span>· ' + esc(c.best ? c.best.book : '—') + '</span></span>' +
-      '<span class="do2-m-when">' + esc(startLbl(t, now) + ' · ' + (mv.moved ? 'moved ' : 'first recorded ') + agoShort(now - mv.t)) + '</span></div></div>';
-  }
-  function sheetHtml(v) {
-    var S = st.S;
-    var g = function (title, chips) { return '<div class="do2-sg"><span class="do2-sg-t">' + title + '</span><div class="do2-sg-c">' + chips + '</div></div>'; };
-    return '<div class="do2-sheet-scrim" data-act="sheetclose"></div><div class="do2-sheet" role="dialog" aria-modal="true" aria-label="Filters">' +
-      '<div class="do2-sheet-h"><span class="do2-sheet-reset" role="button" tabindex="0" data-act="reset">Reset</span><span class="do2-sheet-t">Filters</span>' +
-      '<span class="do2-sheet-x" role="button" tabindex="0" data-act="sheetclose" aria-label="Close">✕</span></div><div class="do2-sheet-b">' +
-      g('TIER · MEN ONLY', TIERS.map(function (t) { return mChip(t, S.tiers.indexOf(t) >= 0, 'tier', t); }).join('')) +
-      g('BOOK TYPE', [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (b) { return mChip(b[1], S.btype === b[0], 'btype', b[0]); }).join('')) +
-      g('MOVEMENT', MVL.map(function (m) { return mChip(m[1], S.mv === m[0], 'mv', m[0]); }).join('')) +
-      g('BOOKMAKER · SHARP', BOOKS.filter(function (b) { return b[1] === 'sharp'; }).map(function (b) { return mChip(b[0], S.books.indexOf(b[0]) >= 0, 'book', b[0]); }).join('')) +
-      g('BOOKMAKER · SOFT', BOOKS.filter(function (b) { return b[1] === 'soft'; }).map(function (b) { return mChip(b[0], S.books.indexOf(b[0]) >= 0, 'book', b[0]); }).join('')) +
-      g('WINDOW', WINDOWS.map(function (w) { return mChip(w[1], S.win === w[0], 'win', w[0]); }).join('')) +
-      g('MIN DROP', MIN.map(function (m) { return mChip(m[1], S.min === m[0], 'min', m[0]); }).join('')) +
-      g('SORT', [['drop', S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'], ['recent', 'Latest move'], ['soon', 'Starting soonest']].map(function (o) { return mChip(o[1], S.sort === o[0], 'msort', o[0]); }).join('')) +
-      '</div><div class="do2-sheet-f"><span class="do2-sheet-cta" role="button" tabindex="0" data-act="sheetclose">Show ' + v.list.length + ' ' + (v.list.length === 1 ? 'selection' : 'selections') + '</span></div></div>';
-  }
-  function mobileHtml(v, fs) {
-    var S = st.S, n = nActive(S), loading = st.refreshing || (!st.everLoaded && st.reachable), now = dataNow(), body;
-    if (loading) body = [['62%', '44%'], ['54%', '38%'], ['70%', '48%'], ['58%', '40%'], ['66%', '46%'], ['50%', '36%']].map(function (w) {
-      return '<div class="do2-mskel"><span class="do2-mskel-a"></span><span class="do2-mskel-t"><span style="width:' + w[0] + '"></span><span style="width:' + w[1] + '"></span><span class="l3"></span></span><span class="do2-mskel-c"></span></div>'; }).join('');
-    else if (!st.everLoaded) body = '';
-    else if (!v.list.length) body = '<div class="do2-mempty"><span class="do2-mempty-h">No selections match these filters</span><span class="do2-mempty-d">Minimum drop ' +
-      esc(MIN.filter(function (m) { return m[0] === S.min; })[0][1]) + ' · ' + esc(WIN_TXT[S.win]) + '</span><span class="do2-mempty-r" role="button" tabindex="0" data-act="reset">Reset filters</span></div>';
-    else body = v.list.map(function (s) { return mCardHtml(s, now); }).join('');
-    return '<div class="do2-mwrapper"><div class="do2-mtitle"><h1>Dropping Odds</h1></div>' +
-      (fs === 'disconnected' && (st.everLoaded || !st.reachable) ? '<div class="do2-mdisc"><span class="do2-mdisc-h"><span class="do2-mdisc-k">FEED DISCONNECTED</span><span class="do2-mdisc-r" role="button" tabindex="0" data-act="reconnect">Reconnect</span></span>' +
-        '<span class="do2-mdisc-t">Showing prices as of <span class="do2-mono do2-banner-v">' + esc(st.status && st.status.generatedAt ? clock(st.status.generatedAt) : '—') + '</span>.</span></div>' : '') +
-      '<label class="do2-msearch">' + SEARCH.replace('width="15" height="15"', 'width="14" height="14"') + '<input data-act="q" placeholder="Search players" value="' + esc(S.q) + '" autocomplete="off"></label>' +
-      '<div class="do2-mbtns"><span class="do2-mbtn2" role="button" tabindex="0" data-act="sheet"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke="var(--do2-grey)" stroke-width="1.7" stroke-linecap="round"></path></svg>Filters' +
-      (n ? '<span class="do2-mbadge">' + n + '</span>' : '') + '</span><span class="do2-mbtn2 sort" role="button" tabindex="0" data-act="sheet"><span class="do2-msort-l">Sort</span><span class="do2-msort-v">' + esc(sortLabel(S)) + '</span></span></div>' +
-      '<div class="do2-mhow"><span class="do2-mhow-l" role="button" tabindex="0" data-act="tip"><span class="do2-q' + (st.tip ? ' open' : '') + '">?</span>How to read these figures</span>' + (st.tip ? TIP.replace('class="do2-tip"', 'class="do2-tip do2-tip-m"') : '') + '</div>' +
-      '<div class="do2-mchips">' + Object.keys(MK).map(function (k) { return mChip(MK[k], S.mkTab === 'all' || S.mkTab === k, 'mk', k); }).join('') + '</div>' +
-      '<div class="do2-mlist' + (fs === 'disconnected' ? ' stale' : '') + '">' + body + '</div>' + (st.sheet ? sheetHtml(v) : '') + '</div>';
-  }
 
   function render() {
     var el = root();
@@ -1660,10 +1718,11 @@
     var now = dataNow(), fs = feedState(ageS(), st.reachable);
     st.mobile = isMobile();
     if (st.mobile) {
-      var ae = document.activeElement, focusQ = ae && ae.getAttribute && ae.getAttribute('data-act') === 'q', caret = focusQ ? ae.selectionStart : null;
-      el.innerHTML = '<div class="do2-wrap do2-m">' + mobileHtml(view(st.sels, st.S, now), fs) + '</div>';
-      REG.page = null;
-      if (focusQ) { var q = el.querySelector('[data-act="q"]'); q.focus(); try { q.setSelectionRange(caret, caret); } catch (e) {} }
+      hoverCss();
+      var HM = registry(), vm = pageVals(st, now, fs, set, true);
+      st.lastV = vm;
+      paint(el, '<div class="do3-wrap">' + dcMob(vm, HM, E) + '</div>', 'page');
+      REG.page = HM;
     } else {
       hoverCss();
       if (st.archive) {   // Biggest moves of the past days: the archive page in the same root (its box drawn with it)
@@ -1759,7 +1818,7 @@
     var el = root();
     if (!el) return;
     el.addEventListener('click', onClick);
-    wire(el, 'page');   // the design views' handlers (desktop); the phone layout keeps its data-act buttons
+    wire(el, 'page');   // the design views' handlers (desktop and phone)
     el.addEventListener('input', onInput);
     window.addEventListener('resize', function () { if (st.active && isMobile() !== st.mobile) render(); });   // the 820px switch
     document.addEventListener('keydown', onKey);   // Enter / Space on the page's buttons; Escape is esc-nav.js's alone
