@@ -2119,11 +2119,22 @@
     "venue": null,
     "courtSpeed": null,
     "weather": null,
-    "live": false,
-    "liveStatus": null,
-    "liveScore": null,
-    "liveGameScore": null,
-    "liveServer": null,
+    "live": true,
+    "liveStatus": "Set 2",
+    "liveScore": [
+      {
+        "set": 1,
+        "p1": 2,
+        "p2": 6
+      },
+      {
+        "set": 2,
+        "p1": 0,
+        "p2": 3
+      }
+    ],
+    "liveGameScore": "30 - 40",
+    "liveServer": "p1",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/8174_a-fery.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/2382_c-alcaraz.jpg",
     "tournamentKey": "3120",
@@ -2667,27 +2678,7 @@
         "seenAt": "2026-11-28T14:15:31.952Z",
         "since": "2026-11-28T14:15:31.952Z"
       }
-    },
-    "retired": false,
-    "walkover": false,
-    "finalScore": {
-      "display": "2-6, 1-6",
-      "sets": [
-        {
-          "p1": 2,
-          "p2": 6
-        },
-        {
-          "p1": 1,
-          "p2": 6
-        }
-      ],
-      "p1Sets": 0,
-      "p2Sets": 2,
-      "winner": "p2"
-    },
-    "interrupted": false,
-    "partialScore": null
+    }
   },
   {
     "id": "past-12182773",
@@ -4450,7 +4441,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "6-0, 7-6(5)",
+      "display": "6-0, 7-6",
       "sets": [
         {
           "p1": 6,
@@ -7763,7 +7754,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "6-3, 6-7(3), 6-7(5)",
+      "display": "6-3, 6-7, 6-7",
       "sets": [
         {
           "p1": 6,
