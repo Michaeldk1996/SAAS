@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-28T22:55:39.786Z",
- "asOf": "2026-11-28",
+ "generatedAt": "2026-11-29T14:31:18.905Z",
+ "asOf": "2026-11-29",
  "sources": {
   "fixtures": "api-tennis get_fixtures (event_type_key 265), per prior edition",
   "playerIndex": {
@@ -2053,7 +2053,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 2,
@@ -2078,7 +2079,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 3,
@@ -2101,7 +2103,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 4,
@@ -2126,7 +2129,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 5,
@@ -2151,7 +2155,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 6,
@@ -2174,7 +2179,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 7,
@@ -2199,7 +2205,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": "Q"
+     "drawEntry": "Q",
+     "statusFrozen": true
     },
     {
      "order": 8,
@@ -2224,7 +2231,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": "WC"
+     "drawEntry": "WC",
+     "statusFrozen": true
     },
     {
      "order": 9,
@@ -2247,7 +2255,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 10,
@@ -2272,7 +2281,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 11,
@@ -2295,7 +2305,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 12,
@@ -2318,7 +2329,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 13,
@@ -2343,7 +2355,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "qualifying",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     },
     {
      "order": 14,
@@ -2366,7 +2379,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 15,
@@ -2389,7 +2403,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 16,
@@ -2414,7 +2429,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "main",
-     "drawEntry": "WC"
+     "drawEntry": "WC",
+     "statusFrozen": true
     },
     {
      "order": 17,
@@ -2439,7 +2455,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 18,
@@ -2464,7 +2481,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 19,
@@ -2489,7 +2507,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 20,
@@ -2514,7 +2533,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 21,
@@ -2537,7 +2557,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 22,
@@ -2560,7 +2581,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 23,
@@ -2583,7 +2605,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "order": 24,
@@ -2608,7 +2631,8 @@
      "statusBasis": "draw-sheet",
      "statusInferred": false,
      "drawSection": "qualifying",
-     "drawEntry": null
+     "drawEntry": null,
+     "statusFrozen": true
     }
    ],
    "zeroRows": [
@@ -2632,7 +2656,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "401",
@@ -2654,7 +2679,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "412",
@@ -2676,7 +2702,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "359",
@@ -2698,7 +2725,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "1926",
@@ -2720,7 +2748,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "374",
@@ -2742,7 +2771,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "55163",
@@ -2764,7 +2794,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "1976",
@@ -2786,7 +2817,8 @@
      "flags": [],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "9514",
@@ -2810,7 +2842,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "10869",
@@ -2834,7 +2867,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "37897",
@@ -2858,7 +2892,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "1742",
@@ -2882,7 +2917,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "1899",
@@ -2906,7 +2942,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "19893",
@@ -2930,7 +2967,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "59291",
@@ -2954,7 +2992,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     },
     {
      "playerKey": "1187",
@@ -2978,7 +3017,8 @@
      ],
      "status": "Not entered",
      "statusBasis": "not-in-draw",
-     "statusInferred": false
+     "statusInferred": false,
+     "statusFrozen": true
     }
    ],
    "dashRows": [],
@@ -2986,8 +3026,7 @@
     "stockholm"
    ],
    "sources": [
-    "calendar",
-    "draws"
+    "calendar"
    ]
   }
  },
