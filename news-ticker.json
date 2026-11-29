@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-11-29T04:27:33.391Z",
+ "generatedAt": "2026-11-29T12:48:00.336Z",
  "tournaments": [
   {
    "key": "3120",
    "season": "2026",
    "name": "Davis Cup - World Group",
    "file": "news-ticker/3120-2026.json",
-   "items": 57,
+   "items": 58,
    "byType": {
-    "quote": 43,
+    "quote": 44,
     "digest": 14
    },
-   "latestTimestamp": "2026-11-29T03:30:00.000Z",
-   "updatedAt": "2026-11-29T04:27:33.391Z"
+   "latestTimestamp": "2026-11-29T12:00:22.000Z",
+   "updatedAt": "2026-11-29T12:48:00.336Z"
   },
   {
    "key": "tour",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-56d20d7765fe73",
+   "type": "quote",
+   "playerId": "8174",
+   "opponentId": null,
+   "player": "A. Fery",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T12:00:22.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Obviously I had a very tough draw both days. It's the first time I played Carlos. It's a bit of a special occasion. A bit different in Davis Cup, semi-final. Definitely some added pressure because of that. I think also it will allow me in the long-term to grow and hopefully improve long-term.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "LTA",
+   "sourceUrl": "https://www.lta.org.uk/fan-zone/davis-cup/news/five-key-takeaways-from-great-britains-davis-cup-campaign",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing Alcaraz for the first time",
+   "setting": "after his Davis Cup semi-final loss to Alcaraz in Bologna",
+   "sourceHash": "f18b03d5f6e2df96",
+   "publishedAt": "2026-11-29T12:48:00.336Z",
+   "file": "news-ticker/3120-2026.json"
+  },
   {
    "id": "quote-e8e46b25a98a2c",
    "type": "quote",
@@ -1430,50 +1462,6 @@
    "sourceHash": "d568659db0808c04",
    "publishedAt": "2026-11-26T09:44:02.184Z",
    "topic": "On Carlos Alcaraz's unchanged natural personality",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-df5f58cea4026d",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-26T06:31:24.617Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I have to follow the established procedures, because if we push things too hard, we could face more serious problems,",
-   "originalText": "Musím dodržiavať stanovené postupy, pretože ak budeme na veci príliš tlačiť, mohli by sme čeliť vážnejším problémom,",
-   "language": "sk",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Sportnet (SME)",
-   "sourceUrl": "https://sportnet.sme.sk/spravy/tenis-jannik-sinner-operacia-kolena-vynechanie-australian-open-2027/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On recovering from his knee surgery",
-   "settingTried": true,
-   "alsoReportedBy": [
-    {
-     "sourceName": "Sport.sk",
-     "sourceUrl": "https://sport.aktuality.sk/tenis/clanok/jannik-sinner-vynecha-australian-open-operacia-kolena-2026112606430649544",
-     "language": "sk"
-    },
-    {
-     "sourceName": "Sport Aktuality",
-     "sourceUrl": "https://sport.aktuality.sk/tenis/clanok/jannik-sinner-vynecha-australian-open-operacia-kolena-2026112606430649544",
-     "language": "sk"
-    }
-   ],
-   "sourceHash": "d487eb92ef42f13c",
-   "publishedAt": "2026-11-26T07:32:08.136Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
