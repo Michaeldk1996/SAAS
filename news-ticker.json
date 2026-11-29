@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-11-29T19:48:51.517Z",
+ "generatedAt": "2026-11-29T21:58:57.331Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 218,
+   "byType": {
+    "quote": 177,
+    "digest": 41
+   },
+   "latestTimestamp": "2026-11-29T21:30:14.000Z",
+   "updatedAt": "2026-11-29T21:58:57.331Z"
+  },
   {
    "key": "3120",
    "season": "2026",
@@ -13,19 +26,6 @@
    },
    "latestTimestamp": "2026-11-29T12:00:22.000Z",
    "updatedAt": "2026-11-29T14:23:29.012Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 217,
-   "byType": {
-    "digest": 41,
-    "quote": 176
-   },
-   "latestTimestamp": "2026-11-29T00:00:00.000Z",
-   "updatedAt": "2026-11-29T16:23:37.722Z"
   },
   {
    "key": "2794",
@@ -69,6 +69,37 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-62e7aeab34de64",
+   "type": "quote",
+   "playerId": "372",
+   "opponentId": null,
+   "player": "F. Cobolli",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T21:30:14.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I tried to give everything and obviously it went a bit badly for me … I'm facing one of the best players in the world, so he really pushed me to the limit and to win that set you also need a bit of luck. I missed two first serves and at that moment you can't afford it. But I'm really happy with the performance and above all with how I reacted … But, as I said, the level is always rising",
+   "originalText": "Ho provato a dare tutto e ovviamente mi è girata un po’ male … Ho di fronte uno dei migliori giocatori del mondo, quindi mi ha portato veramente al limite e per ottenere quel set serve anche un po’ di fortuna. Io ho sbagliato due prime e in quel momento non te lo puoi permettere . Però sono veramente contento della prestazione e soprattutto di come ho reagito … Però, come ho detto, il livello è sempre in crescendo",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/11/29/coppa-davis-cobolli-sono-in-top-10-ma-mi-sento-lontano-da-dove-vorrei-arrivare/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "1d0bcac7386e9e2a",
+   "publishedAt": "2026-11-29T21:58:57.331Z",
+   "topic": "On losing a tight set to a top player",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-56d20d7765fe73",
    "type": "quote",
@@ -1442,37 +1473,6 @@
    "publishedAt": "2026-11-26T07:32:08.136Z",
    "revisedAt": "2026-11-26T15:44:27.912Z",
    "revision": 2,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-b9b0856511c93f",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-26T14:46:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "When I saw Sinner on Sunday at the Inalpi Arena, I confessed that he really surprised me, because I had no idea how dependent we were on him, … Every week, for decades, I’ve analyzed all the data on our tennis. But his absence has been felt much more than expected; just check the ratings: without him, they’re less than half. … The other Italians are among the best in the world: some like Cobolli because he’s a fighter, aesthetes are in love with [Lorenzo] Musetti, for many Berrettini remains an idol. “But Jannik engages everyone, including those Italians who until three or four years ago knew little about tennis. Is he popular because he wins like Rossi or Tomba? Not only that. “It’s that he’s a popular character: the good red-haired boy from the mountains, a simple and clean family behind him, the sacrifices he’s made, the sportsmanship with which he presents himself. A narrative that clearly captures the attention.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "The Times of India",
-   "sourceUrl": "https://timesofindia.indiatimes.com/sports/tennis/top-stories/can-tennis-hold-its-tv-audience-without-jannik-sinner-a-10-million-italian-viewer-drop-at-this-years-atp-finals-raises-star-power-concerns/articleshow/136192870.cms",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "c70e47ac4cfd35b2",
-   "publishedAt": "2026-11-26T15:44:27.912Z",
-   "topic": "On Sinner's popularity and Italian tennis TV ratings",
    "file": "news-ticker/tour-2026.json"
   }
  ]
