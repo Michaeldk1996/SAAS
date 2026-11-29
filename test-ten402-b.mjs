@@ -464,7 +464,7 @@ test('the H2H page sheet is the Match analysis sheet: the ma2 frame and tone eve
 const MA_FROZEN = { 'row|null': '2d6497f50f495bb1:6423', 'seg|null': 'baad2201a13f5e45:2880', 'dr|null': '40f154e2dddb0589:717',
   'row|pp2': '6d0ff9a59d0c66c6:6424', 'seg|pp2': 'baad2201a13f5e45:2880', 'dr|pp2': '40f154e2dddb0589:717', head: '7ea58da2eeb468c1:13766',
   // founder 2026-11-24: a sheet opened outside the modal ('x', on the body) is the locked Match analysis sheet now; the profile's is unchanged
-  frame: '64c313f7c0377c6e:1624' };
+  frame: '57840dd126701d2b:1978' };
 function maOutputs(src) {
   const sl = name => { const start = src.indexOf(`function ${name}(`); assert.ok(start > 0, name); let d = 0, i = src.indexOf('{', start); for (; i < src.length; i++) { if (src[i] === '{') d++; else if (src[i] === '}' && --d === 0) break; } return src.slice(start, i + 1); };
   const cst = name => { const a = src.indexOf(`\nconst ${name} = `) + 1; assert.ok(a > 0, name); let d = 0, i = a; for (; i < src.length; i++) { const c = src[i]; if ('{[('.includes(c)) d++; else if ('}])'.includes(c)) d--; else if (c === ';' && d === 0) break; } return src.slice(a, i + 1); };

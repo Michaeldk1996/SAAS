@@ -411,9 +411,7 @@
     // so the hover token is the one the same file uses for its other clickable
     // data row (.dc.html:489) rather than a colour invented here.
     '.pp2-crec{transition:background .12s ease,color .12s ease;}' +
-    '.pp2-crec:hover,.pp2-crec:focus-visible{background:var(--pp-x-hover);color:var(--link)!important;border-radius:8px!important;border-top-color:transparent!important;}' +
-    '.pp2-crec:focus-visible,.pp2-csrow:focus-visible{outline:2px solid var(--edge-16);outline-offset:-2px;}' +
-    '.pp2-csrow:focus-visible{background:var(--pp-x-hover);border-radius:10px!important;border-top-color:transparent!important;}' +
+    '.pp2-crec:hover{background:var(--pp-x-hover);color:var(--link)!important;border-radius:8px!important;border-top-color:transparent!important;}' +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
     // 0.42 with an inset ring, a loss cell to red, a level cell to white 0.14.
@@ -5795,7 +5793,7 @@
         : (n && !rated ? n + ' match' + (n === 1 ? '' : 'es') + ' ' + MIDDOT + ' under the five-match minimum' : '');
       var fill = barFillColour(n);
       var vs = (rated && allRate != null) ? pct - allRate : null;
-      var attrs = can ? ' data-pp2="career-surf" data-v="' + s.id + '" tabindex="0" role="button"' : '';
+      var attrs = can ? ' data-pp2="career-surf" data-v="' + s.id + '"' : '';
       var tip = why ? ' title="' + esc(why) + '"' : '';
       return '<div' + attrs + tip + (can ? ' class="pp2-csrow"' : '') + ' style="' + SCOLS +
           'min-height:54px;padding:0 10px;margin:0 -10px;border-radius:0;border-top:1px solid var(--edge-6);' + (can ? 'cursor:pointer;' : '') + '">' +
@@ -5895,7 +5893,7 @@
     // is just those 2 matches. The n ≥ 5 gate lives where the claim is (the rate and the bar).
     function cellCan(rec) { return !!rec && ((rec.won || 0) + (rec.lost || 0)) > 0; }
     function cellAttrs(can, v) {
-      return can ? ' class="pp2-crec" data-pp2="career-cell" data-v="' + esc(v) + '" tabindex="0" role="button"' : '';
+      return can ? ' class="pp2-crec" data-pp2="career-cell" data-v="' + esc(v) + '"' : '';
     }
     function drillTitleFor(surfId, scopeLabel) {
       var lab = surfId
@@ -16976,19 +16974,6 @@
     if (state.info === v) return;
     state.info = v; repaint();
   }
-  // Enter / Space on a focused record figure or surface row = its click; the page redraws, so focus is put back on it.
-  function onActivateKey(e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var el = e.target;
-    if (!el || !el.matches || !el.matches('.pp2-crec,.pp2-csrow')) return;
-    e.preventDefault();
-    var kind = el.getAttribute('data-pp2'), v = el.getAttribute('data-v');
-    el.click();
-    setTimeout(function () {   // after the redraw (a drill can load its matches first)
-      var again = mounted && mounted.querySelector('[data-pp2="' + kind + '"][data-v="' + v + '"]');
-      if (again && document.activeElement !== again) again.focus({ preventScroll: true });
-    }, 60);
-  }
   function onClick(e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2]') : null;
     if (!el || !mounted.contains(el)) return;
@@ -17293,13 +17278,11 @@
     if (mounted !== container) {
       if (mounted) {
         mounted.removeEventListener('click', onClick);
-        mounted.removeEventListener('keydown', onActivateKey);
         mounted.removeEventListener('input', onInput);
         mounted.removeEventListener('scroll', onDrillScroll, true);
         mounted.removeEventListener('scroll', onCalSync, true);
       }
       container.addEventListener('click', onClick);
-      container.addEventListener('keydown', onActivateKey);
       container.addEventListener('input', onInput);
       container.addEventListener('mouseover', onOver);
       // capture:true — `scroll` does not bubble, so a delegated listener on the
