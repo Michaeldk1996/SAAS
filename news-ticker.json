@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-11-29T22:31:26.312Z",
+ "generatedAt": "2026-11-29T23:09:13.003Z",
  "tournaments": [
+  {
+   "key": "3120",
+   "season": "2026",
+   "name": "Davis Cup - World Group",
+   "file": "news-ticker/3120-2026.json",
+   "items": 60,
+   "byType": {
+    "quote": 46,
+    "digest": 14
+   },
+   "latestTimestamp": "2026-11-29T22:26:56.000Z",
+   "updatedAt": "2026-11-29T23:09:13.003Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,19 +26,6 @@
    },
    "latestTimestamp": "2026-11-29T21:30:14.000Z",
    "updatedAt": "2026-11-29T22:31:26.312Z"
-  },
-  {
-   "key": "3120",
-   "season": "2026",
-   "name": "Davis Cup - World Group",
-   "file": "news-ticker/3120-2026.json",
-   "items": 59,
-   "byType": {
-    "quote": 45,
-    "digest": 14
-   },
-   "latestTimestamp": "2026-11-29T12:00:22.000Z",
-   "updatedAt": "2026-11-29T14:23:29.012Z"
   },
   {
    "key": "2794",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-c6c1bdc9322cec",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T22:26:56.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's been a tough fight all week",
+   "originalText": "Det har varit en tuff kamp hela veckan",
+   "language": "sv",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "SVT Sport",
+   "sourceUrl": "https://www.svt.se/sport/tennis/italien-vann-davis-cup-trots-att-carlos-alcaraz-spelade-tva-matcher",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Italy's hard week winning the Davis Cup",
+   "settingTried": true,
+   "sourceHash": "6ed243e56390e13a",
+   "publishedAt": "2026-11-29T23:09:13.003Z",
+   "file": "news-ticker/3120-2026.json"
+  },
   {
    "id": "quote-62e7aeab34de64",
    "type": "quote",
@@ -1437,46 +1469,6 @@
    "revisedAt": "2026-11-26T21:33:49.091Z",
    "revision": 1,
    "file": "news-ticker/3120-2026.json"
-  },
-  {
-   "id": "digest-ca1f408b1165eb",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2072",
-   "player": "J. Sinner",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-11-26T14:46:00.000Z",
-   "members": [
-    "quote-18b69e30cb96c6",
-    "quote-74d4d33d376bba",
-    "quote-b9b0856511c93f",
-    "quote-df5f58cea4026d"
-   ],
-   "memberHash": "b090a77b21402e89",
-   "digestedAt": "2026-11-26T15:10:56.258Z",
-   "blocks": [
-    {
-     "label": "on his recovery from right knee surgery",
-     "text": "I really miss the court, and now I'm going to begin my recovery process. I have to follow the established procedures, because if we push things too hard, we could face more serious problems.",
-     "from": [
-      "quote-74d4d33d376bba",
-      "quote-df5f58cea4026d"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "f082d5a2aca56661",
-   "publishedAt": "2026-11-26T07:32:08.136Z",
-   "revisedAt": "2026-11-26T15:44:27.912Z",
-   "revision": 2,
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
