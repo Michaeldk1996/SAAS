@@ -2,8 +2,68 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-11-28T16:56:40.164Z",
+ "updatedAt": "2026-11-29T16:03:58.261Z",
  "items": [
+  {
+   "id": "quote-114dcfd6f15336",
+   "type": "quote",
+   "playerId": "37897",
+   "opponentId": null,
+   "player": "R. Sakamoto",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It was tough for the first couple of months. But right now, I've started understanding that it's important to trust people who have a lot more experience than me. They're looking at things from the outside, and they observe things way better than I do because I'm the one playing and they're the ones watching from the outside.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/sakamoto-meet-the-next-gen-2026",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On trusting his more experienced coaching team",
+   "sourceHash": "c639ac5496715f92",
+   "publishedAt": "2026-11-29T16:03:58.261Z"
+  },
+  {
+   "id": "quote-4263449d4c2f7c",
+   "type": "quote",
+   "playerId": "37897",
+   "opponentId": null,
+   "player": "R. Sakamoto",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I was 18, and I was World No. 1 in juniors. I was just doing whatever I wanted,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/sakamoto-meet-the-next-gen-2026",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On being junior world No. 1 at 18",
+   "sourceHash": "918cb45a51a26dce",
+   "publishedAt": "2026-11-29T16:03:58.261Z"
+  },
   {
    "id": "quote-5a16c6c36936e4",
    "type": "quote",
@@ -5415,6 +5475,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-6c3c95ab1561d8",
+   "type": "digest",
+   "version": 1,
+   "playerId": "37897",
+   "player": "R. Sakamoto",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-11-29T00:00:00.000Z",
+   "members": [
+    "quote-114dcfd6f15336",
+    "quote-4263449d4c2f7c"
+   ],
+   "memberHash": "9ca64cd7e381bf2b",
+   "digestedAt": "2026-11-29T16:03:58.261Z",
+   "blocks": [
+    {
+     "label": "on trusting his more experienced coaching team",
+     "text": "It was tough for the first couple of months. But right now, I've started understanding that it's important to trust people who have a lot more experience than me. They're looking at things from the outside, and they observe things way better than I do because I'm the one playing and they're the ones watching from the outside.",
+     "from": [
+      "quote-114dcfd6f15336"
+     ]
+    },
+    {
+     "label": "on being junior world No. 1 at 18",
+     "text": "I was 18, and I was World No. 1 in juniors. I was just doing whatever I wanted.",
+     "from": [
+      "quote-4263449d4c2f7c"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-ca1f408b1165eb",
