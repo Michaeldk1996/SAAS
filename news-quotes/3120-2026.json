@@ -2,8 +2,69 @@
  "tournament": "Davis Cup - World Group",
  "tournamentKey": "3120",
  "season": "2026",
- "updatedAt": "2026-11-29T22:36:59.864Z",
+ "updatedAt": "2026-11-29T23:06:18.463Z",
  "items": [
+  {
+   "id": "quote-06e18fc7a9fcf1",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T22:45:21.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Today, we played an amazing doubles (match) – one of my best. I have to thank Andrea and all the team that made me show my tennis at my biggest level.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2026/11/italy-ousts-alcaraz-led-spain-in-thriller-to-retain-davis-cup-title/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the decisive doubles win over Alcaraz and Granollers",
+   "setting": "after winning the Davis Cup final against Spain",
+   "sourceHash": "5e5fa2624e9c32ad",
+   "publishedAt": "2026-11-29T23:06:18.463Z"
+  },
+  {
+   "id": "quote-420646ed4d5d3b",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T22:45:21.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I managed to play my best tennis on a surface which I usually don’t feel that comfortable on,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2026/11/italy-ousts-alcaraz-led-spain-in-thriller-to-retain-davis-cup-title/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "25cc1eb758c8cff8",
+   "publishedAt": "2026-11-29T23:06:18.463Z",
+   "topic": "On playing his best on an uncomfortable surface"
+  },
   {
    "id": "quote-c6c1bdc9322cec",
    "type": "quote",
@@ -1442,6 +1503,53 @@
    "sourceHash": "e955d6927599eb41",
    "publishedAt": "2026-11-24T15:02:42.201Z",
    "topicTried": true
+  },
+  {
+   "id": "digest-efffd1f2fae777",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-11-29T22:45:21.000Z",
+   "members": [
+    "quote-06e18fc7a9fcf1",
+    "quote-420646ed4d5d3b",
+    "quote-c6c1bdc9322cec"
+   ],
+   "memberHash": "924cfa1468fb309c",
+   "digestedAt": "2026-11-29T23:06:18.463Z",
+   "blocks": [
+    {
+     "label": "after his doubles win over Alcaraz and Granollers",
+     "text": "Today, we played an amazing doubles match, one of my best. I have to thank Andrea and all the team that made me show my tennis at my biggest level.",
+     "from": [
+      "quote-06e18fc7a9fcf1"
+     ]
+    },
+    {
+     "label": "on playing his best on an uncomfortable surface",
+     "text": "I managed to play my best tennis on a surface which I usually don't feel that comfortable on.",
+     "from": [
+      "quote-420646ed4d5d3b"
+     ]
+    },
+    {
+     "label": "on Italy's hard week winning the Davis Cup",
+     "text": "It's been a tough fight all week.",
+     "from": [
+      "quote-c6c1bdc9322cec"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-168675c5dc8d24",
