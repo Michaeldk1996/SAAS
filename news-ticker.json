@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-11-29T23:29:48.134Z",
+ "generatedAt": "2026-11-30T00:03:08.971Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 219,
+   "byType": {
+    "quote": 178,
+    "digest": 41
+   },
+   "latestTimestamp": "2026-11-29T23:33:26.000Z",
+   "updatedAt": "2026-11-30T00:03:08.971Z"
+  },
   {
    "key": "3120",
    "season": "2026",
@@ -12,20 +25,7 @@
     "quote": 48
    },
    "latestTimestamp": "2026-11-29T22:45:21.000Z",
-   "updatedAt": "2026-11-29T23:29:48.134Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 218,
-   "byType": {
-    "quote": 177,
-    "digest": 41
-   },
-   "latestTimestamp": "2026-11-29T21:30:14.000Z",
-   "updatedAt": "2026-11-29T22:31:26.312Z"
+   "updatedAt": "2026-11-30T00:03:08.971Z"
   },
   {
    "key": "2794",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-0e43b6dd312cfe",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T23:33:26.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I hate losing, that's clear. I come to go all out, but for me the most important thing is to leave this tournament healthy, to have been able to compete … I'm really happy that I'm finally pain-free … I'm happy and proud of myself, of how I fought",
+   "originalText": "Odio perder, eso está claro. Yo vengo a por todas, pero para mí lo más importante es salir de este torneo sano, haber podido competir … Estoy realmente feliz de que por fin esté sin dolor … Estoy feliz y orgulloso de mí mismo, de cómo luché",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "AS (Diario AS)",
+   "sourceUrl": "https://as.com/tenis/un-gran-ano-de-alcaraz-sin-guinda-f202611-n/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On returning from injury at the US Open",
+   "setting": "at the US Open, before his opener and after his matches",
+   "sourceHash": "87f5b823d56a47fe",
+   "publishedAt": "2026-11-30T00:03:08.971Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-efffd1f2fae777",
    "type": "digest",
@@ -177,9 +209,12 @@
    "sourceUrl": "https://www.ubitennis.net/2026/11/italy-ousts-alcaraz-led-spain-in-thriller-to-retain-davis-cup-title/",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "bf3d457482117ba6",
-   "publishedAt": "2026-11-29T23:29:48.134Z",
    "topic": "On playing his best on an uncomfortable surface",
+   "setting": "after Italy beat Spain in the Davis Cup final",
+   "sourceHash": "1804dc3db429afae",
+   "publishedAt": "2026-11-29T23:29:48.134Z",
+   "revisedAt": "2026-11-30T00:03:08.971Z",
+   "revision": 1,
    "file": "news-ticker/3120-2026.json"
   },
   {
@@ -1452,39 +1487,6 @@
    "sourceHash": "fb9f3f108fa4014b",
    "publishedAt": "2026-11-27T08:43:29.957Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-9e643d6ddd8d5d",
-   "type": "quote",
-   "playerId": "2959",
-   "opponentId": "372",
-   "player": "J. Lehecka",
-   "opponent": "F. Cobolli",
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-27T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Quotes",
-   "context": "after beating F. Cobolli",
-   "eventKey": "12183130",
-   "won": true,
-   "text": "For me to come back from [trailing] 0-1 in the tie, it's never easy, but I trusted in my game, … The way I played this whole week and the way I am feeling on this court, it is quite good. I'm super happy with how it went. The second set was difficult as Flavio improved so much. It was super tough for me to come back, but I tried my best.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/italy-czechia-davis-cup-finals-2026-sf",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On level",
-   "sourceHash": "f261b3c14f96981a",
-   "publishedAt": "2026-11-27T20:20:58.190Z",
-   "revisedAt": "2026-11-27T20:44:59.556Z",
-   "revision": 1,
-   "file": "news-ticker/3120-2026.json"
   }
  ]
 }
