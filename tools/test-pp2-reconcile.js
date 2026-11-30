@@ -2552,7 +2552,8 @@ check('profile v2 · Career record: the Tier control as the design draws it, ope
         `${p.name}: the season columns are not in the export's order`);
       // founder 2026-11-14: "Surface not known" only for a player with a match on no surface in this tier
       const unk = I.spineYears(p).some(y => { const u = I.tierGridCells(y, 'atp').unknown; return u && u.won + u.lost > 0; });
-      assert(/>Surface not known<\/div>/.test(html) === unk, `${p.name}: "Surface not known" ${unk ? 'missing' : 'shown with nothing in it'}`);
+      // founder 2026-11-28 (Career record ruling): it is a line under the table (data-pp2-unknown), no longer a column
+      assert(/data-pp2-unknown="1"/.test(html) === unk, `${p.name}: "Surface not known" ${unk ? 'missing' : 'shown with nothing in it'}`);
       assert(!/Click any record to browse|vs all = surface win rate/.test(html), `${p.name}: a helper sentence or foot note survived`);
       assert(/data-pp2="info" data-v="cr2"/.test(html), `${p.name}: Record by season carries no (?)`);
       Object.assign(I.state, { careerTab: 'ratings' });
