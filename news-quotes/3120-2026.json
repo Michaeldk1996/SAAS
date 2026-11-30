@@ -2,8 +2,69 @@
  "tournament": "Davis Cup - World Group",
  "tournamentKey": "3120",
  "season": "2026",
- "updatedAt": "2026-11-29T23:36:48.941Z",
+ "updatedAt": "2026-11-30T00:07:01.883Z",
  "items": [
+  {
+   "id": "quote-933ecd7a4fad24",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T23:53:23.856Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "[It shows] the importance of believing in yourself in sport, but also in life generally. [It] can be a superpower,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "BBC Sport",
+   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "947db7e411ea3217",
+   "publishedAt": "2026-11-30T00:07:01.883Z",
+   "topic": "On the importance of believing in yourself"
+  },
+  {
+   "id": "quote-a4b401331c0010",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-29T23:53:23.856Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "gave it all for my nation and my friends",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "BBC Sport",
+   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his effort in Italy's Davis Cup title win",
+   "setting": "after Italy beat Spain in the Davis Cup final",
+   "sourceHash": "a334dd0a502b3112",
+   "publishedAt": "2026-11-30T00:07:01.883Z"
+  },
   {
    "id": "quote-06e18fc7a9fcf1",
    "type": "quote",
@@ -1521,17 +1582,27 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-11-29T22:45:21.000Z",
+   "timestamp": "2026-11-29T23:53:23.856Z",
    "members": [
     "quote-06e18fc7a9fcf1",
     "quote-420646ed4d5d3b",
+    "quote-933ecd7a4fad24",
+    "quote-a4b401331c0010",
     "quote-c6c1bdc9322cec"
    ],
-   "memberHash": "924cfa1468fb309c",
-   "digestedAt": "2026-11-29T23:06:18.463Z",
+   "memberHash": "7e27151d086e0ae8",
+   "digestedAt": "2026-11-30T00:07:01.883Z",
    "blocks": [
     {
-     "label": "after his doubles win over Alcaraz and Granollers",
+     "label": "after Italy's Davis Cup title win",
+     "text": "It's been a tough fight all week. I gave it all for my nation and my friends.",
+     "from": [
+      "quote-c6c1bdc9322cec",
+      "quote-a4b401331c0010"
+     ]
+    },
+    {
+     "label": "on the decisive doubles win over Alcaraz and Granollers",
      "text": "Today, we played an amazing doubles match, one of my best. I have to thank Andrea and all the team that made me show my tennis at my biggest level.",
      "from": [
       "quote-06e18fc7a9fcf1"
@@ -1545,10 +1616,10 @@
      ]
     },
     {
-     "label": "on Italy's hard week winning the Davis Cup",
-     "text": "It's been a tough fight all week.",
+     "label": "on the importance of believing in yourself",
+     "text": "The importance of believing in yourself in sport, but also in life generally. It can be a superpower.",
      "from": [
-      "quote-c6c1bdc9322cec"
+      "quote-933ecd7a4fad24"
      ]
     }
    ],
