@@ -393,17 +393,17 @@ const boxesOf = h => (h.match(/data-pp2-splbox="[^"]+"/g) || []).map(x => x.slic
 H.check('F1 · final 2026-11-26: 1300 drawer, head card 22/24, boxes (4 · 4 · 3), four blocks in two columns, 44px rows, the export\'s column heads', () => {
   const { I } = load();
   assert.strictEqual(I.MODAL_WIDTH.splits, 1300, 'drawer width');
-  const want = { results: ['Strongest level', 'Weakest level', 'Best round', 'vs Top 10'], sets: ['Tiebreaks', 'Sets won', 'Strongest situation', 'Weakest situation'],
-    service: ['Hold', 'Return games won', 'Aces'] };
-  const heads = { results: 'W–L Win % vs avg vs tour', sets: 'TB won TB / m Games Sets vs avg vs tour',
-    service: 'Aces DF Hold Break vs avg vs tour' };
+  const want = { results: ['Strongest level by win rate', 'Weakest level by win rate', 'Best round', 'Opponent rank'], sets: ['Tiebreaks', 'Sets won', 'Strongest situation', 'Weakest situation'],
+    service: ['Hold', 'Return games won', 'Aces', 'Double faults'] };   // founder 2026-11-30: a fourth tile
+  const heads = { results: 'W–L Win % vs his avg vs tour', sets: 'TB won TB / m Games Sets vs his avg vs tour',
+    service: 'Aces DF Hold Break vs his avg vs tour' };
   Object.keys(want).forEach(v => {
     I.state.splView = v;
     const h = I.renderSplitsModal(P);
     assert(/data-pp2-band="v5" style="[^"]*padding:22px 24px;/.test(h), 'head card padding ' + v);
     assert.deepStrictEqual(boxesOf(h), want[v], 'boxes ' + v);
     assert.strictEqual((h.match(/data-pp2-splsec=/g) || []).length, 4, 'four blocks ' + v);
-    assert(/grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:12px;/.test(h), '2-column grid ' + v);
+    assert(/grid-template-columns:repeat\(2,minmax\(0,1fr\)\);grid-auto-rows:1fr;gap:12px;/.test(h), '2-column grid, four equal cards ' + v);
     assert(T(h).includes(heads[v]), 'column heads ' + v);
     assert(/class="pp2-splrow pp2-v5row" style="[^"]*min-height:42px;/.test(h), '42px rows ' + v);
   });
@@ -430,7 +430,7 @@ H.check('F3 · the tour figure = Σ wins ÷ Σ matches of every tracked player i
   // the boxes: largest gap among rows with ≥ MINB matches and a tour figure
   const t = T(h);
   // v5 §0.8: the blue › alone, no "Matches ›" text
-  assert(/Strongest level\s+›\s+Masters 1000/.test(t) && /Weakest level\s+›\s+Grand Slams/.test(t), t.slice(0, 400));
+  assert(/Strongest level by win rate\s+›\s+Masters 1000/.test(t) && /Weakest level by win rate\s+›\s+Grand Slams/.test(t), t.slice(0, 400));
   assert(/Best round\s+›\s+Quarter-finals/.test(t) && /tour 50\.0%/.test(t) && /tour 30\.0%/.test(t), 'best round / vs Top 10 tour');
   m.I.state.splitScope = 'last52';
   const h2 = m.I.renderSplitsModal(P);
@@ -450,11 +450,11 @@ H.check('F4 · v5 §0.7: vs tour and vs his avg are 12.5 mono 700 (final 2026-11
   assert(gsC.length === 2 && gsC.every(c => /var\(--(pos|neg)\)/.test(c)), 'Grand Slams: vs his avg and vs tour coloured (' + gsC + ')');
   m.I.state.splitScope = 'career';
 });
-H.check('F5 · a zero-match row shows dashes, a grey label, and opens nothing', () => {
+H.check('F5 · a zero-match row is left out of its table (founder 2026-11-29: no row of dashes); played rows stay', () => {
   const { I } = load();
-  const c = cellsOf(I.renderSplitsModal(P), 'Challenger');
-  assert(c.cells.every(x => x === '—'), c.cells.join(' '));
-  assert(!/data-pp2="fb-open"/.test(c.row) && /cursor:default/.test(c.row) && /color:var\(--text-label\)/.test(c.row));
+  const h = I.renderSplitsModal(P);
+  assert(!/data-pp2-splrow="Challenger"/.test(h), 'the zero-match Challenger row is still drawn');
+  assert(/data-pp2-splrow="Grand Slams"/.test(h), 'a played Level row went missing');
 });
 H.check('F6 · §0.1 a box bar is neutral until clicked; the last box clicked stays blue after its match box closes', () => {
   const m = load(); m.W.careerSplitsTour = POOL;
@@ -469,7 +469,7 @@ H.check('F6 · §0.1 a box bar is neutral until clicked; the last box clicked st
   m.I.state.fb = null;
   h = m.I.renderSplitsModal(P);
   assert.strictEqual(bar(h, 'Best round'), 'var(--pp-x-link)', 'still blue after close');
-  assert.strictEqual(bar(h, 'Strongest level'), 'var(--pp-x-bar-neutral)', 'the others stay neutral');
+  assert.strictEqual(bar(h, 'Strongest level by win rate'), 'var(--pp-x-bar-neutral)', 'the others stay neutral');
 });
 H.check('F7 · Sets & games: no tour sets figure exists, so the situation boxes rank nothing (dash + reason); the overall boxes open All matches', () => {
   const m = load(); m.W.careerSplitsTour = POOL; m.I.state.splView = 'sets';

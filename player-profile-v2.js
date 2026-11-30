@@ -153,6 +153,9 @@
     if (won == null && lost == null) return DASH;
     return (won || 0) + ENDASH + (lost || 0);
   }
+  // founder 2026-11-30: the sets record runs past 1,000, so it takes its comma ("1,439–753"). Not in recordText itself:
+  // the Overview page prints the same career records without one and a parity test holds the two together.
+  function recordTextK(won, lost) { return (won || 0).toLocaleString('en-US') + ENDASH + (lost || 0).toLocaleString('en-US'); }
 
   // The pipeline writes insight prose with ASCII-hyphen records ("315-178
   // career", "1-8 across the last 9"). §3 requires ranges to use an en dash.
@@ -411,6 +414,9 @@
     // so the hover token is the one the same file uses for its other clickable
     // data row (.dc.html:489) rather than a colour invented here.
     '.pp2-crec{transition:background .12s ease,color .12s ease;}' +
+    // Level & round (founder 2026-11-29): where the 1170px layout does not fit, the tables stack in one column and the tiles go two by two, so nothing needs sideways scrolling
+    '@media (max-width:1349px){.pp2-splwrap{min-width:0!important;}.pp2-splgrid{grid-template-columns:minmax(0,1fr)!important;}.pp2-splboxes{grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr));}}' +
+    '.pp2-calsc{overflow-x:auto;}@media (min-width:1210px){.pp2-calsc{overflow:visible;}}' +
     '.pp2-crec:hover{background:var(--pp-x-hover);color:var(--link)!important;border-radius:8px!important;border-top-color:transparent!important;}' +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
@@ -920,7 +926,7 @@
     cells.push(cell('Last played',
       last ? agoText(last.date) : DASH,
       last ? 'var(--text)' : DASH_COLOUR,
-      last ? esc(eventName(last, p) + ' ' + roundLabel(last)) : 'no matches on record'));
+      last ? esc(eventName(last, p) + (roundLabel(last) !== DASH ? ' ' + roundLabel(last) : '')) : 'no matches on record'));   // founder 2026-11-30: no round, no dash
 
     // Next match — fixture feed. Not held by player-profiles.json; when the
     // board's fixture store is not on the page this is a dash with the reason
@@ -1232,7 +1238,7 @@
             esc(m.opponent ? surnameFirst(m.opponent) : DASH) + '</div>' +
           // founder 2026-11-28 ("B: balanced"): the chip's event + score line is 11.5px (was 10px, the hardest text on the page)
           '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:var(--text-label);">' +
-            esc(eventName(m, ctx.p) + ' ' + roundLabel(m)) + ' ' + MIDDOT + ' ' +
+            esc(eventName(m, ctx.p) + (roundLabel(m) !== DASH ? ' ' + roundLabel(m) : '')) + ' ' + MIDDOT + ' ' +
             // Correction-pass item 4b: the export's chip meta is the SET SCORES
             // (space-joined — Player Profile.dc.html:1838 replaces its own ", "),
             // not recentForm's "3 - 1" sets COUNT, which is what we were printing.
@@ -2389,7 +2395,9 @@
     });
     // v3 A2: "6–13 · +4.2pp vs tour · best: ATP 250 77.4%" — no tiebreaks in the tile. No store holds the tour's own
     // win rate against the top 10, so the comparison reads a dash (never a figure of our own making).
-    var parts = [recordText(t10.W, t10.L), 'vs tour ' + DASH];
+    // founder 2026-11-30: the box's own "vs Top 10" tile reads the tour pool (splTourFor), so the profile tile does too
+    var tT = splTourFor('vs Top 10', 'career');
+    var parts = [recordText(t10.W, t10.L), tT && tT.rate != null ? splPp(100 * t10.W / t10.M - tT.rate) + ' vs tour' : 'vs tour ' + DASH];
     if (best) parts.push('best: ' + best.label + ' ' + (100 * best.r).toFixed(1) + '%');
     return { headline: (100 * t10.W / t10.M).toFixed(1) + '% vs Top 10', support: parts.join(' ' + MIDDOT + ' ') };
   }
@@ -2894,6 +2902,7 @@
           // v3 A2: no hold rate; the comparison is the modal's own "Won set 1 -> won match" row against its tour column
           var sr = sitSetCounts(p).rows.wonS1WonMatch, tw = sitTour().rows.wonS1WonMatch, srn = sr ? sr.w + sr.l : 0;
           parts.push((srn && tw != null ? signed(Math.round((100 * sr.w / srn - tw) * 10) / 10, 1, 'pp') : DASH) + ' vs tour');
+          parts.push(currentYear() + ' season');   // founder 2026-11-30: the tile counts this season's matches (recentForm) and says so
           return { headline: rateText(s1.won, s1.lost) + ' set 1 ' + RARROW + ' match', support: parts.join(' ' + MIDDOT + ' ') };
         }())
       // TEN-384 fx3 (founder D10): no in-play state clears ten -> the OVERALL figure, his record over every
@@ -3361,24 +3370,27 @@
       // last year, so the subtitle and the cells can never disagree. It used to
       // read the careerByYear spine (819 for Zverev) against a 727-cell grid,
       // and carried no span at all.
-      case 'season': return (function () {
-        var sc = calScope(p);
-        if (!sc.n) return 'Where in the calendar his results sit';
-        return 'Where in the calendar his results sit ' + MIDDOT + ' ' + sc.n + ' matches' +
-          (sc.from ? ' ' + MIDDOT + ' ' + (sc.from === sc.to ? sc.from : sc.from + ENDASH + sc.to) : '');
-      })();
+      // the match count and the years sit once, in the Calendar form card under it (they follow the filters there)
+      case 'season': return 'Where in the calendar his results sit';
       // v7 §5.1 drops "surface" from this list; §5.7 drops the group from the
       // body. Both halves are applied — the header and the body still describe
       // each other.
       // Ruling 1 (founder 2026-10-20): frozen career-splits never read as current — the header says it is paused.
-      case 'splits': return 'Record by round, level, opponent and format';   // v4 export (Player Stat Boxes.dc.html:5729)
-      case 'market': return 'How the market has priced him, and what backing him flat has returned';
+      // founder 2026-11-30: each page says what it shows; only Results shows records
+      case 'splits': return state.splView === 'sets' ? 'Sets, games and tiebreaks by round, level, opponent and format'
+        : state.splView === 'service' ? 'Serve and return by round, level, opponent and format'
+        : 'Record by round, level, opponent and format';   // v4 export (Player Stat Boxes.dc.html:5729)
+      // the Derived lines page shows no returns, so it has its own line (founder 2026-11-29)
+      case 'market': return state.marketTab === 'lines' ? 'How often his matches land on each handicap and total line'
+        : 'How the market has priced him, and what backing him flat has returned';
       case 'speed': return 'Win rate by court pace band';
       // TEN-228 item 5 · the file's own BOXES subtitle, verbatim and static
       // (`Player Stat Boxes.dc.html`:2935). The previous string was a truthful
       // hedge about coverage; the coverage fact now lives in the footnote, where
       // §5.6's own note already carries it.
-      case 'styles': return 'Record and win rate by the opponent’s playing style';   // v2 export
+      // the Playing styles page is the tour-wide grid, so it has its own line (founder 2026-11-29)
+      case 'styles': return state.styTab === 'grid' ? 'How each playing style does against the others, across the tour'
+        : 'Record and win rate by the opponent’s playing style';   // v2 export
       // §5.9. The subtitle names the SOURCE's window, not a career span — this
       // modal is the only block on the page fed by the point-by-point rollup and
       // its horizon is shorter than the ledger's.
@@ -6416,7 +6428,7 @@
   }
   // The level meta beside the name: none on a Slam, the year-end finals (the name says it) or a row with no level.
   function tournLevelMeta(level) {
-    return !level || level === 'Grand Slam' || level === 'Tour Finals' ? '' : String(level);
+    return level ? String(level) : '';   // founder 2026-11-29: every row carries its level, Grand Slams and the Tour Finals too
   }
   function isSlamTourn(name, level) {
     return level === 'Grand Slam' || !!SLAM_NAMES[name];
@@ -6713,7 +6725,8 @@
     what: 'His record at each tournament he has played, best record first.',
     defs: [['W' + ENDASH + 'L', 'Main-draw wins and losses at that event across every edition.'],
       ['Win %', 'Wins divided by matches at that event.'],
-      ['Backing', 'Units won or lost backing him at a flat 1 unit on every priced match there, closing price. A dash means no price on record.'],
+      ['Wins ' + MIDDOT + ' losses', 'The bar is his win rate at that event. The small tick in the middle marks 50%.'],
+      ['Backing him', 'Units won or lost backing him at a flat 1 unit on every priced match there, closing price. A dash means no price on record.'],
       ['Pills', 'Level and surface keep only the events that match. Search finds an event by name.'],
       ['Tournament name', 'Opens the tournament page.']]
   };
@@ -6774,7 +6787,9 @@
   // v5 §0.4 · the scope line inside the "?" (career, events, record, rate, Backing summed over the events that have it)
   function tournShownText(list) {   // "14 tournaments · 212–98" (the export's tourShown)
     var w = 0, l = 0; list.forEach(function (t) { w += t.won; l += t.lost; });
-    return list.length ? list.length + ' tournament' + (list.length === 1 ? '' : 's') + ' ' + MIDDOT + ' ' + recordText(w, l) : 'No tournaments';
+    // founder 2026-11-29: the line says which level it counts ("55 ATP tournaments"), so it never reads as the whole career
+    var lvl = state.tourLevel || 'ATP', word = lvl === 'all' ? '' : lvl + ' ';
+    return list.length ? list.length + ' ' + word + 'tournament' + (list.length === 1 ? '' : 's') + ' ' + MIDDOT + ' ' + recordText(w, l) : 'No ' + word + 'tournaments';
   }
   function tournScopeLine(views) {
     var w = 0, l = 0, u = 0, pu = 0;
@@ -6795,7 +6810,7 @@
       return true;
     }));
 
-    var GRID = 'display:grid;grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 68px 8px;' +
+    var GRID = 'display:grid;grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 96px 8px;' +
       'gap:0 12px;align-items:center;';
     var MONO = 'font-family:\'IBM Plex Mono\',monospace;font-variant-numeric:tabular-nums;';
     var so = tournSortKey();
@@ -6811,14 +6826,14 @@
         var on = h[2] && so.k === h[2];
         var arrow = on ? (so.d < 0 ? '↓' : '↑') : (h[2] ? '⇅' : '');
         return '<span' + (h[2] ? ' data-pp2="tourn-sort" data-v="' + h[2] + '"' : '') + ' ' + (h[0] === 'Backing' ? '' : 'title="' + esc(h[3] || '') + '" ') + 'style="display:flex;' +
-          'align-items:baseline;gap:5px;justify-content:' + (h[1] === 'right' ? 'flex-end' : h[1] === 'center' ? 'center' : 'flex-start') + ';' +
+          'align-items:baseline;gap:5px;justify-content:' + (h[1] === 'left' ? 'flex-start' : 'center') + ';' +
           'cursor:' + (h[2] ? 'pointer' : 'default') + ';font-family:var(--font-words);font-size:11.5px;font-weight:600;' +
           'color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';padding-bottom:11px;' +
           'white-space:nowrap;"' +
           // TEN-325: Backing counts retirements, settled on Pinnacle rules — the one note (RET_SETTLE_NOTE) on its head.
           (h[0] === 'Backing' && window.MarketEdgeCore ? ' data-ret-note="profile-backing" title="' + esc(window.MarketEdgeCore.RET_SETTLE_NOTE) + '"' : '') + '>' +
-          '<span style="pointer-events:none;">' + esc(h[0]) + '</span>' +
-          (arrow ? '<span style="pointer-events:none;font-family:\'IBM Plex Mono\',monospace;font-size:10px;letter-spacing:0;color:' +
+          '<span style="pointer-events:none;">' + esc(h[0] === 'Backing' ? 'Backing him' : h[0]) + '</span>' +
+          (arrow ? '<span style="pointer-events:none;font-family:\'IBM Plex Mono\',monospace;font-size:10px;letter-spacing:0;' + (h[1] === 'right' ? 'width:0;margin-left:-5px;transform:translateX(5px);overflow:visible;white-space:nowrap;' : '') + 'color:' +
             (on ? 'var(--text)' : 'color-mix(in srgb, var(--text-label) 45%, transparent)') + ';">' + arrow + '</span>' : '') +
           '</span>';
       }).join('') + '<span></span></div>';
@@ -6848,7 +6863,7 @@
               (bp.year ? '<span style="' + MONO + 'font-size:11px;color:var(--text-label);">' + esc(bp.year) + '</span>' : '')
               : '<span style="color:' + DASH_COLOUR + ';">' + DASH + '</span>') + '</span>' +
           // v4 §4: W–L in soft ink; §0.1 the bar is neutral, blue only on the open tournament; a 1x12 tick marks 50%.
-          '<span style="' + MONO + 'font-size:13px;color:var(--pp-x-text-soft);text-align:right;white-space:nowrap;">' + recordText(t.won, t.lost) + '</span>' +
+          '<span style="' + MONO + 'font-size:13px;color:var(--pp-x-text-soft);text-align:center;white-space:nowrap;">' + recordText(t.won, t.lost) + '</span>' +
           '<span data-pp2-tbar="1" title="Win rate ' + MIDDOT + ' tick = 50%" style="position:relative;display:block;width:100%;height:4px;' +
             'border-radius:2px;background:var(--pp-x-track-7);">' +
             (pct != null ? '<span style="display:block;height:100%;border-radius:2px;width:' + pct.toFixed(1) + '%;background:' +
@@ -6857,9 +6872,9 @@
           '<span style="display:none;">' +
             '<span style="position:absolute;left:50%;top:-3px;width:1px;height:12px;' +
               'background:color-mix(in srgb, var(--text) 35%, transparent);"></span></span>' +
-          '<span style="' + MONO + 'font-size:14px;font-weight:700;text-align:right;white-space:nowrap;color:' +
+          '<span style="' + MONO + 'font-size:14px;font-weight:700;text-align:center;white-space:nowrap;color:' +
             (t.n ? 'var(--text)' : DASH_COLOUR) + ';">' + (t.n ? Math.round(pct) + '%' : DASH) + '</span>' +
-          '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:right;white-space:nowrap;color:' +
+          '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;white-space:nowrap;color:' +   // centred under its head
             (pin == null ? 'var(--text-label)' : pin > 0 ? 'var(--pos)' : pin < 0 ? 'var(--neg)' : 'var(--text-label)') + ';">' +
             (t.backingPending ? BACKING_PEND_HTML : pin == null ? DASH : t.pinTxt || signed(pin, 1, 'u')) + '</span>' +
           '<span style="font-size:15px;font-weight:700;color:var(--text-label);line-height:1;pointer-events:none;">›</span>' +
@@ -6890,7 +6905,7 @@
             'border:0;outline:none;font-family:inherit;font-size:12.5px;color:var(--text);min-width:0;padding:1px 2px;"></label>' +
       '</div>' +
       head +
-      '<div data-pp2-tourn-list="1" class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 270px);min-height:420px;overflow-y:auto;display:flex;' +
+      '<div data-pp2-tourn-list="1" class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 348px);min-height:300px;overflow-y:auto;display:flex;' +
         'flex-direction:column;scrollbar-gutter:stable;background:var(--card);border:1.25px solid var(--edge-6);border-top:0;' +
         'border-radius:0 0 16px 16px;padding:0 14px 10px;">' +
         (shown.length ? rows : tournHistPending(p) ? '' :
@@ -7545,9 +7560,9 @@
   }
   // final 2026-11-26: equal value columns per view, every head and value centred, short heads with the full name on hover
   var SPL_COLS = { results: 'minmax(124px,1fr) repeat(4,81px)', sets: 'minmax(104px,1fr) repeat(6,70px)', service: 'minmax(104px,1fr) repeat(6,68px)' };
-  var SPL_HEADS = { results: [['W' + ENDASH + 'L'], ['Win %'], ['vs avg', 0, 'Win rate vs his average'], ['vs tour', 1, 'Win rate vs the tour average']],
-    sets: [['TB won', 0, 'Tiebreaks won'], ['TB / m', 0, 'Tiebreaks per match'], ['Games', 0, 'Games won'], ['Sets', 0, 'Sets won'], ['vs avg', 0, 'Sets won vs his average'], ['vs tour', 1, 'Sets won vs the tour average']],
-    service: [['Aces', 0, 'Aces per 100 serve points'], ['DF', 0, 'Double faults per 100 serve points'], ['Hold', 0, 'Service games held'], ['Break', 0, 'Return games won'], ['vs avg', 0, 'Hold vs his average'], ['vs tour', 1, 'Hold vs the tour average']] };
+  var SPL_HEADS = { results: [['W' + ENDASH + 'L'], ['Win %'], ['vs his avg', 0, 'Win rate vs his average'], ['vs tour', 1, 'Win rate vs the tour average']],
+    sets: [['TB won', 0, 'Tiebreaks won'], ['TB / m', 0, 'Tiebreaks per match'], ['Games', 0, 'Games won'], ['Sets', 0, 'Sets won'], ['vs his avg', 0, 'Sets won vs his average'], ['vs tour', 1, 'Sets won vs the tour average']],
+    service: [['Aces', 0, 'Aces per 100 serve points'], ['DF', 0, 'Double faults per 100 serve points'], ['Hold', 0, 'Service games held'], ['Break', 0, 'Return games won'], ['vs his avg', 0, 'Hold vs his average'], ['vs tour', 1, 'Hold vs the tour average']] };
   // one row's cells: [kind, text, colour]; kinds d (dim 12 grey), k (key 12.5/600 white), h (his 11 grey), t (tour 12.5/700)
   function splRowCellsV4(view, x, B, tour, tourPend) {
     var s = x.s, n = s.n, thin = n < SPL_FLOOR, none = !n;
@@ -7620,7 +7635,7 @@
     var base = view === 'service'
       ? { label: scopeLabel + ' ' + MIDDOT + ' service', rec: B.hold == null ? DASH : B.hold.toFixed(1) + '%', pct: 'held ' + MIDDOT + ' ' + (B.brk == null ? DASH : B.brk.toFixed(1) + '%') + ' return games won', n: B.svN + ' matches' }
       : view === 'sets'
-        ? { label: scopeLabel + ' ' + MIDDOT + ' sets', rec: recordText(B.sw, B.sl), pct: (B.setPct == null ? DASH : B.setPct.toFixed(1) + '%') + ' sets won', n: B.n + ' matches' }
+        ? { label: scopeLabel + ' ' + MIDDOT + ' sets', rec: recordTextK(B.sw, B.sl), pct: (B.setPct == null ? DASH : B.setPct.toFixed(1) + '%') + ' sets won', n: B.n + ' matches' }
         : { label: scopeLabel, rec: recordText(B.w, B.l), pct: (B.win == null ? DASH : B.win.toFixed(1) + '%') + ' win rate', n: B.n + ' matches' };
     var head = splBandHtml(base, scope, p);
 
@@ -7642,6 +7657,9 @@
         SPL_HEADS[view].map(function (h) {
           return '<span data-pp2-splhead title="' + esc(h[2] || h[0]) + '" style="text-align:center;font-family:\'Hanken Grotesk\',sans-serif;font-size:11.5px;font-weight:' + (h[1] ? 700 : 600) + ';color:' + (h[1] ? 'var(--text)' : 'var(--text-label)') + ';white-space:nowrap;cursor:default;">' + h[0] + '</span>';
         }).join('') + '<span></span></div>';
+      // founder 2026-11-29: a row he has no matches in is a row of dashes, so it is left out (kept only if the whole table is empty)
+      var played = items.filter(function (x) { return x.s.n; });
+      if (played.length) items = played;
       var rows = items.map(function (x) {
         var n = x.s.n, none = !n, tour = splTourFor(x.tb ? 'All matches' : x.label, scope);
         var target = x.tb ? 'spltb:' : 'spl:' + x.group + '|' + x.label, on = openKey === target;
@@ -7687,8 +7705,8 @@
     var boxes;
     if (view === 'results') {
       var t10 = infos.filter(function (i) { return i.x.label === 'vs Top 10'; })[0];
-      boxes = [winBox('Strongest level', lv, 1), winBox('Weakest level', lv, -1), winBox('Best round', rd, 1),
-        t10 ? box('vs Top 10', 'Top 10 opponents', t10.x.s.win, t10.tour ? t10.tour.rate : null, 100, recordText(t10.x.s.w, t10.x.s.l), t10.target) : nob('vs Top 10', minbWhy)];
+      boxes = [winBox('Strongest level by win rate', lv, 1), winBox('Weakest level by win rate', lv, -1), winBox('Best round', rd, 1),   // founder 2026-11-29: the tile says what it ranks by
+        t10 ? box('Opponent rank', 'vs Top 10', t10.x.s.win, t10.tour ? t10.tour.rate : null, 100, recordText(t10.x.s.w, t10.x.s.l), t10.target) : nob('Opponent rank', minbWhy)];   // founder 2026-11-29: the table's name over its row, said once (was "vs Top 10" over "Top 10 opponents")
     } else if (view === 'sets') {
       var tbN = B.tw + B.tl, TA = splTourFor('All matches', scope);
       // founder 2026-11-15: sets won against the same row's tour pool; the situations rank rows by that gap (15+ matches)
@@ -7697,18 +7715,23 @@
         if (!infos.length) return nob(label, minbWhy);
         if (!setT.length) return nob(label, tourWhy);
         var i = setT.slice().sort(function (a, b) { return dir * ((b.x.s.setPct - b.tour.setPct) - (a.x.s.setPct - a.tour.setPct)); })[0];
-        return box(label, i.x.label, i.x.s.setPct, i.tour.setPct, 100, recordText(i.x.s.sw, i.x.s.sl) + ' sets', i.target);
+        // founder 2026-11-30: a figure above the tour is not a weakness, so the tile says what it is (the Live trading rule)
+        return box(dir < 0 && i.x.s.setPct - i.tour.setPct > 0 ? 'Smallest edge' : label, i.x.label, i.x.s.setPct, i.tour.setPct, 100, recordText(i.x.s.sw, i.x.s.sl) + ' sets', i.target);
       };
       boxes = [tbN ? box('Tiebreaks', 'Tiebreaks won', 100 * B.tw / tbN, TA && TA.tbPct, 100, recordText(B.tw, B.tl) + ' ' + MIDDOT + ' ' + (tbN / B.n).toFixed(2) + ' per match', 'spltb:') : nob('Tiebreaks', 'no tiebreak played'),
-        box('Sets won', 'All sets', B.setPct, TA && TA.setPct, 100, recordText(B.sw, B.sl), 'spl:Overall|All matches'),
+        box('Sets won', 'All sets', B.setPct, TA && TA.setPct, 100, recordTextK(B.sw, B.sl), 'spl:Overall|All matches'),
         setBox('Strongest situation', 1), setBox('Weakest situation', -1)];
     } else {
       var svSub = B.svN + ' matches', TS = splTourFor('All matches', scope);
       boxes = [box('Hold', 'Service games held', B.hold, TS && TS.hold, 100, svSub, B.svN ? 'spl:Overall|All matches' : null),
         box('Return games won', 'Opponents' + '’' + ' service games won', B.brk, TS && TS.brk, 40, svSub, B.svN ? 'spl:Overall|All matches' : null),
-        box('Aces', 'Aces per 100 serve points', B.acePct, TS && TS.acePct, 12, svSub, B.svN ? 'spl:Overall|All matches' : null)];
+        box('Aces', 'Aces per 100 serve points', B.acePct, TS && TS.acePct, 12, svSub, B.svN ? 'spl:Overall|All matches' : null),
+        // founder 2026-11-30: a fourth tile, so Service has four like the other two pages
+        box('Double faults', 'Double faults per 100 serve points', B.dfPct, TS && TS.dfPct, 12, svSub, B.svN ? 'spl:Overall|All matches' : null)];
+      // fewer double faults is better: the gap keeps its sign and takes the opposite colour
+      if (boxes[3].gap && B.dfPct != null && TS && TS.dfPct != null) boxes[3].gapColor = splPpColour(TS.dfPct - B.dfPct);
     }
-    var boxHtml = '<div style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;">' + boxes.map(function (b) {
+    var boxHtml = '<div class="pp2-splboxes" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;">' + boxes.map(function (b) {
       return '<div ' + (b.v ? 'data-pp2="fb-open" data-box="splbox" data-v="' + esc(b.v) + '" ' : '') + 'data-pp2-splbox="' + esc(b.label) + '" class="pp2-splbox" ' +
         'style="cursor:' + (b.v ? 'pointer' : 'default') + ';background:var(--card);border:1.25px solid var(--pp-x-edge-9);border-radius:11px;padding:14px 16px 13px;' +
         'display:flex;flex-direction:column;gap:5px;min-width:0;font-variant-numeric:tabular-nums;transition:border-color 120ms, background 120ms;">' +
@@ -7728,8 +7751,8 @@
     }).join('') + '</div>';
 
     return '<div style="display:flex;flex-direction:column;gap:16px;">' + head +
-      '<div style="overflow-x:auto;"><div style="min-width:1170px;display:flex;flex-direction:column;gap:16px;">' + boxHtml +
-        '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;">' + secHtml.join('') + '</div>' +
+      '<div style="overflow-x:auto;"><div class="pp2-splwrap" style="min-width:1170px;display:flex;flex-direction:column;gap:16px;">' + boxHtml +
+        '<div class="pp2-splgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch;">' + secHtml.join('') + '</div>' +   // founder 2026-11-29: all FOUR cards the same height and width (grid-auto-rows:1fr); rows share each card's height
       '</div></div></div>';
   }
   function splRowCells(r, view, join) {
@@ -9083,7 +9106,7 @@
     var pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : DASH; };
     var poolOf = function (r) { return r === 'all' ? d.pool : d.pool.filter(function (m) { return m.role === r; }); };
     var M = 'font-family:\'IBM Plex Mono\',monospace;';
-    var cards = [['all', 'All matches', d.all, 'set scores on record'], ['fav', 'As favourite', d.favN, pct(d.favN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' shorter closing price'],
+    var cards = [['all', 'All matches', d.all, d.unpriced ? d.unpriced + ' without a closing price' : 'set scores on record'], ['fav', 'As favourite', d.favN, pct(d.favN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' shorter closing price'],
       ['dog', 'As underdog', d.dogN, pct(d.dogN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' longer closing price']].map(function (c, i) {
       var on = role === c[0], ms = poolOf(c[0]), w = ms.filter(function (m) { return m.sc && m.sc.w > m.sc.l; }).length;
       return '<div data-pp2="lc-role" data-v="' + c[0] + '" class="pp2-mkcard" aria-pressed="' + (on ? 'true' : 'false') + '" style="cursor:pointer;' +
@@ -9647,7 +9670,7 @@
       var pos = gap == null ? 50 : Math.max(4, Math.min(96, 50 + gap * 6));
       return '<div data-pp2="mk-role" data-v="' + c[0] + '" class="pp2-mkcard" aria-pressed="' + (on ? 'true' : 'false') + '" style="cursor:pointer;' +
         'background:' + (on ? 'var(--pp-x-lifted)' : 'transparent') + ';border-right:' + (i < 2 ? '1px solid var(--edge-6)' : 'none') + ';' +
-        'box-shadow:inset 0 -2px 0 ' + (on ? 'var(--pp-x-link)' : 'transparent') + ';padding:20px ' + (i === 2 ? '48px' : '24px') + ' 20px 24px;' +
+        'box-shadow:inset 0 -2px 0 ' + (on ? 'var(--pp-x-link)' : 'transparent') + ';padding:20px 24px;' +
         'display:flex;flex-direction:column;gap:12px;min-width:0;">' +
         '<span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;pointer-events:none;">' +
           '<span style="font-size:13px;font-weight:700;color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';white-space:nowrap;">' + c[1] + '</span>' +
@@ -9683,7 +9706,29 @@
     }
     // x labels: real dates of the matches at even steps through the series (the line is drawn per match)
     var ticks = '';
-    if (pool.length) {
+    var tickHtml = function (leftPct, lab) {
+      return '<span style="position:absolute;left:' + leftPct.toFixed(1) + '%;top:7px;transform:translateX(-50%);' + M + 'font-size:11px;color:var(--text-label);white-space:nowrap;">' + esc(lab) + '</span>';
+    };
+    if (pool.length && (state.mkWin || 'career') === 'career') {
+      // founder 2026-11-29: career = years at a REGULAR step, each at the first match of that year (the line is drawn per
+      // match, so a busy year is wider; the label still marks where the year starts). It used to label six even match
+      // steps, which read 2013 · 2017 · 2019 · 2023 … at equal distances.
+      var y0 = parseInt(String(pool[0].date).slice(0, 4), 10), y1 = parseInt(String(pool[pool.length - 1].date).slice(0, 4), 10);
+      var yStep = Math.max(1, Math.ceil((y1 - y0 + 1) / 7)), kept = [];
+      for (var yy = y0; yy <= y1; yy += yStep) {
+        var at = -1;
+        for (var q = 0; q < pool.length; q++) { if (parseInt(String(pool[q].date).slice(0, 4), 10) >= yy) { at = q; break; } }
+        if (at < 0) break;
+        var cand = { left: pool.length > 1 ? at / pool.length * 100 : 0, lab: String(pool[at].date).slice(0, 4) };
+        var prev = kept[kept.length - 1];
+        if (prev && cand.left - prev.left < 7) {   // two labels would touch
+          if (kept.length === 1) kept[0] = cand;   // a thin first year gives way, so the step stays regular from there on
+          continue;
+        }
+        kept.push(cand);
+      }
+      kept.forEach(function (c) { ticks += tickHtml(c.left, c.lab); });
+    } else if (pool.length) {
       var k = 5, lastLab = null;
       for (var t = 0; t <= k; t++) {
         var idx = Math.min(pool.length - 1, Math.round(t / k * (pool.length - 1)));
@@ -9700,9 +9745,11 @@
         // final 2026-11-26 (export chartTitle / chartSub): the sub line sits on the title's line, baseline, gap 12
         '<span data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;">' +
           '<span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Cumulative return</span>' +
-          '<span style="font-size:13px;color:var(--text-label);">' + roleWord.charAt(0).toUpperCase() + roleWord.slice(1) + ' ' + MIDDOT + ' ' + pool.length + ' matches</span></span>' +
+          '<span style="font-size:13px;color:var(--text-label);">' + roleWord.charAt(0).toUpperCase() + roleWord.slice(1) + ' ' + MIDDOT + ' ' + pool.length + ' matches</span>' +
+          // the "?" of the tiles and the chart sits on the chart's title line, not inside the third tile (founder 2026-11-29)
+          '<span style="position:relative;display:inline-flex;align-self:center;">' + infoIcon('mk1', Object.assign({ width: 400 }, MK_INFO1)) + '</span></span>' +
         '<span data-mk-total style="' + M + 'font-size:26px;font-weight:700;line-height:1;color:' + (pool.length ? signColour(last) : 'var(--text-label)') + ';">' +
-          (pool.length ? signed(last, 1, 'u') : DASH) + '</span>' +
+          (pool.length ? signed(last, 2, 'u') : DASH) + '</span>' +   // two decimals, the same as the tile above it (founder 2026-11-29)
       '</div>' +
       (pool.length ? '<div style="display:flex;gap:10px;">' +
         '<div style="position:relative;width:46px;height:240px;flex:none;">' + grid + '</div>' +
@@ -9779,8 +9826,8 @@
             '<span data-mk-psbar style="position:absolute;top:0;height:4px;border-radius:2px;left:' + (b.y >= 0 ? 50 : 50 - w).toFixed(1) + '%;width:' + w.toFixed(1) + '%;background:' + chipC + ';"></span>' +
             '<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);' + M + 'font-size:11px;font-weight:700;line-height:18px;color:' + chipC + ';' +
               'background:var(--pp-x-lifted);box-shadow:0 0 0 1px ' + EDGE_14 + ';border-radius:9px;padding:0 7px;white-space:nowrap;">' + (thin ? DASH : signed(b.y, 1, '%')) + '</span></div>' +
-          '<span style="' + M + 'font-size:13px;color:var(--text-label);text-align:right;white-space:nowrap;pointer-events:none;">' + (empty ? DASH : recordText(b.w, b.l)) + '</span>' +
-          '<span style="' + M + 'font-size:14px;font-weight:700;color:var(--text);text-align:right;pointer-events:none;">' + (thin ? DASH : b.win.toFixed(1) + '%') + '</span>' +
+          '<span style="' + M + 'font-size:13px;color:var(--text-label);text-align:center;white-space:nowrap;pointer-events:none;">' + (empty ? DASH : recordText(b.w, b.l)) + '</span>' +
+          '<span style="' + M + 'font-size:14px;font-weight:700;color:var(--text);text-align:center;pointer-events:none;">' + (thin ? DASH : b.win.toFixed(1) + '%') + '</span>' +
           '<span style="color:' + (empty ? 'transparent' : 'var(--pp-x-link)') + ';font-size:14px;font-weight:700;pointer-events:none;">›</span>' +
           '</div>';
       }).join('');
@@ -9792,7 +9839,7 @@
             '<span data-mk-pssum style="' + M + 'font-size:17px;font-weight:700;color:' + (!ok ? 'var(--text-label)' : (gs.y >= 0 ? 'var(--pos)' : 'var(--neg)')) + ';">' +
               (ok ? signed(gs.y, 1, '%') : DASH) + '</span></span></div>' +
         '<div style="' + MK_PS_COLS + 'align-items:end;padding:18px 0 10px;' + MK_CELL_CAPS + 'color:var(--text-label);white-space:nowrap;">' +
-          '<span>Odds</span><span style="text-align:center;">Yield</span><span style="text-align:right;">W' + ENDASH + 'L</span><span style="text-align:right;">Win %</span><span></span></div>' +
+          '<span>Odds</span><span style="text-align:center;">Yield</span><span style="text-align:center;">W' + ENDASH + 'L</span><span style="text-align:center;">Win %</span><span></span></div>' +
         rows + '</div>';
     }).join('');
     return '<div data-mk-ps style="position:relative;min-width:0;background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;padding:24px 24px 10px;">' +
@@ -9820,7 +9867,6 @@
     return '<div data-mk-v4 style="display:flex;flex-direction:column;gap:16px;">' +
       '<div style="display:flex;flex-direction:column;">' + mkBandHtml(bandL, bandR, appliedMk) +
         '<div style="position:relative;background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;min-width:0;">' +
-          mkInfoAt('mk1', MK_INFO1, 18, 20) +
           '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--edge-6);">' +
             cc.cards + '</div>' + cc.chart +
         '</div></div>' +
@@ -11064,14 +11110,14 @@
     { k: 'naw', name: 'North American winter', code: 'NA WINTER', hover: 'Dallas, Delray Beach, Acapulco, Memphis … · February', surf: 'Hard' },
     { k: 'zain', name: 'South Africa & India', code: 'ZA · IN', hover: 'Johannesburg, Pune · February', surf: 'Hard' },
     { k: 'gold', name: 'Golden swing', code: 'GOLDEN', surf: 'Clay' },
-    { k: 'eei', name: 'Early Euro indoor', code: 'EU INDOOR', hover: 'Euro indoor \u00b7 February', surf: 'Indoors' },
+    { k: 'eei', name: 'Early Euro indoor', code: 'EU FEB', hover: 'Euro indoor \u00b7 February', surf: 'Indoors' },
     { k: 'sun', name: 'Sunshine double', code: 'SUNSHINE', surf: 'Hard' },
     { k: 'eclay', name: 'Euro clay', code: 'EU CLAY', surf: 'Clay' },
     { k: 'grass', name: 'Grass', code: 'GRASS', surf: 'Grass' },
     { k: 'sclay', name: 'Summer clay', code: 'S·CLAY', surf: 'Clay' },
     { k: 'nah', name: 'North American hard', code: 'NA HARD', surf: 'Hard' },
     { k: 'asia', name: 'Asian swing', code: 'ASIA', surf: 'Hard' },
-    { k: 'ein', name: 'Euro indoor', code: 'EU INDOOR', hover: 'Euro indoor \u00b7 autumn', surf: 'Indoors' },
+    { k: 'ein', name: 'Euro indoor', code: 'EU AUTUMN', hover: 'Euro indoor \u00b7 autumn', surf: 'Indoors' },
     { k: 'team', name: 'Team / other', code: 'TEAM', surf: 'Mixed', team: true }];
   var CAL_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var CAL_MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -11298,14 +11344,14 @@
         : tile('Best surface', DASH, null, 'no matches in this selection')];
     if (view === 'swing') {
       var bw = pickOf(rated, 1), ww = pickOf(rated, -1);
-      tiles.push(bw ? tile('Best swing', bw.s.name, bw.st, seasonsLine(bw)) : tile('Best swing', DASH, null, 'no matches in this selection'));
-      tiles.push(ww ? tile('Worst swing', ww.s.name, ww.st, seasonsLine(ww)) : tile('Worst swing', DASH, null, 'no matches in this selection'));
+      tiles.push(bw ? tile('Best swing by win rate', bw.s.name, bw.st, seasonsLine(bw)) : tile('Best swing by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(ww ? tile('Worst swing by win rate', ww.s.name, ww.st, seasonsLine(ww)) : tile('Worst swing by win rate', DASH, null, 'no matches in this selection'));
       tiles.push(tile('Swing opener', 'First event of a swing', opener.length ? calStat(opener) : null,
         restSt.n ? 'rest of the swing: ' + wordPct(restSt.pct) + ' win rate' + (restSt.priced >= CAL_MIN && restSt.y != null ? ' ' + MIDDOT + ' ' + signed(restSt.y, 1, '%') + ' yield' : '') : ''));
     } else {
       var bm = pickOf(moRated, 1), wm = pickOf(moRated, -1);
-      tiles.push(bm ? tile('Best month', bm.name, bm.st, seasonsLine(bm)) : tile('Best month', DASH, null, 'no matches in this selection'));
-      tiles.push(wm ? tile('Worst month', wm.name, wm.st, seasonsLine(wm)) : tile('Worst month', DASH, null, 'no matches in this selection'));
+      tiles.push(bm ? tile('Best month by win rate', bm.name, bm.st, seasonsLine(bm)) : tile('Best month by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(wm ? tile('Worst month by win rate', wm.name, wm.st, seasonsLine(wm)) : tile('Worst month by win rate', DASH, null, 'no matches in this selection'));
       tiles.push(tile('Round 1 record', 'First match at an event', r1.length ? calStat(r1) : null,
         laterSt.n ? 'later rounds: ' + wordPct(laterSt.pct) + ' win rate' + (laterSt.priced >= CAL_MIN && laterSt.y != null ? ' ' + MIDDOT + ' ' + signed(laterSt.y, 1, '%') + ' yield' : '') : ''));
     }
@@ -11331,13 +11377,14 @@
       }).join('') + '</div>';
     // ── the grid ──
     var GCOLS = '128px repeat(' + cols.length + ',minmax(0,1fr)) 72px', MINW = 972;   // v5 §2: Month uses Swing's grid
-    var heads = '<span style="align-self:end;' + 'padding:0 0 9px;border-bottom:1px solid var(--edge-6);">' + recCaps('Year') + '</span>' +
+    var CAL_STK = 'position:sticky;top:54px;z-index:3;background:var(--card);box-shadow:4px 0 0 var(--card),-4px 0 0 var(--card);padding-top:10px;';   // column names stay in view under the popup head
+    var heads = '<span style="align-self:stretch;display:flex;align-items:flex-end;' + CAL_STK + 'padding-bottom:9px;border-bottom:1px solid var(--edge-6);">' + recCaps('Year') + '</span>' +
       cols.map(function (c) {
-        return '<span title="' + esc(c.hover || c.label) + '" style="align-self:end;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px 9px;border-bottom:1px solid var(--edge-6);min-width:0;cursor:default;">' +
+        return '<span title="' + esc(c.hover || c.label) + '" style="align-self:stretch;justify-content:flex-end;' + CAL_STK + 'display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;border-bottom:1px solid var(--edge-6);min-width:0;cursor:default;">' +
           '<span style="font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:' + (c.muted ? 'var(--text-faint, var(--text-label))' : 'var(--text-label)') + ';white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-bottom:1px dotted var(--edge-24);padding-bottom:1px;">' + esc(c.code) + '</span>' +
           '<span style="' + M_ + 'font-size:9px;color:var(--text-label);opacity:0.7;white-space:nowrap;">' + esc(c.sub) + '</span></span>';
       }).join('') +
-      '<span style="align-self:end;text-align:right;padding:0 0 9px;border-bottom:1px solid var(--edge-6);">' + recCaps('Season') + '</span>';
+      '<span style="align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end;' + CAL_STK + 'padding-bottom:9px;border-bottom:1px solid var(--edge-6);">' + recCaps('Season') + '</span>';
     var body = years.map(function (y) {
       var Y = M.filter(function (x) { return x.r.year === y; }), ty = calStat(Y);
       return '<span style="' + M_ + 'font-size:12px;font-weight:700;color:var(--text);padding:7px 0;">' + esc(y) + '</span>' +
@@ -11372,7 +11419,10 @@
           '<span style="font-size:13px;color:var(--text-label);">' + esc(calScopeText(nAct).charAt(0).toUpperCase() + calScopeText(nAct).slice(1)) + ' ' + MIDDOT + ' ' + M.length + ' matches' +
             (years.length ? ' ' + MIDDOT + ' ' + years[years.length - 1] + '–' + years[0] : '') + '</span></span>' + viewSeg + '</div>' +
       tilesHtml +
-      '<div data-pp2-calsc="a" style="overflow-x:auto;"><div style="display:grid;grid-template-columns:' + GCOLS + ';gap:0 4px;align-items:center;min-width:' + MINW + 'px;">' + heads + body + foot + '</div></div></div>';
+      '<div data-pp2-calsc="a" class="pp2-calsc"><div style="display:grid;grid-template-columns:' + GCOLS + ';gap:0 4px;align-items:center;min-width:' + MINW + 'px;">' + heads + body + foot + '</div></div>' +
+      '<div data-pp2-callegend="1" style="display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--text-label);">' +
+        '<span><span style="display:inline-block;width:22px;height:12px;border-radius:4px;background:color-mix(in srgb, var(--pos) 32%, transparent);vertical-align:-2px;margin-right:6px;"></span>more wins than losses</span><span><span style="display:inline-block;width:22px;height:12px;border-radius:4px;background:color-mix(in srgb, var(--neg) 32%, transparent);vertical-align:-2px;margin-right:6px;"></span>more losses than wins</span>' +
+        '<span>no colour: level</span><span>a stronger colour is a bigger margin</span><span>' + MIDDOT + ' no match played</span></div>' + '</div>';
     // ── By swing (v3 D3) — one aligned table with the season grid in the Swing view ──
     var swingV = view === 'swing';
     var nC = swingV ? swShown.length : 12;
@@ -11411,10 +11461,9 @@
     // code has two parts, dotted underline, the full name on hover; team events grey. No Surface row.
     var codeRows = '<span style="' + LAB + 'padding:10px 8px 10px 0;align-self:stretch;display:flex;align-items:center;"></span>' +
       cellsOf(function (r) {
-        var parts = String(r.s.code).split(/\s+|·/).filter(Boolean);
         return '<span title="' + esc(r.s.hover || r.s.name) + '" style="display:flex;justify-content:center;align-items:center;align-self:stretch;padding:10px 2px;cursor:default;">' +
-          '<span style="font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-align:center;line-height:1.3;color:' + (r.team ? 'var(--text-label)' : 'var(--text)') + ';max-width:100%;border-bottom:1px dotted var(--edge-24);padding-bottom:1px;">' +
-          parts.map(esc).join('<br>') + '</span></span>'; }) + '<span></span>';
+          '<span style="font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-align:center;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (r.team ? 'var(--text-label)' : 'var(--text)') + ';max-width:100%;border-bottom:1px dotted var(--edge-24);padding-bottom:1px;">' +
+          esc(r.s.code) + '</span></span>'; }) + '<span></span>';
     var winRow = '<span style="' + LAB + 'padding:10px 8px 10px 0;' + RULE + 'align-self:stretch;display:flex;align-items:center;">Win rate</span>' +
       cellsOf(function (r) {
         var okW = r.m.n >= CAL_MIN;
@@ -11431,7 +11480,7 @@
         var nC2 = r.team ? FAINT : thin ? 'var(--text-label)' : 'var(--text-soft)';
         return '<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;gap:3px;padding:10px 0;' + RULE + '">' +
           '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;font-variant-numeric:tabular-nums;color:' + nC2 + ';">' + nTxt + '</span>' +
-          (thin && !pend ? '<span style="font-size:8.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-label);white-space:nowrap;">thin</span>' : '') + '</span>';
+          '</span>';
       });
     var cellT = function (inner, extra) { return '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;padding:10px 0;' + RULE + (extra || '') + '">' + inner + '</span>'; };
     var yieldRow = '<span style="' + LAB + 'padding:10px 8px 10px 0;' + RULE + '">Yield</span>' +
@@ -11479,8 +11528,8 @@
         '<span style="' + LAB + 'padding-bottom:6px;">' + (swingV ? 'Vs other swings' : 'Vs other months') + '</span>' +
         '<span style="grid-column:2 / ' + (nC + 2) + ';position:relative;display:grid;grid-template-columns:' + IN + ';gap:0 4px;height:96px;border-bottom:1px solid var(--edge-6);">' +
           '<span style="position:absolute;left:0;right:0;top:50%;height:1px;background:color-mix(in srgb, var(--text) 18%, transparent);"></span>' +
-          '<span style="position:absolute;right:0;top:2px;' + M_ + 'font-size:9.5px;color:var(--text-label);">+' + maxPP.toFixed(1) + '</span>' +
-          '<span style="position:absolute;right:0;bottom:2px;' + M_ + 'font-size:9.5px;color:var(--text-label);">' + MINUS + maxPP.toFixed(1) + '</span>' + bars + '</span>' +
+          '<span style="position:absolute;right:0;top:2px;' + M_ + 'font-size:9.5px;color:var(--text-label);">+' + maxPP.toFixed(1) + 'pp</span>' +
+          '<span style="position:absolute;right:0;bottom:2px;' + M_ + 'font-size:9.5px;color:var(--text-label);">' + MINUS + maxPP.toFixed(1) + 'pp</span>' + bars + '</span>' +
         codeRows + [winRow, pricedRow, yieldRow, vsRow, consRow].map(function (r) { return r + '<span></span>'; }).join('') +
       '</div></div></div>';
     var trig = filtersTriggerHtml('cal', groups, M.length, W0.length, 620, true, { x: true, small: true, gap: '18px 18px', gutter: true });   // the export's Calendar menu is 620px, anchored right
@@ -12597,7 +12646,7 @@
     ['Speed', 'The court\'s measured speed minus the average of its surface. The row shows the range of the editions in the band.'],
     ['Figure', 'His win rate in that band. The small line is his record.'],
     ['Signed figure', 'Units won or lost at 1 unit on him, closing price, on his priced matches in that band.'],
-    ['ATP only', 'Court speed covers ATP matches only (founder 2026-11-20): Tennis Abstract rates tour venues only, so Challenger and ITF matches are left out.'],
+    ['ATP only', 'Court speed covers ATP matches only.'],
     ['Click a row', 'Opens its tiles and every match in it. A second click closes it.'],
     ['Filters', 'Window and surface sit in the bar. Price role and altitude sit behind Filters. Every figure follows them, and the gap then compares with his unfiltered rate in that band.'],
     ['Thin sample', 'A band with fewer than ' + PP4.SPEED_FLOOR + ' matches shows a dash and the count, never a rate.'],
@@ -12605,7 +12654,7 @@
   var SPD_INFO2 = { what: 'The selected band in detail.', defs: [
     ['Win rate', 'Wins divided by matches in the band, and the gap to his other courts.'],
     ['Vs tour', 'His win rate in the band minus the tour average on those courts. No tour figure is held yet, so it shows a dash.'],
-    ['On the price', 'Units at 1 unit on him, closing price, with the yield and the number of priced matches.'],
+    ['Backing him', 'Units at 1 unit on him, closing price, with the yield and the number of priced matches.'],
     ['As favourite', 'His record when the market had him shorter, and when it had him longer.'],
     ['Deciding sets', 'His record in matches that went the distance.'],
     ['Altitude', 'The venue\'s height above sea level. Altitude = venues at ' + PP4.ALT_CUT_M + ' m or higher.'],
@@ -12741,7 +12790,8 @@
     if (!speedRows(p).length) return '';
     var f = spdFilter(), all = spdPool(p).length;
     var on = f.win !== 'career' || f.surf !== 'all' || f.lvl !== 'all' || f.role !== 'all' || f.alt !== 'all' || f.arch !== 'all';
-    return on ? spdData(p, f).tn + ' of ' + all + ' matches' : all + ' matches';
+    // founder 2026-11-29: with no filter on, the count shows once (the line under "Career"); the title carries it only as "n of m" under a filter
+    return on ? spdData(p, f).tn + ' of ' + all + ' matches' : '';
   }
 
   // ═══ v4 · the shared filter bar (Court speed is the first drawer to carry it; Live trading mirrors it) ═══════════
@@ -12793,11 +12843,11 @@
       '</div>';
     var applied = filtersAppliedHtml('spd', groups, D.tn, poolAll, { v4: true, v5: true });
 
-    // Accordion (§3): Fast open by default; a click on the open row shuts all three (state 'none').
+    // Accordion: founder 2026-11-29: all three rows start CLOSED, so the speeds compare at a glance (it used to open Fast);
+    // a click opens a row, a click on the open row shuts it (state 'none').
     var openable = D.bands.filter(function (b) { return b.n >= FLOOR; });
-    var want = state.spdBand === 'none' ? null : state.spdBand || 'fast';
-    var selKey = want && openable.some(function (b) { return b.key === want; }) ? want
-      : state.spdBand == null && openable[0] ? openable[0].key : null;
+    var want = state.spdBand && state.spdBand !== 'none' ? state.spdBand : null;
+    var selKey = want && openable.some(function (b) { return b.key === want; }) ? want : null;
     var gapOf = function (b) {
       if (b.n < FLOOR) return null;
       if (narrowed) {
@@ -12813,7 +12863,7 @@
     var wl = function (a) { var w = a.filter(function (m) { return m.won; }).length; return recordText(w, a.length - w); };
     var pctWon = function (a) { return Math.round(100 * a.filter(function (m) { return m.won; }).length / a.length) + '% won'; };
     var bo5 = function (m) { var k = setsOfScore(m); return (k != null && k >= 4) || /grand slam/i.test(String(m.level || '')); };
-    var RGRID = 'display:grid;grid-template-columns:minmax(120px,1fr) minmax(90px,1.4fr) 150px 60px 78px 72px 10px;gap:0 14px;align-items:center;';
+    var RGRID = 'display:grid;grid-template-columns:minmax(120px,1fr) minmax(90px,1.4fr) 170px 60px 78px 72px 10px;gap:0 14px;align-items:center;';
     var CAPS = 'font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);white-space:nowrap;';
     var LGRID = 'display:grid;grid-template-columns:58px 22px minmax(0,1.1fr) 46px 50px minmax(0,1.3fr) 52px 52px;gap:0;align-items:stretch;';
 
@@ -12851,7 +12901,7 @@
       var y = b.priced ? 100 * b.units / b.priced : null;
       var none = function (sub) { return { fig: DASH, figColor: 'var(--text-label)', sub: sub, tail: '' }; };
       var tl = [
-        Object.assign({ label: 'On the price' }, spPend ? { fig: '&nbsp;', sub: '&nbsp;', tail: '' } : !b.priced ? none('no prices kept')
+        Object.assign({ label: 'Backing him' }, spPend ? { fig: '&nbsp;', sub: '&nbsp;', tail: '' } : !b.priced ? none('no prices kept')
           : { fig: sgnStr(b.units, 1) + 'u', figColor: sgnCol(b.units, 1), sub: 'ROI ' + sgnStr(Math.round(y), 0) + '%', tail: b.priced + ' priced' }),
         Object.assign({ label: 'As favourite' }, fav.length ? { fig: wl(fav), sub: pctWon(fav), tail: fav.length + (fav.length === 1 ? ' match' : ' matches') } : none('none yet')),
         Object.assign({ label: 'As underdog' }, dog.length ? { fig: wl(dog), sub: pctWon(dog), tail: dog.length + (dog.length === 1 ? ' match' : ' matches') } : none('none yet')),
@@ -12935,11 +12985,11 @@
           '<span style="' + M + 'font-size:26px;font-weight:700;line-height:1;color:var(--text);">' + (D.tn ? recordText(D.tw, D.tn - D.tw) : DASH) + '</span>' +
           '<span style="' + M + 'font-size:14px;color:var(--text-label);">' + (D.tn ? Math.round(100 * D.tw / D.tn) + '%' : DASH) + '</span>' +
           '<span style="display:inline-flex;align-items:baseline;gap:6px;"><span data-pp2-spd-yield="1" style="' + M + 'font-size:14px;font-weight:700;color:' + (spPend || !tP ? 'var(--text-label)' : sgnCol(tU, 1)) + ';">' +
-            (spPend ? '&nbsp;' : tP ? sgnStr(tU, 1) + 'u' : DASH) + '</span><span style="font-size:12px;color:var(--text-label);">on the price</span></span></span>' +
+            (spPend ? '&nbsp;' : tP ? sgnStr(tU, 1) + 'u' : DASH) + '</span><span style="font-size:12px;color:var(--text-label);">backing him</span></span></span>' +
       '</div>' +
       '<div style="overflow-x:auto;"><div style="min-width:660px;display:flex;flex-direction:column;">' +
         '<div style="' + RGRID + 'padding:0 14px 9px;">' +
-          ['Court speed', 'Win rate ' + MIDDOT + ' tick = 50%', 'Record', 'Win %', 'Vs others', 'On price'].map(function (h, i) {
+          ['Court speed', 'Win rate', 'Record', 'Win %', 'Vs others', 'Backing him'].map(function (h, i) {
             return listHead(h, (i >= 2 ? 'text-align:right;' : '') + 'white-space:nowrap;');   // final 2026-11-26: Hanken 11.5/600, not caps
           }).join('') + '<span></span></div>' + rows +
       '</div></div></div>';
@@ -13257,13 +13307,14 @@
    * rather than presented as specified.
    */
   var STYLE_AXIS = [
-    { label: 'Big Server', abbr: 'BS' },
-    { label: 'Big Server + First Strike', abbr: 'BS+FS' },
-    { label: 'Big Server + Complete Baseliner', abbr: 'BS+CB' },
-    { label: 'Attacking Baseliner', abbr: 'AB' },
-    { label: 'Solid Baseliner', abbr: 'SB' },
-    { label: 'Counterpuncher', abbr: 'CP', derivedAbbr: true },
-    { label: 'Solid Defender', abbr: 'SD', derivedAbbr: true },
+    // founder 2026-11-30: one set of codes everywhere, the Playing styles grid's (SRV · SFS · SCB · ATB · SLB · CTR · SLD · ACE)
+    { label: 'Big Server', abbr: 'SRV' },
+    { label: 'Big Server + First Strike', abbr: 'SFS' },
+    { label: 'Big Server + Complete Baseliner', abbr: 'SCB' },
+    { label: 'Attacking Baseliner', abbr: 'ATB' },
+    { label: 'Solid Baseliner', abbr: 'SLB' },
+    { label: 'Counterpuncher', abbr: 'CTR', derivedAbbr: true },
+    { label: 'Solid Defender', abbr: 'SLD', derivedAbbr: true },
     { label: 'All Court Elite', abbr: 'ACE', elite: true }
   ];
 
@@ -13406,7 +13457,7 @@
     ['Toughest', 'All Court Elite is the toughest match-up for almost every player. When it is his worst, the box shows his toughest outside the elite; his All Court Elite record is in the table.'],
     ['W' + ENDASH + 'L', 'Wins and losses against that archetype.'],
     ['vs his avg', 'Win rate against that archetype minus his average across all archetypes. The white tick on each bar is that average.'],
-    ['Backing', 'Units won or lost at 1 unit on him at closing price, every priced match.'],
+    ['Backing him', 'Units won or lost at 1 unit on him at closing price, every priced match.'],
     ['Retirements', 'Matches that ended by retirement are included in every record and yield here. Each one is marked ret. after its score in the match list. They are left out of deciding sets and straight sets.'],
     ['Under ' + STY_FLOOR, 'Fewer than ' + STY_FLOOR + ' matches: the record is shown and no rate. These rows sit at the foot.'],
     ['Heads', 'Click a column head to sort by it.']] };
@@ -13721,7 +13772,7 @@
         marks + '</div>' +
       '<span></span><div style="position:relative;height:58px;">' + codes + brackets + '</div></div>';
   }
-  var STY5_GRID = 'display:grid;grid-template-columns:minmax(290px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;align-items:center;';   // final 2026-11-26: the name + badge never cut
+  var STY5_GRID = 'display:grid;grid-template-columns:minmax(340px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;align-items:center;';   // final 2026-11-26: the name + badge never cut
   function styTableV5(D, MK) {
     var so = state.stySort || { k: 'pct', d: -1 };
     var keyOf = function (d) { return so.k === 'name' ? d.name : so.k === 'wl' ? d.w - d.l : so.k === 'n' ? d.n : so.k === 'u' ? (d.priced ? d.units : -Infinity) : (d.pct == null ? -Infinity : d.pct); };
@@ -13736,14 +13787,14 @@
     var cols = [['Archetype', 'left', 'name', 'Sort A to Z'], ['Win rate', 'left'], ['W' + ENDASH + 'L', 'right', 'wl', 'Sort by wins minus losses'],
       ['Matches', 'right', 'n', 'Sort by matches played'], ['Win %', 'right', 'pct', 'Sort by win rate'],
       ['vs his avg', 'right', null, 'Win rate minus his average across all archetypes'],
-      ['Backing', 'right', 'u', 'Backing him: units at 1 unit on him at closing price, every priced match. Click to sort']];
+      ['Backing him', 'right', 'u', 'Backing him: units at 1 unit on him at closing price, every priced match. Click to sort']];
     var head = '<div style="' + STY5_GRID + '">' + cols.map(function (c) {
       var on = c[2] && so.k === c[2];
       return '<span' + (c[2] ? ' data-pp2="sty-sort" data-v="' + c[2] + '"' : '') + ' title="' + esc(c[3] || '') + '" style="display:flex;align-items:baseline;gap:5px;' +
-        'justify-content:' + (c[1] === 'right' ? 'flex-end' : 'flex-start') + ';cursor:' + (c[2] ? 'pointer' : 'default') + ';' +
+        'justify-content:' + (c[1] === 'right' ? 'center' : 'flex-start') + ';cursor:' + (c[2] ? 'pointer' : 'default') + ';' +
         'font-family:var(--font-words);font-size:11.5px;font-weight:600;' +   // final 2026-11-26: the site list head, not caps
         'color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';padding-bottom:11px;white-space:nowrap;">' +
-        '<span style="pointer-events:none;">' + esc(c[0]) + '</span><span style="pointer-events:none;' + STY_MONO + 'font-size:10px;letter-spacing:0;color:' +
+        '<span style="pointer-events:none;">' + esc(c[0]) + '</span><span style="pointer-events:none;' + STY_MONO + 'font-size:10px;letter-spacing:0;' + (c[1] === 'right' ? 'width:0;margin-left:-5px;transform:translateX(5px);overflow:visible;white-space:nowrap;' : '') + 'color:' +
           (on ? 'var(--text)' : 'color-mix(in srgb, var(--text-label) 45%, transparent)') + ';">' + (on ? (so.d < 0 ? '↓' : '↑') : c[2] ? '⇅' : '') + '</span></span>';
     }).join('') + '<span></span></div>';
     var sel = state.fb && state.fb.box === 'styles' ? state.fb.v : null;
@@ -13755,18 +13806,18 @@
         'cursor:' + (d.empty ? 'default' : 'pointer') + ';background:' + (on ? 'var(--pp-x-hover)' : 'transparent') + ';">' +
         '<span style="display:inline-flex;align-items:baseline;gap:8px;min-width:0;pointer-events:none;"><span style="font-size:14px;font-weight:700;' +
           'color:' + (dim ? 'var(--text-label)' : 'var(--text)') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(d.name) + '</span>' +
-          (mk ? '' : '<span style="' + MONO + 'font-size:10.5px;color:var(--text-label);flex:none;">' + esc(d.code) + '</span>') +
+          '<span style="' + MONO + 'font-size:10.5px;color:var(--text-label);flex:none;">' + esc(d.code) + '</span>' +   // founder 2026-11-29: the code on EVERY row, the Best / Toughest rows too, so the chart's codes can be matched
           (d.thin ? '<span class="pp2-stytag" style="font-size:11.5px;color:var(--text-label);flex:none;white-space:nowrap;">under ' + STY_FLOOR + '</span>' : '') +
           (mk ? '<span data-pp2-stymark title="' + esc(mk.tip) + '" style="flex:none;align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:700;color:' + mk.color + ';pointer-events:auto;">' + mk.word + '</span>' : '') +
           '</span>' +
         '<span style="position:relative;display:block;width:100%;height:4px;border-radius:2px;background:var(--pp-x-track-7);pointer-events:none;">' +
           '<span style="position:absolute;left:0;top:0;bottom:0;width:' + (dim ? 0 : d.pct).toFixed(1) + '%;border-radius:2px;background:' + (on || mk ? 'var(--pp-x-link)' : 'var(--pp-x-bar-55)') + ';"></span>' +
           (D.avg == null ? '' : '<span title="his average" style="position:absolute;left:calc(' + D.avg.toFixed(1) + '% - 1px);top:-3px;bottom:-3px;width:2px;background:var(--text);"></span>') + '</span>' +
-        '<span style="' + MONO + 'font-size:13px;color:var(--pp-x-text-soft);text-align:right;pointer-events:none;">' + recordText(d.w, d.l) + '</span>' +
-        '<span style="' + MONO + 'font-size:13px;color:var(--text-label);text-align:right;white-space:nowrap;pointer-events:none;">' + d.n + '</span>' +
-        '<span style="' + MONO + 'font-size:13.5px;font-weight:700;text-align:right;pointer-events:none;color:' + (dim ? 'var(--text-label)' : 'var(--text)') + ';">' + (dim ? DASH : Math.round(d.pct) + '%') + '</span>' +
-        '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:right;white-space:nowrap;pointer-events:none;color:' + styGapColour(gp) + ';">' + (gp == null ? DASH : signed(gp, 1, 'pp')) + '</span>' +
-        '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:right;pointer-events:none;color:' + (STYLE_PEND || dim || y == null ? 'var(--text-label)' : signColour(d.units)) + ';">' +
+        '<span style="' + MONO + 'font-size:13px;color:var(--pp-x-text-soft);text-align:center;pointer-events:none;">' + recordText(d.w, d.l) + '</span>' +
+        '<span style="' + MONO + 'font-size:13px;color:var(--text-label);text-align:center;white-space:nowrap;pointer-events:none;">' + d.n + '</span>' +
+        '<span style="' + MONO + 'font-size:13.5px;font-weight:700;text-align:center;pointer-events:none;color:' + (dim ? 'var(--text-label)' : 'var(--text)') + ';">' + (dim ? DASH : Math.round(d.pct) + '%') + '</span>' +
+        '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none;color:' + styGapColour(gp) + ';">' + (gp == null ? DASH : signed(gp, 1, 'pp')) + '</span>' +
+        '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;pointer-events:none;color:' + (STYLE_PEND || dim || y == null ? 'var(--text-label)' : signColour(d.units)) + ';">' +
           (STYLE_PEND ? '&nbsp;' : dim || y == null ? DASH : styU(d.units)) + '</span>' +
         '<span style="text-align:right;font-size:15px;line-height:1;color:var(--text-label);opacity:' + (d.empty ? 0 : 1) + ';pointer-events:none;">›</span>' +
         '</div>';
@@ -13783,7 +13834,7 @@
       }).join('') + '</span>';
   }
   function renderStylesModalV2(p) {
-    if (state.styTab === 'grid') return styGridTabV5();
+    if (state.styTab === 'grid') return styGridTabV5(p);
     var D = styData(p), MK = styMarks(D);
     var win = state.styWin || 'career', surf = state.stySurf || 'all';
     var title = (win === 'l52' ? 'Last 52 weeks' : win === 'l24' ? 'Last 24 months' : 'Career') + (surf === 'all' ? '' : ' ' + MIDDOT + ' ' + surf);
@@ -13807,8 +13858,13 @@
   // ── v5 §6.2 · Match-up record → Playing styles: the tour-wide grid (the Playing Styles page's own model, psStylesModel),
   // embedded: no page header, cards radius 16, 16px apart. Hover lights the row + column (the hover tone), the hovered cell is
   // lifted, everything else 35%; the hover box is a fixed layer so the side scroller never clips it.
-  function styGridTabV5() {
+  function styGridTabV5(p) {
     var W = typeof window !== 'undefined' ? window : {};
+    // founder 2026-11-29: the grid is the same for every player, so the profile's own style is tagged in it
+    var own = p && p.key != null ? archetypeFor(p.key) : null;
+    var ownTag = function (a) {
+      return own && a.name === own ? '<span data-pp2-ownsty="1" style="font-size:11.5px;font-weight:600;color:var(--text);white-space:nowrap;">' + MIDDOT + ' his style</span>' : '';
+    };
     /* global psStylesModel, psMatrixData, ensurePsMatrix, playerIndex, eloRatings, psFmtEdge, psVerdict, PS_SMALL_N */
     if (typeof psStylesModel !== 'function') return speedEmptyBox('The playing styles grid is not available on this page.');
     if (typeof psMatrixData === 'undefined' || !psMatrixData) {
@@ -13823,14 +13879,13 @@
     var GRID = 'display:grid;grid-template-columns:176px repeat(' + A.length + ',minmax(64px,1fr));gap:0 4px;';
     var head = '<div style="' + GRID + 'align-items:end;padding-bottom:8px;"><span></span>' + A.map(function (c) {
       return '<span data-c="' + c.i + '" title="' + esc(c.name) + '" class="pp2-psh" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:8px;transition:background 120ms ease;">' +
-        '<span class="pp2-psc" style="' + M + 'font-size:12.5px;font-weight:700;color:var(--text);">' + esc(c.code) + '</span>' +
-        '<span style="font-size:11px;font-weight:600;color:var(--text-label);line-height:1.25;text-align:center;text-wrap:balance;">' + esc(c.name) + '</span></span>';
+        '<span class="pp2-psc" style="' + M + 'font-size:12.5px;font-weight:700;color:var(--text);">' + esc(c.code) + '</span></span>';   // founder 2026-11-30: abbreviations, the full name on hover
     }).join('') + '</div>';
     var rows = A.map(function (r) {
       return '<div style="' + GRID + 'align-items:center;min-height:54px;border-top:1px solid var(--edge-6);">' +
-        '<span data-r="' + r.i + '" class="pp2-psh" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin:3px 0;border-radius:8px;transition:background 120ms ease;min-width:0;">' +
-          '<span title="' + esc(r.name) + '" style="font-size:13px;font-weight:700;line-height:1.25;color:var(--text);text-wrap:balance;">' + esc(r.name) + '</span>' +   // never cut: the real names run longer than the export's
-          '<span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;"><span style="' + M + '">' + esc(r.code) + '</span> ' + MIDDOT + ' ' + (r.count == null ? DASH : r.count) + ' players</span></span>' +
+        '<span data-r="' + r.i + '" title="' + esc(r.name) + '" class="pp2-psh" style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin:3px 0;border-radius:8px;transition:background 120ms ease;min-width:0;">' +
+          '<span title="' + esc(r.name) + '" style="' + M + 'font-size:13px;font-weight:700;line-height:1.25;color:var(--text);">' + esc(r.code) + '</span>' +   // founder 2026-11-30: abbreviations, the full name on hover
+          '<span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;">' + (r.count == null ? DASH : r.count) + ' players' + (ownTag(r) ? ' ' + ownTag(r) : '') + '</span></span>' +
         A.map(function (c) {
           var x = C[r.i][c.i], at = 'data-r="' + r.i + '" data-c="' + c.i + '"';
           var tip = x.diag || x.edge == null ? '' : ' data-tip-h="' + esc(r.name + ' against ' + c.name) + '" data-tip-r="' + x.wr + '%" data-tip-e="' +
@@ -13866,7 +13921,7 @@
         var w = e == null ? 0 : Math.max(1, Math.abs(e)), l = e == null ? 50 : Math.min(50 + e, 50);
         return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;align-items:center;gap:10px;">' +
           '<span style="min-width:0;"><span style="display:block;font-size:11.5px;font-weight:600;color:var(--text-label);line-height:1.3;">' + (e > 2 ? 'Strong against' : e < -2 ? 'Weak against' : 'Even against') + '</span>' +
-            '<span style="display:block;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(A[j].name) + '</span></span>' +
+            '<span title="' + esc(A[j].name) + '" style="display:block;width:fit-content;pointer-events:auto;' + M + 'font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;">' + esc(A[j].code) + '</span></span>' +
           '<span style="position:relative;display:block;height:4px;border-radius:2px;background:var(--pp-x-track-7);">' +
             '<span style="position:absolute;left:' + l + '%;top:0;bottom:0;width:' + w + '%;border-radius:2px;background:' + (e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'color-mix(in srgb, var(--text) 35%, transparent)') + ';"></span>' +
             '<span style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);"></span></span>' +
@@ -13878,9 +13933,9 @@
           '<div style="min-width:0;pointer-events:none;"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">' +
             '<span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">' + esc(a.name) + '</span>' +
             '<span style="font-size:12px;color:var(--text-label);white-space:nowrap;"><span style="' + M + '">' + esc(a.code) + '</span> ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players</span>' +
-            (a.small ? '<span style="align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:600;color:var(--text-soft);">Small sample</span>' : '') + '</div>' +
+            (a.small ? '<span style="align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:600;color:var(--text-soft);">Small sample</span>' : '') + ownTag(a) + '</div>' +
             '<div style="font-size:13px;color:var(--text-label);line-height:1.5;margin-top:5px;max-width:600px;text-wrap:pretty;">' + esc(a.description) + '</div></div>' +
-          '<div style="display:flex;flex-direction:column;gap:8px;pointer-events:none;">' + (a.picks || []).map(bar).join('') + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;pointer-events:none;">' + (a.picks || []).slice().sort(function (x, y) { var ex = C[a.i][x].edge, ey = C[a.i][y].edge; return (ey == null ? -Infinity : ey) - (ex == null ? -Infinity : ex); }).map(bar).join('') + '</div>' +
           '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);transform:rotate(' + (isOpen ? 90 : 0) + 'deg);transition:transform .16s;margin-top:3px;pointer-events:none;">›</span></div>';
       if (isOpen) {
         var avg = a.avg, tw = avg == null ? 0 : Math.min(50, Math.abs(avg) / 40 * 50);
@@ -16160,7 +16215,7 @@
     return sitSetEvents({ sets: r.setGames, won: r.won, walkover: false, bo5: ltBo5(r) });
   }
   function ltPct1(v) { return v == null ? DASH : v.toFixed(1) + '%'; }
-  function ltBaseTxt(v) { return v == null ? '' : (Math.round(v * 10) / 10) + '%'; }
+  function ltBaseTxt(v) { return v == null ? '' : (Math.round(v * 10) / 10).toFixed(1) + '%'; }   // always one decimal: "20.0%" beside "19.4%" (founder 2026-11-29)
   function ltPP(v) { var r = Math.round(v * 10) / 10; return (r > 0 ? '+' : r < 0 ? MINUS : '') + Math.abs(r).toFixed(1) + 'pp'; }
   /** His hold / break over the heatmap store at a surface node: { hold: {w,n,pct}, brk: {w,n,pct} } or null. */
   function ltHoldBreak(p, node, S) {
@@ -16233,6 +16288,8 @@
         var key = f.hb ? N : T;
         var row = { id: id, label: label, src: src, note: f.note || '', inv: !!f.inv, hb: !!f.hb, held: held, w: w, n: n,
           rate: rate, thin: thin, why: why,
+          // founder 2026-11-29: situational.json's favourite / underdog counts for a pbp row (absent in a file built before them)
+          roles: src === 'pbp' && held && pbp.fav && pbp.dog ? { fav: pbp.fav[id], dog: pbp.dog[id] } : null,
           rec: held && rec && n ? w + ' of ' + n.toLocaleString('en-US') : DASH,
           rateTxt: !held || hard || rate == null ? DASH : rate.toFixed(1) + '%',
           rateColor: !held || thin ? 'var(--text-label)' : 'var(--text)', N: N, T: T, key: key,
@@ -16452,7 +16509,11 @@
     return '<div data-lt="card" style="display:flex;flex-direction:column;background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;overflow:hidden;padding:22px 24px 10px;">' +
       '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;"><span style="display:inline-flex;align-items:center;gap:10px;position:relative;">' +
         '<span data-sit="head" title="' + esc(noteTip) + '" style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Record by situation</span>' +
-        infoIcon('lt-sit', ltInfoSpec(p, M), 'About these figures') + '</span></div>' +
+        infoIcon('lt-sit', ltInfoSpec(p, M), 'About these figures') + '</span>' +
+        // founder 2026-11-29: the dashed rows say why, in words on the page (the row tooltip alone was never found)
+        (M.groups.some(function (g) { return g.rows.some(function (r) { return r.why; }); })
+          ? '<span data-lt-why="1" style="font-size:12.5px;color:var(--text-label);text-align:right;text-wrap:balance;">Break and serve situations cover the last 52 weeks and the last 24 months, on all surfaces, without filters.</span>' : '') +
+        '</div>' +
       head + body + '</div>';
   }
 
@@ -16486,9 +16547,10 @@
     var FD = ltSpotRoles(M, r);
     var tiles = tile('Record', r.held ? r.w + ' of ' + r.n : DASH, 'times it happened') +
       tile('Rate', r.rateTxt, r.held ? 'of ' + r.n : '') +
-      tile('Favourite ' + MIDDOT + ' underdog', FD.value, FD.sub) +
+      // founder 2026-11-29: a point-by-point situation has no role split yet (totals only), so it shows three tiles, not an empty fourth
+      (FD.none ? '' : tile('Favourite ' + MIDDOT + ' underdog', FD.value, FD.sub)) +
       tile('Vs tour', r.T.txt, r.T.base ? 'tour ' + r.T.base : 'no tour rate', edgeCol(r.T));
-    var pills = '<div style="display:flex;gap:3px;background:var(--pp-x-track);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;margin-bottom:12px;">' +
+    var pills = '<div style="display:flex;gap:3px;background:var(--pp-x-track);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;">' +
       [['all', 'All'], ['yes', 'Happened'], ['no', 'Did not']].map(function (s) {
         var on = f === s[0];
         return '<span data-pp2="lt-spotf" data-v="' + s[0] + '" style="cursor:pointer;white-space:nowrap;padding:5px 12px;border-radius:7px;font-size:11px;' +
@@ -16497,7 +16559,7 @@
       }).join('') + '</div>';
     var list;
     if (r.src !== 'set') {
-      list = '<div style="padding:18px 0;font-size:12.5px;color:var(--text-label);">This row is counted from the point-by-point store, which keeps his totals, not a match list.</div>';
+      list = '<div style="padding:18px 0;font-size:12.5px;color:var(--text-label);">Only the totals are kept for this situation, so there is no list of matches.</div>';
     } else {
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       var items = M.rows.map(function (m) {
@@ -16508,7 +16570,9 @@
         .filter(function (x) { return f === 'all' || (f === 'yes') === x.hit; });
       var C = 'padding:7px 0;border-top:1px solid var(--line);';
       var head = [['', 'left'], ['Date', 'left'], ['Opponent', 'left'], ['Event', 'left'], ['Rd', 'left'], ['Score', 'left'], ['Happened', 'right']].map(function (h) {
-        return '<span style="' + LT_CAPS + 'text-align:' + h[1] + ';padding-bottom:8px;border-bottom:1px solid var(--pp-x-edge-12);white-space:nowrap;">' + h[0] + '</span>';
+        // founder 2026-11-29: the column names stay under the pinned title (73px head - the scrim's 40px padding); the shadow covers the 10px column gaps
+        return '<span style="' + LT_CAPS + 'text-align:' + h[1] + ';padding:8px 0;border-bottom:1px solid var(--pp-x-edge-12);white-space:nowrap;' +
+          'position:sticky;top:33px;z-index:4;background:var(--card);box-shadow:10px 0 0 var(--card),-10px 0 0 var(--card);align-self:stretch;">' + h[0] + '</span>';
       }).join('');
       var body = items.map(function (x) {
         var m = x.m, d = String(m.date), good = r.inv ? !x.hit : x.hit;
@@ -16532,22 +16596,30 @@
       '<div data-pp2-mhead="1" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;' + LT_STICKY_HEAD + 'margin-bottom:4px;">' +
         '<div style="display:flex;flex-direction:column;gap:4px;min-width:0;"><span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;">' +
           esc(r.label) + '</span><span style="font-size:12.5px;color:var(--text-label);">' + esc(scope) + '</span></div>' + LT_CLOSE('lt-close') + '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;">' + tiles + '</div>' +
-      (r.src === 'set' ? pills : '') + list + '</div>', 'lt-scrim');
+      '<div style="display:grid;grid-template-columns:repeat(' + (FD.none ? 3 : 4) + ',minmax(0,1fr));gap:8px;margin-bottom:14px;">' + tiles + '</div>' +
+      // founder 2026-11-29: the square in front of each match is the match result, said in words beside the buttons
+      (r.src === 'set' ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">' + pills +
+        '<span data-lt-sqkey="1" style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-label);white-space:nowrap;">' +
+          '<span style="width:8px;height:8px;border-radius:2px;background:var(--pos);"></span>won the match' +
+          '<span style="width:8px;height:8px;border-radius:2px;background:var(--neg);margin-left:10px;"></span>lost the match</span></div>' : '') + list + '</div>', 'lt-scrim');
   }
   // final 2026-11-26: the spot's rate as favourite · as underdog (shorter / longer closing price, ltRoleOf); a rate needs 5
   // cases, else a dash; pbp rows keep no match list, so both read a dash. Matches with no closing pair are in neither.
   function ltSpotRoles(M, r) {
-    if (r.src !== 'set' || !r.held) return { value: DASH + ' ' + MIDDOT + ' ' + DASH, sub: r.src !== 'set' ? 'no match list for this row' : '' };
-    var c = { fav: [0, 0], dog: [0, 0] };
-    M.rows.forEach(function (m) {
+    // founder 2026-11-29: a pbp row reads the builder's own split (situational.json `fav` / `dog`, occasions under the
+    // role he closed in); a role needs 10 occasions for a rate. A file without the split keeps the three-tile popup.
+    var pbpC = r.src !== 'set' && r.held && r.roles ? r.roles : null;
+    if (!pbpC && (r.src !== 'set' || !r.held)) return { value: DASH + ' ' + MIDDOT + ' ' + DASH, sub: r.src !== 'set' ? 'no match list for this row' : '', none: r.src !== 'set' };
+    var c = { fav: [0, 0], dog: [0, 0] }, min = pbpC ? 10 : 5;
+    if (pbpC) ['fav', 'dog'].forEach(function (k) { var x = pbpC[k] || { w: 0, l: 0 }; c[k] = [x.w, x.w + x.l]; });
+    else M.rows.forEach(function (m) {
       var role = ltRoleOf(m), hit = null;
       if (!role) return;
       (ltEvents(m) || []).forEach(function (e) { if (e[0] === r.id) hit = e[1]; });
       if (hit == null) return;
       c[role][1]++; if (hit) c[role][0]++;
     });
-    var pc = function (x) { return x[1] >= 5 ? Math.round(100 * x[0] / x[1]) + '%' : DASH; };
+    var pc = function (x) { return x[1] >= min ? Math.round(100 * x[0] / x[1]) + '%' : DASH; };
     return { value: pc(c.fav) + ' ' + MIDDOT + ' ' + pc(c.dog), sub: c.fav[0] + ' of ' + c.fav[1] + ' ' + MIDDOT + ' ' + c.dog[0] + ' of ' + c.dog[1], c: c };
   }
   function ltAppliedTxt(M) {
@@ -16578,7 +16650,7 @@
       { hook: 'lt-win', items: LT_WIN, cur: M.S.win },
       { hook: 'lt-surf', items: LT_SURF, cur: M.S.surf }], groups: ltFilterGroups(p, M) });
     var tiles = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;">' +
-      ltTileHtml('Strongest spot', M.best) + ltTileHtml('Weakest spot', M.worst) + ltHeatTileHtml(p, M) + '</div>';
+      ltTileHtml('Strongest spot', M.best) + ltTileHtml(M.worst && M.worst.key.edge > 0 ? 'Smallest edge' : 'Weakest spot', M.worst) + ltHeatTileHtml(p, M) + '</div>';
     return LT_STYLE + '<div data-lt="body" style="display:flex;flex-direction:column;gap:16px;">' + bar + tiles +
       (M.groups.length ? ltCardHtml(p, M) : renderSituational(p)) + '</div>' + ltSpotBoxHtml(p, M);
   }

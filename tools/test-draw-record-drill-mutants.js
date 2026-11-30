@@ -18,7 +18,7 @@ const MUTANTS = [
   ['src', 'pending prices print a figure', "S.join === 'pending' ? { label: 'On the price'", "false ? { label: 'On the price'"],
   ['src', 'the P&L total without its priced count', "' flat 1u on ' + priced.length + ' of ' + counted.length + ' priced'", "' flat 1u'"],
   ['src', 'Esc closes the whole modal from the box', "    if (state.fb) { state.fb = null; repaint(); return; }", ""],
-  ['src', 'an empty row opens a box', "var hook = none ? '' : 'data-pp2=\"fb-open\" data-box=\"'", "var hook = 'data-pp2=\"fb-open\" data-box=\"'"],
+  ['src', 'a zero-match row is drawn again (founder 2026-11-29: left out)', "if (played.length) items = played;", "if (false) items = played;"],
   ['src', 'a walkover row keeps the sheet hook', "return { id: null, hook: r.sc.wo ? '' : 'data-pp2=\"draw-sheet\" data-v=\"' + r.i", "return { id: null, hook: 'data-pp2=\"draw-sheet\" data-v=\"' + r.i"],
   ['src', 'Team events left out of Level', "if (m.lv === 'D') return 'Team events';", "if (m.lv === 'D') return null;"],
   ['src', 'rounds numbered from his own first match (byes ignored)', "      var first = splDrawFirst(m), own = seen[String(m.t || '')];", "      var first = 9, own = seen[String(m.t || '')];"],

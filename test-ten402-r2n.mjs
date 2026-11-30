@@ -208,7 +208,9 @@ test('r3.2 Player Profile → Record per tournament: each row prints sfEventName
   for (const [k, v] of Object.entries(want)) { assert.equal(I.tournDisplayName(k, 'Masters 1000'), v, k); assert.equal(P.sfEventName(k), v, 'the page\'s one name: ' + k); }
   assert.equal(I.tournLevelMeta('Masters 1000'), 'Masters 1000');
   assert.equal(I.tournLevelMeta('ATP 500'), 'ATP 500');
-  for (const l of ['Grand Slam', 'Tour Finals', null]) assert.equal(I.tournLevelMeta(l), '', String(l));
+  // founder 2026-11-29: every row carries its level, Grand Slams and the Tour Finals too
+  for (const l of ['Grand Slam', 'Tour Finals']) assert.equal(I.tournLevelMeta(l), l);
+  assert.equal(I.tournLevelMeta(null), '');
   // the list, rendered: S. Korda's 54 rows (Davis Cup folded)
   const st = I.state, saved = Object.assign({}, st);
   Object.assign(st, { key: p.key, modal: 'tourn', tournOpen: null, tournQuery: '' });
@@ -227,7 +229,7 @@ test('r3.2 Player Profile → Record per tournament: each row prints sfEventName
   const by = k => rows.find(r => r.key === k);
   assert.deepEqual(by('Cincinnati'), { key: 'Cincinnati', name: 'Cincinnati Open', meta: 'Masters 1000' });
   assert.deepEqual(by('Canada Masters'), { key: 'Canada Masters', name: 'Canadian Open', meta: 'Masters 1000' });
-  assert.equal(by('French Open').meta, '', 'a Slam has no meta');
+  assert.equal(by('French Open').meta, 'Grand Slam', 'a Slam carries its level (founder 2026-11-29)');
   // the record is untouched by the name: the same W–L per data name with or without the one-name function
   const old = load(null).tournViews(p);
   assert.deepEqual(views.map(v => [v.name, v.won, v.lost, v.n]).sort(), old.map(v => [v.name, v.won, v.lost, v.n]).sort());

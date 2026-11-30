@@ -26,7 +26,7 @@ H.check('8.1 role strip: three cells padded 20/24, meta "n matches", subline "to
   const h = win(), cs = cells(h);
   assert.strictEqual(cs.length, 3, 'cells ' + cs.length);
   cs.forEach((c, i) => {
-    assert(/padding:20px (24px|48px) 20px 24px/.test(c), 'cell ' + i + ' padding');
+    assert(/padding:20px 24px;/.test(c), 'cell ' + i + ' padding');   // all three tiles the same since the "?" left the third (founder 2026-11-29)
     assert(/data-mk-meta[^>]*>(\d+ matches?|no matches)</.test(c), 'cell ' + i + ' meta');
     assert(/data-mk-sub[^>]*>(tour [+−]\d+\.\d\d%|tour —|nothing priced in this filter)</.test(c), 'cell ' + i + ' subline: ' + T(c));
   });
@@ -62,7 +62,7 @@ H.check('8.1 chart: padding 24, one head line (caps title + n matches, total rig
   // v5 §8 (2026-11-19): caps "Break even" at the zero line's right end; the head is "Cumulative return" 18/800
   assert(/text-transform:uppercase;[^"]*">Break even<\/span>/.test(ch), 'Break even is not the caps label');
   assert(/font-size:18px;font-weight:800;[^"]*">Cumulative return</.test(ch), 'the 18/800 head is missing');
-  assert(/data-mk-total[^>]*>([+−]\d+\.\du|—)</.test(ch), 'total in units');
+  assert(/data-mk-total[^>]*>([+−]\d+\.\d\du|—)</.test(ch), 'total in units');
   assert(!/RETURN · FLAT|Return · flat/i.test(T(ch)) && !/white-space:nowrap;">[+−]?[\d.]+%<\/span>/.test(ch), 'second caption or a % axis on the chart');
   return 'one head line';
 });

@@ -59,7 +59,7 @@ const PP2_MUTANTS = [
   ['r3: the profile row ignores the page\'s one name', "    var sf = typeof window.sfEventName === 'function' ? window.sfEventName : null;", '    var sf = null;'],
   ['r3: the tier back in the profile row\'s name', '    if (one) return one;', "    if (one) return level && level !== 'Grand Slam' ? one + ' ' + level : one;"],
   ['r3: the profile row drops its level meta', "(tournLevelMeta(t.level) ? '<span class=\"pp2-tlevel\"", "(false ? '<span class=\"pp2-tlevel\""],
-  ['r3: the year-end finals carry a level meta', "return !level || level === 'Grand Slam' || level === 'Tour Finals' ? '' : String(level);", "return !level || level === 'Grand Slam' ? '' : String(level);"],
+  ['r3: a Grand Slam row loses its level meta (founder 2026-11-29: every row carries it)', "return level ? String(level) : '';", "return !level || level === 'Grand Slam' ? '' : String(level);"],
   // Profile v2: the search test sits inside the level/surface filter (renderTournModal) — same rule, new line.
   ['r3: search forgets the tier', " ||\n        tournLevelMeta(t.level).toLowerCase().indexOf(q) >= 0)) return false;", ')) return false;'],
 ];

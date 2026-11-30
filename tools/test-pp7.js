@@ -5,7 +5,7 @@
 //   splits    Level & round: 1300px drawer, 1170 content, equal value columns per view, every head + value centred,
 //             short heads with the full name on hover, cards paired by length
 //   matchup   Match-up record: head = the title only; the site toolbar (Window then Surface, 12.5 pills, 16% edge);
-//             grid minmax(290px,2.6fr); list heads not caps; the Best / Toughest badge directly after the name
+//             grid minmax(340px,2.6fr); list heads not caps; the Best / Toughest badge directly after the name
 //   styles    Playing styles tab: label column 176, rows 54, opened-card list head not caps, average edge mono 24
 //   live      Record by situation: ONE grid 190px · situation · 4 × 88px, heads Group … vs tour, the four figure columns
 //             centred; spot box third tile "Favourite · underdog" = the real split by closing price
@@ -50,7 +50,7 @@ function splitsMutant(pairs) {
 }
 const splitsOk = X => {
   assert.strictEqual(X.MODAL_WIDTH.splits, 1300, 'drawer width');
-  const want = { results: ['W–L', 'Win %', 'vs avg', 'vs tour'], sets: ['TB won', 'TB / m', 'Games', 'Sets', 'vs avg', 'vs tour'], service: ['Aces', 'DF', 'Hold', 'Break', 'vs avg', 'vs tour'] };
+  const want = { results: ['W–L', 'Win %', 'vs his avg', 'vs tour'], sets: ['TB won', 'TB / m', 'Games', 'Sets', 'vs his avg', 'vs tour'], service: ['Aces', 'DF', 'Hold', 'Break', 'vs his avg', 'vs tour'] };
   const cols = { results: 'repeat(4,81px)', sets: 'repeat(6,70px)', service: 'repeat(6,68px)' };
   const order = { results: ['By round', 'Extra stats', 'Level', 'Opponent rank'], sets: ['By round', 'Level', 'Opponent rank', 'Extra stats'] };
   Object.keys(want).forEach(v => {
@@ -70,7 +70,7 @@ const splitsOk = X => {
 H.check('splits · 1300 / 1170, equal centred columns, short heads with hover names, cards paired by length', () => splitsOk(loadSplits(path.join(__dirname, '..', 'player-profile-v2.js'))));
 H.mustFail('CONTROL · the pre-ruling Level & round (1180, right-aligned long heads) fails', () => splitsOk(splitsMutant([
   ["splits: 1300, market", "splits: 1180, market"],
-  ["results: [['W' + ENDASH + 'L'], ['Win %'], ['vs avg', 0, 'Win rate vs his average']", "results: [['W' + ENDASH + 'L'], ['Win %'], ['vs his avg', 0, 'Win rate vs his average']"]])));
+  ["results: [['W' + ENDASH + 'L'], ['Win %'], ['vs his avg', 0, 'Win rate vs his average']", "results: [['W' + ENDASH + 'L'], ['Win %'], ['vs avg', 0, 'Win rate vs his average']"]])));
 H.mustFail('CONTROL · the old pairing (By round, Level, Opponent rank, Extra stats in every view) fails', () => splitsOk(splitsMutant([
   ["(view === 'results' ? ['By round', 'Extra stats', 'Level', 'Opponent rank'] : ['By round', 'Level', 'Opponent rank', 'Extra stats'])", "['By round', 'Level', 'Opponent rank', 'Extra stats']"]])));
 
@@ -84,12 +84,12 @@ const matchupOk = X => {
   assert(!/data-v="l24"/.test(h), 'a Last 24 months pill');
   assert(/data-pp2="sty-win"[^>]*aria-pressed="true"[^>]*style="[^"]*font-size:12\.5px;[^"]*border:1px solid var\(--edge-16\)/.test(h), 'the picked pill has no 16% edge');
   assert(!/% win rate/.test(t) && !/>backing him</.test(h), 'record / win rate / yield are back in the head');
-  assert(/grid-template-columns:minmax\(290px,2\.6fr\) minmax\(48px,1fr\)/.test(h), 'table grid');
+  assert(/grid-template-columns:minmax\(340px,2\.6fr\) minmax\(48px,1fr\)/.test(h), 'table grid');
   assert(!/data-pp2="sty-sort"[^>]*style="[^"]*text-transform:uppercase/.test(h), 'caps list heads');
   // the badge sits in the name's own inline-flex (gap 8), never pushed right (the fixture has no archetype file: read the source)
   assert(/\(mk \? '<span data-pp2-stymark title="' \+ esc\(mk\.tip\) \+ '" style="flex:none;align-self:center;'/.test(X.__src || SRC), 'the badge is not directly after the name');
 };
-H.check('matchup · title-only head, site toolbar Window then Surface, 290px name column, badge after the name', () => matchupOk(I));
+H.check('matchup · title-only head, site toolbar Window then Surface, 340px name column, badge after the name', () => matchupOk(I));
 H.mustFail('CONTROL · the pre-ruling head (record + win rate + backing) fails', () => matchupOk(mutant([
   ["'<span style=\"font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);\">' + esc(title) + '</span></div>' +   // final 2026-11-26: the title only",
     "'<span style=\"font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);\">' + esc(title) + '</span><span>50% win rate</span></div>' +"]])));
@@ -232,8 +232,8 @@ const toolbarOk = X => {
   assert(/data-pp2-tournbar="1" style="[^"]*padding:12px 14px 12px 18px;/.test(t), 'tournament bar');
   assert(/width:210px;height:34px;/.test(t), 'search 34px');
   assert(/data-pp2-tournshown="1"/.test(t), 'no count after the "?"');
-  assert.strictEqual(X.tournShownText([{ won: 10, lost: 2 }, { won: 4, lost: 3 }]), '2 tournaments · 14–5');
-  assert.strictEqual(X.tournShownText([{ won: 1, lost: 0 }]), '1 tournament · 1–0');
+  assert.strictEqual(X.tournShownText([{ won: 10, lost: 2 }, { won: 4, lost: 3 }]), '2 ATP tournaments · 14–5');
+  assert.strictEqual(X.tournShownText([{ won: 1, lost: 0 }]), '1 ATP tournament · 1–0');
   reset(X, { modal: 'tourn', tourLevel: 'ITF', tourSurf: 'Grass', tournQuery: 'zzzz' });
   const e = T(X.renderTournModal(p));
   assert(/No tournaments match these filters/.test(e) && /Back to ATP · all surfaces/.test(e), 'the empty state');

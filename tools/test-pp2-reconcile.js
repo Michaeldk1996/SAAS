@@ -1837,11 +1837,11 @@ check('profile v2 · Calendar tiles: Best surface · Best swing · Worst swing �
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null, info: null });
   CAL_FM.forEach((k) => { I.state[k] = 'all'; });
   const html = I.renderSeasonModal(CAL_P), t = TXT(html);
-  ['Best surface', 'Best swing', 'Worst swing', 'Swing opener'].forEach((cap) => assert(new RegExp('>' + cap + '<', 'i').test(html), `the ${cap} tile is missing`));
+  ['Best surface', 'Best swing by win rate', 'Worst swing by win rate', 'Swing opener'].forEach((cap) => assert(new RegExp('>' + cap + '<', 'i').test(html), `the ${cap} tile is missing`));
   assert(!/Career yield|Best month|Seasons on record/.test(t), 'a retired v1 tile survived');
   // AUS holds the 12 priced January 2025 matches (8 × +0.50 − 4 × 1.00 = 0.00u); Miami (1 priced) is under the gate
   // v3 D2: name 16/700 · Win rate | Yield columns ("n priced" under the yield) · one grey line
-  assert(/BEST SWING Australian \d+% Win rate 11–13 [+−]?[\d.]+% Yield 12 priced/i.test(t), 'Best swing is not Australian on its 12 priced: ' + (/BEST SWING.{0,80}/i.exec(t) || [''])[0]);
+  assert(/BEST SWING BY WIN RATE Australian \d+% Win rate 11–13 [+−]?[\d.]+% Yield 12 priced/i.test(t), 'Best swing is not Australian on its 12 priced: ' + (/BEST SWING.{0,80}/i.exec(t) || [''])[0]);
 }));
 mustFail('[neg] the gate check would catch a 1-match month reaching a tile', () => withCal(() => {
   const info = I.calMonths(I.calSpineFiltered(CAL_P));
@@ -1859,11 +1859,8 @@ check('item 3 · the subtitle M is the GRID total and carries the span', () => w
   // the day the export is dropped, which is the vacuous shape this file bans.
   assert(typeof I.modalSubtitle === 'function', 'modalSubtitle is not exported — item 3 unchecked');
   const sub = I.modalSubtitle('season', CAL_P, {});
-  assert(sub.includes(`${CAL_EXPECT.grid} matches`),
-    `subtitle says "${sub}" — M must be the grid total`);
-  assert(sub.includes('2025–2026'), `subtitle "${sub}" carries no year span`);
-  assert(!sub.includes(`${CAL_EXPECT.spine} matches`),
-    'the subtitle reverted to the careerByYear total');
+  // founder 2026-11-29: the count and the span show ONCE, in the Calendar form card; the popup's subtitle carries neither
+  assert(!/\d+ matches|\d{4}/.test(sub), `subtitle "${sub}" repeats the count or the span the card already shows`);
   console.log(`        subtitle M=${sc.n} (grid) with span ${sc.from}–${sc.to}; spine is ${sc.m}`);
 }));
 
@@ -3279,7 +3276,7 @@ checkCareer('items 5,12,17-21,25,27-29 · the v2 controls, chart, table and dril
     ['brackets', '>Serve-first</span>'],
     ['table head', '>Archetype</span>'],
     ['sortable heads', 'data-pp2="sty-sort" data-v="pct"'],
-    ['table tracks', 'grid-template-columns:minmax(290px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;'],
+    ['table tracks', 'grid-template-columns:minmax(340px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;'],
     ['(?) icons', 'data-pp2="info" data-v="sty1"'],
   ];
   assert(html.indexOf('dot size = matches') < 0, `${subject.name}: the v3 unit caption is back (v4 §0.4)`);
@@ -4074,7 +4071,7 @@ check('the Playing profile modal renders real figures, not a grid of dashes', ()
     I.state.modal = 'profile'; I.state.hbSurf = 'all';
     const html = I.renderProfileModal(PLAYERS[key]);
     if (/undefined|NaN|\[object/.test(html)) leaks++;
-    if (/>\d+%</.test(html)) withFigures++;
+    if (/>\d+(\.\d)?%</.test(html)) withFigures++;   // tour figures print one decimal (founder 2026-11-29)
   }
   assert.strictEqual(leaks, 0, `${leaks} profiles leaked undefined/NaN into the DOM`);
   assert(withFigures >= HB_KEYS.length * 0.9,
@@ -6035,9 +6032,9 @@ mustFail('[neg] the search check would catch the retired full-width field', () =
 // padding 0 10px shared by head and rows, sortable heads, an always-on 6px --bar on --track (no 50% tick), the 6% white
 // row hover, the level and surface pills.
 check('§5.3 items 6-7 · seven columns on the v2 grid, with SURFACE, the bar and BACKING', () => {
-  const grid = 'grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 68px 8px;gap:0 12px';   // v5 §4
+  const grid = 'grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 96px 8px;gap:0 12px';   // v5 §4
   assert(T_HTML.indexOf(grid) > 0, 'the head/row grid tracks are not the v2 export\'s');
-  ['Tournament', 'Surface', 'Best', 'W–L', 'Wins · losses', 'Win %', 'Backing'].forEach((h) => {
+  ['Tournament', 'Surface', 'Best', 'W–L', 'Wins · losses', 'Win %', 'Backing him'].forEach((h) => {
     assert(T_HTML.indexOf('>' + h + '</span>') > 0, `the ${h} column head is missing`);
   });
   ['name', 'wl', 'pct', 'roi'].forEach(k => assert(T_HTML.indexOf('data-pp2="tourn-sort" data-v="' + k + '"') > 0, `the ${k} head is not sortable`));
@@ -6118,7 +6115,7 @@ check('§5.3 item 10 → TEN-402 r3 · display names are the page\'s ONE event n
   assert.strictEqual(I.tournDisplayName('Cup', null), 'ATP Cup');
   assert.strictEqual(I.tournDisplayName('Estoril', 'ATP 250'), 'Estoril', 'an ATP 250 keeps its city');
   assert.strictEqual(I.tournLevelMeta('Masters 1000'), 'Masters 1000');
-  assert.strictEqual(I.tournLevelMeta('Grand Slam'), '');
+  assert.strictEqual(I.tournLevelMeta('Grand Slam'), 'Grand Slam');   // founder 2026-11-29: Grand Slam rows carry their level
   // unknown -> its own (cleaned) name
   assert.strictEqual(I.tournDisplayName('Nowhere Cup', null), 'Nowhere Cup');
   // off the page (no sfEventName) the module's own map is the fallback, and an unmapped name is recorded
@@ -6351,7 +6348,7 @@ function v4TournChrome(html) {
   const head = html.slice(html.indexOf('data-pp2-tourn-head="1"'), html.indexOf('data-pp2-tourn-list="1"'));
   assert(!/border-bottom:1px/.test(head), 'the column header still draws its own rule');
   // v5 §4: W–L 13 mono grey
-  assert(/font-size:13px;color:var\(--pp-x-text-soft\);text-align:right;white-space:nowrap;">\d+–\d+</.test(html), 'the W–L is not 13 soft');   // final 2026-11-26: #c6ccdb
+  assert(/font-size:13px;color:var\(--pp-x-text-soft\);text-align:center;white-space:nowrap;">\d+–\d+</.test(html), 'the W–L is not 13 soft');   // final 2026-11-26: #c6ccdb
 }
 check('v4 §4 · Record per tournament: band, one card, no header rule, W–L soft ink', () => v4TournChrome(T_HTML));
 mustFail('[neg] the v4 §4 check would catch the v3 standalone header and --inner band', () => {
@@ -6418,7 +6415,7 @@ mustFail('[neg] the swing check would catch the pre-fix rule (no country for Mur
 });
 
 check('§5.3 item 20 · both lists scroll under the file\'s caps', () => {
-  assert(T_HTML.indexOf('max-height:calc(calc(100vh / var(--sf-z, 1)) - 270px);min-height:420px;overflow-y:auto') > 0,
+  assert(T_HTML.indexOf('max-height:calc(calc(100vh / var(--sf-z, 1)) - 348px);min-height:300px;overflow-y:auto') > 0,
     'the tournament list has no scroll cap');
   I.state.tournOpen = 'Australian Open';
   const open = I.renderTournModal(ZVEREV);

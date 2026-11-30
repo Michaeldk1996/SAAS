@@ -125,7 +125,7 @@ H.mustFail('CONTROL · the pre-ruling bar scale (yield gap over the 20-match pic
 // ── cols ────────────────────────────────────────────────────────────────────────────────────────────────────
 H.check('cols · a swing with no match in the selection has no column; one he played does', () => {
   const html = cal({ calWin: 'l52' });
-  const heads = [...(/data-pp2-calsc="a"[\s\S]*?(?=data-pp2-calsc="b")/.exec(html) || [''])[0].matchAll(/<span title="([^"]*)" style="align-self:end;display:flex/g)].map(x => x[1]);
+  const heads = [...(/data-pp2-calsc="a"[\s\S]*?(?=data-pp2-calsc="b")/.exec(html) || [''])[0].matchAll(/<span title="([^"]*)" style="align-self:stretch;justify-content:flex-end;/g)].map(x => x[1]);
   I.resetState(KEY); Object.assign(I.state, { key: KEY, calWin: 'l52' });
   const cut = I.mkCut('l52'), rows = I.calRows(p).filter(x => String(x.r.date) >= cut);
   const played = I.CAL_SW.filter(s => rows.some(x => x.sw === s.k)), missing = I.CAL_SW.filter(s => !rows.some(x => x.sw === s.k));
@@ -175,7 +175,7 @@ H.check('sit · Last 52 weeks reads the w52 node: every point-by-point row has a
   const rows = sitHeld({ meta: { players: 1 }, tour: {}, tour52: Object.fromEntries(ROWS.map(id => [id, { pct: 40 }])),
     players: { [KEY]: { matches: 60, rows: recs(30, 30), w52: { matches: 25, rows: recs(12, 13) } } } }, 'w52');
   rows.forEach(r => { assert(r.held, r.id + ' is not held on Last 52 weeks'); assert.strictEqual(r.rec, '12 of 25', r.id + ' reads ' + r.rec + ', not the w52 node'); });
-  assert(rows.some(r => r.T && r.T.base === '40%'), 'Vs tour does not read tour52');
+  assert(rows.some(r => r.T && r.T.base === '40.0%'), 'Vs tour does not read tour52');
 });
 H.check('sit · a file without the w52 node dashes Last 52 weeks with the reason; Last 24 months is unchanged', () => {
   const store = { meta: { players: 1 }, tour: {}, players: { [KEY]: { matches: 60, rows: recs(30, 30) } } };
