@@ -1,174 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-11-21T23:09:42.301Z",
-   "activeTournaments": [
-    "Finals"
-   ],
-   "tournaments": [
-    {
-     "name": "Finals",
-     "key": "2794",
-     "sources": [],
-     "fromOutlets": 29,
-     "counts": {
-      "candidates": 29,
-      "droppedNotVerbatim": 0,
-      "droppedNoPlayer": 0,
-      "droppedAmbiguous": 0,
-      "notTranslatedNoKey": 0,
-      "notTranslatedApiError": 2,
-      "droppedTranslationCheck": 0,
-      "droppedEnglishExists": 0,
-      "mergedSameQuote": 0,
-      "alreadyHeld": 0,
-      "items": 27,
-      "tokens": {
-       "input": 0,
-       "output": 0
-      },
-      "modelError": {
-       "http": 400,
-       "detail": "HTTP 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\""
-      },
-      "retryUrls": 2
-     },
-     "digests": {
-      "cards": 50,
-      "kept": 36,
-      "made": 0,
-      "failed": 0,
-      "waiting": 2,
-      "single": 12
-     },
-     "added": 1,
-     "held": 292,
-     "byCategory": {
-      "Interviews": 58,
-      "Quotes": 216,
-      "Injuries": 18
-     },
-     "finishedMatches": 7,
-     "matchesWithWinnerQuote": 7
-    },
-    {
-     "name": "ATP Tour",
-     "key": "tour",
-     "sources": [],
-     "fromOutlets": 25,
-     "counts": {
-      "candidates": 25,
-      "droppedNotVerbatim": 0,
-      "droppedNoPlayer": 0,
-      "droppedAmbiguous": 0,
-      "notTranslatedNoKey": 0,
-      "notTranslatedApiError": 0,
-      "droppedTranslationCheck": 0,
-      "droppedEnglishExists": 0,
-      "mergedSameQuote": 0,
-      "alreadyHeld": 0,
-      "items": 25,
-      "tokens": {
-       "input": 0,
-       "output": 0
-      },
-      "modelError": null,
-      "retryUrls": 0
-     },
-     "digests": {
-      "cards": 57,
-      "kept": 21,
-      "made": 0,
-      "failed": 0,
-      "waiting": 6,
-      "single": 30
-     },
-     "added": 0,
-     "held": 128,
-     "byCategory": {
-      "Interviews": 99,
-      "Injuries": 8,
-      "Quotes": 21
-     },
-     "finishedMatches": 0,
-     "matchesWithWinnerQuote": 0
-    }
-   ],
-   "newItems": 1,
-   "tokens": {
-    "input": 0,
-    "output": 0
-   },
-   "press": {
-    "matchesLookedUp": 0,
-    "answers": 0
-   },
-   "ttvInbox": {
-    "held": 106,
-    "routed": 23
-   },
-   "atpInbox": {
-    "held": 45,
-    "routed": 28
-   },
-   "outlets": {
-    "read": 131,
-    "withCandidates": 2,
-    "blocked": [
-     "El Deber: the site refuses a plain request",
-     "Tenniskafe: the site refuses a plain request",
-     "TenisovySvet.cz: the site refuses a plain request",
-     "The Indian Express: the site refuses a plain request",
-     "ESPN México (Tenis): unexpected answer",
-     "Monaco Tribune: the site refuses a plain request",
-     "Aftonbladet: unexpected answer",
-     "ESPN: unexpected answer"
-    ],
-    "articlesFetched": 8,
-    "paywalled": 0,
-    "unnamed": 5,
-    "byOutlet": [
-     {
-      "outlet": "TV 2 Sport",
-      "country": "Denmark",
-      "language": "da",
-      "fetched": 1,
-      "candidates": 0
-     },
-     {
-      "outlet": "The Times of India",
-      "country": "India",
-      "language": "en",
-      "fetched": 1,
-      "candidates": 1
-     },
-     {
-      "outlet": "Tennishead",
-      "country": "INT",
-      "language": "en",
-      "fetched": 1,
-      "candidates": 0
-     },
-     {
-      "outlet": "Ubitennis",
-      "country": "Italy",
-      "language": "it",
-      "fetched": 3,
-      "candidates": 2
-     },
-     {
-      "outlet": "Bola Amarela",
-      "country": "Portugal",
-      "language": "pt",
-      "fetched": 2,
-      "candidates": 0
-     }
-    ]
-   },
-   "rehomed": 0,
-   "alerts": []
-  },
-  {
    "at": "2026-11-21T23:40:20.447Z",
    "activeTournaments": [
     "Finals"
@@ -67537,6 +67369,166 @@
       "outlet": "Bola Amarela",
       "country": "Portugal",
       "language": "pt",
+      "fetched": 1,
+      "candidates": 0
+     }
+    ]
+   },
+   "rehomed": 0,
+   "alerts": []
+  },
+  {
+   "at": "2026-11-30T15:41:50.207Z",
+   "activeTournaments": [
+    "Davis Cup - World Group"
+   ],
+   "tournaments": [
+    {
+     "name": "Davis Cup - World Group",
+     "key": "3120",
+     "sources": [],
+     "fromOutlets": 4,
+     "counts": {
+      "candidates": 4,
+      "droppedNotVerbatim": 0,
+      "droppedNoPlayer": 0,
+      "droppedAmbiguous": 0,
+      "notTranslatedNoKey": 0,
+      "notTranslatedApiError": 0,
+      "droppedTranslationCheck": 0,
+      "droppedEnglishExists": 0,
+      "mergedSameQuote": 0,
+      "alreadyHeld": 0,
+      "items": 4,
+      "tokens": {
+       "input": 932,
+       "output": 45
+      },
+      "modelError": null,
+      "retryUrls": 0,
+      "topicsAdded": 1
+     },
+     "digests": {
+      "cards": 27,
+      "kept": 16,
+      "made": 1,
+      "failed": 0,
+      "waiting": 0,
+      "single": 10
+     },
+     "added": 1,
+     "held": 83,
+     "byCategory": {
+      "Quotes": 53,
+      "Interviews": 28,
+      "Injuries": 2
+     },
+     "finishedMatches": 6,
+     "matchesWithWinnerQuote": 5
+    },
+    {
+     "name": "ATP Tour",
+     "key": "tour",
+     "sources": [],
+     "fromOutlets": 4,
+     "counts": {
+      "candidates": 4,
+      "droppedNotVerbatim": 0,
+      "droppedNoPlayer": 0,
+      "droppedAmbiguous": 0,
+      "notTranslatedNoKey": 0,
+      "notTranslatedApiError": 0,
+      "droppedTranslationCheck": 0,
+      "droppedEnglishExists": 0,
+      "mergedSameQuote": 0,
+      "alreadyHeld": 0,
+      "items": 4,
+      "tokens": {
+       "input": 817,
+       "output": 123
+      },
+      "modelError": null,
+      "retryUrls": 0,
+      "topicsAdded": 2
+     },
+     "digests": {
+      "cards": 86,
+      "kept": 41,
+      "made": 0,
+      "failed": 0,
+      "waiting": 0,
+      "single": 45
+     },
+     "added": 0,
+     "held": 221,
+     "byCategory": {
+      "Interviews": 159,
+      "Injuries": 21,
+      "Quotes": 41
+     },
+     "finishedMatches": 0,
+     "matchesWithWinnerQuote": 0
+    }
+   ],
+   "newItems": 1,
+   "tokens": {
+    "input": 3067,
+    "output": 841
+   },
+   "press": {
+    "matchesLookedUp": 0,
+    "answers": 0
+   },
+   "ttvInbox": {
+    "held": 106,
+    "routed": 0
+   },
+   "atpInbox": {
+    "held": 61,
+    "routed": 7
+   },
+   "outlets": {
+    "read": 131,
+    "withCandidates": 1,
+    "blocked": [
+     "El Deber: the site refuses a plain request",
+     "Tenniskafe: the site refuses a plain request",
+     "TenisovySvet.cz: the site refuses a plain request",
+     "The Indian Express: the site refuses a plain request",
+     "ESPN México (Tenis): unexpected answer",
+     "AS (Diario AS): the site refuses a plain request",
+     "Aftonbladet: unexpected answer",
+     "ESPN: unexpected answer"
+    ],
+    "articlesFetched": 4,
+    "paywalled": 0,
+    "unnamed": 9,
+    "byOutlet": [
+     {
+      "outlet": "TennisUpToDate",
+      "country": "INT",
+      "language": "en",
+      "fetched": 1,
+      "candidates": 1
+     },
+     {
+      "outlet": "Tennishead",
+      "country": "INT",
+      "language": "en",
+      "fetched": 1,
+      "candidates": 0
+     },
+     {
+      "outlet": "Corriere dello Sport",
+      "country": "Italy",
+      "language": "it",
+      "fetched": 1,
+      "candidates": 0
+     },
+     {
+      "outlet": "Le360 Sport",
+      "country": "Morocco",
+      "language": "fr",
       "fetched": 1,
       "candidates": 0
      }

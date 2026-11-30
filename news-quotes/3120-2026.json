@@ -2,8 +2,39 @@
  "tournament": "Davis Cup - World Group",
  "tournamentKey": "3120",
  "season": "2026",
- "updatedAt": "2026-11-30T15:11:56.545Z",
+ "updatedAt": "2026-11-30T15:41:50.207Z",
  "items": [
+  {
+   "id": "quote-6dcb278f6453bf",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": "372",
+   "player": "C. Alcaraz",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-30T15:26:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating F. Cobolli",
+   "eventKey": "12183408",
+   "won": true,
+   "text": "So in the end, it wasn’t that bad",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/every-year-in-the-same-place-feels-a-little-bit-weird-carlos-alcaraz-finds-italys-home-advantage-at-davis-cup-finals-puzzling",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the Italian crowd at the Davis Cup Finals",
+   "settingTried": true,
+   "sourceHash": "58feaa8f1ccdc64e",
+   "publishedAt": "2026-11-30T15:41:50.207Z"
+  },
   {
    "id": "quote-11c1c85e329263",
    "type": "quote",
@@ -2044,6 +2075,55 @@
    "topicTried": true
   },
   {
+   "id": "digest-27744724d2368d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": "372",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "eventKey": "12183408",
+   "context": "after beating F. Cobolli",
+   "category": "Quotes",
+   "timestamp": "2026-11-30T15:26:00.000Z",
+   "members": [
+    "quote-3fafe51ed1a0b5",
+    "quote-6ba5d4d1e403b1",
+    "quote-6dcb278f6453bf",
+    "quote-adc7287c3cf39f",
+    "quote-b8099f61e22109",
+    "quote-c3c68a18d9ed91",
+    "quote-f870aa870ecb91"
+   ],
+   "memberHash": "be6c3a8bbdc88564",
+   "digestedAt": "2026-11-30T15:41:50.207Z",
+   "blocks": [
+    {
+     "label": "after Spain's Davis Cup final loss to Italy",
+     "text": "This one hurts a lot. I'm not going to lie. This is tennis. This is Davis Cup. You can feel like you're almost touching it, but they take it away from you at the end, and that's painful. We were so close, and at the same time so far. When the title finally slips away from you, it really hurts. But I just really want to think we gave it all. We gave everything we had. It didn't come to our side. But we will try again.",
+     "from": [
+      "quote-c3c68a18d9ed91",
+      "quote-6ba5d4d1e403b1",
+      "quote-adc7287c3cf39f",
+      "quote-b8099f61e22109",
+      "quote-3fafe51ed1a0b5",
+      "quote-f870aa870ecb91"
+     ]
+    },
+    {
+     "label": "on the Italian crowd at the Davis Cup Finals",
+     "text": "So in the end, it wasn't that bad.",
+     "from": [
+      "quote-6dcb278f6453bf"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
+  },
+  {
    "id": "digest-db600ddc166cf5",
    "type": "digest",
    "version": 1,
@@ -2112,47 +2192,6 @@
      "text": "I'm really so proud of all of them.",
      "from": [
       "quote-820e1744cca258"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5"
-  },
-  {
-   "id": "digest-27744724d2368d",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": "372",
-   "opponent": "F. Cobolli",
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "eventKey": "12183408",
-   "context": "after beating F. Cobolli",
-   "category": "Quotes",
-   "timestamp": "2026-11-30T13:13:47.279Z",
-   "members": [
-    "quote-3fafe51ed1a0b5",
-    "quote-6ba5d4d1e403b1",
-    "quote-adc7287c3cf39f",
-    "quote-b8099f61e22109",
-    "quote-c3c68a18d9ed91",
-    "quote-f870aa870ecb91"
-   ],
-   "memberHash": "d754428733342882",
-   "digestedAt": "2026-11-30T15:11:56.545Z",
-   "blocks": [
-    {
-     "label": "after Spain's Davis Cup final loss to Italy",
-     "text": "This one hurts a lot. I'm not going to lie. We were so close, and at the same time so far. When the title finally slips away from you, it really hurts. This is tennis. This is Davis Cup. You can feel like you're almost touching it, but they take it away from you at the end, and that's painful. But I just really want to think we gave it all. We gave everything we had. It didn't come to our side. But we will try again.",
-     "from": [
-      "quote-c3c68a18d9ed91",
-      "quote-6ba5d4d1e403b1",
-      "quote-3fafe51ed1a0b5",
-      "quote-adc7287c3cf39f",
-      "quote-b8099f61e22109",
-      "quote-f870aa870ecb91"
      ]
     }
    ],
