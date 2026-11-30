@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:09:58.410Z",
+  "generatedAt": "2026-11-30T03:37:49.475Z",
   "source": "Computed from board-finalized v5.1 archetype labels (playing-styles.json) x TML match results",
   "window": "2000-2026",
   "note": "Win% of row archetype vs column, over matches where BOTH players are in the deployed labelled roster. Full grid incl. the diagonal: same-archetype cells are 50% by construction (coin flip on style) and carry the real match count n. Off-diagonal cells below the sample floor show n but no pct. TEN-88 (2026-08-27 ruling): the current-season api-tennis supplement is now folded into the aggregate matrix as well as the per-player split, so published cells track the live season instead of stopping mid-January.",
@@ -18,14 +18,14 @@
     "Solid Defender": 18,
     "All Court Elite": 3
   },
-  "matchesCounted": 16461,
+  "matchesCounted": 16463,
   "tmlMatchesCounted": 13422,
-  "supplementMatchesInMatrix": 3039,
+  "supplementMatchesInMatrix": 3041,
   "matchesInWindow": 78091,
   "tmlWalkoverExcluded": 413,
   "formRuleExcluded": 47,
   "from": "2002-12-30",
-  "through": "2026-11-28",
+  "through": "2026-11-29",
   "retentionPct": 17.2,
   "archetypes": {
     "Big Server": {
@@ -208,7 +208,7 @@
       },
       "Counterpuncher": {
         "pct": 48,
-        "n": 1635,
+        "n": 1636,
         "w": 783
       },
       "Solid Defender": {
@@ -218,7 +218,7 @@
       },
       "All Court Elite": {
         "pct": 16,
-        "n": 346,
+        "n": 347,
         "w": 56
       }
     },
@@ -282,8 +282,8 @@
       },
       "Attacking Baseliner": {
         "pct": 52,
-        "n": 1635,
-        "w": 852
+        "n": 1636,
+        "w": 853
       },
       "Solid Baseliner": {
         "pct": 60,
@@ -366,8 +366,8 @@
       },
       "Attacking Baseliner": {
         "pct": 84,
-        "n": 346,
-        "w": 290
+        "n": 347,
+        "w": 291
       },
       "Solid Baseliner": {
         "pct": 88,
@@ -1417,8 +1417,8 @@
   "byPlayerSupplement": {
     "source": "api-tennis 2026 finished fixtures",
     "loaded": true,
-    "matchesAdded": 3046,
-    "foldedIntoMatrix": 3039,
+    "matchesAdded": 3048,
+    "foldedIntoMatrix": 3041,
     "dedupedAgainstTml": 135,
     "walkoverExcluded": 26,
     "dedupTolDays": 1
@@ -1427,15 +1427,15 @@
     "note": "Closing odds per meeting row, both players. Book unlabelled (founder ruling): Bet365 for 2026, Pinnacle (Bet365 fallback) for earlier years; dash where no price. Coverage = share of meeting rows with a price on at least one side.",
     "sourceFiles": 23,
     "sourceRows": 59468,
-    "rows": 33016,
-    "priced": 30132,
+    "rows": 33020,
+    "priced": 30136,
     "pricedPct": 91.3,
-    "rows2026": 6362,
-    "priced2026": 4720,
+    "rows2026": 6366,
+    "priced2026": 4724,
     "priced2026Pct": 74.2
   },
   "byPlayerPlayers": 249,
-  "byPlayerEndpointsCounted": 33016,
+  "byPlayerEndpointsCounted": 33020,
   "byPlayer": {
     "martin|a": {
       "name": "A. Martin",
@@ -5658,7 +5658,7 @@
           "l": 13
         },
         "Attacking Baseliner": {
-          "w": 89,
+          "w": 90,
           "l": 18
         },
         "Big Server + First Strike": {
@@ -5679,7 +5679,7 @@
       "name": "L. Musetti",
       "vs": {
         "Attacking Baseliner": {
-          "w": 56,
+          "w": 57,
           "l": 44
         },
         "Counterpuncher": {
@@ -6676,7 +6676,7 @@
         },
         "All Court Elite": {
           "w": 0,
-          "l": 5
+          "l": 6
         },
         "Solid Defender": {
           "w": 6,
@@ -9632,7 +9632,7 @@
         },
         "Counterpuncher": {
           "w": 15,
-          "l": 1
+          "l": 2
         },
         "Big Server + First Strike": {
           "w": 6,
