@@ -708,7 +708,7 @@ test('a hot line opens its meetings (newest first) with Covered / Last five / av
   assert.match(text(det[0][2]), /^25\.10\.25 /, 'newest first');
   // round 7: the event cell is two lines — the event · round over "<surface> · indoor" (xEvSub, + the season's speed)
   assert.match(det[0][2], /<span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:13px; font-weight:600;[^"]*">Swiss Indoors · F<\/span><span style="font-size:11\.5px; color:var\(--h2h-grey\); white-space:nowrap;">Hard · indoor<\/span><\/span>/);
-  assert.match(text(open), /Bo3 only · newest first · click a meeting for its statistics/, 'the detail head names the line\'s basis');
+  assert.match(text(open), /Best of 3 only · newest first · click a meeting for its statistics/, 'the detail head names the line\'s basis');
   runH(h, det[0][1]);
   assert.equal(h.sheets.length, 1, 'the row opened the shared sheet (fhOpenSheet)');
   assert.equal(h.sheets[0], h.view().h2h.F[2].mid);
@@ -990,25 +990,25 @@ test('round 7: Hot lines — Last 5 · All track, the population line, a basis u
   const h = await pairPage(ms);
   h.state.h2hAllLines = true;
   const c = h.call(h.h2hCard, h.view());
-  assert.match(c, /<span data-hotpop [^>]*>Best line per family · all meetings · 6 meetings<\/span>/);
+  assert.match(c, /<span data-hotpop [^>]*>Best line per market · all 6 meetings<\/span>/);
   const win = c.slice(c.indexOf('data-hotwin'));
   assert.match(win, /font-weight:700; color:var\(--h2h-text\);[^>]*>All<\/span>/, 'All is the default');
   const rows = hotRows(c);
   const basis = rows.map(r => (/data-hotbasis[^>]*>([^<]+)</.exec(r.html) || [])[1]);
   assert.ok(basis.every(Boolean), 'a basis under every count');
-  assert.ok(basis.includes('all 6 meetings') && basis.includes('Bo3 only'), basis.join(' | '));
+  assert.ok(basis.includes('all 6 meetings') && basis.includes('Best of 3 only'), basis.join(' | '));
   const o35 = rows.find(r => /Over 3\.5 sets/.test(r.text));
   assert.ok(o35, 'Over 3.5 sets shows: one best-of-5 meeting');
-  assert.match(o35.text, /1 of 1 Bo5 only/, 'the US Open QF went four sets');
+  assert.match(o35.text, /1 of 1 Best of 5 only/, 'the US Open QF went four sets');
   assert.ok(!rows.some(r => /Over 4\.5 sets/.test(r.text)), 'Over 4.5 sets hidden until a meeting covered it');
   // Last 5: the window drops the oldest meeting, the population line and the basis follow
   runH(h, hidOf(win, '>Last 5<'));
   assert.equal(h.state.hotWin, 'l5');
   const c5 = h.call(h.h2hCard, h.view());
-  assert.match(c5, /data-hotpop [^>]*>Best line per family · last 5 meetings · 5 meetings</);
+  assert.match(c5, /data-hotpop [^>]*>Best line per market · last 5 meetings</);
   assert.ok(hotRows(c5).map(r => (/data-hotbasis[^>]*>([^<]+)</.exec(r.html) || [])[1]).includes('last 5 meetings'));
   // a five-set meeting shows Over 4.5 sets
   const h5 = await pairPage(ms.concat([{ date: '2025-09-05', won: false, sets: [[6, 4], [3, 6], [6, 3], [2, 6], [4, 6]], t: 'US Open', round: 'F' }]));
   h5.state.h2hAllLines = true;
-  assert.match(hotRows(h5.call(h5.h2hCard, h5.view())).map(r => r.text).join(' | '), /Over 4\.5 sets[^|]*1 of 2 Bo5 only/);
+  assert.match(hotRows(h5.call(h5.h2hCard, h5.view())).map(r => r.text).join(' | '), /Over 4\.5 sets[^|]*1 of 2 Best of 5 only/);
 });

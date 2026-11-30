@@ -150,14 +150,15 @@ test('Stennisfy Model (founder fix 1, 2026-11-26; replaces 20 Nov): each box sho
   const lohi = (x, y) => [Math.min(+x, +y), Math.max(+x, +y)].map(v => v.toFixed(2)).join(' – ');
   assert.deepEqual([m.aRange, m.bRange], [lohi(m.aPrice, m.aBase), lohi(m.bPrice, m.bBase)], 'low – high, whichever end is lower');
   assert.deepEqual([...card.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aRange, m.bRange], 'the boxes print the ranges');
-  const tip = (/<span class="x-help" title="([^"]*)"/.exec(card) || [])[1] || '';
-  const last = /model layers[^\n]*\nThe range runs from the Elo-only price \(no model layer: A\. One (\S+) · B\. Two (\S+)\) to the full model price \(A\. One (\S+) · B\. Two (\S+)\)\.$/.exec(tip);
-  assert.ok(last, 'the help names both ends of the range, after the model line');
+  // owner 2026-11-30: the "?" opens a box on a click; its Range line names both ends
+  h.state.frOpen = 'help:model'; const tip = h.call(h.modelCard, { model: m, a: A, b: B }); h.state.frOpen = null;
+  const last = />Range<\/span><span [^>]*>From ratings only, Elo \(A\. One (\S+) · B\. Two (\S+)\) to our full model \(A\. One (\S+) · B\. Two (\S+)\)\.</.exec(tip);
+  assert.ok(last, 'the help box names both ends of the range');
   assert.deepEqual(last.slice(1), [m.aBase, m.bBase, m.aPrice, m.bPrice]);
   // control: no base price → the model price alone, no range sentence
   const m0 = Object.assign({}, m, { aBase: null, bBase: null, aRange: null, bRange: null });
-  const c0 = h.call(h.modelCard, { model: m0, a: A, b: B });
-  assert.doesNotMatch(c0, /The range runs/);
+  h.state.frOpen = 'help:model'; const c0 = h.call(h.modelCard, { model: m0, a: A, b: B }); h.state.frOpen = null;
+  assert.match(c0, />Price</); assert.doesNotMatch(c0, />Range</);
   assert.deepEqual([...c0.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aPrice, m.bPrice]);
   // control: the same price both ways reads as one price, never "2.90 – 2.90"
   const hs = HX.load({ html }); const ps = hs.X.__eval('_pairPx');
@@ -476,11 +477,18 @@ test('ruling 2: the return chart draws the loss shading and the vertical month l
   assert.ok((card.match(/stroke="color-mix\(in srgb, var\(--h2h-white\) 4\.5%, transparent\)"/g) || []).length >= 2, 'the vertical month lines');
   assert.match(card, /Break even<\/span>/);
   // ruling 13 (re-ruled 2026-11-18): the founder's own words; only the removed bar / tick were reworded
-  assert.match(card, /title="Cumulative units, flat 1u \(1% of bankroll, so the axis reads in %\) at closing odds on every priced match, oldest to newest; each line spans that player&#39;s own matches \(the dates follow [^)]*\)\. The bright rule is break even\. Retirements settle on Pinnacle rules for all rows\. Last 52 weeks\."/, 'the chart "?" = his text, the retirement words from RET_SETTLE_NOTE, the window');
-  const band = (/<span class="x-help" title="(Win rate = [^"]*)"/.exec(card) || [])[1] || '';
-  assert.match(band, /^Win rate = his win rate at closing odds in the band \(Pinnacle, else Bet365\); break even = the win rate he needs at the band&#39;s average price\. Edge = the gap between them/, 'his book rule and his "Edge = the gap between them"');
-  assert.match(band, /Grey = small sample \(5–9 matches\); under 5, no rate\./, 'his sample rule');
-  assert.match(band, /Retirements settle on Pinnacle rules for all rows\. Last 52 weeks\.$/, 'RET_SETTLE_NOTE and the window, last');
+  assert.doesNotMatch(card, /Running return from backing each player/, 'closed: no chart explanation in the card');
+  h.state.frOpen = 'help:marketchart'; const chart = h.call(h.marketCard, { market: h.call(h.marketVals, A, B, {}), a: A, b: B }); h.state.frOpen = null;
+  assert.match(chart, /Running return from backing each player with 1% of the bankroll at closing odds on every priced match, oldest to newest\. The axis reads in %\./, 'the chart "?" box: his facts');
+  assert.match(chart, /Each line spans that player’s own matches[^<]*\./);
+  assert.match(chart, /Retirements settle on Pinnacle rules for all rows\./, 'the retirement words from RET_SETTLE_NOTE');
+  // owner 2026-11-30: the band "?" opens a box of short lines on a click; the same facts, one per line
+  assert.doesNotMatch(card, /Pinnacle closing odds, else Bet365/, 'closed: no explanation in the card');
+  h.state.frOpen = 'help:market'; const band = h.call(h.marketCard, { market: h.call(h.marketVals, A, B, {}), a: A, b: B }); h.state.frOpen = null;
+  assert.match(band, /His win rate at closing odds in the band, minus the win rate he needs to break even at the band’s average price\. In points\./, 'the edge = the gap between them');
+  assert.match(band, /Pinnacle closing odds, else Bet365\. Retirements settle on Pinnacle rules for all rows\./, 'his book rule and RET_SETTLE_NOTE');
+  assert.match(band, /Small sample \(5–9 matches\)\. Under 5 matches, no rate\./, 'his sample rule');
+  assert.match(band, /Click a band to filter the chart below\. Last 52 weeks\./, 'the window, last');
   assert.doesNotMatch(band, /Bar = |tick = /, 'nothing names the removed bar or tick');
 });
 

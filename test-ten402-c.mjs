@@ -123,7 +123,7 @@ test('Market edge = the Match analysis maths: the site\'s ten MarketEdgeCore.BAN
   assert.doesNotMatch(card, /Needs|>Won</, 'no Won / Needs column');
   // the four tiles: As favourite (the group edge over its priced matches) · As underdog · Best band · Worst band
   const tF = text(card.slice(card.indexOf('F. Full'))), gEdge = (9 - 12 * fb.needs) / 12 * 100;
-  assert.match(tF, new RegExp(`^F\\. Full 12 priced matches [^ ]+ Total return As favourite \\${gEdge >= 0 ? '+' : '−'}${Math.abs(gEdge).toFixed(1)} 12 matches As underdog — No priced matches Best band \\${edge >= 0 ? '+' : '−'}${Math.abs(edge).toFixed(1)} Favourite Worst band \\${edge >= 0 ? '+' : '−'}${Math.abs(edge).toFixed(1)} Favourite `));
+  assert.match(tF, new RegExp(`^F\\. Full 12 priced matches [^ ]+ Total return As favourite \\${gEdge >= 0 ? '+' : '−'}${Math.abs(gEdge).toFixed(1)} 12 matches As underdog — No priced matches Best band \\${edge >= 0 ? '+' : '−'}${Math.abs(edge).toFixed(1)} Favourite Smallest edge \\${edge >= 0 ? '+' : '−'}${Math.abs(edge).toFixed(1)} Favourite `));
   assert.equal(Math.round(fb.needs * 1000), Math.round(12 / (12 * 1.5) * 1000), 'Needs = n / Σ price');
   assert.match(card, /12 priced matches/);
   // half-open bands in thousandths, 2.00 underdog
@@ -185,11 +185,11 @@ test('Market edge windows (round 7): Last 52 weeks (default) · Last 24 months (
   const card = marketOf(h, A, A, { mScope: 'm24' }).html;
   assert.doesNotMatch(card, /class="x-sw/, 'no scope switch in the head or on the chart card');
   // the head: title, its "?" directly after it, the chips at the right; no scope line under it
-  assert.match(card, /<span style="margin:0; font-size:18px; font-weight:800; letter-spacing:-0\.01em; color:var\(--h2h-text\);">Market edge<\/span><span class="x-help"/);
+  assert.match(card, /<span style="margin:0; font-size:18px; font-weight:800; letter-spacing:-0\.01em; color:var\(--h2h-text\);">Market edge<\/span><span style="position:relative; display:flex;"><span class="x-help"/);
   assert.deepEqual([...card.matchAll(/data-frchip="([^"]+)"[^>]*><span>([^<]+)<\/span>/g)].map(x => x[1] + ':' + x[2]), ['Surface:All surfaces', 'Window:Last 24 months', 'Format:All formats', 'Court speed:All speeds']);
   assert.doesNotMatch(text(card), /closing prices|Price sensitivity/, 'no scope line, no sub-head');
   // "Return at a flat 1% stake" carries its "?" directly after it
-  assert.match(card, /Return at a flat 1% stake<\/span><span class="x-help"/);
+  assert.match(card, /Return at a flat 1% stake<\/span><span style="position:relative; display:flex;"><span class="x-help"/);
   // the Window menu: three windows; Last 52 weeks writes the scope 'l52'
   h.state.frOpen = 'market:Window';
   const mh = h.call(h.marketCard, { market: h.call(h.marketVals, A, A, h.state), a: A, b: A });
@@ -225,7 +225,9 @@ test('Return chart: each line spans that player\'s own matches (cChartModel), A 
   assert.ok(guides.length >= 2, 'dotted guides');
   guides.forEach(l => { assert.equal(/y1="([^"]+)"/.exec(l)[1], /y2="([^"]+)"/.exec(l)[1], 'horizontal'); assert.match(l, /stroke="color-mix\(in srgb, var\(--h2h-white\) 12%, transparent\)"/); });
   assert.match(text(card.slice(card.indexOf('Return at a flat'))), /Break even/);
-  assert.match(card, /each line spans that player&#39;s own matches \(the dates follow B\. Two’s\)/);
+  h.state.frOpen = 'help:marketchart';   // owner 2026-11-30: the chart "?" is a click box
+  assert.match(marketOf(h, A, B, { mScope: 'career' }).html, /Each line spans that player’s own matches; the dates follow B\. Two’s\./);
+  h.state.frOpen = null;
   // a band click filters both series to that band; the chip names it and "All bands" clears it
   const X = playerWith(rowsOf([[20, 1.10, true], [30, 1.10, true], [40, 3.0, false], [50, 3.0, true]]));
   const all = h.call(h.marketVals, X, X, {}), one = h.call(h.marketVals, X, X, { mBand: core.bandOf(3.0) });
@@ -253,7 +255,7 @@ test('round 7 (final design 2026-11-26, replaces founder ruling 2\'s Career defa
   assert.equal(h.state.psRecWin, 'w52', 'the page state opens on Last 52 weeks');
   const rows = [recRow(20, true), recRow(200, true), recRow(500, false), recRow(1000, true), recRow(1500, true)];
   const card = h.call(h.stylesCard, styleView(rows, []));
-  assert.match(text(card), /^Record against each style All surfaces Last 52 weeks All formats All speeds /);
+  assert.match(text(card), /^Record against each style \? All surfaces Last 52 weeks All formats All speeds /);
   assert.deepEqual([...card.matchAll(/data-frchip="([^"]+)"/g)].map(x => x[1]), ['Surface', 'Window', 'Format', 'Court speed']);
   assert.doesNotMatch(card, /x-filt|Reset filters|>Filters</, 'the Filters button and panel are gone');
   // founder 2026-11-27 ("both"): every card shows Last 52 weeks (block 0) AND Career (block 1); the Window chip sets the list
@@ -427,7 +429,7 @@ function tourView(P, o, h) {
     cols: [{ p: SIN, agg, state: P ? 'ready' : 'loading' }, { p: ALC, agg: null, state: 'none' }] } };
 }
 const J = x => JSON.parse(JSON.stringify(x));   // a value from the vm realm, compared by content
-const tiles = c => /Best result .*? bets?(?= )/.exec(text(c))[0];
+const tiles = c => /Best result .*? bets? · 1% stake(?= )/.exec(text(c))[0];
 test('ruling 2026-10-08: the Tournament panel draws ONE model — the ledger shows P.all\'s Database prices and Backing = a flat 1% stake over exactly those priced rows', () => {
   const f = tmk({ mid: 'm1', date: '2025-09-07', won: false, round: 'F', opp: 'C. Alcaraz', sets: [[2, 6], [6, 3], [1, 6], [4, 6]], pS: 1, oS: 3, price: 1.81, oppPrice: 2.12, book: 'P' });
   const sf = tmk({ mid: 'm2', date: '2025-09-05', won: true, round: 'SF', opp: 'F. Auger-Aliassime', price: 1.50, oppPrice: 2.60, book: 'B' });
@@ -444,13 +446,13 @@ test('ruling 2026-10-08: the Tournament panel draws ONE model — the ledger sho
   assert.match(led[1], / 1\.50 2\.60 ›$/, 'the semi-final: Bet365');
   assert.match(led[2], / — — ›$/, 'a row the join lacks → dash');
   assert.match(led[3], / 1\.20 4\.50 ›$/, 'the retirement is priced');
-  assert.match(tiles(c), /Backing −0\.3% flat 1% stake · 3 bets$/, 'every return in % (CHANGES 2026-11-17 §4)');
+  assert.match(tiles(c), /Backing him −0\.3% 3 bets · 1% stake$/, 'every return in % (CHANGES 2026-11-17 §4)');
   assert.equal(led.filter(t => !/ — — ›$/.test(t)).length, 3, 'tile "3 priced" = the ledger\'s priced rows');
   assert.match(c, /color:var\(--h2h-down\); white-space:nowrap;">−0\.3%</, 'a loss in --h2h-down, true minus');
   // control: the same edition with the retirement unpriced sums the two completed rows only: −0.5% · 2 bets
   const r4u = Object.assign({}, r4, { price: null, oppPrice: null, book: null, src: null });
   const P2 = { eds: [{ year: '2025', rows: [f, sf, qf, r4u] }] };
-  assert.match(tiles(h.call(h.tourneyCard, tourView(P2, null, h))), /Backing −0\.5% flat 1% stake · 2 bets$/);
+  assert.match(tiles(h.call(h.tourneyCard, tourView(P2, null, h))), /Backing him −0\.5% 2 bets · 1% stake$/);
   // the record head: W–L (en dash) and the rate through the gate (n 4 → the count, no %)
   assert.match(text(c), /J\. Sinner At US Open · since 2025 3–1 4 matches/);
   // the tournament rows: the design grid; Sets "pS–oS"; the score wraps, never cut
@@ -464,7 +466,7 @@ test('Tournament tiles (xTrAgg): Best result · Sets won · Last played (the new
   const old = tmk({ mid: 'y', date: '2023-09-05', won: true, round: 'F', opp: 'D. Medvedev', price: 1.6, oppPrice: 2.4, book: 'P' });
   const P = { eds: [{ year: '2023', result: 'Won', rows: [old] }, { year: '2024', rows: [r] }, { year: '2026', rows: [] }] };
   const h = page({ db: null });
-  assert.equal(tiles(h.call(h.tourneyCard, tourView(P, null, h))), 'Best result Won 2023 Sets won 4–3 57% of sets Last played 2024 lost SF v Fritz Backing −0.4% flat 1% stake · 2 bets');
+  assert.equal(tiles(h.call(h.tourneyCard, tourView(P, null, h))), 'Best result Won 2023 Sets won 4–3 57% of sets Last played 2024 lost SF v Fritz Backing him −0.4% 2 bets · 1% stake');
   assert.equal(P.eds[0].year, '2023', 'control: the list position would read 2023');
 });
 test('Tournament default (brief 2026-11-16): an event of THIS week whose posted main draw lists both players, else the most recent event both played; never hard-coded', () => {

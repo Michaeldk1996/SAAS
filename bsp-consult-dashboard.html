@@ -26126,7 +26126,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       name, initial: (String(name || 'T').trim()[0] || 'T').toUpperCase(),
       location: region, surface: cat ? cCap1(cat.surface) + (cat.indoor ? ' · indoor' : '') : (surfVote || null),
       // Draw = the latest edition's draw size · the format (a Grand Slam main draw is best of five, every other ATP event best of three)
-      meta: [['Level', level], ['Draw', [rr ? String(H2H_FINALS_FIELD) : prof && prof.mostRecentDrawSize ? String(prof.mostRecentDrawSize) : null, level ? (level === 'Grand Slam' ? 'Bo5' : 'Bo3') : null].filter(Boolean).join(' · ') || null],
+      meta: [['Level', level], ['Draw', [rr ? String(H2H_FINALS_FIELD) : prof && prof.mostRecentDrawSize ? String(prof.mostRecentDrawSize) : null, level ? (level === 'Grand Slam' ? 'Best of 5' : 'Best of 3') : null].filter(Boolean).join(' · ') || null],
         ['Dates', dates],
         ['Court speed', cc && typeof courtSpeedCategory === 'function' ? courtSpeedCategory(cc.speed) : null]],
     };
@@ -26614,6 +26614,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     if (NC !== 'all' && !feed.length && all.length) feed.anyAll = true;
     return {
       empty: feed.length === 0, total: all.length,
+      has: all.reduce((o, n) => (o[n.cat] = true, o), {}),   // owner 2026-11-30: a category with nothing in it reads dimmed
       feed: feed.map(n => Object.assign({}, n, { open: state.newsOpen === n.id,
         hOpen: bindH(() => setState(s2 => ({ newsOpen: s2.newsOpen === n.id ? null : n.id }))) })),
     };
@@ -27115,6 +27116,17 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   }
   // ONE "?" (README: 22px circle, 16% ring, the explanation is its hover title; no footnotes anywhere).
   function xHelp(title) {
+    if (title && typeof title === 'object') {
+      const id = 'help:' + title.id, open = state.frOpen === id, W = p2 => `color-mix(in srgb, var(--h2h-white) ${p2}%, transparent)`;
+      const mark = `<span class="x-help" data-hid="${bindH(() => setState({ frOpen: open ? null : id }))}" title="About this box" style="flex:none; width:16px; height:16px; border-radius:50%; border:1px solid ${W(open ? 40 : 22)}; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(${open ? '--h2h-text' : '--h2h-grey'}); cursor:pointer; user-select:none;">?</span>`;
+      if (!open) return `<span style="position:relative; display:flex;">${mark}</span>`;
+      const off = bindH(() => setState({ frOpen: null }));
+      return `<span style="position:relative; display:flex;">${mark}<span data-hid="${off}" style="position:fixed; inset:0; z-index:40;"></span><span data-h2h-help="${E(title.id)}" style="animation:h2hFrIn 120ms ease; position:absolute; top:24px; left:0; z-index:41; width:420px; max-width:calc(calc(100vw / var(--sf-z, 1)) - 48px); box-sizing:border-box; background:var(--h2h-raised); border:1px solid ${W(14)}; border-radius:14px; padding:14px 16px 16px; box-shadow:var(--h2h-shadow-chip); display:flex; flex-direction:column; font-family:'Hanken Grotesk',sans-serif; font-weight:400; letter-spacing:normal; text-align:left; cursor:default;">
+        <span style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:8px;"><span style="font-size:13px; font-weight:700; color:var(--h2h-text);">${E(title.title)}</span><span data-hid="${off}" title="Close" style="flex:none; width:24px; height:24px; border-radius:7px; border:1px solid ${W(10)}; box-sizing:border-box; color:var(--h2h-grey); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1;">×</span></span>
+        ${title.rows.map(r => `<span style="display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; padding:7px 0; border-top:1px solid ${W(8)};"><span style="font-size:12px; font-weight:700; color:var(--h2h-text); line-height:1.45;">${E(r[0])}</span><span style="font-size:12px; color:var(--h2h-grey); line-height:1.45; text-wrap:pretty;">${E(r[1])}</span></span>`).join('')}
+        ${(title.notes || []).map(t => `<span style="font-size:12px; color:var(--h2h-grey); line-height:1.5; padding-top:7px; border-top:1px solid ${W(8)}; text-wrap:pretty;">${E(t)}</span>`).join('')}
+      </span>`;
+    }
     return `<span class="x-help" title="${E(title)}" style="flex:none; width:16px; height:16px; border-radius:50%; border:1px solid color-mix(in srgb, var(--h2h-white) 22%, transparent); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(--h2h-grey); cursor:help;">?</span>`;
   }
   // ── Box filter chips (final design 2026-11-26, HEAD_TO_HEAD.md "Dropdown chip", DF [data-frchip] / [data-frmenu]) ──
@@ -27346,20 +27358,23 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     </div>`;
     // The explanation (founder ruling 7, 2026-11-18): each player's win chance and the context, then how the price is built,
     // lives in the card head's "?" (the design's model help, DF L220) — never in the card body. Plain text, one line each.
-    const f = m.foot;
-    let help = !m.priced || !f ? '' : 'Win chance ' + f.aShort + ' ' + f.aPct + '% · ' + f.bShort + ' ' + f.bPct + '% · ' + f.surface + ', best of ' + f.bestOf + '\n'
-      + 'Elo base ' + f.basePct + '% for ' + f.aShort + ', moved by ' + f.layers + ' of ' + f.of + ' model layers · plus Pinnacle’s typical opening margin, ' + f.margin + '%' + (f.marginN ? ' (n=' + f.marginN + ')' : '') + (f.at ? ' · model run ' + f.at : '');
-    // the range (founder fix 1): its low end and high end are the Elo-only price and the full model price
-    if (help && m.aBase && m.bBase) help += '\nThe range runs from the Elo-only price (no model layer: ' + m.aName + ' ' + m.aBase + ' · ' + m.bName + ' ' + m.bBase + ') to the full model price (' + m.aName + ' ' + m.aPrice + ' · ' + m.bName + ' ' + m.bPrice + ').';
-    const D = v.dna, styleHelp = D ? dnaHelp(v) : '';
-    const fullHelp = [help, styleHelp].filter(Boolean).join('\n\n');
+    // owner 2026-11-30: the "?" opens a box of short plain lines on a click (as on the player profile), no hover block.
+    const f = m.foot, D = v.dna, rows = [];
+    if (m.priced && f) {
+      rows.push(['Price', 'The price we expect a bookmaker to open at. For ' + (f.surface === 'all surfaces' ? f.surface : f.surface.toLowerCase() + ' courts') + ', best of ' + f.bestOf + '.']);
+      if (m.aBase && m.bBase) rows.push(['Range', 'From ratings only, Elo (' + m.aName + ' ' + m.aBase + ' · ' + m.bName + ' ' + m.bBase + ') to our full model (' + m.aName + ' ' + m.aPrice + ' · ' + m.bName + ' ' + m.bPrice + ').']);
+      rows.push(['Win chance', f.aShort + ' ' + f.aPct + '% · ' + f.bShort + ' ' + f.bPct + '%, from the full model.']);
+      rows.push(['Margin', 'The price includes a typical bookmaker margin of ' + f.margin + '%.']);
+    }
+    const sh = D ? dnaHelp(v) : { rows: [], notes: [] };
+    const fullHelp = { id: 'model', title: 'Model and playing style', rows: rows.concat(sh.rows), notes: sh.notes };
     const chips = xChips('model', [
       { label: 'Surface', cur: state.ctxSurface || 'all', opts: X_SURFS, pick: x => setCtx({ ctxSurface: x }) },
       { label: 'Format', cur: state.ctxFormat === 5 ? 5 : 3, opts: X_FMTS.slice(1), pick: x => setCtx({ ctxFormat: x }) },
       { label: 'Window', cur: state.dnaWin === 'career' ? 'career' : 'w52', opts: X_WINS.filter(x => x[0] !== 'm24'), pick: x => setState({ dnaWin: x }) },
     ]);
     return `<div id="h2h-model" class="x-sec" data-h2h-model="${m.priced ? 'priced' : (m.loading ? 'loading' : 'empty')}" style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:16px;">
-      ${xBoxHead('Model and playing style', fullHelp, chips, { h2: true })}
+      ${xBoxHead('Model and playing style', fullHelp.rows.length ? fullHelp : '', chips, { h2: true })}
       <div style="display:flex; flex-direction:column; gap:16px;">
       ${m.priced ? `<div style="display:flex; flex-direction:column; gap:14px;"><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;">${box(v.a, 'a', m.aName, m.aRange || m.aPrice, m.aBase)}${box(v.b, 'b', m.bName, m.bRange || m.bPrice, m.bBase)}</div></div>`
         : `<span style="font-size:13px; color:${G};">${E(m.emptyText || 'No model price for this pair.')}</span>`}
@@ -27392,9 +27407,16 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const why = s => (D.loading ? '' : !s.d.inPool ? ' ' + s.name + ': no rating on record.'
       : !s.d.ok ? ' ' + s.name + ': ' + (s.d.matches || 0) + ' matches on ' + surfLc + ' in the window, under the ' + DNA_FLOOR + '-match floor, so no shape and no figures.'
       : s.wide ? ' ' + s.name + ': ' + s.wide.m52 + ' matches on ' + surfLc + ' in the last 52 weeks, under the ' + DNA_FLOOR + '-match floor, so his figures are since March 2024 (' + s.wide.m + ' matches); no under-pressure figure for that window.' : '');
-    const winNote = D.W.career ? ' Career: Serve, Return and Under pressure are the career ratings of Database → Ratings (2010–now), the shape their percentile among the players rated there; Dominance ratio = return points won % ÷ (100 − service points won %) over the same career matches; Elo is each player’s peak Elo, all surfaces, its shape point his place among every player’s peak.'
-      : ' Last 52 weeks: the ratings from our own box scores' + (D.surface === 'All' ? ', every surface' : '') + '; Elo is the current weekly Elo' + (D.surface === 'All' ? '' : ' on ' + surfLc) + '.';
-    return 'Playing style · ' + (D.surface === 'All' ? 'All surfaces' : D.surface) + ' · ' + D.W.label + '. Blue line and blue ring: ' + D.a.name + '. White line and white ring: ' + D.b.name + '. The shape shows where each player stands against the tour on five ratings (percentile). The rows give the raw figures: the line leans toward the better player and the number on it is the difference.' + winNote + why(D.a) + why(D.b);
+    return { rows: [
+      ['Shape', 'Where each player stands against the tour on five ratings. Blue is ' + D.a.name + ', white is ' + D.b.name + '.'],
+      // owner 2026-11-30: what each rating is made of (the locked formulas of dna-apitennis-ratings.js / surface-ratings.js)
+      ['Serve', '1st serve in + 1st serve points won + 2nd serve points won + service games held (all in %), plus aces and minus double faults per match.'],
+      ['Return', '1st serve return points won + 2nd serve return points won + return games won + break points converted (all in %).'],
+      ['Pressure', 'Break points saved + break points converted + tiebreaks won + deciding sets won (all in %).'],
+      ['Dominance', 'Return points won % ÷ serve points lost %.'],
+      ['Rows', 'The figure in the middle is the gap between the two players. The bar points to the better one. Level means equal.'],
+      ['Window', D.W.career ? 'Career: ratings from 2010 to now. Elo is each player’s highest ever.' : 'Last 52 weeks. Elo is this week’s' + (D.surface === 'All' ? '' : ' on ' + surfLc) + '.'],
+    ], notes: [why(D.a), why(D.b)].map(x => x.trim()).filter(Boolean) };
   }
   function dnaBlock(v) {
     const D = v.dna;
@@ -27517,11 +27539,11 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   // Round 7 (final design 2026-11-26): two best-of-5 lines join the page's table (sets played in a Bo5 meeting); "Over 4.5
   // sets" shows only once a meeting has covered it (the design's need flag). Match analysis keeps its own line list.
   const H2H_BO5_LINES = [
-    { g: 'st', name: 'Over 3.5 sets', need: 'sets', bo: 5, cov: m => m.pS + m.oS >= 4, basis: 'Bo5 only' },
-    { g: 'st', name: 'Over 4.5 sets', need: 'sets', bo: 5, cov: m => m.pS + m.oS === 5, basis: 'Bo5 only', hideZero: true },
+    { g: 'st', name: 'Over 3.5 sets', need: 'sets', bo: 5, cov: m => m.pS + m.oS >= 4, basis: 'Best of 5 only' },
+    { g: 'st', name: 'Over 4.5 sets', need: 'sets', bo: 5, cov: m => m.pS + m.oS === 5, basis: 'Best of 5 only', hideZero: true },
   ];
   // The label under every count (design: which meetings the line counts): Bo3 only / Bo5 only / all n / last 5.
-  function xHotBasis(L, HW, n) { return L.bo === 5 ? 'Bo5 only' : L.bo3 ? 'Bo3 only' : HW === 'l5' ? 'last ' + n + (n === 1 ? ' meeting' : ' meetings') : 'all ' + n + (n === 1 ? ' meeting' : ' meetings'); }
+  function xHotBasis(L, HW, n) { return L.bo === 5 ? 'Best of 5 only' : L.bo3 ? 'Best of 3 only' : HW === 'l5' ? 'last ' + n + (n === 1 ? ' meeting' : ' meetings') : 'all ' + n + (n === 1 ? ' meeting' : ' meetings'); }
   function xHotHTML(h, F, HW) {
     const HM = F.length < H2H_HOT_MIN_MEETINGS ? { mode: 'none', note: 'Not enough meetings to rank lines (n=' + F.length + ')' }
       : { mode: 'rank', sc: fhScoreLines(F, fhH2hLineDefs(h.aS, h.bS).concat(H2H_BO5_LINES), { min: H2H_HOT_MIN_LINE }) };
@@ -27590,7 +27612,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       </div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:8px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);">
         <span style="font-size:11.5px; color:${X_G};">One dot per meeting, oldest → newest · filled = covered · empty = not covered · small grey = not eligible</span>
-        ${hasMore ? `<span class="seg" data-hid="${bindH(() => setState(s2 => ({ h2hAllLines: !s2.h2hAllLines, hotOpen: null })))}" style="font-size:12.5px; font-weight:600; color:${X_BL}; cursor:pointer; white-space:nowrap;">${state.h2hAllLines ? 'Best line per family' : 'Show all lines (' + scored.length + ')'}</span>` : ''}
+        ${hasMore ? `<span class="seg" data-hid="${bindH(() => setState(s2 => ({ h2hAllLines: !s2.h2hAllLines, hotOpen: null })))}" style="font-size:12.5px; font-weight:600; color:${X_BL}; cursor:pointer; white-space:nowrap;">${state.h2hAllLines ? 'Best line per market' : 'Show all lines (' + scored.length + ')'}</span>` : ''}
       </div>`);
   }
   function h2hCard(v) {
@@ -27644,8 +27666,8 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     </div>`;
     // Hot lines (final design 2026-11-26): one switch, Last 5 · All (default All); every line is counted over HF
     const HW = state.hotWin === 'l5' ? 'l5' : 'all', HF = HW === 'l5' ? F.slice(-5) : F;
-    const pop = (h.surf === 'all' ? '' : (h.surf === 'Indoor' ? 'Indoor' : h.surf) + ' · ') + 'Best line per family · ' + (HW === 'l5' ? 'last 5 meetings' : 'all meetings') + ' · ' + HF.length + (HF.length === 1 ? ' meeting' : ' meetings');
-    const hotHead = `<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px 24px; flex-wrap:wrap; padding-top:6px;"><div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">Hot lines</span><span data-hotpop title="Every line in the table is counted over these meetings. Best-covered line in each market family; click a line to see every meeting." style="font-size:12.5px; color:${X_G};">${E(pop)}</span></div><div style="display:flex; flex-wrap:wrap; gap:8px 10px;"><div data-hotwin style="display:inline-flex; gap:3px; background:var(--h2h-track); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:10px; padding:3px;">${[['l5', 'Last 5'], ['all', 'All']].map(t => { const on = HW === t[0];
+    const pop = (h.surf === 'all' ? '' : (h.surf === 'Indoor' ? 'Indoor' : h.surf) + ' · ') + 'Best line per market · ' + (HF.length === 1 ? '1 meeting' : (HW === 'l5' ? 'last ' : 'all ') + HF.length + ' meetings');
+    const hotHead = `<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px 24px; flex-wrap:wrap; padding-top:6px;"><div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:15px; font-weight:700; letter-spacing:-0.01em;">Hot lines</span><span data-hotpop title="Every line in the table is counted over these meetings. Best-covered line in each market; click a line to see every meeting." style="font-size:12.5px; color:${X_G};">${E(pop)}</span></div><div style="display:flex; flex-wrap:wrap; gap:8px 10px;"><div data-hotwin style="display:inline-flex; gap:3px; background:var(--h2h-track); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:10px; padding:3px;">${[['l5', 'Last 5'], ['all', 'All']].map(t => { const on = HW === t[0];
       return `<span class="seg" data-hid="${bindH(() => setState({ hotWin: t[0], hotOpen: null, h2hAllLines: false }))}" style="padding:5px 12px; border-radius:7px; font-size:12.5px; font-weight:${on ? 700 : 600}; color:${on ? X_WH : X_G}; background:${on ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${on ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'}; cursor:pointer; white-space:nowrap;">${t[1]}</span>`; }).join('')}</div></div></div>`;
     return sec(overall + hotHead + xHotHTML(h, HF, HW));
   }
@@ -27925,7 +27947,13 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       return { card, mcard };
     });
     return `<div id="h2h-styles" class="x-sec" style="${X_SEC} gap:16px;">
-      ${xBoxHead('Record against each style', null, chips, { nowrap: true })}
+      ${xBoxHead('Record against each style', { id: 'styles', title: 'Record against each style', rows: [
+        ['Record', 'His matches against the other player’s playing style, under the filters above.'],
+        ['Win rate', 'Shown from ' + H2H_STYLE_FLOOR + ' matches. Grey under 10 matches: a small sample.'],
+        ['Vs other styles', 'His win rate against this style minus his win rate against all other styles.'],
+        ['Bar', 'The tick marks his win rate against all other styles.'],
+        ['Court speed', 'Picking a court speed leaves out matches at venues with no speed rating.'],
+      ] }, chips, { nowrap: true })}
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px; align-items:stretch;">${cards.map(c => c.card).join('')}</div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:14px; align-items:stretch;">${cards.map(c => c.mcard).join('')}</div>
     </div>`;
@@ -28024,7 +28052,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         const last = tile('Last played', A.last ? String(A.last.year) : '—', A.last ? Wc : D, lr ? (lr.won ? 'won ' : 'lost ') + (lr.round || '') + ' v ' + fhSurname(lr.opp || '—') : '');
         const np = A.priced.length, u = A.units;
         // flat 1% stake (CHANGES 2026-11-17 §4: every return reads in %, never u); retirements on Pinnacle rules
-        const back = tile('Backing', np ? meSg(u, 1, '%') : '—', np ? (u > 0 ? 'var(--h2h-up)' : u < 0 ? 'var(--h2h-down)' : Wc) : D, np ? 'flat 1% stake · ' + np + (np === 1 ? ' bet' : ' bets') : 'none priced');
+        const back = tile('Backing him', np ? meSg(u, 1, '%') : '—', np ? (u > 0 ? 'var(--h2h-up)' : u < 0 ? 'var(--h2h-down)' : Wc) : D, np ? np + (np === 1 ? ' bet' : ' bets') + ' · 1% stake' : 'none priced');
         tiles = `<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0 18px 16px;">${best}${sets}${last}${back}</div>`;
         // Founder ruling 5 (2026-11-18): a long list (group mode runs to ~100 matches) shows its newest H2H_TOUR_SHOWN rows,
         // then the page's own "Show N more matches" / "Show fewer" (the career-matches pattern, DF L579).
@@ -28143,10 +28171,19 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     // "?" = the founder's own help text (ruling 13, 2026-11-18, re-ruled the same day: "start from my text; reword only
     // what the 18 Nov design removed"). His "Bar = … ; tick = …" named the old bar and tick: the line and its chip now carry
     // that gap, so only those words changed. The book rule, the sample rule, RET_SETTLE_NOTE and the window stay.
-    const bandHelp = 'Win rate = his win rate at closing odds in the band (Pinnacle, else Bet365); break even = the win rate he needs at the band\'s average price. Edge = the gap between them, in points: the line runs from the centre, green to the right when he is above break even, red to the left when below, and the chip on it is the edge. The tiles give that edge as favourite, as underdog, and in his best and worst band. Record = his wins and losses in the band. Return = profit backing him 1u (1% of bankroll) on every match in the band. Grey = small sample (5–9 matches); under 5, no rate. Click a band to filter the chart below. ' + (core ? core.RET_SETTLE_NOTE + ' ' : '') + m.scopeLbl + '.';
     // CHANGES 2026-11-17 §4 (DF L655–663): one head row — title, scope, spacer, the large window switch, the "?".
     // Round 7 (final design 2026-11-26): title, its "?" directly after it, the box's chips at the right; no scope line
-    const head = xBoxHead('Market edge', bandHelp, xChips('market', m.chips));
+    // owner 2026-11-30: the "?" opens a box of short lines on a click; the same facts as his 18 Nov text, one per line
+    const bandBox = { id: 'market', title: 'Market edge', rows: [
+      ['Edge', 'His win rate at closing odds in the band, minus the win rate he needs to break even at the band’s average price. In points.'],
+      ['Line', 'Green to the right: above break even. Red to the left: below. The chip on it is the edge.'],
+      ['Tiles', 'The edge as favourite, as underdog, and in his best and worst band.'],
+      ['Record', 'His wins and losses in the band.'],
+      ['Return', 'Profit from backing him with 1% of the bankroll on every match in the band.'],
+      ['Grey', 'Small sample (5–9 matches). Under 5 matches, no rate.'],
+      ['Prices', 'Pinnacle closing odds, else Bet365.' + (core ? ' ' + core.RET_SETTLE_NOTE : '')],
+    ], notes: ['Click a band to filter the chart below. ' + m.scopeLbl + '.'] };
+    const head = xBoxHead('Market edge', bandBox, xChips('market', m.chips));
     const sec = inner => `<div id="h2h-market" class="x-sec" style="${X_SEC} gap:16px;">${head}${inner}</div>`;
     const none = m.MM.every(M => M.state === 'none' || M.state === 'failed');
     if (none) return sec(`<div style="padding:20px 0; text-align:center; font-size:13px; color:${G};">No closing odds on record for either player.</div>`);
@@ -28180,7 +28217,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         };
         const ranked = rows.filter(x => x.edge != null).sort((p2, q2) => q2.edge - p2.edge);
         const bw = (x, lbl) => x ? { label: lbl, v: sg(x.edge, 1, ''), c: x.edge >= 0 ? UP : DN, sub: xBandName(x.bd.i, core), k: x.bd.i, n: x.n } : { label: lbl, v: '—', c: G, sub: 'No band with 5+ matches' };
-        const tiles = [grp('fav'), grp('dog'), bw(ranked[0], 'Best band'), bw(ranked[ranked.length - 1], 'Worst band')];
+        const tiles = [grp('fav'), grp('dog'), bw(ranked[0], 'Best band'), bw(ranked[ranked.length - 1], ranked.length && ranked[ranked.length - 1].edge > 0 ? 'Smallest edge' : 'Worst band')];
         const tilesH = `<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 22px 6px;">${tiles.map(t2 => `<div${t2.n ? ` class="seg x-row" role="button" tabindex="0" title="Open his matches" data-hid="${bindH(() => setState({ meBox: { i, k: t2.k }, mBand: typeof t2.k === 'number' ? t2.k : null }))}"` : ''} style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:10px; padding:11px 6px;${t2.n ? ' cursor:pointer;' : ''} display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; min-width:0;"><span style="font-size:11.5px; font-weight:600; color:${G}; white-space:nowrap;">${E(t2.label)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700; line-height:1; color:${t2.c}; white-space:nowrap;">${E(t2.v)}</span><span style="font-size:11px; color:${G}; text-wrap:balance;">${E(t2.sub)}</span></div>`).join('')}</div>`;
         const bandRow = x => {
           const bd = x.bd, n = x.n, on = m.band === bd.i, click = n > 0;
@@ -28210,7 +28247,12 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const C = m.chart, H = 260;
     const selLbl = m.band != null ? 'Priced ' + core.BANDS[m.band].label.replace(/\s/g, '') : '';
     // the founder's chart text (ruling 13): his words, the units read in % on this axis (1u = 1% of bankroll, 17 Nov §4)
-    const chartNote = 'Cumulative units, flat 1u (1% of bankroll, so the axis reads in %) at closing odds on every ' + (m.band != null ? 'match priced ' + core.BANDS[m.band].label.replace(/\s/g, '') : 'priced match') + ', oldest to newest; each line spans that player\'s own matches' + (C ? ' (the dates follow ' + m.names[C.dateOf] + '’s)' : '') + '. The bright rule is break even. ' + (core ? core.RET_SETTLE_NOTE + ' ' : '') + m.scopeLbl + '.';
+    // owner 2026-11-30: the chart "?" opens a box of short lines on a click, like the section's own; the facts of his 18 Nov text
+    const chartNote = { id: 'marketchart', title: 'Return at a flat 1% stake', rows: [
+      ['Lines', 'Running return from backing each player with 1% of the bankroll at closing odds on every ' + (m.band != null ? 'match priced ' + core.BANDS[m.band].label.replace(/\s/g, '') : 'priced match') + ', oldest to newest. The axis reads in %.'],
+      ['Dates', 'Each line spans that player’s own matches' + (C ? '; the dates follow ' + m.names[C.dateOf] + '’s' : '') + '.'],
+      ['Break even', 'The bright line.'],
+    ].concat(core ? [['Prices', core.RET_SETTLE_NOTE]] : []), notes: [m.scopeLbl + '.'] };
     let plot;
     if (!C) plot = `<div style="display:flex; gap:12px;"><div style="width:52px; height:${H}px; flex:none;"></div><div style="flex:1; min-width:0; height:${H}px; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:${G};">${m.loading ? 'Loading…' : 'No priced matches in this window.'}</div></div>`;
     else {
@@ -28269,7 +28311,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const NC = state.newsCat || 'all';
     const all = n && n.feed ? n.feed : [];
     const list = all.filter(it => NC === 'all' || it.cat === NC);
-    const pills = H2H_NEWS_CATS.map(c => ({ label: c[1], on: NC === c[0], hid: bindH(() => setState({ newsCat: c[0], newsOpen: null })) }));
+    const pills = H2H_NEWS_CATS.map(c => ({ label: c[1], on: NC === c[0], none: !!(n && n.has) && c[0] !== 'all' && !n.has[c[0]], hid: bindH(() => setState({ newsCat: c[0], newsOpen: null })) }));
     const rows = list.map(it => {
       const p = it.side === 'b' ? v.b : v.a;
       // CHANGES 2026-11-18 §7: an open item = the layer tone with a 12% ring, the headline 700, the body under a hairline
@@ -28292,9 +28334,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     }).join('');
     const emptyTxt = !all.length ? 'No news for ' + v.a.short + ' or ' + v.b.short + ' in the last 7 days.' : 'Nothing under ' + (H2H_NEWS_CATS.find(c => c[0] === NC) || [0, 'news'])[1].toLowerCase() + ' for either player.';
     // Round 7 (final design 2026-11-26): the category track (every choice visible) sits at the right of the title line
-    const track = `<div data-frow="news" title="Category" style="margin-left:auto; display:flex; flex-wrap:wrap; gap:3px; background:var(--h2h-track); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:10px; padding:3px;">${pills.map(p => `<span class="seg x-sw__o${p.on ? ' on' : ''}" data-hid="${p.hid}" style="white-space:nowrap; padding:5px 11px; border-radius:7px; font-size:12.5px; cursor:pointer; font-weight:${p.on ? 700 : 600}; color:${p.on ? 'var(--h2h-text)' : 'var(--h2h-grey)'}; background:${p.on ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${p.on ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'};">${E(p.label)}</span>`).join('')}</div>`;
+    const track = `<div data-frow="news" title="Category" style="margin-left:auto; display:flex; flex-wrap:wrap; gap:3px; background:var(--h2h-track); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:10px; padding:3px;">${pills.map(p => `<span class="seg x-sw__o${p.on ? ' on' : ''}" data-hid="${p.hid}"${p.none ? ' title="No news in this category"' : ''} style="white-space:nowrap; padding:5px 11px; border-radius:7px; font-size:12.5px; cursor:pointer;${p.none && !p.on ? ' opacity:0.4;' : ''} font-weight:${p.on ? 700 : 600}; color:${p.on ? 'var(--h2h-text)' : 'var(--h2h-grey)'}; background:${p.on ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${p.on ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'};">${E(p.label)}</span>`).join('')}</div>`;
     return `<div id="h2h-news" class="x-sec" style="${X_SEC} gap:16px;">
-      <div style="display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap;"><span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; color:var(--h2h-text);">Latest news</span><span style="font-size:12.5px; color:var(--h2h-grey);">Both players · newest first</span>${track}</div>
+      <div style="display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap;"><span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; color:var(--h2h-text);">Latest news</span><span style="font-size:12.5px; color:var(--h2h-grey);">Both players · last 7 days</span>${track}</div>
       <div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; padding:8px 10px; display:flex; flex-direction:column; gap:2px;">
         ${rows}
         ${!list.length ? `<div style="padding:16px 0; text-align:center; font-size:12.5px; color:${G};">${E(emptyTxt)}</div>` : ''}
