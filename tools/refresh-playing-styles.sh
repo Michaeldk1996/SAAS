@@ -116,7 +116,19 @@ node build-holdbreak.js || echo "WARN: build-holdbreak failed; keeping last-good
 # SAME cache harvested above — zero extra API calls. Same non-fatal posture: an
 # empty cache keeps the last-good situational.json rather than aborting the
 # styles publish.
-node build-situational.js || echo "WARN: build-situational failed; keeping last-good situational.json"
+# Favourite / underdog split (founder 2026-11-30): the builder joins each match to its closing pair from the per-player
+# Market edge shards. The committed market-edge/ is a price-free floor, so the built shards come from our own deployed
+# site (one small file per roster player). NON-FATAL like everything above: a short download (under 90% of the roster)
+# builds WITHOUT the split that day (the popup shows three tiles again) and never touches the totals.
+PRICE_DIR="$(mktemp -d)"
+PRICE_WANT=$(ls market-edge | grep -c '\.json$' || true)
+ls market-edge | grep '\.json$' | xargs -P 8 -I{} curl -sf -m 30 --retry 2 -o "$PRICE_DIR/{}" "https://app.stennisfy.com/market-edge/{}" || true
+PRICE_GOT=$(ls "$PRICE_DIR" | grep -c '\.json$' || true)
+if [ "$PRICE_GOT" -lt $((PRICE_WANT * 9 / 10)) ]; then
+  echo "WARN: closing-price files short ($PRICE_GOT of $PRICE_WANT); situational.json builds without the favourite/underdog split today"
+  rm -f "$PRICE_DIR"/*.json
+fi
+SITUATIONAL_PRICE_DIR="$PRICE_DIR" node build-situational.js || echo "WARN: build-situational failed; keeping last-good situational.json"
 
 # NOTE: node must emit a TRAILING NEWLINE here — `read` returns exit 1 at EOF if
 # it never sees the line delimiter, and `set -e` would then kill the whole run

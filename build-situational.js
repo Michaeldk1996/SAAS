@@ -51,6 +51,11 @@ const CACHE_DIR = process.env.SITUATIONAL_CACHE_DIR
   || path.join(__dirname, 'apitennis-holdbreak-cache');
 const OUT_PATH = process.env.SITUATIONAL_OUT
   || path.join(__dirname, 'situational.json');
+// Favourite / underdog split (founder 2026-11-29): the per-player Market edge shards (market-edge/{key}.json, each match
+// with the player's closing price and the opponent's). The committed floor holds no prices, so the daily job must point
+// this at the built shards; with no prices found, no `fav` / `dog` node is written and the file is exactly as before.
+const PRICE_DIR = process.env.SITUATIONAL_PRICE_DIR || path.join(__dirname, 'market-edge');
+const { keyFromOurName, keyFromArchiveName } = require('./build-odds-performance.js');
 const WINDOW_MONTHS = 24;
 const SAMPLE_FLOOR = 10;             // display hint only; every row keeps its own n
 const FINAL_STATUSES = new Set(['Finished', 'Retired', 'Walk Over']);
@@ -226,6 +231,43 @@ function foldMatch(pbp, sideRows, scores) {
   return true;
 }
 
+// player key -> [{date, sur (opponent surname key), fav}] from the Market edge shards. A row needs both closing prices;
+// an exact tie is neither role, so it is not loaded.
+function loadPrices(dir) {
+  const out = new Map();
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.json')) continue;
+    let j;
+    try { j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (_) { continue; }
+    const rows = [];
+    for (const m of (j && j.matches) || []) {
+      if (!m || !m.date || !(m.price > 1) || !(m.oppPrice > 1) || m.price === m.oppPrice) continue;
+      const k = keyFromArchiveName(m.opp);
+      if (k) rows.push({ date: m.date, sur: k.surname, fav: m.price < m.oppPrice });
+    }
+    if (rows.length) out.set(f.slice(0, -5), rows);
+  }
+  return out;
+}
+
+// Which side closed as the favourite: 'First Player' | 'Second Player' | null (no closing pair found, or a tie).
+// Joined on either player's shard by opponent surname on the same day, else one day either side (the archive dates a
+// match by its scheduled day, api-tennis by the day it was played).
+function favSide(prices, r) {
+  const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
+  for (const [key, oppName, side, otherSide] of [
+    [r.first_player_key, r.event_second_player, 'First Player', 'Second Player'],
+    [r.second_player_key, r.event_first_player, 'Second Player', 'First Player']]) {
+    const rows = prices.get(String(key)), k = keyFromOurName(oppName);
+    if (!rows || !k) continue;
+    const hit = rows.find((x) => x.sur === k.surname && x.date === r.event_date)
+      || rows.find((x) => x.sur === k.surname && Math.abs(day(x.date) - day(r.event_date)) <= 1);
+    if (hit) return hit.fav ? side : otherSide;
+  }
+  return null;
+}
+
 function main() {
   if (!fs.existsSync(CACHE_DIR)) {
     console.error('build-situational: cache dir absent; no shard written.');
@@ -252,13 +294,15 @@ function main() {
   // (`tour52`), so the profile's Record by situation fills its point-by-point rows on Last 52 weeks too.
   const w52Start = (() => { const d = new Date(maxDate + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 364); return d.toISOString().slice(0, 10); })();
 
-  const players = new Map();      // key -> {name, rows, matches, w52: {rows, matches}}
+  const prices = loadPrices(PRICE_DIR);
+  const players = new Map();      // key -> {name, rows, fav, dog, priced, matches, w52: {rows, fav, dog, matches}}
   const pooled = emptyRows(), pooled52 = emptyRows();
-  const stats = { matches: 0, minDate: '9999', maxDate: '0000' };
+  const stats = { matches: 0, priced: 0, minDate: '9999', maxDate: '0000' };
 
   function bucket(key, name) {
     let p = players.get(key);
-    if (!p) { p = { name: name || null, rows: emptyRows(), matches: 0, w52: { rows: emptyRows(), matches: 0 } }; players.set(key, p); }
+    if (!p) { p = { name: name || null, rows: emptyRows(), fav: emptyRows(), dog: emptyRows(), priced: 0, matches: 0,
+      w52: { rows: emptyRows(), fav: emptyRows(), dog: emptyRows(), matches: 0 } }; players.set(key, p); }
     else if (name && !p.name) p.name = name;
     return p;
   }
@@ -283,22 +327,22 @@ function main() {
     if (!foldMatch(pbp, scratch, r.scores)) continue;
 
     const in52 = r.event_date >= w52Start;
+    const fav = favSide(prices, r);
     for (const [side, target] of [['First Player', p1], ['Second Player', p2]]) {
-      for (const id of ROW_IDS) {
-        target.rows[id].w += scratch[side][id].w;
-        target.rows[id].l += scratch[side][id].l;
-        pooled[id].w += scratch[side][id].w;
-        pooled[id].l += scratch[side][id].l;
-        if (in52) {
-          target.w52.rows[id].w += scratch[side][id].w;
-          target.w52.rows[id].l += scratch[side][id].l;
-          pooled52[id].w += scratch[side][id].w;
-          pooled52[id].l += scratch[side][id].l;
-        }
+      // the totals are counted exactly as before; a priced match is counted once more under the role he closed in
+      const role = !fav ? null : fav === side ? 'fav' : 'dog';
+      const into = [target.rows, pooled];
+      if (role) into.push(target[role]);
+      if (in52) { into.push(target.w52.rows, pooled52); if (role) into.push(target.w52[role]); }
+      for (const id of ROW_IDS) for (const acc of into) {
+        acc[id].w += scratch[side][id].w;
+        acc[id].l += scratch[side][id].l;
       }
       target.matches += 1;
       if (in52) target.w52.matches += 1;
+      if (role) target.priced += 1;
     }
+    if (fav) stats.priced += 1;
     stats.matches += 1;
     if (r.event_date < stats.minDate) stats.minDate = r.event_date;
     if (r.event_date > stats.maxDate) stats.maxDate = r.event_date;
@@ -308,7 +352,11 @@ function main() {
   for (const [k, v] of players) {
     if (!/^\d+$/.test(k)) continue;
     playersOut[k] = { name: v.name, matches: v.matches, rows: v.rows };
-    if (v.w52.matches) playersOut[k].w52 = { matches: v.w52.matches, rows: v.w52.rows };
+    if (v.priced) { playersOut[k].fav = v.fav; playersOut[k].dog = v.dog; }
+    if (v.w52.matches) {
+      playersOut[k].w52 = { matches: v.w52.matches, rows: v.w52.rows };
+      if (v.priced) { playersOut[k].w52.fav = v.w52.fav; playersOut[k].w52.dog = v.w52.dog; }
+    }
   }
 
   const tourOf = (acc) => {
@@ -329,6 +377,7 @@ function main() {
       sampleFloor: SAMPLE_FLOOR,
       rows: ROW_IDS,
       coverage: { matches: stats.matches, from: stats.minDate, to: stats.maxDate },
+      roles: { priced: stats.priced, matches: stats.matches },   // matches with a closing pair (favourite / underdog split)
       players: Object.keys(playersOut).length,
     },
     tour,
@@ -340,11 +389,12 @@ function main() {
   fs.renameSync(OUT_PATH + '.tmp', OUT_PATH);   // atomic: never a half-written live file
   console.log(`build-situational: wrote ${OUT_PATH}`);
   console.log(`  window=${WINDOW_MONTHS}M start=${windowStart} anchor=${maxDate}`);
+  console.log(`  favourite/underdog: ${stats.priced} of ${stats.matches} matches joined to a closing pair (${prices.size} price files)`);
   console.log(`  matches=${stats.matches} players=${shard.meta.players} coverage=${stats.minDate}..${stats.maxDate}`);
   for (const id of ROW_IDS) console.log(`  ${id.padEnd(20)} ${tour[id].w}-${tour[id].l}  ${tour[id].pct}%`);
 }
 
 if (require.main === module) main();
 module.exports = {
-  main, foldMatch, setWinnersFrom, emptyRows, holdWinsSet, lossEndsSet, ROW_IDS,
+  main, foldMatch, setWinnersFrom, loadPrices, favSide, emptyRows, holdWinsSet, lossEndsSet, ROW_IDS,
 };
