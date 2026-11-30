@@ -768,13 +768,13 @@ function render(el) {
     + `</div></div>`;
   if (S.outCmp) h += pickStrip(ev, F);
   // ── toolbar: views | From (Draw view only) + Main draw · Qualifying ──
-  const views = [['draw', 'Draw', Mm ? `${pl} of ${tp}` : ''], ['stats', 'Statistics', speedFig(ev, pl > 0 ? yr : yr - 1)], ['out', 'Outright chances', ''], ['pts', 'Points to defend', pm ? String(pm.total) : '']];
+  const views = [['draw', 'Draw', Mm ? `${pl} of ${tp}` : ''], ['stats', 'Statistics', (f => f ? f + ' aces' : '')(speedFig(ev, pl > 0 ? yr : yr - 1))], ['out', 'Outright chances', ''], ['pts', 'Points to defend', pm ? String(pm.total) : '']];
   const names = M ? M.rounds.map(r => r.name) : [];
   const fromOpts = names.slice(0, Math.max(1, names.length - 1));
   if (S.kind === 'qual' || !fromOpts.includes(S.from)) S.from = names[0] || null;
   const showFrom = S.kind !== 'qual' && view === 'draw' && !!M;
   h += `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; margin-top:20px; padding-top:18px; border-top:1px solid ${W(6)};">
-    ${track(views.map(([v, l, fig]) => seg(`${l}${fig ? `<span style="${MONO} font-size:11.5px; font-weight:500; color:${C.muted};">${esc(fig)}</span>` : ''}`, v === view,
+    ${track(views.map(([v, l, fig]) => seg(`${l}${fig ? `<span${v === 'stats' ? ' title="Aces per match at this event"' : ''} style="${MONO} font-size:11.5px; font-weight:500; color:${C.muted};">${esc(fig)}</span>` : ''}`, v === view,
       on(() => { S.view = v; if (v === 'out') S.kind = 'main'; S.pop = null; repaint(); }), '0 14px', 'height:32px; box-sizing:border-box; align-items:center; gap:8px;')).join(''))}
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">`
     + (showFrom ? `<div style="flex:none; display:flex; align-items:center; gap:10px;"><span style="${LBL}">From</span>${track(fromOpts.map(n => seg(n, n === S.from, on(() => { S.from = n; S.pop = null; repaint(); }), '6px 16px')).join(''))}</div>` : '')

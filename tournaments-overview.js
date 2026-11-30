@@ -276,7 +276,9 @@ const CSS = [
   `${P}.tt-ov-list{ display:flex; flex-direction:column; gap:6px; flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; }`,
   `${P}.tt-ov-list::-webkit-scrollbar{ display:none; }`,
   `${P}.tt-ov-gh{ font-family:${H}; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-label); padding:4px 6px; }`,
-  `${P}.tt-ov-gh.season{ padding:12px 6px 4px; border-top:1px solid ${W(5)}; margin-top:4px; }`,
+  `${P}.tt-ov-gh.season{ padding:12px 6px 4px; border-top:1px solid ${W(5)}; margin-top:4px; display:flex; justify-content:space-between; }`,
+  // owner 2026-11-30: an off week says so under "This week"; the rail's figures are labelled "Court speed"
+  `${P}.tt-ov-offwk{ font-family:${H}; font-size:12.5px; color:var(--text-label); padding:6px 6px 2px; }`,
   `${P}.tt-ov-row{ display:flex; align-items:center; gap:11px; padding:11px 14px; border-radius:11px; background:transparent; box-shadow:none; }`,
   `${P}.tt-ov-row.on{ background:var(--selected); box-shadow:inset 0 0 0 1px ${W(16)}; }`,
   `${P}.tt-ov-chip{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:42px; height:22px; padding:0 7px; border-radius:6px; background:${W(5)}; border:1px solid ${W(14)}; font-family:${M}; font-size:10px; font-weight:700; letter-spacing:0.04em; color:var(--text-soft); }`,
@@ -489,7 +491,7 @@ function railHtml(){
   const wk = ev.filter(t => week.has(t.name) && match(t)), se = ev.filter(t => !week.has(t.name) && match(t));
   return `<div class="tt-ov-rail"><div class="tt-ov-railin">
       <label class="tt-ov-search"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" style="flex:none;"><circle cx="9" cy="9" r="6" stroke="var(--text-label)" stroke-width="1.7"></circle><path d="m14 14 3 3" stroke="var(--text-label)" stroke-width="1.7" stroke-linecap="round"></path></svg><input id="ttOvSearch" value="${esc(ts.tsQ || '')}" oninput="TTOverview.search(this.value)" placeholder="Search tournaments..."></label>
-      <div class="tt-ov-list"><div class="tt-ov-gh">This week</div>${wk.map(row).join('')}<div class="tt-ov-gh season">Season</div>${se.map(row).join('')}</div>
+      <div class="tt-ov-list"><div class="tt-ov-gh">This week</div>${wk.map(row).join('')}${!q && !wk.length ? '<div class="tt-ov-offwk">No tournament this week</div>' : ''}<div class="tt-ov-gh season"><span>Season</span><span>Court speed</span></div>${se.map(row).join('')}</div>
     </div></div>`;
 }
 
@@ -573,7 +575,7 @@ function speedYearsHtml(c){
   const empty = pts.length ? '' : `<span class="tt-ov-none${loading ? '' : ' tt-ov-dash'}">${loading ? '&nbsp;' : DASH}</span>`;
   const tip = on ? CPI_CREDIT + '; only the years with a reading are plotted.'
     : TT_SPEED_SOURCE === 'ta' ? (st.csh === null ? 'The court-speed history did not load.' : `${SPEED_CREDIT}, season by season; only the years with a reading are plotted.`) : 'No court-speed figure of our own.';
-  const sw = cpi ? `<span class="tt-ov-sw">${[['speed', 'Speed index'], ['cpi', 'CPI']].map(m => `<span class="tt-ov-seg${(m[0] === 'cpi') === on ? ' on' : ''}" onclick="TTOverview.metric('${m[0]}')">${m[1]}</span>`).join('')}</span>` : '';
+  const sw = cpi ? `<span class="tt-ov-sw">${[['speed', 'Speed index'], ['cpi', 'CPI']].map(m => `<span class="tt-ov-seg${(m[0] === 'cpi') === on ? ' on' : ''}"${m[0] === 'cpi' ? ` title="${esc(CPI_CREDIT)}"` : ''} onclick="TTOverview.metric('${m[0]}')">${m[1]}</span>`).join('')}</span>` : '';
   return `<div class="tt-ov-card tt-ov-yr" title="${esc(tip)}">
       <div class="tt-ov-yrhd"><span class="l"><span class="tt-ov-t16">${on ? 'Court Pace Index' : 'Court speed'} · ${range}</span>${sw}</span><span class="tt-ov-trend"><span class="w${pts.length > 1 ? '' : ' tt-ov-dash'}">${word}</span>${delta ? `<span class="d" style="color:${dcol};">${delta}</span>` : ''}</span></div>
       <div class="tt-ov-plot"><span class="ax"></span>${svg}${marks}${empty}</div>
@@ -637,7 +639,7 @@ function marketHtml(c){
   const roiTile = (label, side, v, avg) => {
     const d = ok ? v - avg : 0;
     const fig = ok ? signed(v, 1) + '%' : pend ? '&nbsp;' : DASH;
-    const cmp = ok ? `<span class="m" style="color:${signCol(d)};">${signed(d, 1)}pp</span> vs tour average` : pend ? '&nbsp;' : DASH;
+    const cmp = ok ? `<span class="m" style="color:${signCol(d)};">${signed(d, 1)} pts</span> vs tour average` : pend ? '&nbsp;' : DASH;
     const tip = 'Flat-stake yield. Click for the graphics by price band.' + (ok ? ` n = ${fmtN(a.n)} matches at ${c.name}, ${pop}. Tour ${signed(avg, 1)}% over ${fmtN(base.n)} matches.` : ' ' + why);
     return `<div class="tt-ov-tile${openable ? ' open tt-ov-seg' : ''}" data-tt-tile="${side}"${openable ? ` onclick="TTOverview.openRoi('${side}')"` : ''} title="${esc(tip)}"><div class="tt-ov-hd"><span class="tt-ov-lab">${label}</span>${openable ? `<span class="go">${chev()}</span>` : ''}</div><div class="tt-ov-tf${ok || pend ? '' : ' tt-ov-dash'}"${pend && !ok ? ' data-tt-pending="1"' : ''}${ok ? ` style="color:${signCol(v)};"` : ''}>${fig}</div><div class="tt-ov-tl">${cmp}</div></div>`;
   };
@@ -649,7 +651,7 @@ function marketHtml(c){
   const relTip = rel ? `Share of matches won by the favourite (shorter closing price): ${fr}% over n = ${fmtN(a.nRel)} matches at ${c.name}, ${mk.span}; tour ${tr}% over ${fmtN(base.nRel)}. Retirements count on the official result; walkovers and exact price ties never. Ranked among the ${rk ? rk.of : DASH} events with ${MIN_MATCHES}+ priced matches in the same years.` : why;
   const relTile = `<div class="tt-ov-tile" data-tt-tile="rel" title="${esc(relTip)}">
       <div class="tt-ov-hd"><span class="tt-ov-lab">Favourite reliability</span><span class="tt-ov-verdict">${rel ? (d >= 3 ? 'Reliable' : d <= -3 ? 'Upset-prone' : 'Moderate') : ''}</span></div>
-      <div class="tt-ov-rel"><span class="f${rel || pend ? '' : ' tt-ov-dash'}"${pend && !rel ? ' data-tt-pending="1"' : ''}>${rel ? fr + '%' : pend ? '&nbsp;' : DASH}</span>${rel ? `<span class="gp" style="${gapCol}">${(d >= 0 ? '+' : MINUS) + Math.abs(d).toFixed(1)}pp</span><span class="vs">vs tour</span>` : ''}</div>
+      <div class="tt-ov-rel"><span class="f${rel || pend ? '' : ' tt-ov-dash'}"${pend && !rel ? ' data-tt-pending="1"' : ''}>${rel ? fr + '%' : pend ? '&nbsp;' : DASH}</span>${rel ? `<span class="gp" style="${gapCol}">${(d >= 0 ? '+' : MINUS) + Math.abs(d).toFixed(1)} pts</span><span class="vs">vs tour</span>` : ''}</div>
       <div class="tt-ov-rbar" title="Share of matches won by the favourite. The tick marks the tour average.">${rel ? `<span class="fill" style="width:${Math.max(2, Math.min(100, (fr - 50) / 40 * 100)).toFixed(1)}%;"></span><span class="tick" style="left:${Math.max(2, Math.min(98, (tr - 50) / 40 * 100)).toFixed(1)}%;"></span>` : ''}</div>
       <div class="tt-ov-rfoot"><span>${rk ? ord(rk.rank) + ' of ' + rk.of + ' tournaments' : pend ? '&nbsp;' : DASH}</span><span>${rel ? 'tour ' + tr + '%' : ''}</span></div>
     </div>`;
@@ -737,7 +739,7 @@ function speedBoxHtml(){
   const strip = sel ? `<div class="tt-ov-strip"><span class="nm">${esc(sel.name)}</span><span class="sp${sel.sp == null ? ' tt-ov-dash' : ''}">${sel.sp == null ? DASH : sel.sp.toFixed(2)}</span><span class="rk">${sel.rank ? ord(sel.rank) : DASH} fastest of ${ranked.length || DASH} · ${sel.court}</span><span class="gp"><span class="m" style="color:${gap == null || Math.abs(gap) < 0.005 ? 'var(--tt-muted)' : gap > 0 ? 'var(--tt-green)' : 'var(--tt-red)'};">${gap != null ? (gap >= 0 ? '+' : MINUS) + Math.abs(gap).toFixed(2) : DASH}</span> vs tour median</span></div>` : '';
   const m = cpiOn ? cpiModel() : null;
   const sub = cpiOn ? `${m.rows.length} Masters 1000 events · ranked by the latest reading in ${m.f === m.t ? m.f : m.f + '–' + m.t} · higher is faster` : `${flat.length} events · tour median ${S2.med != null ? S2.med.toFixed(2) : DASH}`;
-  const sw = st.csh && st.csh.cpi ? `<span class="tt-ov-sw" style="flex:none;">${[['speed', 'Speed index'], ['cpi', 'CPI']].map(x => `<span class="tt-ov-seg${(x[0] === 'cpi') === cpiOn ? ' on' : ''}" style="padding:6px 14px;" onclick="TTOverview.spMetric('${x[0]}')">${x[1]}</span>`).join('')}</span>` : '';
+  const sw = st.csh && st.csh.cpi ? `<span class="tt-ov-sw" style="flex:none;">${[['speed', 'Speed index'], ['cpi', 'Court Pace Index']].map(x => `<span class="tt-ov-seg${(x[0] === 'cpi') === cpiOn ? ' on' : ''}" style="padding:6px 14px;" onclick="TTOverview.spMetric('${x[0]}')">${x[1]}</span>`).join('')}</span>` : '';
   const yrs = cpiOn ? `<div class="tt-ov-cpyrs tt-ov-yrs"><label><span class="tt-ov-lab">From</span>${yearSelect('from', st.spF, m.allY, 'spYear')}</label><label><span class="tt-ov-lab">To</span>${yearSelect('to', st.spT, m.allY, 'spYear')}</label></div>` : '';
   const credit = cpiOn ? CPI_CREDIT : TT_SPEED_SOURCE === 'ta' ? SPEED_CREDIT : '';
   return `<div class="tt-ov-scrim" data-tourx-scrim="1"><div class="tt-ov-sheet" role="dialog" aria-modal="true" aria-label="Court speed" style="max-width:1240px;"${credit ? ` title="${esc(credit)}"` : ''}>

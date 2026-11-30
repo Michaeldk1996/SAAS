@@ -253,6 +253,13 @@
     if (!S.picked || m.weeks.indexOf(S.week) < 0) S.week = m.defaultWeek;
     var hit = function(p){ return !!p && p.status !== 'BYE' && (fold(p.name).indexOf(q) >= 0 || fold(el.displayName(p)).indexOf(q) >= 0); };
     var inWeek = function(t){ return t.weekStart === S.week; };
+    // owner 2026-11-30: until the visitor picks a level himself, a week with no ATP event opens on the first level that
+    // has events (Challenger, else ITF) instead of the empty state; a week with ATP events stays ATP only
+    if (!S.lvPicked && !searching){
+      var hasLv = function(k){ return m.tournaments.some(function(t){ return inWeek(t) && levelOf(t) === k; }); };
+      var alt = LEVELS.filter(function(l){ return hasLv(l[0]); })[0];
+      S.levels = {}; S.levels[hasLv('atp') || !alt ? 'atp' : alt[0]] = true;
+    }
     var shown;
     if (searching) shown = m.tournaments.filter(function(t){ return m.weeks.indexOf(t.weekStart) >= 0
       && (t.sections || []).some(function(s){ return (s.players || []).some(hit); }); });
@@ -326,6 +333,7 @@
   // ATP · Challenger · ITF: multi-select, at least one stays on; while searching a click clears the search and shows that
   // level only (the design's rule).
   function toggleLevel(k){
+    S.lvPicked = true;
     if (S.q.trim()){ clearQ(); S.levels = {}; S.levels[k] = true; return; }
     var nx = Object.assign({}, S.levels); nx[k] = !nx[k];
     if (LEVELS.some(function(l){ return nx[l[0]]; })) S.levels = nx;

@@ -264,7 +264,7 @@
     const field = mean(all), alone = cand.length < 2;
     const dec = m.kind === 'rating' ? 0 : m.kind === 'pct' ? 1 : 2;
     const g = Number((ld.a - field).toFixed(dec)), better = lower ? g < 0 : g > 0;
-    const gapT = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(dec) + (m.kind === 'pct' ? 'pp' : '');
+    const gapT = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(dec) + (m.kind === 'pct' ? ' pts' : '');   // owner 2026-11-30: "pts", not "pp"
     const gapC = alone || g === 0 ? 'var(--tt-muted)' : better ? 'var(--tt-green)' : 'var(--tt-red)';
     const cap = (lower ? 'Lowest' : 'Best') + ' over the week';
     const why = `${cap}: the best average of ${m.label.toLowerCase()} across the players and rounds shown, among players with at least ${LEAD_MIN} matches with this measure (${elig.length} of ${cand.length}). Field = the mean of every value shown (${all.length}).`;
@@ -667,6 +667,8 @@ ${P} .tt-rp-rcgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(3
 ${P} .tt-rp-mcard{ border:1px solid ${W(6)}; border-radius:12px; background:var(--tt-inset); padding:16px 16px 14px; min-width:0; }
 ${P} .tt-rp-mhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid ${W(6)}; min-width:0; }
 ${P} .tt-rp-mlabel{ font-size:14px; font-weight:700; color:var(--tt-white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+${P} .tt-rp-mlabel .tt-rp-msub{ display:block; margin-top:2px; }
+${P} .tt-rp-mhead{ min-height:37px; box-sizing:content-box; }   /* every card's head fits the two-line title, so the rows line up */
 ${P} .tt-rp-msub{ font-size:12px; font-weight:500; color:var(--tt-muted); }
 ${P} .tt-rp-ravgl{ font-size:11.5px; color:var(--tt-muted); flex:none; white-space:nowrap; }
 ${P} .tt-rp-ravgl b{ font-family:${MONO}; font-weight:700; color:var(--tt-white); }
