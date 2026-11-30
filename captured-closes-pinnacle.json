@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-11-28T13:56:33.248Z",
+ "generatedAt": "2026-11-30T05:20:11.937Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "d712e376b5a1458daf173a4b261ada7b0be1f7ad",
-  "at": "2026-11-28T13:45:06Z"
+  "commit": "f121e0153799fa367b0c2b43f0af2b4826c45001",
+  "at": "2026-11-30T03:08:39Z"
  },
- "commitsScanned": 7252,
+ "commitsScanned": 7255,
  "lastRun": {
-  "from": "2026-11-28T11:19:25Z",
-  "snapshots": 11,
-  "added": 1,
-  "replaced": 0,
+  "from": "2026-11-28T13:45:06Z",
+  "snapshots": 4,
+  "added": 0,
+  "replaced": 1,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
   "series": 10,
   "kept": 10,
   "bySource": {
-   "oddspapi": 3,
+   "oddspapi": 4,
    "first-point": 4,
-   "bet105-switch": 3
+   "bet105-switch": 2
   },
   "byBook": {
    "Pinnacle +30s": 10
@@ -16680,7 +16680,7 @@
    "o1": 3.22,
    "o2": 1.401,
    "oAt": "2026-11-28T10:43:04.509Z",
-   "winner": null,
+   "winner": "p2",
    "seenAt": "2026-11-28T11:00:00.000Z"
   },
   {
@@ -16690,20 +16690,19 @@
    "p2Key": 2382,
    "p1Name": "A. Fery",
    "p2Name": "C. Alcaraz",
-   "p1": 21.32,
-   "p2": 1.022,
-   "at": "2026-11-28T11:05:04.704Z",
+   "p1": 21.66,
+   "p2": 1.02,
+   "at": "2026-11-28T13:12:53.908Z",
    "trueStart": "2026-11-28T13:13:25.000Z",
    "startSource": "bet105-switch",
    "book": "Pinnacle +30s",
-   "round": null,
+   "round": "",
    "qualifying": false,
    "event": "ATP Davis Cup - World Group",
    "o1": 45.15,
    "o2": 1.012,
    "oAt": "2026-11-28T10:43:40.252Z",
-   "winner": null,
-   "seenAt": "2026-11-28T11:19:07.000Z"
+   "winner": "p2"
   }
  ]
 }
