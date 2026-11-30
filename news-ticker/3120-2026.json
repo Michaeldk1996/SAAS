@@ -2,8 +2,44 @@
  "tournament": "Davis Cup - World Group",
  "tournamentKey": "3120",
  "season": "2026",
- "updatedAt": "2026-11-30T11:59:30.623Z",
+ "updatedAt": "2026-11-30T14:06:16.190Z",
  "items": [
+  {
+   "id": "digest-27744724d2368d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": "372",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "eventKey": "12183408",
+   "context": "after beating F. Cobolli",
+   "category": "Quotes",
+   "timestamp": "2026-11-30T13:13:47.279Z",
+   "members": [
+    "quote-3fafe51ed1a0b5",
+    "quote-adc7287c3cf39f",
+    "quote-c3c68a18d9ed91"
+   ],
+   "memberHash": "810691d165a74333",
+   "digestedAt": "2026-11-30T13:41:23.738Z",
+   "blocks": [
+    {
+     "label": "on Spain's Davis Cup final loss to Italy",
+     "text": "This one hurts a lot. I'm not going to lie. This is tennis. This is Davis Cup. You can feel like you're almost touching it, but they take it away from you at the end and that's painful. We gave everything we had. It didn't come to our side. But we will try again.",
+     "from": [
+      "quote-c3c68a18d9ed91",
+      "quote-adc7287c3cf39f"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "2848bbda48b6dbf4",
+   "publishedAt": "2026-11-30T14:06:16.190Z"
+  },
   {
    "id": "digest-db600ddc166cf5",
    "type": "digest",
@@ -18,39 +54,41 @@
    "eventKey": "12183407",
    "context": "after beating R. Jodar",
    "category": "Quotes",
-   "timestamp": "2026-11-30T11:08:46.000Z",
+   "timestamp": "2026-11-30T13:13:47.279Z",
    "members": [
     "quote-080b0e999bad7c",
+    "quote-11c1c85e329263",
     "quote-28bcf5703c0cef",
     "quote-820e1744cca258",
     "quote-c02985829faa3c"
    ],
-   "memberHash": "1303d8b1ec4d9e83",
-   "digestedAt": "2026-11-30T11:10:16.721Z",
+   "memberHash": "bbccfb8738e86c0d",
+   "digestedAt": "2026-11-30T13:41:23.738Z",
    "blocks": [
     {
-     "label": "after Italy's Davis Cup final win over Spain",
+     "label": "after his win over jodar",
      "text": "I think I was able to play my best tennis on a surface that doesn't usually suit me. Honestly, we played a great doubles match, one of my best doubles matches ever. I'm really happy about this win.",
      "from": [
       "quote-080b0e999bad7c"
      ]
     },
     {
-     "label": "on his unexpectedly successful Davis Cup week",
-     "text": "To be honest, I never would have expected a week like this.",
+     "label": "on his Davis Cup week",
+     "text": "To be honest, I never would have expected a week like this. It has definitely been one of the best weeks of my life.",
      "from": [
-      "quote-28bcf5703c0cef"
+      "quote-28bcf5703c0cef",
+      "quote-11c1c85e329263"
      ]
     },
     {
-     "label": "on Berrettini's leadership in Italy's Davis Cup team",
+     "label": "on Berrettini's leadership in the italy team",
      "text": "He is our leader in the locker room. He will be a great Davis Cup captain one day.",
      "from": [
       "quote-c02985829faa3c"
      ]
     },
     {
-     "label": "on how proud he is of them",
+     "label": "on how proud he is",
      "text": "I'm really so proud of all of them.",
      "from": [
       "quote-820e1744cca258"
@@ -58,9 +96,104 @@
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "d57b14fe7fbeb754",
+   "sourceHash": "fe8b445636f20a03",
    "publishedAt": "2026-11-30T08:04:37.978Z",
-   "revisedAt": "2026-11-30T11:35:26.682Z",
+   "revisedAt": "2026-11-30T14:06:16.190Z",
+   "revision": 2
+  },
+  {
+   "id": "quote-11c1c85e329263",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": "50323",
+   "player": "L. Musetti",
+   "opponent": "R. Jodar",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-30T13:13:47.279Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating R. Jodar",
+   "eventKey": "12183407",
+   "won": true,
+   "text": "has definitely been one of the best weeks of my life.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TSN",
+   "sourceUrl": "https://www.tsn.ca/tennis/article/alcaraz-digesting-difficult-davis-cup-defeat-entering-tennis-brief-offseason/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his week at the Davis Cup Final 8",
+   "setting": "after Italy beat Spain in the Davis Cup final",
+   "sourceHash": "df8123e038b6f656",
+   "publishedAt": "2026-11-30T14:06:16.190Z"
+  },
+  {
+   "id": "quote-adc7287c3cf39f",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": "372",
+   "player": "C. Alcaraz",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-30T13:13:47.279Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating F. Cobolli",
+   "eventKey": "12183408",
+   "won": true,
+   "text": "This is tennis. This is Davis Cup. You can feel like you’re almost touching it, but they take it away from you at the end and that’s painful, … We gave everything we had. Didn’t come to our side. But we will try again.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TSN",
+   "sourceUrl": "https://www.tsn.ca/tennis/article/alcaraz-digesting-difficult-davis-cup-defeat-entering-tennis-brief-offseason/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Spain's Davis Cup final loss to Italy",
+   "setting": "after losing the deciding doubles in the Davis Cup final",
+   "sourceHash": "fd2a832f3cd649b1",
+   "publishedAt": "2026-11-30T14:06:16.190Z"
+  },
+  {
+   "id": "quote-c3c68a18d9ed91",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": "372",
+   "player": "C. Alcaraz",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-30T13:13:47.279Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating F. Cobolli",
+   "eventKey": "12183408",
+   "won": true,
+   "text": "This one hurts a lot. I’m not going to lie,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TSN",
+   "sourceUrl": "https://www.tsn.ca/tennis/article/alcaraz-digesting-difficult-davis-cup-defeat-entering-tennis-brief-offseason/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Spain's Davis Cup final defeat to Italy",
+   "setting": "after Spain lost the Davis Cup final in Bologna",
+   "sourceHash": "885f575df4536f4d",
+   "publishedAt": "2026-11-30T03:58:29.014Z",
+   "revisedAt": "2026-11-30T14:06:16.190Z",
    "revision": 1
   },
   {
@@ -234,25 +367,25 @@
    "timestamp": "2026-11-30T04:00:00.000Z",
    "members": [
     "quote-6c6170bb0d6c1f",
-    "quote-c3c68a18d9ed91",
     "quote-f870aa870ecb91"
    ],
-   "memberHash": "86eb605bb8f34c35",
-   "digestedAt": "2026-11-30T03:37:44.745Z",
+   "memberHash": "9f1977e7f9e60072",
+   "digestedAt": "2026-11-30T13:41:23.738Z",
    "blocks": [
     {
      "label": "after Spain's Davis Cup final loss to Italy",
-     "text": "This one hurts a lot. I'm not going to lie. This is tennis. This is Davis Cup. You can feel like you're almost touching it, but they take it away from you at the end. That's painful. But I just really want to think we gave it all. We gave everything we had.",
+     "text": "This is tennis. This is Davis Cup. You can feel like you're almost touching it, but they take it away from you at the end. That's painful. But I just really want to think we gave it all. We gave everything we had.",
      "from": [
-      "quote-c3c68a18d9ed91",
       "quote-6c6170bb0d6c1f",
       "quote-f870aa870ecb91"
      ]
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "8853fcb599ff7a98",
-   "publishedAt": "2026-11-30T03:58:29.014Z"
+   "sourceHash": "a06820a0ff85f53e",
+   "publishedAt": "2026-11-30T03:58:29.014Z",
+   "revisedAt": "2026-11-30T14:06:16.190Z",
+   "revision": 1
   },
   {
    "id": "quote-369bfd7c4b6e67",
@@ -316,37 +449,6 @@
    "topic": "On Spain's loss to Italy in the Davis Cup final",
    "setting": "after Spain lost the Davis Cup final in Bologna",
    "sourceHash": "d04e6260b84d8b9d",
-   "publishedAt": "2026-11-30T03:58:29.014Z"
-  },
-  {
-   "id": "quote-c3c68a18d9ed91",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-30T04:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "This one hurts a lot. I'm not going to lie,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "SuperSport",
-   "sourceUrl": "https://supersport.com/tennis/news/d39ffb70-7b56-4bf5-96db-fcad03db4697/musetti-guides-italy-past-alcaraz-s-spain-to-davis-cup-glory",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Spain's Davis Cup final defeat to Italy",
-   "setting": "after Spain lost the Davis Cup final in Bologna",
-   "sourceHash": "44065df668fa39ed",
    "publishedAt": "2026-11-30T03:58:29.014Z"
   },
   {
