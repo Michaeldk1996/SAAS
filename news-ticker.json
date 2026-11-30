@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-11-30T11:35:26.682Z",
+ "generatedAt": "2026-11-30T11:59:30.623Z",
  "tournaments": [
   {
    "key": "3120",
    "season": "2026",
    "name": "Davis Cup - World Group",
    "file": "news-ticker/3120-2026.json",
-   "items": 77,
+   "items": 78,
    "byType": {
     "digest": 18,
-    "quote": 59
+    "quote": 60
    },
    "latestTimestamp": "2026-11-30T11:08:46.000Z",
-   "updatedAt": "2026-11-30T11:35:26.682Z"
+   "updatedAt": "2026-11-30T11:59:30.623Z"
   },
   {
    "key": "tour",
@@ -159,6 +159,38 @@
    "settingTried": true,
    "sourceHash": "0cc219a748c613e6",
    "publishedAt": "2026-11-30T11:35:26.682Z",
+   "file": "news-ticker/3120-2026.json"
+  },
+  {
+   "id": "quote-3fafe51ed1a0b5",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": "372",
+   "player": "C. Alcaraz",
+   "opponent": "F. Cobolli",
+   "tournament": "Davis Cup - World Group",
+   "tournamentKey": "3120",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-11-30T10:59:04.351Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating F. Cobolli",
+   "eventKey": "12183408",
+   "won": true,
+   "text": "We were so close, and at the same time so far. When the title finally slips away from you, it really hurts,",
+   "originalText": "Boli sme tak blízko, a zároveň tak ďaleko. Keď vám napokon titul unikne, naozaj to bolí,",
+   "language": "sk",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Sportnet (SME)",
+   "sourceUrl": "https://sportnet.sme.sk/spravy/tenis-alcaraz-spanielsko-reakcie-taliansko-finale-davis-cup-2026/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On losing the Davis Cup final to Italy",
+   "settingTried": true,
+   "sourceHash": "25ee46241bd7b9fd",
+   "publishedAt": "2026-11-30T11:59:30.623Z",
    "file": "news-ticker/3120-2026.json"
   },
   {
@@ -1452,44 +1484,6 @@
    "setting": "after beating Norrie in the Davis Cup semi-final in Bologna",
    "sourceHash": "29cdfd20fefa9f11",
    "publishedAt": "2026-11-28T16:26:04.903Z",
-   "file": "news-ticker/3120-2026.json"
-  },
-  {
-   "id": "quote-9e13c4917e5a23",
-   "type": "quote",
-   "playerId": "50323",
-   "opponentId": "1103",
-   "player": "R. Jodar",
-   "opponent": "C. Norrie",
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-28T12:27:11.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Quotes",
-   "context": "after beating C. Norrie",
-   "eventKey": "12183186",
-   "won": true,
-   "text": "We'll try to give him the Davis Cup,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Gulf Times",
-   "sourceUrl": "https://www.gulf-times.com/article/739155/sport/tennis/alcaraz-leads-spain-into-davis-cup-final-showdown-with-italy",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "alsoReportedBy": [
-    {
-     "sourceName": "SuperSport",
-     "sourceUrl": "https://supersport.com/tennis/news/b7249f5a-bbdc-44d3-937a-1ec4b5c9fc3d/alcaraz-leads-spain-into-davis-cup-final-showdown-with-italy",
-     "language": "en"
-    }
-   ],
-   "sourceHash": "b7a9972952bb0a3b",
-   "publishedAt": "2026-11-28T16:26:04.903Z",
-   "topicTried": true,
    "file": "news-ticker/3120-2026.json"
   }
  ]
