@@ -38,7 +38,7 @@ export const COMPOSE_UPGRADE_HOURS = 72; // a report of an older version is writ
 // ATP Finals final went out as the plain template) is written when the model answers again, while its match data is on file
 export const COMPOSE_LATE_HOURS = 14 * 24;
 export const MAX_QUOTES = 6, QUOTE_MAX_CHARS = 520, QUOTES_IN_TEXT = 2;
-export const WORDS_LONG_MAX = 330;   // a five-setter or a match that went the distance with a turning point: up to about 250 words with the quotes (founder 2026-11-15)
+export const WORDS_LONG_MAX = 330;   // the length ASKED for, never a refusal (founder 2026-11-30); a five-setter or a match that went the distance with a turning point: up to about 250 words with the quotes (founder 2026-11-15)
 export const WORDS_MIN = 70, WORDS_MAX = 250;   // founder 2026-11-15: 150 to 180 words with the quotes; this counts the words outside quotations, with room so a first try a little over is not paid twice
 export const STAT_NUMBERS_MAX = 4;       // founder 2026-11-15: one stat per report (with the player's average when the gap is big)
 export const SHORT_WORDS = 7, SHORT_RUN = 3;   // three sentences of 7 words or fewer in a row read like a machine
@@ -533,8 +533,10 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   const body = full.replace(/"[^"]*"/g, ' QUOTE ');
   const paras = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), words = (body.match(/[\p{L}\d'%-]+/gu) || []).length;
   if (paras.length < 3 || paras.length > 9) fail.push(`${paras.length} paragraphs (3 to 9)`);
-  const wmax = sheet.long ? WORDS_LONG_MAX : WORDS_MAX;
-  if (words < WORDS_MIN || words > wmax) fail.push(`${words} words (${WORDS_MIN} to ${wmax})`);
+  // founder 2026-11-30: a report is never refused for being long ("better a too long than no report, no report could really
+  // mess with our reputation"). The writer is still asked for 150 to 180 words (about 250 when the match went the distance);
+  // only a text too short to be a report is refused.
+  if (words < WORDS_MIN) fail.push(`${words} words (at least ${WORDS_MIN})`);
   // the ending is not always "All in all" (founder 2026-11-15: "change the wording and the shape of the last paragraph")
   // the score and the round are in the first sentence (founder 2026-11-14)
   const s1 = (paras[0] || '').split(/(?<=[.!?])\s+/)[0] || '', sc = (sheet.sets || []).map((x) => norm(x));

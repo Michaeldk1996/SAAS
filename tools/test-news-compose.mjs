@@ -153,6 +153,9 @@ await ok('refuses a shot, the body or a title that no line of the sheet carries 
   refuses(GOOD.replace('Next is Tirante', 'He wants the trophy. Next is Tirante'), /"trophy"/);
   const withTitle = { ...SHEET, text: SHEET.text + '\nIn our records this is tour-level title number 12 for Fritz.' };
   yes(!checkComposed(GOOD.replace('Next is Tirante', 'He wants the trophy. Next is Tirante'), withTitle, { surnames: SUR }).failures.some((f) => /trophy/.test(f)), 'the trophy on a sheet with the title');
+  // founder 2026-11-30: never refused for being long; a near-empty text still is
+  yes(!check(GOOD + '\n\n' + Array(60).fill('Fritz served well again.').join(' ')).failures.some((f) => /words/.test(f)), 'a long report passes the length check');
+  refuses('Fritz beat Musetti 6–4, 6–2 in the SF.\n\nFritz served well.\n\nNext is Tirante.', /words \(at least/);
 });
 await ok('refuses a comma before "but" or "and" (founder 2026-11-14) — outside a quotation only', () => {
   refuses(GOOD.replace('and that was enough to take it', ', but that was enough to take it'), /comma before "but"/);
