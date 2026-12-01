@@ -111,7 +111,7 @@ const CHECKS = {
     if (!field.startsWith(med.toFixed(1) + '%')) return `field ${field}, expected ${med.toFixed(1)}% (median of ${rates.length}; G has 4 matches and is out)`;
     // TEN-399 R2: Vs field = displayed Rate − displayed Field (both 1 dp)
     const dvs = sgn(Number(own.toFixed(1)) - Number(med.toFixed(1)));
-    if (vs !== dvs + 'pp') return `vs field ${vs}, expected ${dvs}pp`;
+    if (vs !== dvs + ' pts') return `vs field ${vs}, expected ${dvs} pts`;
     const expRank = 1 + rates.filter(r => r > own).length;
     if (rank !== expRank + '/' + rates.length) return `ranking ${rank}, expected ${expRank}/${rates.length}`;
     // A subject the file does not contain (a stale file, one tick behind his
@@ -143,9 +143,9 @@ const CHECKS = {
     if (!/^\d+\.\d%(field \d+)?$/.test(row.cells[0].text)) return `compare Field cell reads ${row.cells[0].text}`;
     if (!/^\d+–\d+$/.test(row.cells[3].text) || !/^\d+–\d+$/.test(row.cells[6].text)) return `compare records ${row.cells[3].text} / ${row.cells[6].text}`;
     if (!row.cells[1].text.startsWith('60.0%') || !row.cells[4].text.startsWith('90.0%')) return `compare rates ${row.cells[1].text} / ${row.cells[4].text}`;
-    if (!/pp$/.test(row.cells[2].text) || !/pp$/.test(row.cells[5].text)) return 'compare vs-field cells are not filled';
+    if (!/ pts$/.test(row.cells[2].text) || !/ pts$/.test(row.cells[5].text)) return 'compare vs-field cells are not filled';
     for (const c of [row.cells[2], row.cells[5]])
-      if (!/^var\(--(pos|neg)\)$/.test(c.color || '') && !/^0\.0pp$/.test(c.text)) return `compare vs field ${c.text} painted ${c.color || 'uncoloured'}`;
+      if (!/^var\(--(pos|neg)\)$/.test(c.color || '') && !/^0\.0 pts$/.test(c.text)) return `compare vs field ${c.text} painted ${c.color || 'uncoloured'}`;
     return null;
   },
   // An unresolved name dashes with the reason; a failed load says so.
@@ -231,7 +231,7 @@ const MUTANTS = [
   ['rate waits for the field', 'noField', s => s.replace('var rate = L ? lnRate(L) : null;', 'var rate = (L && LNF) ? lnRate(L) : null;')],
   ['field columns filled from nothing', 'noField', s => s.replace("if(!LNF || !LNF.slices) return null;", "if(!LNF || !LNF.slices) return {median:50,size:1,rank:1};")],
   ['compare shows one player', 'compare', s => s.replace("var cmp = subjects.length>1;", "var cmp = subjects.length>1; subjects=subjects.slice(0,1);")],
-  ['compare delta neutral', 'compare', s => s.replace("var dc=fig(delta==null ? DASH : lnSgn(delta)+'pp', delta==null ? null : lnSgnCol(delta), 'cmpc');", "var dc=fig(delta==null ? DASH : lnSgn(delta)+'pp', null, 'cmpc');")],
+  ['compare delta neutral', 'compare', s => s.replace("var dc=fig(delta==null ? DASH : lnSgn(delta)+' pts', delta==null ? null : lnSgnCol(delta), 'cmpc');", "var dc=fig(delta==null ? DASH : lnSgn(delta)+'pp', null, 'cmpc');")],
   ['compare drops Record', 'compare', s => s.replace("\n            row.appendChild(rc);", "")],
   ['compare puts Record first', 'compare', s => s.replace("var pc=pill(rate, L ? L.n : 0, true); pc.title=title; row.appendChild(pc);", "row.appendChild(rc); var pc=pill(rate, L ? L.n : 0, true); pc.title=title; row.appendChild(pc);").replace("row.appendChild(dc);\n            row.appendChild(rc);", "row.appendChild(dc);")],
   ['unresolved reason dropped', 'unresolved', s => s.replace("this name does not resolve to a profile key", "no data")],

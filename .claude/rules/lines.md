@@ -38,7 +38,7 @@ Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` 
   the two tiles "Most above / below the field" | "?". Per family a header card (name over "N lines · N matches" | the summary
   pill with a green / red dot), then two section cards "Minus lines" / "Plus lines" ("Over" / "Under"): head title over
   "N lines · Best of 3 · last 52 weeks" | the average edge 26px over "average edge on the field"; a row (60px) = the line 15px
-  mono | the edge line with its pp chip | cover over "field n%" | record | ›. **A line click opens the line box** (band box
+  mono | the edge line with its "pts" chip (owner 2026-12-01: "+45.3 pts", never "pp"; `database.md`) | cover over "field n%" | record | ›. **A line click opens the line box** (band box
   anatomy: avatar + name + the line pill; four tiles Cover rate · Field median · Edge on the field · Rank; "Matches on this
   line" with All · Covered · Missed, 12 then "Show 12 more matches"). Nothing opens inside the list. Two or three players =
   one section card holding the flat table; a cell opens the line box for that player.

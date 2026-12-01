@@ -314,5 +314,9 @@ inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `l
   it. One delegated handler in `mount`, so a new "?" needs only its `title`. Newer than the hover-only "?" of the export.
 
 ## Formatting
-- **Test:** yields 2 dp with sign, `pp` deltas, units, all with a true minus `−` (`fmtPct`, `fmtPP`, `fmtU`);
+- **Owner 2026-12-01 ("Agree" to the wording sweep; same word as on Tournaments, the Model page and the match pop-up):**
+  a percentage-point gap a member reads is written " pts", never "pp" — `fmtPP` ("Gap vs tour baseline") and every
+  Lines figure (`lnSgn(x)+' pts'`: the two summary cards, the edge chip, the family note, the average, the line box tile,
+  the compare cells). Not changed: the Mental Edge sample "N pp" (= pressure points, a count, not a gap).
+- **Test:** yields 2 dp with sign, ` pts` deltas, units, all with a true minus `−` (`fmtPct`, `fmtPP`, `fmtU`);
   thousands separators; en dash in records.

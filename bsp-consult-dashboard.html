@@ -28686,7 +28686,7 @@ window.DatabaseTab = (function(){
   function dnum(di){ var s=''+di; return Date.UTC(+s.slice(0,4), (+s.slice(4,6))-1, +s.slice(6,8))/86400000; }
   function fmtP(x){ return x==null?'—':x.toFixed(2); }
   function fmtPct(x){ if(x==null) return '—'; var v=x*100; return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+'%'; }  // TEN-399: true minus
-  function fmtPP(v){ return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+'pp'; }
+  function fmtPP(v){ return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+' pts'; }   // owner 2026-12-01: "pts", never "pp"
   function fmtInt(n){ return n==null?'—':(''+n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
   function fmtU(v){ return fmtInt(Math.round(v)).replace('-','\u2212')+'u'; }
   function signCol(txt){ return (''+txt).replace(/^\s+/,'').charAt(0)==='+' ? POS : NEG; }
@@ -31538,7 +31538,7 @@ window.DatabaseTab = (function(){
         var m=t[1].m, fam=t[1].g.fam, d=m.delta;
         var tl=el('div','db3-lntile','<div class="l"><div class="db2-caps">'+t[0]+'</div><div class="n">'+(fam==='Total games'?'':db2LnFam(fam)+' ')+db2LnBet(fam, m.spec[0])+'</div>'+
           '<div class="s" title="Field median over '+m.size+' players (n='+m.size+')">'+m.hit+'–'+(m.n-m.hit)+' · field '+m.field.toFixed(1)+'%</div></div>'+
-          '<div class="r"><div class="v">'+m.rate.toFixed(1)+'%</div><div class="d" style="color:'+lnSgnCol(d)+'">'+lnSgn(d)+'pp</div></div><span class="db3-chev" style="font-size:15px">›</span>');
+          '<div class="r"><div class="v">'+m.rate.toFixed(1)+'%</div><div class="d" style="color:'+lnSgnCol(d)+'">'+lnSgn(d)+' pts</div></div><span class="db3-chev" style="font-size:15px">›</span>');
         tl.onclick=function(){ db3LineBox(p, fam, m.spec, tl); }; tg.appendChild(tl);
       });
     } else {
@@ -31551,7 +31551,7 @@ window.DatabaseTab = (function(){
   }
   function db3EdgeLine(d){
     var w = d==null ? 0 : Math.min(46, 5+Math.abs(d)*2.4), c = d==null ? 'var(--db2-muted)' : lnSgnCol(d);
-    return '<div class="db3-yl"><u style="left:'+(d!=null && d<0 ? 50-w : 50)+'%;width:'+w+'%;background:'+c+'"></u><span style="color:'+c+'">'+(d==null?'\u2013':lnSgn(d)+'pp')+'</span></div>';
+    return '<div class="db3-yl"><u style="left:'+(d!=null && d<0 ? 50-w : 50)+'%;width:'+w+'%;background:'+c+'"></u><span style="color:'+c+'">'+(d==null?'\u2013':lnSgn(d)+' pts')+'</span></div>';
   }
   function db2LnSingle(host, p, fams){
     var SCP=' \u00b7 '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' \u00b7 '+(state.lnScope==='l52'?'last 52 weeks':'career');
@@ -31559,8 +31559,8 @@ window.DatabaseTab = (function(){
       var rowsAll=(LN_LADDERS[state.lnFmt][fam]||[]).map(function(spec){ return db2LnMetric(p.pool, spec, p.nm); });
       var gn=rowsAll.reduce(function(x,m){ return Math.max(x,m.n); },0);
       var rt=rowsAll.filter(function(m){ return m.dv!=null; }), top=rt.length ? rt.reduce(function(x,m){ return m.dv>x.dv?m:x; }) : null;
-      var sum = !top ? '' : top.dv>0 ? 'Above the field on '+rt.filter(function(m){ return m.dv>0; }).length+' of '+rt.length+' lines \u00b7 biggest edge at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+'pp)'
-        : 'No line above the field \u00b7 closest to the field at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+'pp)';
+      var sum = !top ? '' : top.dv>0 ? 'Above the field on '+rt.filter(function(m){ return m.dv>0; }).length+' of '+rt.length+' lines \u00b7 biggest edge at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)'
+        : 'No line above the field \u00b7 closest to the field at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)';
       host.appendChild(el('div','db3-lnfam','<span class="t"><b>'+db2LnFam(fam)+'</b><span>'+rowsAll.length+' lines \u00b7 '+gn+' matches</span></span>'+
         (sum?'<span class="db3-lnsum"><i style="background:'+(top.dv>0?'var(--db2-green)':'var(--db2-red)')+'"></i>'+esc(sum)+'</span>':'')));
       var lw=Math.max(48, Math.ceil(((fam==='Total games'?6:1) + rowsAll.reduce(function(x,m){ return Math.max(x, String(db2LnMag(m.spec[0])).length); },0))*9.1+2));
@@ -31570,7 +31570,7 @@ window.DatabaseTab = (function(){
         var rr=rows.filter(function(m){ return m.dv!=null; }), av=rr.length ? rr.reduce(function(s2,m){ return s2+m.dv; },0)/rr.length : null;
         var c=el('div','db3-bcard');
         c.innerHTML='<div class="db3-bhead"><span class="t"><b>'+cd[1]+'</b><span>'+rows.length+(rows.length===1?' line':' lines')+SCP+'</span></span>'+
-          '<span class="a"><b style="color:'+(av==null?'var(--db2-muted)':lnSgnCol(av))+'">'+(av==null?'\u2013':lnSgn(av)+'pp')+'</b><span>average edge on the field</span></span></div>';
+          '<span class="a"><b style="color:'+(av==null?'var(--db2-muted)':lnSgnCol(av))+'">'+(av==null?'\u2013':lnSgn(av)+' pts')+'</b><span>average edge on the field</span></span></div>';
         var hh=el('div','db3-bcols','<span>Line</span><span style="text-align:center">Edge on the field</span><span style="text-align:right">Cover</span><span style="text-align:right">Record</span><span></span>'); hh.style.gridTemplateColumns=cols; c.appendChild(hh);
         rows.forEach(function(m){
           var r=el('div','db3-brow db3-lnrow'); r.style.gridTemplateColumns=cols;
@@ -31598,7 +31598,7 @@ window.DatabaseTab = (function(){
     var tiles=[
       ['Cover rate', m.show?m.rate.toFixed(1)+'%':'\u2014', m.show?'var(--db2-ink)':'var(--db2-muted)', m.n ? m.hit+' of '+m.n+' matches'+(m.voids?' \u00b7 '+m.voids+' void':'') : 'No matches on record'],
       ['Field median', m.field==null?'\u2014':m.field.toFixed(1)+'%', 'var(--db2-ink)', m.size!=null?'median of '+m.size+' players':'No field under these filters'],
-      ['Edge on the field', m.delta==null?'\u2014':lnSgn(m.delta)+'pp', m.delta==null?'var(--db2-muted)':lnSgnCol(m.delta), 'cover rate against the field'],
+      ['Edge on the field', m.delta==null?'\u2014':lnSgn(m.delta)+' pts', m.delta==null?'var(--db2-muted)':lnSgnCol(m.delta), 'cover rate against the field'],
       ['Rank', m.rank!=null?m.rank+' of '+m.size:'\u2014', 'var(--db2-ink)', 'by cover rate on this line']];
     var ov=el('div','db3-ov'), bx=el('div','db3-box'); ov.innerHTML='<div class="bg"></div>';
     bx.innerHTML='<div class="db3-boxh"><span class="t" style="flex-direction:row;align-items:center;gap:14px">'+db3Ava(p.nm,44,12).replace('class="db3-ava"','class="db3-ava ava44"')+
@@ -31657,7 +31657,7 @@ window.DatabaseTab = (function(){
           var lead=m.show && m.rate===best;
           var a=el('span','db2-lncmprate', m.show ? m.rate.toFixed(1)+'%' : '–'); a.style.fontWeight=lead?800:500;
           a.style.color = !m.show ? 'color-mix(in srgb, var(--db2-muted) 55%, transparent)' : lead ? 'var(--db2-ink)' : 'var(--db2-ink-2)';
-          var d=el('span','db2-lncmpd', m.delta==null ? '–' : lnSgn(m.delta)+'pp'); d.style.color = m.delta==null ? 'color-mix(in srgb, var(--db2-muted) 55%, transparent)' : lnSgnCol(m.delta);
+          var d=el('span','db2-lncmpd', m.delta==null ? '–' : lnSgn(m.delta)+' pts'); d.style.color = m.delta==null ? 'color-mix(in srgb, var(--db2-muted) 55%, transparent)' : lnSgnCol(m.delta);
           var tip=P[pi].nm+' · '+f+' · '+db2LnBet(f, spec[0])+' · '+(m.n ? m.hit+' of '+m.n : 'no matches on record');
           a.title=tip; d.title=tip;
           var go=function(e){ e.stopPropagation(); db3LineBox(P[pi], f, spec, r); };   // Database v3 (CHANGES §8): a cell opens the line box
@@ -31916,7 +31916,7 @@ window.DatabaseTab = (function(){
             var fc=fig(F ? F.median.toFixed(1)+'%' : DASH, 'var(--text-label)');
             if(F){ fc.title='Median of '+F.size+' players on this line at this slice'; if(F.size<10) fc.appendChild(el('i','db-lnsmall','field '+F.size)); }
             row.appendChild(fc);
-            row.appendChild(fig(delta==null ? DASH : lnSgn(delta)+'pp', delta==null ? null : lnSgnCol(delta)));
+            row.appendChild(fig(delta==null ? DASH : lnSgn(delta)+' pts', delta==null ? null : lnSgnCol(delta)));
             row.appendChild(fig(F && F.rank!=null && rate!=null ? F.rank+'/'+F.size : DASH, 'var(--text-label)'));
             var avg = (L && L.margN>=LN_MIN_N) ? L.marg/L.margN : null;
             row.appendChild(fig(avg==null ? DASH : lnSgn(avg), avg==null ? null : lnSgnCol(avg)));
@@ -31925,7 +31925,7 @@ window.DatabaseTab = (function(){
             var rc=fig(L && L.n ? (L.hit+'–'+(L.n-L.hit)) : DASH, 'var(--text-label)', 'cmpc'); rc.title=title;
             var pc=pill(rate, L ? L.n : 0, true); pc.title=title; row.appendChild(pc);
             // TEN-399 founder fix 3: Vs field in the three-way sign colour, the single table's size and weight.
-            var dc=fig(delta==null ? DASH : lnSgn(delta)+'pp', delta==null ? null : lnSgnCol(delta), 'cmpc'); dc.title=title+(F?' · field of '+F.size:''); row.appendChild(dc);
+            var dc=fig(delta==null ? DASH : lnSgn(delta)+' pts', delta==null ? null : lnSgnCol(delta), 'cmpc'); dc.title=title+(F?' · field of '+F.size:''); row.appendChild(dc);
             row.appendChild(rc);
           }
         });
