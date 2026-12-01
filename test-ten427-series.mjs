@@ -825,7 +825,8 @@ test('Slate: slots are recomputed on every page show and on the 5-minute tick; s
   b.clock.t += 3 * 86400000;
   await b.tick();
   assert.equal(b.view().length, 0, 'the 5-minute tick must recompute the day word / slate');
-  assert.match(b.html(), /No streaks match these filters\./);
+  // owner 2026-12-01: nobody left on the slate = the box says so, with no Clear (the filters hide nothing)
+  assert.match(b.html(), /<div class="sr-empty"><span>No player scheduled today or tomorrow is on a streak, so there is nothing to show\.<\/span><\/div>$/);
   // a show once the loaded copy is older than 15 min refetches series.json (Updated stays its generatedAt)
   await b.show();
   assert.equal(b.fetched.series, fetches + 1, 'series.json must be refetched past 15 min');
@@ -848,7 +849,7 @@ test('Sheet (series-v2): avatar · count tile · name + claim · caps "{rank} ·
   assert.match(pop, new RegExp('^<div class="sr-ov-head"><span class="sr-ov-ava">[^<]*(<img[^>]*>)?</span><span class="sr-ov-tile"><span class="sr-ov-tile-n">' + v.streak.count + '</span><span class="sr-ov-tile-k">in a row</span></span>'));
   assert.match(pop, new RegExp('<span class="sr-ov-sub">#' + v.player.rank + ' · ' + v.streak.count + ' of ' + v.streak.pool + ' matches'));
   assert.match(pop, /<span class="sr-ov-stats">/);
-  assert.match(pop, /<button class="sr-ov-close" type="button" aria-label="Close">✕<\/button><\/div><div class="sr-mhead[^"]*"><span class="sr-mres"><\/span><span class="sr-mdate">Date<\/span><span class="sr-mtour">Event<\/span><span class="sr-mopp">Opponent<\/span><span class="sr-mscore">Score<\/span><span class="sr-mp1">Home<\/span><span class="sr-mp2">Away<\/span>/);
+  assert.match(pop, /<button class="sr-ov-close" type="button" aria-label="Close">✕<\/button><\/div><div class="sr-mhead[^"]*"><span class="sr-mres"><\/span><span class="sr-mdate">Date<\/span><span class="sr-mtour">Event<\/span><span class="sr-mopp">Opponent<\/span><span class="sr-mscore">Score<\/span><span class="sr-mp1"><span class="sr-mini" title="[^"]*’s price">[A-Z]{1,3}<\/span><\/span><span class="sr-mp2" title="The opponent’s price">Opp\.<\/span>/);   // owner 2026-12-01: his mini avatar · Opp. (were Home · Away)
   assert.match(pop, /<span class="sr-ov-foot"><\/span>$/, 'the foot is a bare hairline — no text');
   // the claim's best-of suffix moves to the sub-line on a line card
   b.seg('minLen', '3'); b.played(true);
@@ -870,6 +871,9 @@ test('Copy (series-v2): no footnote paragraph, no methodology line, no P&L / FAV
   assert.match(b.html(), /<\/article><\/div>$/, 'the page ends after the card grid');
   b.seg('minLen', '8'); b.seg('dir', 'loss'); b.tab('handicap');
   assert.equal(b.view().length, 0);
+  // owner 2026-12-01: when only Level hides the streaks, the box names the level and offers "Show all levels (n)"
+  assert.match(SRC, /if \(others\)\s+return '<div class="sr-empty"><span>No ' \+ \(_filters\.level === 'tour' \? 'ATP' : 'Challenger'\) \+ ' streaks match these filters\.<\/span>' \+\s+'<button type="button" class="sr-alllevels">Show all levels \(' \+ others \+ '\)<\/button>'/);
+  assert.match(SRC, /allLv\.addEventListener\('click', function \(\) \{ _filters\.level = 'all'; render\(\); \}\);/);
   assert.match(b.html(), /<div class="sr-empty"><span>No streaks match these filters\.<\/span><button type="button" class="sr-clear" data-clear="1">Clear<\/button><\/div>$/);
   b.clear();
   assert.match(b.html(), /class="sr-segbtn active" aria-pressed="true" data-val="tour">ATP</, 'Clear returns to the ATP default');
@@ -912,7 +916,7 @@ test('Colour (series-v2): no blue in the sheet; links only on Clear; green / red
   const rule = sel => { const i = CSS.indexOf('\n' + sel + ' {'); assert.ok(i >= 0, sel); return CSS.slice(i, CSS.indexOf('}', i)); };
   assert.ok(!/--bar\b|--viz-lead|--hot-dot|--open-card|--pro\b|--link\)[^]*sr-ov/.test(CSS.replace(/\[data-page="series"\] \.sr-clear[^}]*\}/, '')), 'a blue token is used');
   const links = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--link\)/g)].map(m => m[1].trim());
-  assert.deepEqual(links, ['[data-page="series"] .sr-clear'], 'links: ' + JSON.stringify(links));
+  assert.deepEqual(links, ['[data-page="series"] .sr-clear, [data-page="series"] .sr-alllevels'], 'links: ' + JSON.stringify(links));   // owner 2026-12-01: + Show all levels
   const signed = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--(pos|neg)\)/g)].map(m => m[1].trim());
   assert.deepEqual(signed, ['.sr-ov .sr-mrow .sr-mres.sr-w', '.sr-ov .sr-mrow .sr-mres.sr-l'], 'green / red outside the result marks: ' + JSON.stringify(signed));
   const card = rule('[data-page="series"] .sr-card');

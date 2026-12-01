@@ -33,6 +33,17 @@ on the dashboard's own Today's Matches / name / time helpers, fed a frozen live 
   45-day cap (Slams exempt), the 75-day break and pool floor 8 (`series.json` `rules`). **Test:** "Copy (series-v2)"
   — none of those strings, nor P&L / FAV / DOG, on the page or any sheet.
 - **Empty state** (card): "No streaks match these filters." + Clear (`--link`) → every filter back to its default.
+- **Owner 2026-12-01 (design pass in chat, approved from Before / After pictures; newer than the lines they touch):**
+  - **Header sentence wraps** on a narrow screen instead of ending in an ellipsis (`.sfh.sr-head .sfh__sub`, beside the
+    Database rule).
+  - **Sheet heads: the player's mini avatar over his price, "Opp." over the opponent's** (were "Home" / "Away"), as Head
+    to Head heads a career list: `.sr-mini` 24px, initials, 14% edge, mono 9.5, never a photo; titles "{name}’s price" /
+    "The opponent’s price". The rules below still say Home / Away for the two columns' DATA; only the heads changed.
+  - **Empty state, three cases:** (a) only Level hides the streaks → "No ATP streaks match these filters." (or
+    "Challenger") + **"Show all levels (n)"** (`.sr-alllevels`, sets Level = All) + Clear; (b) no streak would show even
+    with every filter open → "No player scheduled today or tomorrow is on a streak, so there is nothing to show.", no
+    Clear; (c) otherwise the sentence above. The page still opens on Level = ATP.
+  **Test:** `test-ten427-series.mjs` "Sheet", "Slate", "Copy", "Colour".
 
 ## Slate (Data 2, 3)
 - **Which players:** each card's next match is the Today's Matches card when the board (`matches.json`) carries it

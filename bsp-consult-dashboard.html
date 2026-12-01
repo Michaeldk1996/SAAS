@@ -1266,7 +1266,7 @@ window.sfEarlyFetch = function (u, init) {
   .sfh__tail{ color:var(--text-label); }
   .sfh__tail:empty{ display:none; }
   /* owner 2026-11-30: the Database sentence wraps to a second line when it does not fit, so "· updates pending" is never cut */
-  .sfh.db-headcard .sfh__sub{ white-space:normal; overflow:visible; }
+  .sfh.db-headcard .sfh__sub, .sfh.sr-head .sfh__sub{ white-space:normal; overflow:visible; }   /* owner 2026-12-01: Series too */
   .sfh.db-headcard .sfh__tail{ white-space:nowrap; }
   .sfh__stats{ display:flex; align-items:flex-end; gap:30px; flex:0 0 auto; }
   .sfh__stats:empty{ display:none; }

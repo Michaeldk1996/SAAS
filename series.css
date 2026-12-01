@@ -118,11 +118,11 @@
   background: var(--card); box-shadow: var(--top-light); border-radius: 16px; padding: 28px 24px;
   display: flex; align-items: baseline; gap: 12px; font-size: 13.5px; color: var(--text-soft);
 }
-[data-page="series"] .sr-clear {
+[data-page="series"] .sr-clear, [data-page="series"] .sr-alllevels {
   background: none; border: 0; padding: 0; cursor: pointer;
   font-family: var(--font-words); font-size: 13.5px; font-weight: 600; color: var(--link);
 }
-[data-page="series"] .sr-clear:hover { text-decoration: underline; }
+[data-page="series"] .sr-clear:hover, [data-page="series"] .sr-alllevels:hover { text-decoration: underline; }
 
 /* ── 5 · match sheet (series-v2, README §5): Count-tile header, one row grammar, a bare foot. Tokens: the design tiles
  * tiles = --inner (layer rule: no child darker than its card), 5% = --line, 6% = --edge-6, 7% = --edge-7, 9% = --edge-10,
@@ -188,6 +188,9 @@ body.sr-ov-open { overflow: hidden; }
 .sr-ov .sr-mhead { padding: 16px 24px 9px; border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); flex: none; }
 .sr-ov .sr-mhead span { font-size: 10.5px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-label); }
 .sr-ov .sr-mhead .sr-mp1, .sr-ov .sr-mhead .sr-mp2 { text-align: right; }
+/* owner 2026-12-01: the player's price column is headed by his mini avatar, as on Head to Head (24px, initials, 14% edge) */
+.sr-ov .sr-mhead .sr-mp1 { display: flex; justify-content: flex-end; align-items: center; }
+.sr-ov .sr-mhead .sr-mini { width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-nums); font-size: 9.5px; letter-spacing: 0; color: var(--text); text-transform: none; }
 .sr-ov .sr-mhead .sr-mlinehead { grid-column: span 2; text-align: center; white-space: nowrap; }
 .sr-ov-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px; }
 /* 42px rows; a long opponent name wraps (never truncated, CLAUDE.md), so the row may grow past 42 */

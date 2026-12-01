@@ -782,6 +782,19 @@
 
   // ─── empty state ── (series-v2: the footnote paragraph and the engine-rules line are removed; the rules stand)
   function emptyHtml() {
+    // owner 2026-12-01: when no streak would show even with every filter open (nobody on the Today / Tomorrow slate is on
+    // a run), the filters hide nothing, so the box says that and offers no Clear
+    var WIDEST = { level: 'all', day: 'all', dir: 'all', type: 'all', minLen: 3, showPlayed: true };   // every filter open
+    if (!(_cards || []).some(function (c) { return passesFilters(c, true, WIDEST); }))
+      return '<div class="sr-empty"><span>No player scheduled today or tomorrow is on a streak, so there is nothing to show.</span></div>';
+    // owner 2026-12-01: when only the Level filter hides the streaks (the page opens on ATP; a Challenger-only day reads
+    // empty), say so and offer the other levels in one click; Clear stays
+    var others = _filters.level === 'all' ? 0 :
+      _cards.filter(function (c) { return passesFilters(c, false, Object.assign({}, _filters, { level: 'all' })); }).length;
+    if (others)
+      return '<div class="sr-empty"><span>No ' + (_filters.level === 'tour' ? 'ATP' : 'Challenger') + ' streaks match these filters.</span>' +
+        '<button type="button" class="sr-alllevels">Show all levels (' + others + ')</button>' +
+        '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
     return '<div class="sr-empty"><span>No streaks match these filters.</span>' +
       '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
   }
@@ -829,6 +842,8 @@
         render();
       });
     });
+    var allLv = root.querySelector('.sr-alllevels');
+    if (allLv) allLv.addEventListener('click', function () { _filters.level = 'all'; render(); });
     var clr = root.querySelector('.sr-clear');
     if (clr) clr.addEventListener('click', clearFilters);
     // The whole card opens the pop-up. Delegated on the persistent grid, wired ONCE.
@@ -889,10 +904,13 @@
       statCell(fvTxt, 'Favourite', fv ? 'Shorter price than the opponent in ' + fv.n + ' of the ' + fv.of + ' matches with both prices' : '') +
     '</span>';
   }
-  function modalHeadHtml(st) {
+  // owner 2026-12-01: the two price columns are headed as Head to Head heads them: the player's own mini avatar
+  // (initials, never a photo) over his price, "Opp." over the opponent's (were "Home" / "Away")
+  function modalHeadHtml(st, name) {
     var spec = lineSpecOf(st), H = function (cls, t) { return '<span class="' + cls + '">' + t + '</span>'; };
     return '<div class="sr-mhead' + (spec ? ' sr-mline' : '') + '">' + H('sr-mres', '') + H('sr-mdate', 'Date') + H('sr-mtour', 'Event') +
-      H('sr-mopp', 'Opponent') + H('sr-mscore', 'Score') + H('sr-mp1', 'Home') + H('sr-mp2', 'Away') +
+      H('sr-mopp', 'Opponent') + H('sr-mscore', 'Score') + '<span class="sr-mp1"><span class="sr-mini" title="' + esc((name || 'The player') + '’s price') + '">' + esc(initialsOf(name || '')) + '</span></span>' +
+      '<span class="sr-mp2" title="The opponent’s price">Opp.</span>' +
       (spec ? H('sr-mlinehead', 'Line ' + esc(spec.head)) : '') +
     '</div>';
   }
@@ -956,7 +974,7 @@
     var name = displayName(c.player.key, c.player.name || '');
     return '<div class="sr-ov-head">' + modalHeadInfoHtml(c) +
         '<button class="sr-ov-close" type="button" aria-label="Close">✕</button></div>' +
-      modalHeadHtml(c.streak) +
+      modalHeadHtml(c.streak, name) +
       '<div class="sr-ov-body">' + detailTableHtml(c.streak, name) + '</div>' +
       '<span class="sr-ov-foot"></span>';
   }
