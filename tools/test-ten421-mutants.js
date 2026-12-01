@@ -48,7 +48,7 @@ const MUTANTS = [
   ['js', 'ranked view: no "v Opponent"', "(row.oppName && row.oppName !== '—' ? 'v ' + row.oppName : '')", "row.event"],
   ['js', 'filters: an untiered cell passes an active filter', "return t !== null && tabFilters[mk].indexOf(t) === -1;", "return tabFilters[mk].indexOf(t) === -1;"],
   ['js', 'Surface: a dot in the trigger', "               '<span>' + esc(label) + '</span>' + CHEV +", "               '<span class=\"tr-dot6\"></span><span>' + esc(label) + '</span>' + CHEV +"],
-  ['js', 'copy: the placeholder disclaimer back', "'Click a column to rank the slate on it.</div>';", "'Click a column to rank the slate on it. Placeholder data — a figure that isn’t wired shows a dash.</div>';"],
+  ['js', 'copy: the placeholder disclaimer back', "'Click a column to rank the slate on it.'", "'Click a column to rank the slate on it. Placeholder data — a figure that isn’t wired shows a dash.'"],
   ['js', 'colour: the funnel blue', "var funnelColor = hidden.length ? 'var(--text)' : 'var(--text-label)';", "var funnelColor = hidden.length ? 'var(--bar)' : 'var(--text-label)';"],
   ['js', 'splits: tier picked on all surfaces, not this one', "    if (tourS !== chalS) return tourS > chalS", "    if (false) return tourS > chalS"],
   ['js', 'live: no surface from the fixture tournament', "if (surf !== 'hard' && surf !== 'clay' && surf !== 'grass') surf = surfaceFromTournament(f.tournament_key);", "if (surf !== 'hard' && surf !== 'clay' && surf !== 'grass') surf = '';"],

@@ -50,7 +50,7 @@
 //  16) Tooltips are one plain sentence each saying what the code counts and over what; no two alike.
 //
 // Plus the structural invariants:
-//   9) ONE grid for the head and every row: 52px 250px 56px 36px 8px repeat(var(--tr-n, 7), minmax(0,1fr)), the
+//   9) ONE grid for the head and every row: 52px 250px 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,1fr)), the
 //      metric count per tab in --tr-n.
 //  10) The tab→column-group and highlight maps match the design file's.
 //
@@ -181,7 +181,7 @@ assert(!/photoCandidatesFor|resolveProfilePhotoUrl|randomuser|<img/.test(srcCode
 ok('initials avatars, no photos');
 
 // ── Invariant 9 — ONE grid template, header and every row ──────────────────
-const TRACKS = '52px 250px 56px 36px 8px repeat(var(--tr-n, 7), minmax(0,1fr))';
+const TRACKS = '52px 250px 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,1fr))';
 const gridRule = htmlSrc.match(/\[data-page="trading"\] \.tr-hgrid,\[data-page="trading"\] \.tr-row\{([^}]*)\}/);
 assert(gridRule, 'the shared .tr-hgrid/.tr-row grid rule is missing from the dashboard');
 assert(gridRule[1].includes('grid-template-columns:' + TRACKS),

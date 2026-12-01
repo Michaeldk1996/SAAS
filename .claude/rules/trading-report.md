@@ -106,6 +106,20 @@ red, flipped on inverted metrics; the cell colour, the filter-menu counts and th
   case-insensitive substring before sorting. The Tournament drop-down lists the slate's events (canonical names)
   after "All tournaments" and filters the rows (and the field).
 
+- **Owner 2026-12-01 (design pass in chat, each approved from a Before / After picture; newer than the lines above they
+  touch):**
+  - The match-count head reads **"Matches"** (was "n") and its column is **70px** (was 36): one grid
+    `52px 250px 56px 70px 8px repeat(var(--tr-n), 1fr)`.
+  - **The explanation is a "?" at the right end of the control bar** (`.tr-q`, `data-a="help"`, state `S.help`): a click
+    opens "How to read this" (`.tr-qbox`, 380px, one sentence per line); a document click or Escape closes it, and the page
+    never repaints while it is open. **There is no paragraph under the rows any more** (`.tr-foot` is gone; replaces "The
+    footnote says all of this in one paragraph"). The words are the old footnote's, unchanged, plus one line: "TOUR or
+    CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying
+    included."
+  - **A player with no country code shows nothing in front of his name** (was a grey dash).
+  **Test:** `test-ten421-trading.mjs` "Data 1 + copy" (the box's sentences, no `.tr-foot`) and the row check (no `tr-cc`
+  span without a code); `tools/test-trading-colour-directions.js` (the 70px grid).
+
 ## Display (night)
 - Cards (control bar, table head, rows, empty state) = `--card` + `--top-light`, no outline, radius 16. Dividers:
   `--edge-6` between matches, white 3% between the two players of a match.
