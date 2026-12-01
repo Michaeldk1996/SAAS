@@ -723,7 +723,7 @@ window.sfEarlyFetch = function (u, init) {
      query: a hand-written breakpoint would fight the track sizing and drift from the
      token. Full-bleed children (day dividers, the promo row, the empty state) opt out
      with grid-column:1/-1 so they still span the whole list rather than becoming cells. */
-  [data-page="matches"] #matchlist{ display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; align-items:start; }   /* founder TEN-377 (replaces TEN-270 stretch): an open drawer never stretches its neighbour. Step 15: reference minmax(360px) — three per row at 1512 (439px) and 1440 (415px) */
+  [data-page="matches"] #matchlist{ display:grid; grid-template-columns:repeat(auto-fill, minmax(400px, 1fr)); gap:12px; align-items:start; }   /* founder TEN-377 (replaces TEN-270 stretch): an open drawer never stretches its neighbour. Step 15: reference minmax(360px) — three per row at 1512 (439px) and 1440 (415px). Owner 2026-12-01: 400px, so a narrower screen drops to two per row before the tournament name is cut */
   /* TEN-179 item 1, HELD HALF — the Completed card does NOT fit a 430px track and is
      deliberately left single-column until the founder rules.
      The completed row is a rigid grid (200px name | max-content sets | 18px | 1px hairline
@@ -5564,8 +5564,9 @@ function newsTz(){
 // override zone saw an "updated" clock that didn't line up with their card
 // times — which read as "the list is stale/broken" (TEN-8). Invalid tz → local.
 function headerClockFmt(d){
-  try { return d.toLocaleTimeString(undefined, { timeZone: newsTz() }); }
-  catch (e) { return d.toLocaleTimeString(); }
+  // owner 2026-12-01: 24-hour like every other time in the app (was the device's own format, "11:19:20 AM")
+  try { return d.toLocaleTimeString('en-GB', { hour12:false, timeZone: newsTz() }); }
+  catch (e) { return d.toLocaleTimeString('en-GB', { hour12:false }); }
 }
 // Absolute HH:MM for a row timestamp; '—' for undated items (never a zero-time).
 function newsFmtTime(ts){
@@ -10833,7 +10834,12 @@ function renderMatches(){
       list.innerHTML = `<div class="mx-empty">No match for “${escapeHtml(state.search.trim())}” in the loaded window${range ? ` (${range})` : ''}. The board only holds the most recent days of fixtures — a match outside that window won’t appear here.</div>`;
     } else {
       const emptyDay = matches.length && mxDayHasNoFixtures() && ['today','tomorrow','day2','day3'].includes(state.day);
-      list.innerHTML = emptyDay
+      // owner 2026-12-01: with no upcoming match on the board at all (between seasons), say that and point to the
+      // results, instead of promising an order of play; the founder's sentence stays while another day holds fixtures.
+      const noUpcoming = emptyDay && !matches.some(m => !isFinishedMatch(m));
+      list.innerHTML = noUpcoming
+        ? `<div class="mx-empty">No upcoming matches on the board right now. The latest results are under <a class="mc-analysis" onclick="setMatchesView('completed')">Completed</a>.</div>`
+        : emptyDay
         // Founder 2026-10-30: a day the feed holds no fixture for says why, with no mention of filters.
         ? `<div class="mx-empty">Order of play for ${escapeHtml(mxDayLongLabel(state.day))} isn’t published yet.</div>`
         : `<div class="mx-empty">No matches found. ${matches.length === 0 ? 'No data loaded yet — check the status message above.' : 'Try different filters.'}</div>`;
