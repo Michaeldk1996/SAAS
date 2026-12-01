@@ -225,9 +225,9 @@ test('A quotes card says where he spoke and about what: the match, else the sett
   const press = (o) => [Object.assign({ id: 'p1', type: 'quote', playerId: '1980', player: 'A. Zverev', tournament: 'ATP Tour', tournamentKey: 'tour', timestamp: new Date(Date.now() - H).toISOString(), text: 'I was much healthier this year than I was last year.' }, o),
     { id: 'p2', type: 'quote', playerId: '1980', player: 'A. Zverev', tournament: 'ATP Tour', tournamentKey: 'tour', timestamp: new Date(Date.now() - H).toISOString(), text: 'It is an unfair comment about the painkillers we take.', topic: 'On the painkiller comment' }];
   const title = (t) => { const P = page({}, { ticker: t }); P.api.newsSetView('compact'); return (/class="nx-wh"[^>]*>([^<]+)</.exec(P.get('newsList')) || [])[1]; };
-  assert.equal(title(press({ topic: 'On his health this season', setting: 'in his press conference before the Davis Cup Finals in Bologna' })), 'A. Zverev in his press conference before the Davis Cup Finals in Bologna: his health this season, the painkiller comment');
-  assert.equal(title(press({ topic: 'On his health this season' })), 'A. Zverev on his health this season: the painkiller comment');
-  assert.equal(title([press({})[0]]), 'A. Zverev in the press', 'nothing on file: the old words');
+  assert.equal(title(press({ topic: 'On his health this season', setting: 'in his press conference before the Davis Cup Finals in Bologna' })), 'In his press conference before the Davis Cup Finals in Bologna: his health this season, the painkiller comment');
+  assert.equal(title(press({ topic: 'On his health this season' })), 'On his health this season: the painkiller comment');
+  assert.equal(title([press({})[0]]), 'In the press', 'nothing on file: the old words');
   assert.match(card(page({}, { ticker: press({ setting: 'in his press conference in Bologna' }) }).get('newsList'), 'tp1'), /<span class="nx-sl">\d\d:\d\d · in his press conference in Bologna · 2 topics<\/span>/);
   assert.match(card(page({}, { ticker: QCARD(2) }).get('newsList'), 'tq0'), /· after beating D\. Medvedev · 2 topics · Finals - Turin</);
 });

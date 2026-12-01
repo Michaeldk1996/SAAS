@@ -6468,16 +6468,18 @@ function newsCompactRow(it, admin){
   const open = _newsOpenId === it.id, p = it.players[0], idA = newsAttr(it.id);
   const who = `<span class="nx-wn">${newsAvsHtml(newsHeadPlayers(it), 's')}<b>${p ? newsEscape(p.name) : ''}</b></span>`;
   const kind = [it.cat, newsMeta(it)].filter(Boolean).join(' · ');
+  // owner 2026-12-01: the name column already says who, so a quotes row's title drops its leading name
+  const head = it.quotes && p && it.title.indexOf(p.name + ' ') === 0 ? newsCap(it.title.slice(p.name.length + 1)) : it.title;
   const attrs = `data-id="${idA}" onclick="newsToggleRow(this.dataset.id)"`;
   if (!open) return `<div class="nx-wr" role="button" tabindex="0" aria-expanded="false" ${attrs} onkeydown="if(event.key==='Enter'&&event.target===this)newsToggleRow(this.dataset.id)">`
-    + `<div class="nx-wc">${who}<span class="nx-wh"${newsTipAttr(it)}>${newsEscape(it.title)}</span><span class="nx-wk">${newsEscape(kind)}</span><span class="nx-car" aria-hidden="true">›</span></div></div>`;
+    + `<div class="nx-wc">${who}<span class="nx-wh"${newsTipAttr(it)}>${newsEscape(head)}</span><span class="nx-wk">${newsEscape(kind)}</span><span class="nx-car" aria-hidden="true">›</span></div></div>`;
   const ms = !!it.ms;
   let inner = '';
   if (it.quotes){ const s = newsQuotesShown(it); inner = `<div class="nx-qs">${newsQuotesHtml(s.quotes)}</div>` + (s.has ? newsMoreBtn(it, s.more) : ''); }
   else { const s = newsParasShown(it); inner = s.paras.map(x => `<div class="nx-p">${newsEscape(x)}</div>`).join('') + (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : ''); }
   const foot = `<div class="nx-wfoot">${it.cat ? `<span class="nx-pill">${newsEscape(it.cat)}</span>` : ''}<span class="nx-wsub">${newsEscape(it.tour || '')}</span>${it.kind === 'intel' && admin ? newsIntelActsHtml(it) : ''}</div>`;
   return `<div class="nx-wr open" role="button" tabindex="0" aria-expanded="true" ${attrs} onkeydown="if(event.key==='Enter'&&event.target===this)newsToggleRow(this.dataset.id)">`
-    + `<div class="nx-wo">${who}<span class="nx-wh">${newsEscape(it.title)}</span><span class="nx-car" aria-hidden="true">›</span></div>`
+    + `<div class="nx-wo">${who}<span class="nx-wh">${newsEscape(head)}</span><span class="nx-car" aria-hidden="true">›</span></div>`
     + `<div class="nx-wline${ms ? ' ms' : ''}"></div><div class="nx-wbody${ms ? ' ms' : ''}"><div class="nx-wcol">${inner}${foot}</div>${ms ? newsMsBoxHtml(it, true) : ''}</div></div>`;
 }
 

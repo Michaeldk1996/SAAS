@@ -70,6 +70,10 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   row) = the player + the match it followed ("after beating L. Draxl"), else where the quote job read it was said (the
   item's `setting`), else its first subject, then up to two more subjects after a colon; "in the press" only when the feed
   holds none of them. The Reading card carries the same where in its sub line. **Test:** "A quotes card says where he spoke".
+- **Owner 2026-12-01 (design pass in chat, approved from a Before / After picture; newer than "its title (the Compact
+  row) = the player + …"):** in the Compact row a quotes card's title drops its leading player name and starts with a
+  capital ("After beating F. Cobolli: …", "In the press"), because the name column beside it already says who; the item's
+  `title` itself (search, Reading) still carries the name. **Test:** "A quotes card says where he spoke".
 - **The Post intel button is outlined** (founder 2026-11-26): a 34% white edge, white while the composer is open.
 - **Post intel** (v2 §6): founder only (`isBspAdmin`, re-enforced by `firestore.rules`); notes live in Firestore
   `intel_notes` (`text`, `player`, `playerKey`, `cat`, `tour`). **A player picked from the player search is required**
