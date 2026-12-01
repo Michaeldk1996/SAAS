@@ -28,7 +28,7 @@ const txt = (h) => h.replace(/<[^>]*>/g, '\u0001').split('\u0001').map((s) => s.
 const rowOf = (h, attr, key) => { const i = h.indexOf(`${attr}="${key}"`); const j = h.indexOf(`${attr}="`, i + 10); return h.slice(h.lastIndexOf('<div', i), j < 0 ? undefined : h.lastIndexOf('<div', j)); };
 const openTag = (r) => r.slice(0, r.indexOf('>'));
 const unesc = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const helps = (h) => [...h.matchAll(/<span title="([^"]*)" style="width:16px; height:16px;/g)].map((m) => unesc(m[1]));
+const helps = (h) => [...h.matchAll(/<span title="([^"]*)" class="ma2-q" style="width:16px; height:16px;/g)].map((m) => unesc(m[1]));
 const tileRe = (l) => new RegExp(`>${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span><span style="([^"]*)">([^<]*)</span><span style="[^"]*">([^<]*)</span>`);
 const tile = (h, l) => { const m = tileRe(l).exec(h); return m ? { style: m[1], fig: m[2], sub: m[3] } : null; };
 const sg = (e, d, u) => (Math.round(Math.abs(e) * 10 ** d + 1e-7) ? (e > 0 ? '+' : '−') : '±') + (Math.round(Math.abs(e) * 10 ** d + 1e-7) / 10 ** d).toFixed(d) + u;
@@ -208,7 +208,7 @@ test('price sensitivity: "N priced matches · k of N on Bet365" (founder 2026-10
       assert.ok(!r.includes(`>${b.w}–${b.l}<`), 'no W–L text in the row (the Record tile carries it)');
       assert.match(r, new RegExp(`<span style="position:absolute; left:0; top:0; bottom:0; width:${(b.w / b.n * 100).toFixed(1)}%; background:var\\(--ma2-text\\);`), 'the fill = Won');
       assert.match(r, new RegExp(`class="me-tick" style="position:absolute; left:${(b.needs * 100).toFixed(1)}%;`), 'the tick = Needs');
-      const want = sg((b.won - b.needs) * 100, 1, 'pp');
+      const want = sg((b.won - b.needs) * 100, 1, ' pts');
       assert.ok(new RegExp(`class="me-edge"[^>]*><span class="ma-rate" data-ma-gate="full" style="color:var\\(--ma2-(green|red)\\);">${want.replace('+', '\\+')}<`).test(r) || (want.startsWith('±') && r.includes(`>${want}<`)), `${b.label}: Edge ${want}`);
     }
   });
@@ -301,13 +301,13 @@ test('band box: four tiles — Record / n priced, Won / needs, Edge / Won − ne
   assert.deepEqual([T[0].fig, T[0].sub], [`${b.w}–${b.l}`, `${b.n.toLocaleString('en-US')} priced`]);
   assert.equal(T[1].sub, 'needs ' + (Math.round(b.needs * 1000) / 10).toFixed(1) + '%');
   assert.equal(T[2].sub, 'Won − needs');
-  assert.equal(T[2].fig, sg((b.won - b.needs) * 100, 1, 'pp'));
+  assert.equal(T[2].fig, sg((b.won - b.needs) * 100, 1, ' pts'));
   assert.match(T[3].sub, /^yield [+−±]\d+\.\d%$/);
   assert.match(P, /class="ma2-pop"[^>]*border:1px solid color-mix\(in srgb, var\(--ma2-white\) 8%, transparent\);/, 'the opened-box shell');
 });
 
 // Mutation: "Against all" printed on All matches, or not in-band − all.
-test('line box: segment, then Matches · Covered · Rate · Against all (in band − all, pp)', () => {
+test('line box: segment, then Matches · Covered · Rate · Against all (in band − all, pts)', () => {
   const R = ui.render(M, { meView: 'lines' }, rows);
   const L = R.MM[0].lines, row = L.rows[0];
   const T = (h) => ['Matches', 'Covered', 'Rate', 'Against all'].map((l) => { const t = tile(h, l); return [l, t.fig, t.sub]; });
@@ -317,7 +317,7 @@ test('line box: segment, then Matches · Covered · Rate · Against all (in band
   const vs = Math.round(bC / bN * 100) - Math.round(aC / aN * 100);
   assert.deepEqual(band[0], ['Matches', String(bN), 'Priced in band']);
   assert.deepEqual(band[2], ['Rate', Math.round(bC / bN * 100) + '%', 'All matches ' + Math.round(aC / aN * 100) + '%']);
-  assert.equal(band[3][1], sg(vs, 0, 'pp'));
+  assert.equal(band[3][1], sg(vs, 0, ' pts'));
   assert.ok(txt(R.line('a|0', 'all')).includes('All matches') && txt(R.line('a|0', 'all')).includes('In today’s band'), 'the All / In today’s band segment');
 });
 

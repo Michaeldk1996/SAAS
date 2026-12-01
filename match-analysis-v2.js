@@ -24,8 +24,9 @@
   function avIni(name, size, ring, fs) {
     return '<span title="' + esc(name) + '" style="width:' + size + 'px; height:' + size + 'px; flex:none; box-sizing:border-box; border-radius:50%; background:var(--ma2-lifted); border:' + (ring || ('1px solid ' + W(14))) + '; display:flex; align-items:center; justify-content:center; ' + MONO + ' font-size:' + fs + 'px; font-weight:700; color:var(--ma2-text);">' + esc(ini(name)) + '</span>';
   }
+  // owner 2026-12-01: the "?" opens a click box (the page's .sm-q handler); the title is its text
   function help(text) {
-    return '<span title="' + esc(text) + '" style="width:16px; height:16px; flex:none; border-radius:50%; border:1px solid ' + W(14) + '; color:var(--ma2-grey); font-size:10.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; cursor:help;">?</span>';
+    return '<span title="' + esc(text) + '" class="ma2-q" style="width:16px; height:16px; flex:none; border-radius:50%; border:1px solid ' + W(14) + '; color:var(--ma2-grey); font-size:10.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">?</span>';
   }
   function cardHead(title, helpText, scope, right) {
     return '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px 16px; flex-wrap:wrap;"><div style="display:flex; flex-direction:column; gap:5px;">'
@@ -262,7 +263,7 @@
       + body + '</div>';
   }
   const RATE = (k, n, o) => (typeof maRateHtml === 'function' ? maRateHtml(k, n, o) : '');
-  const BCOLS = 'minmax(92px,1fr) minmax(90px,1.4fr) 48px 56px 56px';
+  const BCOLS = 'minmax(92px,1fr) minmax(90px,1.4fr) 48px 68px 56px';   // Edge 68px: "−10.4 pts" on one line (owner 2026-12-01)
   function meBandsBox(E, i, M) {
     const k = i ? 'b' : 'a', core = root.MarketEdgeCore;
     let body;
@@ -276,7 +277,7 @@
         + '<span style="' + MONO + ' font-size:12.5px; font-weight:700; color:' + lc + '; white-space:nowrap;">' + b.label + '</span>'
         + meBar(bar.w, n && b.needs != null ? b.needs * 100 : null, bar.color)
         + '<span style="' + MONO + ' font-size:12.5px; font-weight:700; text-align:right; color:' + lc + ';">' + RATE(b.w, n, { text: b.won == null ? null : Math.round(b.won * 100) + '%', nopct: DASH, note: 'title' }) + '</span>'
-        + '<span class="me-edge" style="' + MONO + ' font-size:12px; font-weight:700; text-align:right; white-space:nowrap;">' + RATE(b.w, n, { text: edge == null ? null : meSg(edge, 1, 'pp'), nopct: DASH, note: 'title', color: edge == null ? meGrey : meUc(edge, 1) }) + '</span>'
+        + '<span class="me-edge" style="' + MONO + ' font-size:12px; font-weight:700; text-align:right; white-space:nowrap;">' + RATE(b.w, n, { text: edge == null ? null : meSg(edge, 1, ' pts'), nopct: DASH, note: 'title', color: edge == null ? meGrey : meUc(edge, 1) }) + '</span>'
         + '<span class="me-units" style="' + MONO + ' font-size:12px; font-weight:700; text-align:right; white-space:nowrap;">' + RATE(b.w, n, { text: n ? meSg(b.units, 1, '%') : null, nopct: DASH, note: 'title', color: n ? meUc(b.units, 1) : meGrey }) + '</span></div>';
     }).join('')).join('');
     const nP = M.state === 'ready' && M.priced ? M.priced.length : null, nB = nP ? M.priced.filter(r => r.book === 'B').length : 0;   // founder 2026-10-30: "12 of 174 on Bet365"
@@ -448,7 +449,7 @@
     const sub = [b.gk === 'fav' ? 'As favourite' : 'As underdog', scopeLbl(E.S), 'closing odds', meBookNote(b.rows), idh ? idh + ' ' + (idh === 1 ? 'row' : 'rows') + ' hidden: identity unverified' : ''].filter(Boolean).join(' · ');
     const edge = b.won == null || b.needs == null ? null : (b.won - b.needs) * 100;
     const gate = (txt, col) => { const R = maRate(b.w, b.n, { text: txt, nopct: DASH }); return { t: R.txt, c: R.mode === 'full' ? col : meGrey }; };
-    const won = gate(b.won == null ? null : (Math.round(b.won * 1000) / 10).toFixed(1) + '%', 'var(--ma2-text)'), ed = gate(edge == null ? null : meSg(edge, 1, 'pp'), edge == null ? meGrey : meUc(edge, 1)),
+    const won = gate(b.won == null ? null : (Math.round(b.won * 1000) / 10).toFixed(1) + '%', 'var(--ma2-text)'), ed = gate(edge == null ? null : meSg(edge, 1, ' pts'), edge == null ? meGrey : meUc(edge, 1)),
       un = gate(meSg(b.units, 1, '%'), meUc(b.units, 1));
     const tiles = '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:8px;">'
       + tile('Record', b.w + '–' + b.l, b.n.toLocaleString('en-US') + ' priced', { left: true, bg: 'var(--ma2-inner)' })
@@ -482,7 +483,7 @@
       + tile('Matches', String(n), sc === 'band' ? 'Priced in band' : 'All priced', { left: true, bg: 'var(--ma2-inner)' })
       + tile('Covered', cov + ' of ' + n, (n - cov) + ' not covered', { left: true, bg: 'var(--ma2-inner)' })
       + tile('Rate', R.txt, sc === 'band' ? 'All matches ' + (allPct == null ? DASH : allPct + '%') : 'This line', { left: true, bg: 'var(--ma2-inner)', color: R.mode === 'full' ? 'var(--ma2-text)' : meGrey })
-      + tile('Against all', vs == null ? DASH : meSg(vs, 0, 'pp'), 'In band − all', { left: true, bg: 'var(--ma2-inner)', color: vs == null ? meGrey : meUc(vs, 0) }) + '</div>';
+      + tile('Against all', vs == null ? DASH : meSg(vs, 0, ' pts'), 'In band − all', { left: true, bg: 'var(--ma2-inner)', color: vs == null ? meGrey : meUc(vs, 0) }) + '</div>';
     const sub = (sc === 'band' ? 'Priced ' + core.BANDS[L.tb].label + ' (today’s band)' : 'All priced matches') + ' · ' + scopeLbl(E.S) + ' · best of 3 · closing odds';
     const tbl = meListBox(list, LINE_TCOLS, ['Date', '', 'Opponent', 'Event', 'Score', 'Price', 'Line'], 5, r => { const c = row.fn(r);
       return meRowHtml(E, r, name, key, LINE_TCOLS, tcell(meDMY(r.date), MONO + ' font-size:11.5px; color:' + meGrey + ';') + meRes(r.won) + tcell(esc(r.opp), 'font-size:12.5px; font-weight:600; color:var(--ma2-text);')
@@ -1316,7 +1317,7 @@
     const tile = (cap, v, sb, col, tip) => { const val = '<span style="' + MONO + ' font-size:17px; font-weight:700; line-height:1; color:' + (col || (v === DASH ? 'var(--ma2-quiet)' : 'var(--ma2-text)')) + '; white-space:nowrap;">' + v + '</span>';
       return '<div style="background:var(--ma2-card); border:1px solid ' + W(6) + '; border-radius:11px; padding:13px 6px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; min-width:0;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); white-space:nowrap;">' + cap + '</span>'
         + (tip ? maTipHtml('<span tabindex="0" style="display:inline-flex;">' + val + '</span>', tip, { wrap: 280, popStyle: 'bottom:calc(100% + 8px); left:auto; right:0; transform:none;' }) : val)
-        + '<span title="' + esc(sb) + '" style="font-size:11.5px; color:var(--ma2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">' + esc(sb) + '</span></div>'; };
+        + '<span style="font-size:11.5px; color:var(--ma2-grey); overflow-wrap:anywhere; max-width:100%;">' + esc(sb) + '</span></div>'; };
     const core = window.MarketEdgeCore;
     // modal-analysis.md Tournament tab → Prices: the book split, matches after the archive's last day, vs market (D6)
     const nb = P.priced.filter(r => r.book === 'B').length, na = P.priced.filter(r => r.book === 'A' && r.src !== 'oth').length, nAfter = P.all.filter(r => r.pxAfter).length;
@@ -1325,7 +1326,7 @@
       + (nAfter ? ' ' + nAfter + ' after its last match (' + esc(trDayWords(P.dbEnd)) + ') not priced yet.' : '')
       + (np >= TR_VS_MKT_MIN ? ' vs market = win rate minus the market’s de-vigged implied win rate.' : ' vs market needs ' + TR_VS_MKT_MIN + ' priced matches.')
       + ' ' + esc(core ? core.RET_SETTLE_NOTE : '') + '</span>';
-    const vmTxt = np >= TR_VS_MKT_MIN && P.vm != null ? meSg(P.vm, 1, 'pt') + ' vs market' + (maGate(np).mode === 'small' ? ' · small sample' : '') : '';
+    const vmTxt = np >= TR_VS_MKT_MIN && P.vm != null ? meSg(P.vm, 1, ' pts') + ' vs market' + (maGate(np).mode === 'small' ? ' · small sample' : '') : '';
     const tiles = '<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0 18px 18px;">'
       + tile('Best result', P.best ? (SHORTR[P.best.code] || P.best.code) : DASH, P.best ? (grp && P.best.ev ? (typeof sfEventName === 'function' ? sfEventName(P.best.ev) : P.best.ev) + ' ' : '') + P.best.year : (P.eds.length ? 'no finished edition' : DASH))
       + tile('Sets won', P.sT ? P.sW + '–' + (P.sT - P.sW) : DASH, P.sT ? (maGate(P.sT).mode === 'nopct' ? P.sT + ' sets' : Math.round(P.sW / P.sT * 100) + '% of sets') : DASH)
@@ -1426,7 +1427,7 @@
         + (!pts.length ? '<span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:var(--ma2-grey);">No yearly readings on record</span>' : '') + '</div></div></div>';
       const g = maGate(mkt ? mkt.n : null).mode, rateOk = !!mkt && (g === 'full' || g === 'small'), openable = !!(mkt && mkt.archiveNames && mkt.archiveNames.length);
       const roi = (label, side, v, avg) => { const has = rateOk && v != null && avg != null, d = has ? v - avg : 0;
-        const cmp = has ? (Math.abs(d) < 1 ? 'in line with tour average' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + 'pp vs tour avg') + (g === 'small' ? ' · small sample' : '') : mkt ? 'Not enough settled matches here for a yield.' : 'No settled prices for this event on record.';
+        const cmp = has ? (Math.abs(d) < 1 ? 'in line with tour average' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ' pts vs tour avg') + (g === 'small' ? ' · small sample' : '') : mkt ? 'Not enough settled matches here for a yield.' : 'No settled prices for this event on record.';
         return '<div class="' + (openable ? 'seg ma2-tile ' : '') + 'tr-roi" data-tr="roi-' + side + '"' + (openable ? ' role="button" tabindex="0" onclick="trSet({roi:\'' + side + '\'})"' : '') + ' style="background:var(--ma2-card); border:1px solid ' + W(6) + '; border-radius:16px; padding:22px 24px; display:flex; flex-direction:column;' + (openable ? ' cursor:pointer;' : '') + '">'
           + '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span style="font-size:14px; font-weight:700; color:var(--ma2-white);">' + label + '</span>' + (openable ? '<span style="color:var(--ma2-grey);">›</span>' : '') + '</div>'
           + '<div style="display:flex; align-items:baseline; gap:9px; margin-top:16px;"><span style="' + MONO + ' font-size:26px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; color:' + (!has ? 'var(--ma2-quiet)' : g === 'small' ? 'var(--ma2-grey)' : 'var(--ma2-text)') + ';">' + (has ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%' : DASH) + '</span><span style="font-size:11.5px; color:var(--ma2-grey);">flat-stake yield</span></div>'
@@ -1812,7 +1813,7 @@
   }
   const kfNote = t => '<span style="font-size:12.5px; color:var(--ma2-grey); line-height:1.5;">' + esc(t) + '</span>';
   const kfAv = (m, i, size, fs) => av(i ? m.p2 : m.p1, i ? m.p2Key : m.p1Key, size, i ? RING_B(1.5) : RING_A(1.5), fs);
-  const kfPP = g => g == null || !isFinite(g) ? { t: DASH, c: 'var(--ma2-quiet)' } : (() => { const r = Math.round(g * 10) / 10; return { t: (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1) + 'pp', c: r > 0 ? 'var(--ma2-green)' : r < 0 ? 'var(--ma2-red)' : 'var(--ma2-grey)' }; })();
+  const kfPP = g => g == null || !isFinite(g) ? { t: DASH, c: 'var(--ma2-quiet)' } : (() => { const r = Math.round(g * 10) / 10; return { t: (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1) + ' pts', c: r > 0 ? 'var(--ma2-green)' : r < 0 ? 'var(--ma2-red)' : 'var(--ma2-grey)' }; })();
 
   // Stennisfy Model = the Model page's own run and rules (brief item a): model-output.json (else the draw store's copy), the
   // run's adjusted fair odds, the page's verdict (edgeVerdicts: the run's flags, 3% sharp / 5% soft, prediction market),
@@ -1822,7 +1823,7 @@
     const e = (typeof modelOutput !== 'undefined' && modelOutput && modelOutput.matches ? modelOutput.matches[m.id] : null) || (ds && ds.model) || null;
     const ok = !!(e && e.ok), fair = ok && e.stage3 ? e.stage3.fair || {} : {}, net = ok && e.stage2 && e.stage2.totalDeltaP1 != null ? e.stage2.totalDeltaP1 * 100 : null;
     const vd = ok ? edgeVerdicts(e, m) : null, sharp = ok ? edgeSharp(m) : null, surf = fhSurfName(m.surface);
-    const netTxt = net == null ? DASH : Math.round(Math.abs(net) * 10) === 0 ? '0.0pp' : '+' + Math.abs(net).toFixed(1) + 'pp';
+    const netTxt = net == null ? DASH : Math.round(Math.abs(net) * 10) === 0 ? '0.0 pts' : '+' + Math.abs(net).toFixed(1) + ' pts';
     const scope = 'Adjusted model price against the market' + (surf ? ' · ' + esc(surf) : '') + ' · net adjustment <span style="' + MONO + ' color:var(--ma2-text);">' + netTxt + '</span>' + (net != null && Math.round(Math.abs(net) * 10) ? ' toward ' + esc(net > 0 ? m.p1 : m.p2) : '');
     const col = i => {
       const s = i ? 'p2' : 'p1', f = fair[s] || {}, prob = f.prob != null ? f.prob : null, soft = ok ? edgeBestSoft(m, s) : null;
@@ -1904,11 +1905,11 @@
       const gate = (txt, c) => { if (!b) return { t: DASH, c: meGrey }; const R = maRate(b.w, b.n, { text: txt, nopct: DASH }); return { t: R.txt, c: R.mode === 'full' ? c : meGrey }; };
       const edge = b && b.won != null && b.needs != null ? (b.won - b.needs) * 100 : null;
       const won = gate(b && b.won != null ? (Math.round(b.won * 1000) / 10).toFixed(1) + '%' : null, 'var(--ma2-text)');
-      const ed = gate(edge == null ? null : meSg(edge, 1, 'pp'), edge == null ? meGrey : meUc(edge, 1)), un = b && b.n ? gate(meSg(b.units, 1, '%'), meUc(b.units, 1)) : { t: DASH, c: meGrey };
+      const ed = gate(edge == null ? null : meSg(edge, 1, ' pts'), edge == null ? meGrey : meUc(edge, 1)), un = b && b.n ? gate(meSg(b.units, 1, '%'), meUc(b.units, 1)) : { t: DASH, c: meGrey };
       const tiles = '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px;">'
         + kfTile('Record', b ? b.w + '–' + b.l : DASH, b ? 'var(--ma2-text)' : meGrey, b ? b.n.toLocaleString('en-US') + ' priced' : '&nbsp;')
         + kfTile('Won', won.t, won.c, 'Needs ' + (b && b.needs != null ? (Math.round(b.needs * 1000) / 10).toFixed(1) + '%' : DASH))
-        + kfTile('Edge', ed.t, ed.c, 'Won − needs')
+        + kfTile('Edge', '<span style="white-space:nowrap;">' + ed.t.replace(' pts', '<span style="font-size:11px; margin-left:3px;">pts</span>') + '</span>', ed.c, 'Won − needs')
         + kfTile('At flat 1% stake', un.t, un.c, 'Yield ' + (b && b.yield != null ? meSg(b.yield * 100, 1, '%') : DASH)) + '</div>';
       const G = 'display:grid; grid-template-columns:minmax(0,1fr) 52px 64px 56px; gap:10px; align-items:baseline;', L = ready ? M.lines : null;
       const lines = !fmt.bo3 ? kfNote(ME_BO3_MSG) : M.today == null ? kfNote(ME_NOPRICE_MSG)
@@ -1952,13 +1953,13 @@
       let hot;
       if (P.hot.ok) hot = FH_HOT_FAM.map(f => P.hot.sc.scored.find(x => fhFamOf(x.L.g) === f[0])).filter(Boolean).map(x => {
         const lbl = x.name.indexOf(sur + ' ') === 0 ? x.name.slice(sur.length + 1) : x.name;
-        return '<div title="' + esc(x.name + ': ' + x.c + ' of ' + x.n + (x.L.basis ? ' · ' + x.L.basis : '')) + '" style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:baseline;"><span style="font-size:12.5px; font-weight:600; color:var(--ma2-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(lbl.charAt(0).toUpperCase() + lbl.slice(1)) + '</span><span style="' + MONO + ' font-size:12.5px; font-weight:700;">' + maRateHtml(x.c, x.n, { nopct: x.c + '/' + x.n, note: false, color: 'var(--ma2-text)' }) + '</span></div>'; }).join('');
+        return '<div title="' + esc(x.name + ': ' + x.c + ' of ' + x.n + (x.L.basis ? ' · ' + x.L.basis : '')) + '" style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:baseline;"><span style="font-size:12.5px; font-weight:600; color:var(--ma2-soft); overflow-wrap:anywhere;">' + esc(lbl.charAt(0).toUpperCase() + lbl.slice(1)) + '</span><span style="' + MONO + ' font-size:12.5px; font-weight:700;">' + maRateHtml(x.c, x.n, { nopct: x.c + '/' + x.n, note: false, color: 'var(--ma2-text)' }) + '</span></div>'; }).join('');
       else hot = '<span style="font-size:11.5px; color:var(--ma2-quiet); line-height:1.4;">' + esc(P.hot.fewTxt) + '</span>';
       return '<div style="display:flex; flex-direction:column; gap:14px; min-width:0;">' + kfWho(m, i)
         + '<div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Record</span><span style="' + MONO + ' font-size:22px; font-weight:700; line-height:1.1; color:' + (n ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + ';">' + (n ? P.wins + '–' + (n - P.wins) : DASH) + '</span></div>'
         + '<div style="display:flex; gap:3px;">' + bars.join('') + '</div>'
         + '<div style="display:flex; flex-direction:column; gap:8px;">' + kfStat('Against market', d == null ? DASH : fhSigned(d, 1), mc(d == null ? 'var(--ma2-quiet)' : meUc(d, 1)), mtip) + kfStat('Expected wins', P.mktOk ? P.expW.toFixed(1) : DASH, mc('var(--ma2-text)'), mtip) + '</div>'
-        + '<div style="display:flex; flex-direction:column; gap:8px; padding-top:14px; margin-top:auto; border-top:1px solid ' + W(6) + ';"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Hot lines</span>' + hot + '</div></div>';
+        + '<div style="display:flex; flex-direction:column; gap:8px; padding-top:14px; border-top:1px solid ' + W(6) + ';"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Hot lines</span>' + hot + '</div></div>';
     };
     return kfBox({ tab: 'form', order: 5, size: 's', title: 'Recent form', scope, body: kfCols(side(0), side(1)) });
   }
@@ -2001,7 +2002,7 @@
     const pending = !mk && typeof tourxMarketData !== 'undefined' && !tourxMarketData && !tourxMarketFailed;
     const why = pending ? 'Loading' : mk ? 'Too few settled' : 'No settled prices';
     const roi = (label, v, avg) => { const has = ok && v != null && avg != null, d = has ? v - avg : 0, sc = has ? meUc(v, 1) : 'var(--ma2-quiet)';
-      const left = has ? (Math.abs(d) < 1 ? '<span style="color:var(--ma2-grey); font-weight:700;">in line</span> with tour' : '<span style="color:' + meUc(d, 1) + '; font-weight:700;">' + (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + 'pp</span> tour') : esc(why);
+      const left = has ? (Math.abs(d) < 1 ? '<span style="color:var(--ma2-grey); font-weight:700;">in line</span> with tour' : '<span style="color:' + meUc(d, 1) + '; font-weight:700;">' + (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ' pts</span> tour') : esc(why);
       return '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;"><span style="font-size:12.5px; color:var(--ma2-grey);">' + label + '</span><span style="white-space:nowrap;"><span style="font-size:11.5px; color:var(--ma2-grey); margin-right:8px;">' + left + '</span>'
         + '<span style="' + MONO + ' font-size:12.5px; font-weight:700; color:' + (g === 'small' && has ? 'var(--ma2-grey)' : sc === meGrey ? 'var(--ma2-text)' : sc) + ';">' + (has ? meSg(v, 1, '%') : DASH) + '</span></span></div>'; };
     const relHas = ok && mk.favRel != null;
@@ -2045,7 +2046,7 @@
     const HM = fhHotModel(counted, fhH2hLineDefs(A, B), m), sc = HM.sc, rep = () => { if (_fh && _fh.m === m && aBuilt(m, 'key')) aPaint('aSectionKey', buildKeyFactorsSection(m)); };
     const picks = HM.mode === 'none' ? [] : HM.mode === 'results' ? Object.keys(KF_HOT_FAM).flatMap(f => sc.scored.filter(x => fhFamOf(x.L.g) === f)) : Object.keys(KF_HOT_FAM).map(f => sc.scored.find(x => fhFamOf(x.L.g) === f)).filter(Boolean);
     const hot = picks.length ? picks.map(x => { const lp = h2LinePx(x.L, m, rep);
-      return '<div title="' + esc(KF_HOT_FAM[fhFamOf(x.L.g)] + (lp.price != null ? ' · bet105 ' + lp.txt : '') + (lp.title ? '\n' + lp.title : '')) + '" style="display:grid; grid-template-columns:minmax(0,1fr) auto 38px; gap:10px; align-items:baseline;"><span style="font-size:12.5px; font-weight:600; color:var(--ma2-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(x.name) + '</span>'
+      return '<div title="' + esc(KF_HOT_FAM[fhFamOf(x.L.g)] + (lp.price != null ? ' · bet105 ' + lp.txt : '') + (lp.title ? '\n' + lp.title : '')) + '" style="display:grid; grid-template-columns:minmax(0,1fr) auto 38px; gap:10px; align-items:baseline;"><span style="font-size:12.5px; font-weight:600; color:var(--ma2-soft); overflow-wrap:anywhere;">' + esc(x.name) + '</span>'
         + '<span style="' + MONO + ' font-size:11.5px; color:var(--ma2-grey); white-space:nowrap;">' + x.c + ' of ' + x.n + '</span><span style="' + MONO + ' font-size:12.5px; font-weight:700; text-align:right;">' + (HM.mode === 'results' ? '' : maRateHtml(x.c, x.n, { nopct: '', note: false, color: 'var(--ma2-text)' })) + '</span></div>'; }).join('')
       : '<span style="font-size:11.5px; color:var(--ma2-quiet);">' + esc(n ? HM.note : 'No meetings') + '</span>';
     const hotBox = '<div style="display:flex; flex-direction:column; gap:8px; padding-top:16px; margin-top:auto; border-top:1px solid ' + W(6) + ';"><div style="display:flex; justify-content:space-between; gap:8px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Hot lines</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Covered</span></div>' + hot + '</div>';

@@ -76,7 +76,7 @@ const tileRe = (l) => new RegExp(`>${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</
 function stat(html, l) { const m = tileRe(l).exec(html); return m ? m[1] : null; }
 function tileSub(html, l) { const m = tileRe(l).exec(html); return m ? m[2] : null; }
 // the "?" help text (the design's native hover) of each card head
-const helps = (html) => [...html.matchAll(/<span title="([^"]*)" style="width:16px; height:16px;/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"'));
+const helps = (html) => [...html.matchAll(/<span title="([^"]*)" class="ma2-q" style="width:16px; height:16px;/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"'));
 
 // ---- the fixture match: Sinner (A, 1.54) v Alcaraz (B, 2.62) — the design's own demo prices ----
 const M = { id: 'upcoming-x', p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 2072, p2Key: 2382, date: '2026-09-27',
@@ -156,7 +156,7 @@ function checkPlayer(ui, R, k, rows, scope) {
     assert.ok(Math.abs(b.needsTick - needs) <= 0.06, `${k}${j} tick ${b.needsTick} at needs ${needs}`);
     if (n < core.ME_THIN_FLOOR) assert.equal(b.edge, '—', 'thin sample dashes Edge');
     else {
-      const e = unitsOf(b.edge.replace(/pp$/, '')), won = parseFloat(stat(P, 'Won'));
+      const e = unitsOf(b.edge.replace(/ pts$/, '')), won = parseFloat(stat(P, 'Won'));
       assert.ok(Math.abs(e - (won - needs)) <= 0.1 + 1e-9, `${k}${j} edge ${b.edge} = won ${won} − needs ${needs} (three 1-dp roundings)`);
       assert.equal(stat(P, 'Edge'), b.edge, 'the pop-up Edge = the row Edge');
     }

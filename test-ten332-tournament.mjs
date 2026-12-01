@@ -225,7 +225,7 @@ test('Backing (N5 + D6 + TEN-325): the Database join\'s closes, retirements sett
   assert.ok(t4.includes('+0.5u') && /4 (priced|bets)/.test(t4) && !/vs market/.test(t4.replace('vs market needs', '')), t4);
   // RENDERER GAP (modal-analysis.md D6 + Tournament tab "Backing … 'vs market'"): the rebuilt tile drops "+Y.Ypt vs market"
   // (n >= 5 priced, 5–9 greyed); the old trTiles drew it under the units.
-  assert.match(t, /[+−]\d+\.\dpt vs market/, 'vs market at n >= 5 (D6)');
+  assert.match(t, /[+−]\d+\.\d pts vs market/, 'vs market at n >= 5 (D6)');
 });
 
 // Founder 2026-10-22 · the pipeline history now LISTS walkovers (flagged). Mutation 'trRowOf: a flagged walkover is a
@@ -353,7 +353,7 @@ test('ROI + reliability: tournament-market.json figures, dashed when absent, gre
   assert.ok(!/onclick="trSet\(\{roi/.test(h) && /ROI backing favourites — flat-stake yield/.test(text(h)), text(h).slice(0, 300));
   S.market = { baseline: { roiFav: -1.8, roiDog: -6.9, favRel: 70 }, tournaments: { Washington: { n: 120, roiFav: 2.5, roiDog: -9, favRel: 74, nRel: 123, archiveNames: ['Citi Open'] } } };
   h = marketOf(m);
-  assert.ok(text(h).includes('+2.5% flat-stake yield +4.3pp vs tour avg'));
+  assert.ok(text(h).includes('+2.5% flat-stake yield +4.3 pts vs tour avg'));
   assert.ok(/data-tr="roi-fav" role="button" tabindex="0" onclick="trSet\(\{roi:'fav'\}\)"/.test(h));
   assert.match(text(h), /74%/, 'favourite reliability');
   S.market = { baseline: { roiFav: -1.8, roiDog: -6.9, favRel: 70 }, tournaments: { Washington: { n: 7, roiFav: 2.5, roiDog: -9, favRel: 74, nRel: 7 } } };
@@ -511,7 +511,7 @@ test('TEN-380: ROI values white (never green on a negative yield); the court-spe
   assert.equal(val('dog')[2], '−3.7%'); assert.equal(val('dog')[1], 'var(--ma2-text)', 'a negative yield is not green');
   assert.equal(val('fav')[1], 'var(--ma2-text)');
   assert.ok(!/var\(--(ma2-)?(pos|neg|green|red)\)/.test(h), 'no signed colour on the panel');
-  assert.ok(text(h).includes('+3.2pp vs tour avg'), 'Q14: the sub-line keeps "±x.xpp vs tour avg"');
+  assert.ok(text(h).includes('+3.2 pts vs tour avg'), 'Q14: the sub-line keeps "±x.x pts vs tour avg"');
   const bi = h.indexOf('<span>Slow</span>'), bar = h.slice(h.lastIndexOf('<div style="position:relative; height:6px;', bi), bi);
   assert.ok(bar.length > 0 && !/gradient/.test(bar), 'the court-speed bar is flat');
   assert.match(bar, /border-radius:50%; background:var\(--ma2-text\);/, 'a white knob');

@@ -114,8 +114,8 @@ test('Market edge band row: Won + win bar through the gate — 0 / 3 dash + neut
   assert.deepEqual(barW(row(12)), ['75.0', 'var(--ma2-text)']);   // README §6 white-bar exception, on the 2026-11-23 token
   // the Edge cell is a rate too: dashed under 5, greyed 5–9, signed colour at 10+
   assert.match(edge(row(3)), /data-ma-gate="nopct"[^>]*>—</);
-  assert.match(edge(row(7)), /data-ma-gate="small"[^>]*color:var\(--text-label\);">−22\.9pp</);
-  assert.match(edge(row(12)), /data-ma-gate="full"[^>]*color:var\(--ma2-red\);">−5\.0pp</);
+  assert.match(edge(row(7)), /data-ma-gate="small"[^>]*color:var\(--text-label\);">−22\.9 pts</);
+  assert.match(edge(row(12)), /data-ma-gate="full"[^>]*color:var\(--ma2-red\);">−5\.0 pts</);
   // review item 6 (founder 2026-10-04): the stake dashes with Won and Edge under 5, greys at 5–9
   assert.match(units(row(3)), /data-ma-gate="nopct"[^>]*>—</);
   assert.match(units(row(7)), /data-ma-gate="small"[^>]*color:var\(--text-label\);">\+1\.2%</);

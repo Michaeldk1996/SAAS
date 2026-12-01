@@ -296,7 +296,7 @@ test('Tournament: favourites win / return on favourites / on underdogs = tournam
   setup();
   S.market = { baseline: { roiFav: -3, roiDog: -5, favRel: 66 }, tournaments: { Basel: { n: 120, roiFav: -2.2, roiDog: 1.04, favRel: 69, nRel: 124, archiveNames: ['Swiss Indoors'] } } };
   const h = box(match({ courtSpeed: null }), 'tournament');
-  assert.match(text(h), /Favourites win 69% Return on favourites in line with tour −2\.2% Return on underdogs \+6\.0pp tour \+1\.0%/);
+  assert.match(text(h), /Favourites win 69% Return on favourites in line with tour −2\.2% Return on underdogs \+6\.0 pts tour \+1\.0%/);
   assert.match(h, /title="Favourites win 69% of matches here \(n = 124\) versus 66% across the tour\."/, 'Fav wins carries its own n (nRel)');
   assert.match(h, /color:var\(--ma2-red\);">−2\.2%/, 'a negative return is red');
   assert.match(h, /color:var\(--ma2-green\);">\+1\.0%/, 'a positive return is green (by its sign, not its +6.0pp gap)');
@@ -482,10 +482,10 @@ const BOOKS = { bookNow: { Pncl: { p1: 1.55, p2: 2.60 }, bet365: { p1: 1.62, p2:
 test('Model: the Model page\'s fair odd + probability, its verdict, best soft (never Pinnacle or an exchange), Pinnacle open → now, both gaps, the net adjustment', () => {
   setup(); S.model = { matches: { 'up-3': RUN } };
   const h = box(match(Object.assign({ id: 'up-3' }, BOOKS)), 'model'), t = text(h);
-  assert.match(head(h), /^Stennisfy Model \? Adjusted model price against the market · Hard · net adjustment \+2\.7pp toward C\. Alcaraz ›$/);
-  assert.match(t, /J\. Sinner J\. Sinner Sharp value Adjusted fair odd · 62\.9% 1\.59 Best soft book \+2\.7pp 1\.66 At Unibet Pinnacle −1\.6pp 1\.55 Open 1\.63 · −4\.9%/,
+  assert.match(head(h), /^Stennisfy Model \? Adjusted model price against the market · Hard · net adjustment \+2\.7 pts toward C\. Alcaraz ›$/);
+  assert.match(t, /J\. Sinner J\. Sinner Sharp value Adjusted fair odd · 62\.9% 1\.59 Best soft book \+2\.7 pts 1\.66 At Unibet Pinnacle −1\.6 pts 1\.55 Open 1\.63 · −4\.9%/,
     '62.9 − 100/1.66 = +2.7pp; 62.9 − 100/1.55 = −1.6pp; the move on the printed prices');
-  assert.match(t, /C\. Alcaraz C\. Alcaraz Market side Adjusted fair odd · 37\.1% 2\.70 Best soft book −2\.1pp 2\.55 At Bet365 Pinnacle −1\.4pp 2\.60 Open 2\.49 · \+4\.4%$/,
+  assert.match(t, /C\. Alcaraz C\. Alcaraz Market side Adjusted fair odd · 37\.1% 2\.70 Best soft book −2\.1 pts 2\.55 At Bet365 Pinnacle −1\.4 pts 2\.60 Open 2\.49 · \+4\.4%$/,
     'Bet365 is a soft book when Pinnacle holds the sharp tile; the exchange\'s 2.90 never');
   assert.doesNotMatch(t, /1\.80|2\.90|SHARP VALUE|NO VALUE/);
   assert.match(h, /color:var\(--ma2-green\);[^>]*>Sharp value</, 'a value flag is green');
@@ -501,7 +501,7 @@ test('Model: a prediction-market value reads "Prediction market value"; no flag 
   S.mkt = { byEvent: { '555|polymarket': { outcomes: oc(0.5, 0.5) } }, beatAt: NaN };
   const m = match({ id: 'upcoming-555' });
   assert.match(text(box(m, 'model')), /J\. Sinner J\. Sinner Prediction market value .* C\. Alcaraz C\. Alcaraz Market side/);
-  assert.match(head(box(m, 'model')), /net adjustment 0\.0pp ›$/, 'a zero net adjustment names no player');
+  assert.match(head(box(m, 'model')), /net adjustment 0\.0 pts ›$/, 'a zero net adjustment names no player');
   S.mkt = { byEvent: {}, beatAt: NaN };
   assert.match(text(box(m, 'model')), /J\. Sinner J\. Sinner No value .* C\. Alcaraz C\. Alcaraz No value/);
 });
@@ -533,7 +533,7 @@ test('Market edge: today\'s price (the header\'s) and its band; the band\'s reco
   E.state = ['ready', 'none']; E.data = [meRows(1.5, 7, 10), null];
   const h = box(m, 'marketedge'), t = text(h);
   assert.match(head(h), /^Market edge \? His record in today's price band · Career · closing odds ›$/);
-  assert.match(t, /J\. Sinner J\. Sinner Price band 1\.36 – 1\.50 Today 1\.45 Record 7–3 10 priced Won 70\.0% Needs 66\.7% Edge \+3\.3pp Won − needs At flat 1% stake \+0\.5% Yield \+5\.0% Derived line All In band Diff Wins match 70% 70% ±0/);
+  assert.match(t, /J\. Sinner J\. Sinner Price band 1\.36 – 1\.50 Today 1\.45 Record 7–3 10 priced Won 70\.0% Needs 66\.7% Edge \+3\.3 pts Won − needs At flat 1% stake \+0\.5% Yield \+5\.0% Derived line All In band Diff Wins match 70% 70% ±0/);
   assert.match(t, /C\. Alcaraz C\. Alcaraz Price band — Today 2\.62 Record — Won — Needs — Edge — Won − needs At flat 1% stake — Yield — No history on file for this player\.$/);
   assert.match(h, /Retirements settle on Pinnacle rules for all rows\./, 'the help names the retirement rule (RET_SETTLE_NOTE)');
   assert.match(h, /data-kf="marketedge"[^>]*onclick="aGoTab\('marketedge'\)"/);

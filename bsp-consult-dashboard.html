@@ -4929,7 +4929,7 @@ window.EntryListsTab = (function(){
   .sm-sub{ font-size:13px; line-height:1.5; color:var(--sm-muted); text-wrap:pretty; margin:0; }
   .sm-head .sm-q{ align-self:center; }
   /* owner 2026-12-01: every "?" on this page opens a click box, one sentence per line, instead of a hover text */
-  .sm-qbox{ position:fixed; z-index:40; width:380px; max-width:calc(100vw - 32px); max-height:70vh; overflow:auto; box-sizing:border-box; background:var(--sm-card);
+  .sm-qbox{ position:fixed; z-index:110; width:380px; max-width:calc(100vw - 32px); max-height:70vh; overflow:auto; box-sizing:border-box; background:var(--sm-card);
     border:1px solid color-mix(in srgb, var(--sm-white) 9%, transparent); border-radius:10px; padding:14px 16px 8px; box-shadow:var(--sm-shadow-menu);
     font-family:'Hanken Grotesk', sans-serif; font-size:12.5px; font-weight:500; line-height:1.5; color:var(--sm-muted); text-align:left; }
   .sm-qbox h4{ margin:0 0 6px; font-size:13px; font-weight:700; color:var(--sm-text); }
@@ -11488,13 +11488,13 @@ function toggleSig(btn){
 /* never recomputes the model or invents a value. Matches whose    */
 /* engine run failed (missing Elo etc.) get an honest empty state. */
 /* ============================================================= */
-// owner 2026-12-01: a Model "?" (.sm-q) opens a click box with its hover text, one sentence per line; the hover text
+// owner 2026-12-01: a Model "?" (.sm-q) or a match pop-up "?" (.ma2-q; the box sits above the pop-up) opens a click box with its hover text, one sentence per line; the hover text
 // is taken off as the pointer arrives so the two never show together. Closes on a click anywhere or a scroll.
 (function(){
   const hide = () => { const b = document.querySelector('.sm-qbox'); if (b) b.remove(); };
-  document.addEventListener('mouseover', e => { const q = e.target.closest && e.target.closest('.sm-q'); if (q && q.title) { q.setAttribute('data-h', q.title); q.removeAttribute('title'); } });
+  document.addEventListener('mouseover', e => { const q = e.target.closest && e.target.closest('.sm-q, .ma2-q'); if (q && q.title) { q.setAttribute('data-h', q.title); q.removeAttribute('title'); } });
   document.addEventListener('click', e => {
-    const q = e.target.closest && e.target.closest('.sm-q'), was = document.querySelector('.sm-qbox'), same = was && was.__q === q; hide();
+    const q = e.target.closest && e.target.closest('.sm-q, .ma2-q'), was = document.querySelector('.sm-qbox'), same = was && was.__q === q; hide();
     if (!q || same) return;
     const t = q.getAttribute('data-h') || q.title; if (!t) return;
     e.stopPropagation();
@@ -11503,7 +11503,7 @@ function toggleSig(btn){
     t.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter(Boolean).forEach(x => { const p = document.createElement('p'); p.textContent = x; b.appendChild(p); });
     document.body.appendChild(b);
     const r = q.getBoundingClientRect(), w = b.offsetWidth, bh = b.offsetHeight;
-    b.style.left = Math.max(16, Math.min(r.right - w, window.innerWidth - w - 16)) + 'px';
+    b.style.left = Math.max(16, Math.min(q.classList.contains('ma2-q') ? r.left : r.right - w, window.innerWidth - w - 16)) + 'px';
     b.style.top = (r.bottom + 8 + bh > window.innerHeight && r.top - 8 - bh > 0 ? r.top - 8 - bh : r.bottom + 8) + 'px';
   }, true);
   window.addEventListener('scroll', e => { if (!(e.target && e.target.closest && e.target.closest('.sm-qbox'))) hide(); }, true);
