@@ -458,7 +458,7 @@
       + tile('At flat 1% stake', un.t, 'yield ' + (b.yield == null ? DASH : meSg(b.yield * 100, 1, '%')), { left: true, bg: 'var(--ma2-inner)', color: un.c }) + '</div>'
       // D2 (modal-analysis.md): a greyed 5–9 figure carries its "small sample" note
       + (maRate(b.w, b.n, {}).mode === 'small' ? '<span style="font-size:11.5px; color:var(--ma2-grey);">Grey = small sample (5–9 matches) · n=' + b.n + '</span>' : '');
-    const list = meListBox(b.rows, BAND_TCOLS, ['Date', '', 'Opponent', 'Event', 'Rd', 'Score', 'Price', 'Opp', 'P&amp;L'], 6, r => meRowHtml(E, r, name, key, BAND_TCOLS,
+    const list = meListBox(b.rows, BAND_TCOLS, ['Date', '', 'Opponent', 'Event', 'Rd', 'Score', 'Price', 'Opp.', 'P&amp;L'], 6, r => meRowHtml(E, r, name, key, BAND_TCOLS,
       tcell(meDMY(r.date), MONO + ' font-size:11.5px; color:' + meGrey + ';') + meRes(r.won) + tcell(esc(r.opp), 'font-size:12.5px; font-weight:600; color:var(--ma2-text);')
       + tcell(esc(typeof sfEventName === 'function' ? sfEventName(r.tourn) : r.tourn), 'font-size:12px; color:' + meGrey + ';') + tcell(esc(r.round || DASH), MONO + ' font-size:11.5px; color:' + meGrey + ';')
       + tcell(ME_SC(r), MONO + ' font-size:11.5px; color:var(--ma2-soft);') + '<span title="' + esc(fhSrcTitle(r)) + '" style="' + MONO + ' font-size:12px; font-weight:700; text-align:right; color:var(--ma2-text);">' + fhOdd(r.price) + '</span>'
@@ -630,7 +630,7 @@
     return '<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; display:flex; flex-direction:column; min-width:0; overflow:clip;">'
       + '<div style="display:flex; align-items:center; gap:12px; padding:18px 18px 16px; min-width:0;">' + av(P.name, P.key, 40, P.idx ? SH_B() : SH_A(), 12)
       + '<div style="min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; color:var(--ma2-text);">' + esc(P.name) + '</span><span style="font-size:12.5px; color:var(--ma2-grey);">' + P.shown.length + ' on record' + (P.DWIN == null ? '' : ' · last ' + P.DWIN + ' days') + '</span></div></div>'
-      + '<div style="display:grid; ' + FL_COLS + ' padding:9px 18px; border-top:1px solid ' + W(6) + '; border-bottom:1px solid ' + W(6) + '; margin-bottom:4px;">' + hd + 'Date</span><span></span>' + hd + 'Opponent</span>' + hd + 'Rd</span>' + hd + 'Sets</span>' + hd + 'Score</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); text-align:right;">Price</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); text-align:right;">Opp</span></div>'
+      + '<div style="display:grid; ' + FL_COLS + ' padding:9px 18px; border-top:1px solid ' + W(6) + '; border-bottom:1px solid ' + W(6) + '; margin-bottom:4px;">' + hd + 'Date</span><span></span>' + hd + 'Opponent</span>' + hd + 'Rd</span>' + hd + 'Sets</span>' + hd + 'Score</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); text-align:right;">Price</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); text-align:right;">Opp.</span></div>'
       + empty + body + (P.divEnd ? used : '') + foot + '</div>';
   }
   function maFormV2(m) {
@@ -1181,7 +1181,7 @@
       + '<div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0 18px 16px;">'
       + tl('Sets dropped', real.length ? String(sl) : DASH, 'of ' + (sw + sl) + ' played') + tl('Average DR', dr.v == null ? DASH : dr.v.toFixed(2), dr.n + (dr.n === 1 ? ' match' : ' matches'))
       + tl('Average price', avgP == null ? DASH : avgP.toFixed(2), priced.length < real.length ? priced.length + ' of ' + real.length + ' priced' : 'Closing price') + '</div>'
-      + '<div style="' + PG_RG + ' padding:9px 18px; border-top:1px solid ' + W(6) + '; border-bottom:1px solid ' + W(6) + '; margin-bottom:6px; font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Rd</span><span>Opponent</span><span>Score</span><span style="text-align:right;">Price</span><span style="text-align:right;">Opp</span><span style="text-align:right;" title="Dominance ratio">DR</span></div>'
+      + '<div style="' + PG_RG + ' padding:9px 18px; border-top:1px solid ' + W(6) + '; border-bottom:1px solid ' + W(6) + '; margin-bottom:6px; font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Rd</span><span>Opponent</span><span>Score</span><span style="text-align:right;">Price</span><span style="text-align:right;">Opp.</span><span style="text-align:right;" title="Dominance ratio">DR</span></div>'
       + rows + now + '</div>';
   }
   function maProgressionV2(m) {
@@ -1631,7 +1631,7 @@
     const surfLbl = M.surf === 'total' ? 'All surfaces' : M.surf === 'unknown' ? 'Surface not known' : (OV_S.find(x => x[0] === M.surf) || [0, M.surf])[1];
     const tierLbl = M.tier === 'atp' ? 'ATP' : M.tier === 'chitf' ? 'Challenger & ITF' : 'All levels', title = M.name + ' · ' + surfLbl + ' · ' + M.year;
     const avatar = av(M.name, M.key, 40, M.i ? SH_B() : SH_A(), 12);
-    const helpT = 'Every match behind this record, newest first. Price = his closing price, Opp = the opponent\'s. Click a match for its stats.';
+    const helpT = 'Every match behind this record, newest first. Price = his closing price, Opp. = the opponent\'s. Click a match for its stats.';
     if (M.state !== 'ready') return popShell({ onClose: 'ovCloseCell()', title, help: helpT, sub: tierLbl, avatar, body: '<div style="padding:28px 16px; text-align:center; font-size:12.5px; color:var(--ma2-grey);">' + (M.state === 'loading' ? 'Loading matches…' : 'The match list did not load. Close this and open the count again.') + '</div>' });
     const rows = M.rows, n = rows.length, w = rows.filter(r => r.won).length, C4 = window.MarketEdgeCore;
     const priced = rows.filter(r => r.price != null && !(C4 && C4.retSettlement && ['void', 'no-sets'].indexOf(C4.retSettlement(r)) >= 0)), np = priced.length;
@@ -1657,7 +1657,7 @@
         + '<span style="' + MONO + ' font-size:11.5px; color:var(--ma2-soft); line-height:1.35;">' + sc + '</span>'
         + '<span title="' + esc(r.book === 'B' ? (fhB365Approx(r) ? (r.src === 'atb' ? FH_B365_AT_HOVER : r.src === 'teb' ? FH_B365_TE_HOVER : FH_B365_APPROX_HOVER) : fhSrcTitle(r) + ' (no Pinnacle close for this match)') : fhSrcTitle(r)) + '" style="' + MONO + ' font-size:12px; font-weight:700; color:' + (r.price == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)') + '; text-align:right;">' + (r.price == null ? DASH : fhOdd(r.price)) + '</span>'
         + '<span style="' + MONO + ' font-size:12px; color:' + (r.oppPrice == null ? 'var(--ma2-quiet)' : 'var(--ma2-grey)') + '; text-align:right;">' + (r.oppPrice == null ? DASH : fhOdd(r.oppPrice)) + '</span></div>'; }).join('');
-    const list = '<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; overflow:hidden;"><div style="' + GR + ' padding:9px 18px; font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Date</span><span></span><span>Opponent</span><span>Event</span><span>Rd</span><span>Sets</span><span>Score</span><span style="text-align:right;">Price</span><span style="text-align:right;">Opp</span></div>'
+    const list = '<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; overflow:hidden;"><div style="' + GR + ' padding:9px 18px; font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Date</span><span></span><span>Opponent</span><span>Event</span><span>Rd</span><span>Sets</span><span>Score</span><span style="text-align:right;">Price</span><span style="text-align:right;">Opp.</span></div>'
       + (all.length ? body : '<div style="padding:28px 16px; text-align:center; font-size:12.5px; color:var(--ma2-grey); border-top:1px solid ' + W(6) + ';">No matches on file for this selection.</div>') + '</div>';
     return popShell({ onClose: 'ovCloseCell()', title, help: helpT, sub: tierLbl + ' · ' + n + (n === 1 ? ' match' : ' matches') + ', newest first', avatar, body: tiles + list });
   }
@@ -1866,7 +1866,7 @@
         + '<span style="' + MONO + ' font-size:12.5px; color:var(--ma2-soft); text-align:right;">' + fairOf(x) + '</span></div>'; };
     const body = '<div style="display:flex; flex-direction:column; flex:1;"><div style="' + G + ' padding-bottom:9px; border-bottom:1px solid ' + W(6) + ';"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Player</span>' + hd('Open') + '<span></span>' + hd('Now') + hd('Fair') + '</div>'
       + line(0) + line(1) + '</div>' + (loading ? kfNote('Loading bookmaker odds…') : !row ? kfNote(X.D.hasSeries ? 'No recent prices: every book on file was last checked over an hour ago.' : 'No prices in the feed for this match yet.') : '');
-    const scope = loading ? 'Match winner · loading' : row ? 'Match winner · ' + esc(row.name) + ' price, ' + books + ' bookmaker' + (books === 1 ? '' : 's') + ' compared' : 'Match winner · no prices';
+    const scope = loading ? 'Match winner · loading' : row ? 'Match winner · ' + esc(/^bet365$/i.test(row.name) ? 'Bet365' : row.name) + ' price, ' + books + ' bookmaker' + (books === 1 ? '' : 's') + ' compared' : 'Match winner · no prices';
     return kfBox({ tab: 'odds', order: 2, size: 'h', title: 'Odds', scope, body });
   }
 
@@ -1881,7 +1881,7 @@
       const col = x => x == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)';   // CLAUDE.md: never highlight the better stat
       const fig = (x, o, right) => '<span style="' + MONO + ' font-size:12.5px; font-weight:700; color:' + col(x, o) + '; min-width:22px;' + (right ? ' text-align:right;' : '') + '">' + (x == null ? DASH : x) + '</span>';
       const bar = (x, right, c) => '<div style="flex:1; height:6px; border-radius:3px; background:' + W(7) + ';' + (right ? '' : ' display:flex; justify-content:flex-end;') + '"><div style="width:' + (x == null ? 0 : x) + '%; height:6px; border-radius:3px; background:' + c + ';"></div></div>';
-      return '<div title="' + esc(ps2AxisTip(D, i)) + '" style="display:grid; grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr); gap:12px; align-items:center;">'
+      return '<div title="' + esc(ps2AxisTip(D, i)).replace(/&lt;br&gt;|<br>/g, '&#10;').replace(/&amp;gt;/g, '&gt;') + '" style="display:grid; grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr); gap:12px; align-items:center;">'
         + '<div style="display:flex; align-items:center; gap:10px;">' + fig(ra, rb) + bar(a, false, 'var(--ma2-blue)') + '</div>'
         + '<span style="font-size:12.5px; font-weight:600; color:var(--ma2-soft); text-align:center; white-space:nowrap;">' + esc(ax.short || ax.label) + '</span>'
         + '<div style="display:flex; align-items:center; gap:10px;">' + bar(b, true, 'var(--ma2-text)') + fig(rb, ra, true) + '</div></div>'; }).join('');

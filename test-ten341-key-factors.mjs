@@ -359,6 +359,7 @@ test('DNA: five mirrored percentile rows (last 52 weeks), "X leads N of 5 axes",
     '56:var(--ma2-blue)', '52:var(--ma2-text)', '74:var(--ma2-blue)', '48:var(--ma2-text)'], 'the percentile as the bar (design: player one blue, player two white — STEP1 item 7)');
   assert.match(h, /title="Serve · Hard · last 52 weeks[^"]*Rank among 212 ATP players, 10\+ hard matches\."/, 'the axis note: the population and its n');
   assert.match(h, /data-kf="dna"[^>]*onclick="aGoTab\('style'\)"/, 'the box opens the Playing style tab');
+  assert.doesNotMatch(h, /title="[^"]*(&lt;br&gt;|<br>)/, 'owner 2026-12-01: the native hover never prints a literal <br>');
 });
 test('DNA: below the 10-match floor an axis is a dash, never a 0; only Surface Elo (no floor) compares; never style-radar.json (N10)', () => {
   setup(); S.dna = { byKey: { 1: dnaSide([90, 50, 60, 30, 70], 6), 2: dnaSide([20, 45, 55, 80, 65], 6) }, meta: {} };

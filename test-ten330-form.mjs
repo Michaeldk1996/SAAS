@@ -167,7 +167,7 @@ test('the rows: "surface · W–L" group header, a Score column of its own, no E
   assert.match(text(L), /Other Cup Clay · 0–1/);
   const G = 'grid-template-columns:44px 8px minmax(78px,1.1fr) 28px 44px minmax(86px,1.3fr) 38px 38px; gap:0 8px;';
   assert.equal(L.split(G).length - 1, 1 + P.win.length, 'the column head + every listed row on one grid');
-  assert.match(text(L), /Date Opponent Rd Sets Score Price Opp/, 'the column is "Score"');
+  assert.match(text(L), /Date Opponent Rd Sets Score Price Opp\./, 'the column is "Score"; the opponent price head is "Opp." (owner 2026-12-01)');
   assert.match(text(L), /18\.07\. Beta B\. R16 2–0 6-4, 6-3 1\.50 2\.60/, 'name, then Rd · Sets · Score · Price · Opp — no Elo in the row (TEN-380 Q5)');
   assert.ok(!/ma-row-elo|data-elo|fh-tip-elo/.test(L), 'TEN-380 Q5: the Elo lives in the bar tooltip, not the row');
   assert.match(L, /line-height:1\.35;"><span style="white-space:nowrap;">6-4,<\/span> <span style="white-space:nowrap;">6-3<\/span><\/span>/, 'Score = its own cell; wraps only between sets, never cut (TEN-380 review)');

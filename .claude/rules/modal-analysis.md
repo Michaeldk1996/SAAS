@@ -51,6 +51,9 @@ this file wins.
    avg" / "x.x pts tour", the Tournament Backing tile "+Y.Y pts vs market"; the Market edge Edge column is 68px.
    (3) nothing cut off: a Key factors hot-line label and the Tournament tiles' sub-line wrap instead of ending in "…";
    the Recent form Hot lines block sits under the stats (not pushed to the bottom) so both players' lists start level.
+   (4) the opponent's price column is headed "Opp." everywhere in the modal (never "Opp"); the Key factors Odds box
+   writes the book "Bet365" also for the match's own stored price; the Key factors DNA row's native hover breaks its
+   lines (never a literal "<br>" or "&gt;").
    **Test:** the `helps()` readers in `test-ten310` / `test-ten336` find the help only with `class="ma2-q"`; the "pts"
    pins in `test-ten314-gate`, `test-ten332`, `test-ten336`, `test-ten341`. Not changed: the profile's own wording
    (`player-profile-v2.js`, "+Y.Ypt vs market").
