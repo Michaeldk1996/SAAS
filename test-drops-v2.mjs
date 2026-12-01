@@ -174,7 +174,14 @@ test('cards: one per selection, the design\'s card markup (5% edge at rest, 16% 
   assert.match(html, /A\. Alpha-Profile to win/); assert.match(html, /vs B\. Beta-Profile · Testville Open</);
   assert.match(html, />Sharp · Pinnacle</); assert.match(html, />Sharp · Bet105 \(no margin\)</);
   assert.match(html, /data-dosharp/, 'a Sharp move chip where isMean holds');
-  assert.match(html, />No sharp line</); assert.match(html, />Opened · biggest move</);
+  assert.match(html, />No sharp line</);
+  // owner 2026-12-01: no "Opened · biggest move" caption over a card's timing rows (its two column labels say it); the "?" box
+  // names Bet105 without its margin as the sharp line where Pinnacle has none, and says what the header's Drops counts
+  assert.doesNotMatch(html, />Opened · biggest move<\/span><span data-dotime/);
+  assert.match(html, /data-dotime[^>]*>[\s\S]{0,400}>Opened<[\s\S]{0,400}>Biggest move</);
+  assert.match(SRC, /Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed\./);
+  assert.match(SRC, /Keeps a selection when the sharp line has moved it by /);
+  assert.match(SRC, />Drops and the list<\/span>/);
 });
 
 test('filters: Bookmaker menu (sharp · soft · prediction markets) keeps one on and clears with ×; Min drop, Window; Reset only when something is set; empty state', async () => {

@@ -218,6 +218,13 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   (switching resets the sort to the drop); Latest move; Starting soonest. Min drop reads the soft reading under the soft
   sort, else either. **Test:** the soft order on the frozen feed (fails on the pre-fix build), the soft filter.
 - **Missing is a dash plus its reason** ("No sharp line", "No line", "One price", "No move"), never a zero.
+- **Owner 2026-12-01 (design pass in chat, approved from Before / After pictures):** (1) the "?" box says what the page
+  does: "Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed."
+  and Meaningful only "Keeps a selection when the sharp line has moved it by …" (was "Sharp is Pinnacle" / "when Pinnacle
+  has moved it", older than the 23 / 28 Nov rulings); (2) a last block "Drops and the list": "Drops at the top counts the
+  selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold
+  more: selections that moved only on the other reading."; (3) a card's timing rows carry no "Opened · biggest move"
+  caption (their two column labels say it); the archive table's head keeps its own. **Test:** `test-drops-v2.mjs` "cards".
 - **Header** = the file's card: Drops · Biggest (in pts under Drops in = Pts implied) · Updated = the read's
   `generatedAt` HH:MM in `stennisfy.tz`, "—" before the first good read. No count line under the tabs (README §3).
 - **Prediction markets in the lines** (founder 2026-11-28, "link it"): `drops_api.lines()` (`tools/ten294-drops-lines.sql`)
