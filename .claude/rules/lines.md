@@ -43,6 +43,12 @@ Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` 
   line" with All · Covered · Missed, 12 then "Show 12 more matches"). Nothing opens inside the list. Two or three players =
   one section card holding the flat table; a cell opens the line box for that player.
 
+- **Owner 2026-12-01 (approved from a Before / After picture; newer than the "Line coverage" strip):** before a player is
+  picked, the view shows the Player view's centred start box (`.db-prompt`): "Choose a player", one sentence, and "Or start
+  with" the four best-ranked players of the ratings list (`RAT.players` by rank, never a hand-picked list; `db2QuickPl`,
+  photo or initials, name as "A. Zverev"). A click picks him as the search would. The pills stay "Bo3 / Bo5": "Best of 3 /
+  Best of 5" pushed the Filters button onto a second row at 1280px.
+
 ## Field / Vs field / Ranking come from the pipeline file (TEN-260 Part B)
 
 `build-lines-field.js` writes `lines-field.json` every pipeline run: sorted rates per
