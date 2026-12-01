@@ -320,7 +320,7 @@ test('Odds: ONE book for the whole box — Pinnacle, else Bet365, else the Odds 
   const both = { 'Betfair Exchange (recorded by us)': { p1: ser(1.9, 1.7), p2: ser(2.0, 2.3) }, 'bet365 (api-tennis)': { p1: ser(1.8, 1.6), p2: ser(2.1, 2.4) } };
   const m = oddsMatch(both, { 'Betfair Exchange (recorded by us)': cm('sharp'), 'bet365 (api-tennis)': cm('soft') }, { bestOdds: { p1: { price: 9.9 }, p2: { price: 9.9 } } });
   const h = box(m, 'odds'), t = text(h);
-  assert.match(head(h), /^Odds Match winner · bet365 price, 2 bookmakers compared ›$/);
+  assert.match(head(h), /^Odds Match winner · Bet365 price, 2 bookmakers compared ›$/);
   assert.match(t, /Player Open Now Fair J\. Sinner J\. Sinner 1\.80 1\.60 1\.67 C\. Alcaraz C\. Alcaraz 2\.10 2\.40 2\.50/, 'Bet365 before the exchange; never bestOdds; Fair = its latest matched pair, vig removed');
   assert.doesNotMatch(t, /Soft avg|9\.90/);
   assert.equal((h.match(/<polyline /g) || []).length, 2, 'its own series, one sparkline per player');

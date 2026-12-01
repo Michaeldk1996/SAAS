@@ -158,7 +158,7 @@
   }
   // The price join's answer per match row object: { price, oppPrice, book } (book 'P' | 'B'), written by priceBoard().
   var PX = (typeof WeakMap === 'function') ? new WeakMap() : null;
-  var BOOK_NAME = { P: 'Pinnacle', B: 'bet365', A: 'Pinnacle (approx.)' };   // house style (TEN-384: "Pinnacle", "bet365"); A = a snapshot (founder 2026-10-16)
+  var BOOK_NAME = { P: 'Pinnacle', B: 'Bet365', A: 'Pinnacle (approx.)' };   // house style (TEN-384: "Pinnacle"; owner 2026-12-01: "Bet365"); A = a snapshot (founder 2026-10-16)
   function pxOf(m) { return (PX && m && typeof m === 'object' && PX.get(m)) || null; }
   function streakRows(st) {
     var ms = Array.isArray(st.matches) ? st.matches : [];

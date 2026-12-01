@@ -13235,7 +13235,7 @@
     }
     parts.push('Units cover priced matches only ' + ENDASH + ' closing prices on the Market edge basis ' +
       '(Pinnacle, else Bet365). H and A show the ledger’s price for the same match, so a match priced ' +
-      'only by the bet365 pre-match capture shows its prices and carries no units.');
+      'only by the Bet365 pre-match capture shows its prices and carries no units.');
     return '<div data-pp2-mu="note" style="font-size:12px;color:var(--text-label);margin-top:14px;line-height:19.2px;">' +
       parts.join(' ') + '</div>';
   }

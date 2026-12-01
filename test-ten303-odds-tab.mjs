@@ -248,8 +248,8 @@ test('rows: one per bookmaker with odds, plain names, SHARP then SOFT, live firs
   const h = A.buildOddsSection(m);
   assert.deepEqual([...h.matchAll(/class="ma2-group" data-group="([^"]*)"/g)].map(x => x[1]), ['sharp', 'soft']);
   const rows = rowsOf(h);
-  assert.deepEqual(rows.map(r => r.book), ['Pinnacle', 'Betfair Exchange', 'Bet105', 'Betano', 'bet365', 'Superbet']);
-  assert.equal(rows.find(r => r.book === 'bet365').src, 'bet365 (Oddspapi, capture ended 26 Sep)', 'bet365 falls back to the legacy capture');
+  assert.deepEqual(rows.map(r => r.book), ['Pinnacle', 'Betfair Exchange', 'Bet105', 'Betano', 'Bet365', 'Superbet']);
+  assert.equal(rows.find(r => r.book === 'Bet365').src, 'bet365 (Oddspapi, capture ended 26 Sep)', 'bet365 falls back to the legacy capture');
   for (const r of rows) { const rh = rowHtml(h, r.book); assert.ok(!/Oddspapi|api-tennis|\+30s|seen by us|not in feed|Kibl/.test(rh.replace(/data-aotip="[^"]*"/g, '').replace(/data-src="[^"]*"/g, '')), r.book); }
   assert.ok(!h.includes('\u2197') && !h.includes('Chart lines') && !h.includes('Sources (Match Winner)') && !h.includes('SAMPLE DATA') && !h.includes('>Sample<'));
   // every book row carries its source on the shared tooltip (data-aotip), never a native title
@@ -355,7 +355,7 @@ test('start time: in-play points never draw (the page start is aOddsStartMs)', (
   A.open(m);
   const h = A.buildOddsSection(m);
   assert.ok(!/>9\.50</.test(h) && !/>1\.05</.test(h), 'the 13:00Z in-play tick is not shown');
-  assert.equal(nowTxt(rowHtml(h, 'bet365'), 'a'), '2.00');
+  assert.equal(nowTxt(rowHtml(h, 'Bet365'), 'a'), '2.00');
 });
 
 test('pop-up: real window, tiles from the real series (earliest on ties), book tabs in table order', () => {

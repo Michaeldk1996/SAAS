@@ -19,7 +19,7 @@ except where a ruling below says otherwise. Colours are foundation tokens (`foun
   ("11:19:20", `headerClockFmt` with `en-GB` / `hour12:false`; was the device's own format, "11:19:20 AM"), as every other
   time in the app. The standard Upcoming track is **`minmax(400px, 1fr)`** (was 360): three per row from 1440 up as before,
   two per row on a narrower screen, so the tournament name in the card head is no longer cut to one letter at 1280
-  ("Hard S…"). The move view and a light day keep their 480px track. **Test:** `test-todays-matches-1111.mjs` "B2".
+  ("Hard S…"). The move view and a light day keep their 480px track. The odds movement pop-up's head prints "Bet365" (owner 2026-12-01: "Bet365" app-wide; the data key stays "bet365"; `price-history-box.js`, **Test:** `test-ten270-price-history-box.mjs`). **Test:** `test-todays-matches-1111.mjs` "B2".
 - **Date bar zone label (CHANGES_2026-11-11 A2 / C1):** right after the ›, `margin-left:6px`, on both views: the short offset
   of the zone the cards are printed in (`newsTz()` — the member's setting, else the browser's Intl zone), "GMT+8", "GMT−3"
   (true minus), "GMT+5:30" (minutes only when non-zero), the full IANA name on hover; Plex 11 / 500 `--text-label`, nowrap,

@@ -16,7 +16,7 @@
   var BOOKS = [
     { name: 'Bet105', live: true }, { name: 'Kalshi', live: true, note: 'ATP only' },
     { name: 'Polymarket', live: false }, { name: 'Betfair Exchange', live: false }, { name: 'Matchbook', live: false },
-    { name: 'Superbet', live: false }, { name: 'bet365', live: false }
+    { name: 'Superbet', live: false }, { name: 'Bet365', live: false }
   ];
   // founder 2026-11-14: the default rule = favourite under 1.80, drop 2–3% within 5 minutes, ATP + Challenger incl. qualifying
   var DEFAULTS = {

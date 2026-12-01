@@ -192,7 +192,7 @@ test('rank "#N" reads live standings (player-index.json) before the frozen profi
 // (281 sampled commits) is pinned here and driven through the REAL card renderer.
 const BOOKS_SEEN = {
   // api-tennis keys
-  Pncl: 'Pinnacle', WilliamHill: 'William Hill', bet365: 'bet365', '1xBet': '1xBet', Betano: 'Betano',
+  Pncl: 'Pinnacle', WilliamHill: 'William Hill', bet365: 'Bet365', '1xBet': '1xBet', Betano: 'Betano',
   Betfair: 'Betfair', Marathon: 'Marathon', Sbo: 'SBOBET', BetVictor: 'BetVictor', Superbet: 'Superbet', Unibet: 'Unibet',
   // the-odds-api titles
   Pinnacle: 'Pinnacle', 'William Hill': 'William Hill', Matchbook: 'Matchbook', GTbets: 'GTbets', Coolbet: 'Coolbet',
@@ -202,7 +202,7 @@ const BOOKS_SEEN = {
   'Betclic (FR)': 'Betclic (FR)', BetAnything: 'BetAnything', Betsson: 'Betsson', 'Marathon Bet': 'Marathon',
   'MyBookie.ag': 'MyBookie.ag', 'PMU (FR)': 'PMU (FR)',
   // casing the feed has used elsewhere / could send
-  Bet365: 'bet365', PINNCL: 'PINNCL', 'Victor Chandler': 'BetVictor',
+  Bet365: 'Bet365', PINNCL: 'PINNCL', 'Victor Chandler': 'BetVictor',
 };
 test('item 6: every measured bookmaker identifier renders in the house style on the Players card', () => {
   const ids = Object.keys(BOOKS_SEEN).filter(b => b !== 'PINNCL');
@@ -217,8 +217,8 @@ test('item 6: every measured bookmaker identifier renders in the house style on 
   assert.equal(books.size, ids.length, 'one priced card per identifier');
   for (const [id, shown] of books) assert.equal(shown, BOOKS_SEEN[id], `${id} renders as ${BOOKS_SEEN[id]}`);
   // The founder's five, by name, and no raw feed key on any card.
-  for (const want of ['William Hill', 'Pinnacle', 'bet365', '1xBet', 'Betano']) assert.ok([...books.values()].includes(want), want);
-  assert.ok(!/pc-book">(Pncl|WilliamHill|Sbo|888Sport|Marathon Bet|Bet365)</.test(g.innerHTML), 'no feed spelling reaches a card');
+  for (const want of ['William Hill', 'Pinnacle', 'Bet365', '1xBet', 'Betano']) assert.ok([...books.values()].includes(want), want);
+  assert.ok(!/pc-book">(Pncl|WilliamHill|Sbo|888Sport|Marathon Bet|bet365)</.test(g.innerHTML), 'no feed spelling reaches a card');
   // An unknown book is printed verbatim — the map relabels known spellings, it never invents a name.
   const u = runLanding([M('A. X', 1, 1, 'B. Y', 2, 2, 'ATP Tokyo', 'ATP 500',
     { bestOdds: { p1: { price: 1.5, bookmaker: 'PINNCL' }, p2: null } })], {}).playerGroups.innerHTML;

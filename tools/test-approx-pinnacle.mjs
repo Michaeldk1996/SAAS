@@ -232,7 +232,7 @@ check('control: the H2H page dropping its snapshot branch is caught', !ohMut2.ok
 // Series: the cell title
 const ser = readFileSync(join(ROOT, 'series.js'), 'utf8');
 check('Series names book A "Pinnacle (approx.)" and its title is the ruled words, not "… closing"',
-  /BOOK_NAME = \{ P: 'Pinnacle', B: 'bet365', A: 'Pinnacle \(approx\.\)' \}/.test(ser) && /r\.book === BOOK_NAME\.A \? r\.book \+ ' · ' \+ \(\(typeof window\.sfApproxHover === 'function' \? window\.sfApproxHover\(r\) : r\.src === 'od10' \? window\.SF_OD10_HOVER : window\.SF_APPROX_HOVER\)/.test(ser));
+  /BOOK_NAME = \{ P: 'Pinnacle', B: 'Bet365', A: 'Pinnacle \(approx\.\)' \}/.test(ser) && /r\.book === BOOK_NAME\.A \? r\.book \+ ' · ' \+ \(\(typeof window\.sfApproxHover === 'function' \? window\.sfApproxHover\(r\) : r\.src === 'od10' \? window\.SF_OD10_HOVER : window\.SF_APPROX_HOVER\)/.test(ser));
 
 // Database page: per-book sums take book 2 (no crash), the footnote names it with its count
 const agg = new Function(`function median(a){ return a.length ? a[a.length >> 1] : null; }\n${fn(html, 'agg')}\nreturn agg;`)();

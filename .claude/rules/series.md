@@ -131,7 +131,7 @@ match-winner closes (Home / Away) beside the games figure.
 - Home / Away = the site's one price join (`database.md`): `trDbJoinPx(name, career)` over `DatabaseTab.priceRows()`
   (database-yield rows + flagged retirements, **Pinnacle closing, else Bet365 closing**, retirements settled on the ATP
   result), done on the page (`priceBoard`, one call per player, each distinct match once). Book named in house style
-  ("Pinnacle", "bet365") in the price cell's title; `—` when the join holds no row (an after-archive row's title is the
+  ("Pinnacle", "Bet365"; owner 2026-12-01) in the price cell's title; `—` when the join holds no row (an after-archive row's title is the
   shared `trPxAfterOf` reason). A failed join: the pop-up says "Prices unavailable" and the card's Avg price is `—`
   titled "Prices unavailable" (never the plain unpriced dash); it is tried again on the next render / show once 2 min
   have passed (step 13's shard retry). The generator writes no prices (the TEN-204 api-tennis `get_odds` snapshot pass is gone).

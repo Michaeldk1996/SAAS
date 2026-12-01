@@ -199,7 +199,8 @@
   // `state` (optional): 'loading' | 'failed' | 'notyet' — the ledger says so and no move count
   // is shown (a count is only stated for history that was actually read).
   function html(mdl, state) {
-    const book = esc(mdl.book || '—');
+    // owner 2026-12-01: the head prints "Bet365" as the rest of the app does (the data key stays "bet365")
+    const book = esc(/^bet365$/i.test(mdl.book || '') ? 'Bet365' : (mdl.book || '—'));
     const op = mdl.open && mdl.open.price != null ? mdl.open.price : null;
     const now = mdl.now != null ? mdl.now : null;
     // The % is a calculation: never from a vendor-pinned open (TEN-198), an older close (TEN-253)
