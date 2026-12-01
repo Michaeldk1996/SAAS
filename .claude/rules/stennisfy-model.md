@@ -165,6 +165,19 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   the "Show all 14 layers" row `--sm-pill` + 9%; `--sm-inner` (#0C0E16) is for wells only (dropdown, switch track, 8% edge);
   no wash on the "now" rows (white 700 text only); a real 0.0pp takes the neutral 5% pill, a dash none. **Test:**
   `test-ten418-model.mjs` "look" (+ mutants `colours 11-18: …`).
+- **Owner 2026-12-01 (design pass in chat, approved from a Before / After picture; newer than the hover-only "?"):** every
+  "?" on the page (`.sm-q`, five of them) opens a click box "How to read this" (`.sm-qbox`, 380px, `--sm-card`, one
+  sentence per line) with the words of its hover text, unchanged; the hover text is taken off as the pointer arrives; a
+  click anywhere or a scroll closes it. One delegated handler just before `let edgeCurrentId`, so `smQ(tip)` is unchanged.
+- **Owner 2026-12-01 (approved from a Before / After picture):** in the layer breakdown the two figure columns are 66px
+  (were 46): grid `minmax(14px,1fr) 62px 66px minmax(92px,240px) 66px 62px minmax(14px,1fr)`, so a long figure
+  ("−22.0pp") never runs into the shift pill beside it.
+- **Owner 2026-12-01 ("Agree, build it", from a mock-up picture; newer than every "pp" this file names for the page):** the
+  page prints percentage points as **" pts"** ("+1.3 pts", "0.0 pts", "−22.0 pts over 21 top-50 matches", "under 0.05 pts"),
+  as Tournaments does; the engine's own sentences still carry "pp" and are parsed as before. The pill columns are 76px
+  (Market context and the layer breakdown were 62, Fair price 60) so the longer word keeps its side room. The page rules
+  copied into `h2h-model/summary.js` (`edgeFigures`, `edgeWhyText`, `edgeQfCourt`) were mirrored; the analysis stays off.
+  **Test:** `test-ten418-model.mjs` (every figure assertion reads " pts").
 - **Sections:** page head · matches rail (244, one tournament dropdown, no search / day switch / Reset) · Match header
   (48 avatars, Tournament · Surface · Round · Format pills, Match card › = the Match analysis modal, Head to Head › =
   `sfGoToH2H` + `?a=&b=` + sessionStorage `stn_h2h_pair`) · Market context (four rows: Soft open · Soft now · Pinnacle

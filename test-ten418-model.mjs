@@ -130,14 +130,14 @@ test('market context: Pinnacle else Bet365, best soft never Pinnacle or an excha
   assert.equal(api.edgeSharp(pulled).name, 'Bet365', 'Pinnacle with no price now falls to Bet365');
   const ex = JSON.parse(JSON.stringify(M)); ex.bookNow['Betfair Exchange'] = { p1: 9.5, p2: 9.5 };
   assert.equal(api.edgeBestSoft(ex, 'p1').key, 'bet365', 'an exchange never counts as a soft book (R2 fix 4)');
-  assert.match(t, /LD L\. Darderi 2\.90 Model base 34\.5% · 65\.5% ST S\. Tsitsipas 1\.53 Edge Odds Book Odds Edge \+2\.7pp 3\.00 Soft open Bet365 \/ Betano · margin 4\.8% \/ 4\.9% 1\.42 −1\.6pp \+2\.7pp 3\.00 Soft now margin 4\.8% \/ 4\.5% 1\.44 −0\.9pp \+1\.6pp 2\.94 Pinnacle open 8 Oct · 11:22 · margin 3\.5% 1\.44 −1\.6pp \+2\.4pp 3\.03 Pinnacle now L\. Darderi −0\.8pp since open · margin 2\.9% 1\.43 −2\.4pp — — Prediction open not listed — — — — Prediction now not listed — — Soft book Bet365 \/ Betano · market opened 8 Oct · 11:22/);
+  assert.match(t, /LD L\. Darderi 2\.90 Model base 34\.5% · 65\.5% ST S\. Tsitsipas 1\.53 Edge Odds Book Odds Edge \+2\.7 pts 3\.00 Soft open Bet365 \/ Betano · margin 4\.8% \/ 4\.9% 1\.42 −1\.6 pts \+2\.7 pts 3\.00 Soft now margin 4\.8% \/ 4\.5% 1\.44 −0\.9 pts \+1\.6 pts 2\.94 Pinnacle open 8 Oct · 11:22 · margin 3\.5% 1\.44 −1\.6 pts \+2\.4 pts 3\.03 Pinnacle now L\. Darderi −0\.8 pts since open · margin 2\.9% 1\.43 −2\.4 pts — — Prediction open not listed — — — — Prediction now not listed — — Soft book Bet365 \/ Betano · market opened 8 Oct · 11:22/);
   api.edgeSetMkView && api.edgeSetMkView('pct');
 });
 test('market context: Implied % shows the no-vig % and the model base as %, the odds under "Model base"', () => {
   const b = boot(); b.api.render(); b.ctx.edgeMkView = 'pct';
   vm.runInContext("edgeMkView = 'pct'", b.ctx);
   const t = text(b.api.render());
-  assert.match(t, /L\. Darderi 34\.5% Model base 2\.90 · 1\.53 ST S\. Tsitsipas 65\.5% Edge Implied Book Implied Edge \+2\.7pp 31\.8% Soft open/);
+  assert.match(t, /L\. Darderi 34\.5% Model base 2\.90 · 1\.53 ST S\. Tsitsipas 65\.5% Edge Implied Book Implied Edge \+2\.7 pts 31\.8% Soft open/);
   assert.ok(!/NaN/.test(t));
   vm.runInContext("edgeMkView = 'odds'", b.ctx);
 });
@@ -151,14 +151,14 @@ test('market context: the anchor read time is in the "?" (Pinnacle from api-tenn
 // ── fair price & value ────────────────────────────────────────────────────
 test('fair price: the model’s fair odd and %, gaps from the fair % as printed (R1 fix 6), Pinnacle open in the sub line', () => {
   const t = text(boot().api.render());
-  assert.match(t, /LD L\. Darderi No value 3\.31 Adjusted fair 30\.2% 69\.8% ST S\. Tsitsipas No value 1\.43 Gap Odds Book Odds Gap −3\.1pp Best soft Bet365 \/ Betano \+0\.4pp −2\.8pp Pinnacle open 2\.94 · 1\.44 −0\.1pp/);
+  assert.match(t, /LD L\. Darderi No value 3\.31 Adjusted fair 30\.2% 69\.8% ST S\. Tsitsipas No value 1\.43 Gap Odds Book Odds Gap −3\.1 pts Best soft Bet365 \/ Betano \+0\.4 pts −2\.8 pts Pinnacle open 2\.94 · 1\.44 −0\.1 pts/);
 });
 test('fair price: editing an odd re-computes its own gap in place; empty, ≤ 1.00 and non-numbers read —, never NaN', () => {
   const { api, els } = boot();
   api.render();
   const gap = { textContent: '', className: '' };
   els['emGap-soft-p1'] = gap;
-  for (const [v, want, cls] of [['3.40', '+0.8pp', 'pos'], ['3,00', '−3.1pp', 'neg'], ['', '—', ''], ['1.00', '—', ''], ['0.9', '—', ''], ['abc', '—', ''], ['2.5x', '—', '']]) {
+  for (const [v, want, cls] of [['3.40', '+0.8 pts', 'pos'], ['3,00', '−3.1 pts', 'neg'], ['', '—', ''], ['1.00', '—', ''], ['0.9', '—', ''], ['abc', '—', ''], ['2.5x', '—', '']]) {
     api.edgeOddInput({ value: v }, 'upcoming-12169478', 'soft', 'p1');
     assert.equal(gap.textContent, want, `typed "${v}"`);
     assert.equal(gap.className, 'sm-ep ' + cls);
@@ -202,14 +202,14 @@ test('value layers: 14 rows by weight then shift; strip by quality (gated / not 
   h = api.render();
   assert.equal(JSON.stringify(api.open), JSON.stringify([true, 'surface']));
   assert.equal(calls.scrollIntoView, 0); assert.equal(calls.scrollBy.length, 1);
-  assert.match(text(h), /Hide the layer breakdown ▾ LD L\. Darderi 2 layers in his favour \+1\.3pp Net adjustment \+4\.3pp toward S\. Tsitsipas ST S\. Tsitsipas 7 layers in his favour \+5\.6pp Shift Rating Layer Rating Shift/);
-  assert.match(text(h), /44% Surface record High weight · good data 63% \+1\.0pp › Why Hard-court record 44% vs 63% over career and the last 52 weeks, each against their own career baseline\. High weight Favours S\. Tsitsipas Good Data quality The inputs behind this layer are complete for both players in this match\./);
+  assert.match(text(h), /Hide the layer breakdown ▾ LD L\. Darderi 2 layers in his favour \+1\.3 pts Net adjustment \+4\.3 pts toward S\. Tsitsipas ST S\. Tsitsipas 7 layers in his favour \+5\.6 pts Shift Rating Layer Rating Shift/);
+  assert.match(text(h), /44% Surface record High weight · good data 63% \+1\.0 pts › Why Hard-court record 44% vs 63% over career and the last 52 weeks, each against their own career baseline\. High weight Favours S\. Tsitsipas Good Data quality The inputs behind this layer are complete for both players in this match\./);
   assert.match(h, /id="emLayer-surface"/);
 });
-test('value layers: the players’ real figures, the one it favours white, the shift pill on that side only; level under 0.05pp', () => {
+test('value layers: the players’ real figures, the one it favours white, the shift pill on that side only; level under 0.05 pts', () => {
   const { api } = boot();
   api.edgeToggleLayers(); const h = api.render();
-  for (const [k, a, b] of [['clutch', '29', '74'], ['serve', '258.0', '303.5'], ['winnerUE', '0.89', '1.05'], ['fatigue', '4.0', '8.0'], ['qualityForm', '−22.0pp', '−8.0pp'], ['h2h', '0', '1']]) {
+  for (const [k, a, b] of [['clutch', '29', '74'], ['serve', '258.0', '303.5'], ['winnerUE', '0.89', '1.05'], ['fatigue', '4.0', '8.0'], ['qualityForm', '−22.0 pts', '−8.0 pts'], ['h2h', '0', '1']]) {
     const row = h.match(new RegExp(`id="emLayer-${k}"[\\s\\S]*?<span class="sm-chev">`))[0];
     const r = [...row.matchAll(/<span class="sm-rt([^"]*)">([^<]*)<\/span>/g)].map(x => [x[1].trim(), x[2]]);
     assert.deepEqual(r.map(x => x[1]), [a, b], k + ' figures');
@@ -223,7 +223,7 @@ test('value layers: the players’ real figures, the one it favours white, the s
   Object.assign(fa, { applied: true, deltaP1: 0.0004, direction: 'p1', confidence: 'med' });
   const lv = boot({ e: ev }); lv.api.edgeToggleLayers();
   const row = lv.api.render().match(/id="emLayer-fatigue"[\s\S]*?<span class="sm-chev">/)[0];
-  assert.match(text(row), /Medium-high weight · good data · level/, '0.04pp counts as level');
+  assert.match(text(row), /Medium-high weight · good data · level/, '0.04 pts counts as level');
   assert.ok(!/sm-sp on/.test(row), 'no pill on a level layer');
 });
 test('value layers: inactive and not-applicable rows: dashes, no pill, the reason in the sub line; Why / Data quality are the live texts', () => {
@@ -238,13 +238,13 @@ test('value layers: inactive and not-applicable rows: dashes, no pill, the reaso
   api.edgeToggleLayer('styleMatchup');
   assert.match(text(api.render()), /Style matchup Highest weight · no data — › Why On the Playing Styles grid, Attacking Baseliners win 38% of 1,259 matches against Big Server \+ Complete Baseliners\. The model doesn’t read playing styles yet, so this layer doesn’t move the price\. Highest weight No data Poor Data quality The model doesn’t read playing styles yet\./);
   api.edgeToggleLayer('qualityForm');
-  assert.match(text(api.render()), /Why Win rate against top-50 opponents minus the player’s overall win rate, in percentage points \(recent matches weigh more\): L\. Darderi −22\.0pp over \d+ top-50 matches, S\. Tsitsipas −8\.0pp over \d+\. On hard courts, top-50 win rate there minus top-50 win rate overall: L\. Darderi −8\.3pp over 21 matches, S\. Tsitsipas −1\.7pp over 228\. Medium-high weight Favours S\. Tsitsipas Good/, 'the number says what it is, who is who, true minus (R2 fix 3, R3 fix 3)');
+  assert.match(text(api.render()), /Why Win rate against top-50 opponents minus the player’s overall win rate, in percentage points \(recent matches weigh more\): L\. Darderi −22\.0 pts over \d+ top-50 matches, S\. Tsitsipas −8\.0 pts over \d+\. On hard courts, top-50 win rate there minus top-50 win rate overall: L\. Darderi −8\.3 pts over 21 matches, S\. Tsitsipas −1\.7 pts over 228\. Medium-high weight Favours S\. Tsitsipas Good/, 'the number says what it is, who is who, true minus (R2 fix 3, R3 fix 3)');
   const all = api.render();
   assert.ok(!/career\+52wk|recency-wtd|Nₑₓ|rel-to-archetype/.test(all), 'no engine shorthand on the page');
   assert.ok(!/TEN-\d/.test(text(all)), 'no ticket numbers on the page (R3 fix 1)');
   assert.ok(!/Gated|17 layers|Home \/ Away/.test(text(all)), 'never "Gated", "17 layers", "Home / Away"');
   const fl = { key: 'qualityForm', applied: true, detail: 'Career top50 dev -2.1pp(133m) vs -4.0pp(40m); Hard top50 dev -2.1pp(133m) vs +0.0pp(5m).' };
-  assert.match(api.edgeWhyText(fl, { p1: 'A. One', p2: 'B. Two' }), /A\. One −2\.1pp over 133 matches, B\. Two under 10 top-50 matches there \(not counted\)\./, 'a court figure under the engine floor is not shown as measured (review)');
+  assert.match(api.edgeWhyText(fl, { p1: 'A. One', p2: 'B. Two' }), /A\. One −2\.1 pts over 133 matches, B\. Two under 10 top-50 matches there \(not counted\)\./, 'a court figure under the engine floor is not shown as measured (review)');
   const ev = JSON.parse(JSON.stringify(FIX.e1)); const fa = ev.stage2.adjustments.find(x => x.key === 'fatigue');
   Object.assign(fa, { applied: false, confidence: 'none', direction: 'neutral', signal: 0, deltaP1: 0, detail: '10d load even on Hard: 6s/3m=6.0u vs 7s/3m=7.0u (gap -1.0u < 2).' });
   const evb = boot({ e: ev }); evb.api.render(); evb.api.edgeJumpLayer('fatigue');
@@ -263,7 +263,7 @@ test('sub lines break only after a separator: no plain space or hyphen inside a 
 test('biggest movers: the three largest moves, share = their shifts over every moved layer’s, a row opens its layer', () => {
   const { api } = boot();
   const t = text(api.render());
-  assert.match(t, /Biggest movers The three layers that moved the price most · Hard 55% of the total shift \? Layer Favours Shift 1 Under pressure Medium-high weight · 29 v 74 ST S\. Tsitsipas \+1\.4pp › 2 Serve strength Medium-high weight · 258\.0 v 303\.5 ST S\. Tsitsipas \+1\.3pp › 3 Winner \/ unforced-error ratio Medium weight · 0\.89 v 1\.05 ST S\. Tsitsipas \+1\.1pp ›$/);
+  assert.match(t, /Biggest movers The three layers that moved the price most · Hard 55% of the total shift \? Layer Favours Shift 1 Under pressure Medium-high weight · 29 v 74 ST S\. Tsitsipas \+1\.4 pts › 2 Serve strength Medium-high weight · 258\.0 v 303\.5 ST S\. Tsitsipas \+1\.3 pts › 3 Winner \/ unforced-error ratio Medium weight · 0\.89 v 1\.05 ST S\. Tsitsipas \+1\.1 pts ›$/);
   const moved = boot().E.stage2.adjustments.filter(a => a.applied && Math.abs(a.deltaP1) * 100 >= 0.05).map(a => Math.abs(a.deltaP1));
   const top = moved.slice().sort((a, b) => b - a).slice(0, 3);
   assert.equal(Math.round(top.reduce((s, x) => s + x, 0) / moved.reduce((s, x) => s + x, 0) * 100), 55, 'the share recomputed from the run');
@@ -296,7 +296,7 @@ test('Bet105 row: the margin-removed price, read only; gap = the fair % as print
   const h = api.render();
   const row = h.match(/<div class="sm-row"><span><\/span><span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0];
   const nv = (1 / 3.0) / (1 / 3.0 + 1 / 1.42), g = Math.round(E.stage3.fair.p1.prob * 1000) / 10 - nv * 100;
-  assert.match(text(row), new RegExp('^' + (g < 0 ? '−' : '\\+') + Math.abs(g).toFixed(1) + 'pp 3\\.01 Bet105 margin removed 1\\.43 '), text(row));
+  assert.match(text(row), new RegExp('^' + (g < 0 ? '−' : '\\+') + Math.abs(g).toFixed(1) + ' pts 3\\.01 Bet105 margin removed 1\\.43 '), text(row));
   assert.ok(!/<input/.test(row), 'Bet105 is not editable');
   assert.match(row, /title="bet105’s price with its fixed 0\.44% margin removed/);
   const st = text(boot({ kibl: B105(3.0, 1.42, false) }).api.render().match(/<span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0]);
@@ -443,7 +443,7 @@ test('look: the export’s colours as --sm-* tokens only; no sample data; player
   assert.match(CSS, new RegExp(`\\.sm-head\\{ background:var\\(--sm-card\\); border:1\\.25px solid ${W(6)}; border-radius:12px; padding:18px 26px; display:flex; align-items:center; justify-content:space-between; gap:28px; \\}`));
   assert.match(CSS, /\.sm-title\{ font-size:24px; font-weight:800; letter-spacing:-0\.015em; line-height:1\.1;/);
   const pp = new Function(fn('edgePP') + '\n' + fn('smPP') + '\nreturn smPP;')();
-  assert.deepEqual([pp(null).c, pp(0.01).c, pp(1.2).c, pp(-1.2).c], ['', 'zero', 'pos', 'neg'], 'a real 0.0pp takes the neutral pill, a dash none');
+  assert.deepEqual([pp(null).c, pp(0.01).c, pp(1.2).c, pp(-1.2).c], ['', 'zero', 'pos', 'neg'], 'a real 0.0 pts takes the neutral pill, a dash none');
   assert.match(CSS, /\.sm-sub\{ font-size:13px; line-height:1\.5; color:var\(--sm-muted\);/);
 });
 test('the analysis generator reads the page’s own rules, character for character', () => {

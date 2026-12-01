@@ -4910,7 +4910,7 @@ window.EntryListsTab = (function(){
   .sm-page a{ color:var(--sm-blue); text-decoration:none; } .sm-page a:hover{ color:var(--sm-blue-hov); }
   .sm-mono{ font-family:'IBM Plex Mono', monospace; }
   .sm-caps{ font-family:'Hanken Grotesk', sans-serif; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--sm-muted); }
-  .sm-q{ flex:none; width:22px; height:22px; border-radius:50%; border:1px solid color-mix(in srgb, var(--sm-white) 16%, transparent); display:inline-flex; align-items:center; justify-content:center; font-family:'Hanken Grotesk', sans-serif; font-size:12px; font-weight:700; color:var(--sm-muted); cursor:help; }
+  .sm-q{ flex:none; width:22px; height:22px; border-radius:50%; border:1px solid color-mix(in srgb, var(--sm-white) 16%, transparent); display:inline-flex; align-items:center; justify-content:center; font-family:'Hanken Grotesk', sans-serif; font-size:12px; font-weight:700; color:var(--sm-muted); cursor:pointer; }
   .sm-plink{ cursor:pointer; color:var(--sm-text) !important; text-decoration:none; }
   .sm-plink:hover{ text-decoration:underline !important; }
   .sm-seg{ cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; }
@@ -4921,6 +4921,12 @@ window.EntryListsTab = (function(){
   .sm-title{ font-size:24px; font-weight:800; letter-spacing:-0.015em; line-height:1.1; margin:0; }
   .sm-sub{ font-size:13px; line-height:1.5; color:var(--sm-muted); text-wrap:pretty; margin:0; }
   .sm-head .sm-q{ align-self:center; }
+  /* owner 2026-12-01: every "?" on this page opens a click box, one sentence per line, instead of a hover text */
+  .sm-qbox{ position:fixed; z-index:40; width:380px; max-width:calc(100vw - 32px); max-height:70vh; overflow:auto; box-sizing:border-box; background:var(--sm-card);
+    border:1px solid color-mix(in srgb, var(--sm-white) 9%, transparent); border-radius:10px; padding:14px 16px 8px; box-shadow:var(--sm-shadow-menu);
+    font-family:'Hanken Grotesk', sans-serif; font-size:12.5px; font-weight:500; line-height:1.5; color:var(--sm-muted); text-align:left; }
+  .sm-qbox h4{ margin:0 0 6px; font-size:13px; font-weight:700; color:var(--sm-text); }
+  .sm-qbox p{ margin:0; padding:7px 0; border-top:1px solid color-mix(in srgb, var(--sm-white) 9%, transparent); }
   .sm-cols{ display:flex; align-items:flex-start; gap:18px; min-width:0; }
   .sm-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; }
 
@@ -5037,7 +5043,7 @@ window.EntryListsTab = (function(){
   .sm-sw-t{ text-align:start; padding:6px 16px; border-radius:7px; font-size:13px; font-weight:600; color:var(--sm-muted); background:transparent; box-shadow:inset 0 0 0 1px transparent; white-space:nowrap; border:0; font-family:'Hanken Grotesk', sans-serif; }
   .sm-sw-t:hover{ color:var(--sm-text); }
   .sm-sw-t.on{ font-weight:700; color:var(--sm-text); background:var(--sm-raised); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sm-white) 16%, transparent); }
-  .sm-mk .sm-cs, .sm-mk .sm-row{ grid-template-columns:minmax(0,1fr) 62px 56px minmax(104px,190px) 56px 62px minmax(0,1fr); }
+  .sm-mk .sm-cs, .sm-mk .sm-row{ grid-template-columns:minmax(0,1fr) 76px 56px minmax(104px,190px) 56px 76px minmax(0,1fr); }
   .sm-mk .sm-row{ padding:12px 14px; background:transparent; }
   .sm-mk-px{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:500; color:var(--sm-soft); }
   .sm-mk .sm-row.now .sm-mk-px{ font-weight:700; color:var(--sm-text); }
@@ -5071,7 +5077,8 @@ window.EntryListsTab = (function(){
   .sm-net{ font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:700; color:var(--sm-pos); }
   .sm-net.zero{ color:var(--sm-muted); }
   .sm-ich-c .tw{ font-size:11.5px; color:var(--sm-muted); white-space:nowrap; }
-  .sm-vl .sm-cs, .sm-lrg{ grid-template-columns:minmax(14px,1fr) 62px 46px minmax(92px,240px) 46px 62px minmax(14px,1fr); gap:6px; }
+  /* owner 2026-12-01: the two figure columns are 66px (were 46) so "−22.0pp" no longer runs into the shift pill */
+  .sm-vl .sm-cs, .sm-lrg{ grid-template-columns:minmax(14px,1fr) 76px 66px minmax(92px,240px) 66px 76px minmax(14px,1fr); gap:6px; }
   .sm-lr{ display:flex; flex-direction:column; border-top:1px solid color-mix(in srgb, var(--sm-white) 6%, transparent); background:transparent; box-shadow:none; transition:box-shadow .3s ease, background .2s ease; min-width:400px; }
   .sm-lr.flash{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sm-white) 35%, transparent); }
   .sm-lrg{ display:grid; align-items:center; padding:12px 14px; text-align:center; cursor:pointer; }
@@ -5104,7 +5111,7 @@ window.EntryListsTab = (function(){
   .sm-lp-dq{ font-size:13px; line-height:1.55; color:var(--sm-muted); text-wrap:balance; }
 
   /* 4 · fair price & value */
-  .sm-fp .sm-cs, .sm-fp .sm-row{ grid-template-columns:minmax(0,1fr) 60px 64px minmax(92px,200px) 64px 60px minmax(0,1fr); gap:6px; }
+  .sm-fp .sm-cs, .sm-fp .sm-row{ grid-template-columns:minmax(0,1fr) 76px 64px minmax(92px,200px) 64px 76px minmax(0,1fr); gap:6px; }
   .sm-fp .sm-row{ padding:10px 14px; }
   .sm-fp-who{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
   .sm-ich-s.b .sm-fp-who{ align-items:flex-end; text-align:right; }
@@ -11466,6 +11473,26 @@ function toggleSig(btn){
 /* never recomputes the model or invents a value. Matches whose    */
 /* engine run failed (missing Elo etc.) get an honest empty state. */
 /* ============================================================= */
+// owner 2026-12-01: a Model "?" (.sm-q) opens a click box with its hover text, one sentence per line; the hover text
+// is taken off as the pointer arrives so the two never show together. Closes on a click anywhere or a scroll.
+(function(){
+  const hide = () => { const b = document.querySelector('.sm-qbox'); if (b) b.remove(); };
+  document.addEventListener('mouseover', e => { const q = e.target.closest && e.target.closest('.sm-q'); if (q && q.title) { q.setAttribute('data-h', q.title); q.removeAttribute('title'); } });
+  document.addEventListener('click', e => {
+    const q = e.target.closest && e.target.closest('.sm-q'), was = document.querySelector('.sm-qbox'), same = was && was.__q === q; hide();
+    if (!q || same) return;
+    const t = q.getAttribute('data-h') || q.title; if (!t) return;
+    e.stopPropagation();
+    const b = document.createElement('div'); b.className = 'sm-qbox'; b.__q = q;
+    const h = document.createElement('h4'); h.textContent = 'How to read this'; b.appendChild(h);
+    t.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter(Boolean).forEach(x => { const p = document.createElement('p'); p.textContent = x; b.appendChild(p); });
+    document.body.appendChild(b);
+    const r = q.getBoundingClientRect(), w = b.offsetWidth, bh = b.offsetHeight;
+    b.style.left = Math.max(16, Math.min(r.right - w, window.innerWidth - w - 16)) + 'px';
+    b.style.top = (r.bottom + 8 + bh > window.innerHeight && r.top - 8 - bh > 0 ? r.top - 8 - bh : r.bottom + 8) + 'px';
+  }, true);
+  window.addEventListener('scroll', e => { if (!(e.target && e.target.closest && e.target.closest('.sm-qbox'))) hide(); }, true);
+})();
 let edgeCurrentId = null;
 // True once the user has *deliberately* chosen a match (a card link or a rail row),
 // vs. the tab auto-landing on a default. Keeps a real choice sticky when the tab is
@@ -11650,7 +11677,7 @@ function edgeB105Tip(bl, m){
   t += ' Not a Pinnacle price.';
   if (bl && !bl.live) t += ` Stream not live: last bet105 pair ${mxOddsTxt(bl.bet.p1)} / ${mxOddsTxt(bl.bet.p2)}${bl.at ? ' at ' + edgeClockSec(bl.at) : ''}.`;
   const d = edgeB105Disagree(bl, m);
-  if (d != null) t += ` bet105 and Pinnacle (api-tennis) disagree by ${d.toFixed(1)}pp (over ${EDGE_B105_DISAGREE_PP}pp) — one book has not caught up.`;
+  if (d != null) t += ` bet105 and Pinnacle (api-tennis) disagree by ${d.toFixed(1)} pts (over ${EDGE_B105_DISAGREE_PP} pts) — one book has not caught up.`;
   return t;
 }
 // The shown pre-match match joins the stream's Realtime scope (kibl-now-stream.js scopeKeys).
@@ -11673,8 +11700,8 @@ function edgeMargin(q){ return q ? ((1 / q.p1 + 1 / q.p2 - 1) * 100).toFixed(1) 
 function edgePP(v){
   if (v == null || !isFinite(v)) return { t: '—', c: 'em-zero' };
   const r = Math.round(v * 10) / 10;
-  if (r === 0) return { t: '0.0pp', c: 'em-zero' };
-  return { t: (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1) + 'pp', c: r > 0 ? 'em-pos' : 'em-neg' };
+  if (r === 0) return { t: '0.0 pts', c: 'em-zero' };
+  return { t: (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1) + ' pts', c: r > 0 ? 'em-pos' : 'em-neg' };
 }
 // An odd typed into a tile: a number above 1.00, else null (the gap reads —, never NaN).
 function edgeParseOdd(t){
@@ -11727,7 +11754,7 @@ function edgeEventPart(t1, t2, A, B){
 // The engine reads a player's court figure only from 10 top-50 matches on that court (h2h-model/config.js qualityForm
 // surfaceFloorM); below it prints +0.0pp, which is not a measurement, so the page says so (review, R3).
 const EDGE_QF_SURF_FLOOR = 10;
-function edgeQfCourt(P, v, n, top, unit){ return Number(n) < EDGE_QF_SURF_FLOOR ? `${P} under ${EDGE_QF_SURF_FLOOR} top-${top} matches there (not counted)` : `${P} ${edgeSigned(v)}pp over ${n}` + (unit ? ` match${n === '1' ? '' : 'es'}` : ''); }
+function edgeQfCourt(P, v, n, top, unit){ return Number(n) < EDGE_QF_SURF_FLOOR ? `${P} under ${EDGE_QF_SURF_FLOOR} top-${top} matches there (not counted)` : `${P} ${edgeSigned(v)} pts over ${n}` + (unit ? ` match${n === '1' ? '' : 'es'}` : ''); }
 function edgeWhyText(a, nm){
   const d = String(a.detail || '').replace(/\s*\(TEN-\d+\)/g, '').trim();
   const A = (nm && nm.p1) || 'Player A', B = (nm && nm.p2) || 'Player B';
@@ -11757,7 +11784,7 @@ function edgeWhyText(a, nm){
       break;
     case 'qualityForm':
       if ((x = /Career top(\d+) dev ([+-]?[\d.]+)pp\((\d+)m\) vs ([+-]?[\d.]+)pp\((\d+)m\); (\w+) top\d+ dev ([+-]?[\d.]+)pp\((\d+)m\) vs ([+-]?[\d.]+)pp\((\d+)m\)/.exec(d)))
-        return `Win rate against top-${x[1]} opponents minus the player’s overall win rate, in percentage points (recent matches weigh more): ${A} ${edgeSigned(x[2])}pp over ${x[3]} top-${x[1]} match${x[3] === '1' ? '' : 'es'}, ${B} ${edgeSigned(x[4])}pp over ${x[5]}. On ${edgeCourt(x[6])}, top-${x[1]} win rate there minus top-${x[1]} win rate overall: ${edgeQfCourt(A, x[7], x[8], x[1], true)}, ${edgeQfCourt(B, x[9], x[10], x[1])}.${/Thin/.test(d) ? ' The top-' + x[1] + ' sample is thin.' : ''}`;
+        return `Win rate against top-${x[1]} opponents minus the player’s overall win rate, in percentage points (recent matches weigh more): ${A} ${edgeSigned(x[2])} pts over ${x[3]} top-${x[1]} match${x[3] === '1' ? '' : 'es'}, ${B} ${edgeSigned(x[4])} pts over ${x[5]}. On ${edgeCourt(x[6])}, top-${x[1]} win rate there minus top-${x[1]} win rate overall: ${edgeQfCourt(A, x[7], x[8], x[1], true)}, ${edgeQfCourt(B, x[9], x[10], x[1])}.${/Thin/.test(d) ? ' The top-' + x[1] + ' sample is thin.' : ''}`;
       break;
     case 'winnerUE':
       if ((x = /^W\/UE ([\d.]+) vs ([\d.]+) — rel-to-archetype ([\d.]+) vs ([\d.]+) \([^,]+, (\d+)\/(\d+) matches\)/.exec(d)))
@@ -11806,7 +11833,7 @@ function edgeFigures(a){
     case 'h2h': x = /^H2H (\d+)-(\d+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'surface': x = /record (\d+)% vs (\d+)%/.exec(d); return x ? [x[1] + '%', x[2] + '%'] : null;
     case 'recentForm': x = /^Form (\d+)% vs (\d+)%/.exec(d); return x ? [x[1] + '%', x[2] + '%'] : null;
-    case 'qualityForm': x = /Career top\d+ dev ([+-]?[\d.]+)pp\(\d+m\) vs ([+-]?[\d.]+)pp/.exec(d); return x ? [edgeSigned(x[1]) + 'pp', edgeSigned(x[2]) + 'pp'] : null;
+    case 'qualityForm': x = /Career top\d+ dev ([+-]?[\d.]+)pp\(\d+m\) vs ([+-]?[\d.]+)pp/.exec(d); return x ? [edgeSigned(x[1]) + ' pts', edgeSigned(x[2]) + ' pts'] : null;
     case 'winnerUE': x = /^W\/UE ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'serve': x = /^Serve rating ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'returnPressure': x = /^Return rating ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;
@@ -12187,7 +12214,7 @@ function edgeLayerView(r, names){
   const moved = has && !!a.applied && a.direction !== 'neutral' && delta >= EDGE_LEVEL_PP;
   const favA = a.direction === 'p1';
   const fig = has ? edgeFigures(a) : null;
-  const shift = moved ? '+' + delta.toFixed(1) + 'pp' : '';
+  const shift = moved ? '+' + delta.toFixed(1) + ' pts' : '';
   const sub = na ? `Not applicable · ${edgeNaWhy(a)}`
     : has ? `${r.w.word} weight · ${EDGE_QWORD[qk].toLowerCase()} data${moved ? '' : ' · level'}`
     : `${r.w.word} weight · ${a.key === 'subjective' ? 'no analyst note' : 'no data'}`;
@@ -12206,7 +12233,7 @@ function edgeLayersHtml(e, names, keys){
   if (edgeLayersOpen){
     const side = isA => {
       const r = views.filter(v => v.moved && v.favA === isA);
-      return { n: r.length + (r.length === 1 ? ' layer' : ' layers'), tot: '+' + r.reduce((s, v) => s + v.delta, 0).toFixed(1) + 'pp' };
+      return { n: r.length + (r.length === 1 ? ' layer' : ' layers'), tot: '+' + r.reduce((s, v) => s + v.delta, 0).toFixed(1) + ' pts' };
     };
     const fa = side(true), fb = side(false);
     const net = ((e.stage2 && e.stage2.totalDeltaP1) || 0) * 100, netZero = Math.round(Math.abs(net) * 10) === 0;
@@ -12229,12 +12256,12 @@ function edgeLayersHtml(e, names, keys){
         </div>`;
     }).join('');
     table = `<div class="sm-ic"><div class="sm-scroll cq">
-        <div class="sm-ich">${hs('p1', fa)}<div class="sm-ich-c"><span class="sm-caps">Net adjustment</span><span class="sm-net${netZero ? ' zero' : ''}">${netZero ? '0.0pp' : '+' + Math.abs(net).toFixed(1) + 'pp'}</span><span class="tw">${netZero ? 'level' : 'toward ' + edgeEsc(net >= 0 ? names.p1 : names.p2)}</span></div>${hs('p2', fb)}</div>
+        <div class="sm-ich">${hs('p1', fa)}<div class="sm-ich-c"><span class="sm-caps">Net adjustment</span><span class="sm-net${netZero ? ' zero' : ''}">${netZero ? '0.0 pts' : '+' + Math.abs(net).toFixed(1) + ' pts'}</span><span class="tw">${netZero ? 'level' : 'toward ' + edgeEsc(net >= 0 ? names.p1 : names.p2)}</span></div>${hs('p2', fb)}</div>
         <div class="sm-cs"><span></span><span title="How far the layer moves the fair price, shown on the side of the player it helps">Shift</span><span>Rating</span><span>Layer</span><span>Rating</span><span>Shift</span><span></span></div>
         ${body}
       </div></div>`;
   }
-  const help = 'One segment per layer: green = good data, amber = medium, red = poor, grey = not applicable to this match. Click a segment to jump to its layer. In the breakdown each layer shows the two players’ figures face to face, the one it favours in white. The green pill beside a figure is how far the layer moves the fair price toward that player, in percentage points; under ' + EDGE_LEVEL_PP + 'pp the layer counts as level. Layers run from the highest weight to the lowest.';
+  const help = 'One segment per layer: green = good data, amber = medium, red = poor, grey = not applicable to this match. Click a segment to jump to its layer. In the breakdown each layer shows the two players’ figures face to face, the one it favours in white. The green pill beside a figure is how far the layer moves the fair price toward that player, in percentage points; under ' + EDGE_LEVEL_PP + ' pts the layer counts as level. Layers run from the highest weight to the lowest.';
   return `
     <div class="sm-card sm-vl">
       ${smHead('Value layers', 'Data quality behind each adjustment folded into the price',
@@ -12323,7 +12350,7 @@ function edgeFairHtml(m, e, names, keys){
   return `
     <div class="sm-card sm-fp">
       ${smHead('Fair price &amp; value', `Adjusted model price against the market${surf ? ' · ' + edgeEsc(surf) : ''}`,
-        `<span class="sm-pill">Net adjustment <span class="sm-mono b">${netZero ? '0.0pp' : '+' + Math.abs(netPP).toFixed(1) + 'pp'}</span>${netZero ? '' : ` toward <span class="w">${edgeEsc(netWho)}</span>`}</span>${capPill}${smQ(help + capHelp)}`)}
+        `<span class="sm-pill">Net adjustment <span class="sm-mono b">${netZero ? '0.0 pts' : '+' + Math.abs(netPP).toFixed(1) + ' pts'}</span>${netZero ? '' : ` toward <span class="w">${edgeEsc(netWho)}</span>`}</span>${capPill}${smQ(help + capHelp)}`)}
       <div class="sm-ic"><div class="sm-scroll">
         <div class="sm-ich">${head('p1')}<div class="sm-ich-c"><span class="sm-caps">Adjusted fair</span><span class="sm-mono">${pctOf('p1')}</span><span class="sm-mono">${pctOf('p2')}</span></div>${head('p2')}</div>
         <div class="sm-cs"><span></span><span title="Adjusted fair probability minus the probability implied by the book price">Gap</span><span>Odds</span><span>Book</span><span>Odds</span><span>Gap</span><span></span></div>
