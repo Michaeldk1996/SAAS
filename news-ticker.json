@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-02T08:29:42.048Z",
+ "generatedAt": "2026-12-02T10:20:18.684Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 240,
+   "items": 241,
    "byType": {
-    "quote": 194,
+    "quote": 195,
     "digest": 46
    },
-   "latestTimestamp": "2026-12-02T07:48:00.000Z",
-   "updatedAt": "2026-12-02T08:29:42.048Z"
+   "latestTimestamp": "2026-12-02T09:38:00.000Z",
+   "updatedAt": "2026-12-02T10:20:18.684Z"
   },
   {
    "key": "3120",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-10d8eb64cf0b42",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-02T09:38:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I told my wife I couldn't come because I had training in the afternoon. After ten minutes, I changed my mind, but he had already left",
+   "originalText": "J’ai dit à ma femme que je ne pouvais pas venir car j’avais entraî­ne­ment l’après‐midi. Au bout de dix minutes, j’ai changé d’avis, mais il était déjà parti",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/novak-djokovic-raconte-lun-de-ses-plus-grands-regrets-lui-qui-a-manque-loccasion-de-rencontrer-son-idole-jai-dit-a-ma-femme-que-je-ne-pouvais-pas-venir-car-javais-entrainement-lapr",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On missing the chance to meet his idol",
+   "settingTried": true,
+   "sourceHash": "07e754d3ec60b542",
+   "publishedAt": "2026-12-02T10:20:18.684Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-ca947c067eaccf",
    "type": "quote",
@@ -1452,37 +1484,6 @@
    "sourceHash": "f1e23e5091f6e71f",
    "publishedAt": "2026-11-30T18:17:59.081Z",
    "file": "news-ticker/3120-2026.json"
-  },
-  {
-   "id": "quote-207b8dc3caa095",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-30T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "This one hurts a lot, I'm not going to lie,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/alcaraz-davis-cup-2026-final-reaction",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On a painful setback",
-   "sourceHash": "68907e79e5997011",
-   "publishedAt": "2026-12-01T00:31:21.156Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
