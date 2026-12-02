@@ -418,6 +418,7 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
   eq(why({ heading: 'highlight', note: 'Alcaraz broke with a forehand winner down the line.' }), 'KEPT', 'a highlight at a key moment');
+  eq(why({ heading: 'highlight', note: 'Alcaraz got his first break of the match with a forehand pass.' }), 'KEPT', 'the first break is a key moment (Alcaraz d. Faria)');
   { const T3 = 'Tiafoe took an off-court medical timeout after falling behind 0-3 in the third set';
     eq(notesCheck([{ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe took a medical timeout after falling behind 0-3 in the third set.', heard: T3 }], T3, ['Alcaraz', 'Tiafoe']).notes.length, 1, 'a body event keeps its moment'); }
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'neutral', note: 'Tiafoe played with strapping on his thigh after an injury layoff.', heard: 'some strapping on that left thigh' }), 'KEPT', 'injury is a fact');

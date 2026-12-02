@@ -170,7 +170,7 @@ export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 
 export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
 // founder 2026-11-26, on "Alcaraz produced a delicate touch shot on a big point": "this is just noise"
 export const NOTE_ONE_POINT = /\b(?:a|an|one) (?:\w+ ){0,2}(?:shot|volley|lob|pass|passing shot|retrieval|get|winner|drop shot|return)\b/i;
-export const NOTE_KEY_MOMENT = /\b(break(?:ing)? point|to break|broke|the break|set point|match point|championship point|to serve out|tie-?break)\b/i;
+export const NOTE_KEY_MOMENT = /\b(break(?:ing)? point|to break|broke|(?:the|first|a|his|an early|a late) break|break of the match|set point|match point|championship point|to serve out|tie-?break)\b/i;   // "first break" added 2026-12-02 (Alcaraz d. Faria)
 export const NOTE_BODY_EVENT = /\b(physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*|vomit\w*|threw up|throwing up|sick on court)/i;   // vomiting added 2026-12-02 (Navone d. Djokovic, US Open 2026)
 export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|freely|fresh|tired)/i;   // "injury" is a fact, not a judgement ("strapping after a wrist injury", US Open 2026)
 // a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
