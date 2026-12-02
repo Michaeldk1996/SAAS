@@ -414,6 +414,7 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ heading: 'body', tone: 'bad', note: 'Alcaraz looked physically below his best today.' }), 'the body: an event with his name only, never a judgement');
   eq(why({ player: 'both', heading: 'body', note: 'Both players needed a medical time out.' }), '"both" is for the conditions only');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'some strapping on that left thigh' }), 'KEPT');
+  eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe vomited more than once during the match.', heard: 'some strapping on that left thigh' }), 'KEPT', 'vomiting is a body event (US Open 2026)');
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
   // weak spots of the Paris round (2026-11-26): a body judgement under another heading; an unclear "he" given to the wrong player
