@@ -90,10 +90,16 @@ async function main() {
   // a Response-like fetch through the open page (same origin), so readOutlet runs unchanged
   const fetchFn = async (url) => {
     // the section is the page this window has open (its own request for it is challenged again; the rendered page is not)
-    // a Grand Slam's news list is filled in by the page's script: open it in the window and read it rendered (after the ATP pass)
+    // a Grand Slam's news list: first through the open page (same origin, like the articles); if its links are filled in by
+    // the page's script, open it in the window and read it rendered (after the ATP pass). ATP's check = 403, nothing clicked.
     if (/\/news-filter-results\//.test(url)) {
+      const f = JSON.parse(await ev(`(async () => { try { const r = await fetch(${JSON.stringify(url)}); return JSON.stringify({ status: r.status, body: await r.text() }); } catch (e) { return JSON.stringify({ status: 0, body: '' }); } })()`));
+      const n = (String(f.body).match(/href="[^"]*\/en\/news\/[a-z0-9-]+"/gi) || []).length;
+      console.log(`atp reader: Slam list by fetch: HTTP ${f.status}, ${n} news links`);
+      if (f.status === 200 && n >= 8) return { status: 200, url, text: async () => f.body };
       await send('Page.navigate', { url });
-      let t = ''; for (let i = 0; i < 60; i++) { await sleep(500); t = await ev('document.title').catch(() => ''); if (t && !/just a moment/i.test(t) && await ev(`document.querySelectorAll('a[href*="/en/news/"]').length`).catch(() => 0) >= 8) break; }
+      let t = ''; for (let i = 0; i < 120; i++) { await sleep(500); t = await ev('document.title').catch(() => ''); if (t && !/just a moment/i.test(t) && await ev(`document.querySelectorAll('a[href*="/en/news/"]').length`).catch(() => 0) >= 8) break; }
+      console.log(`atp reader: Slam list opened: "${String(t).slice(0, 60)}"`);
       const body = /just a moment/i.test(t) ? '' : await ev('document.documentElement.outerHTML');
       return { status: body ? 200 : 403, url, text: async () => body || '' };
     }
