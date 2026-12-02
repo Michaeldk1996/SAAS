@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-01T22:11:40.943Z",
+ "generatedAt": "2026-12-02T05:24:14.670Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 237,
+   "items": 238,
    "byType": {
-    "digest": 46,
-    "quote": 191
+    "quote": 192,
+    "digest": 46
    },
-   "latestTimestamp": "2026-12-01T21:30:00.000Z",
-   "updatedAt": "2026-12-01T22:11:40.943Z"
+   "latestTimestamp": "2026-12-02T03:30:00.000Z",
+   "updatedAt": "2026-12-02T05:24:14.670Z"
   },
   {
    "key": "3120",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-3c7293918351c1",
+   "type": "quote",
+   "playerId": "40058",
+   "opponentId": null,
+   "player": "J. Fonseca",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-02T03:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think everyone has weaknesses, but I always thought I couldn't show mine. But sometimes you have weaknesses and you sweep the dirt under the carpet. Eventually, though, there's too much dirt piling up,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/i-need-to-find-a-psychologist-joao-fonseca-reflects-on-pressure-and-learning-to-acknowledge-his-weaknesses",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On hiding his weaknesses under pressure",
+   "setting": "at a closed sponsor event in Brazil on December 1",
+   "sourceHash": "429a14b40c5bffcb",
+   "publishedAt": "2026-12-02T05:24:14.670Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-d01d68937edf66",
    "type": "digest",
@@ -1450,37 +1482,6 @@
    "sourceHash": "8ba9b5596b2c5d87",
    "publishedAt": "2026-12-01T00:31:21.156Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-fb46cf70096976",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": "372",
-   "player": "C. Alcaraz",
-   "opponent": "F. Cobolli",
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-30T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Quotes",
-   "context": "after beating F. Cobolli",
-   "eventKey": "12183408",
-   "won": true,
-   "text": "You don't play for yourself, … You have a team behind you. You have a country behind you. It shouldn't be like that, but you feel like you let all the Spanish people down. That's why it hurts more. I've never been in this position before. I've never played a Davis Cup final before.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/alcaraz-davis-cup-2026-final-reaction",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On losing the Davis Cup final for Spain",
-   "sourceHash": "e16202e5291deb15",
-   "publishedAt": "2026-11-30T18:17:59.081Z",
-   "file": "news-ticker/3120-2026.json"
   }
  ]
 }
