@@ -382,7 +382,10 @@ begin
   if scope like 'held: not ATP%' then return null; end if;          -- our own fixture says it is not ATP: out of scope
   srv := case when e.score->>'server' in ('1', '2') then (e.score->>'server')::integer end;
   select a.id into dup from mto.archive a
-   where a.source_match_id = e.match_id and a.player_side is not distinct from side and a.dup_of is null
+   where a.source_match_id = e.match_id and a.dup_of is null
+     -- the same player, or an unnamed row after a named one: the source sends both for one timeout (founder 2026-12-02;
+     -- Jodar v Fils 17 Nov, Alcaraz v Medvedev 18 Nov were posted twice, the second time as "Not stated")
+     and (a.player_side is not distinct from side or (side is null and a.player_side is not null))
      and a.games is not distinct from g and a.points is not distinct from p
      and a.called_at > coalesce(e.at, e.seen_at) - interval '15 minutes'
      and a.called_at <= coalesce(e.at, e.seen_at) + interval '15 minutes'

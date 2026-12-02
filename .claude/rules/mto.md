@@ -20,7 +20,8 @@ Applies to `tools/mto-bot.sql` (schemas `mto_rec` + `mto`), `tools/mto-levels.mj
   not doubles, AND `drops_scope.verdict` finds exactly one api-tennis fixture of type `Atp Singles`. Any other tour is
   dropped at once: not posted, not archived. An ATP row with no api-tennis fixture is held (re-checked for 30 min).
 - **One post per MTO.** **Test:** the feed's event id is unique in `mto.archive`; a second row for the same match, player
-  and score within 15 min is `duplicate` and never posted; a later MTO in the same match (another score) is a new post.
+  and score within 15 min is `duplicate` and never posted, and so is an unnamed row after a named one at the same match and
+  score within 15 min (founder 2026-12-02: the source sends both for one timeout); a later MTO in the same match (another score) is a new post.
 - **The player is the source's or nobody.** **Test:** a row without `player` is posted with "Player  Not stated" (the score
   then reads from the first-listed player) and stored with `player` NULL. Never guessed.
 - **The post = the founder's layout (2026-12-02; replaces 2026-11-12's one line per player and the 🩺 MEDICAL tag).** Line 1

@@ -26,6 +26,7 @@ SQL = os.environ.get('MTO_SQL') or SQL
 MUTANTS = [
     ('an inferred row is taken as an MTO', "continue when coalesce(e->>'basis', 'observed') <> 'observed';", ''),
     ('a pause / trainer row is taken as an MTO', "continue when e->>'type' not in ('medical_timeout_start', 'medical_timeout_end');", ''),
+    ('an unnamed row after a named one is posted again', "and (a.player_side is not distinct from side or (side is null and a.player_side is not null))", "and a.player_side is not distinct from side"),
     ('the duplicate guard is gone', "del := case when dup is not null then 'duplicate'", "dup := null; del := case when dup is not null then 'duplicate'"),
     ('every tour is archived', "if lower(coalesce(m.tour, '')) <> 'atp' or m.is_doubles is distinct from false then", 'if false then'),
     ('our own Challenger fixture is ignored', "if scope like 'held: not ATP%' then return null; end if;", ''),
@@ -237,6 +238,10 @@ try:
     drain(page(dict(real, id=9100002, at='2026-11-08T12:50:00Z', score=dict(real['score'], games=[[5, 3], [7, 2]]))))
     d2 = json.loads(one("select row_to_json(a) from mto.archive a where source_event_id = 9100002"))
     check('CONTROL: a later MTO in the same match (another score) is a new post', d2['dup_of'] is None and d2['delivery'] == 'unsent: no vault secret', d2)
+    drain(page(dict(real, id=9100011, at='2026-11-08T12:20:41Z', player=None, player_id=None)))
+    d3 = json.loads(one("select row_to_json(a) from mto.archive a where source_event_id = 9100011"))
+    check('an unnamed row for a timeout already posted with its player (same match and score, inside 15 min) is a duplicate: never posted',
+          d3['delivery'] == 'duplicate' and d3['dup_of'] is not None and d3['player_side'] is None, d3)
 
     # the player is never guessed
     drain(page(dict(real, id=9100003, at='2026-11-08T12:58:00Z', player=None, player_id=None, score=dict(real['score'], games=[[5, 4], [7, 2]]))))
