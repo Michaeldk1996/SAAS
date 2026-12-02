@@ -2,8 +2,80 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-02T10:20:18.684Z",
+ "updatedAt": "2026-12-02T12:58:01.181Z",
  "items": [
+  {
+   "id": "digest-47d0da0bd7d05f",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2168",
+   "player": "S. Wawrinka",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-02T12:18:54.000Z",
+   "members": [
+    "quote-5404623c15a095",
+    "quote-ca947c067eaccf"
+   ],
+   "memberHash": "646928b598cf002f",
+   "digestedAt": "2026-12-02T12:31:55.645Z",
+   "blocks": [
+    {
+     "label": "on his retirement and life after tennis",
+     "text": "The goal of my career was to push myself to the limit… Now a bit of rest, but I won't stay away from tennis.",
+     "from": [
+      "quote-5404623c15a095"
+     ]
+    },
+    {
+     "label": "on tennis balls getting slower since Covid",
+     "text": "The balls have completely changed since Covid. Their quality has dropped considerably… They're slow and you can't get anything out of them anymore.",
+     "from": [
+      "quote-ca947c067eaccf"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "e0e611640d72d199",
+   "publishedAt": "2026-12-02T12:58:01.181Z"
+  },
+  {
+   "id": "quote-5404623c15a095",
+   "type": "quote",
+   "playerId": "2168",
+   "opponentId": null,
+   "player": "S. Wawrinka",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-02T12:18:54.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The goal of my career was to push myself to the limit … Now a bit of rest, but I won't stay away from tennis",
+   "originalText": "L’obiettivo della mia carriera era spingermi al limite … Ora un po’ di riposo, ma non starò lontano dal tennis",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/02/wawrinka-sul-sodalizio-sinner-norman-magnus-e-straordinario-sara-unaccoppiata-perfetta/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his retirement and life after tennis",
+   "setting": "in an interview after retiring at 41",
+   "sourceHash": "58dba4b2e460fba6",
+   "publishedAt": "2026-12-02T12:58:01.181Z"
+  },
   {
    "id": "quote-10d8eb64cf0b42",
    "type": "quote",
