@@ -199,11 +199,22 @@ Rules:
 const foldWords = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // -> { notes: the notes that pass, dropped: [{ note, why }] }
 // players = the two SURNAMES as the reports write them ("De Minaur")
+// "Djokovic vomited several times and struggled to move" -> "Djokovic vomited several times."
+export function keepBodyEvent(note) {
+  const parts = String(note).replace(/[.!]+$/, '').split(/\s*(?:,|;|\band\b|\bbut\b|\bwhile\b)\s*/).filter(Boolean);
+  const keep = parts.filter((c) => !NOTE_BODY_JUDGEMENT.test(c) && !NOTE_BODY_ANY.test(c));
+  if (!keep.some((c) => NOTE_BODY_EVENT.test(c))) return note;
+  return keep.join(' and ').replace(/^\w/, (x) => x.toUpperCase()) + '.';
+}
 export function notesCheck(notes, transcript, players) {
   const hay = ' ' + foldWords(transcript) + ' ', sur = (players || []).map((p) => String(p).trim()), okPlayer = new Set(sur.map((x) => x.toLowerCase()).concat('both'));
   const kept = [], dropped = [];
   for (const n of Array.isArray(notes) ? notes.slice(0, NOTES_MAX * 2) : []) {
-    const note = String((n && n.note) || '').trim(), heard = foldWords(n && n.heard), why = [];
+    let note = String((n && n.note) || '').trim();
+    const heard = foldWords(n && n.heard), why = [];
+    // founder 2026-12-02: a body EVENT is key information and is never lost because a judgement rides with it ("Djokovic vomited
+    // several times and struggled to move"): the judgement clause is cut and the event kept
+    if (NOTE_BODY_EVENT.test(note) && (NOTE_BODY_JUDGEMENT.test(note) || NOTE_BODY_ANY.test(note))) note = keepBodyEvent(note);
     if (!okPlayer.has(String((n && n.player) || '').toLowerCase())) why.push('player');
     if (!NOTE_HEADINGS.includes(String((n && n.heading) || '').toLowerCase())) why.push('heading');
     if (note.length < 15 || note.length > 220 || /["“”?]|\b(commentator|commentators|commentary|highlights|broadcast|I|we|our)\b/.test(note)) why.push('wording');

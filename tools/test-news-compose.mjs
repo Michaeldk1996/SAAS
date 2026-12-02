@@ -415,6 +415,10 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ player: 'both', heading: 'body', note: 'Both players needed a medical time out.' }), '"both" is for the conditions only');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe had his left thigh strapped by the physio.', heard: 'some strapping on that left thigh' }), 'KEPT');
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe vomited more than once during the match.', heard: 'some strapping on that left thigh' }), 'KEPT', 'vomiting is a body event (US Open 2026)');
+  { const { keepBodyEvent } = await import('./news-ticker/ttv-interviews.mjs');
+    eq(keepBodyEvent('Djokovic vomited several times during the match and struggled to move.'), 'Djokovic vomited several times during the match.');
+    const r2 = notesCheck([{ ...good, player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe vomited several times and struggled to move.', heard: 'some strapping on that left thigh' }], T, ['Alcaraz', 'Tiafoe']);
+    eq(r2.notes.map((x) => x.note), ['Tiafoe vomited several times.'], 'the event is kept, the judgement cut (Navone d. Djokovic, Opus run 2026-12-02)'); }
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
   eq(why({ heading: 'highlight', note: 'Alcaraz broke with a forehand winner down the line.' }), 'KEPT', 'a highlight at a key moment');
