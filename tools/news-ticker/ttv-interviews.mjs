@@ -172,7 +172,7 @@ export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
 export const NOTE_ONE_POINT = /\b(?:a|an|one) (?:\w+ ){0,2}(?:shot|volley|lob|pass|passing shot|retrieval|get|winner|drop shot|return)\b/i;
 export const NOTE_KEY_MOMENT = /\b(break(?:ing)? point|to break|broke|the break|set point|match point|championship point|to serve out|tie-?break)\b/i;
 export const NOTE_BODY_EVENT = /\b(physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*|vomit\w*|threw up|throwing up|sick on court)/i;   // vomiting added 2026-12-02 (Navone d. Djokovic, US Open 2026)
-export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|injur\w*|freely|fresh|tired)/i;
+export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|freely|fresh|tired)/i;   // "injury" is a fact, not a judgement ("strapping after a wrist injury", US Open 2026)
 // a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
 // whatever its heading. Narrower than the body list, so "struggled with his forehand" stays a forehand note. "His usual
 // spring" is read as a body judgement until the founder rules on it (open since 2026-11-26).
@@ -212,7 +212,8 @@ export function notesCheck(notes, transcript, players) {
     if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
     if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
     // a note that is ONLY a result is dropped; one that says how he played and ends "as he took the opening set" is kept
-    if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /^\S+(?: \S+)? (won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
+    // a body event keeps its moment ("a medical timeout after falling behind 0-3 in the third set", US Open 2026)
+    if ((head !== 'body' && /\b[0-7]\s?[-–]\s?[0-7]\b/.test(note)) || /^\S+(?: \S+)? (won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
     // founder 2026-12-02: a single point is noise, except a HIGHLIGHT: a point at a key moment (a break, a set point, a match
     // point) told with a concrete detail (the shot, its speed). Whether it reaches the report is decided on the sheet.
     if (NOTE_ONE_POINT.test(note) && head !== 'highlight') why.push('one shot or one point: noise');

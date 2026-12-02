@@ -418,6 +418,9 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
   eq(why({ heading: 'highlight', note: 'Alcaraz broke with a forehand winner down the line.' }), 'KEPT', 'a highlight at a key moment');
+  { const T3 = 'Tiafoe took an off-court medical timeout after falling behind 0-3 in the third set';
+    eq(notesCheck([{ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe took a medical timeout after falling behind 0-3 in the third set.', heard: T3 }], T3, ['Alcaraz', 'Tiafoe']).notes.length, 1, 'a body event keeps its moment'); }
+  eq(why({ player: 'Tiafoe', heading: 'body', tone: 'neutral', note: 'Tiafoe played with strapping on his thigh after an injury layoff.', heard: 'some strapping on that left thigh' }), 'KEPT', 'injury is a fact');
   eq(why({ heading: 'highlight', note: 'Alcaraz hit a lovely forehand winner down the line.' }), 'a highlight is a point at a key moment (a break, a set point, a match point)');
   // weak spots of the Paris round (2026-11-26): a body judgement under another heading; an unclear "he" given to the wrong player
   eq(why({ heading: 'movement', tone: 'bad', note: 'Alcaraz did not move with his usual spring.' }), 'a judgement on his body under another heading');
@@ -468,6 +471,7 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   const hlL = { player: 'Tiafoe', heading: 'highlight', tone: 'good', note: 'Tiafoe saved a set point with an overhead winner.' };
   const few = notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, hlL, notes[0]] });
   yes(few.seen.some((x) => /highlight: Alcaraz broke/.test(x)), 'the winner highlight reaches a sheet with little else');
+  eq(few.highlightMust, '95', 'its detail must be told');
   yes(!few.seen.some((x) => /overhead/.test(x)) && few.dropped.some((d) => /loser/.test(d.why)), 'the loser highlight is noise');
   const many = [1, 2, 3, 4].map((i) => ({ player: 'Alcaraz', heading: 'tactics', tone: 'good', note: `Alcaraz kept the pressure on in stretch ${i}.` }));
   yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, ...many] }).seen.some((x) => /highlight/.test(x)), 'no highlight when the match has more to tell');
@@ -483,6 +487,7 @@ await ok('physical (founder 2026-12-02): a body event seen in the match is told,
   const sh = { ...SHEET, physicalMust: ['vomited'] };
   yes(checkComposed(GOOD, sh, { surnames: SUR }).failures.some((f) => /physical news is not told/.test(f)), 'not told: refused');
   yes(!checkComposed(GOOD.replace('All in all,', 'Physically, it is something to follow: Fritz vomited twice. All in all,'), sh, { surnames: SUR }).failures.some((f) => /physical news/.test(f)), 'told: passes');
+  yes(checkComposed(GOOD, { ...SHEET, highlightMust: '95' }, { surnames: SUR }).failures.some((f) => /highlight on the sheet is not told/.test(f)), 'a highlight left out is refused');
   eq(physicalParagraph(m, [], { bodyNotes: [] }).facts, [], 'nothing seen, nothing told');
 });
 

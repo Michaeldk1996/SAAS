@@ -435,7 +435,10 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
     const [heading, tone] = h.split('|'), before = earlier.filter((e) => (e.notes || []).some((n) => n.player === sur[w] && n.heading === heading && n.tone === tone)).length;
     if (before >= 2) out.push(`Pattern: the ${heading} of ${sur[w]} was ${tone === 'good' ? 'a strength' : 'a problem'} in this match and in ${before} of his earlier matches here.`);
   }
-  return { seen, earlier: out, dropped };
+  // the highlight that reached the sheet must be told, with its detail (founder 2026-12-02): its number, else its shot
+  const hl = ordered.find((n) => n.heading === 'highlight' && seen.some((x) => x.endsWith(n.note) || x.includes(n.note)));
+  const hlMust = hl ? ((String(hl.note).match(/\d+/) || [])[0] || (String(hl.note).match(/\b(forehand|backhand|serve|volley|smash|overhead|lob|drop shot|return|pass)\b/i) || [])[0] || null) : null;
+  return { seen, earlier: out, dropped, highlightMust: hlMust };
 }
 
 export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, notes = null, earlierNotes = [], quotes = [], path = [], styles = null, physical = [], physicalMust = [], bestOf = 3, milestones = [] }) {
@@ -585,7 +588,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const hash = crypto.createHash('sha256').update(JSON.stringify([COMPOSE_VERSION, text, quotes.map((q) => q.text)])).digest('hex').slice(0, 16);
   // the next opponent the sheet names: the report must name him (founder 2026-11-26: it was sometimes dropped)
   const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -684,6 +687,7 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   // "the trophy" is the title said another way: a sheet that carries the title carries it (the report of the 2026 ATP Finals final was refused twice for this word)
   const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
+  if (sheet.highlightMust && !new RegExp(`\\b${String(sheet.highlightMust).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(full)) fail.push(`the highlight on the sheet is not told with its detail (${sheet.highlightMust})`);
   // founder 2026-12-02: a body event seen in the match is key information and must be told
   for (const w of sheet.physicalMust || []) if (!new RegExp(`\\b${w.slice(0, 5)}`, 'i').test(full)) fail.push(`the physical news is not told (${w})`);
   if (sheet.next && !sheet.isFinal && !norm(full).toLowerCase().includes(norm(sheet.next).toLowerCase())) fail.push(`the next opponent (${sheet.next}) is not named`);
