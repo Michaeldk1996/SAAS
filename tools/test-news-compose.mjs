@@ -475,7 +475,10 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   eq(few.highlightMust, '95', 'its detail must be told');
   yes(!few.seen.some((x) => /overhead/.test(x)) && few.dropped.some((d) => /loser/.test(d.why)), 'the loser highlight is noise');
   const many = [1, 2, 3, 4].map((i) => ({ player: 'Alcaraz', heading: 'tactics', tone: 'good', note: `Alcaraz kept the pressure on in stretch ${i}.` }));
-  yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, ...many] }).seen.some((x) => /highlight/.test(x)), 'no highlight when the match has more to tell');
+  yes(notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, ...many] }).seen.some((x) => /highlight: Alcaraz broke/.test(x)), 'how he broke is always told, even when the match has more to tell');
+  const mp = { player: 'Alcaraz', heading: 'highlight', tone: 'good', note: 'Alcaraz won match point by chasing down a drop volley.' };
+  yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [mp, ...many] }).seen.some((x) => /highlight/.test(x)), 'a match-point highlight only when the match has little else');
+  yes(notesForSheet({ m, w: 'p1', l: 'p2', notes: [mp, notes[0]] }).seen.some((x) => /highlight: Alcaraz won match point/.test(x)), 'and told when it does');
 });
 
 await ok('physical (founder 2026-12-02): a body event seen in the match is told, with his own words, and the report must tell it', async () => {

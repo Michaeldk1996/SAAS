@@ -363,7 +363,8 @@ export function styleEarned(style, st, opp) {
 // Thresholds are the builder's, not ruled.
 export const NOTE_SERVE_GOOD = { firstWon: 75, aces: 10, quality: 8.5 }, NOTE_SERVE_BAD = { firstIn: 55, secondWon: 45, df: 5 };
 export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOTE_WING_RATIO = 1.5;
-export const NOTE_HIGHLIGHT_IF_AT_MOST = 3;
+export const NOTE_HIGHLIGHT_IF_AT_MOST = 3, NOTE_HIGHLIGHTS_MAX = 2;
+export const NOTE_BREAK_MOMENT = /\b(broke|break)\b/i;
 export const NOTES_ON_SHEET = 10, NOTES_LOSER_MAX = 2;
 export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
 const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
@@ -408,11 +409,14 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
   // Which notes reach the sheet (founder 2026-11-26): the winner's; the conditions; what the LOSER did well in a set he
   // won ("why don't you mention this to highlight his first set, why he won it") — all of those; and at most
   // NOTES_LOSER_MAX other notes about the loser. The report stays about the winner.
-  // founder 2026-12-02: a highlight (one point at a key moment, with its detail) shows the report is detailed. Only the winner's,
-  // at most one, and only when the match gives little else to tell (NOTE_HIGHLIGHT_IF_AT_MOST other notes of the winner).
+  // founder 2026-12-02: a highlight (one point at a key moment, with its detail) shows the report is detailed; the winner's only
+  // (the loser's single points are noise). How he BROKE is always worth telling ("it's always interesting to hear how he first
+  // broke"): a break highlight always reaches the sheet. Any other key point (a set point, a match point) only when the
+  // match gives little else to tell (NOTE_HIGHLIGHT_IF_AT_MOST other notes of the winner). At most NOTE_HIGHLIGHTS_MAX.
   { const hl = notes.filter((n) => n.heading === 'highlight'), other = notes.filter((n) => n.player === sur[w] && n.heading !== 'highlight');
-    for (const n of hl) if (n.player !== sur[w] || other.length > NOTE_HIGHLIGHT_IF_AT_MOST || n !== hl.find((x) => x.player === sur[w])) dropped.push({ note: n.note, why: n.player !== sur[w] ? 'a highlight of the loser: noise' : 'a highlight is told only when the match gives little else to tell' });
-    notes = notes.filter((n) => n.heading !== 'highlight' || !dropped.some((d) => d.note === n.note)); }
+    const keep = hl.filter((n) => n.player === sur[w] && (NOTE_BREAK_MOMENT.test(n.note) || other.length <= NOTE_HIGHLIGHT_IF_AT_MOST)).slice(0, NOTE_HIGHLIGHTS_MAX);
+    for (const n of hl) if (!keep.includes(n)) dropped.push({ note: n.note, why: n.player !== sur[w] ? 'a highlight of the loser: noise' : 'not a break, and the match gives more to tell' });
+    notes = notes.filter((n) => n.heading !== 'highlight' || keep.includes(n)); }
   const loserSetWon = notes.filter((n) => n.player === sur[l] && n.tone === 'good' && wonSet(n) === l);
   const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
     notes.filter((n) => n.player === sur[l] && !loserSetWon.includes(n)).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
@@ -436,7 +440,7 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
     if (before >= 2) out.push(`Pattern: the ${heading} of ${sur[w]} was ${tone === 'good' ? 'a strength' : 'a problem'} in this match and in ${before} of his earlier matches here.`);
   }
   // the highlight that reached the sheet must be told, with its detail (founder 2026-12-02): its number, else its shot
-  const hl = ordered.find((n) => n.heading === 'highlight' && seen.some((x) => x.endsWith(n.note) || x.includes(n.note)));
+  const hl = ordered.find((n) => n.heading === 'highlight' && seen.some((x) => x.includes(n.note)));
   const hlMust = hl ? ((String(hl.note).match(/\d+/) || [])[0] || (String(hl.note).match(/\b(forehand|backhand|serve|volley|smash|overhead|lob|drop shot|return|pass)\b/i) || [])[0] || null) : null;
   return { seen, earlier: out, dropped, highlightMust: hlMust };
 }
