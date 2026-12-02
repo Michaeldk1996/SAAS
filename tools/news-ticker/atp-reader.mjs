@@ -53,7 +53,7 @@ export function appendRun(prev, row) {
 async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
   const ROOT = path.resolve(arg('repo', path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')));
-  const BASE = arg('base', 'https://app.stennisfy.com').replace(/\/$/, ''), nowIso = new Date().toISOString();
+  const BASE = arg('base', 'https://app.stennisfy.com').replace(/\/$/, ''), nowIso = arg('now', new Date().toISOString());   // --now / --board: replay a past day (probe only)
   const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const rd = (p) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')); } catch (e) { return null; } };
@@ -64,7 +64,7 @@ async function main() {
   const entry = (reg.outlets || []).find((o) => /atptour\.com/.test(String(o.sectionUrl)));
   if (entry && entry.enabled === false) { console.log('atp reader: ATP is switched off in the registry — nothing read'); return; }
   const getJson = async (p) => (await fetch(`${BASE}/${p}`, { signal: AbortSignal.timeout(60000) })).json();
-  const [board, index] = await Promise.all([getJson('matches.json'), getJson('player-index.json')]);
+  const [board, index] = await Promise.all([arg('board') ? JSON.parse(fs.readFileSync(arg('board'), 'utf8')) : getJson('matches.json'), getJson('player-index.json')]);
   const active = activeTournaments(board, nowIso).filter((t) => t.active);
   const pairs = [...tourPlayers(index).map((p) => [p.key, p.name]), ...active.flatMap((t) => t.cards.flatMap((m) => [[String(m.p1Key), m.p1], [String(m.p2Key), m.p2]]))];
   const players = [...new Map(pairs).entries()].map(([key, name]) => ({ key, name, surname: surnameOf(name), initial: initialOf(name) })).filter((p) => p.surname.length >= 3);

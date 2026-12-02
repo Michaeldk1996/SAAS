@@ -66,7 +66,9 @@ export async function slamPass({ active, players, cache, commentary, fetchFn, no
       const n = await notesFn(text, [surnameOf(m.p1), surnameOf(m.p2)]);
       if (n.status !== 'ok') { stats.failed++; c.note = 'notes: ' + n.status; continue; }   // retried next run, at most SLAM_MAX_TRIES
       // a second article on the same match adds its notes; the sources are listed, never their text
-      const notes = ((have && have.notes) || []).concat(n.notes.filter((x) => !((have && have.notes) || []).some((y) => y.note === x.note)));
+      // `heard` (the article's own words a note rests on) is checked at read time and never stored: no ATP wording leaves the run
+      const fresh = n.notes.map(({ heard, ...x }) => x);
+      const notes = ((have && have.notes) || []).concat(fresh.filter((x) => !((have && have.notes) || []).some((y) => y.note === x.note)));
       commentary.byMatch[ek] = { notes, sourceName: 'ATP match article', sourceUrls: [...new Set([...((have && have.sourceUrls) || []), url])], published: got.published || null, at: nowIso, atp: true };
       stats.notes += n.notes.length; c.slam = 'notes'; c.ek = ek;
     }

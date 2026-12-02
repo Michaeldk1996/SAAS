@@ -37,6 +37,7 @@ assert.equal(cardFor('x/ruud', 'Fritz and Djokovic ... Ruud', cards), null); ok(
   assert.deepEqual(Object.keys(r.commentary.byMatch).sort(), ['1', '3']); ok('notes for the two matched articles, keyed by event');
   assert.equal(r.commentary.byMatch['1'].sourceName, 'ATP match article'); assert.equal(r.commentary.byMatch['1'].atp, true); ok('labelled as ATP');
   assert.ok(!JSON.stringify([r.commentary, r.cache]).includes('ripped a forehand passing shot down the line'), 'article text stored'); ok('no article text is kept (notes + cache)');
+  assert.ok(Object.values(r.commentary.byMatch).every((e) => e.notes.every((x) => !('heard' in x)))); ok('the words a note rests on are not stored');
   assert.ok(r.quotes.some((q) => q.speakerKey === '1' && /felt great today/.test(q.text))); ok('quotes found');
   assert.equal(r.cache['https://www.atptour.com/en/news/sinner-reaction-us-open-2026'].slam, undefined); ok('an unmatched article is asked again');
   const again = await run({ cache: r.cache, commentary: r.commentary }); assert.equal(again.stats.matched, 0); ok('a matched article is never read again'); }
