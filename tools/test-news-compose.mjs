@@ -291,6 +291,12 @@ await ok('a text that fails is sent back once with the reasons; a second failure
   const r2 = await composeReport(SHEET, { surnames: SUR, writer: async () => ({ status: 'ok', text: GOOD.replace('9.4', '9.6') }) });
   eq([r2.status, r2.tries, r2.text], ['failed-check', 2, undefined]);
   eq((await composeReport(SHEET, { apiKey: null })).status, 'no-key');
+  // founder 2026-12-02: Grand Slam reports by Fable 5.2, every other by the default model
+  { const seen = []; const fetchFn = async (u, o) => { seen.push(JSON.parse(o.body).model); return { ok: true, json: async () => ({ content: [{ type: 'text', text: GOOD }], usage: { input_tokens: 1, output_tokens: 1 } }) }; };
+    await composeReport({ ...SHEET, slam: true }, { apiKey: 'k', fetchFn, surnames: SUR }); await composeReport(SHEET, { apiKey: 'k', fetchFn, surnames: SUR });
+    eq([seen[0], seen[seen.length - 1]], ['claude-fable-5-2', 'claude-opus-5-5']);
+    eq(factSheet({ m: { ...M, tour: 'ATP US Open' }, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', card: FX.card, quotes: QUOTES, path: [] }).slam, true);
+    eq(SHEET.slam, false, 'an ATP Finals card is not a Slam'); }
 });
 await ok('a comma before "but" / "and" is removed by code, never inside a quotation, and the report is then published', async () => {
   eq(noCommaBefore('He broke, but lost. A, B, and C. He said: "yes, and no, but maybe" and left, and won.'), 'He broke but lost. A, B and C. He said: "yes, and no, but maybe" and left and won.');
