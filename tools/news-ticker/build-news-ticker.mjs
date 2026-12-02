@@ -202,13 +202,13 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
           // the same player's earlier matches here, in order, with their medical timeouts ("his second in two matches")
           const sk = (c) => `${c.date || ''} ${c.time || '99:99'}`, earlier = {};
           for (const k of [w, l]) earlier[k] = allCards.filter((c) => c.id !== m.id && [c.p1Key, c.p2Key].map(String).includes(String(m[k + 'Key'])) && sk(c) < sk(m) && c.finalScore && !c.walkover).sort((a, b) => sk(a).localeCompare(sk(b))).map((c) => ({ rows: mtoByMatch[ek(c)] || [], round: roundCode(rwOf(c)) }));
-          phys = physicalParagraph(m, mtoByMatch[ek(m)], { winner: w, final: rw === 'final', quotes: quoteItems, earlier, seen: cm && cm.text ? cm.text : null });
+          phys = physicalParagraph(m, mtoByMatch[ek(m)], { winner: w, final: rw === 'final', quotes: quoteItems, earlier, seen: cm && cm.text ? cm.text : null, bodyNotes: ((cm && cm.notes) || []).filter((n) => n.heading === 'body') });
           const sheet = factSheet({ m, w, l, rep, shard: sp, round: rw, duration: obs && obs.minutes != null ? obs.minutes : null, card: cardsByMatch[ek(m)] || null,
             commentary: cm && cm.text ? cm.text : null, notes: cm && cm.notes ? cm.notes : null,
             // the winner's notes from his earlier matches of this tournament, oldest first (compose.mjs notesForSheet)
             earlierNotes: allCards.filter((c) => c !== m && c.finalScore && c.finalScore.winner && [c.p1Key, c.p2Key].map(String).includes(String(m[w + 'Key'])) && String(c.date) < String(m.date) && (commentaryByMatch[ek(c)] || {}).notes)
               .sort((a, b) => String(a.date).localeCompare(String(b.date))).map((c) => ({ opponent: surnameOf(String(c.p1Key) === String(m[w + 'Key']) ? c.p2 : c.p1), round: roundCode(rwOf(c)), notes: commentaryByMatch[ek(c)].notes })),
-            quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts,
+            quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts, physicalMust: phys.must || [],
             path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final'), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
             milestones: milestoneLines({ m, w, l, round: rw, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] }) .concat(occasionLines({ m, w, l, eventKey: ek(m), countryOf: (k) => { const pl0 = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return pl0 ? pl0.country : null; }, hist: { [w]: ((shard(m[w + 'Key']) || {}).matches) || [], [l]: ((shard(m[l + 'Key']) || {}).matches) || [] } })) });
           const pc = prev && prev.composed && prev.composed.version === COMPOSE_VERSION ? prev.composed : null;

@@ -230,8 +230,10 @@ const ORD_WORD = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth' 
 // A medical timeout is something to follow, not proof of a problem (founder 2026-11-14: "some players just take MTOs
 // for other reasons"): the opener never says how he looked. "did not look 100%" is used only when it is confirmed —
 // he spoke about his body on court, or what was seen in the match says so.
+const PHYS_TOPIC = /\b(physical|body|injur|fitness|health|pain|hand|wrist|arm|shoulder|back|leg|knee|ankle|foot|hip|blister|cramp|sick|vomit)/i;
+export const PHYS_WORD = /\b(vomit\w*|medical time ?out|physio|trainer|doctor|treatment|strapp\w*|cramp\w*|tape[d]?|fell)/i;
 const BODY_SEEN = /\b(injur|physio|trainer|treatment|limp|strapp|taped?|cramp|pain|struggl\w* (?:physically|with his)|not (?:moving|100)|hampered|bothered)/i;
-export function physicalParagraph(m, rows, { winner = null, final = false, quotes = [], earlier = {}, seen = null } = {}) {
+export function physicalParagraph(m, rows, { winner = null, final = false, quotes = [], earlier = {}, seen = null, bodyNotes = [] } = {}) {
   const last = (x) => String(x || '').trim().split(/\s+/).pop().toLowerCase(), mine = (k, rs) => (rs || []).filter((r) => r && !r.retired && last(r.player) === last(m[k]));
   const by = new Map();
   for (const r of (rows || []).slice().sort((a, b) => String(a.calledAt).localeCompare(String(b.calledAt))).slice(0, 3)) {
@@ -264,7 +266,18 @@ export function physicalParagraph(m, rows, { winner = null, final = false, quote
     const confirmed = !!q || (seen && BODY_SEEN.test(String(seen)) && new RegExp(`\\b${N.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(String(seen)));
     facts.push(`${what}${pattern ? `, ${pattern}` : ''}.${confirmed ? '' : ' Nothing confirms a physical problem: never write that he is hurt or not fit.'} Never write anything about the reason.${winner && k === winner && !final ? ' He plays again: it is the doubt before his next match.' : ''}`);
   }
-  return { sentences, facts };
+  // founder 2026-12-02 ("Djokovic vomited more than once during the match. This needs to be communicated, it's key"): a body
+  // event SEEN in the match (vomiting, a medical timeout, treatment, strapping, cramp) is told in the physical paragraph,
+  // with his own words about his body when he spoke about it. It must be in the report (checkComposed: sheet.physicalMust).
+  const must = [];
+  for (const k of ['p1', 'p2']) {
+    const N = surnameOf(m[k]), mineN = (bodyNotes || []).filter((n) => n && n.player === N);
+    if (!mineN.length) continue;
+    const q = (quotes || []).filter((x) => x && String(x.playerId) === String(m[k + 'Key']) && PHYS_TOPIC.test(String(x.topic || '')) && String(x.text || '').length <= 260);
+    facts.push(`Seen in the match: ${mineN.map((n) => n.note).join(' ')}${q.length ? ` He spoke about it himself: use his own words on his physical condition from the QUOTES section, in this paragraph.` : ''} This is key information: it must be in the report.${winner && k === winner && !final ? ' He plays again: it is the doubt before his next match.' : ''}`);
+    for (const n of mineN) { const w = (String(n.note).match(PHYS_WORD) || [])[0]; if (w) must.push(w.toLowerCase()); }
+  }
+  return { sentences, facts, must };
 }
 
 // The quotes of this match a report may use: the players' own words, the longest version of each, oldest first.
@@ -350,6 +363,7 @@ export function styleEarned(style, st, opp) {
 // Thresholds are the builder's, not ruled.
 export const NOTE_SERVE_GOOD = { firstWon: 75, aces: 10, quality: 8.5 }, NOTE_SERVE_BAD = { firstIn: 55, secondWon: 45, df: 5 };
 export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOTE_WING_RATIO = 1.5;
+export const NOTE_HIGHLIGHT_IF_AT_MOST = 3;
 export const NOTES_ON_SHEET = 10, NOTES_LOSER_MAX = 2;
 export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
 const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
@@ -394,6 +408,11 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
   // Which notes reach the sheet (founder 2026-11-26): the winner's; the conditions; what the LOSER did well in a set he
   // won ("why don't you mention this to highlight his first set, why he won it") — all of those; and at most
   // NOTES_LOSER_MAX other notes about the loser. The report stays about the winner.
+  // founder 2026-12-02: a highlight (one point at a key moment, with its detail) shows the report is detailed. Only the winner's,
+  // at most one, and only when the match gives little else to tell (NOTE_HIGHLIGHT_IF_AT_MOST other notes of the winner).
+  { const hl = notes.filter((n) => n.heading === 'highlight'), other = notes.filter((n) => n.player === sur[w] && n.heading !== 'highlight');
+    for (const n of hl) if (n.player !== sur[w] || other.length > NOTE_HIGHLIGHT_IF_AT_MOST || n !== hl.find((x) => x.player === sur[w])) dropped.push({ note: n.note, why: n.player !== sur[w] ? 'a highlight of the loser: noise' : 'a highlight is told only when the match gives little else to tell' });
+    notes = notes.filter((n) => n.heading !== 'highlight' || !dropped.some((d) => d.note === n.note)); }
   const loserSetWon = notes.filter((n) => n.player === sur[l] && n.tone === 'good' && wonSet(n) === l);
   const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
     notes.filter((n) => n.player === sur[l] && !loserSetWon.includes(n)).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
@@ -419,7 +438,7 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
   return { seen, earlier: out, dropped };
 }
 
-export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, notes = null, earlierNotes = [], quotes = [], path = [], styles = null, physical = [], bestOf = 3, milestones = [] }) {
+export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, notes = null, earlierNotes = [], quotes = [], path = [], styles = null, physical = [], physicalMust = [], bestOf = 3, milestones = [] }) {
   const W = surnameOf(m[w]), L = surnameOf(m[l]), ms = m.matchStats || {}, lines = [];
   const add = (head, arr) => { const a = (arr || []).filter(Boolean); if (a.length) { lines.push(`## ${head}`); lines.push(...a); } };
   const sets = (m.finalScore.sets || []).map((s) => `${s[w]}–${s[l]}`), tbs = tiebreakScores(m.finalScore);
@@ -566,7 +585,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const hash = crypto.createHash('sha256').update(JSON.stringify([COMPOSE_VERSION, text, quotes.map((q) => q.text)])).digest('hex').slice(0, 16);
   // the next opponent the sheet names: the report must name him (founder 2026-11-26: it was sometimes dropped)
   const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')) };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -665,6 +684,8 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   // "the trophy" is the title said another way: a sheet that carries the title carries it (the report of the 2026 ATP Finals final was refused twice for this word)
   const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
+  // founder 2026-12-02: a body event seen in the match is key information and must be told
+  for (const w of sheet.physicalMust || []) if (!new RegExp(`\\b${w.slice(0, 5)}`, 'i').test(full)) fail.push(`the physical news is not told (${w})`);
   if (sheet.next && !sheet.isFinal && !norm(full).toLowerCase().includes(norm(sheet.next).toLowerCase())) fail.push(`the next opponent (${sheet.next}) is not named`);
   return { ok: fail.length === 0, failures: [...new Set(fail)] };
 }

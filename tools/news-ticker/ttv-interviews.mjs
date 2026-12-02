@@ -166,10 +166,11 @@ export async function summariseCommentary(transcript, players, apiKey = process.
 // The same transcript, kept as notes per player under fixed headings instead of three to six sentences: what the
 // commentators saw, in our own words, each with the moment it was said about (a set, a game score they called) and the
 // words it was heard in. A note is kept only when those words are in the transcript, so nothing is invented.
-export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions'];
+export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions', 'highlight'];
 export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
 // founder 2026-11-26, on "Alcaraz produced a delicate touch shot on a big point": "this is just noise"
 export const NOTE_ONE_POINT = /\b(?:a|an|one) (?:\w+ ){0,2}(?:shot|volley|lob|pass|passing shot|retrieval|get|winner|drop shot|return)\b/i;
+export const NOTE_KEY_MOMENT = /\b(break(?:ing)? point|to break|broke|the break|set point|match point|championship point|to serve out|tie-?break)\b/i;
 export const NOTE_BODY_EVENT = /\b(physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*|vomit\w*|threw up|throwing up|sick on court)/i;   // vomiting added 2026-12-02 (Navone d. Djokovic, US Open 2026)
 export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|injur\w*|freely|fresh|tired)/i;
 // a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
@@ -185,10 +186,11 @@ Rules:
 - What matters: how each player served and returned, which shot did the damage or broke down, how he moved, anything about his body (physio, strapping, cramping, a fall), nerves on the big points, what he changed tactically, the turning points, the court and the conditions.
 - Every note is about ONE player and starts with his surname; the heading is HIS shot or quality. A return that came back off a big serve is the returner's note under "return", not the server's. Break points saved belong under "nerves", not "serve". Use "both" only for the conditions.
 - Never a note that only tells a score or a result (who won a set, who won the match, a title): those are already known. A turning point says WHAT changed, not the score.
-- The body: only what happened and was said plainly, the physio or the doctor coming out, strapping or tape, a fall, cramp, treatment, and for whom. Never a judgement on how he looked or whether he is fit, and no medical timeout without the player's name.
+- The body: only what happened and was said plainly, the physio or the doctor coming out, strapping or tape, a fall, cramp, vomiting, treatment, a medical timeout, and for whom. Never leave one of these out: it is key information. Never a judgement on how he looked or whether he is fit, and no medical timeout without the player's name.
 - "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
 - The highlights run in the order of the match. When the commentators announce the end of a set (they give its score, or say he takes the set), everything said before that belongs to that set: give "set" on every note you can place this way. "games" only when they clearly call that game score near those words.
 - Never a note about one single shot or one point (a delicate touch, a great get, a fine volley): that is noise. A note describes how he played over a stretch of the match, or a moment that changed a set.
+- One exception, heading "highlight": a single point at a key moment (a break, a set point, a match point) when the transcript gives a concrete detail of it (the shot, its speed). Say the moment and the detail ("Alcaraz broke in the seventh game with a 95 mph forehand winner").
 - When a remark says only "he", it is a note only if the sentence before or after names the player. If you would have to guess between the two, leave it out: a remark given to the wrong player is worse than no remark.
 - Keep every remark on how a player played in a set he won: his serve, his forehand, his depth, his returns. Those explain the set.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
@@ -211,7 +213,10 @@ export function notesCheck(notes, transcript, players) {
     if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
     // a note that is ONLY a result is dropped; one that says how he played and ends "as he took the opening set" is kept
     if (/\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) || /^\S+(?: \S+)? (won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
-    if (NOTE_ONE_POINT.test(note)) why.push('one shot or one point: noise');
+    // founder 2026-12-02: a single point is noise, except a HIGHLIGHT: a point at a key moment (a break, a set point, a match
+    // point) told with a concrete detail (the shot, its speed). Whether it reaches the report is decided on the sheet.
+    if (NOTE_ONE_POINT.test(note) && head !== 'highlight') why.push('one shot or one point: noise');
+    if (head === 'highlight' && !NOTE_KEY_MOMENT.test(note)) why.push('a highlight is a point at a key moment (a break, a set point, a match point)');
     if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
     if (head !== 'body' && NOTE_BODY_ANY.test(note)) why.push('a judgement on his body under another heading');
     // an unclear "he" given to the wrong player: the words it rests on name only the OTHER player, and the note does not

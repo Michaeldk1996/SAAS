@@ -417,6 +417,8 @@ await ok('a note is kept only when its words were heard, names one of the two pl
   eq(why({ player: 'Tiafoe', heading: 'body', tone: 'bad', note: 'Tiafoe vomited more than once during the match.', heard: 'some strapping on that left thigh' }), 'KEPT', 'vomiting is a body event (US Open 2026)');
   eq(why({ heading: 'net', note: 'Alcaraz produced a delicate touch shot on a big point.' }), 'one shot or one point: noise');
   eq(why({ heading: 'serve', note: 'Alcaraz opened with a strong service game and kept that level.' }), 'KEPT', 'a service game is not one shot');
+  eq(why({ heading: 'highlight', note: 'Alcaraz broke with a forehand winner down the line.' }), 'KEPT', 'a highlight at a key moment');
+  eq(why({ heading: 'highlight', note: 'Alcaraz hit a lovely forehand winner down the line.' }), 'a highlight is a point at a key moment (a break, a set point, a match point)');
   // weak spots of the Paris round (2026-11-26): a body judgement under another heading; an unclear "he" given to the wrong player
   eq(why({ heading: 'movement', tone: 'bad', note: 'Alcaraz did not move with his usual spring.' }), 'a judgement on his body under another heading');
   eq(why({ heading: 'serve', tone: 'bad', note: 'Alcaraz looked tired on serve late in the set.' }), 'a judgement on his body under another heading');
@@ -461,6 +463,27 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   eq(s3.filter((x) => /\[why Tiafoe won the first set\]$/.test(x)).length, 3, 'every good note of the set he won');
   yes(s3.some((x) => /^Alcaraz · net · in the first set: .*\[a remark on the set Alcaraz lost, never "the reason" he lost it\]$/.test(x)));
   eq(s3.filter((x) => /^Tiafoe/.test(x)).length, 5, 'and at most two other notes about the loser');
+  // founder 2026-12-02: a highlight (one point at a key moment, with its detail) only for the winner, at most one, only when little else
+  const hlW = { player: 'Alcaraz', heading: 'highlight', tone: 'good', note: 'Alcaraz broke in the seventh game with a 95 mph forehand winner.' };
+  const hlL = { player: 'Tiafoe', heading: 'highlight', tone: 'good', note: 'Tiafoe saved a set point with an overhead winner.' };
+  const few = notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, hlL, notes[0]] });
+  yes(few.seen.some((x) => /highlight: Alcaraz broke/.test(x)), 'the winner highlight reaches a sheet with little else');
+  yes(!few.seen.some((x) => /overhead/.test(x)) && few.dropped.some((d) => /loser/.test(d.why)), 'the loser highlight is noise');
+  const many = [1, 2, 3, 4].map((i) => ({ player: 'Alcaraz', heading: 'tactics', tone: 'good', note: `Alcaraz kept the pressure on in stretch ${i}.` }));
+  yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, ...many] }).seen.some((x) => /highlight/.test(x)), 'no highlight when the match has more to tell');
+});
+
+await ok('physical (founder 2026-12-02): a body event seen in the match is told, with his own words, and the report must tell it', async () => {
+  const { physicalParagraph } = await import('./news-ticker/compose.mjs');
+  const m = { p1: 'M. Navone', p2: 'N. Djokovic', p1Key: 949, p2Key: 1905 };
+  const q = [{ playerId: '1905', topic: 'On his physical condition', text: 'Yeah, the back just gave up in the end and shoulder, and I could not close it out.' }];
+  const ph = physicalParagraph(m, [], { winner: 'p1', quotes: q, bodyNotes: [{ player: 'Djokovic', heading: 'body', note: 'Djokovic vomited more than once during the match.' }] });
+  yes(ph.facts.some((f) => /Seen in the match: Djokovic vomited/.test(f) && /his own words/.test(f)), ph.facts.join(' | '));
+  eq(ph.must, ['vomited']);
+  const sh = { ...SHEET, physicalMust: ['vomited'] };
+  yes(checkComposed(GOOD, sh, { surnames: SUR }).failures.some((f) => /physical news is not told/.test(f)), 'not told: refused');
+  yes(!checkComposed(GOOD.replace('All in all,', 'Physically, it is something to follow: Fritz vomited twice. All in all,'), sh, { surnames: SUR }).failures.some((f) => /physical news/.test(f)), 'told: passes');
+  eq(physicalParagraph(m, [], { bodyNotes: [] }).facts, [], 'nothing seen, nothing told');
 });
 
 console.log(`\n${pass} passed, ${failed} failed`);
