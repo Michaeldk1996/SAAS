@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { readOutlet, surnameOf, initialOf } from './outlet-reader.mjs';
 import { verbatimIn } from './news-core.mjs';
 import { activeTournaments, tourPlayers } from './collect-quotes.mjs';
+import { slamPass } from './atp-slam-pass.mjs';
+import { notesFromCommentary } from './ttv-interviews.mjs';
 
 export const ATP = { outlet: 'ATP Tour', country: 'INT', language: 'en', status: 'allowed', enabled: true, sectionUrl: 'https://www.atptour.com/en/news' };
 export const INBOX_DAYS = 14;
@@ -88,6 +90,13 @@ async function main() {
   // a Response-like fetch through the open page (same origin), so readOutlet runs unchanged
   const fetchFn = async (url) => {
     // the section is the page this window has open (its own request for it is challenged again; the rendered page is not)
+    // a Grand Slam's news list is filled in by the page's script: open it in the window and read it rendered (after the ATP pass)
+    if (/\/news-filter-results\//.test(url)) {
+      await send('Page.navigate', { url });
+      let t = ''; for (let i = 0; i < 60; i++) { await sleep(500); t = await ev('document.title').catch(() => ''); if (t && !/just a moment/i.test(t) && await ev(`document.querySelectorAll('a[href*="/en/news/"]').length`).catch(() => 0) >= 8) break; }
+      const body = /just a moment/i.test(t) ? '' : await ev('document.documentElement.outerHTML');
+      return { status: body ? 200 : 403, url, text: async () => body || '' };
+    }
     if (url === ATP.sectionUrl) { const body = await ev('document.documentElement.outerHTML'); return { status: body ? 200 : 0, url, text: async () => body || '' }; }
     const r = JSON.parse(await ev(`(async () => { try { const r = await fetch(${JSON.stringify(url)}, { cache: 'reload' }); return JSON.stringify({ status: r.status, url: r.url, body: await r.text() }); } catch (e) { return JSON.stringify({ status: 0, url: ${JSON.stringify(url)}, body: '' }); } })()`) || '{"status":0,"body":""}');
     return { status: r.status, url: r.url || url, text: async () => r.body };
@@ -95,11 +104,17 @@ async function main() {
   const cache = rd('news-quotes/atp-fetched.json') || {};
   const r = await readOutlet({ outlet: ATP, players, tournamentNames: active.map((t) => t.name), cache, nowIso, since: Date.parse(nowIso) - 21 * 86400000, fetchFn });
   for (const c of r.candidates) c.sourceName = 'ATP Tour';
+  // Grand Slams: ATP's match articles -> notes (commentary.json) + quotes; no article text kept (atp-slam-pass.mjs)
+  const commentary = rd('news-quotes/commentary.json') || { byMatch: {} };
+  const sp = await slamPass({ active, players, cache, commentary, fetchFn, notesFn: notesFromCommentary, nowIso });
+  for (const c of sp.quotes) r.candidates.push(c);
+  if (sp.stats.notes) { commentary.updatedAt = nowIso; wr('news-quotes/commentary.json', commentary); }
+  if (sp.stats.slams) console.log(`atp reader: Grand Slam pass: ${sp.stats.listed} match articles listed, ${sp.stats.read} read, ${sp.stats.matched} matched, ${sp.stats.notes} notes, ${sp.stats.unmatched} not matched, ${sp.stats.failed} failed${sp.stats.blocked ? ', blocked: ' + sp.stats.blocked : ''}`);
   const rows = inboxRows(r.candidates, nowIso), inbox = mergeInbox(rd('news-quotes/inbox-atp.json'), rows, nowIso), before = ((rd('news-quotes/inbox-atp.json') || {}).candidates || []).length;
   for (const [u, v] of Object.entries(cache)) if (Date.parse(nowIso) - Date.parse(v.at) > 45 * 86400000) delete cache[u];
   wr('news-quotes/atp-fetched.json', cache);
   if (inbox.candidates.length !== before) wr('news-quotes/inbox-atp.json', inbox);
-  log(r.stats.blocked ? 'blocked' : 'ok', { section: r.stats.section, links: r.stats.links, articlesRead: r.stats.fetched, quotes: r.candidates.length, newRows: inbox.candidates.length - before });
+  log(r.stats.blocked ? 'blocked' : 'ok', { ...(sp.stats.slams ? { slam: sp.stats } : {}), section: r.stats.section, links: r.stats.links, articlesRead: r.stats.fetched, quotes: r.candidates.length, newRows: inbox.candidates.length - before });
   console.log(`atp reader: section ${r.stats.section}, ${r.stats.links} links, ${r.stats.relevant} about our players, ${r.stats.fetched} read now (${r.stats.alreadyFetched} read before), ${r.candidates.length} quotes found, ${rows.length} word for word, inbox ${before} -> ${inbox.candidates.length}${r.stats.blocked ? ' — BLOCKED: ' + r.stats.blocked : ''}`);
   process.exit(0);
 }
