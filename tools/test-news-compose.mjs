@@ -473,6 +473,7 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   const few = notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, hlL, notes[0]] });
   yes(few.seen.some((x) => /highlight: Alcaraz broke/.test(x)), 'the winner highlight reaches a sheet with little else');
   eq(few.highlightMust, '95', 'its detail must be told');
+  eq(notesForSheet({ m, w: 'p1', l: 'p2', notes: [{ ...hlW, note: 'Alcaraz got his first break of the match with a forehand pass.' }, notes[0]] }).highlightMust, 'forehand pass', 'the shot itself, not a lone wing');
   yes(!few.seen.some((x) => /overhead/.test(x)) && few.dropped.some((d) => /loser/.test(d.why)), 'the loser highlight is noise');
   const many = [1, 2, 3, 4].map((i) => ({ player: 'Alcaraz', heading: 'tactics', tone: 'good', note: `Alcaraz kept the pressure on in stretch ${i}.` }));
   yes(notesForSheet({ m, w: 'p1', l: 'p2', notes: [hlW, ...many] }).seen.some((x) => /highlight: Alcaraz broke/.test(x)), 'how he broke is always told, even when the match has more to tell');
@@ -492,6 +493,7 @@ await ok('physical (founder 2026-12-02): a body event seen in the match is told,
   yes(checkComposed(GOOD, sh, { surnames: SUR }).failures.some((f) => /physical news is not told/.test(f)), 'not told: refused');
   yes(!checkComposed(GOOD.replace('All in all,', 'Physically, it is something to follow: Fritz vomited twice. All in all,'), sh, { surnames: SUR }).failures.some((f) => /physical news/.test(f)), 'told: passes');
   yes(checkComposed(GOOD, { ...SHEET, highlightMust: '95' }, { surnames: SUR }).failures.some((f) => /highlight on the sheet is not told/.test(f)), 'a highlight left out is refused');
+  refuses(GOOD.replace('All in all,', 'He finished with a dominance ratio of 1.63. All in all,'), /dominance ratio" in the text/);
   eq(physicalParagraph(m, [], { bodyNotes: [] }).facts, [], 'nothing seen, nothing told');
 });
 

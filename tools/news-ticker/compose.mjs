@@ -441,7 +441,9 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
   }
   // the highlight that reached the sheet must be told, with its detail (founder 2026-12-02): its number, else its shot
   const hl = ordered.find((n) => n.heading === 'highlight' && seen.some((x) => x.includes(n.note)));
-  const hlMust = hl ? ((String(hl.note).match(/\d+/) || [])[0] || (String(hl.note).match(/\b(forehand|backhand|serve|volley|smash|overhead|lob|drop shot|return|pass)\b/i) || [])[0] || null) : null;
+  // the detail that makes it a highlight: its number ("95"), else the shot itself ("forehand pass"), never a lone wing that the
+  // report may use for anything else (Alcaraz d. Faria passed the check on the word "forehand" in a quote, 2026-12-02)
+  const hlMust = hl ? ((String(hl.note).match(/\d+/) || [])[0] || (String(hl.note).match(/\b(?:forehand|backhand|two-handed backhand)\s+(?:pass(?:ing shot)?|winner|return winner|lob|drop shot|volley|down the line)\b/i) || [])[0] || (String(hl.note).match(/\b(passing shot|drop shot|lob|smash|overhead|volley|ace|return winner)\b/i) || [])[0] || null) : null;
   return { seen, earlier: out, dropped, highlightMust: hlMust };
 }
 
@@ -692,6 +694,8 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
   if (sheet.highlightMust && !new RegExp(`\\b${String(sheet.highlightMust).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(full)) fail.push(`the highlight on the sheet is not told with its detail (${sheet.highlightMust})`);
+  // the dominance ratio belongs on the rating line, never in the text (founder 2026-11-13; it slipped in twice, 2026-12-02)
+  if (/dominance ratio/i.test(body)) fail.push('"dominance ratio" in the text: it belongs on the rating line only');
   // founder 2026-12-02: a body event seen in the match is key information and must be told
   for (const w of sheet.physicalMust || []) if (!new RegExp(`\\b${w.slice(0, 5)}`, 'i').test(full)) fail.push(`the physical news is not told (${w})`);
   if (sheet.next && !sheet.isFinal && !norm(full).toLowerCase().includes(norm(sheet.next).toLowerCase())) fail.push(`the next opponent (${sheet.next}) is not named`);
