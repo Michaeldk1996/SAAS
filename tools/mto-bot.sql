@@ -10,7 +10,7 @@
 --   fixture of type 'Atp Singles'). Anything else is never posted and never archived.
 -- One post per MTO: the feed's event id is unique in mto.archive; a second row for the same match, player and score
 --   inside 15 min is a duplicate and is not posted; a later MTO in the same match is a new post.
--- The player is the feed's `player` (1 / 2) or nothing: a row without one is posted with no MEDICAL tag and stored with
+-- The player is the feed's `player` (1 / 2) or nothing: a row without one is posted as "Not stated" and stored with
 --   an empty player. Never guessed.
 -- Telegram: the MTO chat only (Vault `mto_telegram_chat_id`; the drop bot's token, its sendMessage call). No chat secret =
 --   'unsent: no vault secret' — never the drops chat. Failure alerts go to the pipeline chat only.
@@ -219,22 +219,6 @@ create or replace function mto.round_short(p text) returns text language sql imm
   select case lower(btrim(coalesce(p, ''))) when '1/16-finals' then 'R32' when '1/8-finals' then 'R16'
               when '1/4-finals' then 'Quarter-finals' when '1/2-finals' then 'Semi-finals' else nullif(btrim(p), '') end $$;
 
--- one player's score at the call: his games per set ("6 0"), and his points in the current game in brackets once a point
--- has been played in it ("6 0 (30)"); unreadable games -> —
-create or replace function mto.side_score(p_games jsonb, p_points jsonb, p_side integer) returns text language plpgsql immutable as $$
-declare g text; pt text;
-begin
-  if jsonb_typeof(p_games) = 'array' and jsonb_array_length(p_games) = 2 and jsonb_typeof(p_games->(p_side - 1)) = 'array'
-     and jsonb_array_length(p_games->(p_side - 1)) > 0 then
-    select string_agg(x, ' ' order by o) into g from jsonb_array_elements_text(p_games->(p_side - 1)) with ordinality t(x, o);
-  end if;
-  if jsonb_typeof(p_points) = 'array' and jsonb_array_length(p_points) = 2
-     and not (coalesce(p_points->>0, '0') = '0' and coalesce(p_points->>1, '0') = '0') then
-    pt := p_points->>(p_side - 1);
-  end if;
-  return coalesce(g, '—') || coalesce(' (' || pt || ')', '');
-end $$;
-
 -- the level badge: the site's tournament table first, else the feed's own tier, else none
 create or replace function mto.level(p_tournament text, p_tier text) returns text language sql stable as $$
   select coalesce(
@@ -341,24 +325,44 @@ begin
 end $$;
 
 -- ── the archive row and its message ──────────────────────────────────────────────────────────────────────────────
-create or replace function mto.render(a mto.archive) returns text language plpgsql stable as $$
-declare head text; tf text; l1 text; l2 text;
+-- surname = every word after the first name ("Pablo Carreno Busta" -> "Carreno Busta", "Alex de Minaur" -> "de Minaur");
+-- shortcut: a double first name keeps its second part ("Tomas Martin Etcheverry" -> "Martin Etcheverry")
+create or replace function mto.surname(p text) returns text language sql immutable as $$
+  select coalesce(nullif(substring(btrim(coalesce(p, '')) from '^\S+\s+(.+)$'), ''), nullif(btrim(p), '')) $$;
+
+-- the score from one side: games per set "7–6, 0–0", the current game's points in brackets once a point is played; none -> —
+create or replace function mto.score_from(p_games jsonb, p_points jsonb, p_side integer) returns text language plpgsql immutable as $$
+declare me integer := p_side - 1; op integer := 2 - p_side; g text; pt text;
 begin
-  -- The founder's layout (2026-11-12). Line 1 is what a phone notification shows. No source is named.
+  if jsonb_typeof(p_games) = 'array' and jsonb_array_length(p_games) = 2 and jsonb_typeof(p_games->0) = 'array'
+     and jsonb_typeof(p_games->1) = 'array' and jsonb_array_length(p_games->0) > 0
+     and jsonb_array_length(p_games->0) = jsonb_array_length(p_games->1) then
+    select string_agg((p_games->me->>(o - 1)::int) || '–' || (p_games->op->>(o - 1)::int), ', ' order by o)
+      into g from generate_series(1, jsonb_array_length(p_games->0)) o;
+  end if;
+  if g is not null and jsonb_typeof(p_points) = 'array' and jsonb_array_length(p_points) = 2
+     and not (coalesce(p_points->>0, '0') = '0' and coalesce(p_points->>1, '0') = '0') then
+    pt := (p_points->>me) || '–' || (p_points->>op);
+  end if;
+  return coalesce(g, '—') || coalesce(' (' || pt || ')', '');
+end $$;
+
+create or replace function mto.render(a mto.archive) returns text language plpgsql stable as $$
+declare tf text; side integer := coalesce(a.player_side, 1); me text; op text; srv text;
+begin
+  -- The founder's layout (2026-12-02). Line 1 is what a phone notification shows. No source is named.
+  -- The score reads from the player who called it (from the first-listed player when the source does not say who).
   select mto.flag_iso(l.country) into tf from mto.tournament_level l where l.name_key = lower(btrim(coalesce(a.tournament, '')));
-  head := btrim(coalesce(tf, '') || ' ' || mto.esc(concat_ws(' · ', a.level, a.tournament, case when a.qualifying then 'Qualifying' end, mto.round_short(a.round))));
-  l1 := btrim(mto.flag(a.p1_country) || ' ' || mto.esc(a.p1)) || '  ' || mto.side_score(a.games, a.points, 1)
-        || coalesce('  ' || nullif(concat_ws(' · ', case when a.server_side = 1 then '● serving' end, case when a.player_side = 1 then '🩺 <b>MEDICAL</b>' end), ''), '');
-  l2 := btrim(mto.flag(a.p2_country) || ' ' || mto.esc(a.p2)) || '  ' || mto.side_score(a.games, a.points, 2)
-        || coalesce('  ' || nullif(concat_ws(' · ', case when a.server_side = 2 then '● serving' end, case when a.player_side = 2 then '🩺 <b>MEDICAL</b>' end), ''), '');
+  me := case side when 1 then a.p1 else a.p2 end; op := case side when 1 then a.p2 else a.p1 end;
+  srv := case a.server_side when 1 then a.p1 when 2 then a.p2 end;
   return concat_ws(chr(10),
     '🚨 <b>' || concat_ws(' · ', 'LIVE', 'MTO', nullif(mto.esc(a.player), '')) || '</b>',
-    nullif(head, ''),
-    '',
-    l1, l2,
-    '',
-    case when a.player_side is null then 'Player not stated.' end,
-    '⏱ ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI:SS') || ' UTC', '—'));
+    '<b>Player</b>  ' || coalesce(nullif(btrim(mto.esc(a.player) || ' ' || mto.flag(case a.player_side when 1 then a.p1_country when 2 then a.p2_country end)), ''), 'Not stated'),
+    '<b>Match</b>  ' || coalesce(mto.esc(mto.surname(me)), '—') || ' v ' || coalesce(mto.esc(mto.surname(op)), '—'),
+    '<b>Event</b>  ' || coalesce(nullif(concat_ws(', ', nullif(btrim(concat_ws(' ', mto.esc(a.level), mto.esc(a.tournament), nullif(tf, ''))), ''),
+                                          nullif(concat_ws(' ', case when a.qualifying then 'Qualifying' end, mto.esc(mto.round_short(a.round))), '')), ''), '—'),
+    '<b>Score</b>  ' || mto.score_from(a.games, a.points, side) || coalesce(' · ' || mto.esc(mto.surname(srv)) || ' serving', ''),
+    '<b>Time</b>  ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI') || ' UTC', '—') || ' ⏱');
 end $$;
 
 -- file one stated medical_timeout_start (the match row is known and ATP singles). Returns the archive id, or NULL.

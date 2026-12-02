@@ -11,7 +11,7 @@ tools/drops-scope.sql, tools/mto-bot.sql twice (idempotent) and tools/mto-levels
 the first call asks for stated medical rows only; the real page is ingested once; ATP singles rows are archived with
 the right player, score, server, round, level and our match id; every other tour is dropped; one post per MTO (a
 re-read, and a second row for the same score, never post twice; a later MTO in the same match does); a row with no
-player is posted without the MEDICAL tag; an inferred row and a pause are never an MTO; the post goes to the MTO chat
+player is posted as not stated; an inferred row and a pause are never an MTO; the post goes to the MTO chat
 and never the drops chat; an old MTO is archived but not posted; the result and a retirement are filled after the
 match; the failure alert fires once while ATP singles is live and goes to the pipeline chat; the site export.
 No Postgres binaries on this machine -> SKIP out loud (never a pass); CI runners carry them."""
@@ -34,7 +34,8 @@ MUTANTS = [
     ('an old MTO is posted', 'if coalesce(a.called_at, a.seen_at) < v_at - cfg.post_max_age then', 'if false then'),
     ('the failure alert fires with no ATP match live', 'if p is not null and live and (', 'if p is not null and ('),
     ('a timed-out send is never tried again', "when (r.status_code is null or r.status_code = 429 or r.status_code >= 500) and a.send_tries < 10", "when false"),
-    ('the source is named in the post', "'⏱ ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI:SS') || ' UTC', '—'));", "'⏱ ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI:SS') || ' UTC', '—') || ' · Source: ' || a.source);"),
+    ('the source is named in the post', "'HH24:MI') || ' UTC', '—') || ' ⏱');", "'HH24:MI') || ' UTC', '—') || ' ⏱ · Source: ' || a.source);"),
+    ('the score reads from the first-listed player, not the caller', "mto.score_from(a.games, a.points, side)", "mto.score_from(a.games, a.points, 1)"),
     ('a stale MTO is still resent', "> now() - (select resend_max_age from mto_rec.config) then 'unsent'", "> now() - interval '100 years' then 'unsent'"),
     ('the weekly report counts a failed post as posted', "count(*) filter (where delivery like 'failed:%'),\n         count(*) filter (where delivery like 'not sent:%')", "0,\n         count(*) filter (where delivery like 'not sent:%')"),
     ('the weekly report goes to the MTO chat', "msg := mto.weekly_text();\n  rid := mto.send(msg, 'pipeline_telegram_chat_id');", "msg := mto.weekly_text();\n  rid := mto.send(msg, 'mto_telegram_chat_id');"),
@@ -192,17 +193,15 @@ try:
           and a['called_at'].startswith('2026-11-08T12:20:21') and a['source'] == 'Live Tennis API', a)
     check('Montes v Sonego: the end row closed it (147 s)', a['duration_seconds'] == 147 and (a['ended_at'] or '').startswith('2026-11-08T12:22:48'), a)
     msg = a['message'] or ''
-    check('post: line 1 = LIVE · MTO · who; line 2 = host flag, level, tournament, qualifying, round',
-          msg.startswith('🚨 <b>LIVE · MTO · Inaki Montes-De La Torre</b>\n🇸🇪 ATP 250 · Stockholm · Qualifying · Final\n\n'), msg)
-    check('post: MEDICAL tag on the player who called it, and only him, with his games per set',
-          '\n🇪🇸 Inaki Montes-De La Torre  5 0  🩺 <b>MEDICAL</b>\n' in msg and msg.count('🩺 <b>MEDICAL</b>') == 1, msg)
-    check('post: the server is marked, with his games', '\n🇮🇹 Lorenzo Sonego  7 0  ● serving\n' in msg and msg.count('● serving') == 1, msg)
-    check('post: the time of the call is its last line', msg.endswith('\n\n⏱ 12:20:21 UTC'), msg)
+    check('post: the founder layout (2026-12-02), every line',
+          msg == ('🚨 <b>LIVE · MTO · Inaki Montes-De La Torre</b>\n<b>Player</b>  Inaki Montes-De La Torre 🇪🇸\n'
+                  '<b>Match</b>  Montes-De La Torre v Sonego\n<b>Event</b>  ATP 250 Stockholm 🇸🇪, Qualifying Final\n'
+                  '<b>Score</b>  5–7, 0–0 · Sonego serving\n<b>Time</b>  12:20 UTC ⏱'), msg)
     check('post: no source is named', 'Source' not in msg and 'Live Tennis' not in msg, msg)
     check('round as the site prints it', one("select mto.round_short('1/8-finals') || '|' || mto.round_short('1/16-finals') || '|' || mto.round_short('Final') || '|' || mto.round_short('1/4-finals')") == 'R16|R32|Final|Quarter-finals')
-    check('score: a dash when not sent; game points only once a point is played; server and MEDICAL on one player',
-          one("select mto.side_score(null, null, 1) || '|' || mto.side_score('[[6],[5]]'::jsonb, '[\"0\",\"0\"]'::jsonb, 2) || '|' || mto.side_score('[[6,1],[5,2]]'::jsonb, '[\"30\",\"40\"]'::jsonb, 1)") == '—|5|6 1 (30)'
-          and '  6 6 0  ● serving · 🩺 <b>MEDICAL</b>' in (r4m := one("select mto.render(a) from mto.archive a where source_event_id = 1758566") and one("select mto.render(x) from (select (jsonb_populate_record(a, '{\"server_side\": 1, \"games\": [[6,6,0],[4,7,0]]}'::jsonb)).* from mto.archive a where source_event_id = 1758566) x")), r4m)
+    check('score: a dash when not sent; from the given side; game points only once a point is played',
+          one("select mto.score_from(null, null, 1) || '|' || mto.score_from('[[6],[5]]'::jsonb, '[\"0\",\"0\"]'::jsonb, 2) || '|' || mto.score_from('[[6,1],[5,2]]'::jsonb, '[\"30\",\"40\"]'::jsonb, 1)") == '—|5–6|6–5, 1–2 (30–40)')
+    check('surname = every word after the first name', one("select mto.surname('Pablo Carreno Busta') || '|' || mto.surname('Alex de Minaur') || '|' || mto.surname('Ruud')") == 'Carreno Busta|de Minaur|Ruud')
     check('no MTO chat in Vault: not sent, and never to the drops chat',
           a['delivery'] == 'unsent: no vault secret' and one("select count(*) from net.calls where method = 'POST'") == '0', a['delivery'])
 
@@ -211,6 +210,7 @@ try:
     check('Fearnley v Shevchenko: Fearnley called it, Shevchenko serving', b['player'] == 'Jacob Fearnley' and b['server'] == 'Alexander Shevchenko', b)
     check('Fearnley v Shevchenko: 6-2 2-3 in the feed order = 2-6 3-2 for Fearnley', b['games'] == [[6, 2], [2, 3]] and b['event_key'] == 12178224, b)
     check('Fearnley v Shevchenko: 182 s', b['duration_seconds'] == 182, b)
+    check('Fearnley v Shevchenko: the score reads from Fearnley, who is listed second', '\n<b>Score</b>  2–6, 3–2 · Shevchenko serving\n' in (b['message'] or ''), b['message'])
 
     # MTO 1 and 4, from their real per-match rows: Ruud v Alcaraz (Paris SF) and Etcheverry v Dahlin (main draw)
     drain(slate_of(216324, 9000001))
@@ -242,8 +242,7 @@ try:
     drain(page(dict(real, id=9100003, at='2026-11-08T12:58:00Z', player=None, player_id=None, score=dict(real['score'], games=[[5, 4], [7, 2]]))))
     np = json.loads(one("select row_to_json(a) from mto.archive a where source_event_id = 9100003"))
     check('no player in the source: stored empty', np['player'] is None and np['opponent'] is None and np['player_side'] is None, np)
-    check('…and posted with no MEDICAL tag on either player', '🩺' not in (np['message'] or '') and 'Player not stated.' in np['message']
-          and np['message'].startswith('🚨 <b>LIVE · MTO</b>\n'), np['message'])
+    check('…and posted with the player not stated', np['message'].startswith('🚨 <b>LIVE · MTO</b>\n<b>Player</b>  Not stated\n'), np['message'])
 
     # never inferred
     before = one("select count(*) from mto.archive")
