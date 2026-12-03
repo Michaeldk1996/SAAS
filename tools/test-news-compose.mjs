@@ -490,6 +490,15 @@ await ok('on the sheet: the moment only when our own records back it, a note our
   const mp = { player: 'Alcaraz', heading: 'highlight', tone: 'good', note: 'Alcaraz won match point by chasing down a drop volley.' };
   yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [mp, ...many] }).seen.some((x) => /highlight/.test(x)), 'a match-point highlight only when the match has little else');
   yes(notesForSheet({ m, w: 'p1', l: 'p2', notes: [mp, notes[0]] }).seen.some((x) => /highlight: Alcaraz won match point/.test(x)), 'and told when it does');
+  // founder 2026-12-04: rain / a closed roof / a stoppage always reaches the sheet and must be told
+  const rain = { player: 'both', heading: 'conditions', tone: 'neutral', note: 'Rain arrived just under an hour in and the roof was closed for the rest of the match.' };
+  const crowded = Array.from({ length: 12 }, (_, i) => ({ player: 'Alcaraz', heading: 'tactics', tone: 'good', note: `Alcaraz pressed in stretch ${i}.` }));
+  const rs = notesForSheet({ m, w: 'p1', l: 'p2', notes: [...crowded, rain] });
+  yes(rs.seen.some((x) => /roof was closed.*must be in the report/.test(x)) && rs.interruptionMust, 'reaches a full sheet, marked must-tell');
+  const crowd = { player: 'both', heading: 'conditions', tone: 'neutral', note: 'A lively crowd filled the stadium.' };
+  yes(!notesForSheet({ m, w: 'p1', l: 'p2', notes: [crowd, notes[0]] }).interruptionMust, 'other conditions stay optional');
+  yes(checkComposed(GOOD, { ...SHEET, interruptionMust: true }, { surnames: SUR }).failures.some((f) => /roof \/ stoppage on the sheet is not told/.test(f)), 'left out: refused');
+  yes(!checkComposed(GOOD.replace('All in all,', 'Rain closed the roof after the second set. All in all,'), { ...SHEET, interruptionMust: true }, { surnames: SUR }).failures.some((f) => /stoppage/.test(f)), 'told: passes');
 });
 
 await ok('physical (founder 2026-12-02): a body event seen in the match is told, with his own words, and the report must tell it', async () => {

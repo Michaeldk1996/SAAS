@@ -366,6 +366,9 @@ export const NOTE_RETURN_GOOD = 40, NOTE_RETURN_BAD = 30, NOTE_WING_MIN = 8, NOT
 export const NOTE_HIGHLIGHT_IF_AT_MOST = 3, NOTE_HIGHLIGHTS_MAX = 2;
 export const NOTE_BREAK_MOMENT = /\b(broke|break)\b/i;
 export const NOTES_ON_SHEET = 10, NOTES_LOSER_MAX = 2;
+// founder 2026-12-04 (Fable left out "rain closed the roof" on Shelton v Griekspoor): rain, a roof closed or play stopped is
+// key information, like a body event: the note always reaches the sheet and the report must tell it.
+export const NOTE_INTERRUPTION = /\b(rain\w*|roof|suspen\w*|delay\w*|interrupt\w*|stopped|halted)\b/i;
 export const EARLIER_MATCHES_MAX = 4, EARLIER_DAYS = 21, EARLIER_NOTES_PER_MATCH = 3;
 const numOf = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 export function noteVerdict(n, st, card) {
@@ -418,15 +421,17 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
     for (const n of hl) if (!keep.includes(n)) dropped.push({ note: n.note, why: n.player !== sur[w] ? 'a highlight of the loser: noise' : 'not a break, and the match gives more to tell' });
     notes = notes.filter((n) => n.heading !== 'highlight' || keep.includes(n)); }
   const loserSetWon = notes.filter((n) => n.player === sur[l] && n.tone === 'good' && wonSet(n) === l);
-  const ordered = notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
-    notes.filter((n) => n.player === sur[l] && !loserSetWon.includes(n)).slice(0, NOTES_LOSER_MAX)).slice(0, NOTES_ON_SHEET);
+  const stops = notes.filter((n) => n.heading === 'conditions' && NOTE_INTERRUPTION.test(n.note));
+  const ordered = stops.concat(notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
+    notes.filter((n) => n.player === sur[l] && !loserSetWon.includes(n)).slice(0, NOTES_LOSER_MAX)).filter((n) => !stops.includes(n))).slice(0, NOTES_ON_SHEET);
   for (const n of ordered) {
     const k = side(n.player), v = k ? noteVerdict(n, (m.matchStats || {})[k], card && card[k]) : 'not checked';
     if (v === 'contradicted') { dropped.push({ note: n.note, why: 'our numbers say the opposite' }); continue; }
     const when = noteMoment(n, m, shard), ws = wonSet(n);
     // a set the loser won: his good notes explain it; a lapse of the winner there is a remark, never the reason
     const tag = ws === l && k === l && n.tone === 'good' ? ` [why ${sur[l]} won the ${SET_WORD[n.set]} set]` : ws === l && k === w && n.tone === 'bad' ? ` [a remark on the set ${sur[w]} lost, never "the reason" he lost it]` : '';
-    seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}${tag}`);
+    const must = stops.includes(n) ? ' [key information: it must be in the report]' : '';
+    seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}${tag}${must}`);
   }
   const out = [];
   for (const e of earlier.slice(-EARLIER_MATCHES_MAX)) {
@@ -444,7 +449,7 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
   // the detail that makes it a highlight: its number ("95"), else the shot itself ("forehand pass"), never a lone wing that the
   // report may use for anything else (Alcaraz d. Faria passed the check on the word "forehand" in a quote, 2026-12-02)
   const hlMust = hl ? ((String(hl.note).match(/\d+/) || [])[0] || (String(hl.note).match(/\b(?:forehand|backhand|two-handed backhand)\s+(?:pass(?:ing shot)?|winner|return winner|lob|drop shot|volley|down the line)\b/i) || [])[0] || (String(hl.note).match(/\b(passing shot|drop shot|lob|smash|overhead|volley|ace|return winner)\b/i) || [])[0] || null) : null;
-  return { seen, earlier: out, dropped, highlightMust: hlMust };
+  return { seen, earlier: out, dropped, highlightMust: hlMust, interruptionMust: stops.some((n) => seen.some((x) => x.includes(n.note))) };
 }
 
 export function factSheet({ m, w, l, rep, shard = null, round = null, duration = null, card = null, commentary = null, notes = null, earlierNotes = [], quotes = [], path = [], styles = null, physical = [], physicalMust = [], bestOf = 3, milestones = [] }) {
@@ -594,7 +599,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const hash = crypto.createHash('sha256').update(JSON.stringify([COMPOSE_VERSION, text, quotes.map((q) => q.text)])).digest('hex').slice(0, 16);
   // the next opponent the sheet names: the report must name him (founder 2026-11-26: it was sometimes dropped)
   const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, interruptionMust: !!(nf && nf.interruptionMust), physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -694,6 +699,7 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
   if (sheet.highlightMust && !new RegExp(`\\b${String(sheet.highlightMust).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(full)) fail.push(`the highlight on the sheet is not told with its detail (${sheet.highlightMust})`);
+  if (sheet.interruptionMust && !NOTE_INTERRUPTION.test(full)) fail.push('the rain / roof / stoppage on the sheet is not told');
   // the dominance ratio belongs on the rating line, never in the text (founder 2026-11-13; it slipped in twice, 2026-12-02)
   if (/dominance ratio/i.test(body)) fail.push('"dominance ratio" in the text: it belongs on the rating line only');
   // founder 2026-12-02: a body event seen in the match is key information and must be told
