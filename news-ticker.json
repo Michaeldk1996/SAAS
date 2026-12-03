@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-02T20:34:38.924Z",
+ "generatedAt": "2026-12-02T23:55:53.887Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 252,
+   "items": 253,
    "byType": {
-    "quote": 203,
+    "quote": 204,
     "digest": 49
    },
-   "latestTimestamp": "2026-12-02T15:17:00.000Z",
-   "updatedAt": "2026-12-02T20:34:38.924Z"
+   "latestTimestamp": "2026-12-02T23:30:00.000Z",
+   "updatedAt": "2026-12-02T23:55:53.887Z"
   },
   {
    "key": "3120",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-db48b8590a83a3",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-02T23:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Playing more offensively was a conscious and clear decision by me and my team.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/alexander-zverev-named-sports-illustrated-germanys-sportsperson-of-the-year-after-career-turnaround",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his switch to a more aggressive style",
+   "settingTried": true,
+   "sourceHash": "6a9a7687034ca7f5",
+   "publishedAt": "2026-12-02T23:55:53.887Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-0b3c895f5f59ef",
    "type": "quote",
@@ -1446,38 +1478,6 @@
    "publishedAt": "2026-11-30T03:58:29.014Z",
    "revisedAt": "2026-11-30T15:31:02.850Z",
    "revision": 1,
-   "file": "news-ticker/3120-2026.json"
-  },
-  {
-   "id": "quote-080b0e999bad7c",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": "50323",
-   "player": "L. Musetti",
-   "opponent": "R. Jodar",
-   "tournament": "Davis Cup - World Group",
-   "tournamentKey": "3120",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-30T11:08:46.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Quotes",
-   "context": "after beating R. Jodar",
-   "eventKey": "12183407",
-   "won": true,
-   "text": "I think I was able to play my best tennis on a surface that doesn't usually suit me … Honestly, we played a great doubles match, one of my best doubles matches ever. I'm really happy about this win.",
-   "originalText": "Ich glaube, ich konnte auf einem Belag, der mir sonst nicht so liegt, mein bestes Tennis spielen … Ehrlich gesagt haben wir ein tolles Doppel gespielt, eines meiner besten Doppel überhaupt. Ich freue mich wirklich über diesen Sieg.",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "LAOLA1",
-   "sourceUrl": "https://www.laola1.at/de/red/sport-mix/tennis/davis-cup/lorenzo-musetti--der-italienische-tennis-held/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Italy's Davis Cup final win over Spain",
-   "settingTried": true,
-   "sourceHash": "0cc219a748c613e6",
-   "publishedAt": "2026-11-30T11:35:26.682Z",
    "file": "news-ticker/3120-2026.json"
   }
  ]
