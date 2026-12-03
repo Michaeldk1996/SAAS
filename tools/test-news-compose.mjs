@@ -513,6 +513,11 @@ await ok('physical (founder 2026-12-02): a body event seen in the match is told,
   yes(!checkComposed(GOOD.replace('All in all,', 'Physically, it is something to follow: Fritz vomited twice. All in all,'), sh, { surnames: SUR }).failures.some((f) => /physical news/.test(f)), 'told: passes');
   yes(checkComposed(GOOD, { ...SHEET, highlightMust: '95' }, { surnames: SUR }).failures.some((f) => /highlight on the sheet is not told/.test(f)), 'a highlight left out is refused');
   refuses(GOOD.replace('All in all,', 'He finished with a dominance ratio of 1.63. All in all,'), /dominance ratio" in the text/);
+  // 2026-12-03: "fast court" is the sheet's "plays fast" said another way; with no such line it stays refused
+  const fastSheet = { ...SHEET, lines: [...(SHEET.lines || []), 'The court in Brisbane plays fast (our court-speed reading).'], text: SHEET.text + '\nThe court in Brisbane plays fast (our court-speed reading).' };
+  const fastText = GOOD.replace('All in all,', 'It suited him on a fast court. All in all,');
+  yes(!checkComposed(fastText, fastSheet, { surnames: SUR }).failures.some((f) => /fast court/.test(f)), 'plays fast on the sheet: passes');
+  yes(checkComposed(fastText, SHEET, { surnames: SUR }).failures.some((f) => /fast court/.test(f)), 'nothing on the sheet: refused');
   eq(physicalParagraph(m, [], { bodyNotes: [] }).facts, [], 'nothing seen, nothing told');
 });
 
