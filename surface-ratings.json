@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:56:15.527Z",
+  "generatedAt": "2026-12-04T06:36:43.538Z",
   "source": "Self-derived — tour-level from Jeff Sackmann tennis_atp schema (Tennismylife/TML-Database) to 2026-01-17 and from api-tennis ATP singles box scores (event_type 265, main draw, Finished/Retired) after that date, one source per match, with a Challenger fallback sourced LIVE from api-tennis event_type_key=281 (Challenger Men Singles, dense 2024+, refreshed weekly) folded into serve, return AND under-pressure for players thin at tour level, Challenger success discounted x0.9 — no ATP/Infosys data",
   "scopes": {
     "career": "2010-2026 all qualifying matches",
@@ -85,7 +85,7 @@
               "rating": 222.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 79.4
+              "index": 79.5
             },
             "mental": {
               "pw": 2920,
@@ -481,7 +481,7 @@
               "rating": 225.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 84.2
+              "index": 84.3
             },
             "mental": {
               "pw": 5071,
@@ -1082,7 +1082,7 @@
               "rating": 279,
               "components": 4,
               "inclChallenger": false,
-              "index": 95.3
+              "index": 95.4
             },
             "mental": {
               "pw": 391,
@@ -1720,7 +1720,7 @@
               "rating": 238,
               "components": 4,
               "inclChallenger": false,
-              "index": 82.6
+              "index": 82.5
             },
             "mental": {
               "pw": 263,
@@ -2792,7 +2792,7 @@
               "rating": 232.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 75.8
+              "index": 75.7
             },
             "mental": {
               "pw": 205,
@@ -3326,7 +3326,7 @@
               "rating": 214.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 59.6
+              "index": 59.4
             },
             "mental": {
               "pw": 231,
@@ -4868,7 +4868,7 @@
               "rating": 207.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 65.3
+              "index": 65.2
             },
             "mental": {
               "pw": 269,
@@ -4933,7 +4933,7 @@
               "rating": 207.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 64.1
+              "index": 64
             },
             "mental": {
               "pw": 269,
@@ -5327,7 +5327,7 @@
               "rating": 212.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 67.6
+              "index": 67.7
             },
             "mental": {
               "pw": 465,
@@ -5467,7 +5467,7 @@
               "rating": 241,
               "components": 4,
               "inclChallenger": false,
-              "index": 81.9
+              "index": 81.8
             },
             "mental": {
               "pw": 293,
@@ -5863,7 +5863,7 @@
               "rating": 238.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 88.4
+              "index": 88.5
             },
             "mental": {
               "pw": 491,
@@ -6003,7 +6003,7 @@
               "rating": 229.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 69.9
+              "index": 69.8
             },
             "mental": {
               "pw": 149,
@@ -6538,7 +6538,7 @@
               "rating": 210.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 69.9
+              "index": 69.8
             },
             "mental": {
               "pw": 279,
@@ -7600,7 +7600,7 @@
               "bpConvPct": 40.3,
               "rating": 139.3,
               "inclChallenger": false,
-              "index": 81.7
+              "index": 82.1
             },
             "underPressure": {
               "bpSavedPct": 61.6,
@@ -7610,7 +7610,7 @@
               "rating": 226.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 73.5
+              "index": 73.4
             },
             "mental": {
               "pw": 236,
@@ -8146,7 +8146,7 @@
               "rating": 250.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 89.5
+              "index": 89.4
             },
             "mental": {
               "pw": 193,
@@ -8682,7 +8682,7 @@
               "rating": 253.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 83.5
+              "index": 83.4
             },
             "mental": {
               "pw": 127,
@@ -9208,7 +9208,7 @@
               "bpConvPct": 36.2,
               "rating": 122.5,
               "inclChallenger": false,
-              "index": 35.2
+              "index": 34.8
             },
             "underPressure": {
               "bpSavedPct": 68.9,
@@ -9218,7 +9218,7 @@
               "rating": 207.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 64.1
+              "index": 64
             },
             "mental": {
               "pw": 139,
@@ -10289,7 +10289,7 @@
               "rating": 214.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 62.9
+              "index": 62.7
             },
             "mental": {
               "pw": 171,
@@ -10760,7 +10760,7 @@
               "rating": 187.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 41.9
+              "index": 42
             },
             "mental": {
               "pw": 386,
@@ -10825,7 +10825,7 @@
               "rating": 199.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 57.2
+              "index": 57
             },
             "mental": {
               "pw": 196,
@@ -12827,7 +12827,7 @@
               "rating": 200.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 66.9
+              "index": 66.8
             },
             "mental": {
               "pw": 340,
@@ -12967,7 +12967,7 @@
               "rating": 235.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 79.2
+              "index": 79.1
             },
             "mental": {
               "pw": 158,
@@ -13503,7 +13503,7 @@
               "rating": 224,
               "components": 4,
               "inclChallenger": false,
-              "index": 71.4
+              "index": 71.3
             },
             "mental": {
               "pw": 178,
@@ -13910,7 +13910,7 @@
               "rating": 205.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 57.2
+              "index": 57.3
             },
             "mental": {
               "pw": 1223,
@@ -13975,7 +13975,7 @@
               "rating": 228.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 76.1
+              "index": 76
             },
             "mental": {
               "pw": 232,
@@ -15002,7 +15002,7 @@
               "bpConvPct": 33.1,
               "rating": 119.7,
               "inclChallenger": false,
-              "index": 26
+              "index": 25.6
             },
             "underPressure": {
               "bpSavedPct": 67.1,
@@ -15482,7 +15482,7 @@
               "rating": 207.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.2
+              "index": 63.3
             },
             "mental": {
               "pw": 1649,
@@ -15537,7 +15537,7 @@
               "bpConvPct": 37,
               "rating": 122,
               "inclChallenger": false,
-              "index": 32.6
+              "index": 32.2
             },
             "underPressure": {
               "bpSavedPct": 74.2,
@@ -15547,7 +15547,7 @@
               "rating": 207.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.7
+              "index": 63.6
             },
             "mental": {
               "pw": 179,
@@ -16083,7 +16083,7 @@
               "rating": 182.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 50.5
+              "index": 50.4
             },
             "mental": {
               "pw": 127,
@@ -16618,7 +16618,7 @@
               "rating": 194.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 51.8
+              "index": 51.9
             },
             "mental": {
               "pw": 104,
@@ -17152,7 +17152,7 @@
               "rating": 171.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 43.6
+              "index": 43.5
             },
             "mental": {
               "pw": 101,
@@ -17686,7 +17686,7 @@
               "rating": 181.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.7
+              "index": 42.5
             },
             "mental": {
               "pw": 107,
@@ -18203,7 +18203,7 @@
               "rating": 212.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 66
+              "index": 65.9
             },
             "mental": {
               "pw": 244,
@@ -18728,7 +18728,7 @@
               "bpConvPct": 32.4,
               "rating": 122.2,
               "inclChallenger": false,
-              "index": 33.7
+              "index": 33.3
             },
             "underPressure": {
               "bpSavedPct": 60.2,
@@ -18738,7 +18738,7 @@
               "rating": 187,
               "components": 4,
               "inclChallenger": false,
-              "index": 44.4
+              "index": 44.3
             },
             "mental": {
               "pw": 151,
@@ -19263,7 +19263,7 @@
               "bpConvPct": 34.2,
               "rating": 122.4,
               "inclChallenger": false,
-              "index": 34.4
+              "index": 34.1
             },
             "underPressure": {
               "bpSavedPct": 53.6,
@@ -19742,7 +19742,7 @@
               "rating": 194.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 52.8
+              "index": 52.9
             },
             "mental": {
               "pw": 1337,
@@ -19807,7 +19807,7 @@
               "rating": 179.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 55.4
+              "index": 55.3
             },
             "mental": {
               "pw": 190,
@@ -20278,7 +20278,7 @@
               "rating": 191.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 43.4
+              "index": 43.5
             },
             "mental": {
               "pw": 1765,
@@ -20814,7 +20814,7 @@
               "rating": 211.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 69.1
+              "index": 69.2
             },
             "mental": {
               "pw": 1204,
@@ -20879,7 +20879,7 @@
               "rating": 217.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 72.8
+              "index": 72.7
             },
             "mental": {
               "pw": 230,
@@ -21275,7 +21275,7 @@
               "rating": 209.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 70.6
+              "index": 70.7
             },
             "mental": {
               "pw": 341,
@@ -21415,7 +21415,7 @@
               "rating": 189.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 60.7
+              "index": 60.6
             },
             "mental": {
               "pw": 173,
@@ -21811,7 +21811,7 @@
               "rating": 173.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 50.6
+              "index": 50.5
             },
             "mental": {
               "pw": 299,
@@ -21886,7 +21886,7 @@
               "rating": 203.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 60.1
+              "index": 60.2
             },
             "mental": {
               "pw": 1084,
@@ -21941,7 +21941,7 @@
               "bpConvPct": 28.4,
               "rating": 112,
               "inclChallenger": false,
-              "index": 12.5
+              "index": 12.1
             },
             "underPressure": {
               "bpSavedPct": 67.8,
@@ -22486,7 +22486,7 @@
               "rating": 172.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 59
+              "index": 58.9
             },
             "mental": {
               "pw": 104,
@@ -22955,7 +22955,7 @@
               "rating": 187.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 40.1
+              "index": 40.2
             },
             "mental": {
               "pw": 604,
@@ -23010,7 +23010,7 @@
               "bpConvPct": 31.8,
               "rating": 121.8,
               "inclChallenger": false,
-              "index": 31.5
+              "index": 31.1
             },
             "underPressure": {
               "bpSavedPct": 61.6,
@@ -23556,7 +23556,7 @@
               "rating": 205.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 67.1
+              "index": 67
             },
             "mental": {
               "pw": 175,
@@ -24487,7 +24487,7 @@
               "rating": 225.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 82.3
+              "index": 82.4
             },
             "mental": {
               "pw": 220,
@@ -24562,7 +24562,7 @@
               "rating": 207.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 53.8
+              "index": 53.9
             },
             "mental": {
               "pw": 143,
@@ -24617,7 +24617,7 @@
               "bpConvPct": 30.6,
               "rating": 113.4,
               "inclChallenger": false,
-              "index": 14.7
+              "index": 14.3
             },
             "underPressure": {
               "bpSavedPct": 62.8,
@@ -25096,7 +25096,7 @@
               "rating": 223.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 79.8
+              "index": 79.9
             },
             "mental": {
               "pw": 180,
@@ -25613,7 +25613,7 @@
               "rating": 170.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 27.1
+              "index": 27
             },
             "mental": {
               "pw": 353,
@@ -25668,7 +25668,7 @@
               "bpConvPct": 30.3,
               "rating": 117.8,
               "inclChallenger": false,
-              "index": 22
+              "index": 21.6
             },
             "underPressure": {
               "bpSavedPct": 64.5,
@@ -25678,7 +25678,7 @@
               "rating": 192.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 51.8
+              "index": 51.7
             },
             "mental": {
               "pw": 147,
@@ -26607,7 +26607,7 @@
               "rating": 200.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 64
+              "index": 64.1
             },
             "mental": {
               "pw": 183,
@@ -27141,7 +27141,7 @@
               "rating": 228.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 76.4
+              "index": 76.5
             },
             "mental": {
               "pw": 256,
@@ -27216,7 +27216,7 @@
               "rating": 204.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 66.3
+              "index": 66.4
             },
             "mental": {
               "pw": 2041,
@@ -27271,7 +27271,7 @@
               "bpConvPct": 40.6,
               "rating": 139,
               "inclChallenger": false,
-              "index": 81
+              "index": 81.3
             },
             "underPressure": {
               "bpSavedPct": 61.6,
@@ -27281,7 +27281,7 @@
               "rating": 194.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 59.5
+              "index": 59.4
             },
             "mental": {
               "pw": 211,
@@ -28145,7 +28145,7 @@
               "rating": 198.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 55.8
+              "index": 55.9
             },
             "mental": {
               "pw": 1983,
@@ -28210,7 +28210,7 @@
               "rating": 224.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 80.5
+              "index": 80.7
             },
             "mental": {
               "pw": 342,
@@ -28350,7 +28350,7 @@
               "rating": 195.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 55.6
+              "index": 55.4
             },
             "mental": {
               "pw": 114,
@@ -28874,7 +28874,7 @@
               "bpConvPct": 30.5,
               "rating": 119.3,
               "inclChallenger": false,
-              "index": 24.5
+              "index": 24.2
             },
             "underPressure": {
               "bpSavedPct": 65.4,
@@ -29354,7 +29354,7 @@
               "rating": 189.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 34.2
+              "index": 34.3
             },
             "mental": {
               "pw": 149,
@@ -29409,7 +29409,7 @@
               "bpConvPct": 33.7,
               "rating": 120.5,
               "inclChallenger": false,
-              "index": 28.2
+              "index": 27.8
             },
             "underPressure": {
               "bpSavedPct": 56.5,
@@ -29419,7 +29419,7 @@
               "rating": 213.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 55
+              "index": 54.9
             },
             "mental": {
               "pw": 105,
@@ -29943,7 +29943,7 @@
               "bpConvPct": 37.4,
               "rating": 119.6,
               "inclChallenger": false,
-              "index": 25.3
+              "index": 24.9
             },
             "underPressure": {
               "bpSavedPct": 65.2,
@@ -30489,7 +30489,7 @@
               "rating": 199.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 62.8
+              "index": 62.7
             },
             "mental": {
               "pw": 164,
@@ -30928,7 +30928,7 @@
               "rating": 194.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 52.8
+              "index": 52.9
             },
             "mental": {
               "pw": 3270,
@@ -30993,7 +30993,7 @@
               "rating": 201.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 54.3
+              "index": 54.1
             },
             "mental": {
               "pw": 173,
@@ -31323,7 +31323,7 @@
               "rating": 196.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 53.3
+              "index": 53.4
             },
             "mental": {
               "pw": 4800,
@@ -31527,7 +31527,7 @@
               "rating": 163.7,
               "components": 3,
               "inclChallenger": false,
-              "index": 40.5
+              "index": 40.4
             },
             "mental": {
               "pw": 99,
@@ -33068,7 +33068,7 @@
               "rating": 193.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 56.5
+              "index": 56.6
             },
             "mental": {
               "pw": 1599,
@@ -33133,7 +33133,7 @@
               "rating": 182.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 53
+              "index": 52.9
             },
             "mental": {
               "pw": 183,
@@ -33659,7 +33659,7 @@
               "bpConvPct": 43.1,
               "rating": 139.2,
               "inclChallenger": false,
-              "index": 81.3
+              "index": 81.7
             },
             "underPressure": {
               "bpSavedPct": 57.8,
@@ -33669,7 +33669,7 @@
               "rating": 224.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 71.3
+              "index": 71.2
             },
             "mental": {
               "pw": 180,
@@ -34195,7 +34195,7 @@
               "bpConvPct": 37.1,
               "rating": 119.7,
               "inclChallenger": false,
-              "index": 26
+              "index": 25.6
             },
             "underPressure": {
               "bpSavedPct": 58.8,
@@ -34205,7 +34205,7 @@
               "rating": 166.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 36.5
+              "index": 36.4
             },
             "mental": {
               "pw": 96,
@@ -34729,7 +34729,7 @@
               "bpConvPct": 33.8,
               "rating": 118.5,
               "inclChallenger": false,
-              "index": 23.8
+              "index": 23.4
             },
             "underPressure": {
               "bpSavedPct": 54.3,
@@ -35265,7 +35265,7 @@
               "bpConvPct": 38.8,
               "rating": 121.8,
               "inclChallenger": false,
-              "index": 31.5
+              "index": 31.1
             },
             "underPressure": {
               "bpSavedPct": 59.1,
@@ -35275,7 +35275,7 @@
               "rating": 206.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 58
+              "index": 57.9
             },
             "mental": {
               "pw": 98,
@@ -36281,7 +36281,7 @@
               "rating": 185.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 31.8
+              "index": 31.7
             },
             "mental": {
               "pw": 131,
@@ -36346,7 +36346,7 @@
               "rating": 162.5,
               "components": 3,
               "inclChallenger": true,
-              "index": 27
+              "index": 26.8
             },
             "mental": {
               "pw": 18,
@@ -36849,7 +36849,7 @@
               "rating": 174.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 50.3
+              "index": 50.2
             },
             "mental": {
               "pw": 148,
@@ -37244,7 +37244,7 @@
               "rating": 182.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 49.3
+              "index": 49.2
             },
             "mental": {
               "pw": 233,
@@ -37384,7 +37384,7 @@
               "rating": 169.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 40.1
+              "index": 40
             },
             "mental": {
               "pw": 102,
@@ -37780,7 +37780,7 @@
               "rating": 171.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 41.1
+              "index": 41
             },
             "mental": {
               "pw": 220,
@@ -37855,7 +37855,7 @@
               "rating": 179.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 33.2
+              "index": 33.3
             },
             "mental": {
               "pw": 629,
@@ -37910,7 +37910,7 @@
               "bpConvPct": 35.2,
               "rating": 117.6,
               "inclChallenger": false,
-              "index": 21.2
+              "index": 20.9
             },
             "underPressure": {
               "bpSavedPct": 61.2,
@@ -38456,7 +38456,7 @@
               "rating": 203.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 60.8
+              "index": 60.7
             },
             "mental": {
               "pw": 33,
@@ -38850,7 +38850,7 @@
               "rating": 186.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 55.3
+              "index": 55.4
             },
             "mental": {
               "pw": 136,
@@ -39461,7 +39461,7 @@
               "rating": 194,
               "components": 4,
               "inclChallenger": false,
-              "index": 57.9
+              "index": 58
             },
             "mental": {
               "pw": 277,
@@ -39996,7 +39996,7 @@
               "rating": 199.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.3
+              "index": 63.4
             },
             "mental": {
               "pw": 2060,
@@ -40061,7 +40061,7 @@
               "rating": 180,
               "components": 4,
               "inclChallenger": false,
-              "index": 43
+              "index": 42.8
             },
             "mental": {
               "pw": 117,
@@ -40391,7 +40391,7 @@
               "rating": 199,
               "components": 4,
               "inclChallenger": false,
-              "index": 61.1
+              "index": 61.2
             },
             "mental": {
               "pw": 3853,
@@ -40596,7 +40596,7 @@
               "rating": 127.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 26.3
+              "index": 26.2
             },
             "mental": {
               "pw": 81,
@@ -41066,7 +41066,7 @@
               "rating": 204.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 59.6
+              "index": 59.7
             },
             "mental": {
               "pw": 284,
@@ -41121,7 +41121,7 @@
               "bpConvPct": 27.1,
               "rating": 102.8,
               "inclChallenger": false,
-              "index": 4.8
+              "index": 4.4
             },
             "underPressure": {
               "bpSavedPct": 65,
@@ -41656,7 +41656,7 @@
               "bpConvPct": 29.4,
               "rating": 105.9,
               "inclChallenger": true,
-              "index": 5.9
+              "index": 5.5
             },
             "underPressure": {
               "bpSavedPct": 38.1,
@@ -42059,7 +42059,7 @@
               "rating": 140.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 26.7
+              "index": 26.6
             },
             "mental": {
               "pw": 154,
@@ -42134,7 +42134,7 @@
               "rating": 196,
               "components": 4,
               "inclChallenger": true,
-              "index": 42.2
+              "index": 42.3
             },
             "mental": {
               "pw": 81,
@@ -42189,7 +42189,7 @@
               "bpConvPct": 28.8,
               "rating": 114.7,
               "inclChallenger": false,
-              "index": 16.8
+              "index": 16.5
             },
             "underPressure": {
               "bpSavedPct": 63.2,
@@ -42724,7 +42724,7 @@
               "bpConvPct": 32.4,
               "rating": 121.2,
               "inclChallenger": false,
-              "index": 30.4
+              "index": 30
             },
             "underPressure": {
               "bpSavedPct": 64.1,
@@ -43269,7 +43269,7 @@
               "rating": 188.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 51.8
+              "index": 51.7
             },
             "mental": {
               "pw": 58,
@@ -43794,7 +43794,7 @@
               "bpConvPct": 32.9,
               "rating": 119.8,
               "inclChallenger": false,
-              "index": 26.7
+              "index": 26.4
             },
             "underPressure": {
               "bpSavedPct": 65.4,
@@ -43804,7 +43804,7 @@
               "rating": 187.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 50.7
+              "index": 50.6
             },
             "mental": {
               "pw": 167,
@@ -44274,7 +44274,7 @@
               "rating": 182.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 39.1
+              "index": 39.2
             },
             "mental": {
               "pw": 480,
@@ -44329,7 +44329,7 @@
               "bpConvPct": 27.4,
               "rating": 96.1,
               "inclChallenger": false,
-              "index": 2.9
+              "index": 2.6
             },
             "underPressure": {
               "bpSavedPct": 64,
@@ -44863,7 +44863,7 @@
               "bpConvPct": 36.1,
               "rating": 122.7,
               "inclChallenger": false,
-              "index": 35.9
+              "index": 35.5
             },
             "underPressure": {
               "bpSavedPct": 63.4,
@@ -45386,7 +45386,7 @@
               "bpConvPct": 32.5,
               "rating": 118,
               "inclChallenger": false,
-              "index": 22.7
+              "index": 22.3
             },
             "underPressure": {
               "bpSavedPct": 67.1,
@@ -45867,7 +45867,7 @@
               "rating": 174.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 35.3
+              "index": 35.4
             },
             "mental": {
               "pw": 190,
@@ -45922,7 +45922,7 @@
               "bpConvPct": 19.7,
               "rating": 91.5,
               "inclChallenger": true,
-              "index": 1.8
+              "index": 1.5
             },
             "underPressure": {
               "bpSavedPct": 58.6,
@@ -46369,7 +46369,7 @@
               "rating": 173.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.1
+              "index": 42.2
             },
             "mental": {
               "pw": 143,
@@ -46968,7 +46968,7 @@
               "rating": 226.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 73.2
+              "index": 73
             },
             "mental": {
               "pw": 28,
@@ -47502,7 +47502,7 @@
               "rating": 169.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 38.4
+              "index": 38.3
             },
             "mental": {
               "pw": 97,
@@ -47898,7 +47898,7 @@
               "rating": 152.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 27.2
+              "index": 27.1
             },
             "mental": {
               "pw": 130,
@@ -48433,7 +48433,7 @@
               "rating": 225.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 70.9
+              "index": 70.8
             },
             "mental": {
               "pw": 218,
@@ -48508,7 +48508,7 @@
               "rating": 182.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.5
+              "index": 28.6
             },
             "mental": {
               "pw": 103,
@@ -48563,7 +48563,7 @@
               "bpConvPct": 37,
               "rating": 122.6,
               "inclChallenger": false,
-              "index": 35.5
+              "index": 35.2
             },
             "underPressure": {
               "bpSavedPct": 58,
@@ -48902,7 +48902,7 @@
               "rating": 195.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 53.5
+              "index": 53.6
             },
             "mental": {
               "pw": 495,
@@ -49107,7 +49107,7 @@
               "rating": 204.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 43
+              "index": 42.9
             },
             "mental": {
               "pw": 90,
@@ -49502,7 +49502,7 @@
               "rating": 197.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 41.5
+              "index": 41.4
             },
             "mental": {
               "pw": 129,
@@ -49642,7 +49642,7 @@
               "rating": 195.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 57.8
+              "index": 57.7
             },
             "mental": {
               "pw": 57,
@@ -49997,7 +49997,7 @@
               "rating": 195.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 58.5
+              "index": 58.4
             },
             "mental": {
               "pw": 57,
@@ -50072,7 +50072,7 @@
               "rating": 203.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 62.3
+              "index": 62.4
             },
             "mental": {
               "pw": 720,
@@ -50137,7 +50137,7 @@
               "rating": 145.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 26.1
+              "index": 25.9
             },
             "mental": {
               "pw": 135,
@@ -50532,7 +50532,7 @@
               "rating": 163.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 31.5
+              "index": 31.4
             },
             "mental": {
               "pw": 219,
@@ -50607,7 +50607,7 @@
               "rating": 184.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 40.8
+              "index": 40.9
             },
             "mental": {
               "pw": 1249,
@@ -50672,7 +50672,7 @@
               "rating": 152.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 46.4
+              "index": 46.3
             },
             "mental": {
               "pw": 175,
@@ -51068,7 +51068,7 @@
               "rating": 155.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 44.9
+              "index": 44.8
             },
             "mental": {
               "pw": 242,
@@ -51143,7 +51143,7 @@
               "rating": 177.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 36.7
+              "index": 36.8
             },
             "mental": {
               "pw": 153,
@@ -51208,7 +51208,7 @@
               "rating": 204,
               "components": 4,
               "inclChallenger": true,
-              "index": 56.8
+              "index": 56.7
             },
             "mental": {
               "pw": 19,
@@ -51665,7 +51665,7 @@
               "bpConvPct": 31.9,
               "rating": 131.1,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 44
             },
             "underPressure": {
               "bpSavedPct": 52.5,
@@ -51720,7 +51720,7 @@
               "svMatches": 9,
               "rating": 223.9,
               "inclChallenger": true,
-              "index": 4.4
+              "index": 4
             },
             "return": {
               "ret1stWonPct": 18.3,
@@ -51730,7 +51730,7 @@
               "bpConvPct": 31.2,
               "rating": 114.4,
               "inclChallenger": true,
-              "index": 15.8
+              "index": 15.4
             },
             "underPressure": {
               "bpSavedPct": 61.7,
@@ -52203,7 +52203,7 @@
               "rating": 142.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 39
+              "index": 38.9
             },
             "mental": {
               "pw": 123,
@@ -52737,7 +52737,7 @@
               "rating": 171,
               "components": 4,
               "inclChallenger": false,
-              "index": 51.4
+              "index": 51.3
             },
             "mental": {
               "pw": 121,
@@ -53130,7 +53130,7 @@
               "rating": 172.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 48.7
+              "index": 48.8
             },
             "mental": {
               "pw": 155,
@@ -53270,7 +53270,7 @@
               "rating": 191,
               "components": 4,
               "inclChallenger": false,
-              "index": 52
+              "index": 51.8
             },
             "mental": {
               "pw": 77,
@@ -53665,7 +53665,7 @@
               "rating": 180.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 35.7
+              "index": 35.6
             },
             "mental": {
               "pw": 120,
@@ -53740,7 +53740,7 @@
               "rating": 209,
               "components": 4,
               "inclChallenger": false,
-              "index": 60.9
+              "index": 61
             },
             "mental": {
               "pw": 527,
@@ -53795,7 +53795,7 @@
               "bpConvPct": 37,
               "rating": 122.1,
               "inclChallenger": false,
-              "index": 33.3
+              "index": 33
             },
             "underPressure": {
               "bpSavedPct": 55.8,
@@ -53805,7 +53805,7 @@
               "rating": 196.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 48.9
+              "index": 48.8
             },
             "mental": {
               "pw": 87,
@@ -54338,7 +54338,7 @@
               "rating": 203.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 62
+              "index": 61.9
             },
             "mental": {
               "pw": 187,
@@ -54832,7 +54832,7 @@
               "bpConvPct": 33.7,
               "rating": 118.5,
               "inclChallenger": false,
-              "index": 23.8
+              "index": 23.4
             },
             "underPressure": {
               "bpSavedPct": 52.7,
@@ -55377,7 +55377,7 @@
               "rating": 210.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 65.3
+              "index": 65.2
             },
             "mental": {
               "pw": 28,
@@ -55827,7 +55827,7 @@
               "rating": 194,
               "components": 4,
               "inclChallenger": false,
-              "index": 53.3
+              "index": 53.4
             },
             "mental": {
               "pw": 158,
@@ -56287,7 +56287,7 @@
               "rating": 184.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 43
+              "index": 42.9
             },
             "mental": {
               "pw": 184,
@@ -56362,7 +56362,7 @@
               "rating": 216.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 73.5
+              "index": 73.6
             },
             "mental": {
               "pw": 371,
@@ -56950,7 +56950,7 @@
               "bpConvPct": 23.8,
               "rating": 101.8,
               "inclChallenger": false,
-              "index": 4.4
+              "index": 4
             },
             "underPressure": {
               "bpSavedPct": 58.8,
@@ -57493,7 +57493,7 @@
               "rating": 170,
               "components": 4,
               "inclChallenger": false,
-              "index": 38.4
+              "index": 38.3
             },
             "mental": {
               "pw": 50,
@@ -57931,7 +57931,7 @@
               "rating": 210.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 71.1
+              "index": 71.2
             },
             "mental": {
               "pw": 947,
@@ -58391,7 +58391,7 @@
               "rating": 170.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 44.3
+              "index": 44.2
             },
             "mental": {
               "pw": 213,
@@ -58466,7 +58466,7 @@
               "rating": 187.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 45.7
+              "index": 45.8
             },
             "mental": {
               "pw": 1173,
@@ -58531,7 +58531,7 @@
               "rating": 200.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 58.5
+              "index": 58.4
             },
             "mental": {
               "pw": 94,
@@ -59002,7 +59002,7 @@
               "rating": 206.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 62.1
+              "index": 62.2
             },
             "mental": {
               "pw": 572,
@@ -59057,7 +59057,7 @@
               "bpConvPct": 34.3,
               "rating": 118.1,
               "inclChallenger": false,
-              "index": 23.1
+              "index": 22.7
             },
             "underPressure": {
               "bpSavedPct": 62.1,
@@ -59602,7 +59602,7 @@
               "rating": 241.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 77.9
+              "index": 77.8
             },
             "mental": {
               "pw": 148,
@@ -59976,7 +59976,7 @@
               "svMatches": 18,
               "rating": 230.4,
               "inclChallenger": false,
-              "index": 7.4
+              "index": 7.1
             },
             "return": {
               "ret1stWonPct": 32.4,
@@ -59996,7 +59996,7 @@
               "rating": 223.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 73.2
+              "index": 73.3
             },
             "mental": {
               "pw": 188,
@@ -60126,7 +60126,7 @@
               "bpConvPct": 32.1,
               "rating": 108.7,
               "inclChallenger": true,
-              "index": 7.7
+              "index": 7.3
             },
             "underPressure": {
               "bpSavedPct": 62.3,
@@ -60953,7 +60953,7 @@
               "svMatches": 150,
               "rating": 229.6,
               "inclChallenger": true,
-              "index": 3.2
+              "index": 2.8
             },
             "return": {
               "ret1stWonPct": 31.7,
@@ -60973,7 +60973,7 @@
               "rating": 190.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 42.8
+              "index": 42.7
             },
             "mental": {
               "pw": 77,
@@ -61038,7 +61038,7 @@
               "rating": 194.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 54.6
+              "index": 54.5
             },
             "mental": {
               "pw": 18,
@@ -61178,7 +61178,7 @@
               "rating": 170.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 35
+              "index": 34.8
             },
             "mental": {
               "pw": 66,
@@ -61640,7 +61640,7 @@
               "bpConvPct": 38.9,
               "rating": 120.8,
               "inclChallenger": false,
-              "index": 28.9
+              "index": 28.6
             },
             "underPressure": {
               "bpSavedPct": 63.6,
@@ -61650,7 +61650,7 @@
               "rating": 199.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.7
+              "index": 63.6
             },
             "mental": {
               "pw": 96,
@@ -62633,7 +62633,7 @@
               "rating": 185.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.8
+              "index": 42.7
             },
             "mental": {
               "pw": 559,
@@ -62688,7 +62688,7 @@
               "bpConvPct": 35.7,
               "rating": 112.8,
               "inclChallenger": false,
-              "index": 13.9
+              "index": 13.6
             },
             "underPressure": {
               "bpSavedPct": 60,
@@ -62698,7 +62698,7 @@
               "rating": 172.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 42
+              "index": 41.9
             },
             "mental": {
               "pw": 72,
@@ -63191,7 +63191,7 @@
               "bpConvPct": 37.7,
               "rating": 122.9,
               "inclChallenger": false,
-              "index": 36.6
+              "index": 36.3
             },
             "underPressure": {
               "bpSavedPct": 62.3,
@@ -63725,7 +63725,7 @@
               "bpConvPct": 28.9,
               "rating": 107.1,
               "inclChallenger": true,
-              "index": 6.2
+              "index": 5.9
             },
             "underPressure": {
               "bpSavedPct": 55,
@@ -64260,7 +64260,7 @@
               "bpConvPct": 29.5,
               "rating": 111.9,
               "inclChallenger": false,
-              "index": 12.1
+              "index": 11.7
             },
             "underPressure": {
               "bpSavedPct": 67.9,
@@ -64795,7 +64795,7 @@
               "bpConvPct": 34.9,
               "rating": 121.2,
               "inclChallenger": true,
-              "index": 30.4
+              "index": 30
             },
             "underPressure": {
               "bpSavedPct": 61.4,
@@ -64805,7 +64805,7 @@
               "rating": 205.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 58.5
+              "index": 58.4
             },
             "mental": {
               "pw": 21,
@@ -65288,7 +65288,7 @@
               "bpConvPct": 28.6,
               "rating": 119.8,
               "inclChallenger": false,
-              "index": 26.7
+              "index": 26.4
             },
             "underPressure": {
               "bpSavedPct": 67.9,
@@ -65704,7 +65704,7 @@
               "rating": 147.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 10.2
+              "index": 10.1
             },
             "mental": {
               "pw": 102,
@@ -65759,7 +65759,7 @@
               "bpConvPct": 26.2,
               "rating": 96.7,
               "inclChallenger": false,
-              "index": 3.7
+              "index": 3.3
             },
             "underPressure": {
               "bpSavedPct": 54.5,
@@ -66724,7 +66724,7 @@
               "rating": 188.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 45.8
+              "index": 45.9
             },
             "mental": {
               "pw": 1082,
@@ -67314,7 +67314,7 @@
               "bpConvPct": 35.6,
               "rating": 120.6,
               "inclChallenger": true,
-              "index": 28.6
+              "index": 28.2
             },
             "underPressure": {
               "bpSavedPct": 55.3,
@@ -67324,7 +67324,7 @@
               "rating": 145.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.1
+              "index": 26
             },
             "mental": {
               "pw": 27,
@@ -67840,7 +67840,7 @@
               "bpConvPct": 25.7,
               "rating": 92.4,
               "inclChallenger": false,
-              "index": 2.2
+              "index": 1.8
             },
             "underPressure": {
               "bpSavedPct": 52.2,
@@ -68225,7 +68225,7 @@
               "rating": 117.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 11.2
+              "index": 11.1
             },
             "mental": {
               "pw": 33,
@@ -68365,7 +68365,7 @@
               "rating": 137.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.8
+              "index": 37.7
             },
             "mental": {
               "pw": 72,
@@ -68825,7 +68825,7 @@
               "rating": 180.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.1
+              "index": 37
             },
             "mental": {
               "pw": 44,
@@ -69388,7 +69388,7 @@
               "bpConvPct": 13.3,
               "rating": 81.7,
               "inclChallenger": false,
-              "index": 0.7
+              "index": 0.4
             },
             "underPressure": {
               "bpSavedPct": 61.7,
@@ -69858,7 +69858,7 @@
               "bpConvPct": 45,
               "rating": 119.6,
               "inclChallenger": true,
-              "index": 25.3
+              "index": 24.9
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -70190,7 +70190,7 @@
               "rating": 218.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 59
+              "index": 58.9
             },
             "mental": {
               "pw": 11,
@@ -70320,7 +70320,7 @@
               "bpConvPct": 27.1,
               "rating": 109,
               "inclChallenger": false,
-              "index": 8.1
+              "index": 7.7
             },
             "underPressure": {
               "bpSavedPct": 54.8,
@@ -70865,7 +70865,7 @@
               "rating": 148.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 43
+              "index": 42.8
             },
             "mental": {
               "pw": 92,
@@ -71228,7 +71228,7 @@
               "rating": 180.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.1
+              "index": 42
             },
             "mental": {
               "pw": 144,
@@ -71358,7 +71358,7 @@
               "bpConvPct": 38.6,
               "rating": 115.7,
               "inclChallenger": false,
-              "index": 18.3
+              "index": 17.9
             },
             "underPressure": {
               "bpSavedPct": 56.3,
@@ -71368,7 +71368,7 @@
               "rating": 156.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 31.8
+              "index": 31.7
             },
             "mental": {
               "pw": 44,
@@ -71822,7 +71822,7 @@
               "rating": 209.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 51.1
+              "index": 51
             },
             "mental": {
               "pw": 9,
@@ -72315,7 +72315,7 @@
               "bpConvPct": 34.3,
               "rating": 112,
               "inclChallenger": false,
-              "index": 12.5
+              "index": 12.1
             },
             "underPressure": {
               "bpSavedPct": 67,
@@ -72860,7 +72860,7 @@
               "rating": 160,
               "components": 4,
               "inclChallenger": true,
-              "index": 31
+              "index": 30.9
             },
             "mental": {
               "pw": 35,
@@ -73322,7 +73322,7 @@
               "bpConvPct": 23.3,
               "rating": 86.2,
               "inclChallenger": false,
-              "index": 1.1
+              "index": 0.7
             },
             "underPressure": {
               "bpSavedPct": 63.7,
@@ -73846,7 +73846,7 @@
               "bpConvPct": 20,
               "rating": 86.2,
               "inclChallenger": true,
-              "index": 1.1
+              "index": 0.7
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -74168,7 +74168,7 @@
               "bpConvPct": 48.5,
               "rating": 136.4,
               "inclChallenger": false,
-              "index": 70.7
+              "index": 70.3
             },
             "underPressure": {
               "bpSavedPct": 61.2,
@@ -74318,7 +74318,7 @@
               "rating": 143.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 21.8
+              "index": 21.7
             },
             "mental": {
               "pw": 8,
@@ -74785,7 +74785,7 @@
               "rating": 205.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 56.9
+              "index": 57
             },
             "mental": {
               "pw": 51,
@@ -74850,7 +74850,7 @@
               "rating": 220.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 61.9
+              "index": 61.7
             },
             "mental": {
               "pw": 14,
@@ -75366,7 +75366,7 @@
               "rating": 158.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 34.9
+              "index": 34.7
             },
             "mental": {
               "pw": 128,
@@ -76403,7 +76403,7 @@
               "rating": 232.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 75.4
+              "index": 75.3
             },
             "mental": {
               "pw": 49,
@@ -76927,7 +76927,7 @@
               "rating": 178.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.3
+              "index": 44.2
             },
             "mental": {
               "pw": 4,
@@ -77399,7 +77399,7 @@
               "rating": 236.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 76.7
+              "index": 76.6
             },
             "mental": {
               "pw": 101,
@@ -77922,7 +77922,7 @@
               "bpConvPct": 35.9,
               "rating": 122,
               "inclChallenger": false,
-              "index": 32.6
+              "index": 32.2
             },
             "underPressure": {
               "bpSavedPct": 64.9,
@@ -78321,7 +78321,7 @@
               "rating": 211,
               "components": 4,
               "inclChallenger": false,
-              "index": 69.8
+              "index": 69.9
             },
             "mental": {
               "pw": 56,
@@ -78396,7 +78396,7 @@
               "rating": 179.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 33
+              "index": 33.1
             },
             "mental": {
               "pw": 487,
@@ -78451,7 +78451,7 @@
               "bpConvPct": 32.4,
               "rating": 109.4,
               "inclChallenger": false,
-              "index": 9.2
+              "index": 8.8
             },
             "underPressure": {
               "bpSavedPct": 59.6,
@@ -78461,7 +78461,7 @@
               "rating": 145.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 24.8
+              "index": 24.7
             },
             "mental": {
               "pw": 46,
@@ -78987,7 +78987,7 @@
               "bpConvPct": 37.9,
               "rating": 120.8,
               "inclChallenger": true,
-              "index": 28.9
+              "index": 28.6
             },
             "underPressure": {
               "bpSavedPct": 60,
@@ -78997,7 +78997,7 @@
               "rating": 219.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 65.8
+              "index": 65.7
             },
             "mental": null,
             "dominance": null,
@@ -79458,7 +79458,7 @@
               "rating": 185.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.3
+              "index": 42.4
             },
             "mental": {
               "pw": 949,
@@ -79523,7 +79523,7 @@
               "rating": 179.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 46.1
+              "index": 45.9
             },
             "mental": {
               "pw": 16,
@@ -80016,7 +80016,7 @@
               "bpConvPct": 23,
               "rating": 98.6,
               "inclChallenger": false,
-              "index": 4
+              "index": 3.7
             },
             "underPressure": {
               "bpSavedPct": 66.4,
@@ -80496,7 +80496,7 @@
               "rating": 180.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 33.5
+              "index": 33.6
             },
             "mental": {
               "pw": 332,
@@ -80956,7 +80956,7 @@
               "rating": 174.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 42.5
+              "index": 42.4
             },
             "mental": {
               "pw": 189,
@@ -81086,7 +81086,7 @@
               "bpConvPct": 29.2,
               "rating": 112.3,
               "inclChallenger": true,
-              "index": 13.2
+              "index": 12.8
             },
             "underPressure": {
               "bpSavedPct": 59.4,
@@ -81096,7 +81096,7 @@
               "rating": 227.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.6
+              "index": 59.5
             },
             "mental": {
               "pw": 7,
@@ -81589,7 +81589,7 @@
               "rating": 180.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.8
+              "index": 41.7
             },
             "mental": {
               "pw": 26,
@@ -81975,7 +81975,7 @@
               "rating": 176.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 32.9
+              "index": 32.8
             },
             "mental": {
               "pw": 33,
@@ -82050,7 +82050,7 @@
               "rating": 193.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 44.5
             },
             "mental": {
               "pw": 22,
@@ -82115,7 +82115,7 @@
               "rating": 196.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 54.3
+              "index": 54.1
             },
             "mental": {
               "pw": 12,
@@ -82558,7 +82558,7 @@
               "rating": 201.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 53.7
+              "index": 53.8
             },
             "mental": {
               "pw": 52,
@@ -82933,7 +82933,7 @@
               "rating": 202,
               "components": 4,
               "inclChallenger": false,
-              "index": 55.4
+              "index": 55.3
             },
             "mental": {
               "pw": 96,
@@ -83073,7 +83073,7 @@
               "rating": 153.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 12.7
+              "index": 12.6
             },
             "mental": {
               "pw": 271,
@@ -83544,7 +83544,7 @@
               "rating": 213.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 68.4
+              "index": 68.5
             },
             "mental": {
               "pw": 1472,
@@ -83609,7 +83609,7 @@
               "rating": 187,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.5
+              "index": 43.4
             },
             "mental": {
               "pw": 30,
@@ -84125,7 +84125,7 @@
               "rating": 189.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 44.3
             },
             "mental": null,
             "dominance": null,
@@ -84479,7 +84479,7 @@
               "rating": 160.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 30.5
+              "index": 30.3
             },
             "mental": {
               "pw": 23,
@@ -85079,7 +85079,7 @@
               "bpConvPct": 42.3,
               "rating": 131.2,
               "inclChallenger": true,
-              "index": 44.7
+              "index": 44.4
             },
             "underPressure": {
               "bpSavedPct": 53.5,
@@ -85144,7 +85144,7 @@
               "bpConvPct": 32.1,
               "rating": 114.6,
               "inclChallenger": true,
-              "index": 16.5
+              "index": 16.1
             },
             "underPressure": {
               "bpSavedPct": 38.1,
@@ -85647,7 +85647,7 @@
               "rating": 243.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 77.6
+              "index": 77.5
             },
             "mental": {
               "pw": 12,
@@ -85968,7 +85968,7 @@
               "rating": 195.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 50.5
+              "index": 50.6
             },
             "mental": {
               "pw": 70,
@@ -86033,7 +86033,7 @@
               "rating": 201.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 60.8
+              "index": 60.9
             },
             "mental": {
               "pw": 45,
@@ -86088,7 +86088,7 @@
               "svMatches": 126,
               "rating": 236.2,
               "inclChallenger": true,
-              "index": 10.6
+              "index": 10.2
             },
             "return": {
               "ret1stWonPct": 27.2,
@@ -86634,7 +86634,7 @@
               "rating": 175.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.4
+              "index": 29.5
             },
             "mental": {
               "pw": 75,
@@ -87084,7 +87084,7 @@
               "rating": 172.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 30.8
+              "index": 30.7
             },
             "mental": {
               "pw": 43,
@@ -87139,7 +87139,7 @@
               "svMatches": 51,
               "rating": 236.1,
               "inclChallenger": true,
-              "index": 10.2
+              "index": 9.9
             },
             "return": {
               "ret1stWonPct": 26.1,
@@ -87224,7 +87224,7 @@
               "rating": 123.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.6
+              "index": 25.5
             },
             "mental": {
               "pw": 9,
@@ -87600,7 +87600,7 @@
               "rating": 163.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.6
+              "index": 33.4
             },
             "mental": {
               "pw": 42,
@@ -87675,7 +87675,7 @@
               "rating": 179.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.6
+              "index": 29.7
             },
             "mental": {
               "pw": 29,
@@ -87730,7 +87730,7 @@
               "bpConvPct": 32,
               "rating": 110.6,
               "inclChallenger": true,
-              "index": 10.3
+              "index": 9.9
             },
             "underPressure": {
               "bpSavedPct": 57.5,
@@ -87740,7 +87740,7 @@
               "rating": 171.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 34.2
+              "index": 34.1
             },
             "mental": {
               "pw": 3,
@@ -88257,7 +88257,7 @@
               "bpConvPct": 33.3,
               "rating": 105.5,
               "inclChallenger": false,
-              "index": 5.5
+              "index": 5.1
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -88725,7 +88725,7 @@
               "bpConvPct": 24.2,
               "rating": 94.5,
               "inclChallenger": true,
-              "index": 2.6
+              "index": 2.2
             },
             "underPressure": {
               "bpSavedPct": 56.5,
@@ -88735,7 +88735,7 @@
               "rating": 131.6,
               "components": 3,
               "inclChallenger": true,
-              "index": 13
+              "index": 12.9
             },
             "mental": {
               "pw": 4,
@@ -89121,7 +89121,7 @@
               "rating": 104.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 12.5
+              "index": 12.4
             },
             "mental": {
               "pw": 21,
@@ -89196,7 +89196,7 @@
               "rating": 191.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.5
+              "index": 40.4
             },
             "mental": {
               "pw": 44,
@@ -89755,7 +89755,7 @@
               "rating": 236.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.2
+              "index": 59.1
             },
             "mental": null,
             "dominance": null,
@@ -90113,7 +90113,7 @@
               "rating": 212.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 62.8
+              "index": 62.9
             },
             "mental": {
               "pw": 13,
@@ -90253,7 +90253,7 @@
               "rating": 182.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.8
+              "index": 43.7
             },
             "mental": {
               "pw": 45,
@@ -90777,7 +90777,7 @@
               "rating": 198,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.2
+              "index": 63.1
             },
             "mental": {
               "pw": 241,
@@ -91302,7 +91302,7 @@
               "bpConvPct": 25,
               "rating": 120.2,
               "inclChallenger": false,
-              "index": 27.8
+              "index": 27.5
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -91804,7 +91804,7 @@
               "bpConvPct": 35.9,
               "rating": 121.8,
               "inclChallenger": true,
-              "index": 31.5
+              "index": 31.1
             },
             "underPressure": {
               "bpSavedPct": 56.7,
@@ -91814,7 +91814,7 @@
               "rating": 187.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 46.5
+              "index": 46.4
             },
             "mental": {
               "pw": 3,
@@ -92789,7 +92789,7 @@
               "bpConvPct": 31,
               "rating": 116,
               "inclChallenger": true,
-              "index": 19.4
+              "index": 19
             },
             "underPressure": {
               "bpSavedPct": 67,
@@ -93183,7 +93183,7 @@
               "bpConvPct": 38.3,
               "rating": 136.4,
               "inclChallenger": true,
-              "index": 70.7
+              "index": 70.3
             },
             "underPressure": {
               "bpSavedPct": 60.2,
@@ -93323,7 +93323,7 @@
               "bpConvPct": 31.5,
               "rating": 122.4,
               "inclChallenger": false,
-              "index": 34.4
+              "index": 34.1
             },
             "underPressure": {
               "bpSavedPct": 64,
@@ -93803,7 +93803,7 @@
               "rating": 187.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 43.7
+              "index": 43.8
             },
             "mental": {
               "pw": 961,
@@ -93858,7 +93858,7 @@
               "bpConvPct": 27.3,
               "rating": 111.4,
               "inclChallenger": true,
-              "index": 10.6
+              "index": 10.3
             },
             "underPressure": {
               "bpSavedPct": 60.2,
@@ -93868,7 +93868,7 @@
               "rating": 135.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 20.8
+              "index": 20.7
             },
             "mental": {
               "pw": 24,
@@ -94263,7 +94263,7 @@
               "rating": 158,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.7
+              "index": 26.6
             },
             "mental": {
               "pw": 41,
@@ -95208,7 +95208,7 @@
               "bpConvPct": 40.8,
               "rating": 136.4,
               "inclChallenger": true,
-              "index": 70.7
+              "index": 70.3
             },
             "underPressure": {
               "bpSavedPct": 57.1,
@@ -95293,7 +95293,7 @@
               "rating": 205.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 65
+              "index": 65.1
             },
             "mental": {
               "pw": 3136,
@@ -95348,7 +95348,7 @@
               "bpConvPct": 25.3,
               "rating": 110,
               "inclChallenger": false,
-              "index": 9.9
+              "index": 9.5
             },
             "underPressure": {
               "bpSavedPct": 53.4,
@@ -95688,7 +95688,7 @@
               "rating": 207.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 68.4
+              "index": 68.5
             },
             "mental": {
               "pw": 5153,
@@ -95753,7 +95753,7 @@
               "rating": 159.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 21.4
+              "index": 21.3
             },
             "mental": {
               "pw": 108,
@@ -95893,7 +95893,7 @@
               "rating": 219.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 68.5
+              "index": 68.4
             },
             "mental": {
               "pw": 29,
@@ -96781,7 +96781,7 @@
               "rating": 181,
               "components": 4,
               "inclChallenger": true,
-              "index": 46.7
+              "index": 46.6
             },
             "mental": {
               "pw": 13,
@@ -96911,7 +96911,7 @@
               "bpConvPct": 28.6,
               "rating": 122.8,
               "inclChallenger": true,
-              "index": 36.3
+              "index": 35.9
             },
             "underPressure": {
               "bpSavedPct": 59.3,
@@ -96921,7 +96921,7 @@
               "rating": 190.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.7
+              "index": 43.6
             },
             "mental": {
               "pw": 40,
@@ -97306,7 +97306,7 @@
               "rating": 182.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 35.7
+              "index": 35.6
             },
             "mental": {
               "pw": 44,
@@ -97446,7 +97446,7 @@
               "rating": 178.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 45.8
+              "index": 45.6
             },
             "mental": {
               "pw": 22,
@@ -98421,7 +98421,7 @@
               "rating": 166.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.8
+              "index": 38.6
             },
             "mental": null,
             "dominance": null,
@@ -98771,7 +98771,7 @@
               "rating": 173.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.1
+              "index": 38
             },
             "mental": {
               "pw": 40,
@@ -98901,7 +98901,7 @@
               "bpConvPct": 50,
               "rating": 117.3,
               "inclChallenger": true,
-              "index": 20.5
+              "index": 20.1
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -99349,7 +99349,7 @@
               "rating": 203.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 48.6
+              "index": 48.7
             },
             "mental": {
               "pw": 115,
@@ -99414,7 +99414,7 @@
               "rating": 178.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 48.3
+              "index": 48.2
             },
             "mental": {
               "pw": 96,
@@ -100786,7 +100786,7 @@
               "rating": 170,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.8
+              "index": 33.7
             },
             "mental": {
               "pw": 21,
@@ -100916,7 +100916,7 @@
               "bpConvPct": 33.3,
               "rating": 114.5,
               "inclChallenger": true,
-              "index": 16.1
+              "index": 15.8
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -101289,7 +101289,7 @@
               "rating": 202.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 55.6
+              "index": 55.5
             },
             "mental": {
               "pw": 19,
@@ -101429,7 +101429,7 @@
               "rating": 190.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 49.5
+              "index": 49.3
             },
             "mental": null,
             "dominance": null,
@@ -101827,7 +101827,7 @@
               "rating": 177.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 39.8
+              "index": 39.7
             },
             "mental": {
               "pw": 1249,
@@ -101882,7 +101882,7 @@
               "bpConvPct": 32.9,
               "rating": 117.4,
               "inclChallenger": false,
-              "index": 20.9
+              "index": 20.5
             },
             "underPressure": {
               "bpSavedPct": 52.8,
@@ -101892,7 +101892,7 @@
               "rating": 156.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 21.4
+              "index": 21.3
             },
             "mental": {
               "pw": 72,
@@ -102282,7 +102282,7 @@
               "rating": 160.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 22.7
+              "index": 22.6
             },
             "mental": {
               "pw": 85,
@@ -102357,7 +102357,7 @@
               "rating": 171.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 23.9
+              "index": 24
             },
             "mental": {
               "pw": 100,
@@ -102412,7 +102412,7 @@
               "bpConvPct": 31.8,
               "rating": 115.5,
               "inclChallenger": true,
-              "index": 17.6
+              "index": 17.2
             },
             "underPressure": {
               "bpSavedPct": 59.7,
@@ -102422,7 +102422,7 @@
               "rating": 189.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.3
+              "index": 44.2
             },
             "mental": {
               "pw": 24,
@@ -102854,7 +102854,7 @@
               "rating": 167.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 32.7
+              "index": 32.8
             },
             "mental": {
               "pw": 655,
@@ -102919,7 +102919,7 @@
               "rating": 174,
               "components": 4,
               "inclChallenger": false,
-              "index": 46.1
+              "index": 46
             },
             "mental": {
               "pw": 71,
@@ -104465,7 +104465,7 @@
               "bpConvPct": 29.1,
               "rating": 96.3,
               "inclChallenger": false,
-              "index": 3.3
+              "index": 2.9
             },
             "underPressure": {
               "bpSavedPct": 76.3,
@@ -104946,7 +104946,7 @@
               "rating": 191.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 60.2
+              "index": 60.1
             },
             "mental": {
               "pw": 269,
@@ -105001,7 +105001,7 @@
               "bpConvPct": 29.5,
               "rating": 108,
               "inclChallenger": true,
-              "index": 7
+              "index": 6.6
             },
             "underPressure": {
               "bpSavedPct": 57.4,
@@ -105011,7 +105011,7 @@
               "rating": 172.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.5
+              "index": 33.4
             },
             "mental": {
               "pw": 7,
@@ -105328,7 +105328,7 @@
               "rating": 178.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 47.7
+              "index": 47.8
             },
             "mental": {
               "pw": 487,
@@ -105468,7 +105468,7 @@
               "rating": 215.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 73.1
+              "index": 73.2
             },
             "mental": {
               "pw": 959,
@@ -105523,7 +105523,7 @@
               "bpConvPct": 35.3,
               "rating": 120.1,
               "inclChallenger": false,
-              "index": 27.5
+              "index": 27.1
             },
             "underPressure": {
               "bpSavedPct": 51.7,
@@ -105995,7 +105995,7 @@
               "bpConvPct": 27.7,
               "rating": 111.5,
               "inclChallenger": true,
-              "index": 11
+              "index": 10.6
             },
             "underPressure": {
               "bpSavedPct": 52.5,
@@ -106005,7 +106005,7 @@
               "rating": 115.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 8.5
+              "index": 8.4
             },
             "mental": {
               "pw": 13,
@@ -106906,7 +106906,7 @@
               "rating": 177.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 43.6
+              "index": 43.7
             },
             "mental": {
               "pw": 65,
@@ -106981,7 +106981,7 @@
               "rating": 167.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 19.5
+              "index": 19.4
             },
             "mental": {
               "pw": 3,
@@ -107414,7 +107414,7 @@
               "rating": 162.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.5
+              "index": 28.3
             },
             "mental": {
               "pw": 2,
@@ -107489,7 +107489,7 @@
               "rating": 179.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.8
+              "index": 37.7
             },
             "mental": {
               "pw": 69,
@@ -108050,7 +108050,7 @@
               "svMatches": 6,
               "rating": 222,
               "inclChallenger": true,
-              "index": 3.3
+              "index": 2.9
             },
             "return": {
               "ret1stWonPct": 28.4,
@@ -108563,7 +108563,7 @@
               "bpConvPct": 29.8,
               "rating": 122.2,
               "inclChallenger": true,
-              "index": 33.7
+              "index": 33.3
             },
             "underPressure": {
               "bpSavedPct": 51.6,
@@ -108885,7 +108885,7 @@
               "rating": 197.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.9
+              "index": 38.8
             },
             "mental": {
               "pw": 19,
@@ -109348,7 +109348,7 @@
               "rating": 181.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.3
+              "index": 43.1
             },
             "mental": {
               "pw": 15,
@@ -109768,7 +109768,7 @@
               "svMatches": 114,
               "rating": 229.9,
               "inclChallenger": true,
-              "index": 3.5
+              "index": 3.2
             },
             "return": {
               "ret1stWonPct": 28.8,
@@ -109788,7 +109788,7 @@
               "rating": 175.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 24.8
+              "index": 24.7
             },
             "mental": {
               "pw": 52,
@@ -109973,7 +109973,7 @@
               "svMatches": 15,
               "rating": 223.2,
               "inclChallenger": true,
-              "index": 4
+              "index": 3.6
             },
             "return": {
               "ret1stWonPct": 30.5,
@@ -109993,7 +109993,7 @@
               "rating": 196.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 53.6
+              "index": 53.7
             },
             "mental": {
               "pw": 13,
@@ -110347,7 +110347,7 @@
               "rating": 199.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 53.2
+              "index": 53.3
             },
             "mental": {
               "pw": 46,
@@ -110391,38 +110391,38 @@
         "Hard": {
           "career": {
             "serve": {
-              "firstInPct": 61,
-              "firstWonPct": 61.4,
-              "secondWonPct": 47.7,
-              "holdPct": 66.9,
-              "acePct": 2.3,
-              "dfPct": 3.4,
+              "firstInPct": 61.3,
+              "firstWonPct": 61.7,
+              "secondWonPct": 47.9,
+              "holdPct": 67.1,
+              "acePct": 2.4,
+              "dfPct": 3.2,
               "acesPerMatch": 1.9,
-              "dfPerMatch": 2.8,
-              "svMatches": 23,
-              "rating": 236,
+              "dfPerMatch": 2.7,
+              "svMatches": 24,
+              "rating": 237.4,
               "inclChallenger": true,
-              "index": 9.9
+              "index": 10.9
             },
             "return": {
               "ret1stWonPct": 28.4,
-              "ret2ndWonPct": 47.5,
+              "ret2ndWonPct": 47.4,
               "rptWonPct": 35.7,
-              "breakPct": 23.3,
-              "bpConvPct": 43.7,
-              "rating": 143,
+              "breakPct": 23.4,
+              "bpConvPct": 44.1,
+              "rating": 143.3,
               "inclChallenger": true,
-              "index": 83.5
+              "index": 84.2
             },
             "underPressure": {
-              "bpSavedPct": 61,
-              "bpConvPct": 43.7,
-              "tbWinPct": null,
+              "bpSavedPct": 60.7,
+              "bpConvPct": 44.1,
+              "tbWinPct": 45,
               "decWinPct": 54.3,
-              "rating": 212,
-              "components": 3,
+              "rating": 204.1,
+              "components": 4,
               "inclChallenger": true,
-              "index": 74.1
+              "index": 64
             },
             "mental": {
               "pw": 110,
@@ -110446,38 +110446,38 @@
               "decPlayed": 3,
               "bpSaved": 78,
               "bpConverted": 32,
-              "challMatches": 11,
-              "challSvpt": 768,
-              "challBpFaced": 89,
-              "challBpChances": 64,
-              "challBpSaved": 57,
-              "challBpConverted": 31
+              "challMatches": 12,
+              "challSvpt": 833,
+              "challBpFaced": 93,
+              "challBpChances": 69,
+              "challBpSaved": 59,
+              "challBpConverted": 34
             }
           },
           "last52": {
             "serve": {
-              "firstInPct": 60.6,
-              "firstWonPct": 64.3,
-              "secondWonPct": 58.2,
-              "holdPct": 90,
-              "acePct": 0,
-              "dfPct": 1.7,
-              "acesPerMatch": 0,
-              "dfPerMatch": 1,
-              "svMatches": 1,
-              "rating": 272.1,
+              "firstInPct": 66.2,
+              "firstWonPct": 67,
+              "secondWonPct": 58.1,
+              "holdPct": 80,
+              "acePct": 3.1,
+              "dfPct": 0.8,
+              "acesPerMatch": 1.8,
+              "dfPerMatch": 0.5,
+              "svMatches": 2,
+              "rating": 272.5,
               "inclChallenger": true,
               "index": 70.4
             },
             "return": {
-              "ret1stWonPct": 18,
-              "ret2ndWonPct": 30,
-              "rptWonPct": 21.1,
-              "breakPct": 0,
-              "bpConvPct": 0,
-              "rating": 48,
+              "ret1stWonPct": 22.5,
+              "ret2ndWonPct": 40.5,
+              "rptWonPct": 29.2,
+              "breakPct": 15,
+              "bpConvPct": 45,
+              "rating": 123,
               "inclChallenger": true,
-              "index": 0
+              "index": 36.6
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -110501,12 +110501,12 @@
               "decPlayed": 0,
               "bpSaved": 0,
               "bpConverted": 0,
-              "challMatches": 1,
-              "challSvpt": 52,
-              "challBpFaced": 3,
-              "challBpChances": 1,
-              "challBpSaved": 3,
-              "challBpConverted": 0
+              "challMatches": 2,
+              "challSvpt": 117,
+              "challBpFaced": 7,
+              "challBpChances": 6,
+              "challBpSaved": 5,
+              "challBpConverted": 3
             }
           }
         },
@@ -110777,48 +110777,48 @@
               "decPlayed": 16,
               "bpSaved": 209,
               "bpConverted": 130,
-              "challMatches": 127,
-              "challSvpt": 8389,
-              "challBpFaced": 829,
-              "challBpChances": 887,
-              "challBpSaved": 482,
-              "challBpConverted": 424
+              "challMatches": 128,
+              "challSvpt": 8454,
+              "challBpFaced": 833,
+              "challBpChances": 892,
+              "challBpSaved": 484,
+              "challBpConverted": 427
             }
           },
           "last52": {
             "serve": {
-              "firstInPct": 61.8,
-              "firstWonPct": 58.5,
-              "secondWonPct": 43.3,
-              "holdPct": 67.1,
-              "acePct": 1.7,
-              "dfPct": 2.7,
+              "firstInPct": 61.9,
+              "firstWonPct": 58.7,
+              "secondWonPct": 43.5,
+              "holdPct": 67.2,
+              "acePct": 1.8,
+              "dfPct": 2.6,
               "acesPerMatch": 1.1,
               "dfPerMatch": 1.9,
-              "svMatches": 55,
-              "rating": 229.8,
+              "svMatches": 56,
+              "rating": 230.6,
               "inclChallenger": true,
-              "index": 6
+              "index": 7.4
             },
             "return": {
-              "ret1stWonPct": 32.7,
+              "ret1stWonPct": 32.6,
               "ret2ndWonPct": 47.3,
               "rptWonPct": 38,
-              "breakPct": 28.6,
-              "bpConvPct": 47.3,
+              "breakPct": 28.5,
+              "bpConvPct": 47.4,
               "rating": 155.8,
               "inclChallenger": true,
               "index": 97.5
             },
             "underPressure": {
-              "bpSavedPct": 51.3,
-              "bpConvPct": 47.3,
-              "tbWinPct": 30,
+              "bpSavedPct": 51.2,
+              "bpConvPct": 47.4,
+              "tbWinPct": 36,
               "decWinPct": 41.5,
-              "rating": 170.1,
+              "rating": 176.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.6
+              "index": 42.3
             },
             "mental": {
               "pw": 14,
@@ -110842,12 +110842,12 @@
               "decPlayed": 1,
               "bpSaved": 10,
               "bpConverted": 4,
-              "challMatches": 53,
-              "challSvpt": 3359,
-              "challBpFaced": 305,
-              "challBpChances": 324,
-              "challBpSaved": 173,
-              "challBpConverted": 171
+              "challMatches": 54,
+              "challSvpt": 3424,
+              "challBpFaced": 309,
+              "challBpChances": 329,
+              "challBpSaved": 175,
+              "challBpConverted": 174
             }
           }
         }
@@ -110958,7 +110958,7 @@
               "rating": 147.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 38
+              "index": 37.9
             },
             "mental": {
               "pw": 22,
@@ -111289,7 +111289,7 @@
               "rating": 137.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.2
+              "index": 28.3
             },
             "mental": {
               "pw": 32,
@@ -111429,7 +111429,7 @@
               "rating": 153.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 42.8
+              "index": 42.7
             },
             "mental": {
               "pw": 19,
@@ -111761,7 +111761,7 @@
               "rating": 163.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 39.1
+              "index": 39
             },
             "mental": {
               "pw": 22,
@@ -111836,7 +111836,7 @@
               "rating": 196.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 58.9
+              "index": 59
             },
             "mental": {
               "pw": 1819,
@@ -111901,7 +111901,7 @@
               "rating": 191.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.9
+              "index": 47.7
             },
             "mental": {
               "pw": 12,
@@ -112256,7 +112256,7 @@
               "rating": 190.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 50.8
+              "index": 50.7
             },
             "mental": {
               "pw": 12,
@@ -112331,7 +112331,7 @@
               "rating": 155.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 24.2
+              "index": 24.3
             },
             "mental": {
               "pw": 289,
@@ -112386,7 +112386,7 @@
               "bpConvPct": 27.7,
               "rating": 116.7,
               "inclChallenger": true,
-              "index": 20.1
+              "index": 19.8
             },
             "underPressure": {
               "bpSavedPct": 45,
@@ -112741,7 +112741,7 @@
               "rating": 204.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 53.3
+              "index": 53.2
             },
             "mental": {
               "pw": 13,
@@ -112816,7 +112816,7 @@
               "rating": 192.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 35.5
+              "index": 35.4
             },
             "mental": {
               "pw": 39,
@@ -113193,7 +113193,7 @@
               "svMatches": 60,
               "rating": 229.9,
               "inclChallenger": true,
-              "index": 6.4
+              "index": 6
             },
             "return": {
               "ret1stWonPct": 28.2,
@@ -113288,7 +113288,7 @@
               "rating": 191.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 45.9
+              "index": 46
             },
             "mental": {
               "pw": 1431,
@@ -113353,7 +113353,7 @@
               "rating": 183,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.6
+              "index": 44.5
             },
             "mental": {
               "pw": 20,
@@ -113747,7 +113747,7 @@
               "rating": 179.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.2
+              "index": 33.1
             },
             "mental": {
               "pw": 37,
@@ -114411,7 +114411,7 @@
               "bpConvPct": 32.4,
               "rating": 123,
               "inclChallenger": true,
-              "index": 37
+              "index": 36.6
             },
             "underPressure": {
               "bpSavedPct": 37.3,
@@ -114877,7 +114877,7 @@
               "bpConvPct": 30.4,
               "rating": 109.5,
               "inclChallenger": true,
-              "index": 9.5
+              "index": 9.2
             },
             "underPressure": {
               "bpSavedPct": 60.2,
@@ -114887,7 +114887,7 @@
               "rating": 194.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.6
+              "index": 47.5
             },
             "mental": {
               "pw": 44,
@@ -115337,7 +115337,7 @@
               "rating": 176.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 30.2
+              "index": 30.3
             },
             "mental": {
               "pw": 145,
@@ -115402,7 +115402,7 @@
               "rating": 186.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.3
+              "index": 40.2
             },
             "mental": {
               "pw": 20,
@@ -115778,7 +115778,7 @@
               "rating": 178.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.1
+              "index": 38
             },
             "mental": {
               "pw": 20,
@@ -115918,7 +115918,7 @@
               "rating": 216.9,
               "components": 3,
               "inclChallenger": true,
-              "index": 63.3
+              "index": 63.4
             },
             "mental": {
               "pw": 7,
@@ -116402,7 +116402,7 @@
               "bpConvPct": 31.3,
               "rating": 116.4,
               "inclChallenger": true,
-              "index": 19.8
+              "index": 19.4
             },
             "underPressure": {
               "bpSavedPct": 44.8,
@@ -116864,7 +116864,7 @@
               "bpConvPct": 33.3,
               "rating": 115.8,
               "inclChallenger": false,
-              "index": 19
+              "index": 18.7
             },
             "underPressure": {
               "bpSavedPct": 52.4,
@@ -117236,7 +117236,7 @@
               "rating": 219.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 65.8
+              "index": 65.7
             },
             "mental": {
               "pw": 140,
@@ -117376,7 +117376,7 @@
               "rating": 155,
               "components": 4,
               "inclChallenger": false,
-              "index": 52.7
+              "index": 52.6
             },
             "mental": {
               "pw": 72,
@@ -117814,7 +117814,7 @@
               "rating": 174.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 31.1
+              "index": 31
             },
             "mental": {
               "pw": 81,
@@ -117859,7 +117859,7 @@
               "svMatches": 5,
               "rating": 220.5,
               "inclChallenger": true,
-              "index": 2.9
+              "index": 2.6
             },
             "return": {
               "ret1stWonPct": 27.6,
@@ -117879,7 +117879,7 @@
               "rating": 189.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 48.8
+              "index": 48.7
             },
             "mental": {
               "pw": 9,
@@ -118308,7 +118308,7 @@
               "rating": 180.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 28.7
+              "index": 28.8
             },
             "mental": {
               "pw": 131,
@@ -118373,7 +118373,7 @@
               "rating": 180.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 42.7
+              "index": 42.6
             },
             "mental": {
               "pw": 13,
@@ -119139,7 +119139,7 @@
               "rating": 164.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 35.1
+              "index": 35
             },
             "mental": {
               "pw": 51,
@@ -119269,7 +119269,7 @@
               "bpConvPct": 24.7,
               "rating": 115.7,
               "inclChallenger": true,
-              "index": 18.3
+              "index": 17.9
             },
             "underPressure": {
               "bpSavedPct": 54.9,
@@ -119613,7 +119613,7 @@
               "svMatches": 34,
               "rating": 230.1,
               "inclChallenger": true,
-              "index": 6.7
+              "index": 6.4
             },
             "return": {
               "ret1stWonPct": 32,
@@ -119763,7 +119763,7 @@
               "bpConvPct": 34.5,
               "rating": 112.5,
               "inclChallenger": true,
-              "index": 13.6
+              "index": 13.2
             },
             "underPressure": {
               "bpSavedPct": 57.7,
@@ -119773,7 +119773,7 @@
               "rating": 164.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 34
+              "index": 33.9
             },
             "mental": {
               "pw": 22,
@@ -120191,38 +120191,38 @@
         "Hard": {
           "career": {
             "serve": {
-              "firstInPct": 58.4,
-              "firstWonPct": 61.2,
-              "secondWonPct": 45.8,
-              "holdPct": 65.3,
-              "acePct": 3.9,
+              "firstInPct": 58.2,
+              "firstWonPct": 61.5,
+              "secondWonPct": 45.7,
+              "holdPct": 66,
+              "acePct": 3.8,
               "dfPct": 4.6,
-              "acesPerMatch": 2.8,
-              "dfPerMatch": 3.5,
-              "svMatches": 24,
-              "rating": 230,
+              "acesPerMatch": 2.7,
+              "dfPerMatch": 3.4,
+              "svMatches": 25,
+              "rating": 230.7,
               "inclChallenger": true,
-              "index": 3.9
+              "index": 4.6
             },
             "return": {
-              "ret1stWonPct": 26.1,
-              "ret2ndWonPct": 45.1,
-              "rptWonPct": 33.3,
-              "breakPct": 18.9,
-              "bpConvPct": 41,
-              "rating": 131,
+              "ret1stWonPct": 26.8,
+              "ret2ndWonPct": 44.7,
+              "rptWonPct": 33.6,
+              "breakPct": 19.1,
+              "bpConvPct": 40.5,
+              "rating": 131.2,
               "inclChallenger": true,
-              "index": 43.7
+              "index": 44.4
             },
             "underPressure": {
-              "bpSavedPct": 50.9,
-              "bpConvPct": 41,
+              "bpSavedPct": 52.3,
+              "bpConvPct": 40.5,
               "tbWinPct": null,
               "decWinPct": 9,
-              "rating": 134.5,
+              "rating": 135.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 28.1
+              "index": 27.8
             },
             "mental": {
               "pw": 74,
@@ -120246,46 +120246,46 @@
               "decPlayed": 4,
               "bpSaved": 53,
               "bpConverted": 21,
-              "challMatches": 12,
-              "challSvpt": 854,
-              "challBpFaced": 86,
-              "challBpChances": 77,
-              "challBpSaved": 43,
-              "challBpConverted": 34
+              "challMatches": 13,
+              "challSvpt": 930,
+              "challBpFaced": 95,
+              "challBpChances": 85,
+              "challBpSaved": 51,
+              "challBpConverted": 37
             }
           },
           "last52": {
             "serve": {
-              "firstInPct": 50.9,
-              "firstWonPct": 60.6,
-              "secondWonPct": 47.1,
-              "holdPct": 61.1,
-              "acePct": 2.5,
-              "dfPct": 4.7,
+              "firstInPct": 51.8,
+              "firstWonPct": 62.2,
+              "secondWonPct": 46.6,
+              "holdPct": 66,
+              "acePct": 2.4,
+              "dfPct": 4.4,
               "acesPerMatch": 1.8,
-              "dfPerMatch": 3.7,
-              "svMatches": 3,
-              "rating": 217.9,
+              "dfPerMatch": 3.5,
+              "svMatches": 4,
+              "rating": 224.9,
               "inclChallenger": true,
-              "index": 2.2
+              "index": 4.4
             },
             "return": {
-              "ret1stWonPct": 22.6,
-              "ret2ndWonPct": 49.6,
-              "rptWonPct": 34,
-              "breakPct": 21.6,
-              "bpConvPct": 45.6,
-              "rating": 139.3,
+              "ret1stWonPct": 27.6,
+              "ret2ndWonPct": 46.8,
+              "rptWonPct": 35.2,
+              "breakPct": 22.2,
+              "bpConvPct": 41.9,
+              "rating": 138.6,
               "inclChallenger": true,
-              "index": 81.7
+              "index": 80.6
             },
             "underPressure": {
-              "bpSavedPct": 55.2,
-              "bpConvPct": null,
+              "bpSavedPct": 61.1,
+              "bpConvPct": 41.9,
               "tbWinPct": null,
               "decWinPct": null,
               "rating": null,
-              "components": 1,
+              "components": 2,
               "inclChallenger": true
             },
             "mental": {
@@ -120310,12 +120310,12 @@
               "decPlayed": 0,
               "bpSaved": 7,
               "bpConverted": 1,
-              "challMatches": 2,
-              "challSvpt": 165,
-              "challBpFaced": 18,
-              "challBpChances": 17,
-              "challBpSaved": 10,
-              "challBpConverted": 8
+              "challMatches": 3,
+              "challSvpt": 241,
+              "challBpFaced": 27,
+              "challBpChances": 25,
+              "challBpSaved": 18,
+              "challBpConverted": 11
             }
           }
         },
@@ -120489,38 +120489,38 @@
         "All": {
           "career": {
             "serve": {
-              "firstInPct": 59,
-              "firstWonPct": 60.9,
+              "firstInPct": 58.8,
+              "firstWonPct": 61.1,
               "secondWonPct": 45.5,
-              "holdPct": 64.8,
+              "holdPct": 65.4,
               "acePct": 3.6,
               "dfPct": 4.5,
-              "acesPerMatch": 2.6,
+              "acesPerMatch": 2.5,
               "dfPerMatch": 3.3,
-              "svMatches": 30,
-              "rating": 229.4,
+              "svMatches": 31,
+              "rating": 230,
               "inclChallenger": true,
-              "index": 2.5
+              "index": 3.5
             },
             "return": {
-              "ret1stWonPct": 26.8,
-              "ret2ndWonPct": 44.1,
-              "rptWonPct": 33.4,
-              "breakPct": 18.8,
-              "bpConvPct": 41,
-              "rating": 130.7,
+              "ret1stWonPct": 27.4,
+              "ret2ndWonPct": 43.8,
+              "rptWonPct": 33.6,
+              "breakPct": 19,
+              "bpConvPct": 40.6,
+              "rating": 130.8,
               "inclChallenger": true,
-              "index": 34.9
+              "index": 35.2
             },
             "underPressure": {
-              "bpSavedPct": 50.9,
-              "bpConvPct": 41,
+              "bpSavedPct": 52,
+              "bpConvPct": 40.6,
               "tbWinPct": null,
               "decWinPct": 16.4,
-              "rating": 144.4,
+              "rating": 145.4,
               "components": 3,
               "inclChallenger": true,
-              "index": 28.3
+              "index": 27.1
             },
             "mental": {
               "pw": 86,
@@ -120544,48 +120544,48 @@
               "decPlayed": 4,
               "bpSaved": 62,
               "bpConverted": 24,
-              "challMatches": 15,
-              "challSvpt": 1070,
-              "challBpFaced": 116,
-              "challBpChances": 94,
-              "challBpSaved": 59,
-              "challBpConverted": 43
+              "challMatches": 16,
+              "challSvpt": 1146,
+              "challBpFaced": 125,
+              "challBpChances": 102,
+              "challBpSaved": 67,
+              "challBpConverted": 46
             }
           },
           "last52": {
             "serve": {
-              "firstInPct": 54.2,
-              "firstWonPct": 58.2,
-              "secondWonPct": 43.1,
-              "holdPct": 58.6,
+              "firstInPct": 54.3,
+              "firstWonPct": 59.6,
+              "secondWonPct": 43.4,
+              "holdPct": 62.3,
               "acePct": 2.2,
-              "dfPct": 4.9,
-              "acesPerMatch": 1.6,
-              "dfPerMatch": 4,
-              "svMatches": 5,
-              "rating": 211.8,
+              "dfPct": 4.7,
+              "acesPerMatch": 1.7,
+              "dfPerMatch": 3.8,
+              "svMatches": 6,
+              "rating": 217.4,
               "inclChallenger": true,
-              "index": 0
+              "index": 1.1
             },
             "return": {
-              "ret1stWonPct": 26.4,
-              "ret2ndWonPct": 44.7,
-              "rptWonPct": 34.1,
-              "breakPct": 22.7,
-              "bpConvPct": 42.5,
-              "rating": 136.3,
+              "ret1stWonPct": 29.2,
+              "ret2ndWonPct": 43.5,
+              "rptWonPct": 35,
+              "breakPct": 23,
+              "bpConvPct": 40.8,
+              "rating": 136.4,
               "inclChallenger": true,
               "index": 70.3
             },
             "underPressure": {
-              "bpSavedPct": 51.3,
-              "bpConvPct": 42.5,
+              "bpSavedPct": 55.9,
+              "bpConvPct": 40.8,
               "tbWinPct": null,
               "decWinPct": 60,
-              "rating": 205,
+              "rating": 208.9,
               "components": 3,
               "inclChallenger": true,
-              "index": 58.3
+              "index": 60.6
             },
             "mental": {
               "pw": 8,
@@ -120609,12 +120609,12 @@
               "decPlayed": 0,
               "bpSaved": 7,
               "bpConverted": 1,
-              "challMatches": 4,
-              "challSvpt": 319,
-              "challBpFaced": 36,
-              "challBpChances": 31,
-              "challBpSaved": 19,
-              "challBpConverted": 14
+              "challMatches": 5,
+              "challSvpt": 395,
+              "challBpFaced": 45,
+              "challBpChances": 39,
+              "challBpSaved": 27,
+              "challBpConverted": 17
             }
           }
         }
@@ -120660,7 +120660,7 @@
               "rating": 164.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 31.7
+              "index": 31.8
             },
             "mental": {
               "pw": 219,
@@ -120715,7 +120715,7 @@
               "bpConvPct": 31.4,
               "rating": 121,
               "inclChallenger": true,
-              "index": 29.7
+              "index": 29.3
             },
             "underPressure": {
               "bpSavedPct": 48.7,
@@ -121186,7 +121186,7 @@
               "bpConvPct": 57.1,
               "rating": 139.3,
               "inclChallenger": false,
-              "index": 81.7
+              "index": 82.1
             },
             "underPressure": {
               "bpSavedPct": 65,
@@ -121548,7 +121548,7 @@
               "rating": 212.7,
               "components": 3,
               "inclChallenger": true,
-              "index": 75.3
+              "index": 75.4
             },
             "mental": {
               "pw": 17,
@@ -121678,7 +121678,7 @@
               "bpConvPct": 33.1,
               "rating": 118.2,
               "inclChallenger": true,
-              "index": 23.4
+              "index": 23.1
             },
             "underPressure": {
               "bpSavedPct": 57.3,
@@ -121688,7 +121688,7 @@
               "rating": 173,
               "components": 4,
               "inclChallenger": true,
-              "index": 36.6
+              "index": 36.5
             },
             "mental": {
               "pw": 15,
@@ -122170,7 +122170,7 @@
               "bpConvPct": 32.9,
               "rating": 119.3,
               "inclChallenger": false,
-              "index": 24.5
+              "index": 24.2
             },
             "underPressure": {
               "bpSavedPct": 59.4,
@@ -122180,7 +122180,7 @@
               "rating": 197.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 49.9
+              "index": 49.8
             },
             "mental": {
               "pw": 84,
@@ -123018,7 +123018,7 @@
               "svMatches": 29,
               "rating": 212.1,
               "inclChallenger": true,
-              "index": 0.4
+              "index": 0
             },
             "return": {
               "ret1stWonPct": 31.1,
@@ -123113,7 +123113,7 @@
               "rating": 193.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 46.5
+              "index": 46.6
             },
             "mental": {
               "pw": 1076,
@@ -123178,7 +123178,7 @@
               "rating": 222.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 57.3
+              "index": 57.2
             },
             "mental": {
               "pw": 31,
@@ -123703,7 +123703,7 @@
               "bpConvPct": 28.4,
               "rating": 109.3,
               "inclChallenger": false,
-              "index": 8.8
+              "index": 8.4
             },
             "underPressure": {
               "bpSavedPct": 64.4,
@@ -124182,7 +124182,7 @@
               "rating": 208.2,
               "components": 4,
               "inclChallenger": false,
-              "index": 64.4
+              "index": 64.5
             },
             "mental": {
               "pw": 2824,
@@ -124227,7 +124227,7 @@
               "svMatches": 7,
               "rating": 219.4,
               "inclChallenger": true,
-              "index": 2.6
+              "index": 2.2
             },
             "return": {
               "ret1stWonPct": 25.7,
@@ -124237,7 +124237,7 @@
               "bpConvPct": 25.2,
               "rating": 113.8,
               "inclChallenger": true,
-              "index": 15.4
+              "index": 15
             },
             "underPressure": {
               "bpSavedPct": 55.3,
@@ -124247,7 +124247,7 @@
               "rating": 151.7,
               "components": 3,
               "inclChallenger": true,
-              "index": 16.8
+              "index": 16.7
             },
             "mental": {
               "pw": 15,
@@ -124536,7 +124536,7 @@
               "rating": 210.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 65.4
+              "index": 65.5
             },
             "mental": {
               "pw": 4599,
@@ -124581,7 +124581,7 @@
               "svMatches": 8,
               "rating": 214.8,
               "inclChallenger": true,
-              "index": 0.7
+              "index": 0.4
             },
             "return": {
               "ret1stWonPct": 25.7,
@@ -124601,7 +124601,7 @@
               "rating": 146.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 9.5
+              "index": 9.4
             },
             "mental": {
               "pw": 15,
@@ -124731,7 +124731,7 @@
               "bpConvPct": 35.8,
               "rating": 121.7,
               "inclChallenger": true,
-              "index": 31.1
+              "index": 30.8
             },
             "underPressure": {
               "bpSavedPct": 57.2,
@@ -124741,7 +124741,7 @@
               "rating": 189.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 47
+              "index": 46.8
             },
             "mental": null,
             "dominance": null,
@@ -125170,7 +125170,7 @@
               "svMatches": 33,
               "rating": 236.2,
               "inclChallenger": false,
-              "index": 10.6
+              "index": 10.2
             },
             "return": {
               "ret1stWonPct": 28.6,
@@ -125190,7 +125190,7 @@
               "rating": 179.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 35.4
+              "index": 35.5
             },
             "mental": {
               "pw": 243,
@@ -125617,7 +125617,7 @@
               "rating": 222.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 71.5
+              "index": 71.4
             },
             "mental": {
               "pw": 43,
@@ -126281,7 +126281,7 @@
               "bpConvPct": 23.6,
               "rating": 103,
               "inclChallenger": true,
-              "index": 5.1
+              "index": 4.8
             },
             "underPressure": {
               "bpSavedPct": 51.3,
@@ -126826,7 +126826,7 @@
               "rating": 175.6,
               "components": 3,
               "inclChallenger": true,
-              "index": 41.8
+              "index": 41.7
             },
             "mental": {
               "pw": 20,
@@ -127350,7 +127350,7 @@
               "bpConvPct": 33.2,
               "rating": 115.3,
               "inclChallenger": true,
-              "index": 17.2
+              "index": 16.8
             },
             "underPressure": {
               "bpSavedPct": 56.9,
@@ -127360,7 +127360,7 @@
               "rating": 206,
               "components": 4,
               "inclChallenger": true,
-              "index": 53
+              "index": 52.8
             },
             "mental": {
               "pw": 15,
@@ -127754,7 +127754,7 @@
               "rating": 182.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 43.7
+              "index": 43.6
             },
             "mental": {
               "pw": 47,
@@ -127829,7 +127829,7 @@
               "rating": 221.3,
               "components": 3,
               "inclChallenger": false,
-              "index": 82.2
+              "index": 82.3
             },
             "mental": {
               "pw": 85,
@@ -128289,7 +128289,7 @@
               "bpConvPct": 37.9,
               "rating": 117.9,
               "inclChallenger": true,
-              "index": 22.3
+              "index": 22
             },
             "underPressure": {
               "bpSavedPct": 55.9,
@@ -128685,7 +128685,7 @@
               "rating": 136.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 21.5
+              "index": 21.4
             },
             "mental": {
               "pw": 106,
@@ -128750,7 +128750,7 @@
               "rating": 118.6,
               "components": 4,
               "inclChallenger": false,
-              "index": 23.6
+              "index": 23.5
             },
             "mental": {
               "pw": 44,
@@ -129234,7 +129234,7 @@
               "bpConvPct": 35.2,
               "rating": 121,
               "inclChallenger": true,
-              "index": 29.7
+              "index": 29.3
             },
             "underPressure": {
               "bpSavedPct": 59.4,
@@ -129244,7 +129244,7 @@
               "rating": 216.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 61.7
+              "index": 61.6
             },
             "mental": {
               "pw": 23,
@@ -129768,7 +129768,7 @@
               "bpConvPct": 33.2,
               "rating": 111.8,
               "inclChallenger": true,
-              "index": 11.7
+              "index": 11.4
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -130219,7 +130219,7 @@
               "rating": 218.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 79.9
+              "index": 80
             },
             "mental": {
               "pw": 1136,
@@ -130784,7 +130784,7 @@
               "rating": 162.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 34.5
+              "index": 34.4
             },
             "mental": {
               "pw": 82,
@@ -131318,7 +131318,7 @@
               "rating": 158.1,
               "components": 3,
               "inclChallenger": true,
-              "index": 31.5
+              "index": 31.4
             },
             "mental": null,
             "dominance": null,
@@ -132157,7 +132157,7 @@
               "rating": 167.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 34.9
+              "index": 34.6
             },
             "mental": {
               "pw": 16,
@@ -132232,7 +132232,7 @@
               "rating": 196.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 57.6
+              "index": 57.8
             },
             "mental": {
               "pw": 1582,
@@ -132297,7 +132297,7 @@
               "rating": 194.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 53
+              "index": 52.8
             },
             "mental": {
               "pw": 102,
@@ -132692,7 +132692,7 @@
               "rating": 219.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 68.9
+              "index": 69
             },
             "mental": {
               "pw": 179,
@@ -132822,7 +132822,7 @@
               "bpConvPct": 37,
               "rating": 117.6,
               "inclChallenger": false,
-              "index": 21.2
+              "index": 20.9
             },
             "underPressure": {
               "bpSavedPct": 51.8,
@@ -133326,7 +133326,7 @@
               "bpConvPct": 36.8,
               "rating": 113.1,
               "inclChallenger": false,
-              "index": 14.3
+              "index": 13.9
             },
             "underPressure": {
               "bpSavedPct": 63.3,
@@ -133336,7 +133336,7 @@
               "rating": 183.4,
               "components": 4,
               "inclChallenger": false,
-              "index": 49.2
+              "index": 49.1
             },
             "mental": {
               "pw": 45,
@@ -133870,7 +133870,7 @@
               "rating": 119.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 12.6
+              "index": 12.5
             },
             "mental": {
               "pw": 3,
@@ -134647,7 +134647,7 @@
               "svMatches": 20,
               "rating": 216.2,
               "inclChallenger": true,
-              "index": 1.1
+              "index": 0.7
             },
             "return": {
               "ret1stWonPct": 21.1,
@@ -134788,7 +134788,7 @@
               "bpConvPct": 30.7,
               "rating": 115.5,
               "inclChallenger": true,
-              "index": 17.6
+              "index": 17.2
             },
             "underPressure": {
               "bpSavedPct": 57.2,
@@ -134798,7 +134798,7 @@
               "rating": 155.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.5
+              "index": 25.4
             },
             "mental": {
               "pw": 13,
@@ -135291,7 +135291,7 @@
               "bpConvPct": 38.7,
               "rating": 138.7,
               "inclChallenger": true,
-              "index": 80.6
+              "index": 81
             },
             "underPressure": {
               "bpSavedPct": 57.1,
@@ -135301,7 +135301,7 @@
               "rating": 192.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 50.3
+              "index": 50.2
             },
             "mental": {
               "pw": 43,
@@ -135694,7 +135694,7 @@
               "rating": 145.8,
               "components": 4,
               "inclChallenger": false,
-              "index": 28.6
+              "index": 28.5
             },
             "mental": {
               "pw": 60,
@@ -135749,7 +135749,7 @@
               "svMatches": 33,
               "rating": 230.5,
               "inclChallenger": true,
-              "index": 4.6
+              "index": 4.2
             },
             "return": {
               "ret1stWonPct": 26.1,
@@ -135769,7 +135769,7 @@
               "rating": 180.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.2
+              "index": 26.1
             },
             "mental": {
               "pw": 39,
@@ -135814,7 +135814,7 @@
               "svMatches": 22,
               "rating": 222.3,
               "inclChallenger": true,
-              "index": 3.6
+              "index": 3.3
             },
             "return": {
               "ret1stWonPct": 27.5,
@@ -136286,7 +136286,7 @@
               "rating": 177.5,
               "components": 4,
               "inclChallenger": false,
-              "index": 30.3
+              "index": 30.2
             },
             "mental": {
               "pw": 363,
@@ -136351,7 +136351,7 @@
               "rating": 186.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.5
+              "index": 38.4
             },
             "mental": {
               "pw": 28,
@@ -137719,7 +137719,7 @@
               "rating": 203.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 61.8
+              "index": 61.7
             },
             "mental": {
               "pw": 60,
@@ -138286,7 +138286,7 @@
               "bpConvPct": 30,
               "rating": 108,
               "inclChallenger": true,
-              "index": 7
+              "index": 6.6
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -138640,7 +138640,7 @@
               "rating": 207.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 60
+              "index": 59.9
             },
             "mental": null,
             "dominance": null,
@@ -138706,7 +138706,7 @@
               "rating": 205.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 58.6
+              "index": 58.7
             },
             "mental": {
               "pw": 52,
@@ -138761,7 +138761,7 @@
               "bpConvPct": 48,
               "rating": 113.4,
               "inclChallenger": true,
-              "index": 14.7
+              "index": 14.3
             },
             "underPressure": {
               "bpSavedPct": 54.4,
@@ -139115,7 +139115,7 @@
               "rating": 157.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 27.5
+              "index": 27.4
             },
             "mental": {
               "pw": 17,
@@ -140017,7 +140017,7 @@
               "rating": 193,
               "components": 4,
               "inclChallenger": false,
-              "index": 49.8
+              "index": 49.9
             },
             "mental": {
               "pw": 467,
@@ -140082,7 +140082,7 @@
               "rating": 153.7,
               "components": 4,
               "inclChallenger": false,
-              "index": 36.9
+              "index": 37
             },
             "mental": {
               "pw": 134,
@@ -140222,7 +140222,7 @@
               "rating": 220.3,
               "components": 4,
               "inclChallenger": false,
-              "index": 63.2
+              "index": 63
             },
             "mental": {
               "pw": 125,
@@ -140692,7 +140692,7 @@
               "rating": 200.1,
               "components": 4,
               "inclChallenger": false,
-              "index": 58.9
+              "index": 58.8
             },
             "mental": {
               "pw": 1790,
@@ -141684,7 +141684,7 @@
               "bpConvPct": 38.5,
               "rating": 111.6,
               "inclChallenger": false,
-              "index": 11.4
+              "index": 11
             },
             "underPressure": {
               "bpSavedPct": 41.5,
@@ -142591,7 +142591,7 @@
               "bpConvPct": 17.1,
               "rating": 109.1,
               "inclChallenger": false,
-              "index": 8.4
+              "index": 8.1
             },
             "underPressure": {
               "bpSavedPct": 63.4,
@@ -143560,7 +143560,7 @@
               "bpConvPct": 32,
               "rating": 123,
               "inclChallenger": false,
-              "index": 37
+              "index": 36.6
             },
             "underPressure": {
               "bpSavedPct": 63.6,
@@ -143942,7 +143942,7 @@
               "rating": 196.9,
               "components": 4,
               "inclChallenger": false,
-              "index": 56.4
+              "index": 56.5
             },
             "mental": {
               "pw": 976,
@@ -144467,7 +144467,7 @@
               "bpConvPct": 0,
               "rating": 61.2,
               "inclChallenger": false,
-              "index": 0.4
+              "index": 0
             },
             "underPressure": {
               "bpSavedPct": null,
@@ -144819,7 +144819,7 @@
               "svMatches": 2,
               "rating": 230.3,
               "inclChallenger": false,
-              "index": 7.1
+              "index": 6.7
             },
             "return": {
               "ret1stWonPct": 19.7,
@@ -144968,7 +144968,7 @@
               "bpConvPct": 27.3,
               "rating": 107.8,
               "inclChallenger": false,
-              "index": 6.6
+              "index": 6.2
             },
             "underPressure": {
               "bpSavedPct": 53.8,
@@ -145448,7 +145448,7 @@
               "rating": 200.7,
               "components": 3,
               "inclChallenger": false,
-              "index": 48.9
+              "index": 48.8
             },
             "mental": {
               "pw": 53,
@@ -146044,7 +146044,7 @@
               "rating": 171.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.3
+              "index": 25.2
             }
           }
         },
@@ -146166,7 +146166,7 @@
               "rating": 205,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.1
+              "index": 59.2
             }
           }
         },
@@ -146288,7 +146288,7 @@
               "rating": 207.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 59
+              "index": 59.1
             }
           }
         },
@@ -146349,7 +146349,7 @@
               "rating": 198,
               "components": 4,
               "inclChallenger": true,
-              "index": 45.5
+              "index": 45.4
             }
           }
         },
@@ -146410,7 +146410,7 @@
               "rating": 248.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 66.1
+              "index": 66.2
             }
           }
         },
@@ -146593,7 +146593,7 @@
               "rating": 206.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 49.2
+              "index": 49.3
             }
           }
         },
@@ -146654,7 +146654,7 @@
               "rating": 192,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 44.5
             }
           }
         },
@@ -146958,7 +146958,7 @@
               "rating": 205,
               "components": 4,
               "inclChallenger": true,
-              "index": 63.5
+              "index": 63.6
             }
           }
         },
@@ -147360,7 +147360,7 @@
               "rating": 189.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.1
+              "index": 43
             }
           }
         }
@@ -147380,7 +147380,7 @@
               "rating": 189.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 39.2
+              "index": 39.3
             }
           }
         },
@@ -147562,7 +147562,7 @@
               "rating": 196.4,
               "components": 3,
               "inclChallenger": true,
-              "index": 50
+              "index": 50.1
             }
           }
         },
@@ -147597,13 +147597,13 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 50.7,
-              "bpConvPct": 40.8,
+              "bpConvPct": 40.7,
               "tbWinPct": 32.5,
               "decWinPct": 54,
-              "rating": 178,
+              "rating": 177.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 39.7
+              "index": 39.5
             }
           }
         }
@@ -147683,7 +147683,7 @@
               "rating": 190.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.6
+              "index": 43.7
             }
           }
         },
@@ -147744,7 +147744,7 @@
               "rating": 170.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 32
+              "index": 31.9
             }
           }
         },
@@ -147865,7 +147865,7 @@
               "rating": 185.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.3
+              "index": 37.4
             }
           }
         },
@@ -148208,7 +148208,7 @@
               "rating": 198,
               "components": 4,
               "inclChallenger": true,
-              "index": 53.2
+              "index": 53.1
             }
           }
         }
@@ -148390,7 +148390,7 @@
               "rating": 192.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 39.1
+              "index": 39
             }
           }
         }
@@ -148410,7 +148410,7 @@
               "rating": 163.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.9
+              "index": 29.8
             }
           }
         },
@@ -148532,7 +148532,7 @@
               "rating": 166.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.7
+              "index": 21.6
             }
           }
         },
@@ -148654,7 +148654,7 @@
               "rating": 173.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 22.1
+              "index": 22.2
             }
           }
         },
@@ -148786,7 +148786,7 @@
               "bpConvPct": 36,
               "tbWinPct": 49.2,
               "decWinPct": 45,
-              "rating": 185.3,
+              "rating": 185.2,
               "components": 4,
               "inclChallenger": true,
               "index": 33.2
@@ -148956,7 +148956,7 @@
               "rating": 183.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 48.9
+              "index": 49
             }
           }
         },
@@ -149111,11 +149111,11 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.8,
+              "bpSavedPct": 52.9,
               "bpConvPct": 40.3,
               "tbWinPct": 50.7,
               "decWinPct": 47.6,
-              "rating": 191.5,
+              "rating": 191.6,
               "components": 4,
               "inclChallenger": true,
               "index": 47.1
@@ -149259,7 +149259,7 @@
               "rating": 207.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 49.6
+              "index": 49.7
             }
           }
         },
@@ -149319,7 +149319,7 @@
               "rating": 200.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.4
+              "index": 59.3
             }
           }
         },
@@ -149441,7 +149441,7 @@
               "rating": 190.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.2
+              "index": 40.3
             }
           }
         },
@@ -149623,7 +149623,7 @@
               "rating": 180.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 36.1
+              "index": 36.2
             }
           }
         },
@@ -149725,7 +149725,7 @@
               "rating": 197.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 51.8
+              "index": 51.9
             }
           }
         }
@@ -149807,7 +149807,7 @@
               "rating": 207.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.9
+              "index": 59.8
             }
           }
         },
@@ -149869,7 +149869,7 @@
               "rating": 152.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 12
+              "index": 11.9
             }
           }
         },
@@ -149930,7 +149930,7 @@
               "rating": 208.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 67.5
+              "index": 67.6
             }
           }
         },
@@ -149990,7 +149990,7 @@
               "rating": 189.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.3
+              "index": 33.4
             }
           }
         },
@@ -150110,7 +150110,7 @@
               "rating": 186.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 36.9
+              "index": 37
             }
           }
         },
@@ -150238,14 +150238,14 @@
         "Clay": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 53.5,
-              "bpConvPct": 39.8,
+              "bpSavedPct": 53.7,
+              "bpConvPct": 39.9,
               "tbWinPct": 46.8,
-              "decWinPct": 53.2,
-              "rating": 193.3,
+              "decWinPct": 54,
+              "rating": 194.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.2
+              "index": 46
             }
           }
         },
@@ -150265,14 +150265,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 53.3,
-              "bpConvPct": 40,
+              "bpSavedPct": 53.4,
+              "bpConvPct": 40.1,
               "tbWinPct": 46.7,
-              "decWinPct": 50.6,
-              "rating": 190.5,
+              "decWinPct": 51.4,
+              "rating": 191.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 45.4
             }
           }
         }
@@ -150392,7 +150392,7 @@
               "rating": 149.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 23.2
+              "index": 23.3
             }
           }
         }
@@ -150572,7 +150572,7 @@
               "rating": 176.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 36
+              "index": 35.9
             }
           }
         }
@@ -150592,7 +150592,7 @@
               "rating": 197.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 50.9
+              "index": 50.8
             }
           }
         },
@@ -151417,7 +151417,7 @@
               "rating": 199,
               "components": 4,
               "inclChallenger": true,
-              "index": 57.3
+              "index": 57.2
             }
           }
         }
@@ -151617,7 +151617,7 @@
               "rating": 164.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.1
+              "index": 21
             }
           }
         },
@@ -152163,7 +152163,7 @@
               "rating": 157.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 12.4
+              "index": 12.3
             }
           }
         },
@@ -152386,7 +152386,7 @@
               "rating": 194.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.4
+              "index": 44.3
             }
           }
         }
@@ -152446,7 +152446,7 @@
               "rating": 157.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.6
+              "index": 29.7
             }
           }
         }
@@ -152588,7 +152588,7 @@
               "rating": 175.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 31.5
+              "index": 31.4
             }
           }
         },
@@ -152629,7 +152629,7 @@
               "rating": 186.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 41
+              "index": 40.9
             }
           }
         }
@@ -152823,13 +152823,13 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 56.9,
-              "bpConvPct": 42.5,
+              "bpConvPct": 41.9,
               "tbWinPct": 47.1,
               "decWinPct": 61.4,
-              "rating": 208,
+              "rating": 207.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 63.3
+              "index": 62.5
             }
           }
         },
@@ -152863,10 +152863,10 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 55.6,
-              "bpConvPct": 43.7,
+              "bpConvPct": 43.2,
               "tbWinPct": 43,
               "decWinPct": 58.8,
-              "rating": 201.2,
+              "rating": 200.6,
               "components": 4,
               "inclChallenger": true,
               "index": 54.2
@@ -152889,7 +152889,7 @@
               "rating": 192.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.9
+              "index": 41.8
             }
           }
         },
@@ -153193,7 +153193,7 @@
               "rating": 173.9,
               "components": 3,
               "inclChallenger": true,
-              "index": 17.5
+              "index": 17.4
             }
           }
         },
@@ -153374,7 +153374,7 @@
               "rating": 185.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 39
+              "index": 38.9
             }
           }
         },
@@ -153615,7 +153615,7 @@
               "rating": 156.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 15.8
+              "index": 15.7
             }
           }
         },
@@ -153656,7 +153656,7 @@
               "rating": 162.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.5
+              "index": 21.4
             }
           }
         }
@@ -153709,14 +153709,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.1,
-              "bpConvPct": 40.5,
-              "tbWinPct": 38.6,
+              "bpSavedPct": 52,
+              "bpConvPct": 40.2,
+              "tbWinPct": 36,
               "decWinPct": 63.5,
-              "rating": 194.6,
+              "rating": 191.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.5
+              "index": 46
             }
           }
         }
@@ -153736,7 +153736,7 @@
               "rating": 161.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 23
+              "index": 22.9
             }
           }
         },
@@ -153777,7 +153777,7 @@
               "rating": 149.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 7.1
+              "index": 7
             }
           }
         }
@@ -153797,7 +153797,7 @@
               "rating": 195.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 45.3
+              "index": 45.4
             }
           }
         },
@@ -153918,7 +153918,7 @@
               "rating": 193.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.4
+              "index": 40.5
             }
           }
         },
@@ -153978,7 +153978,7 @@
               "rating": 185.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 44.3
+              "index": 44.4
             }
           }
         },
@@ -154040,7 +154040,7 @@
               "rating": 201.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 42.4
+              "index": 42.5
             }
           }
         },
@@ -154140,7 +154140,7 @@
               "rating": 177.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 32.9
+              "index": 32.8
             }
           }
         }
@@ -154153,14 +154153,14 @@
         "Hard": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 57.1,
-              "bpConvPct": 37.4,
-              "tbWinPct": 35.4,
+              "bpSavedPct": 57.4,
+              "bpConvPct": 37.6,
+              "tbWinPct": 39.3,
               "decWinPct": 40,
-              "rating": 169.9,
+              "rating": 174.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 27
+              "index": 30
             }
           }
         },
@@ -154194,14 +154194,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 55.2,
+              "bpSavedPct": 55.3,
               "bpConvPct": 37.8,
-              "tbWinPct": 43.4,
+              "tbWinPct": 44.4,
               "decWinPct": 45,
-              "rating": 181.4,
+              "rating": 182.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.8
+              "index": 30.3
             }
           }
         }
@@ -154523,7 +154523,7 @@
               "rating": 194.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.4
+              "index": 47.5
             }
           }
         },
@@ -154886,7 +154886,7 @@
               "rating": 180.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.3
+              "index": 28.2
             }
           }
         },
@@ -154985,7 +154985,7 @@
               "rating": 131.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 5.8
+              "index": 5.7
             }
           }
         }
@@ -155045,7 +155045,7 @@
               "rating": 186.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 42.7
+              "index": 42.6
             }
           }
         }
@@ -155227,7 +155227,7 @@
               "rating": 164.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 17.8
+              "index": 17.7
             }
           }
         }
@@ -155253,14 +155253,14 @@
         "Clay": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 53.3,
+              "bpSavedPct": 53.5,
               "bpConvPct": 40.5,
               "tbWinPct": 51.1,
               "decWinPct": 52.3,
-              "rating": 197.2,
+              "rating": 197.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 48.4
+              "index": 48.7
             }
           }
         },
@@ -155280,11 +155280,11 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.9,
+              "bpSavedPct": 53,
               "bpConvPct": 41.6,
               "tbWinPct": 47.8,
               "decWinPct": 51.3,
-              "rating": 193.6,
+              "rating": 193.8,
               "components": 4,
               "inclChallenger": true,
               "index": 49.5
@@ -155407,7 +155407,7 @@
               "rating": 169.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.9
+              "index": 28.8
             }
           }
         }
@@ -155468,7 +155468,7 @@
               "rating": 163.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 18.9
+              "index": 18.8
             }
           }
         }
@@ -155548,7 +155548,7 @@
               "rating": 156.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 18
+              "index": 17.9
             }
           }
         },
@@ -155831,7 +155831,7 @@
               "rating": 160.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.5
+              "index": 21.4
             }
           }
         }
@@ -156314,7 +156314,7 @@
               "rating": 143.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 6.8
+              "index": 6.7
             }
           }
         }
@@ -156334,7 +156334,7 @@
               "rating": 158.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 19.3
+              "index": 19.2
             }
           }
         },
@@ -156368,13 +156368,13 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 52.4,
-              "bpConvPct": 37.9,
+              "bpConvPct": 38,
               "tbWinPct": 24.5,
               "decWinPct": 45,
               "rating": 159.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 22.5
+              "index": 22.7
             }
           }
         }
@@ -156455,7 +156455,7 @@
               "rating": 192.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.4
+              "index": 47.3
             }
           }
         },
@@ -156496,7 +156496,7 @@
               "rating": 184.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.8
+              "index": 40.7
             }
           }
         }
@@ -156516,7 +156516,7 @@
               "rating": 171.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.8
+              "index": 25.7
             }
           }
         },
@@ -156698,7 +156698,7 @@
               "rating": 169.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 23.5
+              "index": 23.4
             }
           }
         },
@@ -156759,7 +156759,7 @@
               "rating": 182.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 39.3
+              "index": 39.2
             }
           }
         },
@@ -156858,7 +156858,7 @@
               "rating": 223.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 50.6
+              "index": 50.5
             }
           }
         }
@@ -157361,7 +157361,7 @@
               "rating": 161.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 22.9
+              "index": 22.8
             }
           }
         },
@@ -157521,7 +157521,7 @@
               "rating": 170,
               "components": 4,
               "inclChallenger": true,
-              "index": 29.8
+              "index": 29.9
             }
           }
         }
@@ -157534,12 +157534,12 @@
         "Hard": {
           "career": {
             "underPressure": {
-              "bpSavedPct": null,
-              "bpConvPct": 27.1,
+              "bpSavedPct": 59.4,
+              "bpConvPct": 29,
               "tbWinPct": null,
               "decWinPct": null,
               "rating": null,
-              "components": 1,
+              "components": 2,
               "inclChallenger": true
             }
           }
@@ -157574,14 +157574,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 45.6,
+              "bpSavedPct": 46.3,
               "bpConvPct": 39.4,
               "tbWinPct": 41.5,
-              "decWinPct": 35,
-              "rating": 161.6,
+              "decWinPct": 37.9,
+              "rating": 165.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 24.3
+              "index": 26.7
             }
           }
         }
@@ -157783,7 +157783,7 @@
               "rating": 207.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 59.4
+              "index": 59.5
             }
           }
         },
@@ -157843,7 +157843,7 @@
               "rating": 159.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 20.4
+              "index": 20.3
             }
           }
         },
@@ -158005,7 +158005,7 @@
               "rating": 183.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.8
+              "index": 37.9
             }
           }
         }
@@ -158206,7 +158206,7 @@
               "rating": 162.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 23.6
+              "index": 23.7
             }
           }
         },
@@ -158388,7 +158388,7 @@
               "rating": 182.5,
               "components": 3,
               "inclChallenger": true,
-              "index": 24.4
+              "index": 24.3
             }
           }
         },
@@ -158488,7 +158488,7 @@
               "rating": 176,
               "components": 4,
               "inclChallenger": true,
-              "index": 34
+              "index": 33.9
             }
           }
         }
@@ -158843,13 +158843,13 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 50.7,
-              "bpConvPct": 34.5,
+              "bpConvPct": 34.4,
               "tbWinPct": 51,
               "decWinPct": 34.1,
-              "rating": 170.3,
+              "rating": 170.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.1
+              "index": 20.8
             }
           }
         }
@@ -158988,7 +158988,7 @@
               "rating": 178.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.2
+              "index": 33.1
             }
           }
         },
@@ -159228,7 +159228,7 @@
               "rating": 166.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 17
+              "index": 16.9
             }
           }
         },
@@ -159261,14 +159261,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52,
-              "bpConvPct": 37.1,
-              "tbWinPct": 47,
+              "bpSavedPct": 51.9,
+              "bpConvPct": 37,
+              "tbWinPct": 45,
               "decWinPct": 36,
-              "rating": 172,
+              "rating": 169.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 24.5
+              "index": 20.7
             }
           }
         }
@@ -159349,7 +159349,7 @@
               "rating": 158.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 13.2
+              "index": 13.1
             }
           }
         },
@@ -159390,7 +159390,7 @@
               "rating": 162.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 15.4
+              "index": 15.3
             }
           }
         }
@@ -159571,7 +159571,7 @@
               "rating": 181.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.8
+              "index": 41.9
             }
           }
         }
@@ -159652,7 +159652,7 @@
               "rating": 163,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.7
+              "index": 26.8
             }
           }
         },
@@ -159833,7 +159833,7 @@
               "rating": 192.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.4
+              "index": 41.3
             }
           }
         },
@@ -159893,7 +159893,7 @@
               "rating": 210,
               "components": 4,
               "inclChallenger": true,
-              "index": 58.4
+              "index": 58.5
             }
           }
         },
@@ -160116,7 +160116,7 @@
               "rating": 187.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 45.4
+              "index": 45.2
             }
           }
         }
@@ -160379,7 +160379,7 @@
               "rating": 153.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.8
+              "index": 26.7
             }
           }
         },
@@ -160841,7 +160841,7 @@
               "rating": 174.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 27.9
+              "index": 27.8
             }
           }
         }
@@ -160861,7 +160861,7 @@
               "rating": 185.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 40
+              "index": 39.9
             }
           }
         },
@@ -160922,7 +160922,7 @@
               "rating": 175.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.2
+              "index": 25.3
             }
           }
         },
@@ -161044,7 +161044,7 @@
               "rating": 184.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.8
+              "index": 41.7
             }
           }
         },
@@ -161085,7 +161085,7 @@
               "rating": 188.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 45.2
+              "index": 45.1
             }
           }
         }
@@ -161158,14 +161158,14 @@
         "Hard": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 54.4,
-              "bpConvPct": 45.3,
+              "bpSavedPct": 54,
+              "bpConvPct": 44.4,
               "tbWinPct": null,
               "decWinPct": 54,
-              "rating": 204.9,
+              "rating": 203.2,
               "components": 3,
               "inclChallenger": true,
-              "index": 58.7
+              "index": 58
             }
           }
         },
@@ -161199,14 +161199,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.7,
-              "bpConvPct": 42.6,
-              "tbWinPct": 38.9,
+              "bpSavedPct": 52.6,
+              "bpConvPct": 42.5,
+              "tbWinPct": 37.6,
               "decWinPct": 34.4,
-              "rating": 168.6,
+              "rating": 167.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 30.2
+              "index": 29.9
             }
           }
         }
@@ -161946,7 +161946,7 @@
               "rating": 188.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 46.8
+              "index": 46.9
             }
           }
         },
@@ -162066,7 +162066,7 @@
               "rating": 148.3,
               "components": 3,
               "inclChallenger": true,
-              "index": 28.4
+              "index": 28.5
             }
           }
         },
@@ -162226,7 +162226,7 @@
               "rating": 181.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 31.8
+              "index": 31.7
             }
           }
         }
@@ -162347,6 +162347,65 @@
               "components": 4,
               "inclChallenger": true,
               "index": 28.6
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "63402",
+      "name": "R. D. Turcanu",
+      "surfaces": {
+        "Hard": {
+          "career": {
+            "underPressure": {
+              "bpSavedPct": null,
+              "bpConvPct": null,
+              "tbWinPct": null,
+              "decWinPct": null,
+              "rating": null,
+              "components": 0,
+              "inclChallenger": false
+            }
+          }
+        },
+        "Clay": {
+          "career": {
+            "underPressure": {
+              "bpSavedPct": 49.7,
+              "bpConvPct": null,
+              "tbWinPct": null,
+              "decWinPct": null,
+              "rating": null,
+              "components": 1,
+              "inclChallenger": true
+            }
+          }
+        },
+        "Grass": {
+          "career": {
+            "underPressure": {
+              "bpSavedPct": null,
+              "bpConvPct": null,
+              "tbWinPct": null,
+              "decWinPct": null,
+              "rating": null,
+              "components": 0,
+              "inclChallenger": false
+            }
+          }
+        },
+        "All": {
+          "career": {
+            "underPressure": {
+              "bpSavedPct": 49.2,
+              "bpConvPct": 43.3,
+              "tbWinPct": null,
+              "decWinPct": 38,
+              "rating": 174,
+              "components": 3,
+              "inclChallenger": true,
+              "index": 38.9
             }
           }
         }
@@ -162487,7 +162546,7 @@
               "rating": 178.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.9
+              "index": 26.8
             }
           }
         },
@@ -162885,7 +162944,7 @@
               "rating": 176.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 34.7
+              "index": 34.6
             }
           }
         }
@@ -163184,7 +163243,7 @@
               "rating": 157.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 6.5
+              "index": 6.4
             }
           }
         }
@@ -163332,14 +163391,14 @@
         "Clay": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 53.7,
-              "bpConvPct": 36,
+              "bpSavedPct": 53.2,
+              "bpConvPct": 35.3,
               "tbWinPct": 56.3,
-              "decWinPct": 60,
-              "rating": 206,
+              "decWinPct": 51.4,
+              "rating": 196.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 47.8
+              "index": 40
             }
           }
         },
@@ -163359,14 +163418,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 54,
-              "bpConvPct": 35.6,
+              "bpSavedPct": 53.5,
+              "bpConvPct": 34.9,
               "tbWinPct": 56.3,
-              "decWinPct": 51.4,
-              "rating": 197.2,
+              "decWinPct": 45,
+              "rating": 189.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 43.8
+              "index": 36.7
             }
           }
         }
@@ -163386,7 +163445,7 @@
               "rating": 189.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.3
+              "index": 41.4
             }
           }
         },
@@ -163446,7 +163505,7 @@
               "rating": 162,
               "components": 3,
               "inclChallenger": true,
-              "index": 26.3
+              "index": 26.2
             }
           }
         },
@@ -163486,7 +163545,7 @@
               "rating": 152.4,
               "components": 3,
               "inclChallenger": true,
-              "index": 26.6
+              "index": 26.5
             }
           }
         }
@@ -164166,7 +164225,7 @@
               "rating": 147.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 11.4
+              "index": 11.2
             }
           }
         },
@@ -164226,7 +164285,7 @@
               "rating": 150.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 24.5
+              "index": 24.6
             }
           }
         },
@@ -164407,7 +164466,7 @@
               "rating": 137.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 6
+              "index": 5.9
             }
           }
         },
@@ -164827,7 +164886,7 @@
               "rating": 181,
               "components": 4,
               "inclChallenger": true,
-              "index": 32.4
+              "index": 32.5
             }
           }
         },
@@ -164887,7 +164946,7 @@
               "rating": 162.2,
               "components": 4,
               "inclChallenger": true,
-              "index": 20.3
+              "index": 20.2
             }
           }
         },
@@ -165128,7 +165187,7 @@
               "rating": 180.5,
               "components": 3,
               "inclChallenger": true,
-              "index": 40.9
+              "index": 40.8
             }
           }
         },
@@ -165168,7 +165227,7 @@
               "rating": 180.5,
               "components": 3,
               "inclChallenger": true,
-              "index": 40.7
+              "index": 40.6
             }
           }
         }
@@ -165307,7 +165366,7 @@
               "rating": 184.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.1
+              "index": 33
             }
           }
         },
@@ -165486,7 +165545,7 @@
               "rating": 169.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 33.3
+              "index": 33.4
             }
           }
         },
@@ -165546,21 +165605,21 @@
               "rating": 166.4,
               "components": 4,
               "inclChallenger": true,
-              "index": 20.8
+              "index": 20.7
             }
           }
         },
         "Clay": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.3,
-              "bpConvPct": 37.8,
-              "tbWinPct": 58.7,
+              "bpSavedPct": 52.1,
+              "bpConvPct": 37.5,
+              "tbWinPct": 56.3,
               "decWinPct": 45,
-              "rating": 193.8,
+              "rating": 190.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 40.1
+              "index": 36.9
             }
           }
         },
@@ -165580,14 +165639,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.6,
-              "bpConvPct": 38.3,
-              "tbWinPct": 50.8,
+              "bpSavedPct": 52.4,
+              "bpConvPct": 38.1,
+              "tbWinPct": 49.5,
               "decWinPct": 43.6,
-              "rating": 185.3,
+              "rating": 183.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 37.4
+              "index": 35
             }
           }
         }
