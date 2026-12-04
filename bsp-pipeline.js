@@ -6666,8 +6666,7 @@ async function buildPlayerProfiles(matches, surfaceMap) {
   // Split (TEN-206). `profiles` now holds the wide roster; the EAGER file must
   // keep only the keys it had before this change, or every page load pays for
   // the widening. Shards carry the rest.
-  const eagerProfiles = {};
-  for (const key of Object.keys(profiles)) if (eagerKeys.has(key)) eagerProfiles[key] = profiles[key];
+  const eagerProfiles = eagerSplit(profiles, eagerKeys, seedPlayers.size, atpStandingRows);
 
   return {
     fetchedAt: new Date().toISOString(),
@@ -6680,6 +6679,19 @@ async function buildPlayerProfiles(matches, surfaceMap) {
     // route for the same reason: it is needed by the write site, not by the page.
     _wrongSchemaRejections: wrongSchemaRejections,
   };
+}
+
+// The eager set = today's board players + their opponents. Off-season the board is empty (3 Dec 2026: every data
+// run wrote 0 eager profiles and 0 roster players, the market-performance step refused to publish and the site froze),
+// so with no board player it falls back to every built profile ranked in this week's ATP top 200.
+const EAGER_OFFSEASON_RANK = 200;
+function eagerSplit(profiles, eagerKeys, seedCount, standings) {
+  let keys = eagerKeys;
+  if (!seedCount) keys = new Set((standings || []).filter((r) => r && r.rank != null && r.rank <= EAGER_OFFSEASON_RANK).map((r) => String(r.key)));
+  const out = {};
+  for (const key of Object.keys(profiles)) if (keys.has(key)) out[key] = profiles[key];
+  if (!seedCount) console.log(`Off-season: no board players — eager set = ${Object.keys(out).length} profiled player(s) in the ATP top ${EAGER_OFFSEASON_RANK}.`);
+  return out;
 }
 
 // Per-player profile shards + the searchable index (TEN-206).
@@ -8663,7 +8675,7 @@ if (require.main === module) {
   });
 }
 
-module.exports = { seasonFinalsEvent, labelRoundRobin, labelRounds, drawResultEvents, profileRoster, writeProfileShardsAtomic, applyQualifyingRule, venueHintKeyFor, buildDrawMatchesStore, feedSetScores, drawFixtureRow, feedRoundCode, liveCardCheck, isCardableFixture, fixtureLiveState, olympicSurface, fixtureSurface, modelH2hMatches, modelH2hInputs, modelMatchStarted, modelEventKey, modelPreMatchCandidates, buildModelOutput, isUnplayedFinishedFixture, buildMatchObject, buildUpcomingMatchObject, buildOneProfile, profileNameFromFixtures, findApiTennisFixture, fixtureFirstIsHome, pinnacleOrFirst, normalizeName, venueAndCourtSpeedFor, courtConditionsFor, courtSpeedRecordFromFixtures, COURT_CONDITIONS, ocsMatchKey, ocsNameKey, fetchH2H, h2hCountsInAtpRecord, H2H_NOT_ATP_RECORD, FORM_NOT_ATP_RECORD, recentFormPct, capRecentFormMatches, PROFILE_FORM_WINDOW, tourLabelOf, aggregatePlayerWue, aggregateStatsFromFixtures, isCancelledFixture, profileRosterFloorVerdict, lastPublishedRosterCount, profilesWithoutTournamentHistory, PROFILE_ROSTER_BACKSTOP, PROFILE_ROSTER_RATIO, MAX_OPPONENT_BUILDS_PER_RUN, isIndoorTournament, loadTournamentCourtMap, fetchRecentSinglesFixtures, recentFormFromFixtures, progressionSheetMatches, buildTournamentProgression, extractProgressionMetrics, buildSetStatsFromFixture, buildMatchStatsFromFixture, extractFormShards, buildRecentFormForMatch,
+module.exports = { eagerSplit, seasonFinalsEvent, labelRoundRobin, labelRounds, drawResultEvents, profileRoster, writeProfileShardsAtomic, applyQualifyingRule, venueHintKeyFor, buildDrawMatchesStore, feedSetScores, drawFixtureRow, feedRoundCode, liveCardCheck, isCardableFixture, fixtureLiveState, olympicSurface, fixtureSurface, modelH2hMatches, modelH2hInputs, modelMatchStarted, modelEventKey, modelPreMatchCandidates, buildModelOutput, isUnplayedFinishedFixture, buildMatchObject, buildUpcomingMatchObject, buildOneProfile, profileNameFromFixtures, findApiTennisFixture, fixtureFirstIsHome, pinnacleOrFirst, normalizeName, venueAndCourtSpeedFor, courtConditionsFor, courtSpeedRecordFromFixtures, COURT_CONDITIONS, ocsMatchKey, ocsNameKey, fetchH2H, h2hCountsInAtpRecord, H2H_NOT_ATP_RECORD, FORM_NOT_ATP_RECORD, recentFormPct, capRecentFormMatches, PROFILE_FORM_WINDOW, tourLabelOf, aggregatePlayerWue, aggregateStatsFromFixtures, isCancelledFixture, profileRosterFloorVerdict, lastPublishedRosterCount, profilesWithoutTournamentHistory, PROFILE_ROSTER_BACKSTOP, PROFILE_ROSTER_RATIO, MAX_OPPONENT_BUILDS_PER_RUN, isIndoorTournament, loadTournamentCourtMap, fetchRecentSinglesFixtures, recentFormFromFixtures, progressionSheetMatches, buildTournamentProgression, extractProgressionMetrics, buildSetStatsFromFixture, buildMatchStatsFromFixture, extractFormShards, buildRecentFormForMatch,
   // The Career-record pair. Exported together on purpose: their whole contract
   // is that the counts one returns are tallyable from the rows the other
   // returns, and that is what ten8-career-verify.js asserts.
