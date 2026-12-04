@@ -2,8 +2,70 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-03T23:44:35.813Z",
+ "updatedAt": "2026-12-04T09:17:59.514Z",
  "items": [
+  {
+   "id": "quote-8c889b8a7deba1",
+   "type": "quote",
+   "playerId": "2981",
+   "opponentId": null,
+   "player": "T. Machac",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-04T09:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Daniel and I parted ways at the end of the season. Over those seven and a half years I improved a lot as a player and I want to thank him for that,",
+   "originalText": "S Danielem jsme se rozešli na konci sezony. Za těch sedm a půl roku jsem se jako hráč hodně posunul a chci mu za to poděkovat,",
+   "language": "cs",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "iSport.cz",
+   "sourceUrl": "https://isport.blesk.cz/clanek/tenis/482874/machac-zacal-restart-treskem-rozesel-se-s-obvinenym-koucem-a-sestavil-novy-tym.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his split with coach Daniel Vacek",
+   "settingTried": true,
+   "sourceHash": "f273d3435d4ccef6",
+   "publishedAt": "2026-12-04T09:17:59.514Z"
+  },
+  {
+   "id": "quote-b55b6d83a9d391",
+   "type": "quote",
+   "playerId": "2981",
+   "opponentId": null,
+   "player": "T. Machac",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-04T09:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The Davis Cup gave me a boost, even though we didn't succeed in the semifinal. I want to get back to the level I've already played at and give myself a chance to move even further,",
+   "originalText": "Davis Cup mě nakopl, i když jsme v semifinále neuspěli. Chci se vrátit na úroveň, na které jsem už hrál, a dát si šanci posunout se ještě dál,",
+   "language": "cs",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "iSport.cz",
+   "sourceUrl": "https://isport.blesk.cz/clanek/tenis/482874/machac-zacal-restart-treskem-rozesel-se-s-obvinenym-koucem-a-sestavil-novy-tym.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his comeback goals after the Davis Cup",
+   "settingTried": true,
+   "sourceHash": "69bdc68276694053",
+   "publishedAt": "2026-12-04T09:17:59.514Z"
+  },
   {
    "id": "quote-215e44cc2995cc",
    "type": "quote",
@@ -6466,6 +6528,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-10ac8ec26cbd29",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2981",
+   "player": "T. Machac",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-04T09:00:00.000Z",
+   "members": [
+    "quote-8c889b8a7deba1",
+    "quote-b55b6d83a9d391"
+   ],
+   "memberHash": "937b15199def560c",
+   "digestedAt": "2026-12-04T09:17:59.514Z",
+   "blocks": [
+    {
+     "label": "on his split with coach Daniel Vacek",
+     "text": "Daniel and I parted ways at the end of the season. Over those seven and a half years I improved a lot as a player and I want to thank him for that.",
+     "from": [
+      "quote-8c889b8a7deba1"
+     ]
+    },
+    {
+     "label": "on his comeback goals after the Davis Cup",
+     "text": "The Davis Cup gave me a boost, even though we didn't succeed in the semifinal. I want to get back to the level I've already played at and give myself a chance to move even further.",
+     "from": [
+      "quote-b55b6d83a9d391"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-eb0486c5e7a582",
