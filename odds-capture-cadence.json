@@ -3,18 +3,11 @@
     "maxGapMin": 1172.6,
     "medianGapMin": 15.0,
     "note": "Measured gap between consecutive captures. Compare against the configured interval; the difference IS the delivery shortfall.",
-    "spanHours": 203.23,
+    "spanHours": 203.0,
     "ticks": 400
   },
   "schema": "odds-capture-cadence/1",
   "ticks": [
-    {
-      "at": "2026-11-26T04:15:05Z",
-      "iter": 19,
-      "mode": "free",
-      "outcome": "captured",
-      "run": "45724401753/1"
-    },
     {
       "at": "2026-11-26T04:30:06Z",
       "iter": 20,
@@ -2804,6 +2797,13 @@
     {
       "at": "2026-12-04T15:28:45Z",
       "iter": 1,
+      "mode": "free",
+      "outcome": "captured",
+      "run": "47365165926/1"
+    },
+    {
+      "at": "2026-12-04T15:30:06Z",
+      "iter": 2,
       "mode": "free",
       "outcome": "captured",
       "run": "47365165926/1"
