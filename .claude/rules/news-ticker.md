@@ -90,6 +90,20 @@ when the full report could not be written or did not pass its check.
 - **Notes.** A possessive is the same name ("Kecmanovic's" was refused as a name not in the transcript).
 - **Press.** A preview (posted before the match started) never feeds a report.
 
+## Founder coaching, Hong Kong 2026 Round of 16 review (2026-12-05, round 2) — each one is a test on a report
+- **In game order.** The moments of a set are told in the order of the games, never a later score before an earlier one (Shang: "on serve until 4–3" then "held for 3–2"). The sheet puts "stayed on serve until" right before the first break. Every hold of the winner from 15–40 or 0–40 is told.
+- **Who leads.** After every score the reader knows who leads: the sheet adds "(X still led 4–3)" when the player who held or broke is still behind (Borges–Cilic: "broke back for 3–4" was right from Cilic's side, 4–3 to Borges, and read as wrong).
+- **Decided sets end.** A break back when the set is already decided (2+ games behind, the set lost) is marked on the sheet and never told (Rublev 4–0, Wu broke for 1–4).
+- **Tiebreak sets.** A set with no break went to 6–6: "both held all the way to the tiebreak, a set dominated by the serve", then the tiebreak.
+- **Best of three.** After the first set "to lead by a set", never "one set away from the match".
+- **Break points only when they decided it** (a clutch performance), then with counts; otherwise left out.
+- **Serve figures named exactly:** "87% of his first-serve points", "landed 65% of his first serves"; linked to the court speed when the serve decided it.
+- **Close wins say it with the figure** in the last paragraph ("not the most dominant win, with a dominance ratio of 0.98").
+- **Errors as a rate** when they are the story: "37 unforced errors, one every 4 points" (OUR READ gives the rate from 30 errors, `ERRORS_RATE_MIN`).
+- **Next opponent after one meeting:** where and when ("in Rome in 2023"); the sheet carries the last meeting's event and year.
+- **Quotes say something about the match**; a compliment to the opponent is noise and is left out, even when it is the only quote.
+- **Wording:** "The local player Wong beat ..." (never "he was playing at home in Hong Kong"); "particularly good at the net"; broken serving for the match and still winning = "mentally solid"; no "A win that says a lot", no "doing his damage".
+
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
 - **The template report stays the source of truth** (`reportText`: one sentence per stored fact group). A model rewrites
   the sentences one for one in the founder's voice (`humanise.mjs`, pipeline only, key from Actions secrets); this

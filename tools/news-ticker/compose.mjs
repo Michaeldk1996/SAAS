@@ -51,7 +51,7 @@ export const READ_DR_ONE_SIDED = 1.6, READ_TP_ONE_SIDED = 56, READ_UNRETURNED = 
 export const DR_STANDS_OUT = 1.5, PERF_STANDS_OUT = 9.0, DOMINANT_DR = 1.8, DOMINANT_PERF = 9.3, DOMINANT_UE_MAX = 15;   // unforced errors join the proof only when they are few and fewer than his winners (18 errors against 17 winners is not "just")
 export const WEAK_UE_MIN = 30, WEAK_DF_MIN = 6, WEAK_FIRST_IN = 55, WEAK_SECOND_WON = 45, WEAK_SECOND_IF_FIRST_IN_UNDER = 62;
 // the dominance ratio says how clear the win was (founder 2026-12-05: 1.04 is no "clear gap"; a high one is "quite dominant")
-export const READ_DR_EVEN = 1.15, READ_DR_DOMINANT = 1.4;
+export const READ_DR_EVEN = 1.15, READ_DR_DOMINANT = 1.4, ERRORS_RATE_MIN = 30;
 export const TIME_LONG_MIN = 165, TIME_SHORT_MIN = 70;   // best of three: from 2h45 the time is told; any match of 70 minutes or less
 export const H2H_MIN_MEETINGS = 10, H2H_TOP_RANK = 10;
 export const BEST_SHOT_MIN = 10, WEAK_SIDE_MIN = 12, BEST_SHOT_RATIO = 1.5;
@@ -86,7 +86,7 @@ export function standing(sw, N, toWin) {
   const a = sw.p1 >= sw.p2 ? 'p1' : 'p2', b = a === 'p1' ? 'p2' : 'p1';
   if (sw[a] === toWin) return `After this set: ${N(a)} wins the match.`;
   if (sw[a] === sw[b]) return `After this set: ${sw[a] === 1 ? 'one set all' : 'two sets all'}${sw[a] === toWin - 1 ? ', a deciding set follows' : ''}.`;
-  return `After this set: ${N(a)} leads by ${sw[a] === 1 ? 'a set' : `${SETS_WORD[sw[a]]} sets`}${sw[b] ? ` to ${SETS_WORD[sw[b]]}` : ''}${sw[a] === toWin - 1 ? ' and is one set away from winning the match' : ''}.`;
+  return `After this set: ${N(a)} leads by ${sw[a] === 1 ? 'a set' : `${SETS_WORD[sw[a]]} sets`}${sw[b] ? ` to ${SETS_WORD[sw[b]]}` : ''}${sw[a] === toWin - 1 && toWin > 2 ? ' and is one set away from winning the match' : ''}.`;
 }
 
 export function setStory(shard, m, bestOf = 3) {
@@ -117,7 +117,7 @@ export function setStory(shard, m, bestOf = 3) {
       out.push(`${sw[0].toUpperCase()}${sw.slice(1)} set: ${N(w0)} won it ${f0[w0]}–${f0[other(w0)]}${tbs[i] ? ` (tiebreak ${tbs[i]})` : ''}.`);
       setsWon[w0]++; out.push(`  ${standing(setsWon, N, toWin)}`); continue;
     }
-    let level = null;
+    let level = null, firstBreakAt = -1; const setWinner = fs[i].p1 > fs[i].p2 ? 'p1' : 'p2';
     let prev = { p1: 0, p2: 0 }, lastBreakBy = null, lastBreakIdx = -9, breaks = 0, run = { k: null, n: 0 }, best = { k: null, n: 0, end: false };
     games.forEach((g, j) => {
       const h = hdr(g.score), s = g.server, r = other(s), broken = g.winner !== s, st = strictGame(g);
@@ -134,18 +134,22 @@ export function setStory(shard, m, bestOf = 3) {
         const bps = st.scores.filter((sc) => gamePoint(sc, r)).length;
         // founder 2026-11-17: in a set without a break, when and from where the break points were saved is the story
         const worst = bps > 0 ? Math.min(...st.scores.filter((sc) => gamePoint(sc, r)).map((sc) => (sc[r] === 3 ? sc[s] : 3))) : 3, from = worst === 0 ? ' from 0–40' : (worst === 1 ? ' from 15–40' : '');
-        if (!broken && bps > 0 && !clinch(r)) lines.push(`${N(s)} saved ${pl(bps, 'break point')}${from} and held for ${h[s]}–${h[r]}${clinch(s) ? ` (he was serving for the ${kind(s)})` : ''}.`);
+        const hn = [clinch(s) ? `he was serving for the ${kind(s)}` : null, h[s] < h[r] ? `${N(r)} still led ${h[r]}–${h[s]}` : null].filter(Boolean);
+        if (!broken && bps > 0 && !clinch(r)) lines.push(`${N(s)} saved ${pl(bps, 'break point')}${from} and held for ${h[s]}–${h[r]}${hn.length ? ` (${hn.join('; ')})` : ''}.`);
         if (broken && bps > 1) needed = bps;
       }
       if (broken) {
         if (!breaks && j >= 3) level = `${prev.p1 === prev.p2 ? `${prev.p1}–${prev.p2}` : `${Math.max(prev.p1, prev.p2)}–${Math.min(prev.p1, prev.p2)}`}`;
-        breaks++;
+        breaks++; if (firstBreakAt < 0) firstBreakAt = lines.length;
         let t = `${N(r)} broke for ${h[r]}–${h[s]}`;
         const notes = [];
         if (needed) notes.push(`he needed ${needed} break points in that game`);
         if (lastBreakBy === s && lastBreakIdx === j - 1) notes.push('straight back');
         if (clinch(s)) notes.push(`${N(s)} was serving for the ${kind(s)}`);
         if (clinch(r)) notes.push(`that game won him the ${kind(r)}`);
+        if (h[r] < h[s]) notes.push(`${N(s)} still led ${h[s]}–${h[r]}`);
+        // founder 2026-12-05 (Rublev 4–0 up, Wu broke back for 1–4): once a set is decided, a late break back is noise
+        if (h[s] - h[r] >= 2 && setWinner === s) notes.push('the set was already decided: not worth telling');
         lines.push(t + (notes.length ? ` (${notes.join('; ')})` : '') + '.');
         lastBreakBy = r; lastBreakIdx = j;
       }
@@ -155,7 +159,7 @@ export function setStory(shard, m, bestOf = 3) {
     });
     const f = fs[i], wk = f.p1 > f.p2 ? 'p1' : 'p2';
     out.push(`${sw[0].toUpperCase()}${sw.slice(1)} set: ${N(wk)} won it ${f[wk]}–${f[other(wk)]}${tbs[i] ? ` (tiebreak ${tbs[i]})` : ''}.${breaks === 0 ? ' No break of serve in this set.' : ''}`);
-    if (level) out.push(`  The set stayed on serve until ${level}.`);
+    if (level && firstBreakAt >= 0) lines.splice(firstBreakAt, 0, `The set stayed on serve until ${level}.`);
     out.push(...lines.map((x) => `  ${x}`));
     // a run of games is told inside its set (founder 2026-11-15: "he won 5 games in a row to win 6–1"), never across two sets
     if (best.n >= RUN_IN_SET && best.k === wk) out.push(`  ${N(wk)} won ${best.n} games in a row in this set${best.end ? ' to take it' : ''}.`);
@@ -229,7 +233,9 @@ export function pathLines(m, w, all, rc, isFinal, histW = []) {
     const met = (histW || []).filter((r) => r && r.level === 'atp' && !r.walkover && !r.unconfirmed && !/qualif/i.test(String(r.round || '')) && String(r.date) < String(m.date)
       && (r.oppKey != null && String(r.oppKey) !== '' ? String(r.oppKey) === oKey : String(r.opponent || '').toLowerCase().endsWith(oSur)));
     if (histW && histW.length) { const won = met.filter((r) => r.won).length, lost = met.length - won;
-      out.push(!met.length ? `${W} and ${O} have never met on the tour in our records.` : `${W} against ${O} on the tour before this week: ${won} win${won === 1 ? '' : 's'}, ${lost} loss${lost === 1 ? '' : 'es'}${met.length ? ` (last meeting ${met.map((r) => r.year || String(r.date).slice(0, 4)).sort().pop()})` : ''}. Say it with the next opponent when it adds something ("a player he has beaten twice in two meetings").`); } }
+      // where and when they met (founder 2026-12-05: "in Rome three years ago")
+      const last = met.slice().sort((x, y) => String(x.date).localeCompare(String(y.date))).pop(), at = last ? `${String(last.tournament || '').replace(/^ATP /, '')} ${last.year || String(last.date).slice(0, 4)}`.trim() : '';
+      out.push(!met.length ? `${W} and ${O} have never met on the tour in our records.` : `${W} against ${O} on the tour before this week: ${won} win${won === 1 ? '' : 's'}, ${lost} loss${lost === 1 ? '' : 'es'}; ${met.length === 1 ? 'their only meeting' : 'their last meeting'}: ${at}, won by ${last.won ? W : O}. Say it with the next opponent when it adds something ("a player he has beaten twice in two meetings", "who beat him in their only meeting, in Rome in 2023").`); } }
   return out;
 }
 
@@ -538,7 +544,9 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
       else if (cw.under9Won > cl.under9Won && cl.over9Won - cw.over9Won >= 4) read.push(`${W} won the short rallies; ${L} was the better player when the rally got long.`);
     }
     // founder 2026-12-05: the loser's saved break points are not praise ("he lost: 2 or 4 saved changes little")
-    add('OUR READ OF THE MATCH (use it to judge how decisive the win was and which part of his game showed it; pick what matters, in your own words)', read.slice(0, 5)); }
+    { const tpN = (sw.raw && sw.raw['Points:Total Points Won'] && num(sw.raw['Points:Total Points Won'].total)) || null;
+      for (const [k, N0, st0] of [[w, W, sw], [l, L, sl]]) { const u = num(st0['Points:Unforced errors']); if (wueOk && tpN && u != null && u >= ERRORS_RATE_MIN) read.push(`${N0} made ${u} unforced errors in ${tpN} points played: one every ${Math.round(tpN / u)} points (${Math.round(100 * u / tpN)}% of the points). Say it as a rate when the errors are the story ("quite error-prone, with 37 unforced errors, one every 4 points").`); } }
+    add('OUR READ OF THE MATCH (use it to judge how decisive the win was and which part of his game showed it; pick what matters, in your own words)', read.slice(0, 7)); }
   add('BOX SCORE, WHOLE MATCH', [w, l].map((k) => { const s = statLine(ms[k], { wue: wueOk }); return s ? `${surnameOf(m[k])}: ${s}.` : null; }));
   // no box score per set (founder 2026-11-15: "never per set: 17% in one set is built on a handful of points")
   if (card && card.p1 && card.p2) {
@@ -591,7 +599,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     if (timeTold) open.push(...(duration <= TIME_SHORT_MIN ? [`"It took ${W} only [time] to beat ${L} [score]."`] : [`"${W} needed ${five ? 'five sets and ' : ''}[time] to get past ${L}, [score]."`, `"${W} beat ${L} in a ${five ? 'five-setter' : 'three-setter'} of [time], [score], to ..."`, `"${W} came through a [time] battle against ${L}, [score]."`]));
     else if (five) open.push(`"${W} needed five sets to get past ${L}, [score] ..."`, `"${W} beat ${L} in a five-setter, [score], to ..."`);
     if (hasMile) open.push(final ? `"${W} is [what the WHAT IT MEANS section says] after beating ${L} [score] in the final."` : `"${W} is into [what the WHAT IT MEANS section says] after beating ${L} [score]."`);
-    const close = ['"All in all, ..."', '"In the end, ..."', '"Overall, ..."', `a plain statement with his name first ("A very good start to the week from ${W} ...")`, '"That is ... " (a verdict on the match in a few words, then why)', '"A win that says a lot about ..."', `no opener: "A [big / deserved / hard-earned] win for ${W}, who ..."`, ...(final ? [] : [`"So ${W} is through to [the next round], after ..."`]), ...(weak.length ? ['"It was not perfect but ..."'] : [])];
+    const close = ['"All in all, ..."', '"In the end, ..."', '"Overall, ..."', `a plain statement with his name first ("A very good start to the week from ${W} ...")`, '"That is ... " (a verdict on the match in a few words, then why)', `no opener: "A [big / deserved / hard-earned] win for ${W}, who ..."`, ...(final ? [] : [`"So ${W} is through to [the next round], after ..."`]), ...(weak.length ? ['"It was not perfect but ..."'] : [])];
     const built = ['the key moment of the match', 'the one thing that decided it', 'how he reacted when the match was going against him (only if it did)', ...(weak.length ? ['what he still has to do better'] : []), 'how clear the difference was between the two players'];
     if (hasMile) built.push('what it means for him (the WHAT IT MEANS section)');
     if (quotes.length) built.push('the player\'s own words (a few words taken from his quote, without a second quotation)');
@@ -739,8 +747,13 @@ Shape (4 or 5 short paragraphs, one blank line between them, plain text: no titl
    - Tell the turning point step by step, each step its own moment ("He was one game away from the quarter-final and served for the match but Arnaldi broke back just in time, forced another tiebreak and was clearly the better player in it.").
    - Say where the match stands after a set, with the sheet's own words ("to lead by two sets", "two sets to one", "two sets all", "one set away from the semi-final"). The reader always knows who is ahead.
    - One quote, set up before it: say what it refers to and what the player felt, so the reader does not have to work it out, and show the consequence right after it. Choose a lead-in that fits this quote ("It was new territory for him:", "On that game at 5–4 he said:", "Fritz knows he let it slip:"). Do not write "He explained it himself:".
+   - Tell the moments of a set strictly in the order of the games: never a later score before an earlier one (wrong: "the set stayed on serve until 4–3 ... he saved a break point to hold for 3–2"). Every hold the winner made from 15–40 or 0–40 in a set is a moment worth telling, each with its score.
+   - Make clear who leads after every score you give. When the sheet adds "(X still led 4–3)", say it: "Cilic broke back, but Borges still led 4–3". Never skip games so that a score seems to jump.
+   - A set with no break went to 6–6: say both players held all the way to the tiebreak in a set dominated by the serve, then the tiebreak with its score ("it went to 6–6 again and Mmoh was the better player in the second tiebreak of the day, 7–4").
+   - A line marked "the set was already decided" is never told: the set ends where it was decided ("4–0 up, he served it out 6–1").
+   - In a best-of-three match, after the first set say "to lead by a set" and stop; never "one set away from the match".
    - The reader must be able to picture WHERE in the set each moment happened, so every moment you tell carries its game score from the sheet: a break ("he broke at 2–2 to lead 3–2", "broke for 4–2"), break points saved ("he came back from 15–40 to hold for 3–3"), a set that stayed level ("the first set stayed on serve until 4–4"). Never "early", "late", "soon after", "in the middle of the set" or "the fifth game" without the score. Tell only the moments that matter, not every game: one or two moments per set. A run of games is told inside its set with the score it led to ("he won 6 games in a row to take the second set"), never across two sets.
-3. How the winner played, then the number that proves it. Use the SEEN IN THE MATCH lines to understand HOW he performed and write that judgement in your own words: they are input for your read of the match, never a block copied into the report. Give the idea first and the examples after ("Alcaraz mixed his variations well: he changed direction easily from cross-court to down the line, sped up the points in the middle of the rally and did most of his damage with the forehand."). Then one number that tells the story, inside a sentence that links it to what came before. Read the number before you praise it: use it only when the sheet shows it is far from the player's own average or clearly extreme (the opponent's 53 unforced errors, 85% behind the first serve against a 74% average). A number that is ordinary for that player proves nothing: leave it out and say in words how he played. Prefer a SERVE figure of the winner (first serves in, points won behind the first or second serve, break points saved): a serve figure belongs to one player. A return figure depends on both players (did he return well, or did the other serve badly?): use one only as "he read the serve of [opponent] well", never as the proof on its own. Say exactly which figure it is: "he landed 65% of his first serves" is not "he won 83% of the points behind his first serve". On the big points, say who was more clutch WITH the counts ("he saved all 3 break points he faced and converted 4 of 6"). The loser's saved break points are never praise: he lost. When the sheet says he was broken on every break point he faced, you may say he was far from clutch. Open this paragraph the way the SHAPE section asks.
+3. How the winner played, then the number that proves it. Use the SEEN IN THE MATCH lines to understand HOW he performed and write that judgement in your own words: they are input for your read of the match, never a block copied into the report. Give the idea first and the examples after ("Alcaraz mixed his variations well: he changed direction easily from cross-court to down the line, sped up the points in the middle of the rally and did most of his damage with the forehand."). Then one number that tells the story, inside a sentence that links it to what came before. Read the number before you praise it: use it only when the sheet shows it is far from the player's own average or clearly extreme (the opponent's 53 unforced errors, 85% behind the first serve against a 74% average). A number that is ordinary for that player proves nothing: leave it out and say in words how he played. Prefer a SERVE figure of the winner (first serves in, points won behind the first or second serve, break points saved): a serve figure belongs to one player. A return figure depends on both players (did he return well, or did the other serve badly?): use one only as "he read the serve of [opponent] well", never as the proof on its own. Say exactly which figure it is: "he landed 65% of his first serves" is not "he won 83% of the points behind his first serve". Say exactly what a serve figure counts: "he won 87% of his first-serve points", "he landed 65% of his first serves" (never "behind his first serve he won 87%", which reads like either). When the serve decided the match, link it to the court from CONDITIONS ("on a fast court"). Break points only when they decided the match (he saved all or nearly all he faced, or the loser was broken on most of his chances, or the match turned on them), and then WITH the counts ("he saved all 3 break points he faced and converted 4 of 6"); when they did not decide it, leave them out. The loser's saved break points are never praise: he lost. When the sheet says he was broken on every break point he faced, you may say he was far from clutch. Open this paragraph the way the SHAPE section asks.
 4. Only when the sheet has a PHYSICAL section: one flowing sentence as its own paragraph. Never a word about the reason.
 5. The last paragraph: open it and build it the way the SHAPE section asks. It is not always "All in all". It sounds like a person giving his verdict and it does not retell the match again. When the sheet has a VERDICT FROM THE NUMBERS section, follow it: a clean, dominant win is called that, with its numbers together ("a very clean performance from Alcaraz, with a 9.6 performance rating, a dominance ratio of 2.06 and just 9 unforced errors"); with no weakness in the numbers there is no "but" and no "it was not perfect". The winner's style of play is named only when the sheet has a "Playing style" line and then attached to HIM and to the conditions here ("exactly what makes a big server and complete baseliner like him so effective on a hard court like this one"), never as a general truth. With no such line, name no style and do not describe one in other words either (no "his mix of a big serve and a complete game", no "his attacking game from the baseline"): most reports end without any. Before a final or earlier round ends: the next opponent in one short clause. After a final: the title, and a second quote may close the report.
 
@@ -753,16 +766,20 @@ How it reads:
 - Vary how the same kind of moment is told ("broke him at the last moment", "broke back just in time", "Shelton was not done yet", "Alcaraz did not give up").
 - One idea per sentence. A sentence with three actions joined by "and" is too hard to read. Wrong: "He made a very fast start, broke Tiafoe in the opening game and again soon after and the first set was his 6–2." Right: "He made a very fast start. He broke Tiafoe in the opening game, broke again soon after and took the first set 6–2." Still no chain of three very short sentences: vary the rhythm.
 - The last paragraph never retells his quote in other words ("He feels this win matters and he was happy with everything on the day"): the quote has been printed once, the ending is the verdict.
-- Never these formulas: "Credit to him" (founder 2026-12-05: used far too often), "lost the set badly", "the breaks went back and forth", "did what he had to do", "the more dangerous of the two", "the more clutch of the two", "the more reliable of the two", "That was enough to win ...", "it was not perfect but it did not need to be".
+- Never these formulas: "Credit to him" and "A win that says a lot" (founder 2026-12-05: used far too often), "doing his damage", "lost the set badly", "the breaks went back and forth", "did what he had to do", "the more dangerous of the two", "the more clutch of the two", "the more reliable of the two", "That was enough to win ...", "it was not perfect but it did not need to be".
 - Say how decisive the win really was. When the OUR READ OF THE MATCH section says the points were more one-sided than the score, say so plainly ("more one-sided than two 6–4 sets suggest"); when it says they were closer, say what decided it. Pick the one or two lines of that section that matter most and leave the rest.
 - A standout number is written as a number. Never "his first serve worked very well" or "really struggled behind his second serve" without the figure. For a serving performance look at three things on the sheet before you write: the break points he faced, his first serves in and the sets he dropped.
 - In a set without a break, the interesting part is when the break points were saved and from where ("he came back from 0–40 when he served at 3–4"). How they were saved (a big serve, a winner, an error) only when the SEEN IN THE MATCH lines say it.
-- When the WHAT IT MEANS section has lines about the occasion (a player at home, his first appearance at the event, the defending champion), link them in one sentence near the top ("It was the first Nitto ATP Finals appearance of Cobolli's career and he played it at home in Italy."). The defending champion opens the report with it ("The defending champion Muller beat ..."); a player at home is the local player ("Wong, playing at home in Hong Kong, ..."). A line marked [context for the opening] (back after surgery or a long absence) goes near the top too, in one clause.
-- Break points are always told with their counts, in brackets or in words: "he saved all three (3/3)", "he was broken twice on 5 chances". Never "he saved more break points than X" or "he kept saving break points" without the numbers.
+- When the WHAT IT MEANS section has lines about the occasion (a player at home, his first appearance at the event, the defending champion), link them in one sentence near the top ("It was the first Nitto ATP Finals appearance of Cobolli's career and he played it at home in Italy."). The defending champion opens the report with it ("The defending champion Muller beat ..."); a player at home is simply the local player ("The local player Wong beat Diallo 1–6, 7–5, 7–5 ..."), never "he was playing at home in Hong Kong". A line marked [context for the opening] (back after surgery or a long absence) goes near the top too, in one clause.
+- Break points, when you tell them, always come with their counts, in brackets or in words: "he saved all three (3/3)", "he was broken twice on 5 chances". Never "he saved more break points than X" or "he kept saving break points" without the numbers.
+- When OUR READ says the points were close, the last paragraph says so WITH the figure ("not the most dominant win, with a dominance ratio of 0.98", "a hard-earned win, much closer than two straight sets suggest, as his dominance ratio of 0.98 shows").
+- When OUR READ gives the errors as a rate and the errors are the story, use the rate ("Muller was quite error-prone, with 37 unforced errors, one every 4 points").
+- Being broken while serving for the match and still winning shows he stayed mentally solid: say that, in plain words.
+- A player at the net: "he was particularly good at the net", never "doing his damage at the net".
 - How clear the win was comes from the dominance ratio on the sheet: when OUR READ says the points were close, never write "a clear gap", "dominant" or "says a lot about the gap"; when it says he was quite dominant, say so with the figure.
 - Every sentence names who it is about when the subject changes or a paragraph starts: never "The start was not easy for him" when the reader cannot tell who "him" is.
 - Say what happened, not a vague summary of it: not "he lost the second set badly" but "despite a poor second set, lost 0–6"; not "the breaks went back and forth in the middle of the set" but the breaks with their scores. "Was never broken" is better than "never lost his serve".
-- When the sheet gives the record against the next opponent, say it with the next opponent when it adds something: "Rublev waits in the round of 16, a player he has beaten in both of their meetings", "Musetti is next, a player who has beaten him three times".
+- When the sheet gives the record against the next opponent, say it with the next opponent when it adds something: "Rublev waits in the round of 16, a player he has beaten in both of their meetings", "Musetti is next, a player who has beaten him three times". After ONE meeting, say where and when ("who beat him in their only meeting, in Rome in 2023").
 - The last paragraph adds a verdict with information (how dominant he was, which part of his game carried him, with a figure), never a retelling of a set ("after losing six games in a row").
 - Every paragraph after the first opens with a link to the one before it, not with a name and a fact.
 - After a number, stop: do not explain what the number already says. Do not link two facts with "so" when one simply follows the other.
@@ -776,7 +793,7 @@ Hard rules:
 - Every fact comes from the fact sheet. Never use your own knowledge of the players, the tournament, rankings, injuries, past seasons or anything that happened after the match. If the sheet does not say it, it is not in the report.
 - Copy every number and every score exactly as the sheet writes it, as digits (7–5, 90%, 5 games in a row). Scores with an en dash. Do not calculate new numbers. Percentages, never the counts behind them. Never a figure for one set. Winners are printed under your text and stay out of it; unforced errors may be the one number only when they are the story.
 - Players by SURNAME ONLY, never a first name or an initial.
-- A quote is copied word for word from the QUOTES list, inside straight double quotation marks ("). You may use a whole quote, or whole sentences from the start of it. Never change, shorten inside, translate or tidy a quote. Nothing else goes inside quotation marks. The speaker's surname must appear earlier in the same paragraph. One quote, or two parts of the same quote used apart; two quotes only after a final, where the last one is the quote that says most about the title. A quote may stop where the quote itself has "…". When the QUOTES list is not empty, the report carries a quote.
+- A quote is copied word for word from the QUOTES list, inside straight double quotation marks ("). You may use a whole quote, or whole sentences from the start of it. Never change, shorten inside, translate or tidy a quote. Nothing else goes inside quotation marks. The speaker's surname must appear earlier in the same paragraph. One quote, or two parts of the same quote used apart; two quotes only after a final, where the last one is the quote that says most about the title. A quote may stop where the quote itself has "…". When the QUOTES list holds a quote that says something about THIS match (how he played, a key moment, his body, what the win means to him), the report carries it; a compliment to the opponent ("Gabriel is such a great player.") or a line that says nothing about the match is noise and is left out, even when it is the only quote.
 - Never say where anything comes from: no "the stats", "the data", "the card", "the commentators", "the highlights", "in his interview", "in his press conference", "according to".
 - Never write about a shot (forehand, backhand, volley, net), the body (injury, pain, knee, tired, fresh), nerves, the crowd, the court speed or the balls unless a line of the fact sheet says so. A quote does not count as a line of the fact sheet.
 - When the player's own quote is about his body, that part of the quote may be its own short line ("On his knee, he said: ... Something to follow up for the next match."), in his words only.

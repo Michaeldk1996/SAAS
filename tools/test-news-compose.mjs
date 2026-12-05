@@ -74,7 +74,7 @@ await ok('a run of games is told inside its set, never across two sets; the styl
   yes(SHEET.text.includes('The next opponent: ') && SHEET.text.includes('The quote is introduced through '), 'the next-opponent clause and the quote lead-in vary too');
 });
 await ok('context and variety (founder 2026-11-15): where the match stands after each set, the match time only when it is the story, R4, a shape per report', () => {
-  yes(SHEET.text.includes('  After this set: Fritz leads by a set and is one set away from winning the match.') && SHEET.text.includes('  After this set: Fritz wins the match.'), SHEET.text.split('## WHAT')[0]);
+  yes(SHEET.text.includes('  After this set: Fritz leads by a set.') && SHEET.text.includes('  After this set: Fritz wins the match.'), SHEET.text.split('## WHAT')[0]);
   const sheet = (o) => factSheet({ m: M, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', quotes: QUOTES, ...o });
   yes(!/Match time/.test(sheet({ duration: 95 }).text), 'an ordinary 1h35 is not told');
   yes(/Match time: 63 minutes \(63 minutes; it is part of the story/.test(sheet({ duration: 63 }).text) && /Match time: 3 hours 05/.test(sheet({ duration: 185 }).text), 'a very short or a very long match is');
@@ -92,7 +92,7 @@ await ok('context and variety (founder 2026-11-15): where the match stands after
 await ok('a point log with one set that does not add up: that set gets its score only, the sets that add up are still told', () => {
   const bad = JSON.parse(JSON.stringify(FX.pbp)); bad.sets[0].games.pop();
   const t = setStory(bad, M);
-  eq(t[0], 'First set: Fritz won it 6–4.'); eq(t[1], '  After this set: Fritz leads by a set and is one set away from winning the match.'); yes(t[2].startsWith('Second set:'), 'nothing is told about the broken set but its score and where the match stands');
+  eq(t[0], 'First set: Fritz won it 6–4.'); eq(t[1], '  After this set: Fritz leads by a set.'); yes(t[2].startsWith('Second set:'), 'nothing is told about the broken set but its score and where the match stands');
   yes(t.some((x) => x.includes('Fritz broke for 4–1')), 'the complete set keeps its story');
   eq(setStory({ ...bad, sets: bad.sets.slice(0, 1) }, M), [], 'a log with the wrong number of sets gives nothing');
   yes(setStory(FX.pbp, M).length >= 5);
@@ -106,7 +106,7 @@ await ok('set points and serving for a set come from the point scores (synthetic
   const m = { p1: 'A. Alpha', p2: 'B. Beta', finalScore: { display: '7-5', sets: [{ p1: 7, p2: 5 }], winner: 'p1' } };
   const s = setStory({ sets: [{ games }] }, m).join('\n');
   yes(s.includes('Beta saved 3 set points with Alpha leading 5–3 (Alpha serving).'), s);
-  yes(s.includes('Beta broke for 4–5 (Alpha was serving for the set).'), s);
+  yes(s.includes('Beta broke for 4–5 (Alpha was serving for the set; Alpha still led 5–4).'), s);
   yes(s.includes('Alpha broke for 7–5 (that game won him the set).'), s);
   // founder 2026-11-15: a point saved in a game he then lost anyway is not told
   const lost = games.slice(0, 11).concat(g(12, 'p2', 'p1', '7 - 5', ['15 - 0', '30 - 0', '40 - 0', '40 - 15', '40 - 30', '40 - 40', 'A - 40']));
@@ -534,9 +534,9 @@ await ok('a team event final is not a title (Medvedev Brisbane 2026: 22nd, never
 await ok('coaching 2026-12-05: the next opponent with their record, a player at home in Hong Kong, a comeback and a possessive kept as notes, a close dominance ratio, the second serve only when it matters', async () => {
   const card = (id, date, p1, p2, k1, k2, winner) => ({ id, date, time: '14:00', p1, p2, p1Key: k1, p2Key: k2, tour: 'ATP Hong Kong', tournamentRound: '', finalScore: winner ? { winner, sets: [{ p1: 6, p2: 2 }, { p1: 6, p2: 3 }] } : null });
   const all = [card('past-1', '2026-01-06', 'Y. Wu', 'F. Marozsan', 1, 2, 'p1'), card('upcoming-2', '2026-01-08', 'A. Rublev', 'Y. Wu', 3, 1, null)];
-  const hist = [{ level: 'atp', date: '2024-03-01', oppKey: '3', won: false, round: '1/16-finals', year: '2024' }, { level: 'atp', date: '2025-05-01', oppKey: '3', won: true, round: 'Final', year: '2025' }, { level: 'atp', date: '2025-06-01', oppKey: '3', won: true, round: 'Qualifying', year: '2025' }, { level: 'chitf', date: '2023-01-01', oppKey: '3', won: true }];
+  const hist = [{ level: 'atp', date: '2024-03-01', oppKey: '3', won: false, round: '1/16-finals', year: '2024' }, { level: 'atp', date: '2025-05-01', oppKey: '3', won: true, round: 'Final', year: '2025', tournament: 'ATP Rome' }, { level: 'atp', date: '2025-06-01', oppKey: '3', won: true, round: 'Qualifying', year: '2025' }, { level: 'chitf', date: '2023-01-01', oppKey: '3', won: true }];
   const t = pathLines(all[0], 'p1', all, () => 'R16', false, hist);
-  yes(t.some((x) => x.startsWith('Wu against Rublev on the tour before this week: 1 win, 1 loss (last meeting 2025)')), t.join(' | '));
+  yes(t.some((x) => x.startsWith('Wu against Rublev on the tour before this week: 1 win, 1 loss; their last meeting: Rome 2025, won by Wu.')), t.join(' | '));
   yes(pathLines(all[0], 'p1', all, () => 'R16', false, [{ level: 'atp', date: '2025-01-01', oppKey: '9', won: true }]).some((x) => /never met/.test(x)), 'no meeting');
   eq(pathLines(all[0], 'p1', all, () => 'R16', false).length, 1, 'no history read: nothing said');
   const home = occasionLines({ m: { p1: 'C. Wong', p2: 'M. Navone', p1Key: 5, p2Key: 6, venue: { city: 'Hong Kong', country: 'HK' }, tour: 'ATP Hong Kong' }, w: 'p1', l: 'p2', countryOf: (k) => (k === 5 ? 'Hong Kong' : 'Argentina') });
