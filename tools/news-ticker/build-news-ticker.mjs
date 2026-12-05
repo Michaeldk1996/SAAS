@@ -209,7 +209,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
             earlierNotes: allCards.filter((c) => c !== m && c.finalScore && c.finalScore.winner && [c.p1Key, c.p2Key].map(String).includes(String(m[w + 'Key'])) && String(c.date) < String(m.date) && (commentaryByMatch[ek(c)] || {}).notes)
               .sort((a, b) => String(a.date).localeCompare(String(b.date))).map((c) => ({ opponent: surnameOf(String(c.p1Key) === String(m[w + 'Key']) ? c.p2 : c.p1), round: roundCode(rwOf(c)), notes: commentaryByMatch[ek(c)].notes })),
             quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts, physicalMust: phys.must || [],
-            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final'), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
+            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final', ((shard(m[w + 'Key']) || {}).matches) || []), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
             milestones: milestoneLines({ m, w, l, round: rw, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] }) .concat(occasionLines({ m, w, l, eventKey: ek(m), countryOf: (k) => { const pl0 = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return pl0 ? pl0.country : null; }, hist: { [w]: ((shard(m[w + 'Key']) || {}).matches) || [], [l]: ((shard(m[l + 'Key']) || {}).matches) || [] } })) });
           const pc = prev && prev.composed && prev.composed.version === COMPOSE_VERSION ? prev.composed : null;
           const ageH = (Date.parse(nowIso) - Date.parse(obs && obs.endedAt ? obs.endedAt : startIso(m))) / 3600000;

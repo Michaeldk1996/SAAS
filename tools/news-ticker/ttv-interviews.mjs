@@ -176,6 +176,9 @@ export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his 
 // a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
 // whatever its heading. Narrower than the body list, so "struggled with his forehand" stays a forehand note. "His usual
 // spring" is read as a body judgement until the founder rules on it (open since 2026-11-26).
+// founder 2026-12-05 (Shang, Hong Kong 2026: "back after foot surgery that kept him out for months" was dropped): a return
+// from surgery, an injury or a long absence is context for the report, kept under its own heading, never a body judgement
+export const NOTE_COMEBACK = /\b(back|return\w*|comeback)\b[^.]*\b(surgery|operation|injur\w*|absence|months)\b/i;
 export const NOTE_BODY_ANY = /\b(injur\w*|fitness|fit\b|not 100|hamper\w*|tired\w*|fatigu\w*|pain\w*|sore|limp\w*|discomfort|cramp\w*|leggy|heavy legs|usual spring|sluggish|physical(?:ly)? (?:struggl\w*|issues?|problems?|below|off))/i;
 const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
 
@@ -218,7 +221,7 @@ export function notesCheck(notes, transcript, players) {
     if (!okPlayer.has(String((n && n.player) || '').toLowerCase())) why.push('player');
     if (!NOTE_HEADINGS.includes(String((n && n.heading) || '').toLowerCase())) why.push('heading');
     if (note.length < 15 || note.length > 220 || /["“”?]|\b(commentator|commentators|commentary|highlights|broadcast|I|we|our)\b/.test(note)) why.push('wording');
-    const who = String((n && n.player) || '').toLowerCase(), head = String((n && n.heading) || '').toLowerCase();
+    const who = String((n && n.player) || '').toLowerCase(), comeback = NOTE_COMEBACK.test(note), head = comeback ? 'comeback' : String((n && n.heading) || '').toLowerCase();
     // tightened after the first measurement (founder 2026-11-26): about the player it is filed under, never a score, the body as events only
     if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
     if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
@@ -230,18 +233,19 @@ export function notesCheck(notes, transcript, players) {
     if (NOTE_ONE_POINT.test(note) && head !== 'highlight') why.push('one shot or one point: noise');
     if (head === 'highlight' && !NOTE_KEY_MOMENT.test(note)) why.push('a highlight is a point at a key moment (a break, a set point, a match point)');
     if (head === 'body' && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
-    if (head !== 'body' && NOTE_BODY_ANY.test(note)) why.push('a judgement on his body under another heading');
+    if (head !== 'body' && head !== 'comeback' && NOTE_BODY_ANY.test(note)) why.push('a judgement on his body under another heading');
     // an unclear "he" given to the wrong player: the words it rests on name only the OTHER player, and the note does not
     // name him either ("Alcaraz used the drop shot to drag Fritz forward" rests on words naming Fritz and is kept)
     { const own = foldWords(who).split(' '), oth = sur.filter((x) => x.toLowerCase() !== who).flatMap((x) => foldWords(x).split(' ')), hw = ' ' + heard + ' ';
       if (who !== 'both' && oth.length && oth.some((x) => hw.includes(' ' + x + ' ')) && !own.some((x) => hw.includes(' ' + x + ' ')) && !oth.some((x) => (' ' + foldWords(note) + ' ').includes(' ' + x + ' '))) why.push('the words it rests on name the other player'); }
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
     for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ')) { why.push(`number ${d} not in the transcript`); break; }
-    for (const w of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w} not in the transcript`); break; }
+    // a possessive is the same name (founder 2026-12-05: "Kecmanovic's" was refused although Kecmanovic is a player of the match)
+    for (const w0 of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) { const w = w0.replace(/'s?$/, ''); if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w0) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w0} not in the transcript`); break; } }
     if (why.length) { dropped.push({ note, why: why.join('; ') }); continue; }
     if (kept.length >= NOTES_MAX) break;
     const set = Number.isInteger(n.set) && n.set >= 1 && n.set <= 5 ? n.set : null, g = /^(\d)\s*[-–]\s*(\d)$/.exec(String(n.games || ''));
-    kept.push({ player: sur.find((x) => x.toLowerCase() === String(n.player).toLowerCase()) || 'both', heading: String(n.heading).toLowerCase(), tone: ['good', 'bad'].includes(n.tone) ? n.tone : 'neutral', note,
+    kept.push({ player: sur.find((x) => x.toLowerCase() === String(n.player).toLowerCase()) || 'both', heading: head, tone: ['good', 'bad'].includes(n.tone) ? n.tone : 'neutral', note,
       ...(set ? { set } : {}), ...(set && g ? { games: `${g[1]}-${g[2]}` } : {}), heard: String(n.heard).trim() });
   }
   return { notes: kept, dropped };

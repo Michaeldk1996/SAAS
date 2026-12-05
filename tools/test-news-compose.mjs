@@ -256,10 +256,11 @@ await ok('our read of the match (founder 2026-11-17): how the points compare wit
   const tight = { ...M, finalScore: { ...M.finalScore, display: '6-4, 6-4', sets: [{ p1: 6, p2: 4 }, { p1: 6, p2: 4 }] } };
   yes(/more one-sided than the score: Fritz won 60% of all points \(dominance ratio 2\.10\)\. You may say the score flattered Musetti\./.test(read(factSheet({ m: tight, w, l, rep: null }).text)), read(factSheet({ m: tight, w, l, rep: null }).text));
   yes(!/more one-sided/.test(read(factSheet({ m: M, w, l, rep: null }).text)), 'a 6–4, 6–2 score already says it');
-  // every point against the second serve; a high unreturned figure; the loser kept alive by saved break points
-  const ms = JSON.parse(JSON.stringify(M.matchStats)); ms.p1.raw['Return:2nd return points won'] = { won: 12, total: 12 }; ms.p2.raw['Service:Break Points Saved'] = { won: 5, total: 7 };
+  // founder 2026-12-05: no return figure here (it depends on both players), no praise for the loser's saved break points;
+  // a loser broken on every chance is far from clutch; a high unreturned figure stays
+  const ms = JSON.parse(JSON.stringify(M.matchStats)); ms.p1.raw['Return:2nd return points won'] = { won: 12, total: 12 }; ms.p2.raw['Service:Break Points Saved'] = { won: 5, total: 7 }; ms.p1.raw['Return:Break Points Converted'] = { won: 3, total: 3 };
   const r2 = read(factSheet({ m: { ...M, matchStats: ms }, w, l, rep: null, card: { p1: { ...FX.card.p1, unreturnedPct: 54 }, p2: FX.card.p2 } }).text);
-  yes(r2.includes('Fritz won every single point against the second serve of Musetti (12 of 12).') && r2.includes('54% of the serves of Fritz did not come back.') && r2.includes('Musetti kept the score close by saving 5 of 7 break points.'), r2);
+  yes(!/against the second serve/.test(r2) && r2.includes('54% of the serves of Fritz did not come back.') && !/kept the score close/.test(r2) && r2.includes('Musetti was broken on every break point he faced (3 of 3): far from clutch'), r2);
   yes(!/did not come back/.test(withCard), '41% unreturned is not a standout');
 });
 await ok('the ATP Finals group stage (founder 2026-11-18): the sheet says which group match it was, and the next group match is never a semi-final', () => {
@@ -528,6 +529,30 @@ await ok('a team event final is not a title (Medvedev Brisbane 2026: 22nd, never
   const hist = [fin('2021-02-02', 'ATP Cup'), fin('2021-09-12', 'US Open'), fin('2025-10-19', 'Almaty')];
   const line = milestoneLines({ m, w: 'p1', l: 'p2', round: 'Final', histW: hist, histL: [{}], eventKey: 'x' }).find((x) => /title number/.test(x));
   yes(/title number 3 /.test(line || ''), line);
+});
+
+await ok('coaching 2026-12-05: the next opponent with their record, a player at home in Hong Kong, a comeback and a possessive kept as notes, a close dominance ratio, the second serve only when it matters', async () => {
+  const card = (id, date, p1, p2, k1, k2, winner) => ({ id, date, time: '14:00', p1, p2, p1Key: k1, p2Key: k2, tour: 'ATP Hong Kong', tournamentRound: '', finalScore: winner ? { winner, sets: [{ p1: 6, p2: 2 }, { p1: 6, p2: 3 }] } : null });
+  const all = [card('past-1', '2026-01-06', 'Y. Wu', 'F. Marozsan', 1, 2, 'p1'), card('upcoming-2', '2026-01-08', 'A. Rublev', 'Y. Wu', 3, 1, null)];
+  const hist = [{ level: 'atp', date: '2024-03-01', oppKey: '3', won: false, round: '1/16-finals', year: '2024' }, { level: 'atp', date: '2025-05-01', oppKey: '3', won: true, round: 'Final', year: '2025' }, { level: 'atp', date: '2025-06-01', oppKey: '3', won: true, round: 'Qualifying', year: '2025' }, { level: 'chitf', date: '2023-01-01', oppKey: '3', won: true }];
+  const t = pathLines(all[0], 'p1', all, () => 'R16', false, hist);
+  yes(t.some((x) => x.startsWith('Wu against Rublev on the tour before this week: 1 win, 1 loss (last meeting 2025)')), t.join(' | '));
+  yes(pathLines(all[0], 'p1', all, () => 'R16', false, [{ level: 'atp', date: '2025-01-01', oppKey: '9', won: true }]).some((x) => /never met/.test(x)), 'no meeting');
+  eq(pathLines(all[0], 'p1', all, () => 'R16', false).length, 1, 'no history read: nothing said');
+  const home = occasionLines({ m: { p1: 'C. Wong', p2: 'M. Navone', p1Key: 5, p2Key: 6, venue: { city: 'Hong Kong', country: 'HK' }, tour: 'ATP Hong Kong' }, w: 'p1', l: 'p2', countryOf: (k) => (k === 5 ? 'Hong Kong' : 'Argentina') });
+  yes(home.some((x) => /Wong was playing at home/.test(x)), home.join(' | '));
+  const { notesCheck } = await import('./news-ticker/ttv-interviews.mjs');
+  const tr = 'shang is back after foot surgery that kept him out for many months last season and muller found a couple of big returns early to put pressure on kecmanovic serve';
+  const r = notesCheck([{ player: 'Shang', heading: 'body', tone: 'neutral', note: 'Shang was back after foot surgery that kept him out for many months last season.', heard: 'shang is back after foot surgery that kept him out' },
+    { player: 'Muller', heading: 'return', tone: 'good', note: "Muller found a couple of big returns early to put pressure on Kecmanovic's serve.", heard: 'found a couple of big returns early to put pressure on kecmanovic serve' }], tr, ['Shang', 'Comesana', 'Muller', 'Kecmanovic']);
+  eq(r.dropped, [], 'both kept'); eq(r.notes[0].heading, 'comeback', 'the comeback under its own heading');
+  const read = (t0) => (t0.split('## OUR READ OF THE MATCH')[1] || '').split('##')[0];
+  const ms = JSON.parse(JSON.stringify(M.matchStats)); ms.p1['Points:Return Points Won'] = 36; ms.p1['Points:Service Points Won'] = 66; ms.p2['Points:Return Points Won'] = 34; ms.p2['Points:Service Points Won'] = 64;
+  const close = read(factSheet({ m: { ...M, matchStats: ms }, w, l, rep: null }).text);
+  yes(/The points were close: dominance ratio Fritz/.test(close) && /Never call the gap clear/.test(close), close);
+  const weak = (fin) => { const m2 = JSON.parse(JSON.stringify(M.matchStats)); m2.p1['Service:2nd serve points won'] = 36; m2.p1['Service:1st serve percentage'] = fin; return factSheet({ m: { ...M, matchStats: m2 }, w, l, rep: null }).text; };
+  yes(/Something to follow for Fritz: he won only 36%/.test(weak(55)), 'a low first serve in: the second serve matters');
+  yes(!/Something to follow for Fritz/.test(weak(70)), 'a high first serve in: few second serves, nothing to say');
 });
 
 console.log(`\n${pass} passed, ${failed} failed`);
