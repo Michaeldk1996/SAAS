@@ -730,8 +730,9 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   if (sheet.interruptionMust && !NOTE_INTERRUPTION.test(full)) fail.push('the rain / roof / stoppage on the sheet is not told');
   if (sheet.drMust && !full.includes(sheet.drMust)) fail.push(`the close dominance ratio (${sheet.drMust}) is not told`);
   if (sheet.retirementMust && !/\bretir/i.test(full)) fail.push('the retirement and its reason on the sheet are not told');
-  // the dominance ratio belongs on the rating line, never in the text (founder 2026-11-13; it slipped in twice, 2026-12-02)
-  if (/dominance ratio/i.test(body)) fail.push('"dominance ratio" in the text: it belongs on the rating line only');
+  // the dominance ratio in the text only when the sheet gives it to tell (founder 2026-12-05 replaces 2026-11-13's "rating line only":
+  // "which got clearly communicated by the dominance ratio of 0.87"); a close win must tell it (drMust, above)
+  if (/dominance ratio/i.test(body) && !/dominance ratio/i.test(sheet.text || '')) fail.push('"dominance ratio" in the text but not on the sheet: it belongs on the rating line');
   // founder 2026-12-02: a body event seen in the match is key information and must be told
   for (const w of sheet.physicalMust || []) if (!new RegExp(`\\b${w.slice(0, 5)}`, 'i').test(full)) fail.push(`the physical news is not told (${w})`);
   if (sheet.next && !sheet.isFinal && !norm(full).toLowerCase().includes(norm(sheet.next).toLowerCase())) fail.push(`the next opponent (${sheet.next}) is not named`);

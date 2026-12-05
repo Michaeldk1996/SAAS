@@ -514,7 +514,10 @@ await ok('physical (founder 2026-12-02): a body event seen in the match is told,
   yes(checkComposed(GOOD, sh, { surnames: SUR }).failures.some((f) => /physical news is not told/.test(f)), 'not told: refused');
   yes(!checkComposed(GOOD.replace('All in all,', 'Physically, it is something to follow: Fritz vomited twice. All in all,'), sh, { surnames: SUR }).failures.some((f) => /physical news/.test(f)), 'told: passes');
   yes(checkComposed(GOOD, { ...SHEET, highlightMust: '95' }, { surnames: SUR }).failures.some((f) => /highlight on the sheet is not told/.test(f)), 'a highlight left out is refused');
-  refuses(GOOD.replace('All in all,', 'He finished with a dominance ratio of 1.63. All in all,'), /dominance ratio" in the text/);
+  // founder 2026-12-05: the ratio may be told when the sheet gives it; a sheet without it still refuses it
+  { const noDr = { ...SHEET, text: SHEET.text.replace(/[^\n]*dominance ratio[^\n]*\n?/gi, '') };
+    yes(checkComposed(GOOD.replace('All in all,', 'He finished with a dominance ratio of 1.63. All in all,'), noDr, { surnames: SUR }).failures.some((f) => /dominance ratio" in the text but not on the sheet/.test(f)), 'not on the sheet: refused');
+    yes(!checkComposed(GOOD.replace('All in all,', 'He finished with a dominance ratio of 2.10. All in all,'), SHEET, { surnames: SUR }).failures.some((f) => /dominance ratio" in the text/.test(f)), 'on the sheet: allowed'); }
   // 2026-12-03: "fast court" is the sheet's "plays fast" said another way; with no such line it stays refused
   const fastSheet = { ...SHEET, lines: [...(SHEET.lines || []), 'The court in Brisbane plays fast (our court-speed reading).'], text: SHEET.text + '\nThe court in Brisbane plays fast (our court-speed reading).' };
   const fastText = GOOD.replace('All in all,', 'It suited him on a fast court. All in all,');
