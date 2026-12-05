@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:09:58.501Z",
+  "generatedAt": "2026-12-05T03:44:35.330Z",
   "source": "Computed from board-finalized v5.1 archetype labels (playing-styles.json) x TML match results",
   "window": "2000-2026",
   "note": "Win% of row archetype vs column, over matches where BOTH players are in the deployed labelled roster. Full grid incl. the diagonal: same-archetype cells are 50% by construction (coin flip on style) and carry the real match count n. Off-diagonal cells below the sample floor show n but no pct. TEN-88 (2026-08-27 ruling): the current-season api-tennis supplement is now folded into the aggregate matrix as well as the per-player split, so published cells track the live season instead of stopping mid-January.",
@@ -7,10 +7,10 @@
   "bigServerFloorNote": "The bare \"Big Server\" primary is the thinnest bucket (7 players). If a future review moves any of them, its off-diagonal cells can fall below the sample floor — watch this row. All Court Elite (3 players) x Big Server is already below the floor and correctly shows n with no pct.",
   "minSampleN": 20,
   "rosterBasis": "deployed",
-  "playersLabelled": 250,
+  "playersLabelled": 251,
   "playerCountByPrimary": {
     "Big Server": 7,
-    "Big Server + First Strike": 38,
+    "Big Server + First Strike": 39,
     "Big Server + Complete Baseliner": 19,
     "Attacking Baseliner": 88,
     "Solid Baseliner": 48,
@@ -18,9 +18,9 @@
     "Solid Defender": 18,
     "All Court Elite": 3
   },
-  "matchesCounted": 16463,
-  "tmlMatchesCounted": 13422,
-  "supplementMatchesInMatrix": 3041,
+  "matchesCounted": 16479,
+  "tmlMatchesCounted": 13426,
+  "supplementMatchesInMatrix": 3053,
   "matchesInWindow": 78091,
   "tmlWalkoverExcluded": 413,
   "formRuleExcluded": 47,
@@ -61,9 +61,9 @@
         "note": "same archetype — coin flip on style"
       },
       "Big Server + First Strike": {
-        "pct": 52,
-        "n": 63,
-        "w": 33
+        "pct": 53,
+        "n": 64,
+        "w": 34
       },
       "Big Server + Complete Baseliner": {
         "pct": 32,
@@ -98,39 +98,39 @@
     },
     "Big Server + First Strike": {
       "Big Server": {
-        "pct": 48,
-        "n": 63,
+        "pct": 47,
+        "n": 64,
         "w": 30
       },
       "Big Server + First Strike": {
         "pct": 50,
-        "n": 221,
+        "n": 224,
         "note": "same archetype — coin flip on style"
       },
       "Big Server + Complete Baseliner": {
         "pct": 35,
-        "n": 512,
+        "n": 513,
         "w": 181
       },
       "Attacking Baseliner": {
-        "pct": 48,
-        "n": 1226,
+        "pct": 47,
+        "n": 1231,
         "w": 583
       },
       "Solid Baseliner": {
         "pct": 57,
-        "n": 623,
-        "w": 356
+        "n": 626,
+        "w": 357
       },
       "Counterpuncher": {
         "pct": 45,
-        "n": 593,
+        "n": 594,
         "w": 268
       },
       "Solid Defender": {
         "pct": 49,
-        "n": 261,
-        "w": 127
+        "n": 263,
+        "w": 128
       },
       "All Court Elite": {
         "pct": 12,
@@ -146,8 +146,8 @@
       },
       "Big Server + First Strike": {
         "pct": 65,
-        "n": 512,
-        "w": 331
+        "n": 513,
+        "w": 332
       },
       "Big Server + Complete Baseliner": {
         "pct": 50,
@@ -187,9 +187,9 @@
         "w": 83
       },
       "Big Server + First Strike": {
-        "pct": 52,
-        "n": 1226,
-        "w": 643
+        "pct": 53,
+        "n": 1231,
+        "w": 648
       },
       "Big Server + Complete Baseliner": {
         "pct": 38,
@@ -230,8 +230,8 @@
       },
       "Big Server + First Strike": {
         "pct": 43,
-        "n": 623,
-        "w": 267
+        "n": 626,
+        "w": 269
       },
       "Big Server + Complete Baseliner": {
         "pct": 34,
@@ -272,8 +272,8 @@
       },
       "Big Server + First Strike": {
         "pct": 55,
-        "n": 593,
-        "w": 325
+        "n": 594,
+        "w": 326
       },
       "Big Server + Complete Baseliner": {
         "pct": 42,
@@ -314,8 +314,8 @@
       },
       "Big Server + First Strike": {
         "pct": 51,
-        "n": 261,
-        "w": 134
+        "n": 263,
+        "w": 135
       },
       "Big Server + Complete Baseliner": {
         "pct": 38,
@@ -393,9 +393,9 @@
   },
   "surfaceNote": "matrixBySurface splits the same construction by court surface (hard/clay/grass). Same floor per surface; carpet/unknown dropped.",
   "surfaceMatchesCounted": {
-    "hard": 9935,
-    "clay": 4762,
-    "grass": 1664
+    "hard": 9946,
+    "clay": 4766,
+    "grass": 1665
   },
   "matrixBySurface": {
     "hard": {
@@ -406,9 +406,9 @@
           "note": "same archetype — coin flip on style"
         },
         "Big Server + First Strike": {
-          "pct": 56,
-          "n": 45,
-          "w": 25
+          "pct": 57,
+          "n": 46,
+          "w": 26
         },
         "Big Server + Complete Baseliner": {
           "pct": 41,
@@ -443,33 +443,33 @@
       },
       "Big Server + First Strike": {
         "Big Server": {
-          "pct": 44,
-          "n": 45,
+          "pct": 43,
+          "n": 46,
           "w": 20
         },
         "Big Server + First Strike": {
           "pct": 50,
-          "n": 130,
+          "n": 132,
           "note": "same archetype — coin flip on style"
         },
         "Big Server + Complete Baseliner": {
           "pct": 34,
-          "n": 321,
+          "n": 322,
           "w": 109
         },
         "Attacking Baseliner": {
           "pct": 48,
-          "n": 737,
+          "n": 741,
           "w": 357
         },
         "Solid Baseliner": {
           "pct": 55,
-          "n": 397,
-          "w": 220
+          "n": 399,
+          "w": 221
         },
         "Counterpuncher": {
           "pct": 46,
-          "n": 388,
+          "n": 389,
           "w": 179
         },
         "Solid Defender": {
@@ -491,8 +491,8 @@
         },
         "Big Server + First Strike": {
           "pct": 66,
-          "n": 321,
-          "w": 212
+          "n": 322,
+          "w": 213
         },
         "Big Server + Complete Baseliner": {
           "pct": 50,
@@ -533,8 +533,8 @@
         },
         "Big Server + First Strike": {
           "pct": 52,
-          "n": 737,
-          "w": 380
+          "n": 741,
+          "w": 384
         },
         "Big Server + Complete Baseliner": {
           "pct": 38,
@@ -575,8 +575,8 @@
         },
         "Big Server + First Strike": {
           "pct": 45,
-          "n": 397,
-          "w": 177
+          "n": 399,
+          "w": 178
         },
         "Big Server + Complete Baseliner": {
           "pct": 33,
@@ -617,8 +617,8 @@
         },
         "Big Server + First Strike": {
           "pct": 54,
-          "n": 388,
-          "w": 209
+          "n": 389,
+          "w": 210
         },
         "Big Server + Complete Baseliner": {
           "pct": 42,
@@ -787,7 +787,7 @@
         },
         "Big Server + First Strike": {
           "pct": 50,
-          "n": 56,
+          "n": 57,
           "note": "same archetype — coin flip on style"
         },
         "Big Server + Complete Baseliner": {
@@ -797,12 +797,12 @@
         },
         "Attacking Baseliner": {
           "pct": 45,
-          "n": 334,
+          "n": 335,
           "w": 150
         },
         "Solid Baseliner": {
-          "pct": 62,
-          "n": 156,
+          "pct": 61,
+          "n": 157,
           "w": 96
         },
         "Counterpuncher": {
@@ -811,9 +811,9 @@
           "w": 52
         },
         "Solid Defender": {
-          "pct": 49,
-          "n": 93,
-          "w": 46
+          "pct": 50,
+          "n": 94,
+          "w": 47
         },
         "All Court Elite": {
           "pct": 21,
@@ -871,8 +871,8 @@
         },
         "Big Server + First Strike": {
           "pct": 55,
-          "n": 334,
-          "w": 184
+          "n": 335,
+          "w": 185
         },
         "Big Server + Complete Baseliner": {
           "pct": 41,
@@ -912,9 +912,9 @@
           "w": 10
         },
         "Big Server + First Strike": {
-          "pct": 38,
-          "n": 156,
-          "w": 60
+          "pct": 39,
+          "n": 157,
+          "w": 61
         },
         "Big Server + Complete Baseliner": {
           "pct": 35,
@@ -996,8 +996,8 @@
           "w": 6
         },
         "Big Server + First Strike": {
-          "pct": 51,
-          "n": 93,
+          "pct": 50,
+          "n": 94,
           "w": 47
         },
         "Big Server + Complete Baseliner": {
@@ -1149,8 +1149,8 @@
           "w": 36
         },
         "Solid Defender": {
-          "pct": 53,
-          "n": 30,
+          "pct": 52,
+          "n": 31,
           "w": 16
         },
         "All Court Elite": {
@@ -1334,9 +1334,9 @@
           "w": 1
         },
         "Big Server + First Strike": {
-          "pct": 47,
-          "n": 30,
-          "w": 14
+          "pct": 48,
+          "n": 31,
+          "w": 15
         },
         "Big Server + Complete Baseliner": {
           "pct": 28,
@@ -1417,8 +1417,8 @@
   "byPlayerSupplement": {
     "source": "api-tennis 2026 finished fixtures",
     "loaded": true,
-    "matchesAdded": 3048,
-    "foldedIntoMatrix": 3041,
+    "matchesAdded": 3060,
+    "foldedIntoMatrix": 3053,
     "dedupedAgainstTml": 135,
     "walkoverExcluded": 26,
     "dedupTolDays": 1
@@ -1427,15 +1427,15 @@
     "note": "Closing odds per meeting row, both players. Book unlabelled (founder ruling): Bet365 for 2026, Pinnacle (Bet365 fallback) for earlier years; dash where no price. Coverage = share of meeting rows with a price on at least one side.",
     "sourceFiles": 23,
     "sourceRows": 59468,
-    "rows": 33020,
-    "priced": 30136,
-    "pricedPct": 91.3,
-    "rows2026": 6366,
+    "rows": 33052,
+    "priced": 30138,
+    "pricedPct": 91.2,
+    "rows2026": 6390,
     "priced2026": 4724,
-    "priced2026Pct": 74.2
+    "priced2026Pct": 73.9
   },
-  "byPlayerPlayers": 249,
-  "byPlayerEndpointsCounted": 33020,
+  "byPlayerPlayers": 250,
+  "byPlayerEndpointsCounted": 33052,
   "byPlayer": {
     "martin|a": {
       "name": "A. Martin",
@@ -2322,7 +2322,7 @@
       }
     },
     "pouille|l": {
-      "name": "Lucas Pouille",
+      "name": "L. Pouille",
       "vs": {
         "Attacking Baseliner": {
           "w": 9,
@@ -2511,7 +2511,7 @@
         },
         "Big Server + First Strike": {
           "w": 16,
-          "l": 18
+          "l": 19
         },
         "Counterpuncher": {
           "w": 19,
@@ -2663,7 +2663,7 @@
         },
         "Big Server + First Strike": {
           "w": 14,
-          "l": 21
+          "l": 22
         },
         "Big Server + Complete Baseliner": {
           "w": 22,
@@ -3098,7 +3098,7 @@
           "l": 33
         },
         "Big Server + First Strike": {
-          "w": 33,
+          "w": 34,
           "l": 16
         },
         "Big Server": {
@@ -3655,7 +3655,7 @@
       }
     },
     "ivashka|i": {
-      "name": "Ilya Ivashka",
+      "name": "I. Ivashka",
       "vs": {
         "Solid Baseliner": {
           "w": 10,
@@ -4098,7 +4098,7 @@
           "l": 7
         },
         "Big Server + First Strike": {
-          "w": 6,
+          "w": 7,
           "l": 8
         },
         "Counterpuncher": {
@@ -4147,7 +4147,7 @@
           "l": 16
         },
         "Big Server + First Strike": {
-          "w": 11,
+          "w": 12,
           "l": 14
         },
         "Big Server": {
@@ -4781,7 +4781,7 @@
           "l": 1
         },
         "Big Server + First Strike": {
-          "w": 4,
+          "w": 5,
           "l": 3
         }
       }
@@ -5778,7 +5778,7 @@
           "l": 14
         },
         "Big Server + First Strike": {
-          "w": 6,
+          "w": 7,
           "l": 13
         },
         "Counterpuncher": {
@@ -5819,7 +5819,7 @@
           "l": 5
         },
         "Big Server + First Strike": {
-          "w": 8,
+          "w": 9,
           "l": 11
         },
         "Counterpuncher": {
@@ -6116,7 +6116,7 @@
         },
         "Big Server + First Strike": {
           "w": 1,
-          "l": 3
+          "l": 4
         },
         "Solid Defender": {
           "w": 0,
@@ -6800,7 +6800,7 @@
         },
         "Big Server + First Strike": {
           "w": 1,
-          "l": 1
+          "l": 2
         },
         "Counterpuncher": {
           "w": 1,
@@ -7287,7 +7287,7 @@
           "l": 3
         },
         "Big Server + First Strike": {
-          "w": 8,
+          "w": 9,
           "l": 7
         },
         "Big Server + Complete Baseliner": {
@@ -7716,7 +7716,7 @@
           "l": 13
         },
         "Big Server + First Strike": {
-          "w": 17,
+          "w": 18,
           "l": 5
         },
         "All Court Elite": {
@@ -8046,7 +8046,7 @@
           "l": 9
         },
         "Big Server + First Strike": {
-          "w": 5,
+          "w": 6,
           "l": 3
         },
         "Solid Baseliner": {
@@ -8673,7 +8673,7 @@
           "l": 1
         },
         "Big Server + First Strike": {
-          "w": 2,
+          "w": 3,
           "l": 0
         },
         "Counterpuncher": {
@@ -9008,6 +9008,10 @@
           "w": 5,
           "l": 8
         },
+        "Big Server + First Strike": {
+          "w": 3,
+          "l": 1
+        },
         "Solid Baseliner": {
           "w": 9,
           "l": 2
@@ -9020,13 +9024,42 @@
           "w": 5,
           "l": 3
         },
+        "Solid Defender": {
+          "w": 2,
+          "l": 0
+        }
+      }
+    },
+    "blanch|d": {
+      "name": "D. Blanch",
+      "vs": {
+        "Attacking Baseliner": {
+          "w": 0,
+          "l": 5
+        },
+        "Solid Baseliner": {
+          "w": 1,
+          "l": 2
+        },
+        "Big Server": {
+          "w": 0,
+          "l": 1
+        },
+        "Counterpuncher": {
+          "w": 0,
+          "l": 1
+        },
         "Big Server + First Strike": {
           "w": 2,
           "l": 1
         },
         "Solid Defender": {
-          "w": 2,
-          "l": 0
+          "w": 1,
+          "l": 1
+        },
+        "Big Server + Complete Baseliner": {
+          "w": 0,
+          "l": 1
         }
       }
     },
@@ -9585,7 +9618,7 @@
           "l": 2
         },
         "Big Server + First Strike": {
-          "w": 0,
+          "w": 1,
           "l": 4
         },
         "Solid Defender": {
