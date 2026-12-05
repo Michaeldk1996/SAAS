@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { styleEarned, occasionLines, factSheet, checkComposed, composeReport, assemble, setStory, tiebreakScores, pathLines, physicalParagraph, matchQuotes, roundCode, noCommaBefore, COMPOSE_VERSION } from './news-ticker/compose.mjs';
+import { styleEarned, occasionLines, factSheet, checkComposed, composeReport, assemble, setStory, tiebreakScores, pathLines, physicalParagraph, matchQuotes, roundCode, noCommaBefore, milestoneLines, COMPOSE_VERSION } from './news-ticker/compose.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FX = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/fixtures/news-compose/stockholm-sf.json'), 'utf8'));
@@ -133,6 +133,7 @@ await ok('refuses a count written as a word when the sheet does not have it (a c
   eq(f('Alpha beat Beta. He saved two break points.').length, 1);
   eq(check(GOOD.replace('only 1 unforced error', 'only one unforced error')).failures, []);
 });
+await ok('a possessive name passes with or without the s, a stranger possessive does not', () => { const f = (t) => check(t).failures.filter((x) => /not on the sheet/.test(x)); eq(f(GOOD.replace('Next is Tirante', 'Next is Tirante, and Tirante\' serve')), []); refuses(GOOD.replace('Next is Tirante', 'Next is Tirante, not Sinner\' serve'), /"Sinner\'"/); });
 await ok('refuses a player who is not on the sheet, inside a sentence and at its start', () => { refuses(GOOD.replace('Next is Tirante', 'Next is Sinner'), /"Sinner"/); refuses(GOOD.replace('Next is Tirante in the final', 'Alcaraz is waiting for him now. Next is Tirante in the final'), /"Alcaraz"/); });
 await ok('a sentence that starts after a closing quotation mark is a sentence start, not an unknown name (measured 2026-11-15: "Nobody" cost a paid retry)', () => {
   const tiny = { text: 'Alpha beat Beta 6–4 in R1.', quotes: [], winner: 'Alpha', loser: 'Beta' };
@@ -519,6 +520,14 @@ await ok('physical (founder 2026-12-02): a body event seen in the match is told,
   yes(!checkComposed(fastText, fastSheet, { surnames: SUR }).failures.some((f) => /fast court/.test(f)), 'plays fast on the sheet: passes');
   yes(checkComposed(fastText, SHEET, { surnames: SUR }).failures.some((f) => /fast court/.test(f)), 'nothing on the sheet: refused');
   eq(physicalParagraph(m, [], { bodyNotes: [] }).facts, [], 'nothing seen, nothing told');
+});
+
+await ok('a team event final is not a title (Medvedev Brisbane 2026: 22nd, never 23rd)', () => {
+  const m = { p1: 'D. Medvedev', p2: 'B. Nakashima', tour: 'ATP Brisbane', date: '2026-01-11' };
+  const fin = (d, t) => ({ level: 'atp', round: 'Final', won: true, date: d, tournament: t, eventKey: d });
+  const hist = [fin('2021-02-02', 'ATP Cup'), fin('2021-09-12', 'US Open'), fin('2025-10-19', 'Almaty')];
+  const line = milestoneLines({ m, w: 'p1', l: 'p2', round: 'Final', histW: hist, histL: [{}], eventKey: 'x' }).find((x) => /title number/.test(x));
+  yes(/title number 3 /.test(line || ''), line);
 });
 
 console.log(`\n${pass} passed, ${failed} failed`);

@@ -297,6 +297,8 @@ export function matchQuotes(m, eventKey, items, exclude = '') {
 // histW / histL = the two players' career-history rows; only tour-level rows before this match are counted. Every line
 // says "in our records": a history with a gap would count low.
 const SLAM_RE = /australian open|french open|roland garros|wimbledon|us open/i;
+// a team event final is not a title (Medvedev, Brisbane 2026: the 2021 ATP Cup final made his 22nd title read "23rd")
+const TEAM_RE = /atp cup|united cup|davis cup|laver cup|hopman cup/i;
 const ROUND_RANK = { '1/8-finals': 4, 'round of 16': 4, r16: 4, 'quarter-finals': 5, qf: 5, 'semi-finals': 6, sf: 6, final: 7, f: 7 };
 const rankOf = (r) => ROUND_RANK[String(r || '').toLowerCase().split(' - ').pop().trim()] || 0;
 const ORDINAL = (n) => (n === 1 ? 'first' : n === 2 ? 'second' : n === 3 ? 'third' : `${n}th`);
@@ -306,7 +308,7 @@ export function milestoneLines({ m, w, l, round, histW = [], histL = [], eventKe
   const hw = before(histW), hl = before(histL), fin = (h) => h.filter((r) => rankOf(r.round) === 7), slam = (h) => h.filter((r) => SLAM_RE.test(String(r.tournament || '')));
   if (!rn || !histW.length) return out;   // (the occasion lines are built apart: occasionLines)
   if (rn === 7) {
-    const titles = fin(hw).filter((r) => r.won).length + 1, slamTitles = fin(slam(hw)).filter((r) => r.won).length + 1;
+    const titles = fin(hw).filter((r) => r.won && !TEAM_RE.test(String(r.tournament || ''))).length + 1, slamTitles = fin(slam(hw)).filter((r) => r.won).length + 1;
     out.push(`In our records this is tour-level title number ${titles} for ${W}${slamNow ? ` and his ${ORDINAL(slamTitles)} Grand Slam title${slamTitles >= 2 && slamTitles <= 5 ? ` (a ${['', '', 'two', 'three', 'four', 'five'][slamTitles]}-time Grand Slam champion)` : ''}` : ''}.`);   // "champion" on the sheet: the founder's own opening cost a paid retry twice
     const lostHere = fin(hw).filter((r) => !r.won && String(r.tournament || '').toLowerCase() === String(m.tour || '').toLowerCase()).map((r) => r.year).sort();
     if (lostHere.length) out.push(`${W} lost the final here in ${lostHere[lostHere.length - 1]}.`);
@@ -685,7 +687,7 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   const OK_CAPS = new Set(['qf', 'sf', 'all', 'next', 'quote']);
   const nameBody = full.replace(/"[^"]*"/g, ' QUOTE. ');   // the word after a quotation opens a sentence, whether or not the quote ends on a full stop (founder's own model: '... moving well" Something to follow up')   // a quotation that ends its sentence: the next word opens a sentence
   for (const mm of nameBody.matchAll(/(^|[.!?:…]["')]*\s+|\n\s*)?(\p{Lu}[\p{L}'-]+)/gu)) {
-    const w = mm[2].toLowerCase().replace(/'s$/, ''), opener = mm[1] !== undefined || mm.index === 0;   // "Dahlin's" is Dahlin
+    const w = mm[2].toLowerCase().replace(/'s?$/, ''), opener = mm[1] !== undefined || mm.index === 0;   // "Dahlin's" is Dahlin, "Fucsovics'" is Fucsovics
     if (ix.caps.has(w) || OK_CAPS.has(w)) continue;
     if (opener && !surnames.has(w)) continue;
     fail.push(`"${mm[2]}" is not on the sheet`);
