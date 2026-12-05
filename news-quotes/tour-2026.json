@@ -2,8 +2,70 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-05T14:27:59.935Z",
+ "updatedAt": "2026-12-05T15:28:49.353Z",
  "items": [
+  {
+   "id": "quote-92def0b5b9603c",
+   "type": "quote",
+   "playerId": "40058",
+   "opponentId": null,
+   "player": "J. Fonseca",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T14:31:12.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think everyone has weaknesses … I needed time to think, and that was an important moment for me.",
+   "originalText": "Ich glaube, jeder hat Schwächen … Ich brauchte Zeit zum Nachdenken, und das war ein wichtiger Moment für mich.",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennis MAGAZIN",
+   "sourceUrl": "https://www.tennismagazin.de/news/joao-fonseca-ich-brauchte-psychologische-unterstuetzung/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On accepting weaknesses and seeking psychological help",
+   "setting": "at a sponsor's client event in Porto Feliz on 28 November",
+   "sourceHash": "6cb8e37d7f220f14",
+   "publishedAt": "2026-12-05T15:28:49.353Z"
+  },
+  {
+   "id": "quote-e9f8564d2bc9e6",
+   "type": "quote",
+   "playerId": "40058",
+   "opponentId": null,
+   "player": "J. Fonseca",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T14:31:12.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The pressure really kept growing this year … Before, I was just the underdog, I just played. This year I started thinking a bit more – which is normal. … but it affected me somehow",
+   "originalText": "Der Druck ist in diesem Jahr wirklich immer größer geworden … Früher war ich nur der Underdog, ich habe einfach gespielt. In diesem Jahr habe ich angefangen, etwas mehr nachzudenken – was normal ist. … aber es hat mich irgendwie beeinflusst",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennis MAGAZIN",
+   "sourceUrl": "https://www.tennismagazin.de/news/joao-fonseca-ich-brauchte-psychologische-unterstuetzung/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On growing pressure after no longer being the underdog",
+   "setting": "at his sponsor's client event in Porto Feliz on 28 November",
+   "sourceHash": "4eafcdcc896eedb6",
+   "publishedAt": "2026-12-05T15:28:49.353Z"
+  },
   {
    "id": "quote-aca64c437e57c9",
    "type": "quote",
@@ -6834,6 +6896,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-3b1446a2bbf6e7",
+   "type": "digest",
+   "version": 1,
+   "playerId": "40058",
+   "player": "J. Fonseca",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-05T14:31:12.000Z",
+   "members": [
+    "quote-92def0b5b9603c",
+    "quote-e9f8564d2bc9e6"
+   ],
+   "memberHash": "9124534dd2140084",
+   "digestedAt": "2026-12-05T15:28:49.353Z",
+   "blocks": [
+    {
+     "label": "on growing pressure after no longer being the underdog",
+     "text": "The pressure really kept growing this year. Before, I was just the underdog, I just played. This year I started thinking a bit more, which is normal, but it affected me somehow.",
+     "from": [
+      "quote-e9f8564d2bc9e6"
+     ]
+    },
+    {
+     "label": "on accepting weaknesses and taking time to think",
+     "text": "I think everyone has weaknesses. I needed time to think, and that was an important moment for me.",
+     "from": [
+      "quote-92def0b5b9603c"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-fd51b04e17ecd4",
