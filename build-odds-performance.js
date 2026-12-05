@@ -465,6 +465,18 @@ function summarize(b, minMatches) {
 // Build
 // ---------------------------------------------------------------------------
 
+/** The roster: player-profiles.json (the eager BOARD roster, empty off-season — the pipeline failed every run from
+ *  3 Dec 2026 when the board emptied) plus every player who already has a shard, as build-market-edge.js does. */
+function rosterProfiles(profilesPath, outDir) {
+  const profiles = JSON.parse(fs.readFileSync(profilesPath, 'utf8')).players || {};
+  if (fs.existsSync(outDir)) for (const f of fs.readdirSync(outDir)) {
+    const m = /^(\d+)\.json$/.exec(f);
+    if (!m || profiles[m[1]]) continue;
+    try { const s = JSON.parse(fs.readFileSync(path.join(outDir, f), 'utf8')); if (s && s.name) profiles[m[1]] = { name: s.name }; } catch (e) { /* unreadable shard: rebuilt only if the board has him */ }
+  }
+  return profiles;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const minIdx = args.indexOf('--min');
@@ -472,7 +484,7 @@ function main() {
   const quiet = args.includes('--quiet');
   const log = (...a) => { if (!quiet) console.log(...a); };
 
-  const profiles = JSON.parse(fs.readFileSync(PROFILES_PATH, 'utf8')).players || {};
+  const profiles = rosterProfiles(PROFILES_PATH, OUT_DIR);
 
   // Our players, indexed by full key and by surname for the prefix fallback.
   const byFullKey = new Map();
@@ -808,6 +820,7 @@ function main() {
 // SAME name logic rather than a second copy of it. A duplicated joiner is exactly the
 // drift that lost Vallejo and Shang from career-splits; one implementation, two callers.
 module.exports = {
+  rosterProfiles,
   keyFromOurName, keyFromArchiveName, devig, summarize,
   readCsv, ourCandidateKeys, fullKey, LEVEL_ALIASES, ARCHIVE_PAGE_SPELLINGS,
   archiveOverride, ARCHIVE_NAME_ALIASES, ARCHIVE_NAME_BLOCK, ARCHIVE_ALIAS_NAMES,
