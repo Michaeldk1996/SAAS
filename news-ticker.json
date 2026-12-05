@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-05T10:46:29.160Z",
+ "generatedAt": "2026-12-05T12:08:08.560Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 267,
+   "items": 271,
    "byType": {
-    "quote": 216,
-    "digest": 51
+    "quote": 219,
+    "digest": 52
    },
    "latestTimestamp": "2026-12-05T10:06:00.000Z",
-   "updatedAt": "2026-12-05T10:46:29.160Z"
+   "updatedAt": "2026-12-05T12:08:08.560Z"
   },
   {
    "key": "3120",
@@ -131,6 +131,141 @@
    "setting": "in a press conference at World Team Tennis in New York",
    "sourceHash": "8e5d413ebf3f7d5c",
    "publishedAt": "2026-12-05T02:44:29.661Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "digest-a543a89d22ac1e",
+   "type": "digest",
+   "version": 1,
+   "playerId": "38839",
+   "player": "J. Kumstat",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-05T00:00:00.000Z",
+   "members": [
+    "quote-71386200233e6c",
+    "quote-d1a49f8f249310"
+   ],
+   "memberHash": "f8b493daf5a8fe8e",
+   "digestedAt": "2026-12-05T11:26:57.204Z",
+   "blocks": [
+    {
+     "label": "on his goal of reaching the Top 400",
+     "text": "From the start of the season, I had a goal that it would be good to be in the Top 400.",
+     "from": [
+      "quote-71386200233e6c"
+     ]
+    },
+    {
+     "label": "on his family attending the Hamburg final",
+     "text": "My parents and my uncle, with one friend, also came to the Hamburg final. I finished the semi-final on Saturday around 4 p.m., and so in the evening they told me that they were coming the next day.",
+     "from": [
+      "quote-d1a49f8f249310"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "2631a37be5634fe1",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-1ff71596920cf6",
+   "type": "quote",
+   "playerId": "902",
+   "opponentId": null,
+   "player": "J. Mensik",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I’ve known Jan from a very young age, … When we were both kids, we grew up in the same club. We shared the court many times during practises… He was always a quiet guy, but always a hard worker. I could tell the best things in him. I’m really excited to follow him at the Next Gen Finals.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/kumstat-challenger-2026-feature",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "sourceHash": "8ed73c4d50cd194d",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
+   "topic": "On childhood clubmate Jan reaching Next Gen Finals",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-71386200233e6c",
+   "type": "quote",
+   "playerId": "38839",
+   "opponentId": null,
+   "player": "J. Kumstat",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "From the start of the season, I had a goal that it would be good to be in the Top 400,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/kumstat-challenger-2026-feature",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his goal of reaching the Top 400",
+   "sourceHash": "6c0a1e08476933cf",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-d1a49f8f249310",
+   "type": "quote",
+   "playerId": "38839",
+   "opponentId": null,
+   "player": "J. Kumstat",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "My parents and my uncle, with one friend, also came to the Hamburg final. I finished the semi-final Saturday around 4 p.m., and so in the evening they told me that they are coming the next day,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/kumstat-challenger-2026-feature",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his family attending the Hamburg final",
+   "sourceHash": "694475fc198dcd40",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1269,147 +1404,6 @@
    "settingTried": true,
    "sourceHash": "4598fd417dc9500c",
    "publishedAt": "2026-12-01T02:10:14.283Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-dd552b5387959b",
-   "type": "quote",
-   "playerId": "1895",
-   "opponentId": null,
-   "player": "A. Bublik",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-01T01:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Well, that's the best thing you can do; it's probably every tennis player's dream. Winning only Grand Slams and nothing else is absolutely normal, I think. There's nothing wrong with that, … If we talk about Carlos, everything was already in place when he was 18. Sasha, on the other hand, reached his peak almost at 30. But he absolutely deserved it.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/alexander-bublik-defends-zverevs-world-no-1-ranking-with-blunt-message-about-sinner-and-alcaraz-not-his-problem",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Zverev winning only two Grand Slams",
-   "setting": "in an interview",
-   "sourceHash": "62538a3d8feee136",
-   "publishedAt": "2026-12-01T02:10:14.283Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-86c79b27330ea9",
-   "type": "digest",
-   "version": 1,
-   "playerId": "372",
-   "player": "F. Cobolli",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-01T00:00:00.000Z",
-   "members": [
-    "quote-5e5a5b3cbd1e3b",
-    "quote-dce7d48d81a3bf"
-   ],
-   "memberHash": "aad9f7fa71bfe011",
-   "digestedAt": "2026-12-01T14:50:14.174Z",
-   "blocks": [
-    {
-     "label": "on a fellow player's rapid rise this season",
-     "text": "We have more or less the same character. He has started playing the same tournaments as me this season, and he has grown up really quickly. His talent is really broad, and he's a very good guy. I hope he can achieve everything he deserves.",
-     "from": [
-      "quote-5e5a5b3cbd1e3b",
-      "quote-dce7d48d81a3bf"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "e8bef232e0d6c9c7",
-   "publishedAt": "2026-12-01T15:04:44.208Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-d3b5098c24221d",
-   "type": "digest",
-   "version": 1,
-   "playerId": "38264",
-   "player": "F. Cina",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-01T00:00:00.000Z",
-   "members": [
-    "quote-3a80a1807234da",
-    "quote-d363eda289c4d4"
-   ],
-   "memberHash": "ffc4580648f14065",
-   "digestedAt": "2026-12-01T14:50:14.174Z",
-   "blocks": [
-    {
-     "label": "after his five-set win on Grand Slam debut",
-     "text": "It was a pleasure because it was my first time in a Grand Slam main draw. I had never played a best-of-five-set match, so I was tight. But we won in the fifth and it was amazing. I played the best match I could. It was really amazing.",
-     "from": [
-      "quote-d363eda289c4d4"
-     ]
-    },
-    {
-     "label": "on his friendship with Flavio and the Italian players",
-     "text": "I've known Flavio for a long time. He's a really good guy, and we joke around when we're together. I'm really happy with what he's doing because he deserves everything. I also have a good relationship with the other Italian players. We usually train and spend time together, which is good for me because they have more experience than I do and can help me.",
-     "from": [
-      "quote-3a80a1807234da"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "5c3365873154b9f2",
-   "publishedAt": "2026-12-01T15:04:44.208Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-3a80a1807234da",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-01T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I've known Flavio for a long time, … He's a really good guy, and we joke around when we're together. I'm really happy with what he's doing because he deserves everything. I also have a good relationship with the other Italian players. We usually train and spend time together, which is good for me because they have more experience than I do and can help me.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/cina-meet-the-next-gen-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his friendship with Flavio and Italian players",
-   "sourceHash": "8e0529095b5e3688",
-   "publishedAt": "2026-12-01T15:04:44.208Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
