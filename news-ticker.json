@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-05T00:25:53.844Z",
+ "generatedAt": "2026-12-05T02:44:29.661Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 265,
+   "items": 266,
    "byType": {
-    "quote": 214,
+    "quote": 215,
     "digest": 51
    },
-   "latestTimestamp": "2026-12-04T13:25:24.000Z",
-   "updatedAt": "2026-12-05T00:25:53.844Z"
+   "latestTimestamp": "2026-12-05T02:00:00.000Z",
+   "updatedAt": "2026-12-05T02:44:29.661Z"
   },
   {
    "key": "3120",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-a0d2e592cf7b26",
+   "type": "quote",
+   "playerId": "1894",
+   "opponentId": null,
+   "player": "T. Paul",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T02:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think in most other sports you don’t see players get equity in the teams that they’re on, … Maybe post-career, to have equity in a team is a cool thing, and especially a World Team Tennis team. I don’t know too many athletes that have equity in the team that they’re on. I think it’s a little strange. But if Coco got equity, good on her, that’s awesome.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/other/tommy-paul-discovers-he-owns-a-stake-in-world-team-tennis-i-gotta-read-the-contract",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On players owning equity in World Team Tennis teams",
+   "setting": "in a press conference at World Team Tennis in New York",
+   "sourceHash": "8e5d413ebf3f7d5c",
+   "publishedAt": "2026-12-05T02:44:29.661Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-4e90db2ee1ec18",
    "type": "quote",
@@ -1376,37 +1408,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On having a similar character to someone else",
    "sourceHash": "e76e05606fee9604",
-   "publishedAt": "2026-12-01T15:04:44.208Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d363eda289c4d4",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-01T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It was a pleasure because it was my first time in a Grand Slam main draw, … I never played a best-of-five set match, so I was tight. But we won in the fifth and it was amazing. I played the best match I could. It was really amazing.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/cina-meet-the-next-gen-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his five-set win on Grand Slam debut",
-   "sourceHash": "1a43f1f08f61d6bb",
    "publishedAt": "2026-12-01T15:04:44.208Z",
    "file": "news-ticker/tour-2026.json"
   }
