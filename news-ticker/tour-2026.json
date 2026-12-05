@@ -2,8 +2,80 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-05T12:08:08.560Z",
+ "updatedAt": "2026-12-05T15:07:46.661Z",
  "items": [
+  {
+   "id": "digest-fd51b04e17ecd4",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1104",
+   "player": "F. Cerundolo",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-05T14:15:00.000Z",
+   "members": [
+    "quote-aca64c437e57c9",
+    "quote-dbaab4421729a0"
+   ],
+   "memberHash": "e424f5843df93a38",
+   "digestedAt": "2026-12-05T14:27:59.935Z",
+   "blocks": [
+    {
+     "label": "on training for five days with Novak Djokovic",
+     "text": "Novak Djokovic invited me to train with him for five days this year. I know his manager. He sent me a message after a tournament to ask me what I was doing. I had no idea. We were in Europe and I didn't really have any plans. He asked me if I wanted to come train near where he lives. I said to my coach: He's inviting me to train with him this week, isn't he? Four or five days? … Not that much, because in the end, I'm a rival on the tour today. I wouldn't call myself a direct rival, because I can't compare myself to him, but I can face him any week if the draw brings us together. We did drills, played points, practiced, worked in the gym, everything. He says things. He doesn't necessarily give you direct advice, but he talks to you and says: What do you think? How do you see things?",
+     "from": [
+      "quote-aca64c437e57c9"
+     ]
+    },
+    {
+     "label": "on his first match against Rafael Nadal",
+     "text": "He was deliberately jumping and running so that I would see him… I was walking ahead and he was right behind me, breathing down my neck.",
+     "from": [
+      "quote-dbaab4421729a0"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "db6344a245af2337",
+   "publishedAt": "2026-12-05T15:07:46.661Z"
+  },
+  {
+   "id": "quote-aca64c437e57c9",
+   "type": "quote",
+   "playerId": "1104",
+   "opponentId": null,
+   "player": "F. Cerundolo",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T14:15:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Novak Djokovic invited me to train with him for five days this year. I know his manager. He sent me a message after a tournament to ask me what I was doing. I had no idea. We were in Europe and I didn't really have any plans. He asked me if I wanted to come train near where he lives. I said to my coach: \"He's inviting me to train with him this week, isn't he? Four or five days? … Not that much, because in the end, I'm a rival on the tour today. I wouldn't call myself a direct rival, because I can't compare myself to him, but I can face him any week if the draw brings us together. We did drills, played points, practiced, worked in the gym, everything. He says things. He doesn't necessarily give you direct advice, but he talks to you and says: \"What do you think? How do you see things?",
+   "originalText": "Novak Djokovic m’a invité à m’entraîner avec lui pendant cinq jours cette année. Je connais son manager. Il m’a envoyé un message après un tournoi pour me demander ce que je faisais. Je n’en savais rien. On était en Europe et je n’avais pas vrai­ment de projets. Il m’a demandé si je voulais venir m’en­traîner vers chez lui. J’ai dit à mon entraî­neur : « Il m’in­vite à m’en­traîner avec lui cette semaine, n’est‐ce pas ? Quatre ou cinq jours ? … Pas tant que ça, car au final, je suis un rival sur le circuit aujourd’hui. Je ne me quali­fie­rais pas de rival direct, car je ne peux pas me comparer à lui, mais je peux l’af­fronter n’im­porte quelle semaine si le tirage au sort nous réunit. On a fait des exer­cices, joué des points, pratiqué, travaillé en salle de sport, tout. Il dit des choses. Il ne te donne pas forcé­ment de conseil direct, mais il te parle et te dit : « Qu’est‐ce que tu en penses ? Comment tu vois les choses ?",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/francisco-cerundolo-qui-sest-entraine-pendant-plusieurs-jours-avec-novak-djokovic-il-ne-ma-pas-vraiment-donne-de-conseils-et-cela-pour-une-raison",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On training for five days with Novak Djokovic",
+   "setting": "on a YouTube podcast",
+   "sourceHash": "5c55b0aa48b7999f",
+   "publishedAt": "2026-12-05T15:07:46.661Z"
+  },
   {
    "id": "quote-dbaab4421729a0",
    "type": "quote",
