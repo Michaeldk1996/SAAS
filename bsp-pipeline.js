@@ -6666,7 +6666,7 @@ async function buildPlayerProfiles(matches, surfaceMap) {
   // Split (TEN-206). `profiles` now holds the wide roster; the EAGER file must
   // keep only the keys it had before this change, or every page load pays for
   // the widening. Shards carry the rest.
-  const eagerProfiles = eagerSplit(profiles, eagerKeys, seedPlayers.size, atpStandingRows);
+  const eagerProfiles = eagerSplit(profiles, eagerKeys, seedPlayers.size);
 
   return {
     fetchedAt: new Date().toISOString(),
@@ -6683,14 +6683,12 @@ async function buildPlayerProfiles(matches, surfaceMap) {
 
 // The eager set = today's board players + their opponents. Off-season the board is empty (3 Dec 2026: every data
 // run wrote 0 eager profiles and 0 roster players, the market-performance step refused to publish and the site froze),
-// so with no board player it falls back to every built profile ranked in this week's ATP top 200.
-const EAGER_OFFSEASON_RANK = 200;
-function eagerSplit(profiles, eagerKeys, seedCount, standings) {
-  let keys = eagerKeys;
-  if (!seedCount) keys = new Set((standings || []).filter((r) => r && r.rank != null && r.rank <= EAGER_OFFSEASON_RANK).map((r) => String(r.key)));
+// so with no board player it falls back to every built profile (the wide roster the shards carry).
+function eagerSplit(profiles, eagerKeys, seedCount) {
+  const keys = seedCount ? eagerKeys : new Set(Object.keys(profiles));
   const out = {};
   for (const key of Object.keys(profiles)) if (keys.has(key)) out[key] = profiles[key];
-  if (!seedCount) console.log(`Off-season: no board players — eager set = ${Object.keys(out).length} profiled player(s) in the ATP top ${EAGER_OFFSEASON_RANK}.`);
+  if (!seedCount) console.log(`Off-season: no board players — eager set = all ${Object.keys(out).length} built profile(s).`);
   return out;
 }
 
