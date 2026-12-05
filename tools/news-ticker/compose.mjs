@@ -234,7 +234,7 @@ export function pathLines(m, w, all, rc, isFinal, histW = []) {
     if (histW && histW.length) { const won = met.filter((r) => r.won).length, lost = met.length - won;
       // where and when they met (founder 2026-12-05: "in Rome three years ago")
       const last = met.slice().sort((x, y) => String(x.date).localeCompare(String(y.date))).pop(), at = last ? `${String(last.tournament || '').replace(/^ATP /, '')} ${last.year || String(last.date).slice(0, 4)}`.trim() : '';
-      out.push(!met.length ? `${W} and ${O} have never met on the tour in our records.` : `${W} against ${O} on the tour before this week: ${won} win${won === 1 ? '' : 's'}, ${lost} loss${lost === 1 ? '' : 'es'}; ${met.length === 1 ? 'their only meeting' : 'their last meeting'}: ${at}, won by ${last.won ? W : O}. Say it with the next opponent when it adds something ("a player he has beaten twice in two meetings", "who beat him in their only meeting, in Rome in 2023").`); } }
+      out.push(!met.length ? `${W} and ${O} have never met on the tour in our records.` : `${W} against ${O} on the tour before this week: ${won} win${won === 1 ? '' : 's'}, ${lost} loss${lost === 1 ? '' : 'es'}; ${met.length === 1 ? 'their only meeting' : 'their last meeting'}: ${at}, won by ${last.won ? W : O}. Say it with the next opponent when it adds something ("a player he has beaten twice in two meetings", "who beat him in their only meeting, in Rome in 2023", "who has beaten him 3 times, their last meeting in Chengdu in 2023"; never "most recently").`); } }
   return out;
 }
 
@@ -477,7 +477,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const sets = (m.finalScore.sets || []).map((s) => `${s[w]}–${s[l]}`), tbs = tiebreakScores(m.finalScore);
   // the round of 16 of a Grand Slam is R4, as in the founder's previews
   const rcode = round ? (bestOf === 5 && /round of 16/i.test(String(round)) ? 'R4' : roundCode(round)) : null;
-  const res = [`${W} beat ${L} ${sets.map((s, i) => (tbs[i] ? `${s} (tiebreak ${tbs[i]})` : s)).join(', ')}${m.retired ? ' (retirement)' : ''}${rcode ? ` in ${rcode}` : ''}.`];
+  const res = [`${W} beat ${L} ${sets.map((s, i) => (tbs[i] ? `${s} (tiebreak ${tbs[i]})` : s)).join(', ')}${m.retired ? ` (retirement: ${L} retired at ${sets.join(', ')}, ${W}'s games first; say this score)` : ''}${rcode ? ` in ${rcode}` : ''}.`];
   const h = rep && rep.fields && rep.fields.h2h;
   // head to head only in a big rivalry (founder 2026-11-15): both in the top 10 and 10 meetings or more
   if (h && h.n >= H2H_MIN_MEETINGS && [w, l].every((k) => num(m[k + 'Rank']) != null && m[k + 'Rank'] <= H2H_TOP_RANK)) { const a = h.a, b2 = h.n - h.a; res.push(a === b2 ? `Big rivalry: the head-to-head is now level at ${a}–${b2}.` : `Big rivalry: ${a > b2 ? W : L} now leads the head-to-head ${Math.max(a, b2)}–${Math.min(a, b2)}.`); }
@@ -591,7 +591,9 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   { const c = []; if (m.surface) c.push(`${m.surface} court${m.venue && m.venue.indoor ? ', indoors' : ''}.`);
     if (cs && m.venue && m.venue.city) c.push(`The court in ${m.venue.city} plays ${cs === 'medium' ? 'at a medium pace' : cs} (our court-speed reading${m.courtSpeed.abstractSpeedYear ? ` from ${m.courtSpeed.abstractSpeedYear}` : ''}; do not print the year).`);
     { const cv = m.courtSpeed || {}, idx = num(cv.speed), y = num(cv.abstractSpeedYear), now = y ? num(cv['as' + y]) : null, before = y ? num(cv['as' + (y - 1)]) : null;
-      if (idx != null) c.push(`Court speed index: ${idx} out of 100${now != null && before != null && Math.abs(now - before) >= 0.05 ? `; the court plays ${now > before ? 'faster' : 'slower'} than last year here` : ''} (you may give the index once, "a speed index of ${idx} out of 100").`); }
+      // founder 2026-12-05 round 4: the abstract speed ("1.24"), never the 0-100 index; the pace always in words
+      if (now != null) c.push(`Abstract court speed: ${now.toFixed(2)}${before != null && Math.abs(now - before) >= 0.05 ? `; the court plays ${now > before ? 'faster' : 'slower'} than last year here` : ''} (a figure only when the court explains the match, "an abstract court speed of ${now.toFixed(2)}"; never a speed index or "out of 100").`);
+      else if (idx != null && !cs) c.push(`The court plays ${idx >= 69 ? 'fast' : idx <= 43 ? 'slow' : 'at a medium pace'}.`); }
     add('CONDITIONS', c); }
   // No two reports built the same way (founder 2026-11-15): the opening, the number paragraph and the ending of THIS
   // report are picked here, by match, from the shapes the founder listed; a shape that needs a fact the sheet lacks
@@ -626,7 +628,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const hash = crypto.createHash('sha256').update(JSON.stringify([COMPOSE_VERSION, text, quotes.map((q) => q.text)])).digest('hex').slice(0, 16);
   // the next opponent the sheet names: the report must name him (founder 2026-11-26: it was sometimes dropped)
   const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, interruptionMust: !!(nf && nf.interruptionMust), drMust, retirementMust: !!(nf && nf.retirementMust), physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, retiredAt: m.retired && sets.length ? sets[sets.length - 1] : null, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, interruptionMust: !!(nf && nf.interruptionMust), drMust, retirementMust: !!(nf && nf.retirementMust), physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -730,6 +732,16 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   if (sheet.interruptionMust && !NOTE_INTERRUPTION.test(full)) fail.push('the rain / roof / stoppage on the sheet is not told');
   if (sheet.drMust && !full.includes(sheet.drMust)) fail.push(`the close dominance ratio (${sheet.drMust}) is not told`);
   if (sheet.retirementMust && !/\bretir/i.test(full)) fail.push('the retirement and its reason on the sheet are not told');
+  // founder coaching round 4 (2026-12-05, quarter-finals)
+  if (sheet.retiredAt && !norm(full).includes(norm(sheet.retiredAt))) fail.push(`the score at the retirement (${sheet.retiredAt}) is not told`);
+  if (/\bmost recently\b/i.test(body)) fail.push('"most recently": say "their last meeting was in ..."');
+  if (/speed index|out of 100/i.test(body)) fail.push('a speed index in the text: the pace in words, or the abstract speed');
+  if (/\bin that set\b/i.test(body)) fail.push('"in that set": name the set');
+  if (/(?:^|[.!?]\s+)So\b/.test(body)) fail.push('a sentence opens with "So"');
+  if ((body.match(/\baverage\b/gi) || []).length > 1) fail.push('his average compared more than once: give plain figures too');
+  for (const x of body.split(/(?<=[.!?])\s+/)) if (/never (?:been )?broken|without (?:being|getting) broken|(?:was|got) not broken|didn't get broken/i.test(x) && !/serv/i.test(x)) fail.push('"never broken" without the serving performance it belongs to');
+  { const d = /(\d+) of (?:the )?(\d+)\b[^.()]{0,60}\((\d+)\/(\d+)\)/.exec(body); if (d && d[1] === d[3] && d[2] === d[4]) fail.push('a break-point count told twice, in words and in brackets'); }
+  { const mp = /saved (?:a|one|two|three|\d+) (?:match|set) points? at (\d+)[–-](\d+)/i.exec(body); if (mp && Math.abs(mp[1] - mp[2]) >= 3) fail.push('a set or match point saved at a wide score: noise'); }
   // the dominance ratio in the text only when the sheet gives it to tell (founder 2026-12-05 replaces 2026-11-13's "rating line only":
   // "which got clearly communicated by the dominance ratio of 0.87"); a close win must tell it (drMust, above)
   if (/dominance ratio/i.test(body) && !/dominance ratio/i.test(sheet.text || '')) fail.push('"dominance ratio" in the text but not on the sheet: it belongs on the rating line');
@@ -778,8 +790,16 @@ How it reads:
 - In a set without a break, the interesting part is when the break points were saved and from where ("he came back from 0–40 when he served at 3–4"). How they were saved (a big serve, a winner, an error) only when the SEEN IN THE MATCH lines say it.
 - When the WHAT IT MEANS section has lines about the occasion (a player at home, his first appearance at the event, the defending champion), link them in one sentence near the top ("It was the first Nitto ATP Finals appearance of Cobolli's career and he played it at home in Italy."). The defending champion opens the report with it ("The defending champion Muller beat ..."); a player at home is simply the local player ("The local player Wong beat Diallo 1–6, 7–5, 7–5 ..."), never "he was playing at home in Hong Kong". A line marked [context for the opening] (back after surgery or a long absence) goes near the top too, in one clause.
 - Break points, when you tell them, always come with their counts, in brackets or in words: "he saved all three (3/3)", "he was broken twice on 5 chances". Never "he saved more break points than X" or "he kept saving break points" without the numbers.
-- When the serve numbers are all good (first serves in, first-serve and second-serve points won above his average) and he was never broken, the opening may say it plainly: "Nakashima beat Halys in straight sets, served very well and was never broken."
-- The court: when the sheet gives a speed index, you may give it once ("a speed index of 73 out of 100"). Vary how the court is named: "in the fast conditions of Brisbane", "on Brisbane's quick court", "on a court this fast"; never "on a fast court" in every report.
+- "Never broken" is not news on its own. Say it only inside a strong serving performance, in one sentence with the serve: "Bublik beat Shang 6–1, 7–6, served particularly well and was never broken". Never as a bare tail to the opening ("... in Hong Kong and he was never broken"), and not in every report.
+- The court: when you mention it, always say its pace in words (fast, quick, medium-pace, slow) from the CONDITIONS lines. A figure only when the court explains the match, and then the abstract speed ("an abstract court speed of 1.24"), never a speed index or "out of 100". Readers read every report of the week: do not mention the court in every report, and vary the wording when you do ("in the fast conditions of Brisbane", "on Brisbane's quick courts", "on a court this fast").
+- When the loser retired, say the score at which he stopped so the reader can picture it: "Mmoh retired with Giron leading 6–1, 2–0".
+- Serve figures: compare a figure with his average at most once in a report, and not in every report. Often the plain figures say enough: "he won 78% of the points on his first serve and 82% behind his second". Vary the sentence; never "78% of first serves in says how reliable he was".
+- A contrast compares like with like: the loser's break points with the winner's ("Collignon took none of his 6 chances, while Nakashima broke twice on 4"), never with an unrelated figure such as holds to love.
+- A set point or match point the loser saved at a wide score (three games or more apart, like 5–1) is noise: never tell it.
+- Name the set: "in the first set", never "in that set".
+- Break points once: in words OR in brackets, never both ("he saved 5 of the 6 he faced", or "he saved five break points (5/6)"; never "saved 5 of the 6 he faced (5/6)").
+- Tell an effort fluently: "he needed four break points but finally broke for 5–3", not "he needed four break points but he broke for 5–3".
+- Never open a sentence with "So": "Musetti is through to the semi-finals", not "So Musetti is through ...".
 - Never describe a reaction, a feeling or a struggle ("shrugged off", "was bothered", "frustrated", "struggled") unless a SEEN IN THE MATCH line or his own words say so. Missing a chance is not a struggle.
 - The verdict names what really decided the match. In a match without a break, the tiebreaks decided it, not the break points. When the loser retired, the report tells the retirement and its reason when the sheet has one; the verdict stays short and never claims the winner was clearly better or that his serve decided it: the retirement may be why.
 - Describe a shot with a judgement, not a flat "was working": "Michelsen was quite solid in these conditions, with his flat forehand and his backhand down the line working particularly well."

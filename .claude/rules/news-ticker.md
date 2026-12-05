@@ -107,12 +107,21 @@ when the full report could not be written or did not pass its check.
 - **A retirement and its reason are key information.** A note that a player retired or withdrew (`NOTE_RETIREMENT`) is kept under its own heading whatever the body and other-player rules say, goes first on the sheet, and the check refuses a report without it (`retirementMust`; "Lehecka had to retire with an ankle issue" was dropped). The verdict of a retirement stays short and never credits the winner's serve or level as the reason.
 - **The verdict names what decided it.** No break in the match: the tiebreaks decided it, not the break points (Majchrzak).
 - **No invented reactions.** "Shrugged off", "bothered", "struggled" only when what was seen or said says so (Nakashima).
-- **Serving well in the opening** when every serve number is good and he was never broken: "served very well and was never broken".
-- **The court speed index** on the sheet ("a speed index of 73 out of 100", and faster/slower than last year), and varied wording for the court (never "on a fast court" in every report).
 - **Shots with a judgement**, not "were both working".
 - **Break points in brackets:** "(1/2)", "(3/3)".
 
 - **Wording:** "The local player Wong beat ..." (never "he was playing at home in Hong Kong"); "particularly good at the net"; broken serving for the match and still winning = "mentally solid"; no "A win that says a lot", no "doing his damage".
+
+## Founder coaching, Brisbane + Hong Kong 2026 quarter-final review (2026-12-05, round 4) — each one is a test on a report
+Replaces round 3's "served very well and was never broken" opening and the 0–100 speed index.
+- **"Never broken" is not news on its own:** only in one sentence with a strong serving performance ("served particularly well and was never broken"); never a bare tail to the opening. **Test:** a sentence with "never broken" and no serve word is refused.
+- **The court:** the pace always in words (fast / quick / medium-pace / slow); a figure only when the court explains the match, and then the abstract speed ("an abstract court speed of 1.24"); never a speed index or "out of 100"; not in every report, varied wording. **Test:** "speed index" / "out of 100" refused; the sheet carries "Abstract court speed".
+- **Head to head:** "who has beaten him 3 times, their last meeting in Chengdu in 2023", never "most recently". **Test:** "most recently" refused.
+- **A retirement gives its score** ("Mmoh retired with Giron leading 6–1, 2–0"). **Test:** the last set's score must be in the report (`retiredAt`).
+- **Serve figures with variety:** his average compared at most once a report, plain figures often enough ("he won 78% on his first serve and 82% behind his second"). **Test:** "average" twice is refused.
+- **Like with like:** the loser's break points against the winner's, never against holds to love (Nakashima).
+- **A set or match point saved at a wide score (3+ games apart) is noise.** **Test:** "saved a match point at 5–1" refused.
+- **Wording:** "in the first set", never "in that set"; break points once, in words or in brackets, never both; "but finally broke"; no sentence opening with "So". **Test:** each refused.
 
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
 - **The template report stays the source of truth** (`reportText`: one sentence per stored fact group). A model rewrites

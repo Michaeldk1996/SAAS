@@ -572,8 +572,27 @@ await ok('coaching round 3 (2026-12-05): no return figure, errors with no rate, 
   yes(ret.retirementMust && /\[key information: the retirement and its reason must be in the report\]/.test(ret.text), ret.text.split('## SEEN')[1]);
   yes(checkComposed(GOOD, ret, { surnames: SUR }).failures.some((f) => /retirement/.test(f)), 'refused without the retirement');
   const sp = factSheet({ m: { ...M, venue: { city: 'Brisbane', indoor: false }, courtSpeed: { category: 'Fast', speed: 73, abstractSpeedYear: 2026, as2026: 1.15, as2025: 1.23 } }, w, l, rep: null }).text;
-  yes(/Court speed index: 73 out of 100; the court plays slower than last year here/.test(sp), sp.split('## CONDITIONS')[1]);
+  yes(/Abstract court speed: 1\.15; the court plays slower than last year here/.test(sp) && !/out of 100/.test(sp.split('## CONDITIONS')[1].split('\n## ')[0].replace(/never a speed index or "out of 100"/, '')), sp.split('## CONDITIONS')[1]);
 });
+await ok('coaching round 4 (2026-12-05): never-broken only with the serve, no speed index, no "most recently", no "So", no "in that set", one average, break points once, no wide match point, retirement score', async () => {
+  const bad = (t, re) => { const r = checkComposed(t, SHEET, { surnames: SUR }); yes(r.failures.some((f) => re.test(f)), re + ' not caught: ' + JSON.stringify(r.failures)); };
+  const okNo = (t, re) => { const r = checkComposed(t, SHEET, { surnames: SUR }); yes(!r.failures.some((f) => re.test(f)), re + ' wrongly caught'); };
+  bad(GOOD.replace('All in all,', 'He was never broken. All in all,'), /never broken/);
+  okNo(GOOD.replace('All in all,', 'He served particularly well and was never broken. All in all,'), /never broken/);
+  bad(GOOD.replace('All in all,', 'The court has a speed index of 73 out of 100. All in all,'), /speed index/);
+  bad(GOOD.replace('All in all,', 'They met most recently in Rome. All in all,'), /most recently/);
+  bad(GOOD.replace('All in all,', 'So he is through. All in all,'), /opens with "So"/);
+  bad(GOOD.replace('All in all,', 'He served well in that set. All in all,'), /in that set/);
+  bad(GOOD.replace('All in all,', 'He beat his average and his average again. All in all,'), /average compared more than once/);
+  bad(GOOD.replace('All in all,', 'He saved 5 of the 6 he faced (5/6). All in all,'), /told twice/);
+  okNo(GOOD.replace('All in all,', 'He saved 5 of the 6 he faced. All in all,'), /told twice/);
+  bad(GOOD.replace('All in all,', 'His opponent saved a match point at 5–1. All in all,'), /wide score/);
+  okNo(GOOD.replace('All in all,', 'His opponent saved a match point at 5–4. All in all,'), /wide score/);
+  const rs = { ...SHEET, retiredAt: '2–0' };
+  yes(checkComposed(GOOD, rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score not required');
+  yes(!checkComposed(GOOD.replace('All in all,', 'He retired with the winner leading 2-0. All in all,'), rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score wrongly refused');
+});
+
 
 console.log(`\n${pass} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
