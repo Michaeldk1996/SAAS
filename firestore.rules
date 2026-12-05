@@ -122,6 +122,14 @@ service cloud.firestore {
                 && request.resource.data.edited_at == request.time)
         || (postedPick() && resource.data.status != 'void' && ch.hasOnly(['status', 'void_reason', 'edited_at']) && request.resource.data.status == 'void'
                 && request.resource.data.void_reason is string && request.resource.data.void_reason.size() > 0
+                && request.resource.data.edited_at == request.time)
+        // owner 2026-12-05: the admin marks won / lost by hand ONLY a bet no feed can settle — an outright, a match
+        // typed by hand (no event key), or a market the pipeline does not settle (anything but Match winner / Games
+        // handicap / Total games). `date` moves with it: an outright's day becomes the day it was settled.
+        || (resource.data.status in ['posted', 'live', 'won', 'lost'] && request.resource.data.status in ['won', 'lost']
+                && (resource.data.kind == 'outright' || resource.data.get('match_id', null) == null
+                    || !(resource.data.get('market', 'Match winner') in ['Match winner', 'Games handicap', 'Total games']))
+                && ch.hasOnly(['status', 'date', 'edited_at']) && request.resource.data.date is string
                 && request.resource.data.edited_at == request.time);
     }
     match /picks/{id} {

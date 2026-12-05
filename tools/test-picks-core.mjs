@@ -142,7 +142,13 @@ function suite(C) {
 
   // ── LOCK 10-30: Upcoming = every posted / live pick from SERVED.as_of_day on; Completed = settled, last 30 days, newest first ──
   eq('upcoming = today\'s posted + live', C.upcoming(SERVED.picks, SERVED.as_of_day).map(p => p.id).sort().join(','), 'o1,o2,p1,p2,p3');
-  eq('upcoming drops a past day', C.upcoming(SERVED.picks, '2026-10-28').length, 0);
+  // owner 2026-12-05: an outright or a match typed by hand (stored match_id null) stays until settled; a board match of a past day leaves
+  eq('upcoming drops a past day\'s board matches, keeps the open outrights', C.upcoming(SERVED.picks, '2026-10-28').map(p => p.id).sort().join(','), 'o1,o2');
+  const typed = { id: 't1', kind: 'match', status: 'posted', date: '2026-10-20', scheduled_at: null, match_id: null };
+  eq('a typed match stays until settled, listed under today', C.upcoming([typed], '2026-10-28').length + ' ' + C.upDay(typed, '2026-10-28'), '1 2026-10-28');
+  eq('...a settled one leaves; a board match (event key) and a teaser of a past day leave', [Object.assign({}, typed, { status: 'won' }), Object.assign({}, typed, { match_id: 5 }), Object.assign({}, typed, { _teaser: true })].map(p => C.upcoming([p], '2026-10-28').length).join(''), '000');
+  eq('a market the pipeline cannot settle (typed, or another chip) stays too, a teaser included; the three settled markets leave', ['Other', 'Set betting', 'Match winner', 'Games handicap', 'Total games'].map(k => C.upcoming([Object.assign({}, typed, { match_id: 5, market: k, _teaser: k === 'Other' })], '2026-10-28').length).join(''), '11000');
+  eq('a typed match of a coming day keeps its own day', C.upDay(Object.assign({}, typed, { date: '2026-11-02' }), '2026-10-28'), '2026-11-02');
   eq('history = settled in 30 days', C.history(SERVED.picks, SERVED.as_of_day).map(p => p.id).sort().join(','), 's1,s2,s3,s4');
   eq('history drops a row 31 days back', C.history(SERVED.picks, '2026-11-26').length, 0);
   const ts = C.todayStats(C.upcoming(SERVED.picks, SERVED.as_of_day));

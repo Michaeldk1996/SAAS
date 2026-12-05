@@ -55,6 +55,8 @@ function problems(rules, store, auth) {
   const e = fnBody(rules, 'editOk');
   if (!/ch\.hasOnly\(\['note', 'stake', 'edited_at'\]\)/.test(e)) p.push('an edit may change more than note + stake');
   if (!/void_reason\.size\(\) > 0/.test(e)) p.push('a void does not need a reason');
+  // owner 2026-12-05: won / lost by hand only for an outright or a typed match (no event key), and only status + date
+  if (!/request\.resource\.data\.status in \['won', 'lost'\]\s*&& \(resource\.data\.kind == 'outright' \|\| resource\.data\.get\('match_id', null\) == null\s*\|\| !\(resource\.data\.get\('market', 'Match winner'\) in \['Match winner', 'Games handicap', 'Total games'\]\)\)\s*&& ch\.hasOnly\(\['status', 'date', 'edited_at'\]\)/.test(e)) p.push('a hand-set result is not limited to an outright / typed match / a market the pipeline cannot settle, or may change more than status + date');
   if (!/posted_price is number && d\.posted_price > 1/.test(fnBody(rules, 'newPickOk'))) p.push('a pick can be posted without a price > 1');
   if (!/d\.stake >= 0\.1 && d\.stake <= 10/.test(fnBody(rules, 'stakeOk'))) p.push('stake is not bounded 0.1–10');
   if (/size\(\)/.test(fnBody(rules, 'noteOk')) || !/d\.note is string/.test(fnBody(rules, 'noteOk'))) p.push('the note is capped (founder 2026-10-30: no limit) or not a string');

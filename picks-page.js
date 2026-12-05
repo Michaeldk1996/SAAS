@@ -43,13 +43,14 @@
     if (S.fixture) return S.fixture.picks || [];
     var seen = {}, out = [];
     Object.keys(S.byDay).forEach(function (d) { (S.byDay[d] || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(shown(p)); } }); });
+    (S.open || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(shown(p)); } });   // open picks of any day (held-over outrights / typed matches)
     (S.settled || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(p); } });
     return out;
   }
   // Upcoming reads today and tomorrow in the member zone; the store is keyed by the Brussels `date`, so every stored day
   // either side is read and each pick is placed by C.pickDay. Completed reads the settled store.
   function days() { var t = today(), out = []; [t, C.addDays(t, 1)].forEach(function (d) { C.storedDaysAround(d).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); }); return out; }
-  function loaded() { return !!S.fixture || (S.settled != null && days().every(function (d) { return S.byDay[d] != null; })); }
+  function loaded() { return !!S.fixture || (S.settled != null && S.open != null && days().every(function (d) { return S.byDay[d] != null; })); }
   function mobile() { return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
 
   // the Record's widest window: Season (1 January) or 90 days back, whichever is earlier
@@ -68,9 +69,14 @@
         .catch(function () { S.failed = true; S.settled = S.settled || []; }).then(function () { delete S.loading._settled; });
       jobs.push(S.loading._settled);
     }
+    if ((force || S.open == null) && PicksStore.loadOpen) {
+      if (!S.loading._open) S.loading._open = PicksStore.loadOpen().then(function (r) { S.open = r; })
+        .catch(function () { S.open = S.open || []; }).then(function () { delete S.loading._open; });
+      jobs.push(S.loading._open);
+    } else if (S.open == null) S.open = [];
     return Promise.all(jobs).then(render);
   }
-  function reload() { S.byDay = {}; S.settled = null; return load(true); }
+  function reload() { S.byDay = {}; S.settled = null; S.open = null; return load(true); }
 
   // ── match routing (SPEC §5.6): a card opens its match only when the board holds exactly that match — joined on BOTH
   // player ids and the day (never on surnames alone). The demo rows carry no player id, so they never route. ──────────
@@ -103,7 +109,7 @@
   var PRO = '<span class="pk-pro">PRO</span>';
 
   // a teaser is always gated; a real open pick of today is gated for a non-Pro view (a fixture renders both states)
-  function gatedOf(p) { return !!p._teaser || (!isPro() && (p.status === 'posted' || p.status === 'live') && C.pickDay(p) === today()); }
+  function gatedOf(p) { return !!p._teaser || (!isPro() && (p.status === 'posted' || p.status === 'live') && C.upDay(p, today()) === today()); }
 
   function playerRow(p, side, opts) {
     var q = side === 'a' ? p.player_a : p.player_b; if (!q) return '';
@@ -217,7 +223,7 @@
   }
   function upcomingView(list) {
     var t = today(), byDay = {};
-    list.forEach(function (p) { var d = C.pickDay(p); (byDay[d] = byDay[d] || []).push(p); });
+    list.forEach(function (p) { var d = C.upDay(p, t); (byDay[d] = byDay[d] || []).push(p); });
     var ds = Object.keys(byDay).sort(), many = ds.length > 1;
     if (mobile()) return '<div class="pk-mlist">' + list.map(mcard).join('') + '</div>';
     // ONE group, as board 1a draws it (6 open bets over Today and Tue 28 under "Open · 6 bets"): today first, then the
@@ -225,7 +231,7 @@
     // `where`). CHANGES_2026-10-30 §1 says the per-day heads are "unchanged"; the board outranks it (PROMPT order).
     var n = list.length, ordered = [];
     ds.forEach(function (d) { ordered = ordered.concat(byDay[d]); });
-    var dayWord = function (p) { if (!many) return ''; var d = C.pickDay(p); return d === t ? 'Today' : C.dayLabel(d); };
+    var dayWord = function (p) { if (!many) return ''; var d = C.upDay(p, t); return d === t ? 'Today' : C.dayLabel(d); };
     return '<div class="pk-bands"><div class="pk-bands-hd"><span class="pk-caps">Open ' + MID + ' ' + n + (n === 1 ? ' bet' : ' bets') + '</span>'
       + '<span class="pk-bands-m">all at bet105 ' + MID + ' click a bet for the analysis</span></div>'
       + ordered.map(function (p) { return band(p, dayWord(p)); }).join('') + '</div>';
@@ -332,7 +338,7 @@
   function header(list) {
     var right;
     if (S.tab === 'upcoming' && S.view !== 'record') {
-      var todays = list.filter(function (p) { return C.pickDay(p) === today(); });
+      var todays = list.filter(function (p) { return C.upDay(p, today()) === today(); });
       right = '<div class="pk-tstats">' + C.todayStats(todays).map(function (s) {
         return '<div class="sfh__stat"><span class="sfh__l">' + esc(s.label) + '</span><span class="sfh__v pk-tv pk-tv--' + s.kind + '">' + esc(s.value) + '</span></div>';
       }).join('') + '</div>';
@@ -358,7 +364,7 @@
     var tabs = [['upcoming', 'Upcoming'], ['completed', 'Completed']].map(function (x) {
       return '<button type="button" role="tab" class="pk-tab' + (S.tab === x[0] ? ' on' : '') + '" aria-selected="' + (S.tab === x[0]) + '" data-act="tab" data-k="' + x[0] + '">' + x[1] + '</button>';
     }).join('');
-    var nd = {}; list.forEach(function (p) { nd[C.pickDay(p)] = 1; });
+    var nd = {}; list.forEach(function (p) { nd[C.upDay(p, today())] = 1; });
     var k = Object.keys(nd).length;
     var sub = S.tab === 'upcoming' ? (k > 1 ? 'Today and the next ' + (k - 1) + (k - 1 === 1 ? ' day' : ' days') : 'Today') : '';
     return '<div class="pk-ctrl"><div class="pk-tabs" role="tablist">' + tabs + '</div>' + (sub ? '<span class="pk-tsub">' + esc(sub) + '</span>' : '')

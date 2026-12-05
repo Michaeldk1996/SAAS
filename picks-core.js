@@ -246,9 +246,17 @@
   // ── the day: which picks belong to a (tab, day) ─────────────────────────────────────────────────────────────────
   // Upcoming (10-30 lock) = every open pick (posted · live) from `today` on, by day then posted time; Completed = every
   // settled pick of the last 30 days (`today` included), newest day first. Drafts are never shown.
+  // owner 2026-12-05: a long-running open bet stays in Upcoming until it is settled, voided or deleted — an outright, or
+  // a match typed by hand (stored match_id === null; a board match carries its event key). A teaser carries no key at
+  // all, so a non-Pro member's blurred typed match still leaves with its day. Also any market the pipeline cannot
+  // settle (picks-updater.mjs settles Match winner / Games handicap / Total games only): the other chips and a typed market.
+  var AUTO_SETTLED = { 'Match winner': 1, 'Games handicap': 1, 'Total games': 1 };
+  function heldOver(p) { return !!p && (isOutright(p) || (p.match_id === null && !p._teaser) || (!!p.market && !AUTO_SETTLED[p.market])); }
+  // the day a pick is listed under in Upcoming: its own day, or today once a held-over bet's day has passed
+  function upDay(p, today) { var d = pickDay(p); return heldOver(p) && d < today ? today : d; }
   function upcoming(rows, today) {
-    return (rows || []).filter(function (p) { return p && (p.status === 'posted' || p.status === 'live') && pickDay(p) >= today; })
-      .sort(function (a, b) { var x = pickDay(a), y = pickDay(b); return x < y ? -1 : x > y ? 1 : String(a.posted_at || '') < String(b.posted_at || '') ? -1 : 1; });
+    return (rows || []).filter(function (p) { return p && (p.status === 'posted' || p.status === 'live') && (pickDay(p) >= today || heldOver(p)); })
+      .sort(function (a, b) { var x = upDay(a, today), y = upDay(b, today); return x < y ? -1 : x > y ? 1 : String(a.posted_at || '') < String(b.posted_at || '') ? -1 : 1; });
   }
   function history(rows, today) {
     return (rows || []).filter(function (p) { var age = daysBetween(pickDay(p), today); return isSettled(p) && age != null && age >= 0 && age <= 30; })
@@ -375,7 +383,7 @@
     hhmm: hhmm, brusselsDay: brusselsDay, viewDay: viewDay, viewTz: viewTz, pickDay: pickDay, useStoredDay: useStoredDay, storedDaysAround: storedDaysAround, addDays: addDays, daysBetween: daysBetween, dayLabel: dayLabel, dayMonth: dayMonth, dayMonthShort: dayMonthShort,
     surname: surname, pickedPlayer: pickedPlayer, betLine: betLine, lineTag: lineTag, typeTag: typeTag, statusChip: statusChip,
     plText: plText, voidTail: voidTail, scoreSide: scoreSide, winnerSide: winnerSide, scoreText: scoreText,
-    marketLabel: marketLabel, upcoming: upcoming, history: history, todayStats: todayStats,
+    marketLabel: marketLabel, upcoming: upcoming, heldOver: heldOver, upDay: upDay, history: history, todayStats: todayStats,
     picksFor: picksFor, emptyState: emptyState, betsBox: betsBox, whereText: whereText,
     inPeriod: inPeriod, record: record, ledgerRow: ledgerRow, sortLedger: sortLedger, nextSort: nextSort
   };

@@ -78,6 +78,13 @@ const CASES = [
   ['the admin edits a settled pick\'s note a day later', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z', note: 'x'.repeat(5000), edited_at: NOW }), pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z' }))],
   ['the admin cannot edit a computed field', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z', clv: 0.3, edited_at: NOW }), pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z' }))],
   ['the admin voids a pick a day later', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ status: 'void', void_reason: 'r', posted_at: '2026-10-27T10:00:00Z', edited_at: NOW }), pick({ status: 'posted', posted_at: '2026-10-27T10:00:00Z' }))],
+  // owner 2026-12-05: won / lost by hand, only for a bet no feed settles (an outright, a typed match)
+  ['the admin marks an outright won', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', date: '2026-11-16', edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
+  ['the admin marks a typed match lost', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ match_id: null, status: 'lost', edited_at: NOW }), pick({ match_id: null }))],
+  ['the admin cannot mark a board match winner won by hand', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ match_id: 999001, market: 'Match winner', status: 'won', edited_at: NOW }), pick({ match_id: 999001, market: 'Match winner' }))],
+  ['the admin marks a typed market on a board match won', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ match_id: 999001, market: 'Other', status: 'won', edited_at: NOW }), pick({ match_id: 999001, market: 'Other' }))],
+  ['a hand-set result cannot carry a price change', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', posted_price: 9, edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
+  ['a Pro member cannot mark a result', 'DENY', req(PRO, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
   ['a Pro member cannot edit a pick', 'DENY', req(PRO, 'update', 'picks/s1', pick({ note: 'y', posted_at: '2026-10-27T10:00:00Z', edited_at: NOW }), pick({ posted_at: '2026-10-27T10:00:00Z' }))],
   ['a member cannot write a teaser', 'DENY', req(MEMBER, 'create', 'picks_public/n1', { status: 'posted', stake: 1 })],
   ['a member cannot make themselves Pro', 'DENY', req(MEMBER, 'update', `users/${MEMBER}`, { plan: 'pro', fullName: 'x' }, { plan: 'free', fullName: 'x' })],
