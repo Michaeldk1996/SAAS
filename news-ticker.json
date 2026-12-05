@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-05T02:44:29.661Z",
+ "generatedAt": "2026-12-05T10:46:29.160Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 266,
+   "items": 267,
    "byType": {
-    "quote": 215,
+    "quote": 216,
     "digest": 51
    },
-   "latestTimestamp": "2026-12-05T02:00:00.000Z",
-   "updatedAt": "2026-12-05T02:44:29.661Z"
+   "latestTimestamp": "2026-12-05T10:06:00.000Z",
+   "updatedAt": "2026-12-05T10:46:29.160Z"
   },
   {
    "key": "3120",
@@ -69,6 +69,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-dbaab4421729a0",
+   "type": "quote",
+   "playerId": "1104",
+   "opponentId": null,
+   "player": "F. Cerundolo",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-05T10:06:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "He was deliberately jumping and running so that I would see him… I was walking ahead and he was right behind me, breathing down my neck",
+   "originalText": "Il sautait et courait volon­tai­re­ment pour que je le voie… Je marchais devant et lui était juste derrière moi, à me respirer dans la nuque",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/cerundolo-raconte-son-premier-affrontement-face-a-rafael-nadal-il-sautait-et-courait-volontairement-pour-que-je-le-voie-je-marchais-devant-et-lui-etait-juste-derriere-moi-a-me-respirer-dans-la",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his first match against Rafael Nadal",
+   "settingTried": true,
+   "sourceHash": "278baba958eb79b1",
+   "publishedAt": "2026-12-05T10:46:29.160Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-a0d2e592cf7b26",
    "type": "quote",
@@ -1377,37 +1409,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On his friendship with Flavio and Italian players",
    "sourceHash": "8e0529095b5e3688",
-   "publishedAt": "2026-12-01T15:04:44.208Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-5e5a5b3cbd1e3b",
-   "type": "quote",
-   "playerId": "372",
-   "opponentId": null,
-   "player": "F. Cobolli",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-01T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "We have more or less the same character,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/cina-meet-the-next-gen-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On having a similar character to someone else",
-   "sourceHash": "e76e05606fee9604",
    "publishedAt": "2026-12-01T15:04:44.208Z",
    "file": "news-ticker/tour-2026.json"
   }
