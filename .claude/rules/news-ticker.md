@@ -101,7 +101,7 @@ when the full report could not be written or did not pass its check.
 - **Close wins say it with the figure** in the last paragraph ("not the most dominant win, with a dominance ratio of 0.98").
 - **Errors as a rate** when they are the story: "37 unforced errors, one every 4 points" (OUR READ gives the rate from 30 errors, `ERRORS_RATE_MIN`).
 - **Next opponent after one meeting:** where and when ("in Rome in 2023"); the sheet carries the last meeting's event and year.
-- **Quotes say something about the match**; a compliment to the opponent is noise and is left out, even when it is the only quote.
+- **Quotes say something about the match**; a compliment to the opponent or what it meant to play him (Wong's "Gabriel is such a great player", Collignon's "It was an honour for me to play against Grigor") is noise for the report and is left out, even when it is the only quote: those lines belong in the app's quotes section, which shows them as quote cards (founder 2026-12-05).
 - **Wording:** "The local player Wong beat ..." (never "he was playing at home in Hong Kong"); "particularly good at the net"; broken serving for the match and still winning = "mentally solid"; no "A win that says a lot", no "doing his damage".
 
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
