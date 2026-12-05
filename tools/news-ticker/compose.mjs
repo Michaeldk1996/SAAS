@@ -725,8 +725,9 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   // "Yeah, I was pissed"): with a quotation in the text, these words need no sheet line. Measured: "angry" cost two paid retries.
   const FELT = new Set(['angry', 'frustrat', 'nervous', 'nerves']);
   // "the trophy" is the title said another way: a sheet that carries the title carries it (the report of the 2026 ATP Finals final was refused twice for this word)
+  // semi-finals and finals play for the title; a counted title number is a career figure (Brisbane 2026 SF and final, refused twice each, 2026-12-05)
   // "fast court" / "slow court" is the CONDITIONS line's "plays fast" / "plays slow" said another way (Lehecka d. Machac and Opelka d. Sweeny, Brisbane 2026, refused twice each, 2026-12-03)
-  const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower)) || ((m2 => m2 && new RegExp(`\\bplays ${m2[1]}\\b`).test(ix.lower))(/^(fast|slow) court$/.exec(r)));
+  const sheetHas = (r) => new RegExp(`\\b${r}`, 'i').test(ix.lower) || (r === 'trophy' && /\btitle/.test(ix.lower)) || (r === 'title' && /\b(?:semi-?finals?|final)\b/.test(ix.lower)) || (r === 'career' && /\btitle (?:number|no\.?) \d|\b\d+(?:st|nd|rd|th) (?:tour-level )?title/.test(ix.lower)) || ((m2 => m2 && new RegExp(`\\bplays ${m2[1]}\\b`).test(ix.lower))(/^(fast|slow) court$/.exec(r)));
   for (const r of RISKY) if (new RegExp(`\\b${r}`, 'i').test(low) && !sheetHas(r) && !(FELT.has(r) && spans.length) && !quoted.some((t) => new RegExp(`\\b${r}`, 'i').test(t))) fail.push(`"${r}" — nothing on the sheet says it`);
   if (sheet.highlightMust && !new RegExp(`\\b${String(sheet.highlightMust).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(full)) fail.push(`the highlight on the sheet is not told with its detail (${sheet.highlightMust})`);
   if (sheet.interruptionMust && !NOTE_INTERRUPTION.test(full)) fail.push('the rain / roof / stoppage on the sheet is not told');

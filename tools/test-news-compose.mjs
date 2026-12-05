@@ -588,6 +588,10 @@ await ok('coaching round 4 (2026-12-05): never-broken only with the serve, no sp
   okNo(GOOD.replace('All in all,', 'He saved 5 of the 6 he faced. All in all,'), /told twice/);
   bad(GOOD.replace('All in all,', 'His opponent saved a match point at 5–1. All in all,'), /wide score/);
   okNo(GOOD.replace('All in all,', 'His opponent saved a match point at 5–4. All in all,'), /wide score/);
+  { const t = GOOD.replace('All in all,', 'It is his 22nd career title. All in all,');
+    yes(checkComposed(t, SHEET, { surnames: SUR }).failures.some((f) => /"career"/.test(f)), 'career with no title count on the sheet passed');
+    const ts = { ...SHEET, text: SHEET.text + '\nIn our records this is tour-level title number 22 for him.', lines: [...(SHEET.lines || []), 'In our records this is tour-level title number 22 for him.'] };
+    yes(!checkComposed(t, ts, { surnames: SUR }).failures.some((f) => /"career"/.test(f)), 'career refused although the sheet counts the title'); }
   const rs = { ...SHEET, retiredAt: '2–0' };
   yes(checkComposed(GOOD, rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score not required');
   yes(!checkComposed(GOOD.replace('All in all,', 'He retired with the winner leading 2-0. All in all,'), rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score wrongly refused');
