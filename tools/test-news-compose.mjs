@@ -106,7 +106,7 @@ await ok('set points and serving for a set come from the point scores (synthetic
   const m = { p1: 'A. Alpha', p2: 'B. Beta', finalScore: { display: '7-5', sets: [{ p1: 7, p2: 5 }], winner: 'p1' } };
   const s = setStory({ sets: [{ games }] }, m).join('\n');
   yes(s.includes('Beta saved 3 set points with Alpha leading 5–3 (Alpha serving).'), s);
-  yes(s.includes('Beta broke for 4–5 (Alpha was serving for the set; Alpha still led 5–4).'), s);
+  yes(s.includes('Beta broke back, but Alpha still led 5–4 (Alpha was serving for the set).'), s);
   yes(s.includes('Alpha broke for 7–5 (that game won him the set).'), s);
   // founder 2026-11-15: a point saved in a game he then lost anyway is not told
   const lost = games.slice(0, 11).concat(g(12, 'p2', 'p1', '7 - 5', ['15 - 0', '30 - 0', '40 - 0', '40 - 15', '40 - 30', '40 - 40', 'A - 40']));
@@ -553,6 +553,23 @@ await ok('coaching 2026-12-05: the next opponent with their record, a player at 
   const weak = (fin) => { const m2 = JSON.parse(JSON.stringify(M.matchStats)); m2.p1['Service:2nd serve points won'] = 36; m2.p1['Service:1st serve percentage'] = fin; return factSheet({ m: { ...M, matchStats: m2 }, w, l, rep: null }).text; };
   yes(/Something to follow for Fritz: he won only 36%/.test(weak(55)), 'a low first serve in: the second serve matters');
   yes(!/Something to follow for Fritz/.test(weak(70)), 'a high first serve in: few second serves, nothing to say');
+});
+
+await ok('coaching round 3 (2026-12-05): no return figure, errors with no rate, a close ratio must be told, a retirement kept and must be told, the speed index', async () => {
+  const sh = factSheet({ m: M, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', card: FX.card });
+  yes(!/against the (first|second) serve/.test(sh.text), 'no return figure on the sheet');
+  const ms = JSON.parse(JSON.stringify(M.matchStats)); ms.p2['Points:Unforced errors'] = 37; ms.p2['Points:Winners'] = 20; ms.p1.raw = { ...(ms.p1.raw || {}), 'Points:Total Points Won': { won: 80, total: 144 } };
+  const t2 = factSheet({ m: { ...M, matchStats: ms }, w, l, rep: null }).text;
+  yes(/Musetti made 37 unforced errors in 144 points played: quite error-prone/.test(t2) && !/one every/.test(t2), t2.split('## OUR READ')[1]);
+  const close = JSON.parse(JSON.stringify(M.matchStats)); close.p1['Points:Return Points Won'] = 36; close.p1['Points:Service Points Won'] = 66;
+  const cs = factSheet({ m: { ...M, matchStats: close }, w, l, rep: null });
+  eq(cs.drMust, (36 / 34).toFixed(2), 'the close ratio is a must');
+  yes(checkComposed(GOOD, cs, { surnames: SUR }).failures.some((f) => /close dominance ratio/.test(f)), 'refused without it');
+  const ret = factSheet({ m: M, w, l, rep: null, notes: [{ player: 'Musetti', heading: 'retirement', tone: 'bad', note: 'Musetti had to retire from the match with an ankle issue.' }] });
+  yes(ret.retirementMust && /\[key information: the retirement and its reason must be in the report\]/.test(ret.text), ret.text.split('## SEEN')[1]);
+  yes(checkComposed(GOOD, ret, { surnames: SUR }).failures.some((f) => /retirement/.test(f)), 'refused without the retirement');
+  const sp = factSheet({ m: { ...M, venue: { city: 'Brisbane', indoor: false }, courtSpeed: { category: 'Fast', speed: 73, abstractSpeedYear: 2026, as2026: 1.15, as2025: 1.23 } }, w, l, rep: null }).text;
+  yes(/Court speed index: 73 out of 100; the court plays slower than last year here/.test(sp), sp.split('## CONDITIONS')[1]);
 });
 
 console.log(`\n${pass} passed, ${failed} failed`);

@@ -81,7 +81,7 @@ when the full report could not be written or did not pass its check.
 ## Founder coaching, Brisbane + Hong Kong 2026 Round of 32 review (2026-12-05) — each one is a test on a report
 - **Where in the set.** Every break, every saved break point, every level stretch carries its game score (above). **Test:** no "early", "late", "soon after", "in the middle of the set" or "the Nth game" without a score from the sheet; the sheet gives "The set stayed on serve until X–Y" before the first break from the fourth game on.
 - **Break points with their counts.** "saved all three (3/3)", "broken twice on 5 chances". **Test:** no "saved more break points than", "kept saving break points" or "broken twice" without the chances.
-- **Serve over return.** The proof number is the winner's serve (it belongs to one player); a return figure only as "he read the serve of X well", never alone as the proof. The figure is named exactly: first serves in ≠ points won behind the first serve.
+- **Serve, never a return figure.** The proof number is the winner's serve (it belongs to one player). The sheet carries no return figure at all (round 3: "we don't know if Norrie served badly or Kovacevic read it well"): he returned well only when what was seen or said says so, in words. The figure is named exactly: first serves in ≠ points won behind the first serve.
 - **Second serve.** A low second-serve figure is a weakness only when he landed few first serves (under `WEAK_SECOND_IF_FIRST_IN_UNDER` 62%), said as "Something to follow for X: ...".
 - **Dominance ratio.** Under 1.15 never "a clear gap" or "dominant"; from 1.4 "quite dominant", with the figure.
 - **Occasion.** "The defending champion Muller beat ..."; a player at home is the local player (Hong Kong is a home country: `ISO`); a return from surgery, an injury or a long absence is context near the top (notes heading `comeback`, `NOTE_COMEBACK`; it was dropped as a body note before — Shang, back after foot surgery).
@@ -92,16 +92,26 @@ when the full report could not be written or did not pass its check.
 
 ## Founder coaching, Hong Kong 2026 Round of 16 review (2026-12-05, round 2) — each one is a test on a report
 - **In game order.** The moments of a set are told in the order of the games, never a later score before an earlier one (Shang: "on serve until 4–3" then "held for 3–2"). The sheet puts "stayed on serve until" right before the first break. Every hold of the winner from 15–40 or 0–40 is told.
-- **Who leads.** After every score the reader knows who leads: the sheet adds "(X still led 4–3)" when the player who held or broke is still behind (Borges–Cilic: "broke back for 3–4" was right from Cilic's side, 4–3 to Borges, and read as wrong).
+- **Who leads, one side only.** A score is given from the leader's side, never the same moment from both sides: when the player who held or broke is still behind, the sheet says "broke back, but Borges still led 4–3" / "held, so Michelsen still led only 3–2" with no "for 3–4" / "for 2–3" (round 3: "from 2–3 to 3–2 is too confusing").
 - **Decided sets end.** A break back when the set is already decided (2+ games behind, the set lost) is marked on the sheet and never told (Rublev 4–0, Wu broke for 1–4).
 - **Tiebreak sets.** A set with no break went to 6–6: "both held all the way to the tiebreak, a set dominated by the serve", then the tiebreak.
 - **Best of three.** After the first set "to lead by a set", never "one set away from the match".
 - **Break points only when they decided it** (a clutch performance), then with counts; otherwise left out.
 - **Serve figures named exactly:** "87% of his first-serve points", "landed 65% of his first serves"; linked to the court speed when the serve decided it.
 - **Close wins say it with the figure** in the last paragraph ("not the most dominant win, with a dominance ratio of 0.98").
-- **Errors as a rate** when they are the story: "37 unforced errors, one every 4 points" (OUR READ gives the rate from 30 errors, `ERRORS_RATE_MIN`).
+- **Errors** when they are the story: "quite error-prone, with 37 unforced errors" (OUR READ from 30 errors, `ERRORS_RATE_MIN`). No rate: "one every 5 points" was removed in round 3.
 - **Next opponent after one meeting:** where and when ("in Rome in 2023"); the sheet carries the last meeting's event and year.
 - **Quotes say something about the match**; a compliment to the opponent or what it meant to play him (Wong's "Gabriel is such a great player", Collignon's "It was an honour for me to play against Grigor") is noise for the report and is left out, even when it is the only quote: those lines belong in the app's quotes section, which shows them as quote cards (founder 2026-12-05).
+## Founder coaching, Brisbane 2026 Round of 16 review (2026-12-05, round 3) — each one is a test on a report
+- **A close win tells its dominance ratio.** When OUR READ says the points were close (`READ_DR_EVEN`), the report must carry the figure; the check refuses it otherwise (`drMust`; Kovacevic, 0.87).
+- **A retirement and its reason are key information.** A note that a player retired or withdrew (`NOTE_RETIREMENT`) is kept under its own heading whatever the body and other-player rules say, goes first on the sheet, and the check refuses a report without it (`retirementMust`; "Lehecka had to retire with an ankle issue" was dropped). The verdict of a retirement stays short and never credits the winner's serve or level as the reason.
+- **The verdict names what decided it.** No break in the match: the tiebreaks decided it, not the break points (Majchrzak).
+- **No invented reactions.** "Shrugged off", "bothered", "struggled" only when what was seen or said says so (Nakashima).
+- **Serving well in the opening** when every serve number is good and he was never broken: "served very well and was never broken".
+- **The court speed index** on the sheet ("a speed index of 73 out of 100", and faster/slower than last year), and varied wording for the court (never "on a fast court" in every report).
+- **Shots with a judgement**, not "were both working".
+- **Break points in brackets:** "(1/2)", "(3/3)".
+
 - **Wording:** "The local player Wong beat ..." (never "he was playing at home in Hong Kong"); "particularly good at the net"; broken serving for the match and still winning = "mentally solid"; no "A win that says a lot", no "doing his damage".
 
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
