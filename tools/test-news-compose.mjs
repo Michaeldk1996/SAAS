@@ -621,6 +621,7 @@ await ok('coaching round 6 (2026-12-06): the notes step keeps whole-match judgem
   yes(!r.dropped.length, JSON.stringify(r.dropped));
   const hd = Object.fromEntries(r.notes.map((x) => [x.note.slice(0, 12), x.heading]));
   yes(hd['Kokkinakis w'] === 'body' && hd['Tabilo looke'] === 'overall', JSON.stringify(hd));
+  { const r3 = notesCheck([n('Kokkinakis', 'body', 'Kokkinakis was grimacing after serving but still served at around 200 km/h.', 'grimacing after he s serving he s still capable')], 'even though there s a lot of grimacing after he s serving he s still capable of getting up to kind of 200ks on serve', P); yes(!r3.dropped.length, JSON.stringify(r3.dropped)); }
   // still refused: a single point with no moment, a number nobody said
   const r2 = notesCheck([n('Opelka', 'forehand', 'Opelka hit a great forehand pass.', 'opelka with three forehand passes in that game'), n('Paul', 'serve', 'Paul served at 230 km/h.', 'paul handles the big man really well')], T, P);
   yes(r2.dropped.length === 2, JSON.stringify(r2));

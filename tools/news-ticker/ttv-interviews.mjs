@@ -254,7 +254,8 @@ export function notesCheck(notes, transcript, players) {
     { const own = foldWords(who).split(' '), oth = sur.filter((x) => x.toLowerCase() !== who).flatMap((x) => foldWords(x).split(' ')), hw = ' ' + heard + ' ';
       if (head !== 'retirement' && who !== 'both' && !/\b(handled|dealt with|coped with|neutrali[sz]ed|read|against)\b/i.test(note) && oth.length && oth.some((x) => hw.includes(' ' + x + ' ')) && !own.some((x) => hw.includes(' ' + x + ' ')) && !oth.some((x) => (' ' + foldWords(note) + ' ').includes(' ' + x + ' '))) why.push('the words it rests on name the other player'); }
     if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
-    for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!hay.includes(' ' + d + ' ') && !(NUM_WORDS(Number(d)) && hay.includes(' ' + NUM_WORDS(Number(d)) + ' '))) { why.push(`number ${d} not in the transcript`); break; }
+    // a unit glued on ("200Ks") still says 200 (Kokkinakis d. Korda, Adelaide 2026)
+    for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!new RegExp(`(?:^| )${d.replace('.', '\\.')}(?= |[a-z])`).test(hay) && !(NUM_WORDS(Number(d)) && hay.includes(' ' + NUM_WORDS(Number(d)) + ' '))) { why.push(`number ${d} not in the transcript`); break; }
     // a possessive is the same name (founder 2026-12-05: "Kecmanovic's" was refused although Kecmanovic is a player of the match)
     for (const w0 of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) { const w = w0.replace(/'s?$/, ''); if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w0) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w0} not in the transcript`); break; } }
     if (why.length) { dropped.push({ note, why: why.join('; ') }); continue; }
