@@ -1,165 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-11-27T18:50:09.328Z",
-   "activeTournaments": [
-    "Davis Cup - World Group"
-   ],
-   "tournaments": [
-    {
-     "name": "Davis Cup - World Group",
-     "key": "3120",
-     "sources": [],
-     "fromOutlets": 6,
-     "counts": {
-      "candidates": 6,
-      "droppedNotVerbatim": 0,
-      "droppedNoPlayer": 0,
-      "droppedAmbiguous": 0,
-      "notTranslatedNoKey": 0,
-      "notTranslatedApiError": 0,
-      "droppedTranslationCheck": 1,
-      "droppedEnglishExists": 0,
-      "mergedSameQuote": 0,
-      "alreadyHeld": 0,
-      "items": 5,
-      "tokens": {
-       "input": 4730,
-       "output": 442
-      },
-      "modelError": null,
-      "retryUrls": 0,
-      "topicsAdded": 3
-     },
-     "digests": {
-      "cards": 13,
-      "kept": 7,
-      "made": 1,
-      "failed": 0,
-      "waiting": 0,
-      "single": 5
-     },
-     "added": 3,
-     "held": 32,
-     "byCategory": {
-      "Injuries": 2,
-      "Quotes": 22,
-      "Interviews": 8
-     },
-     "finishedMatches": 9,
-     "matchesWithWinnerQuote": 4
-    },
-    {
-     "name": "ATP Tour",
-     "key": "tour",
-     "sources": [],
-     "fromOutlets": 11,
-     "counts": {
-      "candidates": 11,
-      "droppedNotVerbatim": 0,
-      "droppedNoPlayer": 0,
-      "droppedAmbiguous": 0,
-      "notTranslatedNoKey": 0,
-      "notTranslatedApiError": 0,
-      "droppedTranslationCheck": 0,
-      "droppedEnglishExists": 0,
-      "mergedSameQuote": 0,
-      "alreadyHeld": 0,
-      "items": 11,
-      "tokens": {
-       "input": 3145,
-       "output": 794
-      },
-      "modelError": null,
-      "retryUrls": 0,
-      "topicsAdded": 7
-     },
-     "digests": {
-      "cards": 78,
-      "kept": 40,
-      "made": 0,
-      "failed": 0,
-      "waiting": 0,
-      "single": 38
-     },
-     "added": 0,
-     "held": 216,
-     "byCategory": {
-      "Interviews": 156,
-      "Injuries": 20,
-      "Quotes": 40
-     },
-     "finishedMatches": 0,
-     "matchesWithWinnerQuote": 0
-    }
-   ],
-   "newItems": 3,
-   "tokens": {
-    "input": 8913,
-    "output": 1586
-   },
-   "press": {
-    "matchesLookedUp": 0,
-    "answers": 0
-   },
-   "ttvInbox": {
-    "held": 106,
-    "routed": 0
-   },
-   "atpInbox": {
-    "held": 68,
-    "routed": 13
-   },
-   "outlets": {
-    "read": 131,
-    "withCandidates": 1,
-    "blocked": [
-     "El Deber: the site refuses a plain request",
-     "Tenniskafe: the site refuses a plain request",
-     "TenisovySvet.cz: the site refuses a plain request",
-     "The Indian Express: the site refuses a plain request",
-     "ESPN México (Tenis): unexpected answer",
-     "Aftonbladet: unexpected answer",
-     "ESPN: unexpected answer"
-    ],
-    "articlesFetched": 5,
-    "paywalled": 0,
-    "unnamed": 7,
-    "byOutlet": [
-     {
-      "outlet": "iSport.cz",
-      "country": "Czech Republic",
-      "language": "cs",
-      "fetched": 1,
-      "candidates": 0
-     },
-     {
-      "outlet": "CT sport",
-      "country": "Czech Republic",
-      "language": "cs",
-      "fetched": 1,
-      "candidates": 4
-     },
-     {
-      "outlet": "Ubitennis",
-      "country": "Italy",
-      "language": "it",
-      "fetched": 2,
-      "candidates": 0
-     },
-     {
-      "outlet": "Bola Amarela",
-      "country": "Portugal",
-      "language": "pt",
-      "fetched": 1,
-      "candidates": 0
-     }
-    ]
-   },
-   "rehomed": 0,
-   "alerts": []
-  },
-  {
    "at": "2026-11-27T19:20:22.504Z",
    "activeTournaments": [
     "Davis Cup - World Group"
@@ -50625,6 +50466,108 @@
       "outlet": "Tuoi Tre",
       "country": "Vietnam",
       "language": "vi",
+      "fetched": 1,
+      "candidates": 0
+     }
+    ]
+   },
+   "rehomed": 0,
+   "alerts": []
+  },
+  {
+   "at": "2026-12-06T05:33:31.409Z",
+   "activeTournaments": [],
+   "tournaments": [
+    {
+     "name": "ATP Tour",
+     "key": "tour",
+     "sources": [],
+     "fromOutlets": 12,
+     "counts": {
+      "candidates": 12,
+      "droppedNotVerbatim": 0,
+      "droppedNoPlayer": 0,
+      "droppedAmbiguous": 0,
+      "notTranslatedNoKey": 0,
+      "notTranslatedApiError": 0,
+      "droppedTranslationCheck": 0,
+      "droppedEnglishExists": 0,
+      "mergedSameQuote": 0,
+      "alreadyHeld": 0,
+      "items": 12,
+      "tokens": {
+       "input": 2310,
+       "output": 757
+      },
+      "modelError": null,
+      "retryUrls": 0,
+      "topicsAdded": 6
+     },
+     "digests": {
+      "cards": 115,
+      "kept": 54,
+      "made": 0,
+      "failed": 0,
+      "waiting": 0,
+      "single": 61
+     },
+     "added": 0,
+     "held": 276,
+     "byCategory": {
+      "Interviews": 201,
+      "Injuries": 21,
+      "Quotes": 54
+     },
+     "finishedMatches": 0,
+     "matchesWithWinnerQuote": 0
+    }
+   ],
+   "newItems": 0,
+   "tokens": {
+    "input": 2310,
+    "output": 757
+   },
+   "press": {
+    "matchesLookedUp": 0,
+    "answers": 0
+   },
+   "ttvInbox": {
+    "held": 106,
+    "routed": 0
+   },
+   "atpInbox": {
+    "held": 64,
+    "routed": 12
+   },
+   "outlets": {
+    "read": 131,
+    "withCandidates": 0,
+    "blocked": [
+     "El Deber: the site refuses a plain request",
+     "Tenniskafe: the site refuses a plain request",
+     "TenisovySvet.cz: the site refuses a plain request",
+     "The Indian Express: the site refuses a plain request",
+     "Tennishead: the site refuses a plain request",
+     "ESPN México (Tenis): unexpected answer",
+     "AS (Diario AS): the site refuses a plain request",
+     "Aftonbladet: unexpected answer",
+     "ESPN: unexpected answer"
+    ],
+    "articlesFetched": 2,
+    "paywalled": 0,
+    "unnamed": 2,
+    "byOutlet": [
+     {
+      "outlet": "TSN",
+      "country": "Canada",
+      "language": "en",
+      "fetched": 1,
+      "candidates": 0
+     },
+     {
+      "outlet": "TennisUpToDate",
+      "country": "INT",
+      "language": "en",
       "fetched": 1,
       "candidates": 0
      }
