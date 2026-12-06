@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T15:55:24.290Z",
+ "generatedAt": "2026-12-06T00:18:30.478Z",
  "tournaments": [
   {
    "key": "tour",
@@ -66,6 +66,32 @@
    },
    "latestTimestamp": "2026-11-08T14:20:00.000Z",
    "updatedAt": "2026-11-22T14:02:38.321Z"
+  },
+  {
+   "key": "BRI26",
+   "season": "2026",
+   "name": "Brisbane",
+   "file": "news-ticker/BRI26-2026.json",
+   "items": 32,
+   "byType": {
+    "report": 31,
+    "status": 1
+   },
+   "latestTimestamp": "2026-01-11T08:40:00.000Z",
+   "updatedAt": "2026-12-06T00:18:30.478Z"
+  },
+  {
+   "key": "HKG26",
+   "season": "2026",
+   "name": "Hong Kong",
+   "file": "news-ticker/HKG26-2026.json",
+   "items": 28,
+   "byType": {
+    "report": 27,
+    "status": 1
+   },
+   "latestTimestamp": "2026-01-11T07:40:00.000Z",
+   "updatedAt": "2026-12-06T00:18:30.478Z"
   }
  ],
  "latest": [
