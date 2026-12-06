@@ -75,9 +75,11 @@ const MUTANTS = [
   ['generator: the page rule drifts from summary.js', "  return Object.keys((m && m.bookNow) || {}).filter(k => k !== 'Pncl'", "  return Object.keys((m && m.bookOpens) || {}).filter(k => k !== 'Pncl'"],
 ];
 const SUITES = ['test-ten418-model.mjs'];
-const run = env => spawnSync(process.execPath, ['--test', ...SUITES.map(f => path.join(ROOT, f))], { env: Object.assign({}, process.env, env), encoding: 'utf8', timeout: 60000 });
+// --no-sparkplug: Node 24.18's baseline tier crashes in GC under load (V8 ClearStaleLeftTrimmedPointerVisitor, macOS
+// crash reports 2-6 Dec 2026), which failed this control about 1 run in 100 though every test passed.
+const run = env => spawnSync(process.execPath, ['--no-sparkplug', '--test', ...SUITES.map(f => path.join(ROOT, f))], { env: Object.assign({}, process.env, env), encoding: 'utf8', timeout: 60000 });
 // Control: the unmutated file must pass, or every "caught" below means nothing.
-if (run({}).status !== 0) { console.error('✖ the suite is red on the unmutated file — mutants are meaningless'); process.exit(1); }
+{ const c = run({}); if (c.status !== 0) { console.error('✖ the suite is red on the unmutated file — mutants are meaningless'); console.error(`  status ${c.status} signal ${c.signal}${c.error ? ' ' + c.error.code : ''}\n` + String(c.stdout + c.stderr).split('\n').filter(l => /not ok|fail|signal|Segm|Error/.test(l)).slice(0, 20).join('\n')); process.exit(1); } }
 console.log('✔ control: the unmutated file passes');
 let survived = 0;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ten418-mut-'));
