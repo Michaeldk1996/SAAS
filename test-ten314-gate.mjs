@@ -95,11 +95,12 @@ test('small-sample chip: n = 1, 3, 9 show it; 0 and 10 do not — the helper and
 
 // Mutation: the Won cell back to the bare mePct0(b.won), or the win bar drawn at any n ≥ 1 (`b.w / n * 100`).
 test('Market edge band row: Won + win bar through the gate — 0 / 3 dash + neutral track, 7 greyed (hover note), 12 full', () => {
-  const band = n => ({ i: 0, gk: 'fav', label: '1.01 – 1.20', n, w: WINS[n], l: n - WINS[n], won: n >= 5 ? WINS[n] / n : null, needs: n ? 0.8 : null, units: n ? 1.2 : 0 });
+  const band = (n, u = 1.2) => ({ i: 0, gk: 'fav', label: '1.01 – 1.20', n, w: WINS[n], l: n - WINS[n], won: n >= 5 ? WINS[n] / n : null, needs: n ? 0.8 : null, units: n ? u : 0 });
   const W2 = v2win();
-  const row = n => { const h = W2.__meBandsBox({ m: { p1: 'J. Sinner', p2: 'C. Alcaraz' }, S: {} }, 0, { state: 'ready', tb: -1, bands: [band(n)], priced: [] }); return h.slice(h.indexOf('data-me-band="a0"')); };
-  const cells = h => [...h.matchAll(/(<span class="ma-rate[^>]*>[^<]*<\/span>)<\/span>/g)].map(x => x[1]);   // Won · Edge · 1% stake
-  const won = h => cells(h)[0], edge = h => cells(h)[1], units = h => cells(h)[2];
+  const row = (n, u) => { const h = W2.__meBandsBox({ m: { p1: 'J. Sinner', p2: 'C. Alcaraz' }, S: {} }, 0, { state: 'ready', tb: -1, bands: [band(n, u)], priced: [] }); return h.slice(h.indexOf('data-me-band="a0"')); };
+  const cells = h => [...h.matchAll(/(<span class="ma-rate[^>]*>[^<]*<\/span>)<\/span>/g)].map(x => x[1]);   // Won · Edge (· 1% stake, off the small tier)
+  const won = h => cells(h)[0], edge = h => cells(h)[1];
+  const units = h => { const m = /class="me-units"[^>]*>(<span[^>]*>[^<]*<\/span>)<\/span><\/div>/.exec(h); assert.ok(m, 'the 1% stake cell'); return m[1]; };
   const barW = h => /<span style="position:absolute; left:0; top:0; bottom:0; width:([\d.]+)%; background:([^;]*);/.exec(h).slice(1);
   // TEN-380: ONE bar per band (no loss share): the fill = Won through the gate, the grey tick = Needs at any n > 0
   const tick = h => /class="me-tick"/.test(h);
@@ -116,25 +117,36 @@ test('Market edge band row: Won + win bar through the gate — 0 / 3 dash + neut
   assert.match(edge(row(3)), /data-ma-gate="nopct"[^>]*>—</);
   assert.match(edge(row(7)), /data-ma-gate="small"[^>]*color:var\(--text-label\);">−22\.9 pts</);
   assert.match(edge(row(12)), /data-ma-gate="full"[^>]*color:var\(--ma2-red\);">−5\.0 pts</);
-  // review item 6 (founder 2026-10-04): the stake dashes with Won and Edge under 5, greys at 5–9
+  // review item 6 (founder 2026-10-04): the stake dashes with Won and Edge under 5.
+  // Owner 2026-12-06 ("A return on a small sample keeps its colour"): at 5–9 the stake is a RETURN, so it is green above
+  // zero and red below with the "small sample" hover — never grey; the win rate and the Edge beside it stay grey.
   assert.match(units(row(3)), /data-ma-gate="nopct"[^>]*>—</);
-  assert.match(units(row(7)), /data-ma-gate="small"[^>]*color:var\(--text-label\);">\+1\.2%</);
+  assert.equal(units(row(7)), '<span data-ma-gate="small" title="small sample · n=7" style="color:var(--ma2-green);">+1.2%</span>');
+  assert.equal(units(row(7, -1.2)), '<span data-ma-gate="small" title="small sample · n=7" style="color:var(--ma2-red);">−1.2%</span>');
+  assert.match(units(row(12)), /data-ma-gate="full"[^>]*color:var\(--ma2-green\);">\+1\.2%</);
+  assert.match(units(row(12, -1.2)), /data-ma-gate="full"[^>]*color:var\(--ma2-red\);">−1\.2%</);
 });
 
-// D2 (modal-analysis.md: n 5–9 greyed + a "small sample" note) on the 2026-11-23 band box (meBandPopV2): Won / Edge /
-// stake greyed at 5–9 with the box's "small sample" note under the tiles; full colours and no note at 12; dashes under 5.
-// Mutations: the note dropped; the note at every n; the tiles keep their colour at 5–9.
-test('Market edge band box: Won / Edge / stake greyed at 5–9 with the small-sample note; full at 12, no note', () => {
+// D2 (modal-analysis.md: n 5–9 greyed + a "small sample" note) on the 2026-11-23 band box (meBandPopV2): Won / Edge
+// greyed at 5–9 with the box's "small sample" note under the tiles; full colours and no note at 12; dashes under 5.
+// Owner 2026-12-06 ("A return on a small sample keeps its colour"): the At flat 1% stake tile is a return — green above
+// zero, red below at 5–9 too, under the same note.
+// Mutations: the note dropped; the note at every n; Won / Edge keep their colour at 5–9; the stake greyed again at 5–9.
+test('Market edge band box: Won / Edge greyed at 5–9 with the small-sample note, the stake keeps its sign colour; full at 12, no note', () => {
   const W2 = ma2VM(html, v2, { seeds: ['maRateHtml', 'maRate', 'meSg', 'escapeHtml', 'meBookNote', 'fhOdd', 'fhSrcTitle'], stubs: ['document'], params: { document: DOC },
     win: { MarketEdgeCore: { RET_SETTLE_NOTE: 'x', plCents: () => 0 } }, expose: ['meBandPopV2'] });
-  const pop = n => W2.__meBandPopV2({ m: { p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 1, p2Key: 2 }, S: { meBand: 'a0', meScope: 'career' } },
-    [{ state: 'ready', tb: -1, bands: [{ i: 0, gk: 'fav', label: '1.01 – 1.20', n, w: WINS[n], l: n - WINS[n], won: WINS[n] / n, needs: 0.8, units: 1.2, yield: 0.1, rows: [] }] }, { state: 'ready', bands: [] }]);
+  const pop = (n, u = 1.2) => W2.__meBandPopV2({ m: { p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 1, p2Key: 2 }, S: { meBand: 'a0', meScope: 'career' } },
+    [{ state: 'ready', tb: -1, bands: [{ i: 0, gk: 'fav', label: '1.01 – 1.20', n, w: WINS[n], l: n - WINS[n], won: WINS[n] / n, needs: 0.8, units: u, yield: 0.1, rows: [] }] }, { state: 'ready', bands: [] }]);
   const tile = (h, l) => { const i = h.indexOf('>' + l + '</span>'); return h.slice(i, h.indexOf('</div>', i)); };
   const tiles = h => h.slice(h.indexOf('>Record</span>'), h.indexOf('>Date</span>'));
   const figC = (h, l) => /color:([^;"]*)[^>]*>[^<]*<\/span>/.exec(tile(h, l).slice(tile(h, l).indexOf('</span>') + 7))[1];   // the figure, after the label
-  for (const l of ['Won', 'Edge', 'At flat 1% stake']) {
+  for (const l of ['Won', 'Edge']) {
     assert.equal(figC(pop(7), l), 'var(--ma2-grey)', `${l}: greyed at n 7`);
     assert.notEqual(figC(pop(12), l), 'var(--ma2-grey)', `${l}: full colour at n 12`);
+  }
+  for (const n of [7, 12]) {
+    assert.equal(figC(pop(n), 'At flat 1% stake'), 'var(--ma2-green)', `the stake above zero is green at n ${n}`);
+    assert.equal(figC(pop(n, -1.2), 'At flat 1% stake'), 'var(--ma2-red)', `the stake below zero is red at n ${n}`);
   }
   assert.match(tiles(pop(7)), /small sample[^<]*n=7/, 'n 7: the small-sample note under the tiles');
   assert.ok(!/small sample/.test(tiles(pop(12))), 'n 12: no note');
@@ -159,8 +171,10 @@ test('Overview this season by surface: 0 "—", 3 W–L only, 7 greyed (hover no
   assert.ok(text('<x' + rows[0]).includes('—') && !NEVER.test(text('<x' + rows[0])), 'n = 0');
   assert.ok(!/%/.test(text('<x' + rows[1])) && text('<x' + rows[1]).includes('2–1'), 'n = 3: W–L only');
   assert.match(rows[3], /title="small sample · n=7"/);
-  assert.match(rows[3], /font-weight:700; color:var\(--ma2-grey\); text-align:right;">57\.1%</, 'n = 7: greyed');
-  assert.match(season(12, 0, 0)[0], /font-weight:700; color:var\(--ma2-text\); text-align:right;">75\.0%</, 'n = 12: full');
+  // owner 2026-12-06 (Overview follows the Head to head rulings): Record and Won are left-aligned under their titles
+  assert.match(rows[3], /font-size:12\.5px; font-weight:700; color:var\(--ma2-grey\);">57\.1%</, 'n = 7: greyed (a win rate stays grey)');
+  assert.match(season(12, 0, 0)[0], /font-size:12\.5px; font-weight:700; color:var\(--ma2-text\);">75\.0%</, 'n = 12: full');
+  assert.ok(!/text-align:right;">\d/.test(rows.join('')), 'no right-aligned figure');
   assert.ok(!/small sample/.test(season(12, 0, 0)[0]));
 });
 

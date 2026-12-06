@@ -448,7 +448,7 @@
       const rows = meOfferedRows(E, i, M);
       // the Match winner card's own row: bar = his rate, grey tick = what today's price needs
       const rowHtml = r => { const R = maRate(r.cov, r.n, {}), small = R.mode === 'small', bar = maGateBar(r.cov, r.n, 'var(--ma2-text)');
-        return '<div class="seg ma2-row me-row" onclick="meSet({meLine:\'' + (i ? 'b' : 'a') + '|' + rows.indexOf(r) + '\'})" data-me-off="" title=""' + esc(r.label + ': covered ' + r.cov + ' of ' + r.n + ' in today’s band' + (r.need == null ? '' : ', today’s price needs ' + r.need + '%')) + '"'
+        return '<div class="seg ma2-row me-row" onclick="meSet({meLine:\'' + (i ? 'b' : 'a') + '|' + rows.indexOf(r) + '\'})" data-me-off="" title="' + esc(r.label + ': covered ' + r.cov + ' of ' + r.n + ' in today’s band' + (r.need == null ? '' : ', today’s price needs ' + r.need + '%')) + '"'
         + ' style="display:grid; grid-template-columns:' + LCOLS + '; gap:0 10px; align-items:center; margin:0 8px; padding:7px 10px; border-radius:8px; cursor:pointer;">'
         + '<span style="font-size:12.5px; font-weight:600; color:var(--ma2-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(r.label) + '</span>'
         + '<span title="' + esc(r.px.title) + '" style="justify-self:center; ' + MONO + ' font-size:12px; font-weight:700; color:' + (r.px.price ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + '; background:var(--ma2-track); border:1px solid ' + W(14) + '; border-radius:6px; padding:2px 6px; white-space:nowrap;">' + esc(r.px.txt) + '</span>'

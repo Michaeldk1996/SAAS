@@ -748,7 +748,7 @@ check('N4: the three renderers print the pipeline stamp, and the stamp is courtS
   // read the page's court-conditions row with its category = courtSpeedCategory(speed) (N4), else the pipeline stamp.
   const MA2_SRC = fs.readFileSync(path.join(ROOT, 'match-analysis-v2.js'), 'utf8');
   assert(/const cs = cc \? Object\.assign\(\{\}, cc, \{ category: courtSpeedCategory\(cc\.speed\) \}\) : m\.courtSpeed/.test(MA2_SRC), 'modal Tournament card no longer stamps cs.category from courtSpeedCategory()');
-  assert(/speedV\.toFixed\(2\) \+ \(cs && cs\.category \? ' · ' \+ esc\(cs\.category\) : ''\)/.test(MA2_SRC), 'modal Tournament card no longer prints cs.category');
+  assert(/speedV\.toFixed\(2\) \+ \(cs && cs\.category \? bandW\(cs\.category\) : ''\)/.test(MA2_SRC), 'modal Tournament card no longer prints cs.category');
   assert(/label: courtSpeedCategory\(cc\.speed\)/.test(MA2_SRC) && /label: cs\.category \|\| ''/.test(MA2_SRC), 'ma2CourtSpeed no longer labels with courtSpeedCategory() / the pipeline stamp');
   assert(/function kfTourBox[\s\S]{0,400}const cs = ma2CourtSpeed\(m\)/.test(MA2_SRC) && /esc\(cs && cs\.label/.test(MA2_SRC), 'Key factors no longer prints the ma2CourtSpeed label');
   assert(/spdLabel = csv \? \(csv\.label \|\| ''\) : \(cs\.category \|\| ''\)/.test(DASH_SPEED_SRC), 'Weather pace tile no longer reads the court-speed category');

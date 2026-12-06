@@ -117,13 +117,15 @@ function h2hRowHtml(S, meet, closes, extra) {
       // TEN-437 D1: the event's first main-draw round on file (a QF v a third player), so a word-round final is main draw
       { eventKey: ek + 1000, date: meet.date.slice(0, 8) + String(Math.max(1, +meet.date.slice(8) - 2)).padStart(2, '0'), tournament: meet.tournament, round: '1/4-finals', surface: meet.surface, level: 'atp', opponent: 'K. Other', won: true, result: '2 - 0' }],
       [{ eventKey: ek, date: meet.date, won: !meet.won }]] }, extra || {});
-  const h = S.fhBuildH2H(m), i = h.indexOf('<div class="h2m">');
+  const h = S.fhBuildH2H(m), i = h.indexOf('<div class="h2m" style="padding:0 8px;">');   // owner 2026-12-06: the row is an inset rounded hover row
   assert.ok(i > 0, 'a meeting row is drawn');
   return h.slice(i, h.indexOf('</div></div>', i) + 12);
 }
 // the data card (1a): one row per figure — left note + figure, the label, right figure + note
-const dataRows = h => [...h.matchAll(/<div class="ma2-row" title="[^"]*" style="[^"]*"><span style="display:flex; align-items:baseline; justify-content:flex-end;[^"]*"><span[^>]*>([^<]*)<\/span><span([^>]*)>([^<]*)<\/span><\/span><span[^>]*>([^<]*)<\/span><span style="display:flex; align-items:baseline; flex-wrap:wrap;[^"]*"><span([^>]*)>([^<]*)<\/span><span[^>]*>([^<]*)<\/span><\/span><\/div>/g)]
-  .map(x => ({ label: x[4], a: { note: x[1], fig: x[3], attrs: x[2] }, b: { fig: x[6], note: x[7], attrs: x[5] } }));
+// 2026-12-06 markup: each side is a column — the figure, then its note under it (the note span is drawn only when there is a note;
+// `slot` says whether it was drawn). The left side reads flex-end, the right side flex-start.
+const dataRows = h => [...h.matchAll(/<div data-fd-row="" title="[^"]*" style="[^"]*"><span style="display:flex; flex-direction:column; align-items:flex-end;[^"]*"><span([^>]*)>([^<]*)<\/span>(?:<span style="font-size:11\.5px; color:var\(--ma2-grey\); white-space:nowrap;">([^<]*)<\/span>)?<\/span><span style="font-size:12\.5px; font-weight:600;[^"]*">([^<]*)<\/span><span style="display:flex; flex-direction:column; align-items:flex-start;[^"]*"><span([^>]*)>([^<]*)<\/span>(?:<span style="font-size:11\.5px; color:var\(--ma2-grey\); white-space:nowrap;">([^<]*)<\/span>)?<\/span><\/div>/g)]
+  .map(x => ({ label: x[4], a: { note: x[3] || '', slot: x[3] != null, fig: x[2], attrs: x[1] }, b: { fig: x[6], note: x[7] || '', slot: x[7] != null, attrs: x[5] } }));
 const dataRow = (h, label) => { const r = dataRows(h).find(x => x.label === label); assert.ok(r, 'data row ' + label); return r; };
 const BMARK = /font-size:7px; font-weight:700; color:var\(--ma2-grey\);">B</g;
 const S = sandbox();
@@ -312,7 +314,7 @@ test('Form pixel pass: mirrored priced count, pill tooltip only with a figure, o
   // TEN-380 review (founder 2026-10-04): a long score is never cut — it wraps between sets, each set kept whole
   const sc = /<span style="([^"]*)">((?:<span style="white-space:nowrap;">[^<]*<\/span> ?)+)<\/span>/.exec(formRowHtml(S, raw));
   assert.ok(sc && !/overflow:hidden|text-overflow:ellipsis|white-space:nowrap/.test(sc[1]), 'the score cell never clips');
-  assert.deepEqual([...sc[2].matchAll(/<span style="white-space:nowrap;">([^<]*)<\/span>/g)].map(x => x[1]), ['6-2,', '3-6,', '3-6,', '7-5,', '5-7'], 'every set whole; breaks only between sets');
+  assert.deepEqual([...sc[2].matchAll(/<span style="white-space:nowrap;">([^<]*)<\/span>/g)].map(x => x[1]), ['6-2', '3-6', '3-6', '7-5', '5-7'], 'every set whole; breaks only between sets (owner 2026-12-06: scores print without commas)');
 });
 test('Form: a side with no match in a Days window keeps its bar row', () => {
   const rows = Array.from({ length: 4 }, (_, i) => formRow(i, true, 'hard', `2026-08-${String(28 - i).padStart(2, '0')}`));
@@ -330,7 +332,10 @@ test('Form data grid: a sub-caption on either side reserves the slot on both; va
     p1RecentFormMatches: rows, p2RecentFormMatches: rows, _fhFormData: true, _fhCloses: [null, null] };
   S.fhStateFor(m).form.card = true;
   const h = S.fhBuildForm(m), D = dataRows(h);
-  assert.equal(D.length, (h.match(/<div class="ma2-row" title="/g) || []).length, 'every data row has a note slot on both sides');
+  // Form data rows are plain rows (data-fd-row, no hover): each side is a column, the figure over its note; a side without
+  // a note draws no span, and the two figures still share a line through the row grid's baseline alignment.
+  assert.equal(D.length, (h.match(/<div data-fd-row=""/g) || []).length, 'every data row is read by the harness');
+  assert.ok(D.length > 0 && (h.match(/<div data-fd-row=""[^>]*align-items:baseline/g) || []).length === D.length, 'every data row aligns its two figures on the baseline');
   assert.ok(D.length >= 7 && D.every(r => /IBM Plex Mono/.test(r.a.attrs) && /IBM Plex Mono/.test(r.b.attrs)), 'values are Plex Mono');
 });
 test('H2H states: loading skeleton until the histories land; none → "on record" empty state with its scope', () => {
@@ -377,7 +382,7 @@ test('H2H meetings (TEN-437): ATP\'s record only — Challenger, ITF and qualify
   const ms = S.fhMeetings(m);
   assert.deepEqual(ms.map(r => [String(r.ek), r.level, r.round]), [['10', 'ATP', 'F']]);
   const h = S.fhBuildH2H(m);
-  assert.ok(/<div class="h2m">[\s\S]*?>Clay · ATP<\/span>/.test(h), 'the level sits in the row\'s event tag');
+  assert.ok(/<div class="h2m" style="padding:0 8px;">[\s\S]*?>Clay · ATP<\/span>/.test(h), 'the level sits in the row\'s event tag');
   assert.ok(h.includes('0 of 1 meetings priced'));
   const noApi = allLevels(); noApi.h2h = { matches: [] };
   assert.deepEqual(S.fhH2hMeetingRows(noApi).map(x => String(x.eventKey)), ['10'], 'the api-tennis list is not read');
@@ -1096,10 +1101,10 @@ const SIDE = (o = {}) => Object.assign({
     'Points:Service Points Won': { won: 50, total: 76 }, 'Points:Return Points Won': { won: 27, total: 70 },
     'Points:Total Points Won': { won: 77, total: 146 }, 'Games:Service games won': { won: 10, total: 10 },
     'Games:Return games won': { won: 2, total: 10 }, 'Points:Net points won': { won: 9, total: 14 } } }, o);
-test('popup bars (ruled 2026-09-24): 1 v 0 double faults stays short; a count above its floor stops at 90%; floors aces 30, df 15, winners 80, ue 80', () => {
-  assert.deepEqual([S.FH_BAR_FLOOR.aces, S.FH_BAR_FLOOR.df, S.FH_BAR_FLOOR.winners, S.FH_BAR_FLOOR.ue], [30, 15, 80, 80]);
+test('popup bars (ruled 2026-09-24): 1 v 0 double faults stays short; a count above its floor stops at 90%; floors aces 20, df 10, winners 80, ue 80 (owner 2026-12-06)', () => {
+  assert.deepEqual([S.FH_BAR_FLOOR.aces, S.FH_BAR_FLOOR.df, S.FH_BAR_FLOOR.winners, S.FH_BAR_FLOOR.ue], [20, 10, 80, 80]);
   assert.equal(S.FH_BAR_CAP, 90);
-  assert.ok(Math.abs(S.fhStatBarWidth('count', 1, 0, S.FH_BAR_FLOOR.df) - 6) < 1e-9, '1 ÷ max(1, 0, 15) of the 90% cap = 6%');
+  assert.ok(Math.abs(S.fhStatBarWidth('count', 1, 0, S.FH_BAR_FLOOR.df) - 9) < 1e-9, '1 ÷ max(1, 0, 10) of the 90% cap = 9%');
   assert.equal(S.fhStatBarWidth('count', 0, 1, S.FH_BAR_FLOOR.df), 0);
   assert.equal(S.fhStatBarWidth('count', 45, 20, S.FH_BAR_FLOOR.aces), 90, 'above its floor the larger count stops at 90%, never a full half');
   assert.equal(S.fhStatBarWidth('count', 20, 45, S.FH_BAR_FLOOR.aces), 40, 'the other side keeps its true proportion of the 90%');
@@ -1231,7 +1236,7 @@ test('every match-detail panel draws the popup\'s bar rule (msBarHtml → fhStat
   const src = slice('msBarHtml') + slice('msBarFloor') + slice('msBarScale');
   const bar = new Function('fhStatBarWidth', 'FH_BAR_FLOOR', 'FH_RATING_SCALE', src + '; return msBarHtml;')(S.fhStatBarWidth, S.FH_BAR_FLOOR, S.FH_RATING_SCALE);
   const w = h => [...h.matchAll(/msheet-fill (p[12])" style="width:([\d.]+)%/g)].map(m => m[1] + ':' + m[2]);
-  assert.deepEqual(w(bar(1, 0, 'count', 'Service:Double Faults')), ['p1:6.0', 'p2:0.0'], '1 v 0 double faults stays short');
+  assert.deepEqual(w(bar(1, 0, 'count', 'Service:Double Faults')), ['p1:9.0', 'p2:0.0'], '1 v 0 double faults stays short (floor 10, owner 2026-12-06)');
   assert.deepEqual(w(bar(50, null, 'pct', 'Service:Break Points Saved')), ['p1:50.0'], 'a dash side draws no bar; 50% fills half');
   assert.deepEqual(w(bar(50, 90, 'pct')), ['p1:50.0', 'p2:90.0'], 'rates are absolute');
   assert.deepEqual(w(bar(40, 12, 'count', 'Points:Winners')), ['p1:45.0', 'p2:13.5'], 'winners floor 80');

@@ -59,7 +59,7 @@ const S = new Function(`
   ${PG}
   const __MA2 = (function(){ const window = {}; ${MA2_SRC}; return window; })();
   const maProgressionV2 = __MA2.maProgressionV2;
-  return { pgBoxMetrics, pgPool, pgFig, pgSide, pgModel, pgTpMetrics, pgDrawFor, buildMatchProgressionSection, maRowOnclick, _maRowReg,
+  return { pgBoxMetrics, pgPool, pgFig, pgSide, PG_METRICS, pgModel, pgTpMetrics, pgDrawFor, buildMatchProgressionSection, maRowOnclick, _maRowReg,
     HouseRatings, STY, CH: _careerHistoryShards, setTp(t){ tournamentProgression = { tournaments: t }; }, get pg(){ return _pg; } };
 `)();
 const text = h => h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -116,7 +116,35 @@ test('house formulas: the 6-part Serve rating and the 4-term Return rating, ever
   // Dominance = RPW% ÷ (100 − SPW%)
   assert.ok(Math.abs(x.dominance.v - (23 / 60) / (1 - 45 / 60)) < 1e-9);
   // the feed sent no winners / UE (all four 0): dashes, never 0
-  assert.equal(x.winners.v, null); assert.equal(x.wue.v, null);
+  assert.equal(x.winners.v, null); assert.equal(x.wue.v, null); assert.equal(x.ue.v, null);
+});
+
+// owner 2026-12-06 ("Progression has ten measures"): the tenth measure `ue` = unforced errors ÷ total points × 100 from the
+// box score, pooled over summed counts; the draw average reads `unforcedErrorsPct`; the LOWER figure leads (`low: true`).
+test('ue: unforced errors / total points × 100, pooled over the counts; the lower figure leads', () => {
+  const total = 40 + 20 + 38 + 22;   // BOX_A's total points played: 120
+  const x = S.pgBoxMetrics(joined(Object.assign({}, BOX_A, { win: 30, ue: 18 }), Object.assign({}, BOX_B, { win: 12, ue: 30 })));
+  assert.deepEqual([x.ue.won, x.ue.total], [18, total], 'own unforced errors over total points');
+  assert.ok(Math.abs(x.ue.v - 18 / total * 100) < 1e-9, 'ue = UE / total points × 100');
+  assert.ok(Math.abs(x.winners.v - 30 / total * 100) < 1e-9, 'winners / total points unchanged');
+  const mt = S.PG_METRICS.find(q => q.key === 'ue');
+  assert.deepEqual([mt.name, mt.kind, mt.low], ['Unforced errors / total points', 'pct', true]);
+  assert.equal(S.PG_METRICS.find(q => q.key === 'winners').name, 'Winners / total points');
+  assert.deepEqual(S.PG_METRICS.filter(q => q.low).map(q => q.key), ['ue'], 'only ue is lower-is-better');
+  const pooled = S.pgPool([{ v: 10, won: 10, total: 100 }, { v: 30, won: 15, total: 50 }], mt);
+  assert.ok(Math.abs(pooled.v - 25 / 150 * 100) < 1e-9, 'pooled over summed counts, not the mean of 10% and 30%');
+  assert.equal(S.pgTpMetrics({ metrics: { unforcedErrorsPct: 12.5 } }, null).ue, 12.5, 'draw average from unforcedErrorsPct');
+  // the page: A made fewer unforced errors (15.0% v 25.0%) and fewer winners (10.0% v 25.0%) in R1
+  const m = match('R2', [row('2026-09-24', 'R1', 'A. Shevchenko', W)], [row('2026-09-24', 'R1', 'X. One', W)]);
+  setBox(m, 0, 0, Object.assign({}, BOX_A, { win: 12, ue: 18 }), BOX_B);
+  setBox(m, 1, 0, Object.assign({}, BOX_A, { win: 30, ue: 30 }), BOX_B);
+  const h = S.buildMatchProgressionSection(m);
+  const lit = (card, fig) => new RegExp('class="seg ma2-fbar"[^>]*background:var\\(--ma2-lifted\\)[^>]*>' + fig.replace('.', '\\.') + '<').test(card);
+  const ueCard = metCard(h, 'Unforced errors / total points'), winCard = metCard(h, 'Winners / total points');
+  assert.ok(lit(ueCard, '15.0%') && !lit(ueCard, '25.0%'), 'ue: the lower figure is the lit cell');
+  assert.ok(lit(winCard, '25.0%') && !lit(winCard, '10.0%'), 'winners: the higher figure still leads');
+  assert.ok(text(ueCard).includes('Hurkacz leads by 10.0 pts'), 'ue: "leads by" names the player with fewer: ' + text(ueCard).slice(0, 90));
+  assert.ok(text(winCard).includes('Davidovich Fokina leads by 15.0 pts'), 'winners: ' + text(winCard).slice(0, 90));
 });
 
 // Mutation 'road: the analysed match itself on the road'
@@ -134,8 +162,10 @@ test('set scores come from career-history `sets`, player-oriented; " ret." kept'
   const hA = [row('2026-09-24', 'R1', 'A. Shevchenko', [{ p: 3, o: 6 }, { p: 6, o: 3 }, { p: 7, o: 5 }])];
   const m = match('R2', hA, [row('2026-09-24', 'R1', 'Q. Other', [{ p: 6, o: 2 }, { p: 3, o: 1 }])]);
   const h = S.buildMatchProgressionSection(m);
-  assert.ok(text(h).includes('3-6, 6-3, 7-5'), 'own games first');
-  assert.ok(text(h).includes('6-2, 3-1 ret.'), 'a retirement keeps its marker');
+  // owner 2026-12-06 (Progression tab follows the Head to head rulings): scores print without commas
+  assert.ok(text(h).includes('3-6 6-3 7-5'), 'own games first');
+  assert.ok(text(h).includes('6-2 3-1 ret.'), 'a retirement keeps its marker');
+  assert.ok(!/\d-\d, \d-\d/.test(text(h)), 'no comma between sets');
 });
 
 // Mutation 'DRAW avg: an event off the board still gets a draw row'
@@ -302,9 +332,9 @@ test('a Slam is a 128 draw: R2 with no history is not the first round', () => {
 
 // 2026-11-23 design (founder lock, replaces the TEN-380 tile / chip / heat-card styling): per player a road box — one
 // clickable row per played round, then THIS MATCH lifted (--ma2-lifted + 14% edge); "Round by round" with one metric box
-// per measure (nine), the better figure lifted. Superseded by the lock: --edge-7 tiles, the 20/800 "Metrics" title, the
+// per measure (ten since owner 2026-12-06), the better figure lifted. Superseded by the lock: --edge-7 tiles, the 20/800 "Metrics" title, the
 // one-row chip strip, --edge-6 heat cards, the white-7% better cell, "no --text-soft on the tab".
-test('2026-11-23 design: road rows, THIS MATCH lifted, Round by round with nine metric boxes, the better figure lifted', () => {
+test('2026-11-23 design: road rows, THIS MATCH lifted, Round by round with ten metric boxes, the better figure lifted', () => {
   const hA = [row('2026-09-24', 'R1', 'A. Shevchenko', W), row('2026-09-26', 'R2', 'M. Damm', W)];
   const m = match('QF', hA, [row('2026-09-24', 'R1', 'X. One', W), row('2026-09-26', 'R2', 'X. Two', W)]);
   setBox(m, 0, 0, BOX_A, BOX_B);
@@ -312,7 +342,10 @@ test('2026-11-23 design: road rows, THIS MATCH lifted, Round by round with nine 
   assert.equal((h.match(/class="seg ma2-row" onclick="event\.stopPropagation\(\); maOpenRowSheet/g) || []).length, 4, 'every played round is a clickable row');
   assert.equal((h.match(/data-pgnow="true"[^>]*background:var\(--ma2-lifted\); border:1px solid color-mix\(in srgb, var\(--ma2-white\) 14%, transparent\);/g) || []).length, 2, 'THIS MATCH lifted, once per player');
   assert.ok(/>Road to the quarter-final</.test(h) && />Round by round</.test(h), 'the two cards');
-  assert.equal((h.match(/data-pgcard="metric"/g) || []).length, 9, 'nine metric boxes');
+  // owner 2026-12-06: ten measures (Unforced errors / total points added, Winners renamed)
+  assert.equal((h.match(/data-pgcard="metric"/g) || []).length, 10, 'ten metric boxes');
+  assert.deepEqual([...h.matchAll(/data-pgcard="metric"[^>]*>(?:<[^>]*>)*([^<]+)</g)].map(x => unesc(x[1])), S.PG_METRICS.map(q => q.name), 'one box per measure, in PG_METRICS order');
+  assert.deepEqual(S.PG_METRICS.map(q => q.key), ['dominance', 'serveRating', 'returnRating', 'firstServe', 'firstServeWon', 'secondServeWon', 'wue', 'winners', 'ue', 'pressure']);
   assert.ok(/class="seg ma2-fbar"[^>]*background:var\(--ma2-lifted\)/.test(h), 'the better figure is lifted');
 });
 

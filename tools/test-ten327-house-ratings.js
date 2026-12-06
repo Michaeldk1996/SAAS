@@ -266,7 +266,7 @@ const MUTANTS = [
   ['PP: Return rating from the wrong side', 'pp', "return row.derived === 'serveRating' ? hr.serve.v : hr.ret.v;", "return row.derived === 'serveRating' ? hr.serve.v : H.fromBoxSide(theirs).ret.v;"],
   ['DB: RGW% reads return points won again', 'dash', "{h:'RGW%', full:'% return games won', k:'return.breakPct',", "{h:'RGW%', full:'% return points won', k:'return.rptWonPct',"],
   ['page: the helper script tag dropped', 'dash', '<script src="./house-ratings.js"></script>', ''],
-  ['dead code: msheetRatingSum back', 'dash', 'function fhSheetModel(joined){', 'function msheetRatingSum(p, keys){ return 0; }\nfunction fhSheetModel(joined){'],
+  ['dead code: msheetRatingSum back', 'dash', 'function fhSheetModel(joined, isSet){', 'function msheetRatingSum(p, keys){ return 0; }\nfunction fhSheetModel(joined, isSet){']   // owner 2026-12-06: the sheet model takes the Set-view flag (FH_BAR_FLOOR_SET),
 ];
   MUTANTS.push(
   ['model: the switch rolled back to legacy', 'cfg', "const EDGE_RATING_FORMULA = 'house';", "const EDGE_RATING_FORMULA = 'legacy';"],

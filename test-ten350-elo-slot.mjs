@@ -153,9 +153,11 @@ async function inChrome(pageHtml, expr) {
     try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
   }
 }
-// Mutations: Form loses `fullNames` (the README §5 grid's 78 px+ Opponent track then cuts a long name with an ellipsis) ·
-// names that never wrap (the name span gains `white-space:nowrap` → it runs into the Rd column).
-test('layout at 1296 px: long real names are never truncated or overlapped on Form or H2H (Davidovich Fokina, Van De Zandschulp…)', async () => {
+// Owner 2026-12-06 ("Player names in lists never wrap"): a name in a list row stays on ONE line and is cut with "…" inside
+// its own cell, the full name in the hover title. This replaces the TEN-350 rule "a long name is never truncated" (it wrapped).
+// Kept: the name never leaves its cell, never runs into the Rd column, no word is broken across lines, the full name is in the DOM.
+// Mutations: the Form Opponent track loses its 78 px floor · Form names wrap again · H2H event names wrap again.
+test('layout at 1296 px: long real names stay on one line, cut with "…" inside their cell, full name on hover, never overlapping (Davidovich Fokina, Van De Zandschulp…)', async () => {
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
   // TEN-376 Foundation: match-analysis-tokens.css is deleted; the ONE token file is tokens.css, linked ahead of the page styles.
   const tokens = readFileSync(join(HERE, 'tokens.css'), 'utf8');
@@ -166,33 +168,38 @@ test('layout at 1296 px: long real names are never truncated or overlapped on Fo
     const fm = ${JSON.stringify(formMatch())}, hm = ${JSON.stringify(h2hMatch())};
     document.getElementById('aSectionForm').innerHTML = __T.maFormV2(fm);
     document.getElementById('aSectionH2H').innerHTML = __T.maH2HV2(hm);
-    // 2026-11-23 rebuild: a Form row's name is its 3rd cell (Rd after it); an H2H meeting's Event cell is its 2nd (the
-    // event name first, Rd after it)
+    // a Form row's name is its 3rd cell (Rd after it); an H2H meeting's Event cell is its 3rd too since the W / L letter
+    // column (owner 2026-12-06): the event name first in it, Rd after it
     const read = (sec, sel, ci) => [...document.querySelectorAll('#' + sec + ' ' + sel)].map(row => {
-      const cell = row.children[ci], next = row.children[ci + 1], name = ci === 2 ? cell : cell.firstElementChild;
+      const cell = row.children[ci], next = row.children[ci + 1], name = sec === 'aSectionForm' ? cell : cell.firstElementChild;
       const c = cell.getBoundingClientRect(), n = next.getBoundingClientRect();
       const inCell = el => !el || [...el.getClientRects()].every(q => q.left >= c.left - 0.5 && q.right <= c.right + 0.5);
       // a word broken across two lines is a cut name too ("Davidov-/ich"): every word of the name must sit on one line
       let split = 0; const tn = name && name.firstChild;
       if (tn && tn.nodeType === 3) { let at = 0; for (const wd of tn.textContent.split(' ')) { const rg = document.createRange(); rg.setStart(tn, at); rg.setEnd(tn, at + wd.length);
-        if (rg.getClientRects().length > 1) split++; at += wd.length + 1; } }
+        // a word on two LINES = rects at two different tops (a word straddling the "…" cut yields two rects on the same line)
+        if (new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size > 1) split++; at += wd.length + 1; } }
       return { name: name && name.textContent, split, rowW: row.getBoundingClientRect().width, cellW: c.width, overflow: cell.scrollWidth - cell.clientWidth,
-        overlap: c.right - n.left, nameIn: inCell(name),
-        ellipsis: [cell, name].some(e => e && getComputedStyle(e).textOverflow === 'ellipsis' && getComputedStyle(e).overflow !== 'visible') };
+        overlap: c.right - n.left, nameIn: inCell(name), lines: name ? name.getClientRects().length : 0, title: name && name.getAttribute('title'),
+        nowrap: !!name && getComputedStyle(name).whiteSpace === 'nowrap',
+        ellipsis: !!name && getComputedStyle(name).textOverflow === 'ellipsis' && getComputedStyle(name).overflow === 'hidden' };
     });
-    return { form: read('aSectionForm', '.fh-frow', 2), h2h: read('aSectionH2H', '.h2m > .h2mg', 1) };
+    return { form: read('aSectionForm', '.fh-frow', 2), h2h: read('aSectionH2H', '.h2m > .h2mg', 2) };
   })()`);
   const FORM = ['Davidovich Fokina A.', 'Van De Zandschulp B.', 'Gueymard Wayenburg S.', 'Mpetshi Perricard G.'];
   assert.ok(res.form.length >= 4 && res.h2h.length === 3, `rows rendered (Form ${res.form.length}, H2H ${res.h2h.length})`);
   assert.ok(res.form[0].rowW < 500 && res.h2h[0].rowW > 800, `the deployed geometry: two Form lists side by side (row ${res.form[0].rowW} px), one H2H list (row ${res.h2h[0].rowW} px)`);
   for (const r of res.form.concat(res.h2h)) {
     const who = `${r.name} (row ${r.rowW} px, cell ${r.cellW.toFixed(1)} px)`;
-    assert.ok(r.overflow <= 1, `${who}: the name overflows its cell by ${r.overflow} px`);
+    assert.ok(r.nowrap && r.lines === 1, `${who}: the name is not on one line (${r.lines} line boxes)`);
+    assert.ok(r.ellipsis, `${who}: a name too long for its cell is not cut with "…" (text-overflow:ellipsis + overflow:hidden on the name)`);
     assert.equal(r.split, 0, `${who}: ${r.split} word(s) of the name broken across lines`);
     assert.ok(r.nameIn, `${who}: the name outside its cell`);
     assert.ok(r.overlap <= 0.5, `${who}: the cell runs ${r.overlap.toFixed(1)} px into the Rd column`);
-    assert.ok(!r.ellipsis, `${who}: an ellipsis can cut the name`);
+    assert.ok(r.title && r.title.includes(r.name), `${who}: the hover title does not hold the full name (${r.title})`);
   }
+  assert.ok(res.form.every(r => r.cellW >= 77.5), 'the Form Opponent track keeps its 78 px floor: ' + res.form.map(r => r.cellW.toFixed(1)).join(', '));
+  assert.ok(res.form.slice(0, 4).every(r => r.overflow > 1), 'control: the four long names really are longer than their cell (the cut is exercised)');
   assert.deepEqual(res.form.slice(0, 4).map(r => r.name), FORM, 'the full names are in the DOM, uncut');
   assert.deepEqual(res.h2h.map(r => r.name), ['Indian Wells', 'Lyon', 'Umag'], 'TEN-380: the Event column, newest first');
 });

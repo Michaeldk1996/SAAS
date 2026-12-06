@@ -456,7 +456,7 @@ test('20 Nov (founder): an opened news-ticker match report carries the News page
   const box = card.slice(at);
   assert.match(box, /^<div class="x-newsms"><span class="nx-div"><\/span><div class="nx-box c">/, 'the News page\'s own compact box');
   assert.equal((box.match(/<div class="nx-r[ "]/g) || []).length, 3, 'one row per ms row');
-  assert.match(text(box), /^CA C\. Alcaraz Won 6 -3 6 -2 F\. Tiafoe FT 7 Aces 3 4 78% 1st serve points won 61% 17 pts 1 Double faults 4 3 /);
+  assert.match(text(box), /^CA C\. Alcaraz Won 6 -3 6 -2 F\. Tiafoe FT 7 Aces 3 78% 1st serve points won 61% 1 Double faults 4 /);   // owner 2026-12-06: bars follow the Match Stats rules, no difference chip
   // control: the quote (no ms) opened → no box; nothing opened → no box
   h.state.newsOpen = 'tquote-2';
   assert.doesNotMatch(h.call(h.newsCard, { a: SIN, b: ALC, news: h.call(h.newsVals, SIN, ALC) }), /x-newsms/);

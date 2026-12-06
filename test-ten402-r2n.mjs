@@ -161,7 +161,8 @@ test('r3.1 Match analysis → Tournament tab: the title, "Record at …", the ed
   assert.match(sec, />Shanghai, CN · Hard</, 'the location line stays a location');
   assert.match(sec, />Record at Shanghai Masters</);
   assert.doesNotMatch(sec, />Record at Shanghai</, 'control: the city is not printed');
-  assert.deepEqual([...sec.matchAll(/padding:14px 8px 7px;[^"]*">\s*<span[^>]*>([^<]*)<\/span>/g)].map(x => x[1]), ['Shanghai Masters 2025', 'Shanghai Masters 2024'], 'the edition headers');
+  // owner 2026-12-06 (Tournament tab = the Meetings pattern): the edition head is padding 10px 10px 4px with no rule over it
+  assert.deepEqual([...sec.matchAll(/padding:10px 10px 4px; min-width:0;">\s*<span[^>]*>([^<]*)<\/span>/g)].map(x => x[1]), ['Shanghai Masters 2025', 'Shanghai Masters 2024'], 'the edition headers');
   assert.match(sec, /No main-draw record at Shanghai Masters on file\./, 'the empty line');
   // the hold rate: READ by the data name (event-hold.json byName "shanghai"), PRINTED by the one name
   const H = make([fnSrc('trClean'), fnSrc('trName'), 'let _trHoldData = { byName: { shanghai: 0 }, events: [{ games: 200, held: 160, matches: 9, years: [2024, 2025] }] }, _trHoldP = null;',

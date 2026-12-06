@@ -136,13 +136,14 @@ const nMatches = (n, wonFn, price) => ed(2024, Array.from({ length: n }, (_, i) 
 // one box per player: header W–L + "x% of n won", four tiles (Best result · Sets won · Last played · Backing), edition rows.
 const BOX = 'background:var(--ma2-inner); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:12px; display:flex; flex-direction:column; min-width:0; overflow:hidden;';
 const card0 = h => { const a = h.indexOf(BOX), b = h.indexOf(BOX, a + 5); return a < 0 ? '' : h.slice(a, b > 0 ? b : h.length); };
-const TILE = '<div style="background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:11px; padding:13px 6px 12px;';
+const TILE = '<div style="background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:11px; padding:13px 10px 12px; display:flex; flex-direction:column; align-items:flex-start; text-align:left;';   // owner 2026-12-06: stat boxes left-aligned, 10px sides
 const tile = (h, cap) => { const c = card0(h), i = c.indexOf('>' + cap + '</span>'); assert.ok(i > 0, cap); const a = c.lastIndexOf(TILE, i), b = c.indexOf(TILE, i), e = c.indexOf('font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Date', i);
   return c.slice(a, b > 0 ? b : e > 0 ? e : c.length); };
 const tileV = t => (/font-size:17px; font-weight:700; line-height:1; color:([^;]+); white-space:nowrap;">([^<]*)</.exec(t) || []).slice(1);
-const groups = h => [...card0(h).matchAll(/padding:14px 8px 7px;[^"]*">\s*<span[^>]*>([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/g)].map(x => x[1] + ' ' + x[2]);
+// owner 2026-12-06 (Tournament tab = the Meetings pattern): edition heads carry no rule (no border-top), one rule under the header row only
+const groups = h => [...card0(h).matchAll(/padding:10px 10px 4px; min-width:0;">\s*<span[^>]*>([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/g)].map(x => x[1] + ' ' + x[2]);
 const wlHead = h => (/font-size:24px; font-weight:700; line-height:1; color:[^;]+;">([^<]*)<\/span><span( title="[^"]*")?[^>]*>([^<]*)</.exec(card0(h)) || []).slice(1);
-const trRows = h => [...card0(h).matchAll(/title="([^"]*)" style="font-size:13px; font-weight:600;[^>]*>[^<]*<\/span>[\s\S]*?<span title="([^"]*)" style="position:relative;[^>]*>([^<]*)(?:<span aria-hidden="true"[^>]*>([BE])<\/span>)?<\/span><span title="[^"]*"[^>]*>([^<]*)<\/span>/g)]
+const trRows = h => [...card0(h).matchAll(/title="([^"]*)" style="font-size:12.5px; font-weight:600; color:var\(--ma2-text\); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;">[^<]*<\/span>[\s\S]*?<span title="([^"]*)" style="position:relative;[^>]*>([^<]*)(?:<span aria-hidden="true"[^>]*>([BE])<\/span>)?<\/span><span title="[^"]*"[^>]*>([^<]*)<\/span>/g)]
   .map(x => ({ opp: x[1], tip: x[2], h: x[3], mark: x[4] || '', a: x[5] }));
 const headOf = m => { S.trStateFor(m).S.more = false; const h = S.buildTournamentSection(m); return h.slice(0, h.search(/>Record (at|on similar)/)); };
 const marketOf = m => { S.trStateFor(m).S.more = true; const h = S.buildTournamentSection(m); S.trStateFor(m).S.more = false; return h.slice(h.indexOf('abstract court speed'), h.search(/>Record (at|on similar)/)); };
@@ -217,12 +218,12 @@ test('Backing (N5 + D6 + TEN-325): the Database join\'s closes, retirements sett
   const exp = pairs.reduce((s, [a, b]) => s + (1 / a) / (1 / a + 1 / b), 0) / 6;
   assert.ok(Math.abs(P.vm - (4 / 6 - exp) * 100) < 1e-9);
   const t = tile(S.buildTournamentSection(m), 'Backing');
-  assert.match(tileV(t)[1], /^[+−]?0\.0u$/);
+  assert.match(tileV(t)[1], /^[+−]?0\.0%$/);   // owner 2026-12-06: returns read in % at a flat 1% stake, never u
   assert.ok(text(t).includes(globalThis.MarketEdgeCore.RET_SETTLE_NOTE), 'the retirement note in the tile\'s hover');
   // n 4 priced: the units show, no vs market
   const m4 = fixture([nMatches(4, i => i < 3, () => [1.5, 2.6])]);
   const t4 = text(tile(S.buildTournamentSection(m4), 'Backing'));
-  assert.ok(t4.includes('+0.5u') && /4 (priced|bets)/.test(t4) && !/vs market/.test(t4.replace('vs market needs', '')), t4);
+  assert.ok(t4.includes('+0.5%') && t4.includes('flat 1% stake · 4 bets') && !/\du\b/.test(t4) && !/vs market/.test(t4.replace('vs market needs', '')), t4);
   // RENDERER GAP (modal-analysis.md D6 + Tournament tab "Backing … 'vs market'"): the rebuilt tile drops "+Y.Ypt vs market"
   // (n >= 5 priced, 5–9 greyed); the old trTiles drew it under the units.
   assert.match(t, /[+−]\d+\.\d pts vs market/, 'vs market at n >= 5 (D6)');
@@ -276,10 +277,13 @@ test('N4 + TEN-321: the header prints the pipeline\'s 3-band label; Roland Garro
   const m = fixture([], { m: { courtSpeed: { speed: 66, abstractSpeed: 1.17, altitude: 20, category: 'Medium' } } });
   // an event with no court-conditions row reads the match's pipeline copy: its category, never re-banded from the AS
   const nr = fixture([], { m: { tour: 'ATP Nowhere', courtSpeed: { speed: 66, abstractSpeed: 1.17, altitude: 20, category: 'Medium' } } });
-  assert.ok(text(headOf(nr)).includes('Court speed 1.17 · Medium'), 'label from courtSpeed.category, never re-banded here');
+  // owner 2026-12-06 (Tournament tab head card): the band word is small grey Hanken after the figure (bandW), never "· Medium" in bold mono
+  const BAND = w => '<span style="font-family:\'Hanken Grotesk\',sans-serif; font-size:12.5px; font-weight:600; color:var(--ma2-grey); margin-left:7px;">' + w + '</span>';
+  assert.ok(headOf(nr).includes('1.17' + BAND('Medium')) && text(headOf(nr)).includes('Court speed 1.17 Medium'), 'label from courtSpeed.category, never re-banded here');
+  assert.ok(!/1\.17 · /.test(text(headOf(nr))), 'no "·" before the band word');
   // a keyed event reads the Tournaments page's court-conditions row, banded by the pipeline's 3-band (N4)
   const wcc = new Function(`${constSrc('COURT_CONDITIONS')}; ${slice('courtSpeedCategory')}; return [COURT_CONDITIONS.Washington, courtSpeedCategory(COURT_CONDITIONS.Washington.speed)];`)();
-  assert.ok(text(headOf(m)).includes('Court speed ' + wcc[0].abstractSpeed.toFixed(2) + ' · ' + wcc[1]), 'Washington: the page row, banded by courtSpeedCategory');
+  assert.ok(headOf(m).includes(wcc[0].abstractSpeed.toFixed(2) + BAND(wcc[1])) && text(headOf(m)).includes('Court speed ' + wcc[0].abstractSpeed.toFixed(2) + ' ' + wcc[1]), 'Washington: the page row, banded by courtSpeedCategory');
   const rg = fixture([], { m: { tour: 'ATP French Open', courtSpeed: null, venue: { city: 'Paris', country: 'FR', category: 'Grand Slam' } } });
   const h = headOf(rg);
   assert.match(h, new RegExp('<span title="' + S.TR_RG_NOTE.replace(/[.()]/g, '\\$&') + '"[^>]*>—<'), 'RG speed dashed with the TEN-321 note');
@@ -377,6 +381,39 @@ test('DoD 8: every row registered in the one sheet map and opening it; the old r
   assert.ok(!/\.atourn-/.test(html), 'the tab\'s own CSS is deleted');
 });
 
+// owner 2026-12-06 ("Tournament tab follows the Head to head / Playing style rulings"): the record list is the Meetings
+// pattern — Date · W / L letter · name · round · score without commas · Sets chip · two prices; the winner's price bold
+// white, the loser's grey; one rule under the header only; edition heads without a rule; rounded 8px hover rows inside
+// the box; no chevron. Mutants: 'list: the commas back in a score', 'list: the W / L letter dropped', 'list: the loser\'s
+// price bold', 'list: a rule over every edition head'.
+test('owner 2026-12-06: the record list follows the Meetings pattern', () => {
+  const m = fixture([ed(2025, [['2025-07-20', 'A. B', 'Final', false, [[6, 3], [4, 6], [5, 7]], { p: [1.5, 2.6] }], ['2025-07-19', 'C. D', 'Semi-finals', true, W2, { p: [1.8, 2.05] }]]),
+    ed(2024, [['2024-07-19', 'E. F', 'Quarter-finals', true, [[6, 2], [2, 1]], { p: [1.4, 2.9], ret: true }]])]);
+  const c = card0(S.buildTournamentSection(m));
+  const G = 'display:grid; grid-template-columns:44px 12px minmax(0,1fr) 34px minmax(0,150px) 46px 40px 40px; gap:0 10px; align-items:center;';
+  const hx = new RegExp('<div style="' + G.replace(/[()]/g, '\\$&') + ' padding:9px 18px; border-top:1px solid [^;]+; border-bottom:1px solid [^;]+; margin-bottom:4px;[^"]*">((?:<span[^>]*>[^<]*</span>)+)</div>').exec(c);
+  assert.ok(hx, 'the title row on the list grid, the one rule under it');
+  assert.deepEqual([...hx[1].matchAll(/>([^<]*)<\/span>/g)].map(x => x[1]), ['Date', '', 'Opponent', 'Rd', 'Score', 'Sets', 'Price', 'Opp.']);
+  const list = c.slice(hx.index + hx[0].length);
+  const rows = list.split('<div class="seg ma2-row"').slice(1);
+  assert.equal(rows.length, 3);
+  assert.ok(rows.every(r => r.includes(' style="' + G + ' padding:8px 10px; border-radius:8px;')), 'rounded 8px rows on the same grid');
+  assert.match(list, /^<div style="padding:0 8px 8px; display:flex; flex-direction:column;">/, 'the rows sit 8px inside the box');
+  assert.ok(!/border-(top|bottom)/.test(list.slice(0, list.indexOf('tr-srcline') > 0 ? list.indexOf('tr-srcline') : list.indexOf('margin-top:auto'))), 'no rule on an edition head or a row');
+  assert.ok(!/<svg|›|chevron/.test(rows.join('')), 'no chevron');
+  const cells = r => [...r.slice(r.indexOf('>') + 1).matchAll(/<span( title="[^"]*")? style="([^"]*)">((?:[^<]|<span style="white-space:nowrap;">[^<]*<\/span>)*)/g)].map(x => ({ st: x[2], t: x[3].replace(/<[^>]*>/g, '') }));
+  const R = rows.map(cells);
+  // Date · W/L letter · name · round · score · Sets chip · two prices
+  assert.deepEqual(R.map(r => r.slice(0, 8).map(x => x.t)), [['20.07.', 'L', 'A. B', 'F', '6-3 4-6 5-7', '1–2', '1.50', '2.60'], ['19.07.', 'W', 'C. D', 'SF', '6-3 6-4', '2–0', '1.80', '2.05'], ['19.07.', 'W', 'E. F', 'QF', '6-2 2-1 ret.', '1–0', '1.40', '2.90']]);
+  assert.ok(!/\d-\d,/.test(text(list)), 'no comma in a score');
+  assert.match(R[0][1].st, /font-weight:700; text-align:center; color:var\(--ma2-red\);/, 'a red L letter');
+  assert.match(R[1][1].st, /font-weight:700; text-align:center; color:var\(--ma2-green\);/, 'a green W letter');
+  const pxSt = x => [/font-weight:(\d+)/.exec(x.st)[1], /; color:([^;]+);/.exec(x.st.slice(x.st.indexOf('font-weight')))[1]];
+  assert.deepEqual([pxSt(R[1][6]), pxSt(R[1][7])], [['700', 'var(--ma2-text)'], ['400', 'var(--ma2-grey)']], 'a win: his price bold white, the opponent\'s grey');
+  assert.deepEqual([pxSt(R[0][6]), pxSt(R[0][7])], [['400', 'var(--ma2-grey)'], ['700', 'var(--ma2-text)']], 'a loss: the opponent\'s price bold white');
+  assert.ok(R.every(r => r.every(x => !/text-align:right|justify-self:end/.test(x.st))), 'every value left-aligned');
+});
+
 // TEN-402 · founder ruling 2026-10-08 (card 01102d24; supersedes Q8's closes join for the profile): the player-profile
 // per-event Backing (column + "Backing him here" tile) and its rows' H / A are the DATABASE join — database-yield.json rows
 // plus the retirements behind its flag, Pinnacle closing, else Bet365 closing, per match, through the Head to Head page's
@@ -416,10 +453,10 @@ test('ruling 2026-10-08: the profile\'s per-event Backing and H / A are the Data
   const v = I.tournViews(prof).find(x => x.name === 'Washington');
   // flat 1u: +0.60 −1 +0.90 +0.50 +0.30 (the retirement, won → settled at 1.30) +1.40 = +2.70u over 6 priced
   assert.equal(v.pinN, 6, 'the six main-draw rows, the flagged retirement included — the qualifier and the walkover are not rows');
-  assert.equal(v.pinTxt, '+2.7u');
+  assert.equal(v.pinTxt, '+2.7%');   // owner 2026-12-06 (player-profile.md): money reads in %, never u
   const det = text(I.renderTournDetail(prof, v));
-  assert.ok(det.includes('Backing him here +2.7u'), det.slice(det.indexOf('Backing him here'), det.indexOf('Backing him here') + 60));
-  assert.ok(text(I.renderTournModal(prof)).includes('+2.7u'), 'the Record per tournament column prints the same units');
+  assert.ok(det.includes('Backing him here +2.7%'), det.slice(det.indexOf('Backing him here'), det.indexOf('Backing him here') + 60));
+  assert.ok(text(I.renderTournModal(prof)).includes('+2.7%'), 'the Record per tournament column prints the same return');
   // the rows' H / A are the same join: the final at 1.60 / 2.40, the retirement 1.30 / 3.50, R16 the Bet365 1.50 / 2.70
   const hx = (h, o) => { const x = new RegExp(o.replace('.', '\\.') + ' (?:F|SF|QF|R16|R32|R64|R128) \\d - \\d — (\\d+\\.\\d\\d) (\\d+\\.\\d\\d)').exec(h); return x ? x[1] + ' / ' + x[2] : '—'; };
   assert.deepEqual(['A. B', 'I. J', 'G. H', 'K. L', 'Q. Qual', 'M. N'].map(o => hx(det, o)), ['1.60 / 2.40', '1.30 / 3.50', '1.50 / 2.70', '2.40 / 1.60', '—', '—'],
@@ -427,7 +464,7 @@ test('ruling 2026-10-08: the profile\'s per-event Backing and H / A are the Data
   // TEN-402 r2 (founder card 7bc622d5, 2026-10-09): the Match analysis Tournament tab prints the SAME figures — its tile, its
   // rows' H / A and B mark — from the same join; never the closes' +2.5u
   const tabH = S.buildTournamentSection(m), tb = tile(tabH, 'Backing');
-  assert.equal(tileV(tb)[1], '+2.7u', 'the tab = the profile (+2.7u), not the closes (+2.5u)');
+  assert.equal(tileV(tb)[1], '+2.7%', 'the tab = the profile (+2.7%), not the closes (+2.5%)');
   assert.ok(text(tb).includes('6 of 7 matches priced'), text(tb));
   const tabPx = o => { const x = trRows(tabH).find(r => r.opp === o); return x ? x.h + ' / ' + x.a + (x.mark ? ' ' + x.mark : '') : null; };
   assert.deepEqual(['A. B', 'I. J', 'G. H', 'K. L'].map(tabPx), ['1.60 / 2.40', '1.30 / 3.50', '1.50 / 2.70 B', '2.40 / 1.60'], 'the tab rows = the profile rows');
@@ -439,7 +476,7 @@ test('ruling 2026-10-08: the profile\'s per-event Backing and H / A are the Data
   // control: the Database rows alone (the retirement voided) → 5 priced, +2.4u; the flag is what settles it
   S.dbJoin = dbPriceJoinRows(Object.assign({}, st.base, { retRows: [] }), Object.assign({}, st.nm, { retNames: [] }));
   const c = I.tournViews(prof).find(x => x.name === 'Washington');
-  assert.deepEqual([c.pinN, c.pinTxt], [5, '+2.4u']);
+  assert.deepEqual([c.pinN, c.pinTxt], [5, '+2.4%']);
   // before the Database rows answer: a blank figure and "loading prices" (TEN-402 R2, founder card 7bc622d5: a neutral
   // loading state, never 0 and never "—", which is a failed load) — never the closes' +2.5u nor the market shard's +30.0u
   const savedTab = globalThis.DatabaseTab;
@@ -480,7 +517,7 @@ test('Q8: two meetings with one opponent in an edition resolve by round; a profi
   S.dbJoin = dbPriceJoinRows(st.base, st.nm);
   const tb = tile(S.buildTournamentSection(m), 'Backing');
   const tabU = tileV(tb)[1];
-  assert.equal(tabU, '+2.2u', 'A. B twice (QF and F): both priced by the tab, by event key (1.5 + 0.5 + 0.8 − 1 + 0.4)');
+  assert.equal(tabU, '+2.2%', 'A. B twice (QF and F): both priced by the tab, by event key (1.5 + 0.5 + 0.8 − 1 + 0.4)');
   const R = { 'Final': 'F', 'Semi-finals': 'SF', 'Quarter-finals': 'QF', '1/8-finals': 'R16', '1/16-finals': 'R32' };
   const row = g => ({ res: g[3] ? 'W' : 'L', round: R[g[2]], opp: g[1], oppKey: null, score: g[3] ? '2 - 0' : '0 - 2' });
   // the profile's store names the event "Citi DC Open"; career-history says "Washington" — the unambiguous rows vote the alias
@@ -550,7 +587,7 @@ test('TEN-402 r2: a live-edition match after the archive\'s last date is "—" w
   assert.ok(!/1\.40|3\.00/.test(text(c)), 'never the closes shard\'s price for the live match');
   assert.ok(text(c).includes('1.50') && text(c).includes('2.60'), 'the archived edition keeps its Database price');
   const tb = text(tile(h, 'Backing'));
-  assert.ok(tb.includes('+0.5u') && tb.includes('1 of 2 matches priced'), tb);
+  assert.ok(tb.includes('+0.5%') && tb.includes('1 of 2 matches priced'), tb);
   // RENDERER GAP (modal-analysis.md Tournament tab → Prices: "the Backing tooltip counts them ('N after its last match …
   // not priced yet')"): the rebuilt hover does not count the after-archive rows.
   assert.ok(tb.includes('1 after its last match (13 Sep 2026) not priced yet'), 'the Backing hover counts the after-archive row: ' + tb);
@@ -576,11 +613,11 @@ test('TEN-402 r2: the tab loads the Database rows once per session (the shared l
     await new Promise(r => setTimeout(r, 0));
     // the rows are there, the prices pending: "loading prices", never 0 / "none priced"
     const mid = tile(S.buildTournamentSection(m), 'Backing');
-    assert.ok(text(mid).includes('— loading prices') && !/none priced|0\.0u/.test(text(mid)), text(mid));
+    assert.ok(text(mid).includes('— loading prices') && !/none priced|0\.0[u%]/.test(text(mid)), text(mid));
     release();
     await done;
     assert.equal(calls, 1, 'one Database load');
-    assert.ok(text(tile(S.buildTournamentSection(m), 'Backing')).includes('+1.0u'));
+    assert.ok(text(tile(S.buildTournamentSection(m), 'Backing')).includes('+1.0%'));
     E.state = ['idle', 'idle'];
     await S.trLoad(m);
     assert.equal(calls, 1, 'the tab opened again: the session cache, no second load');

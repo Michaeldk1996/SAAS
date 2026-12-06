@@ -146,7 +146,7 @@ const mt = (date, won, extra) => Object.assign({ date, tournament: 'Ev', round: 
 const pgRow = (ri, won, pS, oS, pg) => ({ ri, won, pS, oS, wo: false, pg });
 const pgm = o => ({ dominance: { v: o.dr, rp: { won: 40, total: 100 }, sp: { won: 70, total: 100 } }, serveRating: { v: o.sv }, returnRating: { v: 150 },
   firstServe: { v: 70, won: 70, total: 100 }, firstServeWon: { v: 80, won: 56, total: 70 }, secondServeWon: { v: 60, won: 18, total: 30 },
-  wue: { v: 2, w: 20, u: 10 }, winners: { v: 20, won: 20, total: 100 }, pressure: { v: 55, won: 11, total: 20 } });
+  wue: { v: 2, w: 20, u: 10 }, winners: { v: 20, won: 20, total: 100 }, ue: { v: 10, won: 10, total: 100 }, pressure: { v: 55, won: 11, total: 20 } });
 function meRows(price, wins, n){
   return [...Array(n)].map((_, i) => ({ day: 20000 + i, date: '2024-01-01', price, oppPrice: 2.5, book: 'P', won: i < wins, bo: 3, setsOk: true, complete: true,
     sets: i < wins ? [[6, 4], [6, 4]] : [[4, 6], [4, 6]], round: 'R32' }));
@@ -186,7 +186,8 @@ test('Playing style: "Last 3 against this style" = his three latest meetings wit
   setup(); S.STY['J. Sinner'] = { archetype_label: CP }; S.STY['C. Alcaraz'] = { archetype_label: AB };
   const a = [meet('2023-01-01', 'Oldest', true, '6-4 6-4'), meet('2025-06-01', 'Newest', false, '6-7(5) 6-4 3-6'), meet('2024-06-01', 'Middle', true, '7-6(3) 6-2'), meet('2024-01-01', 'Third', true, '6-1 6-1')];
   const t = text(box(styleMatch(a, []), 'style'));
-  assert.match(t, /Last 3 against this style Newest 1–2 Middle 2–0 Third 2–0 C\. Alcaraz/);
+  // owner 2026-12-06 (match results in lists): each row carries a W / L letter, never a dot or square
+  assert.match(t, /Last 3 against this style L Newest 1–2 W Middle 2–0 W Third 2–0 C\. Alcaraz/);
   assert.doesNotMatch(t, /Oldest/);
   assert.match(t, /Last 3 against this style No career meeting$/);
 });
@@ -399,29 +400,39 @@ test('Head to head: Sets won / Tiebreaks / Deciding sets = the H2H tab\'s tallie
   assert.match(hot, /^Hot lines Covered Alcaraz −1\.5 sets 1 of 3 Sinner wins set 1 2 of 3$/, 'the best line per family, each with c of n');
   assert.doesNotMatch(hot, /\d%/, 'n = 3 is under the gate: no rate (D2)');
 });
-// Founder 2026-10-26 · Hot lines from ONE comparable meeting: counts, never a rate; only Bo5 meetings → "No best-of-3 meetings".
-test('Head to head: 1 comparable meeting → each line "c of 1", no %; only Bo5 meetings → "No best-of-3 meetings"', () => {
+// Founder 2026-10-26 (Hot lines from ONE comparable meeting: counts, never a rate), superseded by owner 2026-12-06: "Hot lines
+// show only from 3 comparable meetings (tab and Key factors card)" — below that the Hot lines block is not drawn at all.
+// Only meetings in the match's format are comparable. Mutant: 'H2H: Hot lines drawn under 3 comparable meetings'.
+test('Head to head: 1–2 comparable meetings → no Hot lines block; only Bo5 meetings → none comparable, no Hot lines block', () => {
   setup();
-  const one = [mt('2024-01-01', true, { result: '2 - 0' })]; one[0].eventKey = 950;
-  const h = box(h2hMatch(one, { _fhCh: [[{ eventKey: 950, sets: [{ p: 6, o: 3 }, { p: 6, o: 2 }], retired: false, walkover: false }], []] }), 'h2h');
-  const hot = text(h.slice(h.indexOf('>Hot lines<') + 1));
-  assert.match(hot, /1 of 1/, 'a line reads 1 of 1: ' + hot.slice(0, 160));
-  assert.doesNotMatch(hot, /\d%/, 'no percentage');
-  const b5 = [mt('2024-07-01', true, { result: '3 - 0', tournament: 'Wimbledon' })]; b5[0].eventKey = 951;
-  const t5 = text(box(h2hMatch(b5, { _fhCh: [[{ eventKey: 951, sets: [{ p: 6, o: 3 }, { p: 6, o: 2 }, { p: 6, o: 4 }], retired: false, walkover: false }], []] }), 'h2h'));
-  assert.match(t5, /Hot lines Covered No best-of-3 meetings$/);
+  const bo3 = k => { const rows = Array.from({ length: k }, (_, i) => { const r = mt('202' + (2 + i) + '-01-01', true, { result: '2 - 0' }); r.eventKey = 950 + i; return r; });
+    return box(h2hMatch(rows, { _fhCh: [rows.map(r => ({ eventKey: r.eventKey, sets: [{ p: 6, o: 3 }, { p: 6, o: 2 }], retired: false, walkover: false })), []] }), 'h2h'); };
+  for (const k of [1, 2]) {
+    const h = bo3(k), t = text(h);
+    assert.ok(!h.includes('>Hot lines<') && !/Hot lines|Covered/.test(t), k + ' meeting(s): no Hot lines block: ' + t.slice(-80));
+    assert.doesNotMatch(t, new RegExp(k + ' of ' + k), k + ': no line count');
+    assert.doesNotMatch(t, /\d%/, k + ': no percentage');
+    assert.match(t, new RegExp('Deciding sets — ' + k + ' On hard 0$'), k + ': the box ends on its last tally');
+  }
+  const hot3 = text(bo3(3).slice(bo3(3).indexOf('>Hot lines<') + 1));
+  assert.match(hot3, /^Hot lines Covered .*3 of 3/, 'control: 3 comparable meetings draw the block: ' + hot3.slice(0, 120));
+  // three best-of-5 meetings would rank if they counted in a best-of-3 match: they do not
+  const b5 = Array.from({ length: 3 }, (_, i) => { const r = mt('202' + (2 + i) + '-07-01', true, { result: '3 - 0', tournament: 'Wimbledon' }); r.eventKey = 960 + i; return r; });
+  const h5 = box(h2hMatch(b5, { _fhCh: [b5.map(r => ({ eventKey: r.eventKey, sets: [{ p: 6, o: 3 }, { p: 6, o: 2 }, { p: 6, o: 4 }], retired: false, walkover: false })), []] }), 'h2h'), t5 = text(h5);
+  assert.match(head(h5), /^Head to head 3 meetings · ATP-official count ›$/, 'control: the three Bo5 meetings are on the record');
+  assert.ok(!h5.includes('>Hot lines<') && !/Hot lines|Covered|\d of \d/.test(t5), 'only Bo5 meetings: no Hot lines block, no line read from them: ' + t5.slice(-80));
 });
 // The empty state: 0 meetings is a genuine zero; every tally is absent ("—"). Mutation: the dashes replaced by 0s.
 test('Head to head: 0 meetings → 0 and 0, every tally "—"; loading → the loading line', () => {
   setup();
   const t = text(box(h2hMatch([]), 'h2h'));
-  assert.match(t, /^Head to head No meeting on record › J\. Sinner J\. Sinner C\. Alcaraz C\. Alcaraz 0 No meeting on record 0 — Sets won — — Tiebreaks — — Deciding sets — — On hard — Hot lines Covered No meetings$/);
+  assert.match(t, /^Head to head No meeting on record › J\. Sinner J\. Sinner C\. Alcaraz C\. Alcaraz 0 No meeting on record 0 — Sets won — — Tiebreaks — — Deciding sets — — On hard —$/);   // owner 2026-12-06: no Hot lines block under 3 comparable meetings
   assert.match(text(box(match(), 'h2h')), /Loading head-to-head…/);
 });
 
 // ---------- Progression ----------
 // Mutation: the figure read from one round instead of pooled, or Pressure points given a draw average (founder Q7).
-test('Progression: the Progression tab\'s model — each road\'s record, nine pooled metrics, Pressure points kept (Q8) with no draw average (Q7)', () => {
+test('Progression: the Progression tab\'s model — each road\'s record, ten pooled metrics, Pressure points kept (Q8) with no draw average (Q7)', () => {
   setup();
   const m = match({ tournamentRound: 'ATP Basel - Quarter-finals', _pg: { sides: [
     { key: '1', name: 'J. Sinner', loaded: true, rows: [pgRow(2, true, 2, 0, pgm({ dr: 1.5, sv: 300 })), pgRow(3, true, 2, 1, pgm({ dr: 1.7, sv: 310 }))] },
@@ -432,7 +443,8 @@ test('Progression: the Progression tab\'s model — each road\'s record, nine po
   assert.match(t, /305 Serve rating 285/, 'the mean of his two rounds, not one round');
   assert.match(t, /55\.0% Pressure points 55\.0%$/);
   assert.match(h, /title="Draw average —"[^>]*>Pressure points</, 'Q7: no draw average for Pressure points');
-  assert.equal((h.match(/<div style="display:grid; grid-template-columns:1fr auto 1fr;/g) || []).length, 9, 'nine metrics');
+  assert.equal((h.match(/<div style="display:grid; grid-template-columns:1fr auto 1fr;/g) || []).length, 10, 'ten metrics (owner 2026-12-06: "Unforced errors / total points" added)');
+  assert.match(t, / 20\.0% Winners \/ total pts 20\.0% 10\.0% UE \/ total pts 10\.0% 55\.0% Pressure points 55\.0%$/, 'Winners / total points, then the tenth measure (unforced errors ÷ total points, pooled), then Pressure points');
   const e = text(box(match({ tournamentRound: 'ATP Basel - 1/16-finals', _pg: { sides: [{ key: '1', rows: [], loaded: true }, { key: '2', rows: [], loaded: true }] } }), 'progression'));
   assert.match(e, /No rounds played yet\. The figures start after the first round\.$/, 'no round: no figure');
   assert.doesNotMatch(e, /\d%/);
@@ -644,7 +656,7 @@ test('neutral figures — both players\' figures in the DNA, Head to head and Pr
   // figures come in pairs (player one, player two) on one row; both players carry the same sample sizes here, so the gate's
   // grey cannot differ between them — a pair in two colours is the comparison highlight
   const split = c => c.filter((_, i) => i % 2 === 0).some((x, i) => x !== c[2 * i + 1]);
-  assert.ok(dna.length === 10 && h2h.length === 2 && pg.length === 18, 'every figure found');
+  assert.ok(dna.length === 10 && h2h.length === 2 && pg.length === 20, 'every figure found (ten Progression measures, owner 2026-12-06)');
   const bad = Object.entries({ dna, h2h, pg }).filter(([, c]) => split(c)).map(([k]) => k);
   assert.deepEqual(bad, [], 'boxes that grey the trailing player\'s figure: ' + bad.join(', '));
 });

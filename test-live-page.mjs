@@ -30,7 +30,9 @@ function fn(src, name) {
 const HELPERS = ['pbpParseScore', 'pbpSplitSet', 'fhPbpSetModel', 'fhPbpMatchCtx', 'formIni', 'fhIni'].map(n => fn(HTML, n)).join('\n')
   + '\nconst FH_DASHC = "\\u2014"; function fhEsc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])); }'
   + '\n' + fn(HTML, 'fhSheetSectionHead').replace(/function fhSheetSectionHead/, 'function fhSheetSectionHead') + '\n' + fn(HTML, 'fhSheetPbpHtmlMa2')
-  + '\nlet _fhSheetToneNow = null; function fhSheetTone(){ return _fhSheetToneNow; }';
+  + '\nlet _fhSheetToneNow = null; function fhSheetTone(){ return _fhSheetToneNow; }'
+  // owner 2026-12-06: the Live stats bars follow the Match Stats bar rules, so the renderer reads the shared bar helpers
+  + (() => { const a = HTML.indexOf('\nconst FH_BAR_FLOOR ='), f = HTML.indexOf('\nfunction fhStatBarWidth('); return HTML.slice(a, HTML.indexOf('\n}\n', f) + 2); })();
 
 function boot(block = BLOCK, opts = {}) {
   const els = {};
@@ -279,10 +281,10 @@ test('Stats bars: a side with no figure never hands the other a full bar; untrac
   const row = (player_key, name, won, total, value) => ({ player_key, stat_period: 'match', stat_type: 'Service', ['stat' + '_name']: name, stat_won: won, stat_total: total, stat_value: value });
   const mk = (w, tp) => [row(k1, 'Winners', null, null, String(w)), row(k2, 'Winners', null, null, String(w)), row(k1, 'Unforced errors', null, null, String(w)), row(k2, 'Unforced errors', null, null, String(w)),
     row(k1, 'Total Points Won', 5, tp, '50%'), row(k2, 'Total Points Won', 5, tp, '50%'), row(k1, 'Break Points Saved', 2, 4, '50%')];
-  await both('one-sided bar', s => s.replace("(aNull || bNull || tot <= 0 || !v) ? '0%'", "(isNull || tot <= 0 || !v) ? '0%'"), src => {
+  await both('one-sided bar', s => s.replace("(aNull || bNull) ? '0%'", "(v == null) ? '0%'"), src => {
     const c = boot(src); const m = c.LivePage._vm(Object.assign(JSON.parse(JSON.stringify(f)), { statistics: mk(0, 138) }), 0); c.LivePage._S.scope = 'MATCH';
     const h = c.LivePage._html.stats(m), bps = h.slice(h.indexOf('Break points saved'), h.indexOf('Points per service game'));
-    assert.ok(!/width:100\.0%/.test(bps), 'Break points saved 2/4 v nothing: no full bar');
+    assert.ok(!/width:(?!0%)[\d.]+%/.test(bps), 'Break points saved 2/4 v nothing: no bar on either side (owner 2026-12-06: a bar is its own figure, so the old full bar is now a 50% one)');
     const w = h.slice(h.indexOf('>Winners<') - 600, h.indexOf('>Winners<'));
     assert.match(w, />—</, 'all 0 over 138 points: not tracked');
   });

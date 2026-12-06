@@ -89,7 +89,8 @@ test('uncompleted match: the file\'s "Match not played yet" block; live: the sam
 test('Points won carries the file\'s "Winners / unforced errors" row (DF L4272), the same cell as Key stats', () => {
   const M = S.fhSheetModel({ own: SIDE(), opp: SIDE({ 'Points:Winners': 12, 'Points:Unforced errors': 0 }) });
   const labels = M.sections[2].rows.map(r => r.label);
-  assert.deepEqual(labels.slice(0, 4), ['Winners', 'Unforced errors', 'Winners / unforced errors', 'Net points won']);
+  // owner 2026-12-06 (Match stats — LOCKED): the two per-total-points rows sit in Points won in the Match view too, before W / UE
+  assert.deepEqual(labels.slice(0, 6), ['Winners', 'Unforced errors', 'Winners / total points', 'Unforced errors / total points', 'Winners / unforced errors', 'Net points won']);
   const w = row(M, 'Winners / unforced errors');
   assert.deepEqual([w.a.txt, w.a.sub, w.kind], ['1.50', '(30/20)', 'ratio']);
   assert.deepEqual([w.b.txt, w.b.title], ['—', 'No unforced errors'], '0 errors → a dash with its reason, never ∞');
@@ -282,9 +283,9 @@ test('TEN-349: a Bo5 fifth-set tiebreak is 10 points; a repeated tiebreak point 
 // TEN-380 (step 3 reference, README §10): sheet --card + --edge-6; both players --text; row labels --text-label; bars
 // --bar (A) / --bar-2 (B) on a --track half, 6px, outer radius 3, gap 2; DR and W/UE stay numbers only (Q6 parked).
 // Mutation: player B's values back to grey, or a fill back on the white bars / --inner track.
-test('TEN-380: sheet frame, neutral values, labels --text-label, bars --bar / --bar-2 on --track (6px, r3, gap 2)', () => {
+test('TEN-380: sheet frame, neutral values, labels --text-label, bars --bar / --bar-2 on --track (6px, ends 1.5px, gap 2; owner 2026-12-06)', () => {
   const h = S.fhSheetStatsHtml({ own: SIDE(), opp: SIDE({ 'Points:Winners': 12 }) });
-  const pairs = [...h.matchAll(/<div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">\s*<span class="fh-shalf" style="display:flex; justify-content:flex-end; height:6px; background:var\(--track\); border-radius:3px 0 0 3px; overflow:hidden;">(?:<span class="fh-sbar" style="height:6px; width:([\d.]+)%; background:([^;]+);"><\/span>)?<\/span>\s*<span class="fh-shalf" style="display:flex; height:6px; background:var\(--track\); border-radius:0 3px 3px 0; overflow:hidden;">(?:<span class="fh-sbar" style="height:6px; width:([\d.]+)%; background:([^;]+);"><\/span>)?<\/span>/g)];
+  const pairs = [...h.matchAll(/<div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">\s*<span class="fh-shalf" style="display:flex; justify-content:flex-end; height:6px; background:var\(--track\); border-radius:1\.5px 0 0 1\.5px; overflow:hidden;">(?:<span class="fh-sbar" style="height:6px; width:([\d.]+)%; background:([^;]+);"><\/span>)?<\/span>\s*<span class="fh-shalf" style="display:flex; height:6px; background:var\(--track\); border-radius:0 1\.5px 1\.5px 0; overflow:hidden;">(?:<span class="fh-sbar" style="height:6px; width:([\d.]+)%; background:([^;]+);"><\/span>)?<\/span>/g)];
   assert.ok(pairs.length > 5, 'every row draws the 6px --track halves');
   // founder Q3 (ruling 8): leader solid --bar, trailer --bar-2 (45%); a tie or a lone bar is solid
   // the same rows with the players swapped, so player A trails somewhere: the trailer is 45% whichever side it is on
@@ -301,7 +302,7 @@ test('TEN-380: sheet frame, neutral values, labels --text-label, bars --bar / --
   assert.ok(!/var\(--fh-pb\)|var\(--fh-pa\)|70%, transparent|var\(--text-soft\)/.test(h), 'no grey player B, no white bars, no --text-soft');
   assert.ok([...h.matchAll(/class="fh-slabel" style="([^"]*)"/g)].every(x => /color:var\(--text-label\)/.test(x[1])), 'row labels --text-label');
   const K = S.fhSheetKeyModel({ own: SIDE(), opp: SIDE() });
-  assert.deepEqual(K.filter(r => r.kind === 'ratio').map(r => r.label), ['Dominance ratio', 'Winners / unforced errors'], 'Q6: DR and W/UE stay numbers only');
+  assert.deepEqual(K.filter(r => r.kind === 'ratio').map(r => r.label), ['Dominance ratio', 'Winners / unforced errors'], 'the two ratio rows of Key stats (owner 2026-12-06: both now carry a bar on FH_RATIO_SCALE)');
   const done = S.buildMatchStatsSection({ id: 'past-1', p1: 'A. Zverev', p2: 'B. C', p1Key: 1, p2Key: 2, finalScore: { sets: [{ p1: 6, p2: 4 }] }, date: '2026-07-18', tour: 'ATP Washington' });
   // Match analysis rebuild (locked Match Stats design, 2026-11-21 / 2026-11-23): the inline sheet is the design's card —
   // --ma2-card, a 1px 6% white edge, max 760 — replacing TEN-380's --card + --edge-6 frame (colours = the --ma2-* tokens).

@@ -132,7 +132,9 @@ test('personal record (N2 + 2026-10-22): a walkover is listed, never in the reco
   assert.doesNotMatch(wo[0].slice(0, 30), /onclick/, 'a walkover opens no sheet');
   assert.match(text(wo[0]), /W\. O – – — —/, '"–" score and sets, "—" prices');
   S.ps2StateFor(m).moreA = true;
-  assert.match(text(lists(S.buildStyleSection(m))[0]), /6-4, 3-1 ret\./, 'the retirement keeps its scores and "ret."');
+  // owner 2026-12-06 (Playing style match lists): scores are written without commas
+  assert.match(text(lists(S.buildStyleSection(m))[0]), /6-4 3-1 ret\./, 'the retirement keeps its scores and "ret."');
+  assert.doesNotMatch(text(lists(S.buildStyleSection(m))[0]), /6-4, 3-1/, 'no comma between sets');
 });
 
 // Mutation: the box keeps its own ladder (a % on n 1–4) instead of the one gate (D2).

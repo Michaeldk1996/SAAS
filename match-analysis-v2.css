@@ -113,4 +113,21 @@
    card rises 2px with a deeper shadow while the pointer is on the part that opens the match analysis (head + player
    rows), never on a name (opens the profile) or the star. Nothing lights up inside the card. */
 [data-page="matches"] .match-card{ transition:transform .16s, box-shadow .16s, border-color 120ms; }
-[data-page="matches"] .match-card:has(.mc-head:hover, .mc-players.up > .mc-row:hover):not(:has(.mc-name:hover, .mc-star:hover)){ transform:translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.14); }
+[data-page="matches"] .match-card:has(.mc-head:hover, .mc-players.up > .mc-row:hover):not(:has(.mc-name:hover, .mc-star:hover)){ transform:translateY(-2px); box-shadow:var(--shadow-menu), inset 0 0 0 1px var(--edge-16); }
+
+/* Biggest market move view tidy-up (owner 2026-12-06, agreed from a Before / After switch) */
+/* tile: the title stays on one line; the hint beside it takes the "…" */
+[data-page="matches"] .mc-story__top > .mc-story__lbl{ white-space:nowrap; flex:none; }
+[data-page="matches"] .mc-story__top > .mc-story__hint{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+/* tile: "n of N matches moved" is never cut; with no room beside the prices it moves to its own line */
+[data-page="matches"] .mc-story__move:has(> .mc-story__moved){ flex-wrap:wrap; row-gap:2px; }
+[data-page="matches"] .mc-story__move > .mc-story__moved{ flex:none; }
+/* card row with no prices: no arrow between two dashes, and the dash is quiet grey, not bold white */
+[data-page="matches"] .mc-drifted__open.nodata + .mc-drifted__arr{ visibility:hidden; }
+[data-page="matches"] .match-card .mc-players .mc-drifted .mc-drifted__now.nodata{ color:var(--text-label); font-weight:500; }
+/* Completed view tidy-up (owner 2026-12-06, agreed from a Before / After switch) */
+/* Completed tiles: a long line beside the title is shown whole: it moves under the title instead of being cut */
+[data-page="matches"] .mc-story-strip:not(.mc-story-strip--up) .mc-story__top{ flex-wrap:wrap; row-gap:2px; }
+[data-page="matches"] .mc-story-strip:not(.mc-story-strip--up) .mc-story__top > .mc-story__hint{ overflow:visible; text-overflow:clip; }
+/* Completed cards lift on hover like the Upcoming cards (same click: head and player rows open the match analysis) */
+[data-page="matches"] .match-card:has(.mc-head:hover, .mc-players.cmpl > .mc-row:hover):not(:has(.mc-name:hover, .mc-star:hover)){ transform:translateY(-2px); box-shadow:var(--shadow-menu), inset 0 0 0 1px var(--edge-16); }

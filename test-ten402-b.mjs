@@ -414,8 +414,10 @@ test('ruling 2026-10-16: exact price ties ride BEHIND A FLAG — tieRows / tieNa
 // ---------------------------------------------------------------- the match-stats sheet (shared with Match analysis)
 // the site's lower-is-better list (MATCH_STAT_ORDER) + its reader, sliced with fhSheetBetter (review 2, item 6)
 const LOWER_SRC = `${/\nconst MATCH_STAT_ORDER = \[[\s\S]*?\n\];/.exec(html)[0]}\n${slice('fhLowerIsBetter')}`;
+// owner 2026-12-06: a ratio row draws a bar on a fixed scale, so fhStatBarWidth reads the page's FH_RATIO_SCALE (sliced, never restated)
+const RATIO_SCALE_SRC = /\nconst FH_RATIO_SCALE = [^\n;]*;/.exec(html)[0];
 const rowHtml = tone => new Function('FH_MONO', 'MA_GREY', 'FH_DASH', 'fhEsc', 'FH_BAR_CAP', 'fhSheetTone',
-  `${LOWER_SRC}; ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(
+  `${LOWER_SRC}; ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(
   "font-family:'IBM Plex Mono',monospace;", 'var(--text-label)', 'var(--text-label)', s => String(s), 90, () => tone);
 const cell = (v, txt) => ({ v, txt: txt || String(v), sub: '', title: '' });
 const figs = h => [...h.matchAll(/font-size:15px; font-weight:(\d+); color:([^;]+);">([^<]*)</g)].map(m => [m[3], +m[1], m[2]]);
@@ -461,8 +463,12 @@ test('the H2H page sheet is the Match analysis sheet: the ma2 frame and tone eve
 // The H2H-only branch of the shared sheet must leave Match analysis byte-identical. The outputs below were computed from
 // origin/main BEFORE the rebuild (bsp-consult-dashboard.html at 7bd4e930c = the merge base 40b31f1f8, unchanged) on the
 // same inputs: tone null (Match analysis, Match Stats tab) and 'pp2' (the profile) — sha256 prefix : length.
-const MA_FROZEN = { 'row|null': '2d6497f50f495bb1:6423', 'seg|null': 'baad2201a13f5e45:2880', 'dr|null': '40f154e2dddb0589:717',
-  'row|pp2': '6d0ff9a59d0c66c6:6424', 'seg|pp2': 'baad2201a13f5e45:2880', 'dr|pp2': '40f154e2dddb0589:717', head: '7ea58da2eeb468c1:13766',
+// owner 2026-12-06 ("Match stats — LOCKED"): the rows and the Dominance card were re-frozen on the locked design. Checked
+// against origin/main on the same inputs, the ONLY differences are the lock's: bar ends 1.5px (were 3px), the ratio row
+// draws its bar on FH_RATIO_SCALE (1.15 → 51.7%, 0.87 → 39.1%), and the Dominance card carries that bar inside the box
+// (so 'dr' now differs by tone in its bar colours only). seg / head / frame are origin/main's, unchanged.
+const MA_FROZEN = { 'row|null': 'aefc664a2a572a26:7032', 'seg|null': 'baad2201a13f5e45:2880', 'dr|null': '2d8393560504e295:1325',
+  'row|pp2': 'c10bac37cad56041:7033', 'seg|pp2': 'baad2201a13f5e45:2880', 'dr|pp2': 'becb273009290707:1325', head: '7ea58da2eeb468c1:13766',
   // founder 2026-11-24: a sheet opened outside the modal ('x', on the body) is the locked Match analysis sheet now; the profile's is unchanged
   frame: '57840dd126701d2b:1978' };
 function maOutputs(src) {
@@ -475,6 +481,7 @@ function maOutputs(src) {
     ${cst('FH_BOOK')}${cst('FH_SRC')}${cst('FH_B365_HOVER')}${cst('FH_B365_APPROX_HOVER')}
     ${/\nconst MATCH_STAT_ORDER = \[[\s\S]*?\n\];/.exec(src)[0]}
     ${cst('MA_SEG')}
+    ${cst('FH_RATIO_SCALE')}
     ${['fhLowerIsBetter', 'fhStatBarWidth', 'fhSheetBetter', 'fhSheetRowHtml', 'fhDDMM', 'fhB365Approx', 'fhPxMark', 'fhSrcTitle', 'fhB365Tag', 'fhB365Meta', 'fhSheetHeadHtml', 'maSeg'].map(sl).join('\n')}
     const fhSheetSectionHead = t => '<h4>' + t + '</h4>', maSheetNaNote = () => '', maSheetGateNote = () => '';
     function fhSheetModel(){ return { dr: [{ txt: '1.15', title: 'a' }, { txt: '0.87', title: 'b' }], sections: [], partial: false, gated: false }; }
@@ -511,10 +518,14 @@ const sha = s => createHash('sha256').update(s).digest('hex').slice(0, 16) + ':'
 test('rule 4: Match analysis is unchanged by the H2H sheet branch — with the tone null (and the profile\'s pp2), the rows, the sheet head, maSeg(\'sheet\' | \'pbp\'), the Dominance card and the frame equal origin/main\'s', () => {
   const got = Object.fromEntries(Object.entries(maOutputs(html)).map(([k, v]) => [k, sha(v)]));
   assert.deepEqual(got, MA_FROZEN);
+  // the lock's own test: a ratio of 1.00 fills 45% of its half (FH_RATIO_SCALE 2.00 = FH_BAR_CAP 90%), whatever the other side is
+  const ratioW = (a, b) => [...rowHtml(null)({ label: 'Dominance ratio', kind: 'ratio', a: cell(a), b: cell(b) }).matchAll(/class="fh-sbar" style="height:6px; width:([\d.]+)%/g)].map(x => x[1]);
+  assert.deepEqual(ratioW(1, 0.5), ['45.0', '22.5']); assert.deepEqual(ratioW(1, 3), ['45.0', '90.0'], 'fixed scale, capped at 90%');
+  assert.match(rowHtml(null)({ label: 'Dominance ratio', kind: 'ratio', a: cell(1), b: cell(1) }), /border-radius:1\.5px 0 0 1\.5px;[^]*border-radius:0 1\.5px 1\.5px 0;/, 'bar ends 1.5px');
   const fr = maOutputs(html).frame; assert.equal((fr.match(/class="ma2-sheet"/g) || []).length, 1, 'the body sheet is the locked one, the profile\'s is not');
   // control: the same generator sees the H2H branch — with the tone on 'h2h' the rows differ from the frozen ones
-  const h2hRows = new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => 'h2h');
-  assert.notEqual(h2hRows({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }), new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => null)({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }));
+  const h2hRows = new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => 'h2h');
+  assert.notEqual(h2hRows({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }), new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => null)({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }));
 });
 
 // Review 2 item 2: the Player Profile's hand-off (window.pp2OpenMatchSheet) never reuses the Head to Head page's sheet
@@ -927,6 +938,7 @@ test('fix 6: a blank round at the season finals is the round robin ("RR"); Davis
 const drHtml = (tone, dr) => new Function('fhSheetModel', 'fhSheetTone', 'fhSheetBetter',
   `const FH_MONO = "font-family:'IBM Plex Mono',monospace;", FH_DASH = 'var(--text-label)', FH_DASHC = '—';
    const fhEsc = s => String(s), fhSheetSectionHead = t => t, fhSheetRowHtml = () => '', maSheetNaNote = () => '', maSheetGateNote = () => '';
+   const FH_BAR_CAP = 90; ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')};   // owner 2026-12-06: the Dominance card draws its ratio bars
    ${slice('fhSheetStatsHtml')}; return fhSheetStatsHtml;`)(
   () => ({ dr, sections: [], partial: false, gated: false }), () => tone, new Function(`${LOWER_SRC}; ${slice('fhSheetBetter')}; return fhSheetBetter;`)())({ own: {}, opp: {} });
 const drFigs = h => ['a', 'b'].map(s => { const m = new RegExp(`class="fh-dr-${s}"[^>]*font-size:24px; font-weight:(\\d+); color:([^;]+);[^>]*>([^<]*)<`).exec(h); return m && [m[3], +m[1], m[2]]; });

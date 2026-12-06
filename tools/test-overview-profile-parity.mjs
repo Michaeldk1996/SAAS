@@ -91,7 +91,9 @@ function profileFigures(win, p, tier) {
 // ── the Overview, rendered (2026-11-23 design: per player a Career card, This season card, Record by season card) ──
 const OV_LABEL = { Total: 'total', Clay: 'clay', Hard: 'hard', Indoors: 'indoors', Grass: 'grass', 'Not known': 'unknown' };
 const FCARD = '<div style="background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:16px; padding:24px;';
-const ovRows = card => Object.fromEntries([...card.matchAll(/font-size:12\.5px; font-weight:600; color:var\(--ma2-text\); white-space:nowrap;">([^<]+)<\/span>[\s\S]*?text-align:right;">([^<]*)<\/span><span style="[^"]*text-align:right;">([^<]*)<\/span>/g)]
+// owner 2026-12-06 (Overview follows the Head to head rulings): Record and Won are left-aligned under their titles, so the
+// two cells are read by their own type (Record: mono 12px grey · Won: mono 12.5px 700) and must close the row
+const ovRows = card => Object.fromEntries([...card.matchAll(/font-size:12\.5px; font-weight:600; color:var\(--ma2-text\); white-space:nowrap;">([^<]+)<\/span>[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var\(--ma2-grey\); white-space:nowrap;">([^<]*)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:12\.5px; font-weight:700; color:[^;"]+;">([^<]*)<\/span><\/div>/g)]
   .map(x => [OV_LABEL[x[1]], { rec: norm(x[2]), rate: /%$/.test(x[3]) ? x[3] : null }]));
 function overviewFigures(src, key, p, tier, ma2 = MUT.ma2 || MA2) {
   const vm = overviewV2VM(src, { profiles: { [key]: p }, ma2 });

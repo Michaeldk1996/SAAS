@@ -175,13 +175,13 @@
 .nx-fb { text-align: right; }
 .nx-fa.lead, .nx-fb.lead { font-weight: 700; color: var(--news-text); }
 .nx-lab { font-size: 12px; font-weight: 600; color: var(--news-grey); text-align: center; white-space: nowrap; }
-.nx-rl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 18px; }
-.nx-tr { height: 4px; background: var(--nx-e07); display: flex; }
-.nx-tr.a { border-radius: 2px 0 0 2px; justify-content: flex-end; }
-.nx-tr.b { border-radius: 0 2px 2px 0; }
+.nx-rl { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-items: center; height: 18px; }
+.nx-tr { height: 6px; background: var(--nx-e07); display: flex; }
+.nx-tr.a { border-radius: 1.5px 0 0 1.5px; justify-content: flex-end; }
+.nx-tr.b { border-radius: 0 1.5px 1.5px 0; }
 .nx-bar { background: var(--news-blue); }
-.nx-tr.a .nx-bar { border-radius: 2px 0 0 2px; }
-.nx-tr.b .nx-bar { border-radius: 0 2px 2px 0; }
+.nx-tr.a .nx-bar { border-radius: 1.5px 0 0 1.5px; }
+.nx-tr.b .nx-bar { border-radius: 0 1.5px 1.5px 0; }
 .nx-chip { font-family: var(--nx-mono); font-size: 11px; font-weight: 700; line-height: 16px; color: var(--news-text); background: var(--news-lifted); box-shadow: 0 0 0 1px var(--nx-e14); border-radius: 8px; padding: 0 7px; white-space: nowrap; }
 
 /* Compact view */

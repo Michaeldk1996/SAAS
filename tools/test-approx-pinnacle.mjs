@@ -129,7 +129,11 @@ check('trDbJoinPx passes the join\'s own source on (the Tournament tab printed e
   const v2 = readFileSync(join(ROOT, 'match-analysis-v2.js'), 'utf8');
   const PINNED_PAGE = ['fhB365Tag', 'fhH2hSrcTitle', 'fhPriceCell', 'trPxTitle'];
   const PINNED_V2 = ['cell' /* Playing style match lists, inside psList */, 'formBars' /* Form bars */, 'gate' /* Market edge band box rows, meBandPopV2 */,
-    'listed' /* Overview pop-up rows, maOvPopV2 */, 'prc' /* Progression road box price cells, pgRoadBox */, 'recentBox' /* Form recent matches */, 'sub' /* Market edge line box rows, meLinePopV2 */];
+    'listed' /* Overview pop-up rows, maOvPopV2 */,
+    // owner 2026-12-06: the Market edge pop-ups list their matches through the shared meListBox; the price cell of the band
+    // pop-up's picked-line list and of the line pop-up's list now sit directly in meBandPopV2 / meLinePopV2 (was `sub`)
+    'meBandPopV2' /* Market edge band pop-up, picked-line match list */, 'meLinePopV2' /* Market edge line pop-up match list */,
+    'prc' /* Progression road box price cells, pgRoadBox */, 'recentBox' /* Form recent matches */];
   const PINNED_PROFILE = ['pxSrcHtml'];
   check('every caller of fhSrcTitle is pinned (H2H B365 tag, H2H tab, price cells, Tournament tab; v2: Form bars + rows, Market edge boxes, Overview pop-up, Playing style; the profile)',
     JSON.stringify(callers(html)) === JSON.stringify(PINNED_PAGE) && JSON.stringify(callers(v2)) === JSON.stringify(PINNED_V2) && JSON.stringify(callers(prof)) === JSON.stringify(PINNED_PROFILE),

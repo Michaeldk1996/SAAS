@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { buildTips, buildCache, buildReport, makeFile, HTML } from './tools/ten304-weather-harness.mjs';
-import { build, V2, card, boxes, days, day, dayOf, chip, scope, textOf } from './tools/ma2-weather-vm.mjs';
+import { build, V2, card, boxes, days, day, dayOf, chip, scope, textOf, txt } from './tools/ma2-weather-vm.mjs';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 // TEN-376: the modal's token file (match-analysis-tokens.css) is gone — every colour resolves through tokens.css (Night).
 const FOUNDATION_CSS = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -185,7 +185,10 @@ test('missing match time → badge "MATCH · TBC", header "… · time TBC", das
 test('court speed missing → pace tile "—", blank status, no effect text, no empty number in copy', () => {
   const html = render(file(() => ({})), {}, Object.assign({}, M, { courtSpeed: null }));
   const p = pace(html);
-  assert.equal(p.fig, '—'); assert.equal(p.effect, ''); assert.equal(p.stat, '');
+  assert.equal(p.fig, '—'); assert.equal(p.stat, '');
+  // owner 2026-12-06 (Weather tab tidy-up): a box with no effect sentence draws no effect line and no rule under its figure
+  assert.equal(p.effect, null); assert.ok(!/border-top/.test(p.html), 'no rule under the figure');
+  assert.match(fac(html, 'Wind').html, /<span style="flex:1; padding-top:14px; border-top:1px solid [^;]+;[^"]*">[^<]+<\/span><\/div>$/, 'control: a box with an effect sentence keeps its rule');
   assert.ok(!/\(\)|usual  |speed is  /.test(textOf(html)));
 });
 
@@ -237,9 +240,21 @@ test('Weather day cards and "+N" use the ONE shared tooltip (data-aotip + tabind
   assert.ok(more, 'two flags at the match hour → "+1"');
   for (const d of D) {
     assert.match(d, /^<div [^>]*data-aotip="[^"]{20,}"[^>]* tabindex="0"/, 'every day card carries a shared-tooltip body (Q22) and is focusable');
-    assert.match(d, /data-aotip="[^"]*Hours[^"]*10:00–23:00 venue time[^"]*Open-Meteo/, 'window and source on the hover');
-    assert.match(d, /data-aotip="[^"]*Max gusts/, 'its hover lists the day\'s Max values');
+    // owner 2026-12-06 ("Weather → Tournament week: the day hover box"): date, the hours line under it, six figures (words
+    // left, figures in mono right), one bottom line "source · fetched …"
+    const tip = txt(/data-aotip="([^"]*)"/.exec(d)[1]), lines = [...tip.matchAll(/<div[^>]*>([^<]+)<\/div>/g)].map(x => x[1]);
+    assert.match(lines[0], /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Sep|Oct) \d+$/, 'the date heads the hover');
+    assert.equal(lines[1], '10:00–23:00 venue time', 'the hours line under the date');
+    assert.match(lines[lines.length - 1], /^Open-Meteo · fetched Sep 27, 10:00$/, 'window and source on the hover');
+    const rows = [...tip.matchAll(/<span style="font-size:12px; color:var\(--ma2-grey\); white-space:nowrap;">([^<]*)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; text-align:right; white-space:nowrap; color:([^;]+);">([^<]*)<\/span>/g)].map(x => x.slice(1));
+    assert.deepEqual(rows.map(r => r[0]), ['Max gusts', 'Avg wind', 'Feels-like max', 'Avg humidity', 'Rain chance max', 'Rain total'], 'its hover lists the day\'s Max values');
+    const isMatchDay = d.includes('data-date="2026-09-27"');
+    assert.deepEqual(rows.map(r => r[2]), isMatchDay ? ['40 km/h', '8 km/h', '36°', '55%', '5%', '0.0 mm'] : ['14 km/h', '8 km/h', '22°', '55%', '5%', '0.0 mm']);
+    // a Concern-level figure is red (gusts 40 >= 35, feels 36 >= 35); every other figure is text colour
+    assert.deepEqual(rows.map(r => r[1]), isMatchDay ? ['var(--ma2-red)', 'var(--ma2-text)', 'var(--ma2-red)', 'var(--ma2-text)', 'var(--ma2-text)', 'var(--ma2-text)'] : Array(6).fill('var(--ma2-text)'));
   }
+  // the status line: the dot, the words and the "+n" chip in ONE centred text flow
+  assert.match(more, /text-align:center;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px;[^"]*"><\/span>[^<]+<span tabindex="0" data-aotip="[^"]*" style="display:inline-block; margin-left:5px;[^"]*">\+1<\/span><\/span><\/div>/, 'dot, words and "+1" in one flow');
   assert.ok(!/<span title="[^"]*"[^>]*>\+1</.test(more), '"+N" on the shared tooltip, not a native title');
   assert.match(more, /<span tabindex="0" data-aotip="[^"]*Heat — high[^"]*"[^>]*>\+1</, '"+N" names the other flag on the shared tooltip');
 });
@@ -332,7 +347,8 @@ test('Download report never prints "Loading forecast…": an unloaded Weather se
 // Mutation: the pace shift reads an UNAVAILABLE rain as calm (the old `on('rain') ? … : on('heat') ? 'quicker'`).
 test('pace: "PLAYS QUICKER" needs heat hot AND rain calm — an UNAVAILABLE rain gives no status and no copy', () => {
   const noRain = pace(render(file((d, h) => d === '2026-09-27' && h === 16 ? { feels: 32, rainChance: null } : {})));
-  assert.equal(noRain.stat, ''); assert.equal(noRain.effect, '');
+  assert.equal(noRain.stat, ''); assert.equal(noRain.effect, null);   // owner 2026-12-06: no effect sentence = no effect line
+  assert.ok(!/border-top/.test(noRain.html), 'and no rule under the figure');
   assert.equal(noRain.fig, '1.17', 'the court speed itself still shows');
   assert.equal(pace(render(file((d, h) => d === '2026-09-27' && h === 16 ? { feels: 32, rainChance: 5 } : {}))).stat, 'Plays quicker');   // control
 });
@@ -380,7 +396,10 @@ test('completed match: each archived day card says when ITS forecast was fetched
   assert.match(mscope(html), /Archived forecast · fetched Sep 27, 12:00 · Open-Meteo$/);
   assert.ok(dayOf(html, '2026-09-27').includes('Sep 27, 09:00'), 'the 27th: fetched 01:00Z (before its window)');
   assert.ok(dayOf(html, '2026-09-28').includes('Sep 27, 12:00'), 'the 28th: the later pre-window fetch');
-  assert.ok(dayOf(html, '2026-09-27').includes('archived forecast, not observed'), 'the day hover labels the archive');
+  // owner 2026-12-06: the label opens the hover's one bottom line — "Archived forecast, not observed · source · fetched …"
+  const hov = date => txt(/data-aotip="([^"]*)"/.exec(dayOf(html, date))[1]);
+  assert.ok(hov('2026-09-27').endsWith('>Archived forecast, not observed · Open-Meteo · fetched Sep 27, 09:00</div></div>'), 'the day hover labels the archive');
+  assert.ok(hov('2026-09-28').endsWith('>Archived forecast, not observed · Open-Meteo · fetched Sep 27, 12:00</div></div>'), 'each day: its own fetch time in that line');
 });
 
 // modal-weather.md "Partial read wording: 'No weather concern in the values we have. Missing: {factor list}.'" — the head chip
@@ -524,10 +543,12 @@ test('status dots as the 2026-11-23 design draws them: red for a Concern (founde
   const LADDER = new Set(['var(--ma2-red)', 'var(--ma2-soft)', 'var(--ma2-grey)', 'var(--ma2-quiet)']);   // Concern red (founder 2026-11-27)
   let n = 0;
   for (const h of [render(file((d, h) => d === '2026-09-27' && h === 16 ? { gusts: 40, wind: 22 } : {})), render(file(() => ({})))])
-    for (const m of h.matchAll(/width:8px; height:8px; border-radius:50%; background:([^;"]+);/g)) { n++; assert.ok(LADDER.has(m[1].trim()), 'dot colour ' + m[1]); }
-  assert.ok(n > 0, 'the design draws the dots');
+    // owner 2026-12-06: a day card's dot sits inside the status words (margin-right:5px); the head chip's dot is unchanged
+    for (const m of h.matchAll(/width:8px; height:8px; border-radius:50%;(?: margin-right:5px;)? background:([^;"]+);/g)) { n++; assert.ok(LADDER.has(m[1].trim()), 'dot colour ' + m[1]); }
+  assert.equal(n, 2 * (1 + 7), 'the design draws the dots: the head chip and each of the seven day cards, in both renders');
   const watch = render(file((d, h) => d === '2026-09-27' && h === 16 ? { gusts: 28, wind: 15 } : {}));
-  assert.doesNotMatch(watch, /border-radius:50%; background:var\(--ma2-red\)/, 'red only for a Concern: a Watch dot stays grey');
+  assert.doesNotMatch(watch, /border-radius:50%;(?: margin-right:5px;)? background:var\(--ma2-red\)/, 'red only for a Concern: a Watch dot stays grey');
+  assert.match(dayOf(watch, '2026-09-27'), /border-radius:50%; margin-right:5px; background:var\(--ma2-soft\);/, 'the Watch day\'s own dot is the grey ladder\'s');
 });
 
 // TEN-380 review item 3 + founder review 2 (2026-10-04): the court pace never says "usual"; calm rain and heat → "PLAYS AT
@@ -560,12 +581,15 @@ test('review 2: the match-day tile = the match-hour figure (= Main factor); othe
 });
 
 // Founder review 2 next-round item: "LOW CONFIDENCE" stays on one line and never spills into the next card. The 2026-11-23
-// design gives every day card a 116px floor (wide enough for the label at 11.5px), so the label is nowrap at every width;
+// design gave every day card a 116px floor; owner 2026-12-06: an 84px floor with the week in one row; the label is nowrap at every width;
 // the old ≥1400px media-query pair (.wx-lowconf) is superseded with the old strip. Mutation: the label wraps / the floor goes.
 test('review 2: LOW CONFIDENCE is one line inside a card that always holds it', () => {
   const html = render(file(() => ({})));
   const low = days(html).filter(d => day(d).tag === 'Low confidence');
   assert.ok(low.length >= 1, 'days 3+ ahead carry the label');
   for (const d of low) assert.match(d, /min-height:15px; white-space:nowrap;">Low confidence</);
-  assert.match(card(html, 'week'), /grid-template-columns:repeat\(auto-fit, minmax\(116px, 1fr\)\)/, 'the day card floor');
+  // owner 2026-12-06 (Weather tab tidy-up): every day of the week in ONE row, all cards the same size (a seventh of the
+  // row less the six 6px gaps), while a card keeps 84px; narrower than that the row wraps
+  assert.equal(days(html).length, 7);
+  assert.match(card(html, 'week'), /<div style="display:grid; grid-template-columns:repeat\(auto-fit, minmax\(max\(84px, calc\(\(100% - 36px\) \/ 7 - 0\.5px\)\), 1fr\)\); gap:6px;">/, 'the day card floor');
 });

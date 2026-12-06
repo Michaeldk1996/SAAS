@@ -61,15 +61,45 @@ export const V2_PATH = process.env.TEN310_V2 || join(HERE, 'match-analysis-v2.js
 export const V2 = readFileSync(V2_PATH, 'utf8');
 const UI_CONSTS = ['FH_DASHC', 'FH_MONO', 'FH_MONS', 'FH_BOOK', 'FH_SRC', 'FH_B365_HOVER', 'FH_B365_APPROX_HOVER', 'FH_B365_AT_HOVER',
   'MA_GREY', 'MA_SMALL_NOTE', 'ME_NOPRICE_MSG', 'ME_BO3_MSG'];
-const UI_FNS = ['escapeHtml', 'fhDayNum', 'psShortName', 'fhSurname', 'fhEsc', 'fhRefDay', 'fhLongDate', 'fhOdd', 'fhB365Approx', 'fhSrcTitle', 'aHeaderOdds', 'meStateFor',
+// owner 2026-12-06: the band / line pop-ups carry a surface filter (fhSurfName) and the second Derived lines box lists the
+// lines bet105 offers today (the page's fhLinePxCtx over the real line-prices.js — see seedLines below)
+const UI_FNS = ['escapeHtml', 'fhSurfName', 'fhLinePxCtx', 'fhDayNum', 'psShortName', 'fhSurname', 'fhEsc', 'fhRefDay', 'fhLongDate', 'fhOdd', 'fhB365Approx', 'fhSrcTitle', 'aHeaderOdds', 'meStateFor',
   'meSg', 'meDMY', 'meModels', 'meBookNote', 'buildMarketEdgeSection', 'tourxSampleGate', 'maGate', 'maPct', 'maRate', 'maRateHtml', 'maGateBar', 'maSmallNote'];
 
-/** The page's data layer + the v2 renderer. ui.render(m, S, rows, states) → { E, MM, html, band(k), line(k, scope) }. */
+// The real bet105 line lookup (line-prices.js). It never fetches here: a test hands it an event's rows through its own
+// cache (ui.seedLines), with the worker's heartbeat fresh, so linePrice answers as it does on the page for a live stream.
+export const LINE_PRICES_PATH = process.env.TEN310_LINE_PRICES || join(HERE, 'line-prices.js');
+export function loadLinePrices() {
+  const req = createRequire(import.meta.url);
+  delete req.cache[req.resolve(LINE_PRICES_PATH)];
+  return req(LINE_PRICES_PATH);
+}
+/** One line_prices_current row as line-prices.js caches it (status ok, the implied share from the price alone). */
+export const lineRow = (market, side, line, price) => ({ market, side: String(side), line, price, implied: +(1 / price).toFixed(4), status: 'ok',
+  open: null, openTs: null, maxLimit: null, insertedOn: null, close: null, closeImplied: null, closeAt: null });
+
+// bet105's lines for a fixture match (owner 2026-12-06, "Lines against today's price"): the Result group (match winner, set 1
+// winner, set handicap ∓1.5 for both players) and the games group (two handicap lines per player, two total lines).
+export const LINES_FX = {
+  result: (a, b) => [lineRow('ml', a, null, 1.54), lineRow('ml', b, null, 2.62), lineRow('ml1', a, null, 1.60), lineRow('ml1', b, null, 2.35),
+    lineRow('sh', a, -1.5, 2.30), lineRow('sh', a, 1.5, 1.12), lineRow('sh', b, 1.5, 1.62), lineRow('sh', b, -1.5, 3.60)],
+  games: (a, b) => [lineRow('gh', a, -2.5, 1.80), lineRow('gh', a, -3.5, 2.05), lineRow('gh', b, 2.5, 2.00), lineRow('gh', b, 3.5, 1.78),
+    lineRow('tg', 'over', 21.5, 1.70), lineRow('tg', 'over', 22.5, 1.95), lineRow('tg', 'under', 21.5, 2.10), lineRow('tg', 'under', 22.5, 1.85)],
+};
+
+/** The page's data layer + the v2 renderer. ui.render(m, S, rows, states) → { E, MM, html, band(k), line(k, surface) }.
+ *  ui.seedLines(eventKey, rows) = bet105's lines for the match whose m.eventKey is eventKey (none seeded = no bet105 match). */
 export function buildUI({ src = HTML, v2 = V2 } = {}) {
   const data = buildData({ src });
   const window = { MarketEdgeCore: data.core };
-  const ui = new Function('window', `
+  const LinePrices = loadLinePrices();
+  const seedLines = (ek, rows) => { LinePrices._cache[String(ek)] = { at: Date.now() + 3600e3, rows,
+    hb: { written_at: new Date().toISOString(), note: { connected: true, lines: { write: true } } } }; };
+  const ui = new Function('window', 'LinePrices', `
     let _me = null;
+    // the page's repaint (DOM): a no-op here. An event with no seeded lines answers "loading" once; line-prices.js then
+    // settles it as unavailable (no network in the harness) and asks for this repaint.
+    function meRender(){}
     // TEN-380 review item 4: the header (and so Market edge's "today") reads the match card's pair; the fixture carries it as m.cardNow
     // (a fixture without cardNow stands its bestOdds in as the card pair, so the older fixtures keep their meaning)
     function _mcNowPair(m){ if (!m) return null; if ('cardNow' in m) return m.cardNow; const b = m.bestOdds; return b && b.p1 && b.p2 ? { p1: b.p1.price, p2: b.p2.price } : null; }
@@ -85,9 +115,10 @@ export function buildUI({ src = HTML, v2 = V2 } = {}) {
       const MM = meModels(_me);
       return { E: _me, MM, html: buildMarketEdgeSection(m),
         band: key => { _me.S.meBand = key; const h = maMeBandPopV2(_me, meModels(_me)); _me.S.meBand = null; return h; },
-        line: (key, sc) => { _me.S.meLine = key; _me.S.meLineScope = sc || 'all'; const h = maMeLinePopV2(_me, meModels(_me)); _me.S.meLine = null; return h; } };
+        // owner 2026-12-06: the line pop-up is today's band only; its one control is the surface filter (sf: 'Hard' | 'Clay' | …)
+        line: (key, sf) => { _me.S.meLine = key; _me.S.meSurf = sf ? key + '|' + sf : null; const h = maMeLinePopV2(_me, meModels(_me)); _me.S.meLine = null; _me.S.meSurf = null; return h; } };
     }
     return { render, aHeaderOdds };
-  `)(window);
-  return Object.assign(ui, data);
+  `)(window, LinePrices);
+  return Object.assign(ui, data, { seedLines, LinePrices });
 }

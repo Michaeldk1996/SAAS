@@ -28715,7 +28715,7 @@ window.DatabaseTab = (function(){
   function fmtPct(x){ if(x==null) return '—'; var v=x*100; return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+'%'; }  // TEN-399: true minus
   function fmtPP(v){ return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+' pts'; }   // owner 2026-12-01: "pts", never "pp"
   function fmtInt(n){ return n==null?'—':(''+n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
-  function fmtU(v){ return fmtInt(Math.round(v)).replace('-','\u2212')+'%'; }
+  function fmtU(v){ return fmtInt(Math.round(v)).replace('-','\u2212')+'u'; }
   function signCol(txt){ return (''+txt).replace(/^\s+/,'').charAt(0)==='+' ? POS : NEG; }
   function median(a){ if(!a.length) return null; var s=a.slice().sort(function(p,q){return p-q;}); var m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; }
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -33135,7 +33135,7 @@ window.DatabaseTab = (function(){
   function playerCharts(recs, favRecs, dogRecs, fading){
     var card=el('div','db-card');
     // TEN-399 item 6: coverage/axis captions removed from the eyebrow; the tick rows carry the seasons.
-    card.appendChild(el('div','db-eyebrow','Cumulative profit, flat 1% stake · shared scale'));
+    card.appendChild(el('div','db-eyebrow','Cumulative profit, flat 1u · shared scale'));
     var suffix = fading ? ', opponent backed' : '';
     var series=[
       // §2: "The Players charts are all one player, so the second colour would carry
@@ -33385,7 +33385,7 @@ window.DatabaseTab = (function(){
   function panelFor(s, grid, Y, PH, ticks, hpx, isMain, geo){
     var p=el('div', isMain?'db-pcmain':null);
     var head=el('div','db-pchead');
-    var endTxt = s.end==null ? '—' : ((s.end>0?'+':'')+s.end.toFixed(1).replace('-','\u2212')+'%');
+    var endTxt = s.end==null ? '—' : ((s.end>0?'+':'')+s.end.toFixed(1).replace('-','\u2212')+'u');
     head.innerHTML='<h4>'+esc(s.title)+'</h4><span style="color:'+(s.end==null?'var(--text-label)':(s.end>=0?POS:NEG))+'">'+endTxt+'</span>';
     p.appendChild(head);
     if(!s.vals.length){ p.appendChild(el('div','db-note','No matches in this state for the current filter.')); return p; }
@@ -33495,7 +33495,7 @@ window.DatabaseTab = (function(){
   }
   function tcUnits(v){
     var r=Math.round(v);
-    return (r>0?'+':r<0?'−':'')+fmtInt(Math.abs(r))+'%';
+    return (r>0?'+':r<0?'−':'')+fmtInt(Math.abs(r))+'u';
   }
   function tcProfit(r, side){
     var f = r[7] ? (r[5]-1) : -1, d = r[7] ? -1 : (r[6]-1);

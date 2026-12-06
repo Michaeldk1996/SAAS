@@ -531,6 +531,11 @@ Clicking a hot line row opens `hotPop` (state `_fh.form.hotPop = '<player idx>|<
   versions; the whole-block wash was tried and turned down, as were Edge, Blue rim, Spotlight and Running light): the card
   rises 2px with a deeper shadow while the pointer is on the head or a player row, never on a name or the star; nothing
   lights up inside the card. Rules live at the end of `match-analysis-v2.css`.
+- **Biggest market move view** (owner 2026-12-06, agreed): a tile's title stays on one line and the hint beside it takes
+  the "…"; "n of N matches moved" is never cut (it moves to its own line); a card row with no prices shows quiet grey
+  dashes and no arrow between them.
+- **Completed view** (owner 2026-12-06, agreed): a long line beside a tile title (Market read's "Last 30 days · right in
+  9 of 16 moved matches") is shown whole, under the title, never cut; Completed cards lift on hover like Upcoming cards.
 
 ## Playing style → Record against each style: filters (owner 2026-12-06)
 - Window has three options: Last 52 weeks (364 days) · Last 24 months (730 days) · Career (`PS_RW` in `match-analysis-v2.js`). The title line and both match-list titles name the picked window.

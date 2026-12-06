@@ -89,8 +89,10 @@ const text = h => h.replace(/<[^>]*>/g, ' ').replace(/&#39;/g, "'").replace(/\s+
 // a v2 tile (MA2.tile): its label, the figure, the note under it, and the figure's colour
 const tileOf = (h, l) => { const m = new RegExp(`>${l}</span><span style="[^"]*color:([^;]+);">([^<]*)</span><span[^>]*>([^<]*)</span>`).exec(h); assert.ok(m, 'tile ' + l); return { col: m[1], fig: m[2], note: m[3] }; };
 const rowsOf = h => [...h.matchAll(/onclick="ovOpenRow\('([^']+)'\)"/g)].map(x => x[1]);
-// the pop-up row for one opponent (from its row start to the next)
-const rowOf = (h, opp) => { const i = h.indexOf('>' + opp + '<'), a = h.lastIndexOf('<div', h.lastIndexOf('padding:8px 18px', i)); return h.slice(a, h.indexOf('</div>', i)); };
+// the pop-up row for one opponent (from its row start to the next). Owner 2026-12-06 (Overview follows the Meetings pattern):
+// a row is a rounded hover row 8px inside the box (padding 8px 10px, margin 0 8px), no longer the full-width 8px 18px row.
+const ROW_PAD = 'padding:8px 10px; margin:0 8px;';
+const rowOf = (h, opp) => { const i = h.indexOf('>' + opp + '<'), p = h.lastIndexOf(ROW_PAD, i); assert.ok(i > 0 && p > 0, 'row of ' + opp); return h.slice(h.lastIndexOf('<div', p), h.indexOf('</div>', i)); };
 const OV_SECTION = v2 => v2.slice(v2.indexOf('// OVERVIEW (LOCKED'), v2.indexOf('root.maOvPopV2 = maOvPopV2;'));
 // the v2 surface list's bar for one surface label: [first = career card, second = this season]
 const barsOf = (h, l) => [...h.matchAll(new RegExp(`>${l}</span><span style="position:relative[^"]*"><span style="[^"]*background:([^;]+);`, 'g'))].map(x => x[1]);
@@ -141,8 +143,10 @@ const CHECKS = {
   'a retirement counts in the record and is marked "ret." after its set scores'(src, v2) {
     const { Mo, html } = pop(src, `0|season|clay`, 'all', v2);
     assert.ok(Mo.rows.find(r => r.opp === 'D. Delta').won);
-    assert.match(rowOf(html, 'D. Delta'), /6-2, 2-1<span[^>]*> ret\./);
-    assert.match(rowOf(html, 'E. Echo'), /4-6, 0-2<span[^>]*> ret\./);
+    // owner 2026-12-06: scores print without commas ("6-2 2-1")
+    assert.match(rowOf(html, 'D. Delta'), />6-2 2-1<span[^>]*> ret\./);
+    assert.match(rowOf(html, 'E. Echo'), />4-6 0-2<span[^>]*> ret\./);
+    assert.ok(!/\d-\d, \d-\d/.test(html), 'no comma between sets anywhere in the pop-up');
   },
   // Mutation: a dash with no tier split, or a count with no player key, says nothing about why.
   'a count or dash that opens nothing says why on hover'(src, v2) {
@@ -201,7 +205,9 @@ const CHECKS = {
       const h = V.ovCol(i, i ? 'Y. Yankee' : 'Z. Zulu', '1', CBY, CBY, 'all');
       assert.equal(barsOf(h, 'Hard')[0], col, 'hard n 16: the identity colour');
       assert.equal(barsOf(h, 'Clay')[0], 'var(--ma2-grey)', 'clay n 8: greyed by the gate');
-      assert.match(h, /font-weight:700; color:var\(--ma2-text\); text-align:right;">68\.8%</, 'hard 11–5 = 68.8%, 700 white');
+      // owner 2026-12-06: Record and Won sit left-aligned under their titles (no text-align:right)
+      assert.match(h, /font-size:12\.5px; font-weight:700; color:var\(--ma2-text\);">68\.8%</, 'hard 11–5 = 68.8%, 700 white, left-aligned');
+      assert.ok(!/text-align:right;">\d/.test(h), 'no right-aligned figure in the surface lists');
     });
   },
   // Mutation: the tier control loses its setOverviewTier hooks. Re-pointed: maSeg('ov') → the shared MA2 track (2026-11-23).

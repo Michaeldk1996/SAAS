@@ -22,6 +22,8 @@ function el(id) {
     classList: { add(c) { this._o._cls.add(c); }, toggle(c, on) { if (on) this._o._cls.add(c); else this._o._cls.delete(c); }, contains(c) { return this._o._cls.has(c); } },
     setAttribute(k, v) { this.attrs[k] = v; }, querySelector: () => null, querySelectorAll: () => [] };
 }
+// owner 2026-12-06: the report's stats bars follow the Match Stats bar rules (shared helpers, sliced from the shipped page)
+const BARS = (() => { const a = html.indexOf('\nconst FH_BAR_FLOOR ='), f = html.indexOf('\nfunction fhStatBarWidth('); return html.slice(a, html.indexOf('\n}\n', f) + 2); })();
 function load(opts = {}) {
   const els = {};
   const get = id => { if (!els[id]) { els[id] = el(id); els[id].classList._o = els[id]; } return els[id]; };
@@ -44,6 +46,7 @@ function load(opts = {}) {
     let playerIndex = opts.index || [];
     function escapeHtml(s){ return String(s); }
     function newsPlayerFor(){ throw new Error('the News page read a headline for a name'); }
+    ${BARS}
     ${BLOCK}
     if (!opts.defaults) { NEWS_DEFAULT_CATS.length = 0; _newsCats = []; }   // the older checks read the page with every category on
     _intelNotes = opts.intel || [];
@@ -253,11 +256,14 @@ test('Match report: two avatars, text | divider | stats box; fixed order, new la
     ['Dominance ratio', 'Serve quality', '1st serve in', 'Return quality', 'Ratio W/UE', 'Winners / point', 'Unforced / point'], 'the fixed order; raw counts never shown');
   assert.match(c, /<div class="nx-r full"><div class="nx-rf"><span class="nx-fa lead">1\.64<\/span><span class="nx-lab">Dominance ratio<\/span><span class="nx-fb ">0\.61<\/span>/, 'DR: leader white, no green / red');
   assert.equal((c.match(/nx-r full/g) || []).length, 1, 'only the dominance ratio spans');
-  assert.match(c, /<span class="nx-fa ">59%<\/span><span class="nx-lab">1st serve in<\/span><span class="nx-fb lead">61%<\/span>[\s\S]*?<span class="nx-chip">2 pts<\/span>/);
+  assert.match(c, /<span class="nx-fa ">59%<\/span><span class="nx-lab">1st serve in<\/span><span class="nx-fb lead">61%<\/span>/);
   assert.match(c, /<span class="nx-fa lead">0\.11<\/span><span class="nx-lab">Unforced \/ point<\/span><span class="nx-fb ">0\.17/, 'the lower figure leads on unforced per point');
-  assert.match(c, /<span class="nx-fa ">8\.1<\/span><span class="nx-lab">Serve quality<\/span><span class="nx-fb ">8\.1<\/span>[\s\S]*?<span class="nx-chip">Level<\/span>/);
-  // bar = 12 + |a-b| / max × 88: return quality 7.2 v 5.1 → 12 + 2.1/7.2×88 = 37.7%, on A's side
-  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:37\.7%"><\/span><\/span><span class="nx-chip">2\.1<\/span>/);
+  assert.match(c, /<span class="nx-fa ">8\.1<\/span><span class="nx-lab">Serve quality<\/span><span class="nx-fb ">8\.1<\/span>/);
+  assert.ok(!/nx-chip/.test(c), 'owner 2026-12-06: no difference chip');
+  // owner 2026-12-06: both players get a bar on the Match Stats scales. A 0 to 10 mark: 10 = 90% of the half, so
+  // return quality 7.2 v 5.1 → 64.8% and 45.9%; a %: its own value (59% and 61%).
+  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:64\.8%"><\/span><\/span><span class="nx-tr b"><span class="nx-bar" style="width:45\.9%"><\/span><\/span>/);
+  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:59\.0%"><\/span><\/span><span class="nx-tr b"><span class="nx-bar" style="width:61\.0%"><\/span><\/span>/);
   assert.match(CSS, /\.nx-grid \{ columns: 190px 2; column-gap: 28px; padding-top: 12px; flex: 1; \}/, 'down the left column, then the right');
   assert.match(CSS, /\.nx-r \{ break-inside: avoid;[^}]*padding-bottom: 10px; \}/); assert.match(CSS, /\.nx-r\.full \{ column-span: all; \}/);
   assert.ok(!/news-green|news-red/.test(CSS.slice(CSS.indexOf('.nx-fa'), CSS.indexOf('.nx-fa') + 400)), 'no green / red on the figures');
