@@ -1,0 +1,4732 @@
+{
+ "tournament": "Adelaide",
+ "tournamentKey": "ADL26",
+ "season": "2026",
+ "updatedAt": "2026-12-06T04:26:38.290Z",
+ "items": [
+  {
+   "id": "report-12095612",
+   "type": "report",
+   "playerId": "2083",
+   "opponentId": "1099",
+   "player": "J. Munar",
+   "opponent": "D. Altmaier",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095612",
+   "timestamp": "2026-01-12T07:25:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Munar beat Altmaier in straight sets in the round of 32 in Adelaide, turning a slow start into a very one-sided match.\n\nAltmaier made the better start and broke for 2–0. Munar broke back and from there the match turned completely. He broke again for 4–3, then broke once more in the last game to take the first set 6–3 and lead by a set. The second set was all his. Munar needed two break points to break for 2–0 and two more to break for 4–0, before he broke a last time to win it 6–0.\n\nHis serve was the base of the comeback. Munar won 85% of his first-serve points, far above his 70% average on hard and 67% of his second-serve points. He lost only 7 points on serve in the whole match and converted 6 of his 8 break points.\n\nA big win for Munar, who fell a break behind at 2–0 and then won the last 12 games of the match. It was a clean, dominant performance, with a dominance ratio of 2.63 and just 8 unforced errors. Cerundolo waits in the round of 16, a player who has beaten him 3 times, their last meeting in Toronto in 2025.\n\nMunar: W: 15 / UE: 8 | DR: 2.63\n\nAltmaier: W: 6 / UE: 25 | DR: 0.38",
+   "ms": {
+    "a": "J. Munar",
+    "b": "D. Altmaier",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      2.63,
+      0.38,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      63,
+      56,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      85,
+      45,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      67,
+      39,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.88,
+      0.24,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.07,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.1,
+      0.3,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Munar beat Altmaier in straight sets in the round of 32 in Adelaide, turning a slow start into a very one-sided match.\n\nAltmaier made the better start and broke for 2–0. Munar broke back and from there the match turned completely. He broke again for 4–3, then broke once more in the last game to take the first set 6–3 and lead by a set. The second set was all his. Munar needed two break points to break for 2–0 and two more to break for 4–0, before he broke a last time to win it 6–0.\n\nHis serve was the base of the comeback. Munar won 85% of his first-serve points, far above his 70% average on hard and 67% of his second-serve points. He lost only 7 points on serve in the whole match and converted 6 of his 8 break points.\n\nA big win for Munar, who fell a break behind at 2–0 and then won the last 12 games of the match. It was a clean, dominant performance, with a dominance ratio of 2.63 and just 8 unforced errors. Cerundolo waits in the round of 16, a player who has beaten him 3 times, their last meeting in Toronto in 2025.",
+   "rating": [
+    "Munar: W: 15 / UE: 8 | DR: 2.63",
+    "Altmaier: W: 6 / UE: 25 | DR: 0.38"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "401d5316895e2a0e",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11434,
+     "output": 2016,
+     "calls": 1
+    },
+    "body": "Munar beat Altmaier in straight sets in the round of 32 in Adelaide, turning a slow start into a very one-sided match.\n\nAltmaier made the better start and broke for 2–0. Munar broke back and from there the match turned completely. He broke again for 4–3, then broke once more in the last game to take the first set 6–3 and lead by a set. The second set was all his. Munar needed two break points to break for 2–0 and two more to break for 4–0, before he broke a last time to win it 6–0.\n\nHis serve was the base of the comeback. Munar won 85% of his first-serve points, far above his 70% average on hard and 67% of his second-serve points. He lost only 7 points on serve in the whole match and converted 6 of his 8 break points.\n\nA big win for Munar, who fell a break behind at 2–0 and then won the last 12 games of the match. It was a clean, dominant performance, with a dominance ratio of 2.63 and just 8 unforced errors. Cerundolo waits in the round of 16, a player who has beaten him 3 times, their last meeting in Toronto in 2025."
+   },
+   "fields": {
+    "score": "6-3, 6-0",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 1,
+     "n": 3
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p2",
+      "n": 12,
+      "set": 1,
+      "from": {
+       "me": 0,
+       "opp": 3
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": true
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 7,
+      "total": 32
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 85,
+      "won": 17,
+      "total": 20,
+      "baseline": 70,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 132
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 67,
+      "won": 8,
+      "total": 12,
+      "baseline": 49,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 132
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 55,
+      "won": 16,
+      "total": 29,
+      "baseline": 30,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 132
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 61,
+      "won": 14,
+      "total": 23,
+      "baseline": 51,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 132
+     }
+    ],
+    "winner": {
+     "aces": 3,
+     "winners": 15,
+     "unforcedErrors": 8,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 3,
+     "winners": 6,
+     "unforcedErrors": 25,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095612.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "121152b8a1bbd03d",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095614",
+   "type": "report",
+   "playerId": "1105",
+   "opponentId": "13091",
+   "player": "U. Humbert",
+   "opponent": "T. Atmane",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095614",
+   "timestamp": "2026-01-12T10:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Humbert beat Atmane in straight sets in the round of 32 in Adelaide.\n\nAtmane tried improvised returns in the first set but Humbert had answers for them. The set stayed on serve until 2–1, when Humbert needed two break points to break for 3–1. He kept that lead and took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and went all the way to a tiebreak. Atmane came back from 15–40 to hold for 2–1. At 5–6, Humbert saved three set points on his own serve to reach the tiebreak. That was the moment of the match. He won four points in a row to earn four match points and took the tiebreak 7–3.\n\nHumbert was at his best when it mattered most. He served particularly well and was never broken, saving the 3 break points he faced and winning 85% of his first-serve points, far above his 76% average on hard.\n\nA deserved win for Humbert, who played complete tennis and had the match under control by the end, with a dominance ratio of 1.46. Atmane brought plenty of energy but it was not enough. Next is Griekspoor in the round of 16, who beat him in their last meeting, in Dubai in 2025.\n\nHumbert: W: 19 / UE: 20 | DR: 1.46\n\nAtmane: W: 19 / UE: 19 | DR: 0.68",
+   "ms": {
+    "a": "U. Humbert",
+    "b": "T. Atmane",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.46,
+      0.68,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      60,
+      54,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      85,
+      72,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      67,
+      61,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.95,
+      1,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.14,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.15,
+      0.14,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Humbert beat Atmane in straight sets in the round of 32 in Adelaide.\n\nAtmane tried improvised returns in the first set but Humbert had answers for them. The set stayed on serve until 2–1, when Humbert needed two break points to break for 3–1. He kept that lead and took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and went all the way to a tiebreak. Atmane came back from 15–40 to hold for 2–1. At 5–6, Humbert saved three set points on his own serve to reach the tiebreak. That was the moment of the match. He won four points in a row to earn four match points and took the tiebreak 7–3.\n\nHumbert was at his best when it mattered most. He served particularly well and was never broken, saving the 3 break points he faced and winning 85% of his first-serve points, far above his 76% average on hard.\n\nA deserved win for Humbert, who played complete tennis and had the match under control by the end, with a dominance ratio of 1.46. Atmane brought plenty of energy but it was not enough. Next is Griekspoor in the round of 16, who beat him in their last meeting, in Dubai in 2025.",
+   "rating": [
+    "Humbert: W: 19 / UE: 20 | DR: 1.46",
+    "Atmane: W: 19 / UE: 19 | DR: 0.68"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "ed8fd883724101cb",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23360,
+     "output": 6870,
+     "calls": 2
+    },
+    "retryWhy": [
+     "\"never broken\" without the serving performance it belongs to"
+    ],
+    "body": "Humbert beat Atmane in straight sets in the round of 32 in Adelaide.\n\nAtmane tried improvised returns in the first set but Humbert had answers for them. The set stayed on serve until 2–1, when Humbert needed two break points to break for 3–1. He kept that lead and took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and went all the way to a tiebreak. Atmane came back from 15–40 to hold for 2–1. At 5–6, Humbert saved three set points on his own serve to reach the tiebreak. That was the moment of the match. He won four points in a row to earn four match points and took the tiebreak 7–3.\n\nHumbert was at his best when it mattered most. He served particularly well and was never broken, saving the 3 break points he faced and winning 85% of his first-serve points, far above his 76% average on hard.\n\nA deserved win for Humbert, who played complete tennis and had the match under control by the end, with a dominance ratio of 1.46. Atmane brought plenty of energy but it was not enough. Next is Griekspoor in the round of 16, who beat him in their last meeting, in Dubai in 2025."
+   },
+   "fields": {
+    "score": "6-3, 7-6",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p1"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 85,
+      "won": 34,
+      "total": 40,
+      "baseline": 76,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 67,
+      "won": 18,
+      "total": 27,
+      "baseline": 54,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "ret2Won",
+      "value": 39,
+      "won": 12,
+      "total": 31,
+      "baseline": 49,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     }
+    ],
+    "winner": {
+     "aces": 5,
+     "winners": 19,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 19,
+     "unforcedErrors": 19,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095614.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "469ffef523703612",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095615",
+   "type": "report",
+   "playerId": "1852",
+   "opponentId": "2848",
+   "player": "V. Vacherot",
+   "opponent": "M. Kecmanovic",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095615",
+   "timestamp": "2026-01-12T08:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Vacherot beat Kecmanovic in straight sets in the round of 32 in Adelaide.\n\nKecmanovic made the first move. He needed four break points but finally broke in the opening game. Vacherot answered with 5 games in a row. He broke for 2–2, broke again for 4–2 and saved two break points to hold for 5–2. Serving for the set, he got broken straight back. The set went to a tiebreak, where Vacherot was the better player, 7–5, to lead by a set.\n\nThe second set opened with a break for Vacherot, in a game Kecmanovic largely gave away on his serve. Vacherot saved a break point to hold for 3–1 and served it out 6–4.\n\nThat steady serving also showed in the figures: he landed 75% of his first serves, against his 67% average on hard, with 12 aces. It was not clean, though: he was quite error-prone, with 30 unforced errors.\n\nIn the end, Vacherot hit the best shots on either side of the net and won the important points, though his dominance ratio of 0.95 shows how close the points were. Next is Kokkinakis in the round of 16.\n\nVacherot: W: 29 / UE: 30 | DR: 0.95\n\nKecmanovic: W: 22 / UE: 22 | DR: 1.05",
+   "ms": {
+    "a": "V. Vacherot",
+    "b": "M. Kecmanovic",
+    "sets": [
+     [
+      7,
+      6
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      0.95,
+      1.05,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      75,
+      69,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      69,
+      70,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      43,
+      52,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.97,
+      1,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.19,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.2,
+      0.14,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Vacherot beat Kecmanovic in straight sets in the round of 32 in Adelaide.\n\nKecmanovic made the first move. He needed four break points but finally broke in the opening game. Vacherot answered with 5 games in a row. He broke for 2–2, broke again for 4–2 and saved two break points to hold for 5–2. Serving for the set, he got broken straight back. The set went to a tiebreak, where Vacherot was the better player, 7–5, to lead by a set.\n\nThe second set opened with a break for Vacherot, in a game Kecmanovic largely gave away on his serve. Vacherot saved a break point to hold for 3–1 and served it out 6–4.\n\nThat steady serving also showed in the figures: he landed 75% of his first serves, against his 67% average on hard, with 12 aces. It was not clean, though: he was quite error-prone, with 30 unforced errors.\n\nIn the end, Vacherot hit the best shots on either side of the net and won the important points, though his dominance ratio of 0.95 shows how close the points were. Next is Kokkinakis in the round of 16.",
+   "rating": [
+    "Vacherot: W: 29 / UE: 30 | DR: 0.95",
+    "Kecmanovic: W: 22 / UE: 22 | DR: 1.05"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "c75cba7d4556aa0a",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23752,
+     "output": 5289,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"2-0\" is not on the sheet"
+    ],
+    "body": "Vacherot beat Kecmanovic in straight sets in the round of 32 in Adelaide.\n\nKecmanovic made the first move. He needed four break points but finally broke in the opening game. Vacherot answered with 5 games in a row. He broke for 2–2, broke again for 4–2 and saved two break points to hold for 5–2. Serving for the set, he got broken straight back. The set went to a tiebreak, where Vacherot was the better player, 7–5, to lead by a set.\n\nThe second set opened with a break for Vacherot, in a game Kecmanovic largely gave away on his serve. Vacherot saved a break point to hold for 3–1 and served it out 6–4.\n\nThat steady serving also showed in the figures: he landed 75% of his first serves, against his 67% average on hard, with 12 aces. It was not clean, though: he was quite error-prone, with 30 unforced errors.\n\nIn the end, Vacherot hit the best shots on either side of the net and won the important points, though his dominance ratio of 0.95 shows how close the points were. Next is Kokkinakis in the round of 16."
+   },
+   "fields": {
+    "score": "7-6, 6-4",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 1,
+       "winner": "p2"
+      }
+     ],
+     "brokenForSet": {
+      "p2": 1
+     },
+     "brokenForSetAt": {
+      "p2": [
+       1
+      ]
+     },
+     "longestRun": {
+      "side": "p2",
+      "n": 5,
+      "set": 1,
+      "from": {
+       "me": 0,
+       "opp": 2
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "aces",
+      "value": 12
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "firstIn",
+      "value": 75,
+      "baseline": 67,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "firstWon",
+      "value": 69,
+      "won": 44,
+      "total": 64,
+      "baseline": 77,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "firstWon"
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "breakPoints",
+      "saved": 6,
+      "faced": 8
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 29,
+      "unforcedErrors": 30
+     }
+    ],
+    "winner": {
+     "aces": 12,
+     "winners": 29,
+     "unforcedErrors": 30,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 4,
+     "winners": 22,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095615.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "8fc643c2833e4359",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095616",
+   "type": "report",
+   "playerId": "426",
+   "opponentId": "2840",
+   "player": "T. Kokkinakis",
+   "opponent": "S. Korda",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095616",
+   "timestamp": "2026-01-12T10:30:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "The local player Kokkinakis is into the round of 16 in Adelaide after beating Korda 3–6, 6–3, 7–6 in a match that went the full three sets.\n\nKorda made the better start. Kokkinakis had to save a break point to hold for 1–1 and the first set stayed on serve until 4–3. Korda needed two break points but finally broke for 5–3. He served it out 6–3 to lead by a set.\n\nFrom there the match turned completely. Kokkinakis broke for 2–0 and again for 4–0. At 5–1 up he took the second set 6–3 and the match was level at one set all.\n\nThe decider was dominated by the serve. At 3–3 Kokkinakis came back from 15–40 to hold and he did not see another break point. Both players held all the way to the tiebreak. Kokkinakis kept going to his inside-out forehand there and was clearly the better player in it, 7–3. After a difficult year, this win meant a lot to him: \"Oh man. It's been a rough 12 months, but this makes it all worth it.\"\n\nHis serve gave him that chance in the third set. Kokkinakis hit 15 aces and won 62% of his second-serve points, well above his 50% average on hard.\n\nThe shoulder is the doubt before his next match: Kokkinakis grimaced a lot after serving in the deciding set and said it was something he had been dealing with for his whole career, with a clear plan for the next day: \"I'm going to be put on ice tomorrow, try and take the strongest painkillers, see as many physios as I can.\"\n\nOverall, the tiebreak decided a hard-earned win, as even as his dominance ratio of 1.01 shows and Kokkinakis now gets Vacherot in the round of 16.\n\nKokkinakis: W: 37 / UE: 37 | DR: 1.01\n\nKorda: W: 31 / UE: 30 | DR: 0.99",
+   "ms": {
+    "a": "T. Kokkinakis",
+    "b": "S. Korda",
+    "sets": [
+     [
+      3,
+      6
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.01,
+      0.99,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      61,
+      50,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      71,
+      73,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      62,
+      60,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1,
+      1.03,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.19,
+      0.16,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.19,
+      0.16,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "The local player Kokkinakis is into the round of 16 in Adelaide after beating Korda 3–6, 6–3, 7–6 in a match that went the full three sets.\n\nKorda made the better start. Kokkinakis had to save a break point to hold for 1–1 and the first set stayed on serve until 4–3. Korda needed two break points but finally broke for 5–3. He served it out 6–3 to lead by a set.\n\nFrom there the match turned completely. Kokkinakis broke for 2–0 and again for 4–0. At 5–1 up he took the second set 6–3 and the match was level at one set all.\n\nThe decider was dominated by the serve. At 3–3 Kokkinakis came back from 15–40 to hold and he did not see another break point. Both players held all the way to the tiebreak. Kokkinakis kept going to his inside-out forehand there and was clearly the better player in it, 7–3. After a difficult year, this win meant a lot to him: \"Oh man. It's been a rough 12 months, but this makes it all worth it.\"\n\nHis serve gave him that chance in the third set. Kokkinakis hit 15 aces and won 62% of his second-serve points, well above his 50% average on hard.\n\nThe shoulder is the doubt before his next match: Kokkinakis grimaced a lot after serving in the deciding set and said it was something he had been dealing with for his whole career, with a clear plan for the next day: \"I'm going to be put on ice tomorrow, try and take the strongest painkillers, see as many physios as I can.\"\n\nOverall, the tiebreak decided a hard-earned win, as even as his dominance ratio of 1.01 shows and Kokkinakis now gets Vacherot in the round of 16.",
+   "rating": [
+    "Kokkinakis: W: 37 / UE: 37 | DR: 1.01",
+    "Korda: W: 31 / UE: 30 | DR: 0.99"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "b213194ea579216f",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 25364,
+     "output": 5849,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"6-6\" is not on the sheet"
+    ],
+    "body": "The local player Kokkinakis is into the round of 16 in Adelaide after beating Korda 3–6, 6–3, 7–6 in a match that went the full three sets.\n\nKorda made the better start. Kokkinakis had to save a break point to hold for 1–1 and the first set stayed on serve until 4–3. Korda needed two break points but finally broke for 5–3. He served it out 6–3 to lead by a set.\n\nFrom there the match turned completely. Kokkinakis broke for 2–0 and again for 4–0. At 5–1 up he took the second set 6–3 and the match was level at one set all.\n\nThe decider was dominated by the serve. At 3–3 Kokkinakis came back from 15–40 to hold and he did not see another break point. Both players held all the way to the tiebreak. Kokkinakis kept going to his inside-out forehand there and was clearly the better player in it, 7–3. After a difficult year, this win meant a lot to him: \"Oh man. It's been a rough 12 months, but this makes it all worth it.\"\n\nHis serve gave him that chance in the third set. Kokkinakis hit 15 aces and won 62% of his second-serve points, well above his 50% average on hard.\n\nThe shoulder is the doubt before his next match: Kokkinakis grimaced a lot after serving in the deciding set and said it was something he had been dealing with for his whole career, with a clear plan for the next day: \"I'm going to be put on ice tomorrow, try and take the strongest painkillers, see as many physios as I can.\"\n\nOverall, the tiebreak decided a hard-earned win, as even as his dominance ratio of 1.01 shows and Kokkinakis now gets Vacherot in the round of 16."
+   },
+   "fields": {
+    "score": "3-6, 6-3, 7-6",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 3,
+     "n": 4
+    },
+    "facts": {
+     "fromSetDown": true,
+     "tiebreakSets": [
+      {
+       "set": 3,
+       "winner": "p1"
+      }
+     ],
+     "brokenForSet": {
+      "p1": 1
+     },
+     "brokenForSetAt": {
+      "p1": [
+       2
+      ]
+     },
+     "longestRun": {
+      "side": "p1",
+      "n": 4,
+      "set": 2,
+      "from": {
+       "me": 0,
+       "opp": 0
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 15
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 71,
+      "won": 43,
+      "total": 61
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 62,
+      "won": 24,
+      "total": 39,
+      "baseline": 50,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 143
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "breakPoints",
+      "saved": 6,
+      "faced": 9
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "winnersErrors",
+      "winners": 37,
+      "unforcedErrors": 37
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "firstIn",
+      "value": 50,
+      "baseline": 61,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 38
+     }
+    ],
+    "winner": {
+     "aces": 15,
+     "winners": 37,
+     "unforcedErrors": 37,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 9,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 8,
+     "winners": 31,
+     "unforcedErrors": 30,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095616.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "dba962d3d822e597",
+   "publishedAt": "2026-12-06T05:02:59.734Z"
+  },
+  {
+   "id": "report-12095617",
+   "type": "report",
+   "playerId": "2981",
+   "opponentId": "1900",
+   "player": "T. Machac",
+   "opponent": "J. Duckworth",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095617",
+   "timestamp": "2026-01-13T00:35:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Machac beat Duckworth 6–3, 6–3 in the round of 32 to reach the round of 16 in Adelaide. Duckworth was the local player but Machac gave him very little.\n\nThe first set stayed on serve until 3–3. Machac then broke for 4–3 and won the last 4 games of the set. In the final game he needed three break points. He stepped into his return and finally broke for 6–3 to lead by a set. He kept up the pressure in the second set and broke for 2–0. Duckworth then had his only chances of the match. Machac came back from 15–40, saved both break points to hold for 4–1 and took the second set 6–3.\n\nThroughout the match Machac was clearly the better player from the baseline. He moved around the court very quickly and kept attacking the Duckworth backhand, while his own backhand was too strong for Duckworth in the first set. His serve was just as good: he won 88% of his first-serve points, far above his 72% average on hard.\n\nA very good start to the week from Machac, who looked close to his best level and was seriously good at times against a home player. It was a quite dominant win, with a dominance ratio of 1.68. Halys is next, the player who beat him in their only meeting, at the French Open in 2025.\n\nMachac: W: 25 / UE: 16 | DR: 1.68\n\nDuckworth: W: 14 / UE: 19 | DR: 0.59",
+   "ms": {
+    "a": "T. Machac",
+    "b": "J. Duckworth",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.68,
+      0.59,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      66,
+      56,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      88,
+      67,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      59,
+      58,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.56,
+      0.74,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.24,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.15,
+      0.18,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Machac beat Duckworth 6–3, 6–3 in the round of 32 to reach the round of 16 in Adelaide. Duckworth was the local player but Machac gave him very little.\n\nThe first set stayed on serve until 3–3. Machac then broke for 4–3 and won the last 4 games of the set. In the final game he needed three break points. He stepped into his return and finally broke for 6–3 to lead by a set. He kept up the pressure in the second set and broke for 2–0. Duckworth then had his only chances of the match. Machac came back from 15–40, saved both break points to hold for 4–1 and took the second set 6–3.\n\nThroughout the match Machac was clearly the better player from the baseline. He moved around the court very quickly and kept attacking the Duckworth backhand, while his own backhand was too strong for Duckworth in the first set. His serve was just as good: he won 88% of his first-serve points, far above his 72% average on hard.\n\nA very good start to the week from Machac, who looked close to his best level and was seriously good at times against a home player. It was a quite dominant win, with a dominance ratio of 1.68. Halys is next, the player who beat him in their only meeting, at the French Open in 2025.",
+   "rating": [
+    "Machac: W: 25 / UE: 16 | DR: 1.68",
+    "Duckworth: W: 14 / UE: 19 | DR: 0.59"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "d0b67f917e6ad40e",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23777,
+     "output": 3389,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-1\" is not on the sheet"
+    ],
+    "body": "Machac beat Duckworth 6–3, 6–3 in the round of 32 to reach the round of 16 in Adelaide. Duckworth was the local player but Machac gave him very little.\n\nThe first set stayed on serve until 3–3. Machac then broke for 4–3 and won the last 4 games of the set. In the final game he needed three break points. He stepped into his return and finally broke for 6–3 to lead by a set. He kept up the pressure in the second set and broke for 2–0. Duckworth then had his only chances of the match. Machac came back from 15–40, saved both break points to hold for 4–1 and took the second set 6–3.\n\nThroughout the match Machac was clearly the better player from the baseline. He moved around the court very quickly and kept attacking the Duckworth backhand, while his own backhand was too strong for Duckworth in the first set. His serve was just as good: he won 88% of his first-serve points, far above his 72% average on hard.\n\nA very good start to the week from Machac, who looked close to his best level and was seriously good at times against a home player. It was a quite dominant win, with a dominance ratio of 1.68. Halys is next, the player who beat him in their only meeting, at the French Open in 2025."
+   },
+   "fields": {
+    "score": "6-3, 6-3",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p1",
+      "n": 7,
+      "set": 1,
+      "from": {
+       "me": 2,
+       "opp": 3
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 11
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 88,
+      "won": 29,
+      "total": 33,
+      "baseline": 72,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     }
+    ],
+    "winner": {
+     "aces": 11,
+     "winners": 25,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 2,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 14,
+     "unforcedErrors": 19,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095617.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "54ff761829cc8bc7",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095618",
+   "type": "report",
+   "playerId": "422",
+   "opponentId": "1926",
+   "player": "R. Opelka",
+   "opponent": "A. Popyrin",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095618",
+   "timestamp": "2026-01-12T04:15:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Opelka beat the local player Popyrin 6–3, 7–6 in the round of 32 to reach the round of 16 in Adelaide.\n\nFrom the first point, Opelka had a clear plan to take the game to Popyrin. He went hard after his serve and his forehand, even hitting his second serve big. Popyrin, usually an aggressive player, started far too passively. The first set stayed on serve until 3–2. Opelka needed two break points but finally broke for 4–2, in a game where Popyrin could do little on return. Opelka then took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and both players held all the way to the tiebreak. Opelka had to save a set point when he served at 4–5. In the tiebreak he was the better player at the end and won it 8–6.\n\nThat attacking plan also showed on his serve. Opelka landed 78% of his first serves, against his 65% average on hard and won 88% of his first-serve points.\n\nOverall, a near-faultless match from Opelka, who stayed calm on the one set point he faced. He now gets Paul in the round of 16, who beat him in their only meeting, in Dallas in 2025.\n\nOpelka: W: 35 / UE: 15 | DR: 1.22\n\nPopyrin: W: 19 / UE: 7 | DR: 0.82",
+   "ms": {
+    "a": "R. Opelka",
+    "b": "A. Popyrin",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.22,
+      0.82,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      78,
+      68,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      88,
+      90,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      57,
+      50,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      2.33,
+      2.71,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.29,
+      0.16,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.06,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Opelka beat the local player Popyrin 6–3, 7–6 in the round of 32 to reach the round of 16 in Adelaide.\n\nFrom the first point, Opelka had a clear plan to take the game to Popyrin. He went hard after his serve and his forehand, even hitting his second serve big. Popyrin, usually an aggressive player, started far too passively. The first set stayed on serve until 3–2. Opelka needed two break points but finally broke for 4–2, in a game where Popyrin could do little on return. Opelka then took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and both players held all the way to the tiebreak. Opelka had to save a set point when he served at 4–5. In the tiebreak he was the better player at the end and won it 8–6.\n\nThat attacking plan also showed on his serve. Opelka landed 78% of his first serves, against his 65% average on hard and won 88% of his first-serve points.\n\nOverall, a near-faultless match from Opelka, who stayed calm on the one set point he faced. He now gets Paul in the round of 16, who beat him in their only meeting, in Dallas in 2025.",
+   "rating": [
+    "Opelka: W: 35 / UE: 15 | DR: 1.22",
+    "Popyrin: W: 19 / UE: 7 | DR: 0.82"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "67c2a03ce87f40fa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11442,
+     "output": 1586,
+     "calls": 1
+    },
+    "body": "Opelka beat the local player Popyrin 6–3, 7–6 in the round of 32 to reach the round of 16 in Adelaide.\n\nFrom the first point, Opelka had a clear plan to take the game to Popyrin. He went hard after his serve and his forehand, even hitting his second serve big. Popyrin, usually an aggressive player, started far too passively. The first set stayed on serve until 3–2. Opelka needed two break points but finally broke for 4–2, in a game where Popyrin could do little on return. Opelka then took the set 6–3 to lead by a set.\n\nThe second set was dominated by the serve and both players held all the way to the tiebreak. Opelka had to save a set point when he served at 4–5. In the tiebreak he was the better player at the end and won it 8–6.\n\nThat attacking plan also showed on his serve. Opelka landed 78% of his first serves, against his 65% average on hard and won 88% of his first-serve points.\n\nOverall, a near-faultless match from Opelka, who stayed calm on the one set point he faced. He now gets Paul in the round of 16, who beat him in their only meeting, in Dallas in 2025."
+   },
+   "fields": {
+    "score": "6-3, 7-6",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p1"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 22
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 78,
+      "baseline": 65,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 185
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 88,
+      "won": 44,
+      "total": 50
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "ret1Won",
+      "value": 10,
+      "won": 4,
+      "total": 39,
+      "baseline": 20,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 185
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "winnersErrors",
+      "winners": 35,
+      "unforcedErrors": 15
+     }
+    ],
+    "winner": {
+     "aces": 22,
+     "winners": 35,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 10,
+     "winners": 19,
+     "unforcedErrors": 7,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 2,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095618.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "37f5cfa62d8ff913",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095619",
+   "type": "report",
+   "playerId": "2833",
+   "opponentId": "9225",
+   "player": "M. Fucsovics",
+   "opponent": "E. Quinn",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095619",
+   "timestamp": "2026-01-13T07:05:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Fucsovics beat Quinn in straight sets in the round of 32 in Adelaide, saving almost every break point he faced.\n\nFucsovics made the first move. He broke for 2–1 in the first set, kept that lead and took it 6–4 to lead by a set. The second set began the same way, with another break for 2–1 but Quinn needed two break points and broke straight back. Fucsovics answered at once to lead 3–2. Near the end he got nervy. He fell behind 0–40 on his serve, saved all three break points and held for 5–3. That was the moment of the match and he took the second set 6–4.\n\nThat hold sums up his day. His serve under pressure was the base of it all: he saved 6 of his 7 break points and converted 3 of 4. Around it, Fucsovics defended superbly and made Quinn work very hard for his points. He also used his experience to play smart tennis, serving into the body to jam Quinn.\n\nFucsovics is through to the round of 16, after a win where the gap showed on the big points against a Quinn who was quite error-prone, with 33 unforced errors. Up next: Shevchenko, who beat him in their only meeting, in Kitzbuhel in 2025.\n\nFucsovics: W: 18 / UE: 21 | DR: 1.17\n\nQuinn: W: 18 / UE: 33 | DR: 0.85",
+   "ms": {
+    "a": "M. Fucsovics",
+    "b": "E. Quinn",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.17,
+      0.85,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      62,
+      53,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      71,
+      72,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      54,
+      43,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.86,
+      0.55,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.14,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.16,
+      0.25,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Fucsovics beat Quinn in straight sets in the round of 32 in Adelaide, saving almost every break point he faced.\n\nFucsovics made the first move. He broke for 2–1 in the first set, kept that lead and took it 6–4 to lead by a set. The second set began the same way, with another break for 2–1 but Quinn needed two break points and broke straight back. Fucsovics answered at once to lead 3–2. Near the end he got nervy. He fell behind 0–40 on his serve, saved all three break points and held for 5–3. That was the moment of the match and he took the second set 6–4.\n\nThat hold sums up his day. His serve under pressure was the base of it all: he saved 6 of his 7 break points and converted 3 of 4. Around it, Fucsovics defended superbly and made Quinn work very hard for his points. He also used his experience to play smart tennis, serving into the body to jam Quinn.\n\nFucsovics is through to the round of 16, after a win where the gap showed on the big points against a Quinn who was quite error-prone, with 33 unforced errors. Up next: Shevchenko, who beat him in their only meeting, in Kitzbuhel in 2025.",
+   "rating": [
+    "Fucsovics: W: 18 / UE: 21 | DR: 1.17",
+    "Quinn: W: 18 / UE: 33 | DR: 0.85"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "167f04e59d452020",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23537,
+     "output": 4316,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"4-3\" is not on the sheet"
+    ],
+    "body": "Fucsovics beat Quinn in straight sets in the round of 32 in Adelaide, saving almost every break point he faced.\n\nFucsovics made the first move. He broke for 2–1 in the first set, kept that lead and took it 6–4 to lead by a set. The second set began the same way, with another break for 2–1 but Quinn needed two break points and broke straight back. Fucsovics answered at once to lead 3–2. Near the end he got nervy. He fell behind 0–40 on his serve, saved all three break points and held for 5–3. That was the moment of the match and he took the second set 6–4.\n\nThat hold sums up his day. His serve under pressure was the base of it all: he saved 6 of his 7 break points and converted 3 of 4. Around it, Fucsovics defended superbly and made Quinn work very hard for his points. He also used his experience to play smart tennis, serving into the body to jam Quinn.\n\nFucsovics is through to the round of 16, after a win where the gap showed on the big points against a Quinn who was quite error-prone, with 33 unforced errors. Up next: Shevchenko, who beat him in their only meeting, in Kitzbuhel in 2025."
+   },
+   "fields": {
+    "score": "6-4, 6-4",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "firstIn",
+      "value": 53,
+      "baseline": 64,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 33
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 18,
+      "unforcedErrors": 33
+     }
+    ],
+    "winner": {
+     "aces": 5,
+     "winners": 18,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 5,
+     "winners": 18,
+     "unforcedErrors": 33,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095619.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e8e4cae9dab88198",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095620",
+   "type": "report",
+   "playerId": "3317",
+   "opponentId": "1183",
+   "player": "R. Hijikata",
+   "opponent": "T. Schoolkate",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12095620",
+   "timestamp": "2026-01-13T02:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Hijikata is into the round of 16 after beating fellow local player Schoolkate 6–4, 6–4 in Adelaide.\n\nThe first set was full of breaks. Hijikata broke first for 2–1 and Schoolkate needed two break points to get back level at 3–3. Hijikata needed three of his own but broke straight back for 4–3, then took the set 6–4 to lead by a set.\n\nThe second set stayed on serve until 2–2, when Hijikata broke for 3–2. He also held with an ideal service game while ahead. When he served for the match, he fell behind 15–40, saved both break points and held for 6–4.\n\nThat last game showed how clutch Hijikata was all day: he saved 3 of his 4 break points and converted 3 of 6. He was also the more consistent player in the first set. He changed direction quickly to move the ball away from Schoolkate's forehand and open up that side.\n\nIn the end, this was a clearer win than two 6–4 sets suggest, with a dominance ratio of 1.56. Hijikata kept a high level throughout, while Schoolkate never found his best tennis. Davidovich Fokina waits in the round of 16, a player Hijikata beat in their only meeting, at the US Open in 2024.\n\nHijikata: W: 18 / UE: 13 | DR: 1.56\n\nSchoolkate: W: 23 / UE: 29 | DR: 0.64",
+   "ms": {
+    "a": "R. Hijikata",
+    "b": "T. Schoolkate",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.56,
+      0.64,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      63,
+      51,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      79,
+      73,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      68,
+      48,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.38,
+      0.79,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.16,
+      0.21,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.26,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Hijikata is into the round of 16 after beating fellow local player Schoolkate 6–4, 6–4 in Adelaide.\n\nThe first set was full of breaks. Hijikata broke first for 2–1 and Schoolkate needed two break points to get back level at 3–3. Hijikata needed three of his own but broke straight back for 4–3, then took the set 6–4 to lead by a set.\n\nThe second set stayed on serve until 2–2, when Hijikata broke for 3–2. He also held with an ideal service game while ahead. When he served for the match, he fell behind 15–40, saved both break points and held for 6–4.\n\nThat last game showed how clutch Hijikata was all day: he saved 3 of his 4 break points and converted 3 of 6. He was also the more consistent player in the first set. He changed direction quickly to move the ball away from Schoolkate's forehand and open up that side.\n\nIn the end, this was a clearer win than two 6–4 sets suggest, with a dominance ratio of 1.56. Hijikata kept a high level throughout, while Schoolkate never found his best tennis. Davidovich Fokina waits in the round of 16, a player Hijikata beat in their only meeting, at the US Open in 2024.",
+   "rating": [
+    "Hijikata: W: 18 / UE: 13 | DR: 1.56",
+    "Schoolkate: W: 23 / UE: 29 | DR: 0.64"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "887cd691b88c7140",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23877,
+     "output": 3388,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"5-4\" is not on the sheet"
+    ],
+    "body": "Hijikata is into the round of 16 after beating fellow local player Schoolkate 6–4, 6–4 in Adelaide.\n\nThe first set was full of breaks. Hijikata broke first for 2–1 and Schoolkate needed two break points to get back level at 3–3. Hijikata needed three of his own but broke straight back for 4–3, then took the set 6–4 to lead by a set.\n\nThe second set stayed on serve until 2–2, when Hijikata broke for 3–2. He also held with an ideal service game while ahead. When he served for the match, he fell behind 15–40, saved both break points and held for 6–4.\n\nThat last game showed how clutch Hijikata was all day: he saved 3 of his 4 break points and converted 3 of 6. He was also the more consistent player in the first set. He changed direction quickly to move the ball away from Schoolkate's forehand and open up that side.\n\nIn the end, this was a clearer win than two 6–4 sets suggest, with a dominance ratio of 1.56. Hijikata kept a high level throughout, while Schoolkate never found his best tennis. Davidovich Fokina waits in the round of 16, a player Hijikata beat in their only meeting, at the US Open in 2024."
+   },
+   "fields": {
+    "score": "6-4, 6-4",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "brokenFrom400": {
+      "p1": 1
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 79,
+      "won": 26,
+      "total": 33,
+      "baseline": 70,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 30
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 68,
+      "won": 13,
+      "total": 19,
+      "baseline": 52,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 30
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "doubleFaults",
+      "value": 5
+     }
+    ],
+    "winner": {
+     "aces": 4,
+     "winners": 18,
+     "unforcedErrors": 13,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 8,
+     "winners": 23,
+     "unforcedErrors": 29,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095620.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "2eb3375bfb8bc217",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12095979",
+   "type": "report",
+   "playerId": "1894",
+   "opponentId": "422",
+   "player": "T. Paul",
+   "opponent": "R. Opelka",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12095979",
+   "timestamp": "2026-01-14T03:25:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Paul beat Opelka 6–4, 6–4 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–2. Paul returned well and needed two break points to break for 3–2, then closed out the set with an ace on set point to lead by a set. In the second set, both players held until 3–3. Paul needed three break points this time and finally broke for 4–3 when Opelka missed a shot. That was the moment of the match. The challenge did not feel new to Paul: \"I played someone with a pretty similar gamestyle last week, so that might’ve helped me.\" He held from there to take the second set 6–4.\n\nThose breaks came from more than the return. Paul moved quickly and came forward, which put more pressure on Opelka's serve. Opelka also gave a lot away and was quite error-prone, with 33 unforced errors.\n\nPaul is through to the quarter-finals, after a win more one-sided than two 6–4 sets suggest. He did not face a single break point and won 70% of his second-serve points, against his usual 55%. Across the match he handled the tall big server Opelka very well. He plays Vukic in the QF.\n\nPaul: W: 12 / UE: 11 | DR: 1.47\n\nOpelka: W: 29 / UE: 33 | DR: 0.68",
+   "ms": {
+    "a": "T. Paul",
+    "b": "R. Opelka",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.47,
+      0.68,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      57,
+      65,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      84,
+      78,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      70,
+      47,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.09,
+      0.88,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.11,
+      0.27,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.1,
+      0.3,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Paul beat Opelka 6–4, 6–4 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–2. Paul returned well and needed two break points to break for 3–2, then closed out the set with an ace on set point to lead by a set. In the second set, both players held until 3–3. Paul needed three break points this time and finally broke for 4–3 when Opelka missed a shot. That was the moment of the match. The challenge did not feel new to Paul: \"I played someone with a pretty similar gamestyle last week, so that might’ve helped me.\" He held from there to take the second set 6–4.\n\nThose breaks came from more than the return. Paul moved quickly and came forward, which put more pressure on Opelka's serve. Opelka also gave a lot away and was quite error-prone, with 33 unforced errors.\n\nPaul is through to the quarter-finals, after a win more one-sided than two 6–4 sets suggest. He did not face a single break point and won 70% of his second-serve points, against his usual 55%. Across the match he handled the tall big server Opelka very well. He plays Vukic in the QF.",
+   "rating": [
+    "Paul: W: 12 / UE: 11 | DR: 1.47",
+    "Opelka: W: 29 / UE: 33 | DR: 0.68"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "6a4c838207666d0a",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11267,
+     "output": 2099,
+     "calls": 1
+    },
+    "body": "Paul beat Opelka 6–4, 6–4 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–2. Paul returned well and needed two break points to break for 3–2, then closed out the set with an ace on set point to lead by a set. In the second set, both players held until 3–3. Paul needed three break points this time and finally broke for 4–3 when Opelka missed a shot. That was the moment of the match. The challenge did not feel new to Paul: \"I played someone with a pretty similar gamestyle last week, so that might’ve helped me.\" He held from there to take the second set 6–4.\n\nThose breaks came from more than the return. Paul moved quickly and came forward, which put more pressure on Opelka's serve. Opelka also gave a lot away and was quite error-prone, with 33 unforced errors.\n\nPaul is through to the quarter-finals, after a win more one-sided than two 6–4 sets suggest. He did not face a single break point and won 70% of his second-serve points, against his usual 55%. Across the match he handled the tall big server Opelka very well. He plays Vukic in the QF."
+   },
+   "fields": {
+    "score": "6-4, 6-4",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 0,
+     "n": 2
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 84,
+      "won": 26,
+      "total": 31,
+      "baseline": 76,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 70,
+      "won": 16,
+      "total": 23,
+      "baseline": 55,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "ret1Won",
+      "value": 22,
+      "won": 8,
+      "total": 36,
+      "baseline": 30,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 0,
+      "faced": 0
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 29,
+      "unforcedErrors": 33
+     }
+    ],
+    "winner": {
+     "aces": 6,
+     "winners": 12,
+     "unforcedErrors": 11,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 0,
+     "breakPointsSource": "point-by-point"
+    },
+    "loser": {
+     "aces": 15,
+     "winners": 29,
+     "unforcedErrors": 33,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12095979.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "f515dc1a337b601d",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096007",
+   "type": "report",
+   "playerId": "1925",
+   "opponentId": "12951",
+   "player": "Q. Halys",
+   "opponent": "J. Fearnley",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12096007",
+   "timestamp": "2026-01-13T02:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Halys beat Fearnley in straight sets in the round of 32 in Adelaide.\n\nThe start was not easy for Halys. Fearnley broke him in the opening game for 1–0 but Halys broke straight back for 1–1. He broke again for 3–1. Fearnley needed 4 break points to get that break back and Halys answered at once, breaking for 4–2 before taking the first set 6–3 to lead by a set.\n\nThe second set was much tighter. It stayed on serve until 3–3, when Halys needed 6 break points but finally broke for 4–3. He stayed calm from there and took the set 6–4.\n\nThat calm also showed on his serve: Halys hit 11 aces and won 74% of his first-serve points. Fearnley made 7 double faults and really struggled behind his second serve, winning 29% of those points.\n\nAll in all, Halys reacted well every time the match turned against him: both times Fearnley broke him, he broke back in the very next game. Machac is next, a player he beat in their only meeting, at the French Open in 2025.\n\nHalys: W: 16 / UE: 16 | DR: 1.32\n\nFearnley: W: 21 / UE: 29 | DR: 0.76",
+   "ms": {
+    "a": "Q. Halys",
+    "b": "J. Fearnley",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.32,
+      0.76,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      60,
+      64,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      74,
+      71,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      57,
+      29,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1,
+      0.72,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.14,
+      0.18,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.14,
+      0.25,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Halys beat Fearnley in straight sets in the round of 32 in Adelaide.\n\nThe start was not easy for Halys. Fearnley broke him in the opening game for 1–0 but Halys broke straight back for 1–1. He broke again for 3–1. Fearnley needed 4 break points to get that break back and Halys answered at once, breaking for 4–2 before taking the first set 6–3 to lead by a set.\n\nThe second set was much tighter. It stayed on serve until 3–3, when Halys needed 6 break points but finally broke for 4–3. He stayed calm from there and took the set 6–4.\n\nThat calm also showed on his serve: Halys hit 11 aces and won 74% of his first-serve points. Fearnley made 7 double faults and really struggled behind his second serve, winning 29% of those points.\n\nAll in all, Halys reacted well every time the match turned against him: both times Fearnley broke him, he broke back in the very next game. Machac is next, a player he beat in their only meeting, at the French Open in 2025.",
+   "rating": [
+    "Halys: W: 16 / UE: 16 | DR: 1.32",
+    "Fearnley: W: 21 / UE: 29 | DR: 0.76"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "3bcc71d86091809a",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11004,
+     "output": 2053,
+     "calls": 1
+    },
+    "body": "Halys beat Fearnley in straight sets in the round of 32 in Adelaide.\n\nThe start was not easy for Halys. Fearnley broke him in the opening game for 1–0 but Halys broke straight back for 1–1. He broke again for 3–1. Fearnley needed 4 break points to get that break back and Halys answered at once, breaking for 4–2 before taking the first set 6–3 to lead by a set.\n\nThe second set was much tighter. It stayed on serve until 3–3, when Halys needed 6 break points but finally broke for 4–3. He stayed calm from there and took the set 6–4.\n\nThat calm also showed on his serve: Halys hit 11 aces and won 74% of his first-serve points. Fearnley made 7 double faults and really struggled behind his second serve, winning 29% of those points.\n\nAll in all, Halys reacted well every time the match turned against him: both times Fearnley broke him, he broke back in the very next game. Machac is next, a player he beat in their only meeting, at the French Open in 2025."
+   },
+   "fields": {
+    "score": "6-3, 6-4",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 11
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 74,
+      "won": 25,
+      "total": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 34,
+      "won": 13,
+      "total": 38,
+      "baseline": 26,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 32
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 71,
+      "won": 15,
+      "total": 21,
+      "baseline": 47,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 32
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "doubleFaults",
+      "value": 7
+     }
+    ],
+    "winner": {
+     "aces": 11,
+     "winners": 16,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 21,
+     "unforcedErrors": 29,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 9,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096007.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "1af3c205a67e5b04",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096008",
+   "type": "report",
+   "playerId": "360",
+   "opponentId": "1906",
+   "player": "A. Vukic",
+   "opponent": "S. Tsitsipas",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12096008",
+   "timestamp": "2026-01-13T08:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Vukic beat Tsitsipas 7–6, 7–6 in the round of 32 to reach the round of 16 in Adelaide, two tiebreaks for the local player.\n\nThe first set was not easy for Vukic. He was often on the back foot but very good whenever he came to the net. Neither player was broken and Vukic saved a break point to hold for 6–5. He stayed calm in the tiebreak and took it 7–3 to lead by a set.\n\nThe second set again belonged to the servers. Tsitsipas came back from 15–40 to hold for 4–3 and Vukic answered from 15–40 to hold for 4–4. He won 70% of his second-serve points, far above his 51% career average on hard. Vukic dealt calmly with the heat and edged the second tiebreak 7–5. On the night that sent him through, he said: \"This centre court is very special, and it’s pretty packed. I appreciate the support, everyone helping me out tonight. It was an awesome win for me.\"\n\nVukic is through to the round of 16 after an awesome win, in his own words. It was much closer than two straight sets suggest, as his dominance ratio of 0.82 shows and he took it by thinking clearly and playing bravely on the big points. Next is Vavassori in the round of 16.\n\nVukic: W: 25 / UE: 29 | DR: 0.82\n\nTsitsipas: W: 32 / UE: 28 | DR: 1.23",
+   "ms": {
+    "a": "A. Vukic",
+    "b": "S. Tsitsipas",
+    "sets": [
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      0.82,
+      1.23,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      61,
+      65,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      67,
+      88,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      70,
+      48,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.86,
+      1.14,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.15,
+      0.19,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.17,
+      0.16,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Vukic beat Tsitsipas 7–6, 7–6 in the round of 32 to reach the round of 16 in Adelaide, two tiebreaks for the local player.\n\nThe first set was not easy for Vukic. He was often on the back foot but very good whenever he came to the net. Neither player was broken and Vukic saved a break point to hold for 6–5. He stayed calm in the tiebreak and took it 7–3 to lead by a set.\n\nThe second set again belonged to the servers. Tsitsipas came back from 15–40 to hold for 4–3 and Vukic answered from 15–40 to hold for 4–4. He won 70% of his second-serve points, far above his 51% career average on hard. Vukic dealt calmly with the heat and edged the second tiebreak 7–5. On the night that sent him through, he said: \"This centre court is very special, and it’s pretty packed. I appreciate the support, everyone helping me out tonight. It was an awesome win for me.\"\n\nVukic is through to the round of 16 after an awesome win, in his own words. It was much closer than two straight sets suggest, as his dominance ratio of 0.82 shows and he took it by thinking clearly and playing bravely on the big points. Next is Vavassori in the round of 16.",
+   "rating": [
+    "Vukic: W: 25 / UE: 29 | DR: 0.82",
+    "Tsitsipas: W: 32 / UE: 28 | DR: 1.23"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "b3b3a47fb2dec700",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23581,
+     "output": 4498,
+     "calls": 2
+    },
+    "retryWhy": [
+     "the close dominance ratio (0.82) is not told"
+    ],
+    "body": "Vukic beat Tsitsipas 7–6, 7–6 in the round of 32 to reach the round of 16 in Adelaide, two tiebreaks for the local player.\n\nThe first set was not easy for Vukic. He was often on the back foot but very good whenever he came to the net. Neither player was broken and Vukic saved a break point to hold for 6–5. He stayed calm in the tiebreak and took it 7–3 to lead by a set.\n\nThe second set again belonged to the servers. Tsitsipas came back from 15–40 to hold for 4–3 and Vukic answered from 15–40 to hold for 4–4. He won 70% of his second-serve points, far above his 51% career average on hard. Vukic dealt calmly with the heat and edged the second tiebreak 7–5. On the night that sent him through, he said: \"This centre court is very special, and it’s pretty packed. I appreciate the support, everyone helping me out tonight. It was an awesome win for me.\"\n\nVukic is through to the round of 16 after an awesome win, in his own words. It was much closer than two straight sets suggest, as his dominance ratio of 0.82 shows and he took it by thinking clearly and playing bravely on the big points. Next is Vavassori in the round of 16."
+   },
+   "fields": {
+    "score": "7-6, 7-6",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 1,
+       "winner": "p2"
+      },
+      {
+       "set": 2,
+       "winner": "p2"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 67,
+      "won": 38,
+      "total": 57
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 70,
+      "won": 26,
+      "total": 37,
+      "baseline": 51,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 109
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "ret1Won",
+      "value": 12,
+      "won": 6,
+      "total": 50,
+      "baseline": 25,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 109
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 4,
+      "faced": 4
+     }
+    ],
+    "winner": {
+     "aces": 6,
+     "winners": 25,
+     "unforcedErrors": 29,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 13,
+     "winners": 32,
+     "unforcedErrors": 28,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096008.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "5d8b5152087ebc6e",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096009",
+   "type": "report",
+   "playerId": "418",
+   "opponentId": "9909",
+   "player": "A. Vavassori",
+   "opponent": "G. Diallo",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12096009",
+   "timestamp": "2026-01-13T05:20:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Vavassori beat Diallo in straight sets in the round of 32 in Adelaide.\n\nVavassori looked comfortable in the baseline rallies from the start and took the first set 6–3 to lead by a set. The second set was closer. It stayed on serve until 3–3, when Vavassori broke for 4–3. Diallo, whose forehand was his main weapon, broke straight back for 4–4. From there both players held serve all the way to the tiebreak, where Vavassori was the better player and took it 7–4. Vavassori afterwards: \"Today was a great match. It's confidence for me because Gabriel is an unbelievable player.\"\n\nThat win was built on steady tennis. His first serve was the base of it all: Vavassori won 86% of his first-serve points. He also found his balance and moved well around the court, while Diallo had to be patient in the rallies and was quite error-prone, with 32 unforced errors.\n\nVavassori made very few errors through the early stretch of the match, something to watch in his next match.\n\nVavassori is through to the next round, after a win he said gives him confidence. For a player who has mostly played doubles in recent years, it showed he can still compete with top singles players. Vukic waits in the round of 16.\n\nVavassori: W: 16 / UE: 16 | DR: 1.16\n\nDiallo: W: 25 / UE: 32 | DR: 0.86",
+   "ms": {
+    "a": "A. Vavassori",
+    "b": "G. Diallo",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.16,
+      0.86,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      60,
+      64,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      86,
+      76,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      46,
+      46,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1,
+      0.78,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.12,
+      0.18,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.24,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Vavassori beat Diallo in straight sets in the round of 32 in Adelaide.\n\nVavassori looked comfortable in the baseline rallies from the start and took the first set 6–3 to lead by a set. The second set was closer. It stayed on serve until 3–3, when Vavassori broke for 4–3. Diallo, whose forehand was his main weapon, broke straight back for 4–4. From there both players held serve all the way to the tiebreak, where Vavassori was the better player and took it 7–4. Vavassori afterwards: \"Today was a great match. It's confidence for me because Gabriel is an unbelievable player.\"\n\nThat win was built on steady tennis. His first serve was the base of it all: Vavassori won 86% of his first-serve points. He also found his balance and moved well around the court, while Diallo had to be patient in the rallies and was quite error-prone, with 32 unforced errors.\n\nVavassori made very few errors through the early stretch of the match, something to watch in his next match.\n\nVavassori is through to the next round, after a win he said gives him confidence. For a player who has mostly played doubles in recent years, it showed he can still compete with top singles players. Vukic waits in the round of 16.",
+   "rating": [
+    "Vavassori: W: 16 / UE: 16 | DR: 1.16",
+    "Diallo: W: 25 / UE: 32 | DR: 0.86"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "c2fd89f6bf79f317",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23131,
+     "output": 6284,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"6-6\" is not on the sheet"
+    ],
+    "body": "Vavassori beat Diallo in straight sets in the round of 32 in Adelaide.\n\nVavassori looked comfortable in the baseline rallies from the start and took the first set 6–3 to lead by a set. The second set was closer. It stayed on serve until 3–3, when Vavassori broke for 4–3. Diallo, whose forehand was his main weapon, broke straight back for 4–4. From there both players held serve all the way to the tiebreak, where Vavassori was the better player and took it 7–4. Vavassori afterwards: \"Today was a great match. It's confidence for me because Gabriel is an unbelievable player.\"\n\nThat win was built on steady tennis. His first serve was the base of it all: Vavassori won 86% of his first-serve points. He also found his balance and moved well around the court, while Diallo had to be patient in the rallies and was quite error-prone, with 32 unforced errors.\n\nVavassori made very few errors through the early stretch of the match, something to watch in his next match.\n\nVavassori is through to the next round, after a win he said gives him confidence. For a player who has mostly played doubles in recent years, it showed he can still compete with top singles players. Vukic waits in the round of 16."
+   },
+   "fields": {
+    "score": "6-3, 7-6",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p1"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 25,
+      "unforcedErrors": 32
+     }
+    ],
+    "winner": {
+     "aces": 5,
+     "winners": 16,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 5,
+     "winners": 25,
+     "unforcedErrors": 32,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096009.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "1f8412d31face29a",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096028",
+   "type": "report",
+   "playerId": "2083",
+   "opponentId": "1104",
+   "player": "J. Munar",
+   "opponent": "F. Cerundolo",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096028",
+   "timestamp": "2026-01-14T00:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Munar beat Cerundolo in three sets in the round of 16 in Adelaide, coming from a set down to reach the quarter-finals.\n\nThe score was 3–6, 7–5, 6–4 and for a long time it looked like Cerundolo's match. He broke for 1–0 in a first set where both players were sliding on the hard court as if it were clay. Serving behind at 4–2, Munar saved a break point to stay in touch. Cerundolo came back from 15–40 to hold for 5–3, then broke a second time to take the set 6–3 and lead by a set.\n\nThe second set stayed on serve until 3–3. Munar broke for 4–3 and Cerundolo broke straight back for 4–4. Munar kept chasing balls even when the point looked lost and often turned the rally around. He needed five break points but finally broke for 6–5 and he served it out 7–5 for one set all. That was the moment of the match. In the deciding set Munar covered every inch of the court and took it 6–4. It was the second match in a row here where he turned things around after a slow start.\n\nBehind all that running, his serve gave him a base. Cerundolo could rarely get on top of it: Munar hit 14 aces and won 74% of his first-serve points.\n\nThe comeback came against a Cerundolo who hit forehand winner after forehand winner over a long stretch and outplayed Munar for about a set and a half.\n\nIn the end, Munar's refusal to give up decided a match that was close on points, as his dominance ratio of 1.09 shows. Cerundolo dominated the first set but was quite error-prone, with 44 unforced errors. Munar stayed relentless in body and mind until the match was his. Up next: Machac.\n\nMunar: W: 23 / UE: 22 | DR: 1.09\n\nCerundolo: W: 32 / UE: 44 | DR: 0.92",
+   "ms": {
+    "a": "J. Munar",
+    "b": "F. Cerundolo",
+    "sets": [
+     [
+      3,
+      6
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.09,
+      0.92,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      69,
+      60,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      74,
+      70,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      54,
+      58,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.05,
+      0.73,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.12,
+      0.17,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.23,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Munar beat Cerundolo in three sets in the round of 16 in Adelaide, coming from a set down to reach the quarter-finals.\n\nThe score was 3–6, 7–5, 6–4 and for a long time it looked like Cerundolo's match. He broke for 1–0 in a first set where both players were sliding on the hard court as if it were clay. Serving behind at 4–2, Munar saved a break point to stay in touch. Cerundolo came back from 15–40 to hold for 5–3, then broke a second time to take the set 6–3 and lead by a set.\n\nThe second set stayed on serve until 3–3. Munar broke for 4–3 and Cerundolo broke straight back for 4–4. Munar kept chasing balls even when the point looked lost and often turned the rally around. He needed five break points but finally broke for 6–5 and he served it out 7–5 for one set all. That was the moment of the match. In the deciding set Munar covered every inch of the court and took it 6–4. It was the second match in a row here where he turned things around after a slow start.\n\nBehind all that running, his serve gave him a base. Cerundolo could rarely get on top of it: Munar hit 14 aces and won 74% of his first-serve points.\n\nThe comeback came against a Cerundolo who hit forehand winner after forehand winner over a long stretch and outplayed Munar for about a set and a half.\n\nIn the end, Munar's refusal to give up decided a match that was close on points, as his dominance ratio of 1.09 shows. Cerundolo dominated the first set but was quite error-prone, with 44 unforced errors. Munar stayed relentless in body and mind until the match was his. Up next: Machac.",
+   "rating": [
+    "Munar: W: 23 / UE: 22 | DR: 1.09",
+    "Cerundolo: W: 32 / UE: 44 | DR: 0.92"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "9158a6290d44b845",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 24274,
+     "output": 4304,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"5-5\" is not on the sheet",
+     "the close dominance ratio (1.09) is not told"
+    ],
+    "body": "Munar beat Cerundolo in three sets in the round of 16 in Adelaide, coming from a set down to reach the quarter-finals.\n\nThe score was 3–6, 7–5, 6–4 and for a long time it looked like Cerundolo's match. He broke for 1–0 in a first set where both players were sliding on the hard court as if it were clay. Serving behind at 4–2, Munar saved a break point to stay in touch. Cerundolo came back from 15–40 to hold for 5–3, then broke a second time to take the set 6–3 and lead by a set.\n\nThe second set stayed on serve until 3–3. Munar broke for 4–3 and Cerundolo broke straight back for 4–4. Munar kept chasing balls even when the point looked lost and often turned the rally around. He needed five break points but finally broke for 6–5 and he served it out 7–5 for one set all. That was the moment of the match. In the deciding set Munar covered every inch of the court and took it 6–4. It was the second match in a row here where he turned things around after a slow start.\n\nBehind all that running, his serve gave him a base. Cerundolo could rarely get on top of it: Munar hit 14 aces and won 74% of his first-serve points.\n\nThe comeback came against a Cerundolo who hit forehand winner after forehand winner over a long stretch and outplayed Munar for about a set and a half.\n\nIn the end, Munar's refusal to give up decided a match that was close on points, as his dominance ratio of 1.09 shows. Cerundolo dominated the first set but was quite error-prone, with 44 unforced errors. Munar stayed relentless in body and mind until the match was his. Up next: Machac."
+   },
+   "fields": {
+    "score": "3-6, 7-5, 6-4",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 3,
+     "b": 3,
+     "n": 6
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 14
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 74,
+      "won": 45,
+      "total": 61
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 32,
+      "unforcedErrors": 44
+     }
+    ],
+    "winner": {
+     "aces": 14,
+     "winners": 23,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 32,
+     "unforcedErrors": 44,
+     "breakPointsSaved": 9,
+     "breakPointsFaced": 12,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096028.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "5a48074e6f873562",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096030",
+   "type": "report",
+   "playerId": "1105",
+   "opponentId": "427",
+   "player": "U. Humbert",
+   "opponent": "T. Griekspoor",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096030",
+   "timestamp": "2026-01-14T02:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Humbert beat Griekspoor 6–4, 6–1 in the round of 16 to reach the quarter-finals in Adelaide.\n\nGriekspoor made the better start. He broke in the opening game and saved two break points to hold for 2–0. Serving behind at 2–0, Humbert saved two break points and held but Griekspoor saved one more and moved ahead 3–1. Humbert needed two break points but finally broke back for 4–4. From there the first set was his: he won 4 games in a row and broke again for 6–4 to lead by a set.\n\nIt was the same story in the second set. Humbert came back from 15–40 to hold for 1–0, then broke for 2–0. Another break for 5–1 and he served it out 6–1.\n\nThose saved break points kept him in the match. After the opening game, Griekspoor never broke him again. Humbert was quite clutch, saving 4 of his 5 break points and converting 4 of 8.\n\nA very good start to the week from Humbert, who was a break down at 3–1 and then took control, with a dominance ratio of 1.74. Shevchenko waits in the quarter-finals, a player he has beaten twice in two meetings.\n\nHumbert: W: 24 / UE: 15 | DR: 1.74\n\nGriekspoor: W: 14 / UE: 21 | DR: 0.58",
+   "ms": {
+    "a": "U. Humbert",
+    "b": "T. Griekspoor",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.74,
+      0.58,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      58,
+      75,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      80,
+      52,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      59,
+      43,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.6,
+      0.67,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.22,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.14,
+      0.19,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Humbert beat Griekspoor 6–4, 6–1 in the round of 16 to reach the quarter-finals in Adelaide.\n\nGriekspoor made the better start. He broke in the opening game and saved two break points to hold for 2–0. Serving behind at 2–0, Humbert saved two break points and held but Griekspoor saved one more and moved ahead 3–1. Humbert needed two break points but finally broke back for 4–4. From there the first set was his: he won 4 games in a row and broke again for 6–4 to lead by a set.\n\nIt was the same story in the second set. Humbert came back from 15–40 to hold for 1–0, then broke for 2–0. Another break for 5–1 and he served it out 6–1.\n\nThose saved break points kept him in the match. After the opening game, Griekspoor never broke him again. Humbert was quite clutch, saving 4 of his 5 break points and converting 4 of 8.\n\nA very good start to the week from Humbert, who was a break down at 3–1 and then took control, with a dominance ratio of 1.74. Shevchenko waits in the quarter-finals, a player he has beaten twice in two meetings.",
+   "rating": [
+    "Humbert: W: 24 / UE: 15 | DR: 1.74",
+    "Griekspoor: W: 14 / UE: 21 | DR: 0.58"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "1d64605d8a1e0984",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 22926,
+     "output": 3518,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"2-1\" is not on the sheet",
+     "score \"4-3\" is not on the sheet",
+     "number \"10\" is not on the sheet",
+     "number \"11\" is not on the sheet"
+    ],
+    "body": "Humbert beat Griekspoor 6–4, 6–1 in the round of 16 to reach the quarter-finals in Adelaide.\n\nGriekspoor made the better start. He broke in the opening game and saved two break points to hold for 2–0. Serving behind at 2–0, Humbert saved two break points and held but Griekspoor saved one more and moved ahead 3–1. Humbert needed two break points but finally broke back for 4–4. From there the first set was his: he won 4 games in a row and broke again for 6–4 to lead by a set.\n\nIt was the same story in the second set. Humbert came back from 15–40 to hold for 1–0, then broke for 2–0. Another break for 5–1 and he served it out 6–1.\n\nThose saved break points kept him in the match. After the opening game, Griekspoor never broke him again. Humbert was quite clutch, saving 4 of his 5 break points and converting 4 of 8.\n\nA very good start to the week from Humbert, who was a break down at 3–1 and then took control, with a dominance ratio of 1.74. Shevchenko waits in the quarter-finals, a player he has beaten twice in two meetings."
+   },
+   "fields": {
+    "score": "6-4, 6-1",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 1,
+     "n": 3
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p2",
+      "n": 7,
+      "set": 1,
+      "from": {
+       "me": 2,
+       "opp": 4
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 48,
+      "won": 20,
+      "total": 42,
+      "baseline": 27,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     }
+    ],
+    "winner": {
+     "aces": 3,
+     "winners": 24,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 14,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096030.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "a5bde428b65c2de0",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096078",
+   "type": "report",
+   "playerId": "566",
+   "opponentId": "1079",
+   "player": "A. Shevchenko",
+   "opponent": "D. Dzumhur",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 32",
+   "eventKey": "12096078",
+   "timestamp": "2026-01-13T04:20:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Shevchenko beat Dzumhur in three sets in the round of 32 in Adelaide, coming back from a set down.\n\nThe start belonged to Dzumhur. He needed three break points but finally broke in the opening game, then broke again for 3–0. Shevchenko worked his way back and broke for 4–4 but Dzumhur broke straight back for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was full of breaks. Shevchenko broke for 2–0 and Dzumhur broke straight back. Shevchenko broke again for 3–1, only to lose his serve once more in the very next game. He kept pressing and the break that mattered came at the end, for 6–4, to make it one set all.\n\nThe deciding set was much tighter on serve. Shevchenko saved two break points to hold for 1–0. Dzumhur came back from 0–40 to hold for 3–3. From there both players held until 6–5. Dzumhur then served to stay in the match and Shevchenko needed two break points but finally broke to win it 7–5. That was the moment of the match.\n\nDzumhur also gave a lot away, with 33 unforced errors but the winner was not clean either. Shevchenko was quite error-prone, with 47 unforced errors and 5 double faults, a count worth watching in the next round.\n\nOverall, a hard-earned win for Shevchenko, closer than the comeback suggests, with a dominance ratio of 1.12. It came down to the one break he found at 6–5 in the third set, after neither man had lost his serve since 3–3. He stayed calm when it mattered. Up next: Fucsovics, whom he beat in their only meeting, in Kitzbuhel in 2025.\n\nShevchenko: W: 38 / UE: 47 | DR: 1.12\n\nDzumhur: W: 26 / UE: 33 | DR: 0.89",
+   "ms": {
+    "a": "A. Shevchenko",
+    "b": "D. Dzumhur",
+    "sets": [
+     [
+      4,
+      6
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      5
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.12,
+      0.89,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      60,
+      61,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      67,
+      66,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      49,
+      39,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.81,
+      0.79,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.19,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.16,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Shevchenko beat Dzumhur in three sets in the round of 32 in Adelaide, coming back from a set down.\n\nThe start belonged to Dzumhur. He needed three break points but finally broke in the opening game, then broke again for 3–0. Shevchenko worked his way back and broke for 4–4 but Dzumhur broke straight back for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was full of breaks. Shevchenko broke for 2–0 and Dzumhur broke straight back. Shevchenko broke again for 3–1, only to lose his serve once more in the very next game. He kept pressing and the break that mattered came at the end, for 6–4, to make it one set all.\n\nThe deciding set was much tighter on serve. Shevchenko saved two break points to hold for 1–0. Dzumhur came back from 0–40 to hold for 3–3. From there both players held until 6–5. Dzumhur then served to stay in the match and Shevchenko needed two break points but finally broke to win it 7–5. That was the moment of the match.\n\nDzumhur also gave a lot away, with 33 unforced errors but the winner was not clean either. Shevchenko was quite error-prone, with 47 unforced errors and 5 double faults, a count worth watching in the next round.\n\nOverall, a hard-earned win for Shevchenko, closer than the comeback suggests, with a dominance ratio of 1.12. It came down to the one break he found at 6–5 in the third set, after neither man had lost his serve since 3–3. He stayed calm when it mattered. Up next: Fucsovics, whom he beat in their only meeting, in Kitzbuhel in 2025.",
+   "rating": [
+    "Shevchenko: W: 38 / UE: 47 | DR: 1.12",
+    "Dzumhur: W: 26 / UE: 33 | DR: 0.89"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "dd5b16533d45b736",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11576,
+     "output": 2555,
+     "calls": 1
+    },
+    "body": "Shevchenko beat Dzumhur in three sets in the round of 32 in Adelaide, coming back from a set down.\n\nThe start belonged to Dzumhur. He needed three break points but finally broke in the opening game, then broke again for 3–0. Shevchenko worked his way back and broke for 4–4 but Dzumhur broke straight back for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was full of breaks. Shevchenko broke for 2–0 and Dzumhur broke straight back. Shevchenko broke again for 3–1, only to lose his serve once more in the very next game. He kept pressing and the break that mattered came at the end, for 6–4, to make it one set all.\n\nThe deciding set was much tighter on serve. Shevchenko saved two break points to hold for 1–0. Dzumhur came back from 0–40 to hold for 3–3. From there both players held until 6–5. Dzumhur then served to stay in the match and Shevchenko needed two break points but finally broke to win it 7–5. That was the moment of the match.\n\nDzumhur also gave a lot away, with 33 unforced errors but the winner was not clean either. Shevchenko was quite error-prone, with 47 unforced errors and 5 double faults, a count worth watching in the next round.\n\nOverall, a hard-earned win for Shevchenko, closer than the comeback suggests, with a dominance ratio of 1.12. It came down to the one break he found at 6–5 in the third set, after neither man had lost his serve since 3–3. He stayed calm when it mattered. Up next: Fucsovics, whom he beat in their only meeting, in Kitzbuhel in 2025."
+   },
+   "fields": {
+    "score": "4-6, 6-4, 7-5",
+    "round": "round of 32",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "firstWon",
+      "value": 67,
+      "won": 41,
+      "total": 61
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "doubleFaults",
+      "value": 5
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "doubleFaults"
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 34,
+      "won": 21,
+      "total": 61,
+      "baseline": 26,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 90
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 62,
+      "won": 24,
+      "total": 39,
+      "baseline": 48,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 90
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "breakPoints",
+      "saved": 4,
+      "faced": 9
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 38,
+      "unforcedErrors": 47
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 26,
+      "unforcedErrors": 33
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 38,
+     "unforcedErrors": 47,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 9,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 26,
+     "unforcedErrors": 33,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 10,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096078.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "1f8c48b70c83737b",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096341",
+   "type": "report",
+   "playerId": "2842",
+   "opponentId": "3317",
+   "player": "A. Davidovich Fokina",
+   "opponent": "R. Hijikata",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096341",
+   "timestamp": "2026-01-14T08:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Davidovich Fokina is into the quarter-finals in Adelaide after beating the local player Hijikata 6–3, 6–2.\n\nFrom the start, the top seed returned superbly. He broke for 2–1 and again for 5–2, chasing down balls all over the court as Hijikata's errors piled up. A third break gave him the first set 6–3.\n\nIt was the same story in the second set, as he kept attacking. He needed two break points to lead 2–0. After Hijikata broke back, he broke straight back for 4–2. Down 0–40 on his serve, he saved all three (3/3) to hold for 5–2, then broke once more for 6–2.\n\nHis serving was the weak spot: 58% of first serves in, against his 69% average on hard and only 44% of his second-serve points won.\n\nThat is a routine win built on quick answers. Whenever Hijikata got back in, Davidovich Fokina hit back at once and he was quite dominant on points, with a dominance ratio of 1.48. Next is Vacherot in the QF, whom he beat in their only meeting, at the French Open in 2024.\n\nDavidovich Fokina: W: 20 / UE: 17 | DR: 1.48\n\nHijikata: W: 16 / UE: 20 | DR: 0.68",
+   "ms": {
+    "a": "A. Davidovich Fokina",
+    "b": "R. Hijikata",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.48,
+      0.68,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      58,
+      55,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      76,
+      56,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      44,
+      32,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.18,
+      0.8,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.19,
+      0.16,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.17,
+      0.19,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Davidovich Fokina is into the quarter-finals in Adelaide after beating the local player Hijikata 6–3, 6–2.\n\nFrom the start, the top seed returned superbly. He broke for 2–1 and again for 5–2, chasing down balls all over the court as Hijikata's errors piled up. A third break gave him the first set 6–3.\n\nIt was the same story in the second set, as he kept attacking. He needed two break points to lead 2–0. After Hijikata broke back, he broke straight back for 4–2. Down 0–40 on his serve, he saved all three (3/3) to hold for 5–2, then broke once more for 6–2.\n\nHis serving was the weak spot: 58% of first serves in, against his 69% average on hard and only 44% of his second-serve points won.\n\nThat is a routine win built on quick answers. Whenever Hijikata got back in, Davidovich Fokina hit back at once and he was quite dominant on points, with a dominance ratio of 1.48. Next is Vacherot in the QF, whom he beat in their only meeting, at the French Open in 2024.",
+   "rating": [
+    "Davidovich Fokina: W: 20 / UE: 17 | DR: 1.48",
+    "Hijikata: W: 16 / UE: 20 | DR: 0.68"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "7c893d602f030178",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11906,
+     "output": 2999,
+     "calls": 1
+    },
+    "body": "Davidovich Fokina is into the quarter-finals in Adelaide after beating the local player Hijikata 6–3, 6–2.\n\nFrom the start, the top seed returned superbly. He broke for 2–1 and again for 5–2, chasing down balls all over the court as Hijikata's errors piled up. A third break gave him the first set 6–3.\n\nIt was the same story in the second set, as he kept attacking. He needed two break points to lead 2–0. After Hijikata broke back, he broke straight back for 4–2. Down 0–40 on his serve, he saved all three (3/3) to hold for 5–2, then broke once more for 6–2.\n\nHis serving was the weak spot: 58% of first serves in, against his 69% average on hard and only 44% of his second-serve points won.\n\nThat is a routine win built on quick answers. Whenever Hijikata got back in, Davidovich Fokina hit back at once and he was quite dominant on points, with a dominance ratio of 1.48. Next is Vacherot in the QF, whom he beat in their only meeting, at the French Open in 2024."
+   },
+   "fields": {
+    "score": "6-3, 6-2",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "brokenForSet": {
+      "p1": 1
+     },
+     "brokenForSetAt": {
+      "p1": [
+       1
+      ]
+     },
+     "longestRun": {
+      "side": "p1",
+      "n": 4,
+      "set": 1,
+      "from": {
+       "me": 5,
+       "opp": 3
+      },
+      "afterBeingBroken": true,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "firstIn",
+      "value": 58,
+      "baseline": 69,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "firstWon",
+      "value": 76,
+      "won": 19,
+      "total": 25
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "secondWon",
+      "value": 44,
+      "won": 8,
+      "total": 18,
+      "baseline": 55,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "firstIn"
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 44,
+      "won": 15,
+      "total": 34,
+      "baseline": 27,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 68,
+      "won": 19,
+      "total": 28,
+      "baseline": 51,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     }
+    ],
+    "winner": {
+     "aces": 0,
+     "winners": 20,
+     "unforcedErrors": 17,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 16,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 10,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096341.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "9aa8c53f8c8fcfba",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096349",
+   "type": "report",
+   "playerId": "2981",
+   "opponentId": "1925",
+   "player": "T. Machac",
+   "opponent": "Q. Halys",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096349",
+   "timestamp": "2026-01-14T02:30:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Machac beat Halys in straight sets in the round of 16 in Adelaide and is through to the quarter-finals.\n\nThe first set turned on one break. Machac broke for 2–1 and held on to that lead. Halys saved two set points on his serve at 5–3 but Machac then served out the set 6–4 to lead by a set. The second set started the same way, with Machac breaking straight away for 1–0. Another break put him 4–1 up. He broke again for 5–2 before taking the set 6–2.\n\nMachac was at his best when it mattered most and was quite clutch on break points: he converted 4 of 6 and saved 1 of the 2 he faced. He was also particularly good at the net, where he won 8 of his 9 points.\n\nIn the end, the gap between the two players was clear on the big points. In both sets Machac broke early and Halys never caught up. Halys won only 67% of his first-serve points, against his 79% average on hard. Next is Munar in the QF.\n\nMachac: W: 32 / UE: 15 | DR: 1.25\n\nHalys: W: 15 / UE: 14 | DR: 0.80",
+   "ms": {
+    "a": "T. Machac",
+    "b": "Q. Halys",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.25,
+      0.8,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      68,
+      59,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      73,
+      67,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      47,
+      39,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      2.13,
+      1.07,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.28,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.13,
+      0.12,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Machac beat Halys in straight sets in the round of 16 in Adelaide and is through to the quarter-finals.\n\nThe first set turned on one break. Machac broke for 2–1 and held on to that lead. Halys saved two set points on his serve at 5–3 but Machac then served out the set 6–4 to lead by a set. The second set started the same way, with Machac breaking straight away for 1–0. Another break put him 4–1 up. He broke again for 5–2 before taking the set 6–2.\n\nMachac was at his best when it mattered most and was quite clutch on break points: he converted 4 of 6 and saved 1 of the 2 he faced. He was also particularly good at the net, where he won 8 of his 9 points.\n\nIn the end, the gap between the two players was clear on the big points. In both sets Machac broke early and Halys never caught up. Halys won only 67% of his first-serve points, against his 79% average on hard. Next is Munar in the QF.",
+   "rating": [
+    "Machac: W: 32 / UE: 15 | DR: 1.25",
+    "Halys: W: 15 / UE: 14 | DR: 0.80"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "613c38ac7c83a11f",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 10906,
+     "output": 1929,
+     "calls": 1
+    },
+    "body": "Machac beat Halys in straight sets in the round of 16 in Adelaide and is through to the quarter-finals.\n\nThe first set turned on one break. Machac broke for 2–1 and held on to that lead. Halys saved two set points on his serve at 5–3 but Machac then served out the set 6–4 to lead by a set. The second set started the same way, with Machac breaking straight away for 1–0. Another break put him 4–1 up. He broke again for 5–2 before taking the set 6–2.\n\nMachac was at his best when it mattered most and was quite clutch on break points: he converted 4 of 6 and saved 1 of the 2 he faced. He was also particularly good at the net, where he won 8 of his 9 points.\n\nIn the end, the gap between the two players was clear on the big points. In both sets Machac broke early and Halys never caught up. Halys won only 67% of his first-serve points, against his 79% average on hard. Next is Munar in the QF."
+   },
+   "fields": {
+    "score": "6-4, 6-2",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 61,
+      "won": 14,
+      "total": 23,
+      "baseline": 49,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "winnersErrors",
+      "winners": 32,
+      "unforcedErrors": 15
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "firstWon",
+      "value": 67,
+      "won": 22,
+      "total": 33,
+      "baseline": 79,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 32
+     }
+    ],
+    "winner": {
+     "aces": 6,
+     "winners": 32,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 2,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 4,
+     "winners": 15,
+     "unforcedErrors": 14,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096349.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "1f2456644a5113f8",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096385",
+   "type": "report",
+   "playerId": "566",
+   "opponentId": "2833",
+   "player": "A. Shevchenko",
+   "opponent": "M. Fucsovics",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096385",
+   "timestamp": "2026-01-14T04:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Shevchenko beat Fucsovics 6–3, 7–6 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–1. Shevchenko then needed 6 break points in one long game but he finally broke for 3–1. From there he served it out 6–3 to lead by a set.\n\nThe second set was dominated by the serve and had no break at all. The one real danger for Shevchenko came on his own serve: he came back from 0–40, saved all three break points and held for 3–3. Both players then held all the way to the tiebreak, where Shevchenko was the better player and took it 8–6.\n\nThat hold at 3–3 was no accident. His first serve was the base of it all. He landed 71% of his first serves and won 87% of his first-serve points, far above his usual 71%. Serving like that on Adelaide's medium-pace court, he was never broken.\n\nAll in all, a quite dominant win for Shevchenko, with a dominance ratio of 1.64 and his first serve decided it. Up next: Humbert, who has beaten him in both of their meetings, the last at Wimbledon in 2024.\n\nShevchenko: W: 25 / UE: 17 | DR: 1.64\n\nFucsovics: W: 23 / UE: 25 | DR: 0.61",
+   "ms": {
+    "a": "A. Shevchenko",
+    "b": "M. Fucsovics",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.64,
+      0.61,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      71,
+      62,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      87,
+      74,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      61,
+      54,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.47,
+      0.92,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.17,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.18,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Shevchenko beat Fucsovics 6–3, 7–6 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–1. Shevchenko then needed 6 break points in one long game but he finally broke for 3–1. From there he served it out 6–3 to lead by a set.\n\nThe second set was dominated by the serve and had no break at all. The one real danger for Shevchenko came on his own serve: he came back from 0–40, saved all three break points and held for 3–3. Both players then held all the way to the tiebreak, where Shevchenko was the better player and took it 8–6.\n\nThat hold at 3–3 was no accident. His first serve was the base of it all. He landed 71% of his first serves and won 87% of his first-serve points, far above his usual 71%. Serving like that on Adelaide's medium-pace court, he was never broken.\n\nAll in all, a quite dominant win for Shevchenko, with a dominance ratio of 1.64 and his first serve decided it. Up next: Humbert, who has beaten him in both of their meetings, the last at Wimbledon in 2024.",
+   "rating": [
+    "Shevchenko: W: 25 / UE: 17 | DR: 1.64",
+    "Fucsovics: W: 23 / UE: 25 | DR: 0.61"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "97e7e0aa805eb8e0",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23012,
+     "output": 3212,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"2-3\" is not on the sheet",
+     "score \"6-6\" is not on the sheet",
+     "\"never broken\" without the serving performance it belongs to"
+    ],
+    "body": "Shevchenko beat Fucsovics 6–3, 7–6 in the round of 16 to reach the quarter-finals in Adelaide.\n\nThe first set stayed on serve until 2–1. Shevchenko then needed 6 break points in one long game but he finally broke for 3–1. From there he served it out 6–3 to lead by a set.\n\nThe second set was dominated by the serve and had no break at all. The one real danger for Shevchenko came on his own serve: he came back from 0–40, saved all three break points and held for 3–3. Both players then held all the way to the tiebreak, where Shevchenko was the better player and took it 8–6.\n\nThat hold at 3–3 was no accident. His first serve was the base of it all. He landed 71% of his first serves and won 87% of his first-serve points, far above his usual 71%. Serving like that on Adelaide's medium-pace court, he was never broken.\n\nAll in all, a quite dominant win for Shevchenko, with a dominance ratio of 1.64 and his first serve decided it. Up next: Humbert, who has beaten him in both of their meetings, the last at Wimbledon in 2024."
+   },
+   "fields": {
+    "score": "6-3, 7-6",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 0,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p2"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 71,
+      "baseline": 61,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 90
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 87,
+      "won": 39,
+      "total": 45,
+      "baseline": 71,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 90
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 61,
+      "won": 11,
+      "total": 18,
+      "baseline": 49,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 90
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     }
+    ],
+    "winner": {
+     "aces": 9,
+     "winners": 25,
+     "unforcedErrors": 17,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 23,
+     "unforcedErrors": 25,
+     "breakPointsSaved": 9,
+     "breakPointsFaced": 10,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096385.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "51f3b002978e8b42",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096394",
+   "type": "report",
+   "playerId": "360",
+   "opponentId": "418",
+   "player": "A. Vukic",
+   "opponent": "A. Vavassori",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "round of 16",
+   "eventKey": "12096394",
+   "timestamp": "2026-01-14T04:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "The local player Vukic is into the quarter-finals in Adelaide after beating Vavassori 6–2, 7–6.\n\nVukic rolled through the first set. He needed 3 break points but finally broke for 1–0. He then saved a break point to hold for 3–1, broke again for 4–1 and took the first set 6–2 to lead by a set.\n\nThe match looked routine at that point but the second set turned into a hard fight. Vukic broke for 1–0 and Vavassori broke back for 2–2. From there Vukic did not see another break point, while Vavassori kept escaping on his own serve. He came back from 0–40 to hold for 4–3 and saved two more break points to hold for 6–5. The set went to a tiebreak and Vukic was the better player in it, 7–5.\n\nThat clean serving after the break back is what kept Vukic in front. He won 83% of his first-serve points, well above his 73% average on hard.\n\nA very good start to the week from Vukic, who was quite dominant on points, with a dominance ratio of 1.48 against 0.68. It backs up his strong first-round win and makes this an excellent start to his year. Paul is next.\n\nVukic: W: 26 / UE: 20 | DR: 1.48\n\nVavassori: W: 20 / UE: 23 | DR: 0.68",
+   "ms": {
+    "a": "A. Vukic",
+    "b": "A. Vavassori",
+    "sets": [
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.48,
+      0.68,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      57,
+      65,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      83,
+      73,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      56,
+      30,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.3,
+      0.87,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.14,
+      0.16,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "The local player Vukic is into the quarter-finals in Adelaide after beating Vavassori 6–2, 7–6.\n\nVukic rolled through the first set. He needed 3 break points but finally broke for 1–0. He then saved a break point to hold for 3–1, broke again for 4–1 and took the first set 6–2 to lead by a set.\n\nThe match looked routine at that point but the second set turned into a hard fight. Vukic broke for 1–0 and Vavassori broke back for 2–2. From there Vukic did not see another break point, while Vavassori kept escaping on his own serve. He came back from 0–40 to hold for 4–3 and saved two more break points to hold for 6–5. The set went to a tiebreak and Vukic was the better player in it, 7–5.\n\nThat clean serving after the break back is what kept Vukic in front. He won 83% of his first-serve points, well above his 73% average on hard.\n\nA very good start to the week from Vukic, who was quite dominant on points, with a dominance ratio of 1.48 against 0.68. It backs up his strong first-round win and makes this an excellent start to his year. Paul is next.",
+   "rating": [
+    "Vukic: W: 26 / UE: 20 | DR: 1.48",
+    "Vavassori: W: 20 / UE: 23 | DR: 0.68"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "de58b50a4cab0f10",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23512,
+     "output": 3514,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"2-1\" is not on the sheet",
+     "score \"6-6\" is not on the sheet"
+    ],
+    "body": "The local player Vukic is into the quarter-finals in Adelaide after beating Vavassori 6–2, 7–6.\n\nVukic rolled through the first set. He needed 3 break points but finally broke for 1–0. He then saved a break point to hold for 3–1, broke again for 4–1 and took the first set 6–2 to lead by a set.\n\nThe match looked routine at that point but the second set turned into a hard fight. Vukic broke for 1–0 and Vavassori broke back for 2–2. From there Vukic did not see another break point, while Vavassori kept escaping on his own serve. He came back from 0–40 to hold for 4–3 and saved two more break points to hold for 6–5. The set went to a tiebreak and Vukic was the better player in it, 7–5.\n\nThat clean serving after the break back is what kept Vukic in front. He won 83% of his first-serve points, well above his 73% average on hard.\n\nA very good start to the week from Vukic, who was quite dominant on points, with a dominance ratio of 1.48 against 0.68. It backs up his strong first-round win and makes this an excellent start to his year. Paul is next."
+   },
+   "fields": {
+    "score": "6-2, 7-6",
+    "round": "round of 16",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p1"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 83,
+      "won": 30,
+      "total": 36,
+      "baseline": 73,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 109
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 70,
+      "won": 19,
+      "total": 27,
+      "baseline": 46,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 109
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "doubleFaults",
+      "value": 6
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 26,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 2,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 8,
+     "winners": 20,
+     "unforcedErrors": 23,
+     "breakPointsSaved": 8,
+     "breakPointsFaced": 11,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096394.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "054eefb26ac81673",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096601",
+   "type": "report",
+   "playerId": "2981",
+   "opponentId": "2083",
+   "player": "T. Machac",
+   "opponent": "J. Munar",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "quarter-finals",
+   "eventKey": "12096601",
+   "timestamp": "2026-01-15T02:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Machac beat Munar 6–4, 6–4 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set turned early. Machac broke for 2–1 and that one break was all he needed. Munar nearly fell further behind when he served at 3–1 down. He faced 3 break points there, saved them all and held but Machac stayed a break ahead and took the set 6–4 to lead by a set.\n\nThe second set ended with the same score, 6–4 and once again Machac gave Munar very little on his serve. He won 76% of his first-serve points and 67% of his second-serve points, far above his 52% career average on hard. He served particularly well and was never broken in the whole match.\n\nThat is a clean, deserved win and the key moment came early, with the break for 2–1 in the first set. Machac was quite clutch, saving all 4 break points he faced and converting 2 of 6. He was all action from the first point to the last. Paul is next, a player he has beaten twice in three meetings, though Paul won their last one, in Rome in 2025.\n\nMachac: W: 19 / UE: 21 | DR: 1.28\n\nMunar: W: 17 / UE: 15 | DR: 0.78",
+   "ms": {
+    "a": "T. Machac",
+    "b": "J. Munar",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.28,
+      0.78,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      61,
+      69,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      76,
+      68,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      67,
+      56,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.9,
+      1.13,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.16,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.17,
+      0.13,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Machac beat Munar 6–4, 6–4 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set turned early. Machac broke for 2–1 and that one break was all he needed. Munar nearly fell further behind when he served at 3–1 down. He faced 3 break points there, saved them all and held but Machac stayed a break ahead and took the set 6–4 to lead by a set.\n\nThe second set ended with the same score, 6–4 and once again Machac gave Munar very little on his serve. He won 76% of his first-serve points and 67% of his second-serve points, far above his 52% career average on hard. He served particularly well and was never broken in the whole match.\n\nThat is a clean, deserved win and the key moment came early, with the break for 2–1 in the first set. Machac was quite clutch, saving all 4 break points he faced and converting 2 of 6. He was all action from the first point to the last. Paul is next, a player he has beaten twice in three meetings, though Paul won their last one, in Rome in 2025.",
+   "rating": [
+    "Machac: W: 19 / UE: 21 | DR: 1.28",
+    "Munar: W: 17 / UE: 15 | DR: 0.78"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "b43c0d422d9fc482",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 11272,
+     "output": 1528,
+     "calls": 1
+    },
+    "body": "Machac beat Munar 6–4, 6–4 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set turned early. Machac broke for 2–1 and that one break was all he needed. Munar nearly fell further behind when he served at 3–1 down. He faced 3 break points there, saved them all and held but Machac stayed a break ahead and took the set 6–4 to lead by a set.\n\nThe second set ended with the same score, 6–4 and once again Machac gave Munar very little on his serve. He won 76% of his first-serve points and 67% of his second-serve points, far above his 52% career average on hard. He served particularly well and was never broken in the whole match.\n\nThat is a clean, deserved win and the key moment came early, with the break for 2–1 in the first set. Machac was quite clutch, saving all 4 break points he faced and converting 2 of 6. He was all action from the first point to the last. Paul is next, a player he has beaten twice in three meetings, though Paul won their last one, in Rome in 2025."
+   },
+   "fields": {
+    "score": "6-4, 6-4",
+    "round": "quarter-finals",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 76,
+      "won": 28,
+      "total": 37
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 67,
+      "won": 16,
+      "total": 24,
+      "baseline": 52,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 4,
+      "faced": 4
+     }
+    ],
+    "winner": {
+     "aces": 2,
+     "winners": 19,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 4,
+     "winners": 17,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096601.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "acc8f7db9da4ca7b",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096622",
+   "type": "report",
+   "playerId": "1105",
+   "opponentId": "566",
+   "player": "U. Humbert",
+   "opponent": "A. Shevchenko",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "quarter-finals",
+   "eventKey": "12096622",
+   "timestamp": "2026-01-15T06:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Humbert beat Shevchenko in straight sets in the quarter-final in Adelaide and gave him very little chance.\n\nThe first set was all Humbert's. He broke for 2–0 and needed two break points to break again for 4–0. A third break gave him the set 6–0, 6 games in a row to lead by a set. The second set began the same way: Humbert needed three break points but finally broke for 2–0. Shevchenko kept giving away cheap points on serve, double faults included. Humbert saved a break point to hold for 4–1. He then served for the match and saved two more to hold for 6–3.\n\nHumbert was at his best when it mattered most, saving all three break points he faced (3/3) and converting 4 of 7. Behind that was a serve that left Shevchenko almost nothing: Humbert landed 75% of his first serves, against his 60% average on hard and won 85% of his first-serve points.\n\nAll in all, a clean, dominant win from Humbert, with a dominance ratio of 2.74 and just 7 unforced errors. It was exactly the level that makes an attacking baseliner like him so effective on a medium-pace court like this one. He plays Davidovich Fokina in the semi-final, a player who has beaten him 3 times, their last meeting in Basel in 2025.\n\nHumbert: W: 32 / UE: 7 | DR: 2.74\n\nShevchenko: W: 12 / UE: 12 | DR: 0.37",
+   "ms": {
+    "a": "U. Humbert",
+    "b": "A. Shevchenko",
+    "sets": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      2.74,
+      0.37,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      75,
+      68,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      85,
+      54,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      64,
+      23,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      4.57,
+      1,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.38,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.08,
+      0.14,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Humbert beat Shevchenko in straight sets in the quarter-final in Adelaide and gave him very little chance.\n\nThe first set was all Humbert's. He broke for 2–0 and needed two break points to break again for 4–0. A third break gave him the set 6–0, 6 games in a row to lead by a set. The second set began the same way: Humbert needed three break points but finally broke for 2–0. Shevchenko kept giving away cheap points on serve, double faults included. Humbert saved a break point to hold for 4–1. He then served for the match and saved two more to hold for 6–3.\n\nHumbert was at his best when it mattered most, saving all three break points he faced (3/3) and converting 4 of 7. Behind that was a serve that left Shevchenko almost nothing: Humbert landed 75% of his first serves, against his 60% average on hard and won 85% of his first-serve points.\n\nAll in all, a clean, dominant win from Humbert, with a dominance ratio of 2.74 and just 7 unforced errors. It was exactly the level that makes an attacking baseliner like him so effective on a medium-pace court like this one. He plays Davidovich Fokina in the semi-final, a player who has beaten him 3 times, their last meeting in Basel in 2025.",
+   "rating": [
+    "Humbert: W: 32 / UE: 7 | DR: 2.74",
+    "Shevchenko: W: 12 / UE: 12 | DR: 0.37"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "59bbc5b885f3eabd",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23977,
+     "output": 3159,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"5-3\" is not on the sheet"
+    ],
+    "body": "Humbert beat Shevchenko in straight sets in the quarter-final in Adelaide and gave him very little chance.\n\nThe first set was all Humbert's. He broke for 2–0 and needed two break points to break again for 4–0. A third break gave him the set 6–0, 6 games in a row to lead by a set. The second set began the same way: Humbert needed three break points but finally broke for 2–0. Shevchenko kept giving away cheap points on serve, double faults included. Humbert saved a break point to hold for 4–1. He then served for the match and saved two more to hold for 6–3.\n\nHumbert was at his best when it mattered most, saving all three break points he faced (3/3) and converting 4 of 7. Behind that was a serve that left Shevchenko almost nothing: Humbert landed 75% of his first serves, against his 60% average on hard and won 85% of his first-serve points.\n\nAll in all, a clean, dominant win from Humbert, with a dominance ratio of 2.74 and just 7 unforced errors. It was exactly the level that makes an attacking baseliner like him so effective on a medium-pace court like this one. He plays Davidovich Fokina in the semi-final, a player who has beaten him 3 times, their last meeting in Basel in 2025."
+   },
+   "fields": {
+    "score": "6-0, 6-3",
+    "round": "quarter-finals",
+    "retired": false,
+    "h2h": {
+     "a": 4,
+     "b": 0,
+     "n": 4
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p1",
+      "n": 9,
+      "set": 1,
+      "from": {
+       "me": 0,
+       "opp": 0
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 9,
+      "total": 44
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 75,
+      "baseline": 60,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 85,
+      "won": 28,
+      "total": 33,
+      "baseline": 76,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 54,
+      "won": 15,
+      "total": 28,
+      "baseline": 27,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 77,
+      "won": 10,
+      "total": 13,
+      "baseline": 49,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 34
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "winnersErrors",
+      "winners": 32,
+      "unforcedErrors": 7
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 32,
+     "unforcedErrors": 7,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 12,
+     "unforcedErrors": 12,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096622.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "93ad136a6839fda7",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096623",
+   "type": "report",
+   "playerId": "1894",
+   "opponentId": "360",
+   "player": "T. Paul",
+   "opponent": "A. Vukic",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "quarter-finals",
+   "eventKey": "12096623",
+   "timestamp": "2026-01-15T06:20:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Paul beat the local player Vukic in straight sets in the quarter-final in Adelaide.\n\nThe first set was level for a while. Vukic had to save a break point to hold for 3–3 and it stayed on serve until 4–3. Paul then broke for 5–3 and took it 6–3 to lead by a set. It was the same story in the second set. Paul needed three break points to break for 1–0, broke again for 3–0 and later for 5–2, then served it out 6–2.\n\nThe medium-pace court here suited him. Paul afterwards: \"All the tournaments in Australia, they do a good job of keeping most of the courts the same speed, and they seem to match up with my game.\" He won 68% of his second-serve points, well above his usual 55%, even though he landed only 54% of his first serves.\n\nPaul was also happy to be back playing well after a long end to the year, something to watch for his next match.\n\nOverall, it was a commanding, polished match from Paul, with a dominance ratio of 1.95, on courts that suit his game. Up next: Machac.\n\nPaul: W: 26 / UE: 11 | DR: 1.95\n\nVukic: W: 11 / UE: 22 | DR: 0.51",
+   "ms": {
+    "a": "T. Paul",
+    "b": "A. Vukic",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.95,
+      0.51,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      54,
+      55,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      77,
+      61,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      68,
+      30,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      2.36,
+      0.5,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.26,
+      0.11,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.11,
+      0.22,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Paul beat the local player Vukic in straight sets in the quarter-final in Adelaide.\n\nThe first set was level for a while. Vukic had to save a break point to hold for 3–3 and it stayed on serve until 4–3. Paul then broke for 5–3 and took it 6–3 to lead by a set. It was the same story in the second set. Paul needed three break points to break for 1–0, broke again for 3–0 and later for 5–2, then served it out 6–2.\n\nThe medium-pace court here suited him. Paul afterwards: \"All the tournaments in Australia, they do a good job of keeping most of the courts the same speed, and they seem to match up with my game.\" He won 68% of his second-serve points, well above his usual 55%, even though he landed only 54% of his first serves.\n\nPaul was also happy to be back playing well after a long end to the year, something to watch for his next match.\n\nOverall, it was a commanding, polished match from Paul, with a dominance ratio of 1.95, on courts that suit his game. Up next: Machac.",
+   "rating": [
+    "Paul: W: 26 / UE: 11 | DR: 1.95",
+    "Vukic: W: 11 / UE: 22 | DR: 0.51"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "96c647db47b98c3d",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 12119,
+     "output": 3180,
+     "calls": 1
+    },
+    "body": "Paul beat the local player Vukic in straight sets in the quarter-final in Adelaide.\n\nThe first set was level for a while. Vukic had to save a break point to hold for 3–3 and it stayed on serve until 4–3. Paul then broke for 5–3 and took it 6–3 to lead by a set. It was the same story in the second set. Paul needed three break points to break for 1–0, broke again for 3–0 and later for 5–2, then served it out 6–2.\n\nThe medium-pace court here suited him. Paul afterwards: \"All the tournaments in Australia, they do a good job of keeping most of the courts the same speed, and they seem to match up with my game.\" He won 68% of his second-serve points, well above his usual 55%, even though he landed only 54% of his first serves.\n\nPaul was also happy to be back playing well after a long end to the year, something to watch for his next match.\n\nOverall, it was a commanding, polished match from Paul, with a dominance ratio of 1.95, on courts that suit his game. Up next: Machac."
+   },
+   "fields": {
+    "score": "6-3, 6-2",
+    "round": "quarter-finals",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 0,
+     "n": 2
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p2",
+      "n": 6,
+      "set": 1,
+      "from": {
+       "me": 3,
+       "opp": 3
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "firstIn",
+      "value": 54,
+      "baseline": 62,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "firstWon",
+      "value": 77,
+      "won": 20,
+      "total": 26
+     },
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "secondWon",
+      "value": 68,
+      "won": 15,
+      "total": 22,
+      "baseline": 55,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "firstIn"
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 39,
+      "won": 11,
+      "total": 28,
+      "baseline": 30,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 70,
+      "won": 16,
+      "total": 23,
+      "baseline": 51,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 47
+     }
+    ],
+    "winner": {
+     "aces": 9,
+     "winners": 26,
+     "unforcedErrors": 11,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 11,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096623.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "97a99aa73c56026b",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096665",
+   "type": "report",
+   "playerId": "2842",
+   "opponentId": "1852",
+   "player": "A. Davidovich Fokina",
+   "opponent": "V. Vacherot",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "quarter-finals",
+   "eventKey": "12096665",
+   "timestamp": "2026-01-15T09:45:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Davidovich Fokina beat Vacherot 7–6, 6–2 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set belonged to the servers. Both players held all the way to the tiebreak and Davidovich Fokina's running forehand was a real weapon in the longer rallies. Behind his serve he gave Vacherot very little, winning 69% of his second-serve points across the match against his 55% average on hard. In the tiebreak he got the first mini-break, then defended very well to take it 7–4 and lead by a set. That was the moment of the match.\n\nFrom there he kept up the pressure. He needed two break points in the opening game of the second set to break for 2–0. Then he broke again for 4–0, his fourth game in a row. With the set already his, he closed the match with a third break for 6–2, again on his second chance, converting 3 of his 5 break points in all.\n\nDavidovich Fokina won this match in the first-set tiebreak, where his defence held when it mattered. After that he played like the top seed, relentless until the last point and quite dominant on the points. He now gets Humbert in the semi-finals, a player he has beaten 3 times in 4 meetings, the last in Basel in 2025.\n\nDavidovich Fokina: W: 22 / UE: 14 | DR: 1.49\n\nVacherot: W: 25 / UE: 26 | DR: 0.67",
+   "ms": {
+    "a": "A. Davidovich Fokina",
+    "b": "V. Vacherot",
+    "sets": [
+     [
+      7,
+      6
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.49,
+      0.67,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      74,
+      75,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      76,
+      65,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      69,
+      50,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.57,
+      0.96,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.17,
+      0.2,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.11,
+      0.2,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Davidovich Fokina beat Vacherot 7–6, 6–2 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set belonged to the servers. Both players held all the way to the tiebreak and Davidovich Fokina's running forehand was a real weapon in the longer rallies. Behind his serve he gave Vacherot very little, winning 69% of his second-serve points across the match against his 55% average on hard. In the tiebreak he got the first mini-break, then defended very well to take it 7–4 and lead by a set. That was the moment of the match.\n\nFrom there he kept up the pressure. He needed two break points in the opening game of the second set to break for 2–0. Then he broke again for 4–0, his fourth game in a row. With the set already his, he closed the match with a third break for 6–2, again on his second chance, converting 3 of his 5 break points in all.\n\nDavidovich Fokina won this match in the first-set tiebreak, where his defence held when it mattered. After that he played like the top seed, relentless until the last point and quite dominant on the points. He now gets Humbert in the semi-finals, a player he has beaten 3 times in 4 meetings, the last in Basel in 2025.",
+   "rating": [
+    "Davidovich Fokina: W: 22 / UE: 14 | DR: 1.49",
+    "Vacherot: W: 25 / UE: 26 | DR: 0.67"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "dd41e1838302cc95",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 23909,
+     "output": 3956,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"6-6\" is not on the sheet"
+    ],
+    "body": "Davidovich Fokina beat Vacherot 7–6, 6–2 in the quarter-finals to reach the semi-finals in Adelaide.\n\nThe first set belonged to the servers. Both players held all the way to the tiebreak and Davidovich Fokina's running forehand was a real weapon in the longer rallies. Behind his serve he gave Vacherot very little, winning 69% of his second-serve points across the match against his 55% average on hard. In the tiebreak he got the first mini-break, then defended very well to take it 7–4 and lead by a set. That was the moment of the match.\n\nFrom there he kept up the pressure. He needed two break points in the opening game of the second set to break for 2–0. Then he broke again for 4–0, his fourth game in a row. With the set already his, he closed the match with a third break for 6–2, again on his second chance, converting 3 of his 5 break points in all.\n\nDavidovich Fokina won this match in the first-set tiebreak, where his defence held when it mattered. After that he played like the top seed, relentless until the last point and quite dominant on the points. He now gets Humbert in the semi-finals, a player he has beaten 3 times in 4 meetings, the last in Basel in 2025."
+   },
+   "fields": {
+    "score": "7-6, 6-2",
+    "round": "quarter-finals",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 0,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 1,
+       "winner": "p1"
+      }
+     ],
+     "longestRun": {
+      "side": "p1",
+      "n": 6,
+      "set": 1,
+      "from": {
+       "me": 5,
+       "opp": 6
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 76,
+      "won": 35,
+      "total": 46
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "secondWon",
+      "value": 69,
+      "won": 11,
+      "total": 16,
+      "baseline": 55,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 35,
+      "won": 17,
+      "total": 49,
+      "baseline": 27,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 35
+     }
+    ],
+    "winner": {
+     "aces": 3,
+     "winners": 22,
+     "unforcedErrors": 14,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 15,
+     "winners": 25,
+     "unforcedErrors": 26,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096665.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "d3d1c0ca4d168b74",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12096989",
+   "type": "report",
+   "playerId": "2981",
+   "opponentId": "1894",
+   "player": "T. Machac",
+   "opponent": "T. Paul",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12096989",
+   "timestamp": "2026-01-16T02:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Machac is into his first final in Adelaide, the third tour-level final of his career and his first since Acapulco 2025, after beating Paul 2–6, 6–3, 6–3 in the semi-final.\n\nThe start belonged to Paul. Machac set up points with his cross-court backhand and had Paul at 0–40 in the fourth game. Paul came back from there, saving 4 break points to hold for 2–2 and then took over the set as Machac made many errors. Paul broke for 3–2. He needed two break points to break again for 5–2 and won 5 games in a row to take the set 6–2 and lead by a set.\n\nThe match changed in the second set. It stayed on serve until 2–1, then Machac hit through the ball with real power to break for 3–1. He was at his best when he jumped on the third ball and sent it the other way, which gave him control of the rallies. Serving for the set, he saved a break point and held for 6–3 to make it one set all. On that turnaround after the first set he said: \"I started very slow, but then I just tried to fight and move better, and it went great, I could barely miss.\" It showed straight away in the deciding set. He needed two break points but finally broke for 1–0, then broke Paul once more to win it 6–3.\n\nBehind that recovery was his first serve. Paul could get little from it, as Machac won 78% of his first-serve points. It was not perfect, though. He was quite error-prone, with 39 unforced errors and he won only 42% of the points behind his second serve, against his 52% average on hard.\n\nPaul also slipped slightly on court during the second set.\n\nMachac had to earn this one and the gap between the two players was small, as his dominance ratio of 1.13 shows. What decided it was how much better he got after a slow first set full of errors. Up next: Humbert, who beat him in their only meeting, in Tokyo in 2024.\n\nMachac: W: 32 / UE: 39 | DR: 1.13\n\nPaul: W: 23 / UE: 28 | DR: 0.89",
+   "ms": {
+    "a": "T. Machac",
+    "b": "T. Paul",
+    "sets": [
+     [
+      2,
+      6
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.13,
+      0.89,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      61,
+      60,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      78,
+      63,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      42,
+      55,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.82,
+      0.82,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.19,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.17,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Machac is into his first final in Adelaide, the third tour-level final of his career and his first since Acapulco 2025, after beating Paul 2–6, 6–3, 6–3 in the semi-final.\n\nThe start belonged to Paul. Machac set up points with his cross-court backhand and had Paul at 0–40 in the fourth game. Paul came back from there, saving 4 break points to hold for 2–2 and then took over the set as Machac made many errors. Paul broke for 3–2. He needed two break points to break again for 5–2 and won 5 games in a row to take the set 6–2 and lead by a set.\n\nThe match changed in the second set. It stayed on serve until 2–1, then Machac hit through the ball with real power to break for 3–1. He was at his best when he jumped on the third ball and sent it the other way, which gave him control of the rallies. Serving for the set, he saved a break point and held for 6–3 to make it one set all. On that turnaround after the first set he said: \"I started very slow, but then I just tried to fight and move better, and it went great, I could barely miss.\" It showed straight away in the deciding set. He needed two break points but finally broke for 1–0, then broke Paul once more to win it 6–3.\n\nBehind that recovery was his first serve. Paul could get little from it, as Machac won 78% of his first-serve points. It was not perfect, though. He was quite error-prone, with 39 unforced errors and he won only 42% of the points behind his second serve, against his 52% average on hard.\n\nPaul also slipped slightly on court during the second set.\n\nMachac had to earn this one and the gap between the two players was small, as his dominance ratio of 1.13 shows. What decided it was how much better he got after a slow first set full of errors. Up next: Humbert, who beat him in their only meeting, in Tokyo in 2024.",
+   "rating": [
+    "Machac: W: 32 / UE: 39 | DR: 1.13",
+    "Paul: W: 23 / UE: 28 | DR: 0.89"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "68160106c8456760",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 25183,
+     "output": 4412,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"5-3\" is not on the sheet"
+    ],
+    "body": "Machac is into his first final in Adelaide, the third tour-level final of his career and his first since Acapulco 2025, after beating Paul 2–6, 6–3, 6–3 in the semi-final.\n\nThe start belonged to Paul. Machac set up points with his cross-court backhand and had Paul at 0–40 in the fourth game. Paul came back from there, saving 4 break points to hold for 2–2 and then took over the set as Machac made many errors. Paul broke for 3–2. He needed two break points to break again for 5–2 and won 5 games in a row to take the set 6–2 and lead by a set.\n\nThe match changed in the second set. It stayed on serve until 2–1, then Machac hit through the ball with real power to break for 3–1. He was at his best when he jumped on the third ball and sent it the other way, which gave him control of the rallies. Serving for the set, he saved a break point and held for 6–3 to make it one set all. On that turnaround after the first set he said: \"I started very slow, but then I just tried to fight and move better, and it went great, I could barely miss.\" It showed straight away in the deciding set. He needed two break points but finally broke for 1–0, then broke Paul once more to win it 6–3.\n\nBehind that recovery was his first serve. Paul could get little from it, as Machac won 78% of his first-serve points. It was not perfect, though. He was quite error-prone, with 39 unforced errors and he won only 42% of the points behind his second serve, against his 52% average on hard.\n\nPaul also slipped slightly on court during the second set.\n\nMachac had to earn this one and the gap between the two players was small, as his dominance ratio of 1.13 shows. What decided it was how much better he got after a slow first set full of errors. Up next: Humbert, who beat him in their only meeting, in Tokyo in 2024."
+   },
+   "fields": {
+    "score": "2-6, 6-3, 6-3",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 3,
+     "b": 1,
+     "n": 4
+    },
+    "facts": {
+     "fromSetDown": true,
+     "longestRun": {
+      "side": "p2",
+      "n": 5,
+      "set": 1,
+      "from": {
+       "me": 1,
+       "opp": 2
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "firstWon",
+      "value": 78,
+      "won": 40,
+      "total": 51
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "secondWon",
+      "value": 42,
+      "won": 14,
+      "total": 33,
+      "baseline": 52,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "secondWon"
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 37,
+      "won": 18,
+      "total": 49,
+      "baseline": 28,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 32,
+      "unforcedErrors": 39
+     }
+    ],
+    "winner": {
+     "aces": 8,
+     "winners": 32,
+     "unforcedErrors": 39,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 3,
+     "winners": 23,
+     "unforcedErrors": 28,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12096989.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "66af985a8a68ee34",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12097003",
+   "type": "report",
+   "playerId": "1105",
+   "opponentId": "2842",
+   "player": "U. Humbert",
+   "opponent": "A. Davidovich Fokina",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12097003",
+   "timestamp": "2026-01-16T08:10:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Humbert beat Davidovich Fokina in three sets in the semi-final in Adelaide to reach his first final at this tournament. It is tour-level final number 11 for him.\n\nThe first set stayed on serve until 3–2. Humbert needed two break points but finally broke for 4–2 and he took the set 6–3 to lead by a set. The second set was a different story. Davidovich Fokina built pressure game after game and the set stayed on serve until 6–5. With Humbert serving to stay in it, Davidovich Fokina broke and finished the set in style, 7–5, to make it one set all.\n\nThe deciding set was dominated by the serve. Davidovich Fokina had to work to steady himself but both players held all the way to the tiebreak. Humbert was the better player in it and took it 7–4. Right after that tiebreak, Humbert said: \"The atmosphere was so good, I enjoyed my time on the court so much. It was a great match, Foki played at a great level, and I'm super happy that I'm in the final here.\" He goes into that final after a close fight that came down to a handful of points.\n\nHumbert's safety on serve in the deciding set also showed across the whole match. He won 78% of his first-serve points and held to love 4 times. It was far from a clean day, though: he was quite error-prone, with 50 unforced errors.\n\nAll in all, it was not the most dominant win for Humbert, with a dominance ratio of 1.11. The tiebreak decided it and his first serve kept him safe through a deciding set without a break. Machac is next, a player he beat in their only meeting, in Tokyo in 2024.\n\nHumbert: W: 37 / UE: 50 | DR: 1.11\n\nDavidovich Fokina: W: 26 / UE: 30 | DR: 0.90",
+   "ms": {
+    "a": "U. Humbert",
+    "b": "A. Davidovich Fokina",
+    "sets": [
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.11,
+      0.9,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      67,
+      71,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      78,
+      70,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      55,
+      60,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.74,
+      0.87,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.25,
+      0.15,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Humbert beat Davidovich Fokina in three sets in the semi-final in Adelaide to reach his first final at this tournament. It is tour-level final number 11 for him.\n\nThe first set stayed on serve until 3–2. Humbert needed two break points but finally broke for 4–2 and he took the set 6–3 to lead by a set. The second set was a different story. Davidovich Fokina built pressure game after game and the set stayed on serve until 6–5. With Humbert serving to stay in it, Davidovich Fokina broke and finished the set in style, 7–5, to make it one set all.\n\nThe deciding set was dominated by the serve. Davidovich Fokina had to work to steady himself but both players held all the way to the tiebreak. Humbert was the better player in it and took it 7–4. Right after that tiebreak, Humbert said: \"The atmosphere was so good, I enjoyed my time on the court so much. It was a great match, Foki played at a great level, and I'm super happy that I'm in the final here.\" He goes into that final after a close fight that came down to a handful of points.\n\nHumbert's safety on serve in the deciding set also showed across the whole match. He won 78% of his first-serve points and held to love 4 times. It was far from a clean day, though: he was quite error-prone, with 50 unforced errors.\n\nAll in all, it was not the most dominant win for Humbert, with a dominance ratio of 1.11. The tiebreak decided it and his first serve kept him safe through a deciding set without a break. Machac is next, a player he beat in their only meeting, in Tokyo in 2024.",
+   "rating": [
+    "Humbert: W: 37 / UE: 50 | DR: 1.11",
+    "Davidovich Fokina: W: 26 / UE: 30 | DR: 0.90"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "884f3cbf8f762243",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 24397,
+     "output": 4848,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"6-6\" is not on the sheet",
+     "\"career\" — nothing on the sheet says it"
+    ],
+    "body": "Humbert beat Davidovich Fokina in three sets in the semi-final in Adelaide to reach his first final at this tournament. It is tour-level final number 11 for him.\n\nThe first set stayed on serve until 3–2. Humbert needed two break points but finally broke for 4–2 and he took the set 6–3 to lead by a set. The second set was a different story. Davidovich Fokina built pressure game after game and the set stayed on serve until 6–5. With Humbert serving to stay in it, Davidovich Fokina broke and finished the set in style, 7–5, to make it one set all.\n\nThe deciding set was dominated by the serve. Davidovich Fokina had to work to steady himself but both players held all the way to the tiebreak. Humbert was the better player in it and took it 7–4. Right after that tiebreak, Humbert said: \"The atmosphere was so good, I enjoyed my time on the court so much. It was a great match, Foki played at a great level, and I'm super happy that I'm in the final here.\" He goes into that final after a close fight that came down to a handful of points.\n\nHumbert's safety on serve in the deciding set also showed across the whole match. He won 78% of his first-serve points and held to love 4 times. It was far from a clean day, though: he was quite error-prone, with 50 unforced errors.\n\nAll in all, it was not the most dominant win for Humbert, with a dominance ratio of 1.11. The tiebreak decided it and his first serve kept him safe through a deciding set without a break. Machac is next, a player he beat in their only meeting, in Tokyo in 2024."
+   },
+   "fields": {
+    "score": "6-3, 5-7, 7-6",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 3,
+     "n": 5
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 3,
+       "winner": "p2"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 10
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 78,
+      "won": 53,
+      "total": 68
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 37,
+      "unforcedErrors": 50
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 26,
+      "unforcedErrors": 30
+     }
+    ],
+    "winner": {
+     "aces": 10,
+     "winners": 37,
+     "unforcedErrors": 50,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 5,
+     "winners": 26,
+     "unforcedErrors": 30,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12097003.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "55f02d8b15485c81",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  },
+  {
+   "id": "report-12097118",
+   "type": "report",
+   "playerId": "2981",
+   "opponentId": "1105",
+   "player": "T. Machac",
+   "opponent": "U. Humbert",
+   "tournament": "Adelaide",
+   "tournamentKey": "ADL26",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "final",
+   "eventKey": "12097118",
+   "timestamp": "2026-01-17T04:40:00.000Z",
+   "timestampKind": "scheduled",
+   "observed": null,
+   "category": "Statistics",
+   "text": "Machac beat Humbert 6–4, 6–7, 6–2 in the final to win the title in Adelaide, the second tour-level title of his career.\n\nIt was Humbert who made the better start. He broke for 2–0 and saved a break point to hold for 3–0. Machac answered by slowing the rallies down to break his rhythm and it worked: he needed five break points but finally broke back. He saved a break point of his own to hold for 4–4 and held up well under the pressure. He then broke for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was dominated by the serve and Machac's backhand was of very high quality. He saved a break point to hold for 3–3, then both players held all the way to the tiebreak. Humbert played a fine tiebreak, took it 7–2 and it was one set all.\n\nThat left everything to the deciding set and Machac knows that is where he won the final: \"I kept the focus in the third set and kept the level of my tennis very high in the third set. I started to play a little more aggressively and served well.\" The set stayed on serve until 2–1, when a double fault helped Machac break for 3–1. That was the moment of the match. He broke again for 6–2 and the title.\n\nOver the whole final, Machac was at his best when it mattered most, quite clutch, saving 3 of his 4 break points and converting 4 of 12. Humbert was quite error-prone, with 46 unforced errors.\n\nAs the final came down the stretch, Machac was also the steadier player, something to watch when he next plays.\n\nAll in all, a second tour-level title for Machac, won with tennis that was a joy to watch for long stretches. On the trophy he said: \"I am very glad that after my injuries, I can be in this moment with the trophy and with a great level of tennis.\"\n\nMachac: W: 28 / UE: 27 | DR: 1.21\n\nHumbert: W: 33 / UE: 46 | DR: 0.83",
+   "ms": {
+    "a": "T. Machac",
+    "b": "U. Humbert",
+    "sets": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.21,
+      0.83,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      68,
+      62,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      73,
+      75,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      58,
+      41,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.04,
+      0.72,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.14,
+      0.17,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.14,
+      0.24,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Machac beat Humbert 6–4, 6–7, 6–2 in the final to win the title in Adelaide, the second tour-level title of his career.\n\nIt was Humbert who made the better start. He broke for 2–0 and saved a break point to hold for 3–0. Machac answered by slowing the rallies down to break his rhythm and it worked: he needed five break points but finally broke back. He saved a break point of his own to hold for 4–4 and held up well under the pressure. He then broke for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was dominated by the serve and Machac's backhand was of very high quality. He saved a break point to hold for 3–3, then both players held all the way to the tiebreak. Humbert played a fine tiebreak, took it 7–2 and it was one set all.\n\nThat left everything to the deciding set and Machac knows that is where he won the final: \"I kept the focus in the third set and kept the level of my tennis very high in the third set. I started to play a little more aggressively and served well.\" The set stayed on serve until 2–1, when a double fault helped Machac break for 3–1. That was the moment of the match. He broke again for 6–2 and the title.\n\nOver the whole final, Machac was at his best when it mattered most, quite clutch, saving 3 of his 4 break points and converting 4 of 12. Humbert was quite error-prone, with 46 unforced errors.\n\nAs the final came down the stretch, Machac was also the steadier player, something to watch when he next plays.\n\nAll in all, a second tour-level title for Machac, won with tennis that was a joy to watch for long stretches. On the trophy he said: \"I am very glad that after my injuries, I can be in this moment with the trophy and with a great level of tennis.\"",
+   "rating": [
+    "Machac: W: 28 / UE: 27 | DR: 1.21",
+    "Humbert: W: 33 / UE: 46 | DR: 0.83"
+   ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "9e47b97f30fc8790",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 24948,
+     "output": 4413,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"6-6\" is not on the sheet"
+    ],
+    "body": "Machac beat Humbert 6–4, 6–7, 6–2 in the final to win the title in Adelaide, the second tour-level title of his career.\n\nIt was Humbert who made the better start. He broke for 2–0 and saved a break point to hold for 3–0. Machac answered by slowing the rallies down to break his rhythm and it worked: he needed five break points but finally broke back. He saved a break point of his own to hold for 4–4 and held up well under the pressure. He then broke for 5–4 and served out the first set 6–4 to lead by a set.\n\nThe second set was dominated by the serve and Machac's backhand was of very high quality. He saved a break point to hold for 3–3, then both players held all the way to the tiebreak. Humbert played a fine tiebreak, took it 7–2 and it was one set all.\n\nThat left everything to the deciding set and Machac knows that is where he won the final: \"I kept the focus in the third set and kept the level of my tennis very high in the third set. I started to play a little more aggressively and served well.\" The set stayed on serve until 2–1, when a double fault helped Machac break for 3–1. That was the moment of the match. He broke again for 6–2 and the title.\n\nOver the whole final, Machac was at his best when it mattered most, quite clutch, saving 3 of his 4 break points and converting 4 of 12. Humbert was quite error-prone, with 46 unforced errors.\n\nAs the final came down the stretch, Machac was also the steadier player, something to watch when he next plays.\n\nAll in all, a second tour-level title for Machac, won with tennis that was a joy to watch for long stretches. On the trophy he said: \"I am very glad that after my injuries, I can be in this moment with the trophy and with a great level of tennis.\""
+   },
+   "fields": {
+    "score": "6-4, 6-7, 6-2",
+    "round": "final",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 1,
+     "n": 2
+    },
+    "facts": {
+     "tiebreakSets": [
+      {
+       "set": 2,
+       "winner": "p1"
+      }
+     ]
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 60,
+      "won": 22,
+      "total": 37,
+      "baseline": 49,
+      "scope": "career",
+      "surface": "Hard",
+      "n": 121
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 33,
+      "unforcedErrors": 46
+     }
+    ],
+    "winner": {
+     "aces": 5,
+     "winners": 28,
+     "unforcedErrors": 27,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 8,
+     "winners": 33,
+     "unforcedErrors": 46,
+     "breakPointsSaved": 8,
+     "breakPointsFaced": 12,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12097118.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "544e2911026c28fe",
+   "publishedAt": "2026-12-06T04:26:38.290Z"
+  }
+ ]
+}
