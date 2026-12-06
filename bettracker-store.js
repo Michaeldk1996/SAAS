@@ -22,7 +22,7 @@
 (function (root) {
   'use strict';
 
-  var KEY = 'stennisfy.bettracker', SESSION_KEY = 'stennisfy.bettracker.session', V = 1;
+  var KEY = 'stennisfy.bettracker', SESSION_KEY = 'stennisfy.bettracker.session', V = 1, WINDOW_MS = 10 * 60 * 1000;
   var RESULTS = { won: 1, lost: 1, void: 1 };
   var DEFAULT_BANK = 'Bankroll 1';
 
@@ -48,8 +48,14 @@
       if (foreign) return false;
       try { local.setItem(KEY, JSON.stringify(doc)); return true; } catch (e) { return false; }
     }
-    function touched() { try { return JSON.parse(session.getItem(SESSION_KEY) || '[]'); } catch (e) { return []; } }
-    function touch(id) { var t = touched(); if (t.indexOf(id) < 0) { t.push(id); try { session.setItem(SESSION_KEY, JSON.stringify(t)); } catch (e) { /* memory only */ } } }
+    // The 10-minute rule (founder 2026-12-05): a result this tab wrote stays open for WINDOW_MS after its last save, then
+    // listBets locks it like any historical result. The session entry is { id: time of the last save }.
+    function touchMap() { try { var t = JSON.parse(session.getItem(SESSION_KEY) || '{}'); return t && !Array.isArray(t) ? t : {}; } catch (e) { return {}; } }
+    function touched() { var t = touchMap(), n = now().getTime(); return Object.keys(t).filter(function (k) { return n - t[k] < WINDOW_MS; }).map(Number); }
+    function touch(id) { var t = touchMap(); t[id] = now().getTime(); try { session.setItem(SESSION_KEY, JSON.stringify(t)); } catch (e) { /* memory only */ } }
+    // The whole document, for the account sync (bettracker-cloud.js): read it, or replace it with the account's copy.
+    function exportDoc() { return copy(read()); }
+    function replaceDoc(doc) { return !!doc && Array.isArray(doc.banks) && Array.isArray(doc.bets) && write({ v: V, banks: copy(doc.banks), bets: copy(doc.bets) }); }
     function stamp() { return now().toISOString(); }
 
     function listBanks() {
@@ -112,6 +118,20 @@
       b.lockedAt = stamp();
       return write(doc) ? { ok: true, bet: copy(b) } : { ok: false, reason: 'storage' };
     }
+    // Admin override (founder 2026-12-05, R&D): the page offers these two to the admin only. unlockBet clears the lock and
+    // marks the bet as this session's, so listBets does not lock it again; deleteBet removes one bet, locked or not.
+    function unlockBet(id) {
+      var doc = read(), b = doc.bets.find(function (x) { return x.id === id; });
+      if (!b) return { ok: false, reason: 'missing' };
+      b.lockedAt = null; touch(id);
+      return write(doc) ? { ok: true, bet: copy(b) } : { ok: false, reason: 'storage' };
+    }
+    function deleteBet(id) {
+      var doc = read(), n = doc.bets.length;
+      doc.bets = doc.bets.filter(function (x) { return x.id !== id; });
+      if (doc.bets.length === n) return { ok: false, reason: 'missing' };
+      return write(doc) ? { ok: true } : { ok: false, reason: 'storage' };
+    }
     // A whole import in one write. Every row must be valid, carry this source and be new; nothing is written otherwise.
     function importBets(bankId, bets, source) {
       if (!source || !Array.isArray(bets) || !bets.length) return { ok: false, reason: 'invalid' };
@@ -139,7 +159,7 @@
       var doc = read(), max = doc.bets.reduce(function (m, b) { return Math.max(m, b.id); }, 0);
       return Math.max(max + 1, now().getTime());
     }
-    return { V: V, listBanks: listBanks, saveBank: saveBank, deleteBank: deleteBank, listBets: listBets, saveBet: saveBet, lockBet: lockBet, importBets: importBets, removeImport: removeImport, nextId: nextId };
+    return { V: V, listBanks: listBanks, saveBank: saveBank, deleteBank: deleteBank, listBets: listBets, saveBet: saveBet, lockBet: lockBet, unlockBet: unlockBet, deleteBet: deleteBet, exportDoc: exportDoc, replaceDoc: replaceDoc, WINDOW_MS: WINDOW_MS, importBets: importBets, removeImport: removeImport, nextId: nextId };
   }
 
   var api = { create: create, KEY: KEY, SESSION_KEY: SESSION_KEY, V: V };

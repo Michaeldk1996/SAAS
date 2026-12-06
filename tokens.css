@@ -78,11 +78,11 @@
      pass). A night-only page: the same value in Day, never routed through the theme engine. Inks / meaning colours it
      shares with the site are the site tokens (--text, --text-label, --link, --pos, --neg, --amber). */
   --tracker-page:       #05060A;   /* page + host */
-  --tracker-card:       #0E1019;   /* card */
-  --tracker-inner:      #0A0D14;   /* inner tile, table head band, inputs, idle month chip */
+  --tracker-card:       #0E1119;   /* card */
+  --tracker-inner:      #0D1017;   /* inner tile, table head band, inputs, idle month chip */
   --tracker-menu:       #0C0E16;   /* menu pop, modal sheet, view-segment track */
-  --tracker-pill:       #131623;   /* selected pill: menus, month chips, triggers; the disabled Post button */
-  --tracker-seg:        #1B2031;   /* selected segment: Type / Placed / ledger filter / view, plan chips */
+  --tracker-pill:       #141823;   /* selected pill: menus, month chips, triggers; the disabled Post button */
+  --tracker-seg:        #191E2D;   /* selected segment: Type / Placed / ledger filter / view, plan chips */
   --tracker-ink:        #FFFFFF;   /* primary ink (README "Primary #FFFFFF"); its alpha washes are color-mix of it */
   --tracker-pill-text:  #DDE0EA;   /* idle pill / chip text */
   --tracker-ring:       #007AFF;   /* ring blue: curve, your-stakes line, Log-a-bet / Post / Apply buttons, the seal */

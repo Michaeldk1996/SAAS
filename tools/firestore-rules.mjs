@@ -52,6 +52,16 @@ function req(uid, method, p, data, existing) {
   return c;
 }
 const CASES = [
+  // Bet Tracker: private per member (the 10-minute window needs stored server times, which this API takes no literal for:
+  // it is NOT covered here and wants one live try after the rules are published)
+  ['a member reads their own bankroll', 'ALLOW', req(MEMBER, 'get', `users/${MEMBER}/tracker_banks/b1`, null, { id: 'b1', name: 'Bankroll 1' })],
+  ['a member reads their own bet', 'ALLOW', req(MEMBER, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['another member cannot read a bankroll', 'DENY', req(PRO, 'get', `users/${MEMBER}/tracker_banks/b1`, null, { id: 'b1', name: 'Bankroll 1' })],
+  ['another member cannot read a bet', 'DENY', req(PRO, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['the admin cannot read a member\'s bet', 'DENY', req(ADMIN, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['another member cannot write a bankroll', 'DENY', req(PRO, 'create', `users/${MEMBER}/tracker_banks/b2`, { id: 'b2', name: 'x' })],
+  ['signed out reads no bet', 'DENY', req(null, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['a bet whose createdTs is not the server time is refused', 'DENY', req(MEMBER, 'create', `users/${MEMBER}/tracker_bets/2`, { id: 2, bank: 'b1', res: null, resTs: null, createdTs: 'yesterday' })],
   ['a member reads a settled pick', 'ALLOW', req(MEMBER, 'get', 'picks/s1', null, pick({ status: 'won' }))],
   ['a member cannot read an open pick', 'DENY', req(MEMBER, 'get', 'picks/p1', null, pick())],
   ['a Pro member reads an open pick', 'ALLOW', req(PRO, 'get', 'picks/p1', null, pick({ status: 'live' }))],

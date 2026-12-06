@@ -42,5 +42,5 @@ cp drops-page.js drops-page.css "$SITE/" 2>/dev/null || true
 cp picks-core.js picks-store.js picks-page.js picks-drawer.js picks-shell.js picks-page.css "$SITE/"
 cp tournaments-overview.js tournaments-entry.js tournaments-reports.js tournaments-draw.js tournaments-tab.css h2h-page.css news-page.css match-analysis-v2.css match-analysis-v2.js "$SITE/"
 cp sharp-drops-core.js sharp-drops-page.js sharp-drops-page.css "$SITE/"
-cp bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-seed.js "$SITE/"
+cp bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-cloud.js bettracker-seed.js "$SITE/"
 cp -r tournament-logos "$SITE/"

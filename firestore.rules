@@ -87,6 +87,32 @@ service cloud.firestore {
     // reason, or delete it (with its teaser) at any time — no 10-minute window, no freeze. The note has no length cap
     // (Firestore's own 1 MiB document limit is the only bound). Server-written fields stay server-only.
     function signedIn() { return request.auth != null; }
+
+    // ---- Bet Tracker (founder 2026-12-05): a member's bankrolls and bets, saved in the account ----------------------
+    // Private: only the member's own uid reads or writes them — no other member, and not the admin either.
+    // The 10-minute rule lives here, so the lock is real: the bet itself (text, odds, stake, date …) may change or be
+    // deleted for 10 minutes after it was logged (createdTs); the result and the closing price for 10 minutes after the
+    // result was set (resTs). Both times are the server's. The admin may change or delete their OWN bets at any time
+    // (research and development). bettracker-cloud.js is the only writer.
+    match /users/{uid}/tracker_banks/{bankId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/tracker_bets/{betId} {
+      function own() { return request.auth != null && request.auth.uid == uid; }
+      // 10 minutes, written as hours, minutes, seconds, nanos (the picks check reserves the other spelling for picks)
+      function inWindow(ts) { return ts is timestamp && request.time < ts + duration.time(0, 10, 0, 0); }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      allow read: if own();
+      allow create: if own() && request.resource.data.createdTs == request.time
+                    && (request.resource.data.res == null ? request.resource.data.resTs == null
+                                                          : request.resource.data.resTs == request.time);
+      allow delete: if own() && (isAdmin() || inWindow(resource.data.createdTs));
+      allow update: if own() && (isAdmin() || (
+                      !changed().hasAny(['createdTs', 'id'])
+                      && (changed().hasOnly(['res', 'resTs', 'close', 'lockedAt', 'pending']) || inWindow(resource.data.createdTs))
+                      && (!changed().hasAny(['res', 'close']) || resource.data.res == null || inWindow(resource.data.resTs))
+                      && (!changed().hasAny(['res', 'resTs']) || request.resource.data.resTs == request.time)));
+    }
     // Whop subscription (founder 2026-11-24): Sharp ('edge') and Sharp+ ('pro') both see everything for now, until
     // accessUntil (end of the paid 3-month / 1-year period + grace, written by the webhook). No accessUntil = manual grant.
     function isPro() {

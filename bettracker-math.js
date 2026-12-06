@@ -625,7 +625,7 @@
   }
   var LEDGER_ROWS = 14;
   function ledgerMeta(shown, n) { return shown + ' of ' + n + ' bets in the period · pending first · settle a bet and every figure above recomputes'; }
-  function ledgerFoot(n) { return 'Showing ' + Math.min(LEDGER_ROWS, n) + ' of ' + n + ' · a result you settle here can be undone until you lock it · a locked result (blue tick) is frozen for good'; }
+  function ledgerFoot(n, rows) { return 'Showing ' + Math.min(rows || LEDGER_ROWS, n) + ' of ' + n + ' · a result you settle here can be undone until you lock it · a locked result (blue tick) is frozen for good'; }
   // A field the bet does not carry (an import the token table did not fill) reads as a dash, never "undefined".
   function betMeta(b) {
     // F5: tour · level · surface joins the parts that are there — no leading " · ", no dash for a blank tournament
