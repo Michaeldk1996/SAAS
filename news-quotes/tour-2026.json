@@ -2,8 +2,68 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-06T15:06:19.563Z",
+ "updatedAt": "2026-12-06T15:36:50.747Z",
  "items": [
+  {
+   "id": "quote-9fa96d70d0bbe9",
+   "type": "quote",
+   "playerId": "1104",
+   "opponentId": null,
+   "player": "F. Cerundolo",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-06T15:27:49.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "This had better go well for me, otherwise I'm going to die in there. … What a fantastic experience! I'm going to play against Nadal in this stadium, against one of the greatest in the history of our sport",
+   "originalText": "É bom que isto me corra bem, senão vou morrer ali dentro. … Que experiência fantástica! Vou jogar contra o Nadal neste estádio, contra um dos maiores da história da nossa modalidade",
+   "language": "pt",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Bola Amarela",
+   "sourceUrl": "https://bolamarela.pt/cerundolo-recorda-o-dia-em-que-defrontou-nadal-tinha-medo-de-fazer-figuras-ridiculas/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "a97cdfec65e23607",
+   "publishedAt": "2026-12-06T15:36:50.747Z",
+   "topic": "On facing Nadal in a big stadium"
+  },
+  {
+   "id": "quote-acbdd5edf2521d",
+   "type": "quote",
+   "playerId": "1104",
+   "opponentId": null,
+   "player": "F. Cerundolo",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-06T15:27:49.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I can't believe this!",
+   "originalText": "Não posso acreditar nisto!",
+   "language": "pt",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Bola Amarela",
+   "sourceUrl": "https://bolamarela.pt/cerundolo-recorda-o-dia-em-que-defrontou-nadal-tinha-medo-de-fazer-figuras-ridiculas/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "c0c41194d51cc6e8",
+   "publishedAt": "2026-12-06T15:36:50.747Z",
+   "topic": "On his disbelief at an unspecified moment"
+  },
   {
    "id": "quote-6ad98250056213",
    "type": "quote",
@@ -7054,6 +7114,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-b499e1c9cec81d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1104",
+   "player": "F. Cerundolo",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-06T15:27:49.000Z",
+   "members": [
+    "quote-9fa96d70d0bbe9",
+    "quote-acbdd5edf2521d"
+   ],
+   "memberHash": "3f670ccd65949bf8",
+   "digestedAt": "2026-12-06T15:36:50.747Z",
+   "blocks": [
+    {
+     "label": "on facing Nadal in a big stadium",
+     "text": "This had better go well for me, otherwise I'm going to die in there. What a fantastic experience! I'm going to play against Nadal in this stadium, against one of the greatest in the history of our sport.",
+     "from": [
+      "quote-9fa96d70d0bbe9"
+     ]
+    },
+    {
+     "label": "on his disbelief",
+     "text": "I can't believe this!",
+     "from": [
+      "quote-acbdd5edf2521d"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-c5f3d57a585d91",
