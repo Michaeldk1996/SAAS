@@ -123,6 +123,12 @@ Replaces round 3's "served very well and was never broken" opening and the 0–1
 - **A set or match point saved at a wide score (3+ games apart) is noise.** **Test:** "saved a match point at 5–1" refused.
 - **Wording:** "in the first set", never "in that set"; break points once, in words or in brackets, never both; "but finally broke"; no sentence opening with "So". **Test:** each refused.
 
+## Founder coaching, Brisbane + Hong Kong 2026 semi-final and final review (2026-12-06, round 5) — each one is a test on a report
+Replaces round 3's leader-side "still led" wording.
+- **No "still led".** A break back needs no score ("Medvedev broke back straight away"); a hold under pressure while behind reads "serving behind at 3–2, Kovacevic saved a break point and held"; two similar moments in one sentence ("had to save a break point at 3–2 and again at 4–3, before Nakashima finally took the set 6–4"). **Test:** "still led" refused; the sheet never says it.
+- **The opening carries key information** and no two reports open the same way: the sheet gives a semi-final winner his final number, his first final at the tournament and his first final since an event 6+ months back (`milestoneLines`). **Test:** the milestone test in `test-news-compose.mjs`.
+- **Break points carry the verdict only when they were a clear gap** (OUR READ: the winner broke 2+ more times and lost serve at most once); then with his own figures ("quite clutch, saving 7 of his 8 and converting 4 of 8"), no need to compare. Similar on both sides → conclude on what was seen in the match.
+
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
 - **The template report stays the source of truth** (`reportText`: one sentence per stored fact group). A model rewrites
   the sentences one for one in the founder's voice (`humanise.mjs`, pipeline only, key from Actions secrets); this

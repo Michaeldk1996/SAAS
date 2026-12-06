@@ -136,13 +136,14 @@ export function setStory(shard, m, bestOf = 3) {
         // founder 2026-11-17: in a set without a break, when and from where the break points were saved is the story
         const worst = bps > 0 ? Math.min(...st.scores.filter((sc) => gamePoint(sc, r)).map((sc) => (sc[r] === 3 ? sc[s] : 3))) : 3, from = worst === 0 ? ' from 0–40' : (worst === 1 ? ' from 15–40' : '');
         const hn = [clinch(s) ? `he was serving for the ${kind(s)}` : null, h[s] < h[r] ? `${N(r)} still led ${h[r]}–${h[s]}` : null].filter(Boolean);
-        if (!broken && bps > 0 && !clinch(r)) lines.push(h[s] < h[r] ? `${N(s)} saved ${pl(bps, 'break point')}${from} and held, so ${N(r)} still led only ${h[r]}–${h[s]}${clinch(s) ? ` (${N(s)} was serving for the ${kind(s)})` : ''}.` : `${N(s)} saved ${pl(bps, 'break point')}${from} and held for ${h[s]}–${h[r]}${hn.length ? ` (${hn.join('; ')})` : ''}.`);
+        if (!broken && bps > 0 && !clinch(r)) lines.push(h[s] < h[r] ? `Serving behind at ${prev[r]}–${prev[s]}, ${N(s)} saved ${pl(bps, 'break point')}${from} and held${clinch(s) ? ` (${N(s)} was serving for the ${kind(s)})` : ''}.` : `${N(s)} saved ${pl(bps, 'break point')}${from} and held for ${h[s]}–${h[r]}${hn.length ? ` (${hn.join('; ')})` : ''}.`);
         if (broken && bps > 1) needed = bps;
       }
       if (broken) {
         if (!breaks && j >= 3) level = `${prev.p1 === prev.p2 ? `${prev.p1}–${prev.p2}` : `${Math.max(prev.p1, prev.p2)}–${Math.min(prev.p1, prev.p2)}`}`;
         breaks++; if (firstBreakAt < 0) firstBreakAt = lines.length;
-        let t = h[r] < h[s] ? `${N(r)} broke back, but ${N(s)} still led ${h[s]}–${h[r]}` : `${N(r)} broke for ${h[r]}–${h[s]}`;
+        // founder 2026-12-06: a break back needs no score ("Medvedev broke back straight away"), never "but X still led"
+        let t = h[r] < h[s] ? `${N(r)} broke back` : `${N(r)} broke for ${h[r]}–${h[s]}`;
         const notes = [];
         if (needed) notes.push(`he needed ${needed} break points in that game`);
         if (lastBreakBy === s && lastBreakIdx === j - 1) notes.push('straight back');
@@ -335,6 +336,13 @@ export function milestoneLines({ m, w, l, round, histW = [], histL = [], eventKe
     const nth = slam(hw).filter((r) => rankOf(r.round) >= rn + 1).length + 1;
     if (nth <= 3) out.push(`${W} is in a Grand Slam ${next} for the ${ORDINAL(nth)} time in our records.`);   // the 8th time is not news
   } else if (rn === 6 && !fin(hw).length) out.push(`${W} reaches his first tour-level final in our records.`);
+  else if (rn === 6) {   // founder 2026-12-06: an opening with key information ("his first final in Brisbane", "his first final since ...")
+    const f = fin(hw).sort((x, y) => String(x.date).localeCompare(String(y.date))), lastF = f[f.length - 1], here = f.filter((r) => String(r.tournament || '').toLowerCase() === String(m.tour || '').toLowerCase());
+    out.push(`In our records this is tour-level final number ${f.length + 1} for ${W}.`);
+    if (!here.length) out.push(`It is his first final at this tournament in our records.`);
+    const gapD = lastF ? (Date.parse(m.date) - Date.parse(lastF.date)) / 864e5 : 0;
+    if (lastF && gapD >= 180) out.push(`His first final since ${String(lastF.tournament || '').replace(/^ATP /, '')} ${lastF.year || String(lastF.date).slice(0, 4)}.`);
+  }
   return out;
 }
 
@@ -539,6 +547,15 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     if (dw != null && dw < READ_DR_EVEN) read.push(`The points were close: dominance ratio ${W} ${dw.toFixed(2)}${dl != null ? `, ${L} ${dl.toFixed(2)}` : ''}. Never call the gap clear or the win dominant; say what decided it.`);
     else if (dw != null && dw >= READ_DR_DOMINANT) read.push(`${W} was quite dominant on points: a dominance ratio of ${dw.toFixed(2)}${dl != null ? ` against ${dl.toFixed(2)}` : ''}.`);
     const wc = sw.raw && sw.raw['Return:Break Points Converted'];
+    { const sv = sw.raw && sw.raw['Service:Break Points Saved'], cv = sw.raw && sw.raw['Return:Break Points Converted'], lsv = sl.raw && sl.raw['Service:Break Points Saved'], lcv = sl.raw && sl.raw['Return:Break Points Converted'];
+      const n = (o, k) => num(o && o[k]);
+      if (sv && cv && n(sv, 'total') > 0 && n(cv, 'total') > 0 && lsv && lcv) {
+        const wBreaks = n(cv, 'won'), lBreaks = n(lcv, 'won'), wSaved = n(sv, 'won'), wFaced = n(sv, 'total'), wConv = n(cv, 'total');
+        const clear = wBreaks - lBreaks >= 2 && (wFaced - wSaved) <= 1;
+        read.push(clear
+          ? `Break points were a clear gap: ${W} saved ${wSaved} of ${wFaced} and converted ${wBreaks} of ${wConv}, ${L} broke ${lBreaks} time${lBreaks === 1 ? '' : 's'}. You may call him clutch with his own figures ("quite clutch, saving ${wSaved} of his ${wFaced} break points"); no need to compare.`
+          : `Break points were similar on both sides (${W} broke ${wBreaks} time${wBreaks === 1 ? '' : 's'}, ${L} ${lBreaks}): not the story. Build the verdict on what was seen in the match, not on break points.`);
+      } }
     if (wc && num(wc.total) >= 2 && wc.won === wc.total) read.push(`${L} was broken on every break point he faced (${wc.won} of ${wc.total}): far from clutch on the big points.`);
     if (cw && cl && num(cw.under9Won) != null && num(cl.under9Won) != null && num(cw.over9Won) != null && num(cl.over9Won) != null) {
       if (cw.under9Won > cl.under9Won && cw.over9Won > cl.over9Won) read.push(`${W} won more points than ${L} in the short rallies and in the long ones.`);
@@ -738,6 +755,7 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   if (/\bmost recently\b/i.test(body)) fail.push('"most recently": say "their last meeting was in ..."');
   if (/speed index|out of 100/i.test(body)) fail.push('a speed index in the text: the pace in words, or the abstract speed');
   if (/\bin that set\b/i.test(body)) fail.push('"in that set": name the set');
+  if (/\bstill led\b/i.test(body)) fail.push('"still led": a break back needs no score; join similar moments in one sentence');
   if (/(?:^|[.!?]\s+)So\b/.test(body)) fail.push('a sentence opens with "So"');
   if ((body.match(/\baverage\b/gi) || []).length > 1) fail.push('his average compared more than once: give plain figures too');
   for (const x of body.split(/(?<=[.!?])\s+/)) if (/never (?:been )?broken|without (?:being|getting) broken|(?:was|got) not broken|didn't get broken/i.test(x) && !/serv/i.test(x)) fail.push('"never broken" without the serving performance it belongs to');
@@ -767,7 +785,7 @@ Shape (4 or 5 short paragraphs, one blank line between them, plain text: no titl
    - Say where the match stands after a set, with the sheet's own words ("to lead by two sets", "two sets to one", "two sets all", "one set away from the semi-final"). The reader always knows who is ahead.
    - One quote, set up before it: say what it refers to and what the player felt, so the reader does not have to work it out, and show the consequence right after it. Choose a lead-in that fits this quote ("It was new territory for him:", "On that game at 5–4 he said:", "Fritz knows he let it slip:"). Do not write "He explained it himself:".
    - Tell the moments of a set strictly in the order of the games: never a later score before an earlier one (wrong: "the set stayed on serve until 4–3 ... he saved a break point to hold for 3–2"). Every hold the winner made from 15–40 or 0–40 in a set is a moment worth telling, each with its score.
-   - Make clear who leads after every score you give. When the sheet adds "(X still led 4–3)", say it: "Cilic broke back, but Borges still led 4–3". Never skip games so that a score seems to jump.
+   - Make clear who leads, but never with "still led": a break back needs no score ("Medvedev broke back straight away"), and two similar moments go in one sentence ("Kovacevic had to save a break point on his serve at 3–2 and again at 4–3, before Nakashima finally took the set 6–4"). Never skip games so that a score seems to jump.
    - A set with no break went to 6–6: say both players held all the way to the tiebreak in a set dominated by the serve, then the tiebreak with its score ("it went to 6–6 again and Mmoh was the better player in the second tiebreak of the day, 7–4").
    - A line marked "the set was already decided" is never told: the set ends where it was decided ("4–0 up, he served it out 6–1").
    - In a best-of-three match, after the first set say "to lead by a set" and stop; never "one set away from the match".
@@ -800,6 +818,8 @@ How it reads:
 - Name the set: "in the first set", never "in that set".
 - Break points once: in words OR in brackets, never both ("he saved 5 of the 6 he faced", or "he saved five break points (5/6)"; never "saved 5 of the 6 he faced (5/6)").
 - Tell an effort fluently: "he needed four break points but finally broke for 5–3", not "he needed four break points but he broke for 5–3".
+- The opening carries key information from WHAT IT MEANS when there is any (his first final at this tournament, his first final since a given event, his final number), and no two reports of the week open the same way: never the formula "beat X in straight sets in the semi-final and is through to the final" again and again.
+- Break points carry the verdict only when OUR READ says they were a clear gap; then use his own figures ("quite clutch, saving 7 of his 8 break points and converting 4 of 8") without always comparing them to the loser's. When OUR READ says they were similar, conclude on what was seen in the match.
 - Never open a sentence with "So": "Musetti is through to the semi-finals", not "So Musetti is through ...".
 - Never describe a reaction, a feeling or a struggle ("shrugged off", "was bothered", "frustrated", "struggled") unless a SEEN IN THE MATCH line or his own words say so. Missing a chance is not a struggle.
 - The verdict names what really decided the match. In a match without a break, the tiebreaks decided it, not the break points. When the loser retired, the report tells the retirement and its reason when the sheet has one; the verdict stays short and never claims the winner was clearly better or that his serve decided it: the retirement may be why.

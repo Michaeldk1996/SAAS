@@ -106,7 +106,7 @@ await ok('set points and serving for a set come from the point scores (synthetic
   const m = { p1: 'A. Alpha', p2: 'B. Beta', finalScore: { display: '7-5', sets: [{ p1: 7, p2: 5 }], winner: 'p1' } };
   const s = setStory({ sets: [{ games }] }, m).join('\n');
   yes(s.includes('Beta saved 3 set points with Alpha leading 5–3 (Alpha serving).'), s);
-  yes(s.includes('Beta broke back, but Alpha still led 5–4 (Alpha was serving for the set).'), s);
+  yes(s.includes('Beta broke back (Alpha was serving for the set).'), s);
   yes(s.includes('Alpha broke for 7–5 (that game won him the set).'), s);
   // founder 2026-11-15: a point saved in a game he then lost anyway is not told
   const lost = games.slice(0, 11).concat(g(12, 'p2', 'p1', '7 - 5', ['15 - 0', '30 - 0', '40 - 0', '40 - 15', '40 - 30', '40 - 40', 'A - 40']));
@@ -592,10 +592,20 @@ await ok('coaching round 4 (2026-12-05): never-broken only with the serve, no sp
     yes(checkComposed(t, SHEET, { surnames: SUR }).failures.some((f) => /"career"/.test(f)), 'career with no title count on the sheet passed');
     const ts = { ...SHEET, text: SHEET.text + '\nIn our records this is tour-level title number 22 for him.', lines: [...(SHEET.lines || []), 'In our records this is tour-level title number 22 for him.'] };
     yes(!checkComposed(t, ts, { surnames: SUR }).failures.some((f) => /"career"/.test(f)), 'career refused although the sheet counts the title'); }
+  bad(GOOD.replace('All in all,', 'Medvedev broke back but Michelsen still led 2–1. All in all,'), /still led/);
   const rs = { ...SHEET, retiredAt: '2–0' };
   yes(checkComposed(GOOD, rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score not required');
   yes(!checkComposed(GOOD.replace('All in all,', 'He retired with the winner leading 2-0. All in all,'), rs, { surnames: SUR }).failures.some((f) => /score at the retirement/.test(f)), 'retirement score wrongly refused');
 });
+await ok('coaching round 5 (2026-12-06): a semi-final win carries its final number, first final here and first final since', async () => {
+  const m = { p1: 'D. Medvedev', p2: 'A. Michelsen', tour: 'ATP Brisbane', date: '2026-01-10' };
+  const h = [{ level: 'atp', round: 'Final', tournament: 'ATP Paris', year: 2024, date: '2024-11-03', won: false }, { level: 'atp', round: 'Final', tournament: 'ATP Rome', year: 2023, date: '2023-05-21', won: true }];
+  const out = milestoneLines({ m, w: 'p1', l: 'p2', round: 'Semi-finals', histW: h, histL: [] }).join(' | ');
+  yes(/final number 3 for Medvedev/.test(out) && /first final at this tournament/.test(out) && /first final since Paris 2024/.test(out), out);
+  const out2 = milestoneLines({ m, w: 'p1', l: 'p2', round: 'Semi-finals', histW: [{ ...h[0], tournament: 'ATP Brisbane', date: '2025-11-03' }], histL: [] }).join(' | ');
+  yes(!/first final at this tournament/.test(out2) && !/since/.test(out2), out2);
+});
+
 
 
 console.log(`\n${pass} passed, ${failed} failed`);
