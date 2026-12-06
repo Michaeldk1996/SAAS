@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T00:18:30.478Z",
+ "generatedAt": "2026-12-06T06:00:40.003Z",
  "tournaments": [
   {
    "key": "tour",
@@ -66,6 +66,43 @@
    },
    "latestTimestamp": "2026-11-08T14:20:00.000Z",
    "updatedAt": "2026-11-22T14:02:38.321Z"
+  },
+  {
+   "key": "AO26",
+   "season": "2026",
+   "name": "Australian Open",
+   "file": "news-ticker/AO26-2026.json",
+   "items": 132,
+   "byType": {
+    "report": 126,
+    "status": 6
+   },
+   "latestTimestamp": "2026-02-01T08:45:00.000Z",
+   "updatedAt": "2026-12-06T06:00:40.003Z"
+  },
+  {
+   "key": "ADL26",
+   "season": "2026",
+   "name": "Adelaide",
+   "file": "news-ticker/ADL26-2026.json",
+   "items": 26,
+   "byType": {
+    "report": 26
+   },
+   "latestTimestamp": "2026-01-17T04:40:00.000Z",
+   "updatedAt": "2026-12-06T05:02:59.734Z"
+  },
+  {
+   "key": "AKL26",
+   "season": "2026",
+   "name": "Auckland",
+   "file": "news-ticker/AKL26-2026.json",
+   "items": 27,
+   "byType": {
+    "report": 27
+   },
+   "latestTimestamp": "2026-01-17T01:10:00.000Z",
+   "updatedAt": "2026-12-06T04:26:38.290Z"
   },
   {
    "key": "BRI26",
