@@ -605,6 +605,27 @@ await ok('coaching round 5 (2026-12-06): a semi-final win carries its final numb
   const out2 = milestoneLines({ m, w: 'p1', l: 'p2', round: 'Semi-finals', histW: [{ ...h[0], tournament: 'ATP Brisbane', date: '2025-11-03' }], histL: [] }).join(' | ');
   yes(!/first final at this tournament/.test(out2) && !/since/.test(out2), out2);
 });
+await ok('coaching round 6 (2026-12-06): the notes step keeps whole-match judgements, set-long judgements, break moments, serve-outs, own words about the body and numbers said in words', async () => {
+  const { notesCheck } = await import('./news-ticker/ttv-interviews.mjs');
+  const T = 'kokkinakis grimacing there after that serve but still serving at two hundred kilometres an hour opelka with three forehand passes in that game and he breaks borges moved so well in the first set making him play the extra shot tabilo just looks smooth throughout every part of his game working paul handles the big man really well across the match mensik says today was very tough physically after the quarter final this morning mensik serving for the match at six five leaning on the second serve and baez breaks back';
+  const P = ['Kokkinakis', 'Opelka', 'Borges', 'Tabilo', 'Paul', 'Mensik', 'Baez'];
+  const n = (player, heading, note, heard) => ({ player, heading, tone: 'neutral', note, heard, set: null, games: null });
+  const r = notesCheck([
+    n('Kokkinakis', 'serve', 'Kokkinakis was grimacing after serving but still served at around 200 km/h.', 'kokkinakis grimacing there after that serve'),
+    n('Opelka', 'turning point', 'Opelka hit three forehand passes in the game where he broke.', 'opelka with three forehand passes in that game'),
+    n('Borges', 'movement', 'Borges moved well and made his opponent play an extra shot in the first set.', 'borges moved so well in the first set'),
+    n('Tabilo', 'highlight', 'Tabilo looked smooth throughout, with every part of his game working.', 'tabilo just looks smooth throughout every part'),
+    n('Mensik', 'body', 'Mensik said the day was very tough physically after his quarter-final that morning.', 'mensik says today was very tough physically'),
+    n('Mensik', 'turning point', 'Mensik failed to serve out the match at 6-5, leaning on second serves.', 'mensik serving for the match at six five'),
+  ], T, P);
+  yes(!r.dropped.length, JSON.stringify(r.dropped));
+  const hd = Object.fromEntries(r.notes.map((x) => [x.note.slice(0, 12), x.heading]));
+  yes(hd['Kokkinakis w'] === 'body' && hd['Tabilo looke'] === 'overall', JSON.stringify(hd));
+  // still refused: a single point with no moment, a number nobody said
+  const r2 = notesCheck([n('Opelka', 'forehand', 'Opelka hit a great forehand pass.', 'opelka with three forehand passes in that game'), n('Paul', 'serve', 'Paul served at 230 km/h.', 'paul handles the big man really well')], T, P);
+  yes(r2.dropped.length === 2, JSON.stringify(r2));
+});
+
 
 
 

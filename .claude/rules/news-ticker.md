@@ -129,6 +129,13 @@ Replaces round 3's leader-side "still led" wording.
 - **The opening carries key information** and no two reports open the same way: the sheet gives a semi-final winner his final number, his first final at the tournament and his first final since an event 6+ months back (`milestoneLines`). **Test:** the milestone test in `test-news-compose.mjs`.
 - **Break points carry the verdict only when they were a clear gap** (OUR READ: the winner broke 2+ more times and lost serve at most once); then with his own figures ("quite clutch, saving 7 of his 8 and converting 4 of 8"), no need to compare. Similar on both sides → conclude on what was seen in the match.
 
+## Founder coaching, Adelaide + Auckland 2026 review (2026-12-06, round 6) — the notes step kept too little
+- **A whole-match judgement is the conclusion's material** ("Tabilo looked smooth throughout", "Paul handled the tall big server very well across the match"): heading `overall`, never dropped as a highlight or "one point"; the sheet tags it [the whole match: use it in the conclusion].
+- **A set-long judgement is about the set** ("Borges moved well ... in the first set"), never "one point" (`NOTE_SPAN`).
+- **A break told with how it happened** ("Opelka finally broke with three forehand passes") and **a failed serve-out** ("Mensik served for the match at 6–5, leaned on second serves, Baez broke back") are moments, never noise or a bare score.
+- **The body:** what the commentators see (a grimace after serving) is a body event; what the player says about his own body ("very tough physically", "healthy again after injuries") is his own words (`NOTE_OWN_WORDS`) — both kept, told near the end as something to watch.
+- **A number said in words** ("two hundred") matches its digits. **Test:** "coaching round 6" in `tools/test-news-compose.mjs` (each case kept; a lone point and an unsaid number still refused).
+
 ## Match reports — the template is the facts; the wording is Michael's voice, checked sentence by sentence (founder 2026-11-12)
 - **The template report stays the source of truth** (`reportText`: one sentence per stored fact group). A model rewrites
   the sentences one for one in the founder's voice (`humanise.mjs`, pipeline only, key from Actions secrets); this
