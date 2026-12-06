@@ -205,6 +205,56 @@ Full source detail, book ladder, card and close rules: `.claude/rules/odds.md`.
 
 ---
 
+## Match stats — LOCKED (owner 2026-12-06)
+
+One design for every match stats view on the site. It replaces every older match stats bar rule (share-of-total bars,
+"W/UE and Dominance ratio are numbers only", outer radius 3, the 30 / 15 count floors, the news box's leader bar + chip).
+Code: `fhStatBarWidth` and the `FH_*` constants beside it in `bsp-consult-dashboard.html`. Never write a second width rule.
+
+- **Shape:** 6px tall, two halves meeting in the middle with a 2px gap, outer ends 1.5px (square like the filter buttons),
+  never a pill. Track and fill share the shape.
+- **Every row with a figure has a bar**, Dominance ratio and Winners / unforced errors included. The Dominance ratio box
+  carries its bar inside the box. A dash draws no bar; a row with no bar on either side draws no track.
+- **Length = the figure on a fixed scale, never a share of the two players' total:**
+
+  | Kind | Full bar | Constant |
+  |---|---|---|
+  | Rate (%) | 100% | none |
+  | Serve rating / Return rating | 400 / 350 | `FH_RATING_SCALE` |
+  | Dominance ratio, Winners / unforced errors | 2.00 | `FH_RATIO_SCALE` |
+  | Winners / total points, Unforced errors / total points | 0.30 | `FH_SHARE_SCALE` |
+  | Aces · Double faults · Winners · Unforced errors (match) | 20 · 10 · 80 · 80, or the higher of the two players if above | `FH_BAR_FLOOR` |
+  | The same counts in a Set view | 7 · 4 · 30 · 30 | `FH_BAR_FLOOR_SET` |
+  | Points per service game (Live page only) | 10 | inline |
+  | Serve quality / Return quality (news box only) | 10 | inline |
+
+  Everything but a rate stops at 90% of its half (`FH_BAR_CAP`).
+- **Rows, Points won:** Winners, Unforced errors, Winners / total points, Unforced errors / total points, Winners /
+  unforced errors, then the rest. Key stats shows the same rows from the same model. Set views carry the same rows.
+- **Colour is not part of this lock:** each host keeps its own bar colours (leader / trailer blue in Match analysis, white on
+  Head to Head, player colours on the Live page, blue in the news box).
+- **Where it applies (all converted 2026-12-06):** the shared sheet (`fhSheetStatsHtml`: Match Stats tab, every "click a
+  match for its stats" pop-up, Head to Head, player profile, Tournament reports), the recent-match panel (`msBarHtml`), the
+  Live page's Stats tab (`statsHtml` in the `#lvTab` block; the average ticks sit on the same rating scale) and the news
+  match-report box (`newsMsRow`; the difference chip is gone).
+- **Test:** in any view, Dominance ratio 1.00 fills 45% of its half; 0.15 winners per point fills 45%; a rate of 62% fills
+  62%; no bar end is rounded more than 1.5px.
+- Details and history: `.claude/rules/modal-match-stats.md`.
+
+## Derived lines pickers — best-of-five needs its own lines (owner 2026-12-06, IMPORTANT)
+
+The Cover rate by price band pickers (Match analysis → Market edge → Derived lines) are built for **best-of-three only**:
+games handicap −6.5 … +6.5 (`GH_LINES`), total games Over 19.5 … 25.5 (`TG_LINES`), set winner sets 1 to 3
+(`market-edge-core.js`). This first box always stays, with or without a bet105 price; only the second box
+("Lines against today's price") is limited to the lines bet105 offers, see `.claude/rules/modal-market-edge.md`. **Never show these lines for a best-of-five match.** Today a best-of-five match shows the
+"best-of-3 matches only" message instead of the card; keep that until best-of-five is built.
+
+When best-of-five is built, every picker must be adapted, not reused:
+- **Set winner:** sets 1 to 5; sets 4 and 5 count only the matches that played them (as set 3 does today).
+- **Games handicap and total games:** their own wider line lists for five sets. The owner rules the lists; do not guess them.
+- **History:** best-of-five lines are read from best-of-five matches only, never mixed with best-of-three.
+- **Test:** open a Grand Slam men's match: no best-of-three line is offered anywhere on the Derived lines view.
+
 ## Open question — do not resolve alone
 
 **Value % methodology.** Two different things wear one name, and this file and `design-export/README.md` disagree:
@@ -336,7 +386,7 @@ Surface-specific rulings moved out of this file so they load only when relevant:
 | Overview tab — the design build, identity/outcome colours, what a count opens, pop-up figures | `.claude/rules/modal-overview.md` |
 | Key Factors — model card, soft-book gap, tournament tier | `.claude/rules/modal-key-factors.md` |
 | Weather tab — venue files, archive (completed matches), venue-local times, MATCH badge vs header, severity config, model layer #12, venues | `.claude/rules/modal-weather.md` |
-| Match Stats tone rules, point-log, score header | `.claude/rules/modal-match-stats.md` |
+| Match Stats tone rules, point-log, score header (bar rules: the locked "Match stats" section above) | `.claude/rules/modal-match-stats.md` |
 | Match analysis News tab — feed, 5-day window, player_key join, N9 empty/unavailable, no sample | `.claude/rules/modal-news.md` |
 | Player Profile export parity | `.claude/rules/player-profile.md` |
 | Records counting (Tennis Explorer rules minus exhibitions, TEN-443), walkovers, retirements | `.claude/rules/pipeline-records.md` |
@@ -384,3 +434,105 @@ Every founder ruling is written into the right rules file the **same day** — a
 - **List exceptions inline with the rule**, so nobody applies a rule without seeing its carve-outs.
 - **Replace, don't append.** If a ruling reverses an earlier one, delete the earlier one. Superseded rules in context produce work against the wrong spec.
 - **Rationale goes in `BUILD-NOTES.md`.** This file carries the rule; the notes carry the reasoning.
+
+## Stat boxes — always left-aligned (owner 2026-12-06)
+Every stat box in Match analysis (label, big number, note) is left-aligned: all three lines start on one edge, in line with the table under them. Never centre a stat box. Wide boxes use 14px side padding, narrow ones (three or four in half a card) 10px.
+
+## Market edge tables — figure titles centred above their values (owner 2026-12-06)
+In the Market edge player boxes (Price sensitivity, Cover rate by price band, Lines against today's price) every figure column is centred and its title is centred above it (`colHead(cols, labels, from, true)`). The first text column stays left-aligned.
+
+## Match results in lists — W / L letters, never a dot or square (owner 2026-12-06)
+Every row of a match list marks the result with a green **W** or red **L** letter in the number font (Market edge pop-ups `meRes`, Key factors style box, Player profile speed pop-up, and the lists that already did). Not changed on purpose: strips that are a timeline, not a list (Head to head meeting dots in the two players' colours, form bars).
+
+## Form tab — no blue / white avatar rings (owner 2026-12-06)
+On the Form tab (Form boxes, Form data, Hot lines, Recent matches) player photos carry the neutral hairline only (`av(..., null, ...)`), never the blue / white player rings: the modal header already shows who is who and the tab uses no blue / white coding.
+
+## Player names in lists never wrap (owner 2026-12-06)
+An opponent / player name in a list row stays on one line and is cut with "…" (`white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0`), with the full name in the hover title. Never `overflow-wrap:anywhere` on a name.
+
+## Match lists — titles centred above their values (owner 2026-12-06)
+Form → Recent matches and the Market edge pop-up lists (owner: "choose one", then "left aligned"): every title and every value is left-aligned, one rule for all columns, so each title starts where its values start. The Score column is capped at 150px in both.
+
+## Form → Hot lines: a line opens its match list (owner 2026-12-06)
+
+The line dots on the Form tab and in Head to head → Hot lines are white (`--ma2-text`), never blue: filled = covered, ring = not covered, small grey = not eligible (owner 2026-12-06; blue is the first player's colour in the header).
+Clicking a hot line row opens `hotPop` (state `_fh.form.hotPop = '<player idx>|<line k>'`): four boxes (Matches · Covered · Rate · Against his average: this window's cover rate minus his rate on every match on file with the same surface / role filters, in points, green above, red below, grey on a small sample; no "Not eligible" box, that count sits under Matches) and every match of the window, newest first, marked Covered / Not covered / Not eligible. A dot still opens its own match (`event.stopPropagation()`).
+
+## Head to head tab follows the Form / Market edge rulings (owner 2026-12-06)
+
+- Meetings list: Date · W / L letter (from the first player's side) · Event (name on one line, cut with …, surface · level always on a second line) · Rd · Sets chip · Score · two closing prices. Every title and value left-aligned. Scores written `6-4 7-5`, no commas.
+- A hot line and each figure box (Sets won, Tiebreaks, Deciding sets) open the shared pop-up (`popShell`), not a drop-down. Hot-line pop-up (`h2HotPop`): Today's price · Covered · Rate · Gap, then every meeting newest first with W / L, score, "On this line" and Covered / Not covered / Not eligible as coloured text.
+- Hot lines show only from 3 comparable meetings (tab and Key factors card); dots are white.
+- Head to head photos: the record box keeps the blue / white ring (owner 2026-12-06: it is the key for the blue / white "who won" dots right below it). Price range and Meetings photos carry no ring: neutral hairline only (`av(..., null, ...)`). The player-coloured Most covered badge stays.
+- "Most covered" badge on Head to head takes the colour of the player the line belongs to: blue for the first player, white for the second, grey for a line with no player (totals, tiebreak, deciding set). On Form it stays the neutral chip (owner 2026-12-06).
+- Meetings box rows follow Form → Recent matches: header row with one rule under it, year heads without rules, rounded hover rows 8px inside the box, no chevron.
+- Hot lines "Today" column is 92px so a finished match's "Close 6.20" fits.
+- Hot lines "Today" price is a plain odd (`6.20`): no chip, no "Close" word, also for a finished match (owner 2026-12-06).
+- Sets won / Tiebreaks / Deciding sets boxes (owner 2026-12-06): built like the Form / Market edge boxes: three figure tiles on top (first player · second player · Total), then the list: Date · W/L letter (from the first player's side, for that set / tiebreak) · Event with "surface · level" on a second line · detail · small player photos (no ring) instead of initials, everything left-aligned.
+- Meetings: small player photos (no ring) head the two price columns; the winner's closing price is bold white, the loser's grey.
+- Price range hover list uses the pop-up surface (`--ma2-card`, `--ma2-shadow-pop`), not the bluish lifted fill.
+
+## Playing style tab follows the Head to head / Form rulings (owner 2026-12-06)
+- Record boxes: photo and name left-aligned, no blue / white ring (`av(..., null, ...)`); the three stat boxes (Record · Win rate · Vs other styles) keep label and figure on one line each, 10px sides.
+- Match lists (`psList`): Date · W / L letter (`meRes`) · Opponent · Score (`6-3 6-2`, no commas, capped at 150px) · Sets chip · Price · Opp. Every title and value left-aligned; the winner's closing price bold white, the loser's grey; one rule under the header only, tournament heads without rules, rounded hover rows 8px inside the box, no chevron; photos without ring.
+- The top Playing style card keeps the blue / white photo rings: they are the key for the blue and white lines of the shape.
+
+## Progression tab follows the Head to head / Playing style rulings (owner 2026-12-06)
+- Road boxes (`pgRoadBox`): photo without ring; scores `6-3 6-1`, no commas; Price · Opp. · DR titles and figures left-aligned; opponent names on one line, cut with …, full name on hover.
+- Road rows carry no W / L letter (every road match is a win) and the bold price marks the favourite, not the winner: both left as they were on purpose, the owner has not ruled on them.
+- Round by round: the small row photos in the measure boxes carry no ring; the summary box keeps the blue / white rings (the key for its blue and white bars).
+- The measures menu and a figure's hover tip use the pop-up surface (`--ma2-card`, `--ma2-shadow-pop`).
+
+## Tournament tab follows the Head to head / Playing style rulings (owner 2026-12-06)
+- Record lists (`trBox`, grid `TR_G`): the Meetings pattern — Date · W / L letter (`meRes`) · name · round · score without commas · Sets · two prices, all left-aligned; winner's price bold white; one rule under the header only; edition heads without rule; rounded hover rows 8px inside the box; no chevron.
+- Head card: the band word after Court speed and CPI ("Fast") is small grey Hanken (`bandW`), never bold mono with a "·".
+- Court speed | CPI switch is the shared `track`; the favourite-reliability bar is `--ma2-text`.
+- ROI pop-up (`#trRoiPop`, Database components from the read-only dashboard): styled only through scoped CSS in `match-analysis-v2.css` — 12px gap under the filters box, no "View" row, "Reset filters" at the right end of the Filters line in text colour. The Database page itself stays untouched.
+
+## Weather → Tournament week: the day hover box (owner 2026-12-06)
+- Built in `maWeatherV2` (not `aOddsTipHtml`), still on the shared tooltip (`data-aotip`): date, the hours line under it, then Max gusts · Avg wind · Feels-like max · Avg humidity · Rain chance max · Rain total — words in Hanken left, figures in mono right, a Concern-level figure red — and one small bottom line "source · fetched …" (a started match adds "Archived forecast, not observed").
+- Avg humidity is the day's `agg.hum` (the same figure as the opened day's Humidity box); no new fetch.
+
+## Weather tab tidy-up (owner 2026-12-06)
+- Tournament week: every day of the week in one row, all cards the same size, while a card keeps 84px; narrower than that the row wraps.
+- Day card status line: the dot, the words and the "+n" chip sit in one text flow, centred together.
+- A factor box with no effect sentence (Humidity in an opened day) draws no rule under its figure (`wxBox`).
+- "At match time" (Wind · Heat · Rain · Court speed) is unchanged; "Heat — high" keeps its wording even where it breaks onto two lines.
+
+## News tab (owner 2026-12-06)
+- **The list keeps one card per day** under its date line, with the arrow, the lines between rows and type / time at the right. A one-box list with a title row (the Meetings pattern) was tried and turned down: do not propose it again.
+- Our own report headlines write the score without commas, "… beat B. Shelton 3-6 6-3 7-6" (`nTitle`); an outlet's headline is never changed.
+- An opened report's stats box on a feed under 750px: full names on one line, the score centred under them (`.mnmsh`), never a name cut to "C. …".
+
+## A return on a small sample keeps its colour (owner 2026-12-06, "Colour them")
+- A return ("At flat 1% stake", total return, a band's P&L %) on 5–9 matches is green above zero and red below, like a full sample, and carries a "small sample" note or hover. This overrides the grey of `modal-analysis.md` for returns only: win rates and every other rate on 5–9 stay grey; under 5 still shows no figure.
+- Where: Overview pop-up (`maOvPopV2`), Market edge band rows and band pop-up, Key factors Market edge box and tournament favourites / underdogs.
+
+## Overview tab follows the Head to head / Playing style rulings (owner 2026-12-06)
+- Pop-up (`maOvPopV2`): the Meetings pattern — Date · W / L letter (`meRes`, no dot) · Opponent · Event · Rd · Sets chip · Score without commas · Price · Opp., all left-aligned; the winner's price bold white, the loser's grey; one rule under the title row only; rounded hover rows 8px inside the box; the head photo carries no ring.
+- Tab: Career and This season lists have Record and Won left-aligned under their titles; season rows carry no chevron. The card photos keep the blue / white ring (the key for the blue and white bars).
+
+## Match stats → "Match not played yet" (owner 2026-12-06)
+- The message (and its "Match in progress" version) is one card at the top of the tab in the look of the Weather tab's "Indoor event" panel: plain grey 34px icon with no box, 18px / 800 title, 12.5px grey line. Wording unchanged.
+- The markup is the read-only dashboard's `maMsNotPlayedHtml`; the look is set by the scoped `#aSectionMatchStats > .ma-ms-notplayed` block in `match-analysis-v2.css`.
+
+## Progression has ten measures (owner 2026-12-06, "Agree"; the one agreed edit of `bsp-consult-dashboard.html`)
+- The tenth measure is **"Unforced errors / total points"** (`ue`, `PG_METRICS`, right after Winners): unforced errors ÷
+  total points from the match box score, pooled over summed counts like every rate; draw average = `unforcedErrorsPct`.
+  **The lower figure leads** (`low: true`: the summary count, "leads by", the lit round cells).
+- "Winners" is named **"Winners / total points"** (same figure as before). Short labels: "Winners / pts", "UE / pts".
+- The old tests still expect nine measures: update them before any publish.
+
+## Today's Matches tidy-up (owner 2026-12-06, agreed from a Before / After switch)
+- **Streak on court tile:** the player's name is never cut; the phrase after it takes the "…" (`.mc-story__name` `flex:none`).
+- **Upcoming card:** 6px between the price and its chance (was 3px).
+- **Never light up one player row on its own** (owner: it looks as if a click opens that player's profile; the row opens
+  the match analysis, only the name opens the profile). **Card hover = Lift** (owner 2026-12-06, chosen from five live
+  versions; the whole-block wash was tried and turned down, as were Edge, Blue rim, Spotlight and Running light): the card
+  rises 2px with a deeper shadow while the pointer is on the head or a player row, never on a name or the star; nothing
+  lights up inside the card. Rules live at the end of `match-analysis-v2.css`.
+
+## Playing style → Record against each style: filters (owner 2026-12-06)
+- Window has three options: Last 52 weeks (364 days) · Last 24 months (730 days) · Career (`PS_RW` in `match-analysis-v2.js`). The title line and both match-list titles name the picked window.
+- No Tournament level filter (removed; `PS_FILT` holds rw, rs, sp, rk, fm only).
+- Filters panel: one line per filter, name on the left (118px), its buttons beside it; footer line with the count, Reset filters and Done.

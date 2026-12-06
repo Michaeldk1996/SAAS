@@ -1769,10 +1769,10 @@ window.sfEarlyFetch = function (u, init) {
      the centre (justify-content:flex-end) and grows leftward, the right grows
      rightward, so each side's length reads as its share of the raw stat. Colour
      is the player's side — never who is winning. */
-  :is(.modal-analysis,.pp-formsurface) .msheet-bar{ display:flex; gap:5px; height:8px; }
-  :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-half{ flex:1; background:var(--inner); border-radius:4px; overflow:hidden; }
+  :is(.modal-analysis,.pp-formsurface) .msheet-bar{ display:flex; gap:2px; height:6px; }   /* owner 2026-12-06: the sheet's bar shape (6px, gap 2, 1.5px ends) */
+  :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-half{ flex:1; background:var(--inner); border-radius:1.5px; overflow:hidden; }
   :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-half.p1{ display:flex; justify-content:flex-end; }
-  :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-fill{ height:100%; border-radius:4px; display:block; }
+  :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-fill{ height:100%; border-radius:1.5px; display:block; }
   :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-fill.p1{ background:var(--fh-pa); }
   :is(.modal-analysis,.pp-formsurface) .msheet-bar .msheet-fill.p2{ background:var(--fh-pb-solid); }
   /* Scope selector — mono pills beneath the view toggle. Quieter than .ms-subtab
@@ -6425,8 +6425,8 @@ const newsMoreBtn = (it, label) => `<button type="button" class="nx-more nx-seg"
 const newsQuotesHtml = qs => qs.map(q => `<div class="nx-q">${q.topic ? `<span class="nx-qt">${newsEscape(q.topic)}</span>` : ''}<div class="nx-qx">${newsEscape(q.text)}</div></div>`).join('');
 
 // The match report's stats box (README §4). Built from the rows both players have, in ONE fixed order (whatever the
-// feed sends; older feed labels read through their aliases); a row missing a figure never reaches it. Leader = the higher figure (the lower one on unforced errors); bar = 12 + |a−b| /
-// max(a,b) × 88 % of the leader's half, growing from the chip outwards; the chip = the unsigned difference.
+// feed sends; older feed labels read through their aliases); a row missing a figure never reaches it. Leader (bold figure) = the higher figure (the lower one on unforced errors);
+// bars = the locked Match Stats bar rules (see newsMsRow).
 function newsFigFmt(v, k){ return k === '%' ? Math.round(v) + '%' : k === '0' ? String(Math.round(v)) : Number(v).toFixed(k === '1' ? 1 : 2); }
 const NEWS_MS_ORDER = [['Dominance ratio'], ['Serve quality'], ['Unreturned serves'], ['1st serve in'], ['1st serve points won', '1st serve won'],
   ['2nd serve points won', '2nd serve won'], ['Return quality'], ['Baseline points won'], ['Ratio W/UE', 'Winners / unforced'],
@@ -6435,12 +6435,14 @@ const newsMsOrdered = rows => NEWS_MS_ORDER.map(names => { const r = (rows || []
   return r && r[1] != null && r[2] != null && Number.isFinite(+r[1]) && Number.isFinite(+r[2]) ? [names[0], +r[1], +r[2], ...r.slice(3)] : null; }).filter(Boolean);
 function newsMsRow(r){
   const [label, x, y, k, low] = r, lowWins = !!low;
-  const aLead = lowWins ? x < y : x > y, bLead = lowWins ? y < x : y > x, hi = Math.max(Math.abs(x), Math.abs(y)) || 1, d = Math.abs(x - y);
-  const w = (12 + d / hi * 88).toFixed(1) + '%';
+  const aLead = lowWins ? x < y : x > y, bLead = lowWins ? y < x : y > x;
   const cls = lead => lead ? 'lead' : '', full = k === 'dr';   // v3: the dominance ratio follows the leader rule too, no green / red
-  const diff = d === 0 ? 'Level' : k === '%' ? Math.round(d) + ' pts' : k === '0' ? String(Math.round(d)) : d.toFixed(k === '1' ? 1 : 2);
+  // Bars = the locked Match Stats bar rules (owner 2026-12-06): both players get a bar, each on its own kind's fixed scale
+  // (a %: 100 = the half; a ratio: 2.00; per point: 0.30; a 0 to 10 quality mark: 10). No difference chip.
+  const per = /\/ points?$/.test(label), ratio = k === 'dr' || /W\/UE/.test(label);
+  const w = v => (fhStatBarWidth(k === '%' ? 'pct' : ratio ? 'ratio' : 'rating', per ? v * 100 : v, null, per ? FH_SHARE_SCALE : 10) || 0).toFixed(1) + '%';
   return `<div class="nx-r${full ? ' full' : ''}"><div class="nx-rf"><span class="nx-fa ${cls(aLead, x)}">${newsFigFmt(x, k)}</span><span class="nx-lab">${newsEscape(label)}</span><span class="nx-fb ${cls(bLead, y)}">${newsFigFmt(y, k)}</span></div>`
-    + `<div class="nx-rl"><span class="nx-tr a"><span class="nx-bar" style="width:${aLead ? w : '0%'}"></span></span><span class="nx-chip">${diff}</span><span class="nx-tr b"><span class="nx-bar" style="width:${bLead ? w : '0%'}"></span></span></div></div>`;
+    + `<div class="nx-rl"><span class="nx-tr a"><span class="nx-bar" style="width:${w(x)}"></span></span><span class="nx-tr b"><span class="nx-bar" style="width:${w(y)}"></span></span></div></div>`;
 }
 function newsMsBoxHtml(it, compact){
   const ms = it.ms, A = it.players[0] || { name: ms.a }, B = it.players[1] || { name: ms.b };
@@ -15703,7 +15705,7 @@ function fhFormPlayer(m, idx, st){
     medP: priceMetric(() => fhMedian(priced.map(r => r.price)), fhOdd),
     medO: priceMetric(() => fhMedian(priced.map(r => r.oppPrice)), fhOdd),
     oppElo: oppEloM,
-    flat: priceMetric(() => priced.reduce((s, r) => s + (r.won ? r.price - 1 : -1), 0), v => fhSigned(v, 1, 'u')),
+    flat: priceMetric(() => priced.reduce((s, r) => s + (r.won ? r.price - 1 : -1), 0), v => fhSigned(v, 1, '%')),
     elo: eloChg,
     load: rest == null ? { v: null, val: FH_DASHC, aside: '', sub: 'not enough data' } : { v: in28, val: in28 + ' in 28d', aside: '', sub: rest + 'd rest' },
     m714: played.length ? { v: m14, val: m7 + ' / ' + m14, aside: '', sub: '' } : { v: null, val: FH_DASHC, aside: '', sub: 'not enough data' },
@@ -16224,9 +16226,16 @@ function fhCloseSheet(){ const h = document.getElementById('fhSheet'); if (h) h.
 //   missing → no bar on that side; the other side's bar is unaffected
 //   Dominance ratio → number only, no bar
 // Floors and scales ruled by Michael 2026-09-24.
-const FH_BAR_FLOOR = { aces: 30, df: 15, winners: 80, ue: 80 };
+// owner 2026-12-06: aces 30 → 20 and double faults 15 → 10, so those two bars run a bit longer.
+const FH_BAR_FLOOR = { aces: 20, df: 10, winners: 80, ue: 80 };
+// A set view counts one set, so its count bars use a third of the match floors (owner 2026-12-06: long bars where needed).
+const FH_BAR_FLOOR_SET = { aces: 7, df: 4, winners: 30, ue: 30 };
 const FH_RATING_SCALE = { serve: 400, return: 350 };
 const FH_BAR_CAP = 90;
+const FH_RATIO_SCALE = 2;
+// owner 2026-12-06: winners / unforced errors per point played draw on a fixed scale too: 0.30 (cell value 30) = FH_BAR_CAP,
+// so a typical 0.17 (the median of both over the 2 to 5 Nov 2026 board; highest seen 0.29) fills about half.
+const FH_SHARE_SCALE = 30;
 // Price range (ruling 2026-09-24): a range built from fewer than this many priced meetings shows its
 // count as a chip (n=1 already had one; n=2 now does too).
 const FH_PRICE_THIN = 3;
@@ -16238,6 +16247,10 @@ function fhStatBarWidth(kind, v, other, k){
     const den = Math.max(v, o, k || 0);
     return den > 0 ? Math.min(FH_BAR_CAP, Math.max(0, v) / den * FH_BAR_CAP) : 0;
   }
+  // owner 2026-12-06: a ratio (Dominance ratio, W/UE) draws a bar too, on a fixed scale like a rating: FH_RATIO_SCALE (2.00)
+  // maps to FH_BAR_CAP, so an even 1.00 is half of that and the length never depends on the opponent's figure.
+  // 2.00 = about the 95th percentile of both ratios over the 80 player-matches of the 2 to 5 Nov 2026 board (median 1.0).
+  if (kind === 'ratio') return Math.max(0, Math.min(FH_BAR_CAP, v / FH_RATIO_SCALE * FH_BAR_CAP));
   if (kind === 'rating') return k > 0 ? Math.max(0, Math.min(FH_BAR_CAP, v / k * FH_BAR_CAP)) : null;
   return null;
 }
@@ -16289,7 +16302,8 @@ function fhRatingCell(h){
   if (!h || h.v == null) return { v: null, txt: FH_DASHC, sub: '', title: 'Needs ' + ((h && h.missing) || []).join(', ') };
   return { v: h.v, txt: String(Math.round(h.v)), sub: '', title: '' };
 }
-function fhSheetModel(joined){
+function fhSheetModel(joined, isSet){
+  const FL = isSet ? FH_BAR_FLOOR_SET : FH_BAR_FLOOR;
   const A = joined ? joined.own : null, B = joined ? joined.opp : null;
   const rate = (k, z) => [fhRateCell(A, k, z), fhRateCell(B, k, z)];
   const first = [fhFirstInCell(A), fhFirstInCell(B)];
@@ -16331,18 +16345,24 @@ function fhSheetModel(joined){
   const wue = [0, 1].map(i => { const w = win[i], u = ue[i];
     return (w.v == null || u.v == null || !u.v) ? { v: null, txt: FH_DASHC, sub: '', title: u.v === 0 ? 'No unforced errors' : (w.title || u.title) }
       : { v: w.v / u.v, txt: (w.v / u.v).toFixed(2), sub: '(' + w.v + '/' + u.v + ')', title: '' }; });
+  // Winners / unforced errors per point played (owner 2026-12-06: in the Match view too, after Unforced errors; Key stats
+  // reads these same rows). Total points played = either side's Total points won denominator.
+  const tp = [tpw[0], tpw[1]].map(c => c.total).find(t => t > 0) || null;
+  const share = c => (c.v == null || !tp) ? { v: null, txt: FH_DASHC, sub: '', title: tp ? c.title : 'Needs the match\'s total points' }
+    : { v: c.v / tp * 100, txt: (c.v / tp).toFixed(2), sub: '(' + c.v + '/' + tp + ')', title: '' };
   // TEN-338 (D2): every % in the sheet goes through the one gate, on its own count (fhGateCell).
   const row = (label, cells, kind, k) => ({ label, a: kind === 'pct' ? fhGateCell(cells[0]) : cells[0], b: kind === 'pct' ? fhGateCell(cells[1]) : cells[1], kind, k });
   const sections = [
     { title: 'Service', rows: [
-      row('Serve rating', sr, 'rating', FH_RATING_SCALE.serve), row('Aces', aces, 'count', FH_BAR_FLOOR.aces),
-      row('Double faults', dfs, 'count', FH_BAR_FLOOR.df), row('1st serve %', first, 'pct'),
+      row('Serve rating', sr, 'rating', FH_RATING_SCALE.serve), row('Aces', aces, 'count', FL.aces),
+      row('Double faults', dfs, 'count', FL.df), row('1st serve %', first, 'pct'),
       row('1st serve points won', f1, 'pct'), row('2nd serve points won', f2, 'pct'), row('Break points saved', bps, 'pct') ] },
     { title: 'Return', rows: [
       row('Return rating', rr, 'rating', FH_RATING_SCALE.return), row('1st return points won', r1, 'pct'),
       row('2nd return points won', r2, 'pct'), row('Break points converted', bpc, 'pct') ] },
     { title: 'Points won', rows: [
-      row('Winners', win, 'count', FH_BAR_FLOOR.winners), row('Unforced errors', ue, 'count', FH_BAR_FLOOR.ue),
+      row('Winners', win, 'count', FL.winners), row('Unforced errors', ue, 'count', FL.ue),
+      { label: 'Winners / total points', a: share(win[0]), b: share(win[1]), kind: 'rating', k: FH_SHARE_SCALE }, { label: 'Unforced errors / total points', a: share(ue[0]), b: share(ue[1]), kind: 'rating', k: FH_SHARE_SCALE },
       row('Winners / unforced errors', wue, 'ratio'), row('Net points won', net, 'pct'), row('Service points won', spw, 'pct'), row('Return points won', rpw, 'pct'), row('Pressure points', pr, 'pct'),
       row('Total points won', tpw, 'pct') ] },
   ];
@@ -16386,7 +16406,7 @@ function fhSheetRowHtml(s){
   // TEN-380 review item 5 / ruling 11 (founder 2026-10-04): a number-only row (kind 'ratio': Dominance ratio, W/UE) draws
   // no track at all — not an empty one. Founder review 2 (2026-10-04): the same for any row where neither side has a bar
   // (both "—", or counts only) — a track is drawn only under a row that carries at least one fill.
-  const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));   // "—", counts only, or a real 0 | 0: no fill → no track
+  const noTrack = !(aW > 0) && !(bW > 0);   // "—", counts only, or a real 0 | 0: no fill → no track
   const fill = (w, col, c) => w == null ? '' : `<span class="fh-sbar" style="height:6px; width:${w.toFixed(1)}%; background:${c && c.gate === 'small' ? MA_GREY : col};"></span>`;
   return `<div class="fh-srow" style="display:flex; flex-direction:column; gap:6px;">
       <div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:baseline; gap:12px;">
@@ -16395,8 +16415,8 @@ function fhSheetRowHtml(s){
         <span${s.b.title ? ` title="${fhEsc(s.b.title)}"` : ''} style="display:flex; align-items:baseline; gap:7px; justify-content:flex-end;">${sub(s.b)}${val(s.b, fig('b').c, fig('b').w)}</span>
       </div>${noTrack ? '' : `
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">
-        <span class="fh-shalf" style="display:flex; justify-content:flex-end; height:6px; background:var(--track); border-radius:3px 0 0 3px; overflow:hidden;">${fill(aW, aCol, s.a)}</span>
-        <span class="fh-shalf" style="display:flex; height:6px; background:var(--track); border-radius:0 3px 3px 0; overflow:hidden;">${fill(bW, bCol, s.b)}</span>
+        <span class="fh-shalf" style="display:flex; justify-content:flex-end; height:6px; background:var(--track); border-radius:1.5px 0 0 1.5px; overflow:hidden;">${fill(aW, aCol, s.a)}</span>
+        <span class="fh-shalf" style="display:flex; height:6px; background:var(--track); border-radius:0 1.5px 1.5px 0; overflow:hidden;">${fill(bW, bCol, s.b)}</span>
       </div>`}
     </div>`;
 }
@@ -16405,7 +16425,7 @@ function fhSheetRowHtml(s){
 function fhSheetRowMa2(s, aW, bW){
   const val = (c, right) => `<span${c.gate ? ` data-ma-gate="${c.gate}"` : ''} style="font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:700; color:${c.gate === 'small' ? 'var(--ma2-grey)' : c.v == null && !c.gate ? 'var(--ma2-quiet)' : 'var(--ma2-text)'};${right ? ' text-align:right;' : ''}">${fhEsc(c.txt)}</span>`;
   const sub = c => c.sub ? `<span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ma2-quiet);">${fhEsc(c.sub)}</span>` : '';
-  const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));
+  const noTrack = !(aW > 0) && !(bW > 0);
   const T = 'color-mix(in srgb, var(--ma2-white) 7%, transparent)';
   const fill = (w, col, c, rad) => w == null ? '' : `<span class="fh-sbar" style="width:${w.toFixed(1)}%; background:${c && c.gate === 'small' ? 'var(--ma2-grey)' : col}; border-radius:${rad};"></span>`;
   return `<div class="fh-srow" style="display:flex; flex-direction:column; gap:7px;">
@@ -16415,8 +16435,8 @@ function fhSheetRowMa2(s, aW, bW){
         <span${s.b.title ? ` title="${fhEsc(s.b.title)}"` : ''} style="display:flex; align-items:baseline; gap:7px; justify-content:flex-end;">${sub(s.b)}${val(s.b, true)}</span>
       </div>${noTrack ? '' : `
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; height:6px;">
-        <span class="fh-shalf" style="position:relative; display:flex; justify-content:flex-end; background:${T}; border-radius:3px 0 0 3px;">${fill(aW, 'var(--ma2-blue)', s.a, '3px 0 0 3px')}</span>
-        <span class="fh-shalf" style="position:relative; display:flex; justify-content:flex-start; background:${T}; border-radius:0 3px 3px 0;">${fill(bW, 'var(--ma2-text)', s.b, '0 3px 3px 0')}</span>
+        <span class="fh-shalf" style="position:relative; display:flex; justify-content:flex-end; background:${T}; border-radius:1.5px 0 0 1.5px;">${fill(aW, 'var(--ma2-blue)', s.a, '1.5px 0 0 1.5px')}</span>
+        <span class="fh-shalf" style="position:relative; display:flex; justify-content:flex-start; background:${T}; border-radius:0 1.5px 1.5px 0;">${fill(bW, 'var(--ma2-text)', s.b, '0 1.5px 1.5px 0')}</span>
       </div>`}
     </div>`;
 }
@@ -16453,8 +16473,8 @@ const maSheetNaNote = () => `<span class="ma-sheet-na" style="font-size:10.5px; 
 // player profile, which shares this head, keeps its layout.
 // TEN-380 (step 3 reference): the band = --inner with no edge (a 1px transparent border keeps the geometry), caps 800.
 function fhSheetSectionHead(t){ if (fhSheetTone() === 'ma2') return `<span data-mssec="" class="fh-band" style="display:block; text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:800; letter-spacing:0.10em; text-transform:uppercase; color:var(--ma2-text); background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 5%, transparent); border-radius:8px; padding:8px 0;">${fhEsc(t)}</span>`; return `<span class="fh-band" style="display:block; text-align:center; font-family:var(--font-words); font-size:10.5px; font-weight:800; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-label); background:var(--inner); border:1px solid transparent; border-radius:8px; padding:8px 0;">${fhEsc(t)}</span>`; }
-function fhSheetStatsHtml(joined, emptyMsg){
-  const M = fhSheetModel(joined || null);
+function fhSheetStatsHtml(joined, emptyMsg, isSet){
+  const M = fhSheetModel(joined || null, isSet);
   const head = fhSheetSectionHead;
   // TEN-402 (ticket item 8, the Head to Head page's sheet only — the Match and Set scopes' Dominance ratio card, as its Key
   // stats row): the better figure white 700, the other --text-label 500 (fhSheetBetter: a tie or a dash marks neither).
@@ -16463,16 +16483,23 @@ function fhSheetStatsHtml(joined, emptyMsg){
   const drBetter = null;   // Head to Head rebuild: the page's sheet draws by player (drFig), no better-figure emphasis
   // Head to Head rebuild (DF L459–463): A's figure the page blue, B's white, both 700.
   const drFig = (i, side) => (M.dr[i].txt === FH_DASHC ? `font-weight:700; color:${FH_DASH};` : drBetter !== null || fhSheetTone() !== 'h2h' ? (!drBetter || drBetter === side ? 'font-weight:700; color:var(--text);' : 'font-weight:500; color:var(--text-label);') : 'font-weight:700; color:' + (side === 'a' ? 'var(--h2h-blue)' : 'var(--h2h-text)') + ';');
+  // owner 2026-12-06: the box carries the Dominance ratio bar too (same scale and shape as the Key stats row).
+  const drW = M.dr.map(d => fhStatBarWidth('ratio', d.txt === FH_DASHC ? null : Number(d.txt)));
+  const drHalf = (w, col, T, right) => `<span class="fh-shalf" style="display:flex; justify-content:${right ? 'flex-start' : 'flex-end'}; background:${T}; border-radius:${right ? '0 1.5px 1.5px 0' : '1.5px 0 0 1.5px'};">${w == null ? '' : `<span class="fh-sbar" style="width:${w.toFixed(1)}%; background:${col}; border-radius:${right ? '0 1.5px 1.5px 0' : '1.5px 0 0 1.5px'};"></span>`}</span>`;
+  const drBar = (ca, cb, T) => !(drW[0] > 0) && !(drW[1] > 0) ? '' : `<div data-msdrbar="" style="grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:2px; height:6px;">${drHalf(drW[0], ca, T)}${drHalf(drW[1], cb, T, true)}</div>`;
+  const drTone = fhSheetTone() === 'h2h' ? ['var(--h2h-blue)', 'var(--h2h-text)'] : fhSheetTone() === 'pp2' ? ['var(--link)', 'var(--text)'] : [drW[0] != null && drW[1] != null && drW[0] < drW[1] ? 'var(--bar-2)' : 'var(--bar)', drW[0] != null && drW[1] != null && drW[1] < drW[0] ? 'var(--bar-2)' : 'var(--bar)'];
   const dr = `<div style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; background:var(--inner); border:1px solid var(--line); border-radius:10px; padding:16px 20px;">
       <span class="fh-dr-a" title="${fhEsc(M.dr[0].title)}" style="${FH_MONO} font-size:24px; ${drFig(0, 'a')}">${M.dr[0].txt}</span>
       <span style="font-family:var(--font-words); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-label);">Dominance ratio</span>
       <span class="fh-dr-b" title="${fhEsc(M.dr[1].title)}" style="${FH_MONO} font-size:24px; ${drFig(1, 'b')} text-align:right;">${M.dr[1].txt}</span>
+      ${drBar(drTone[0], drTone[1], 'var(--track)')}
     </div>`;
   const ma2 = fhSheetTone() === 'ma2';
   const drMa2 = `<div data-msdr="" style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 5%, transparent); border-radius:8px; padding:14px 20px;">
       <span class="fh-dr-a" title="${fhEsc(M.dr[0].title)}" style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; color:${M.dr[0].txt === FH_DASHC ? 'var(--ma2-quiet)' : 'var(--ma2-text)'};">${M.dr[0].txt}</span>
       <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--ma2-text);">Dominance ratio</span>
       <span class="fh-dr-b" title="${fhEsc(M.dr[1].title)}" style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; color:${M.dr[1].txt === FH_DASHC ? 'var(--ma2-quiet)' : 'var(--ma2-text)'}; text-align:right;">${M.dr[1].txt}</span>
+      ${drBar('var(--ma2-blue)', 'var(--ma2-text)', 'color-mix(in srgb, var(--ma2-white) 7%, transparent)')}
     </div>`;
   const secs = M.sections.map(sec => `<div style="display:flex; flex-direction:column; gap:${ma2 ? 14 : 13}px;">${head(sec.title)}${sec.rows.map(fhSheetRowHtml).join('')}</div>`).join('');
   const note = !joined ? maSheetNaNote()
@@ -16488,19 +16515,15 @@ function fhSheetKeyModel(joined){
   const M = fhSheetModel(joined || null);
   const find = (sec, label) => M.sections[sec].rows.find(r => r.label === label);
   const sr = find(0, 'Serve rating'), rr = find(1, 'Return rating');
-  const win = find(2, 'Winners'), ue = find(2, 'Unforced errors'), tpw = find(2, 'Total points won');
-  // total points played in the match = either side's Total points won denominator
-  const tp = [tpw.a, tpw.b].map(c => c.total).find(t => t > 0) || null;
-  const share = c => (c.v == null || !tp) ? { v: null, txt: FH_DASHC, sub: '', title: tp ? c.title : 'Needs the match\'s total points' }
-    : { v: c.v / tp * 100, txt: (c.v / tp).toFixed(2), sub: '(' + c.v + '/' + tp + ')', title: '' };
+  const wtp = find(2, 'Winners / total points'), utp = find(2, 'Unforced errors / total points');
   const drc = d => d.txt === FH_DASHC ? { v: null, txt: FH_DASHC, sub: '', title: d.title } : { v: Number(d.txt), txt: d.txt, sub: '', title: d.title };
   const row = (label, a, b, kind, k) => ({ label, a, b, kind, k });
   return [
     row('Dominance ratio', drc(M.dr[0]), drc(M.dr[1]), 'ratio'),
     row('Serve rating', sr.a, sr.b, 'rating', FH_RATING_SCALE.serve),
     row('Return rating', rr.a, rr.b, 'rating', FH_RATING_SCALE.return),
-    row('Winners / total points', share(win.a), share(win.b), 'pct'),
-    row('Unforced errors / total points', share(ue.a), share(ue.b), 'pct'),
+    row('Winners / total points', wtp.a, wtp.b, 'rating', FH_SHARE_SCALE),
+    row('Unforced errors / total points', utp.a, utp.b, 'rating', FH_SHARE_SCALE),
     row('Winners / unforced errors', M.wue[0], M.wue[1], 'ratio'),
   ];
 }
@@ -16558,7 +16581,7 @@ function fhSheetRender(slot){
     body = S.matchLoading ? `<div class="acomingsoon" style="padding:10px 0 2px;">Loading match stats…</div>`
       : S.scope === 'key' ? fhSheetKeyHtml(S.match) : fhSheetStatsHtml(S.match, FH_NO_MATCH_STATS_MSG);
   } else {
-    body = fhSheetStatsHtml(S.sets && S.sets[S.scope], 'No per-set stats for this match.');
+    body = fhSheetStatsHtml(S.sets && S.sets[S.scope], 'No per-set stats for this match.', true);
   }
   host.innerHTML = fhSheetSeg(tabs) + body;
   _fhSheetToneNow = null;
@@ -17632,7 +17655,7 @@ function trProfileBacking(key, name, t){
   const n = P.priced.length;
   // the tab tile's own words (trTilesHtml): units at any priced n, "vs market" from TR_VS_MKT_MIN priced rows (D6)
   const v = { units: P.units, n, rows: P.all.length, vm: P.vm, nb: P.priced.filter(r => r.book === 'B').length,
-    unitsTxt: n ? meSg(P.units, 1, 'u') : null, vmTxt: P.vm != null && n >= TR_VS_MKT_MIN ? meSg(P.vm, 1, 'pt') + ' vs market' : null,
+    unitsTxt: n ? meSg(P.units, 1, '%') : null, vmTxt: P.vm != null && n >= TR_VS_MKT_MIN ? meSg(P.vm, 1, 'pt') + ' vs market' : null,
     small: maGate(n).mode === 'small' };
   _trProfileMemo.set(k + '|' + t.name, { P, v });
   return v;
@@ -18637,7 +18660,7 @@ function kfH2hTallies(F){
 // only, this match excluded; the whole-match box scores; the draw average of the active event). Per player his record
 // on the road; per metric his pooled figure over his rounds (pgFig: a rate through the gate on its own count) and the
 // draw average (pgDrawFig). Pressure points stays (founder TEN-380 Q8) and has no draw average (founder Q7).
-const KF_PG_SHORT = { firstServeWon: '1st serve pts won', secondServeWon: '2nd serve pts won', wue: 'Winners / UE', winners: 'Winners / total pts' };
+const KF_PG_SHORT = { firstServeWon: '1st serve pts won', secondServeWon: '2nd serve pts won', wue: 'Winners / UE', winners: 'Winners / total pts', ue: 'UE / total pts' };
 
 // ---- 8 · News (span 2) ----
 // The News tab's articles for each player inside the feed's 5-day window (aNewsArticlesFor: player_key, the resolver
@@ -24073,7 +24096,9 @@ const PG_METRICS = [
   { key: 'firstServeWon', name: '1st serve points won', kind: 'pct' },
   { key: 'secondServeWon', name: '2nd serve points won', kind: 'pct' },
   { key: 'wue', name: 'Winners / unforced errors', kind: 'ratio' },
-  { key: 'winners', name: 'Winners', kind: 'pct' },
+  { key: 'winners', name: 'Winners / total points', kind: 'pct' },
+  // owner 2026-12-06: the tenth measure. low = the lower figure leads (fewer unforced errors is better).
+  { key: 'ue', name: 'Unforced errors / total points', kind: 'pct', low: true },
   { key: 'pressure', name: 'Pressure points', kind: 'pct', noDraw: true },
 ];
 const PG_NO_DRAW = 'Draw average: only for events on this week’s board (tournament-progression.json holds the active ATP events).';
@@ -24094,7 +24119,7 @@ function pgSameEvent(a, b){
 }
 function pgMatchEk(m){ const k = eventKeyOfMatch(m); return /^\d+$/.test(k) ? k : null; }   // a hash id (live cards) carries no event key
 
-// One whole-match box side (matchStatsFromShard → { own, opp }) → the nine figures, own player's side. Every rate
+// One whole-match box side (matchStatsFromShard → { own, opp }) → the ten figures, own player's side. Every rate
 // carries its count ({ v, won, total }); a rate the feed sent without one is not used.
 function pgBoxMetrics(j){
   const A = j && j.own;
@@ -24117,6 +24142,7 @@ function pgBoxMetrics(j){
     secondServeWon: rate(fhRateCell(A, 'Service:2nd serve points won', '')),
     wue: !noWue && Number.isFinite(w) && u > 0 ? { v: w / u, w, u } : { v: null },
     winners: !noWue && Number.isFinite(w) && tp ? { v: w / tp.total * 100, won: w, total: tp.total } : { v: null },
+    ue: !noWue && Number.isFinite(u) && tp ? { v: u / tp.total * 100, won: u, total: tp.total } : { v: null },
     pressure: pr && pr.v != null ? { v: pr.v, won: pr.won, total: pr.total } : { v: null },
   };
 }
@@ -24150,7 +24176,7 @@ function pgTpMetrics(x, o){
   const fin = v => (v != null && v !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
   const out = {
     firstServe: fin(M.firstServePct), firstServeWon: fin(M.firstServeWonPct), secondServeWon: fin(M.secondServeWonPct),
-    winners: fin(M.winnersPct), wue: fin(M.winnersUnforcedRatio),
+    winners: fin(M.winnersPct), ue: fin(M.unforcedErrorsPct), wue: fin(M.winnersUnforcedRatio),
     serveRating: H.serve({ firstIn: M.firstServePct, firstWon: M.firstServeWonPct, secondWon: M.secondServeWonPct, svGames: pct(M.svHold), aces: M.aces, dfs: M.dfs }).v,
     returnRating: H.ret({ ret1: pct(M.ret1), ret2: pct(M.ret2), retGames: pct(M.retGames), bpConv: pct(M.bpConv) }).v,
     dominance: null, pressure: null,
@@ -24241,7 +24267,7 @@ function pgEnsureData(m){
   return m._pgP;
 }
 
-// The tab's model: draw rounds, both roads, and the nine metric cards.
+// The tab's model: draw rounds, both roads, and the ten metric cards.
 function pgModel(m){
   const D = m._pg, tourn = pgTourName(m), last = n => fhSurname(n);
   const aS = last(m.p1), bS = last(m.p2);
@@ -28689,7 +28715,7 @@ window.DatabaseTab = (function(){
   function fmtPct(x){ if(x==null) return '—'; var v=x*100; return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+'%'; }  // TEN-399: true minus
   function fmtPP(v){ return (v>=0?'+':'')+v.toFixed(2).replace('-','\u2212')+' pts'; }   // owner 2026-12-01: "pts", never "pp"
   function fmtInt(n){ return n==null?'—':(''+n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
-  function fmtU(v){ return fmtInt(Math.round(v)).replace('-','\u2212')+'u'; }
+  function fmtU(v){ return fmtInt(Math.round(v)).replace('-','\u2212')+'%'; }
   function signCol(txt){ return (''+txt).replace(/^\s+/,'').charAt(0)==='+' ? POS : NEG; }
   function median(a){ if(!a.length) return null; var s=a.slice().sort(function(p,q){return p-q;}); var m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; }
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -33109,7 +33135,7 @@ window.DatabaseTab = (function(){
   function playerCharts(recs, favRecs, dogRecs, fading){
     var card=el('div','db-card');
     // TEN-399 item 6: coverage/axis captions removed from the eyebrow; the tick rows carry the seasons.
-    card.appendChild(el('div','db-eyebrow','Cumulative profit, flat 1u · shared scale'));
+    card.appendChild(el('div','db-eyebrow','Cumulative profit, flat 1% stake · shared scale'));
     var suffix = fading ? ', opponent backed' : '';
     var series=[
       // §2: "The Players charts are all one player, so the second colour would carry
@@ -33359,7 +33385,7 @@ window.DatabaseTab = (function(){
   function panelFor(s, grid, Y, PH, ticks, hpx, isMain, geo){
     var p=el('div', isMain?'db-pcmain':null);
     var head=el('div','db-pchead');
-    var endTxt = s.end==null ? '—' : ((s.end>0?'+':'')+s.end.toFixed(1).replace('-','\u2212')+'u');
+    var endTxt = s.end==null ? '—' : ((s.end>0?'+':'')+s.end.toFixed(1).replace('-','\u2212')+'%');
     head.innerHTML='<h4>'+esc(s.title)+'</h4><span style="color:'+(s.end==null?'var(--text-label)':(s.end>=0?POS:NEG))+'">'+endTxt+'</span>';
     p.appendChild(head);
     if(!s.vals.length){ p.appendChild(el('div','db-note','No matches in this state for the current filter.')); return p; }
@@ -33469,7 +33495,7 @@ window.DatabaseTab = (function(){
   }
   function tcUnits(v){
     var r=Math.round(v);
-    return (r>0?'+':r<0?'−':'')+fmtInt(Math.abs(r))+'u';
+    return (r>0?'+':r<0?'−':'')+fmtInt(Math.abs(r))+'%';
   }
   function tcProfit(r, side){
     var f = r[7] ? (r[5]-1) : -1, d = r[7] ? -1 : (r[6]-1);
@@ -34023,6 +34049,30 @@ window.DatabaseTab = (function(){
   // window.PlayerProfileV2, and every open would silently fall back to the
   // legacy page: the rebuild would look shipped and be unreachable.
   window.FEATURE_PP2 = true;   // the legacy renderer is retired (2026-10-21): v2 is the only player profile
+</script>
+<script>
+// One background behind a pop-up (owner 2026-12-06): a scrim starts right of the sidebar (R6.5), which left the strip behind
+// the sidebar in the navy page glow next to the black dim. The strip now takes the same dim: every open scrim's own
+// colour, in stacking order, painted on .sf-sidebar's background (under the pill, which stays bright and clickable).
+// shortcut: reads the scrims at one point beside the rail after DOM changes (120ms throttle); upgrade to an explicit
+// open / close signal if a scrim ever stops short of the bottom-left corner.
+(function () {
+  const bar = document.querySelector('.sf-sidebar'); if (!bar) return;
+  let t = 0, last = '';
+  function sync() {
+    t = 0;
+    const side = bar.getBoundingClientRect().width, fixed = getComputedStyle(bar).position === 'fixed';
+    const cols = !fixed ? [] : document.elementsFromPoint(side + 4, innerHeight - 4).map(e => {
+      const c = getComputedStyle(e), r = e.getBoundingClientRect();
+      return /fixed|absolute/.test(c.position) && +c.opacity > 0 && Math.abs(r.left - side) < 2 && r.height >= innerHeight - 2 && !/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(c.backgroundColor) ? c.backgroundColor : null;
+    }).filter(Boolean);
+    const bg = cols.map(c => 'linear-gradient(' + c + ',' + c + ')').join(',');
+    if (bg !== last) { last = bg; bar.style.background = bg; }
+  }
+  const kick = () => { if (!t) t = setTimeout(sync, 120); };
+  new MutationObserver(kick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  addEventListener('resize', kick); document.addEventListener('transitionend', kick, true);   // a scrim that fades out changes no class at its end
+})();
 </script>
 <script src="live-tab.js" defer></script>
 <script src="live-moments.js" defer></script>
@@ -34877,11 +34927,14 @@ window.DatabaseTab = (function(){
       const raw = LF() ? LF().stat(ix, keys[sd], per, name) : null, xy = raw && /(\d+)\s*\/\s*(\d+)/.exec(String(raw.value || '')); return xy ? [+xy[1], +xy[2]] : null; };
     const val = (sd, name) => { const r = st(sd, name); return r ? r.value : null; };
     const DASH = D, MISS = C.grey, INK = C.text;
-    const twoSided = (label, aV, bV, aTxt, bTxt, aDen, bDen) => {
-      const aNull = aV == null, bNull = bV == null, tot = (aNull ? 0 : aV) + (bNull ? 0 : bV);
+    // Bar lengths = the locked Match Stats bar rules (fhStatBarWidth, owner 2026-12-06): each bar on its own kind's scale,
+    // never a share of the two players' total.
+    const FL = S.scope === 'MATCH' ? FH_BAR_FLOOR : FH_BAR_FLOOR_SET;
+    const twoSided = (label, aV, bV, aTxt, bTxt, aDen, bDen, kind, k) => {
+      const aNull = aV == null, bNull = bV == null;
       // a pair with one side unknown draws no bar on either side (a dash never hands the other a full bar); a zero draws nothing
-      const share = (v, isNull) => (aNull || bNull || tot <= 0 || !v) ? '0%' : (v / tot * 100).toFixed(1) + '%';
-      return { label, aVal: aNull ? DASH : aTxt, bVal: bNull ? DASH : bTxt, aDen: aDen || '', bDen: bDen || '', aW: share(aV, aNull), bW: share(bV, bNull), aV, bV };
+      const wOf = (v, o) => (aNull || bNull) ? '0%' : (fhStatBarWidth(kind, v, o, k) || 0).toFixed(1) + '%';
+      return { label, aVal: aNull ? DASH : aTxt, bVal: bNull ? DASH : bTxt, aDen: aDen || '', bDen: bDen || '', aW: wOf(aV, bV), bW: wOf(bV, aV), aV, bV };
     };
     const den = c => c ? '(' + c[0] + '/' + c[1] + ')' : '';
     const ratio = c => c && c[1] > 0 ? pc(c[0], c[1]) : null;
@@ -34894,12 +34947,11 @@ window.DatabaseTab = (function(){
       unusual.push({ g, name: m.names[sd], col: sd ? CB : CA, stat: label, val: v + '%', avg: b.v + '%', cnt: '(' + c[0] + ' of ' + c[1] + ')', arrow: up ? '↑' : '↓', tail: g + (up ? ' above his ' : ' below his ') + tickLbl + ' (' + b.v + '%)' }); };
     const pctRow = (label, ca, cb) => {
       const a = ratio(ca), b = ratio(cb), ga = gapOf(a, baseOf(0, label)), gb = gapOf(b, baseOf(1, label)); flag(0, label, a, ca); flag(1, label, b, cb);
-      return Object.assign(twoSided(label, a, b, a + '%', b + '%', den(ca), den(cb)), { ga, gb });
+      return Object.assign(twoSided(label, a, b, a + '%', b + '%', den(ca), den(cb), 'pct'), { ga, gb });
     };
-    const rating = (label, fn) => { const v = [0, 1].map(sd => { const r = LF() ? LF()[fn](ix, keys[sd], per) : null; return r && r.rating != null ? Math.round(r.rating) : null; });
-      const row = twoSided(label, v[0], v[1], String(v[0]), String(v[1]));
-      const tot = (v[0] || 0) + (v[1] || 0);
-      row.ticks = [0, 1].map(sd => { const b = baseOf(sd, label); if (v[sd] == null || !b || tot <= 0) return null; return { pos: Math.min(100, b.v / tot * 100).toFixed(1) + '%', tip: 'Today ' + v[sd] + ' ' + DOT + ' his ' + tickLbl + ' ' + b.v + ' (' + b.n + ' matches)' }; });
+    const rating = (label, fn, k) => { const v = [0, 1].map(sd => { const r = LF() ? LF()[fn](ix, keys[sd], per) : null; return r && r.rating != null ? Math.round(r.rating) : null; });
+      const row = twoSided(label, v[0], v[1], String(v[0]), String(v[1]), '', '', 'rating', k);
+      row.ticks = [0, 1].map(sd => { const b = baseOf(sd, label); if (v[sd] == null || v[1 - sd] == null || !b) return null; return { pos: Math.min(100, b.v / k * FH_BAR_CAP).toFixed(1) + '%', tip: 'Today ' + v[sd] + ' ' + DOT + ' his ' + tickLbl + ' ' + b.v + ' (' + b.n + ' matches)' }; });
       return row; };
     const cnt1 = sd => cnt(sd, '1st serve points won'), cnt2 = sd => cnt(sd, '2nd serve points won');
     const fsp = sd => { const a = cnt1(sd), b = cnt2(sd); return a && b ? [a[1], a[1] + b[1]] : null; };
@@ -34914,19 +34966,24 @@ window.DatabaseTab = (function(){
     if ([...wue.w, ...wue.u].every(v => v === 0) && Math.max(tp[0], tp[1]) >= 10) { wue.w = [null, null]; wue.u = [null, null]; }
     wue.r = sd => wue.w[sd] != null && wue.u[sd] > 0 ? wue.w[sd] / wue.u[sd] : null;
     wue.d = sd => wue.w[sd] != null && wue.u[sd] != null ? '(' + wue.w[sd] + '/' + wue.u[sd] + ')' : '';
+    // winners / unforced errors per point played: same rows as the Match Stats sheet (0.30 = a full bar)
+    const tpAll = tp[0] || tp[1];
+    const perPt = (label, c) => { const v = sd => c[sd] != null && tpAll > 0 ? c[sd] / tpAll : null, t = sd => v(sd) == null ? '' : v(sd).toFixed(2), d = sd => v(sd) == null ? '' : '(' + c[sd] + '/' + tpAll + ')';
+      return twoSided(label, v(0) == null ? null : v(0) * 100, v(1) == null ? null : v(1) * 100, t(0), t(1), d(0), d(1), 'rating', FH_SHARE_SCALE); };
     const secs = [
-      { title: 'Service', rows: [rating('Serve rating', 'serveRating'),
-        twoSided('Aces', num(0, 'Aces'), num(1, 'Aces'), String(num(0, 'Aces')), String(num(1, 'Aces'))),
-        twoSided('Double faults', num(0, 'Double Faults'), num(1, 'Double Faults'), String(num(0, 'Double Faults')), String(num(1, 'Double Faults'))),
+      { title: 'Service', rows: [rating('Serve rating', 'serveRating', FH_RATING_SCALE.serve),
+        twoSided('Aces', num(0, 'Aces'), num(1, 'Aces'), String(num(0, 'Aces')), String(num(1, 'Aces')), '', '', 'count', FL.aces),
+        twoSided('Double faults', num(0, 'Double Faults'), num(1, 'Double Faults'), String(num(0, 'Double Faults')), String(num(1, 'Double Faults')), '', '', 'count', FL.df),
         pctRow('1st serve percentage', fsp(0), fsp(1)), pctRow('1st serve points won', cnt1(0), cnt1(1)), pctRow('2nd serve points won', cnt2(0), cnt2(1)),
         pctRow('Break points saved', cnt(0, 'Break Points Saved'), cnt(1, 'Break Points Saved')),
-        twoSided('Points per service game', ppg(0), ppg(1), ppg(0) == null ? '' : ppg(0).toFixed(1), ppg(1) == null ? '' : ppg(1).toFixed(1), sgOf(0) ? '(' + sgOf(0)[0] + '/' + sgOf(0)[1] + ')' : '', sgOf(1) ? '(' + sgOf(1)[0] + '/' + sgOf(1)[1] + ')' : '')] },
-      { title: 'Return', rows: [rating('Return rating', 'returnRating'),
+        twoSided('Points per service game', ppg(0), ppg(1), ppg(0) == null ? '' : ppg(0).toFixed(1), ppg(1) == null ? '' : ppg(1).toFixed(1), sgOf(0) ? '(' + sgOf(0)[0] + '/' + sgOf(0)[1] + ')' : '', sgOf(1) ? '(' + sgOf(1)[0] + '/' + sgOf(1)[1] + ')' : '', 'rating', 10)] },
+      { title: 'Return', rows: [rating('Return rating', 'returnRating', FH_RATING_SCALE.return),
         pctRow('1st return points won', cnt(0, '1st return points won'), cnt(1, '1st return points won')),
         pctRow('2nd return points won', cnt(0, '2nd return points won'), cnt(1, '2nd return points won')),
         pctRow('Break points converted', cnt(0, 'Break Points Converted'), cnt(1, 'Break Points Converted'))] },
-      { title: 'Points won', rows: [twoSided('Winners', wue.w[0], wue.w[1], String(wue.w[0]), String(wue.w[1])), twoSided('Unforced errors', wue.u[0], wue.u[1], String(wue.u[0]), String(wue.u[1])),
-        twoSided('Ratio W/UE', wue.r(0), wue.r(1), wue.r(0) == null ? '' : wue.r(0).toFixed(2), wue.r(1) == null ? '' : wue.r(1).toFixed(2), wue.d(0), wue.d(1)),
+      { title: 'Points won', rows: [twoSided('Winners', wue.w[0], wue.w[1], String(wue.w[0]), String(wue.w[1]), '', '', 'count', FL.winners), twoSided('Unforced errors', wue.u[0], wue.u[1], String(wue.u[0]), String(wue.u[1]), '', '', 'count', FL.ue),
+        perPt('Winners / total points', wue.w), perPt('Unforced errors / total points', wue.u),
+        twoSided('Ratio W/UE', wue.r(0), wue.r(1), wue.r(0) == null ? '' : wue.r(0).toFixed(2), wue.r(1) == null ? '' : wue.r(1).toFixed(2), wue.d(0), wue.d(1), 'ratio'),
         twoSided('Net points won', null, null),
         pctRow('Service points won', cnt(0, 'Service Points Won'), cnt(1, 'Service Points Won')), pctRow('Return points won', cnt(0, 'Return Points Won'), cnt(1, 'Return Points Won')),
         twoSided('Pressure points won on serve', null, null), twoSided('Pressure points won on return', null, null),
@@ -34946,12 +35003,12 @@ window.DatabaseTab = (function(){
       <span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="display:flex; align-items:baseline; gap:7px; min-width:0;"><span style="${MONO} font-size:15px; font-weight:700; color:${r.aVal === D ? MISS : INK}; min-width:44px; font-variant-numeric:tabular-nums;">${esc(r.aVal)}</span><span style="${MONO} font-size:10.5px; color:${C.quiet}; white-space:nowrap;">${esc(r.aDen)}</span></span>${cmpLine(r.ga, false)}</span>
       <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:${C.grey}; text-align:center; padding-top:3px;">${esc(r.label)}</span>
       <span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="display:flex; align-items:baseline; justify-content:flex-end; gap:7px; min-width:0;"><span style="${MONO} font-size:10.5px; color:${C.quiet}; white-space:nowrap;">${esc(r.bDen)}</span><span style="${MONO} font-size:15px; font-weight:700; color:${r.bVal === D ? MISS : INK}; text-align:right; min-width:44px; font-variant-numeric:tabular-nums;">${esc(r.bVal)}</span></span>${cmpLine(r.gb, true)}</span></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; height:6px;"><span style="position:relative; display:block;"><span data-mstrack style="display:flex; height:100%; justify-content:flex-end; background:${wa(7)}; border-radius:3px 0 0 3px; overflow:hidden;"><span style="width:${r.aW}; background:${CA}; border-radius:3px 0 0 3px; transition:width .25s ease;"></span></span>${tickH(r.ticks && r.ticks[0], 0)}</span><span style="position:relative; display:block;"><span data-mstrack style="display:flex; height:100%; justify-content:flex-start; background:${wa(7)}; border-radius:0 3px 3px 0; overflow:hidden;"><span style="width:${r.bW}; background:${CB}; border-radius:0 3px 3px 0; transition:width .25s ease;"></span></span>${tickH(r.ticks && r.ticks[1], 1)}</span></div></div>`;
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; height:6px;"><span style="position:relative; display:block;"><span data-mstrack style="display:flex; height:100%; justify-content:flex-end; background:${parseFloat(r.aW) > 0 || parseFloat(r.bW) > 0 ? wa(7) : 'transparent'}; border-radius:1.5px 0 0 1.5px; overflow:hidden;"><span style="width:${r.aW}; background:${CA}; border-radius:1.5px 0 0 1.5px; transition:width .25s ease;"></span></span>${tickH(r.ticks && r.ticks[0], 0)}</span><span style="position:relative; display:block;"><span data-mstrack style="display:flex; height:100%; justify-content:flex-start; background:${parseFloat(r.aW) > 0 || parseFloat(r.bW) > 0 ? wa(7) : 'transparent'}; border-radius:0 1.5px 1.5px 0; overflow:hidden;"><span style="width:${r.bW}; background:${CB}; border-radius:0 1.5px 1.5px 0; transition:width .25s ease;"></span></span>${tickH(r.ticks && r.ticks[1], 1)}</span></div></div>`;
     const unBtn = cmp !== 'OFF' && un.length ? `<span data-msun style="position:relative; display:flex;"><span data-act="unusual" class="lv-un" title="Figures far from the player’s own average today" style="display:flex; align-items:center; gap:7px; height:34px; box-sizing:border-box; padding:0 12px; border-radius:10px; background:${S.unOpen ? C.lifted : C.track}; border:1px solid ${S.unOpen ? wa(14) : wa(10)}; font-size:12.5px; font-weight:700; color:${C.text}; cursor:pointer; user-select:none; white-space:nowrap; transition:background .14s, border-color .14s;">Unusual<span style="${MONO} font-size:11px; font-weight:700; color:${C.inner}; background:${C.text}; border-radius:5px; padding:0 5px;">${un.length}</span></span>${S.unOpen ? `<div data-msunbox data-stopm="1" style="position:absolute; top:calc(100% + 8px); right:0; z-index:20; box-sizing:border-box; width:min(400px, calc(calc(100vw / var(--sf-z, 1)) - 64px)); background:${C.lifted}; border:1px solid ${wa(14)}; border-radius:10px; box-shadow:var(--lv-shadow-menu); padding:10px 14px 4px; display:flex; flex-direction:column; text-align:left;"><span style="font-size:11.5px; color:${C.grey}; padding-bottom:8px;">Far from his ${esc(tickLbl)} today</span>${un.map(u => `<div data-msut title="${esc(u.name + ' ' + DOT + ' ' + u.stat + ' ' + u.val + ' ' + u.cnt + ' ' + DOT + ' ' + u.tail)}" style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:baseline; padding:8px 0; border-top:1px solid ${wa(6)};"><span style="display:flex; align-items:center; gap:7px; min-width:0; font-size:12.5px; font-weight:700; color:${C.text}; white-space:nowrap;"><span style="width:8px; height:8px; flex:none; border-radius:50%; background:${u.col};"></span>${esc(u.name)}</span><span style="${MONO} font-size:12.5px; font-weight:700; color:${C.soft}; text-align:right; white-space:nowrap;">${u.arrow} ${u.g}</span><span style="font-size:11.5px; color:${C.soft}; padding-left:15px;">${esc(u.stat)}</span><span style="${MONO} font-size:11px; color:${C.grey}; text-align:right; white-space:nowrap;">${esc(u.val)} v ${esc(u.avg)}</span></div>`).join('')}</div>` : ''}</span>` : '';
     const drFig = (v, r) => `<span style="${MONO} font-size:24px; font-weight:700; color:${v == null ? C.grey : C.text};${r ? ' text-align:right;' : ''}">${v == null ? D : v.toFixed(2)}</span>`;
     return `<div style="width:100%; max-width:760px; margin:0 auto; padding:6px 0 8px; display:flex; flex-direction:column; gap:18px;">
       <div style="display:flex; align-items:center; justify-content:center; gap:10px 18px; flex-wrap:wrap;">${track(scopeTabs, { inline: false, wrap: true, itemCss: 'padding:6px 13px; border-radius:7px; font-size:12.5px;', css: ' align-items:center; justify-content:center;' })}${unBtn}</div>
-      <div data-msdr style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; background:${C.card}; border:1px solid ${wa(5)}; border-radius:10px; padding:16px 20px;">${drFig(drv[0])}<span style="position:relative; display:flex; align-items:center; gap:8px;"><span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:${C.text}; white-space:nowrap;">Dominance ratio</span><span data-msdri data-act="drtip" data-hov="drtip" style="width:16px; height:16px; flex:none; box-sizing:border-box; border-radius:50%; border:1px solid ${wa(28)}; display:flex; align-items:center; justify-content:center; ${MONO} font-size:10px; font-weight:700; color:${C.grey}; cursor:default; user-select:none;">i</span>${S.drTip ? `<span data-msdrtip style="position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); z-index:20; box-sizing:border-box; width:250px; background:${C.lifted}; border:1px solid ${wa(14)}; border-radius:10px; box-shadow:var(--lv-shadow-menu); padding:10px 12px; font-size:12px; line-height:1.45; color:${C.soft}; text-align:left; text-wrap:pretty;">Who wins more points on the other player’s serve. Above 1.00 is on top.</span>` : ''}</span>${drFig(drv[1], true)}</div>
+      <div data-msdr style="display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; background:${C.card}; border:1px solid ${wa(5)}; border-radius:10px; padding:16px 20px;">${drFig(drv[0])}<span style="position:relative; display:flex; align-items:center; gap:8px;"><span style="font-family:'Hanken Grotesk',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:${C.text}; white-space:nowrap;">Dominance ratio</span><span data-msdri data-act="drtip" data-hov="drtip" style="width:16px; height:16px; flex:none; box-sizing:border-box; border-radius:50%; border:1px solid ${wa(28)}; display:flex; align-items:center; justify-content:center; ${MONO} font-size:10px; font-weight:700; color:${C.grey}; cursor:default; user-select:none;">i</span>${S.drTip ? `<span data-msdrtip style="position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); z-index:20; box-sizing:border-box; width:250px; background:${C.lifted}; border:1px solid ${wa(14)}; border-radius:10px; box-shadow:var(--lv-shadow-menu); padding:10px 12px; font-size:12px; line-height:1.45; color:${C.soft}; text-align:left; text-wrap:pretty;">Who wins more points on the other player’s serve. Above 1.00 is on top.</span>` : ''}</span>${drFig(drv[1], true)}${(() => { const w = drv.map(v => v == null ? null : fhStatBarWidth('ratio', v)); if (!(w[0] > 0) && !(w[1] > 0)) return ''; const h = (x, col, r) => `<span style="display:flex; justify-content:${r ? 'flex-start' : 'flex-end'}; background:${wa(7)}; border-radius:${r ? '0 1.5px 1.5px 0' : '1.5px 0 0 1.5px'}; overflow:hidden;"><span style="width:${(x || 0).toFixed(1)}%; background:${col}; border-radius:${r ? '0 1.5px 1.5px 0' : '1.5px 0 0 1.5px'};"></span></span>`; return `<div data-msdrbar style="grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:2px; height:6px;">${h(w[0], CA)}${h(w[1], CB, true)}</div>`; })()}</div>
       ${secs.map((s, i) => `<div style="display:flex; flex-direction:column; gap:14px;">${secHead(s.title, i === 0 ? cmpMenu : '')}${s.rows.map(rowHtml).join('')}</div>`).join('')}
       ${cmp !== 'OFF' ? `<span style="text-align:center; font-size:11.5px; font-weight:600; color:${C.grey};">Under each figure: the gap to the player’s own ${esc(tickLbl)}.</span>` : ''}</div>`;
   }

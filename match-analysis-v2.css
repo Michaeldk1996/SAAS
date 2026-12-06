@@ -56,7 +56,7 @@
 #analysisModal .ma2-tile:hover{ border-color:color-mix(in srgb, var(--ma2-white) 22%, transparent) !important; }
 @container (max-width: 640px){ #analysisModal .h2wrap .h2hide{ display:none; } }
 @container (max-width: 640px){
-  #analysisModal .h2wrap .h2mg{ grid-template-columns:44px minmax(0,0.7fr) 54px minmax(150px,1.5fr) 40px 40px 8px !important; gap:0 8px !important; padding-left:14px !important; padding-right:14px !important; }
+  #analysisModal .h2wrap .h2mg{ grid-template-columns:44px 12px minmax(0,0.7fr) 54px minmax(150px,1.5fr) 40px 40px !important; gap:0 8px !important; }
   #analysisModal .h2wrap .h2hg{ grid-template-columns:minmax(104px,0.8fr) 44px 80px minmax(0,1.6fr) 10px !important; gap:10px !important; padding-left:14px !important; padding-right:14px !important; }
   #analysisModal .h2wrap .h2dg{ grid-template-columns:62px minmax(0,1.3fr) 110px 100px 8px !important; }
 }
@@ -75,5 +75,42 @@
   .ma2-news .mnindl { margin: 14px 0 14px 54px !important; }
   .ma2-news .mnindb { padding: 0 0 16px 54px !important; }
 }
-@container (max-width: 750px) { .ma2-news .mndiv { display: none; } }
+@container (max-width: 750px) { .ma2-news .mndiv { display: none; }
+  /* the report box is narrow here: names on one line, the score under them, so no name is cut to "C. …" */
+  .ma2-news .mnmsh { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; padding: 12px 0 10px; row-gap: 10px !important; }
+  .ma2-news .mnmsh > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; justify-content: center; } }
 .ma2-news .ma2-ulink:hover { text-decoration: underline; }
+/* Tournament → ROI pop-up (owner 2026-12-06): the embedded Database filter box sat flush on the Favourites / Underdogs
+   boxes. Same 12px gap as between those two boxes; the empty "View" row is folded away and its Reset filters link sits
+   at the right end of the Filters line. Scoped to the pop-up: the Database page itself is untouched. */
+#trRoiPop .db-ctl{ margin-bottom:12px; position:relative; }
+#trRoiPop .db-ctltop > .db-rlab{ display:none; }
+#trRoiPop .db-ctltop{ display:block; padding:0; }
+#trRoiPop .db-ctlbot{ border-top:0; }
+#trRoiPop .db-reset2{ position:absolute; right:26px; bottom:27px; color:var(--ma2-text); }
+#trRoiPop .db-reset2:hover{ color:var(--ma2-white); text-decoration:underline; }
+@media (max-width:900px){ #trRoiPop .db-reset2{ position:static; display:block; margin:10px 0 0 auto; } }
+
+/* Match stats → "Match not played yet" / "Match in progress" (owner 2026-12-06): the look of the Weather tab's "Indoor event"
+   panel: one card at the top of the tab, a plain grey icon, 18px title. The markup is the read-only dashboard's
+   (maMsNotPlayedHtml), so its inline styles are overridden here. */
+#aSectionMatchStats > .ma-ms-notplayed{ height:auto !important; min-height:0 !important; max-width:1040px; margin:0 auto; box-sizing:border-box; padding:56px 24px; gap:10px !important;
+  background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:16px; color:var(--ma2-text) !important; }
+#aSectionMatchStats > .ma-ms-notplayed > span:first-child{ width:auto !important; height:auto !important; background:none !important; border:0 !important; color:var(--ma2-grey) !important; }
+#aSectionMatchStats > .ma-ms-notplayed > span:first-child svg{ width:34px; height:34px; stroke-width:1.5; }
+#aSectionMatchStats > .ma-ms-notplayed > div:nth-of-type(1){ font-size:18px !important; font-weight:800 !important; }
+#aSectionMatchStats > .ma-ms-notplayed > div:nth-of-type(2){ font-size:12.5px !important; color:var(--ma2-grey) !important; max-width:420px !important; }
+
+/* Today's Matches tidy-up (owner 2026-12-06, agreed from a Before / After switch) */
+/* Streak tile: the player name is never cut; the phrase after it takes the "…" */
+[data-page="matches"] .mc-story__move > .mc-story__name{ flex:none; }
+[data-page="matches"] .mc-story__move > .mc-story__claim{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+
+/* Upcoming card: price and its chance no longer touch */
+[data-page="matches"] .mc-players.up .mc-oddswrap{ gap:6px; }
+
+/* Upcoming card hover = Lift (owner 2026-12-06, chosen from five live versions; replaces the whole-block wash): the
+   card rises 2px with a deeper shadow while the pointer is on the part that opens the match analysis (head + player
+   rows), never on a name (opens the profile) or the star. Nothing lights up inside the card. */
+[data-page="matches"] .match-card{ transition:transform .16s, box-shadow .16s, border-color 120ms; }
+[data-page="matches"] .match-card:has(.mc-head:hover, .mc-players.up > .mc-row:hover):not(:has(.mc-name:hover, .mc-star:hover)){ transform:translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.14); }
