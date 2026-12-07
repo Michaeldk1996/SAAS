@@ -74,7 +74,7 @@ export function withdrawalItems({ sheets = [], posts = [], players = [], season,
   const by = new Map();   // event slug + player -> record
   const rec = (event, raw) => {
     const p = who(raw), id = `wd-${season}-${slug(event)}-${p.key || slug(raw)}`;
-    if (!by.has(id)) by.set(id, { id, event, player: p.name, playerId: p.key, reason: null, firstAt: null, sheet: false, post: null, replacement: null });
+    if (!by.has(id)) by.set(id, { id, event, city: null, player: p.name, playerId: p.key, reason: null, firstAt: null, sheet: false, post: null, replacement: null });
     return by.get(id);
   };
   const seen = (r, at) => { if (at && (!r.firstAt || at < r.firstAt)) r.firstAt = at; };
@@ -82,6 +82,7 @@ export function withdrawalItems({ sheets = [], posts = [], players = [], season,
     const ev = sheetEventName(t), at = t.contentChangedAt || null;
     for (const s of ((t.main && t.main.withdrawals) || [])) {
       const w = parseSheetWithdrawal(s), r = rec(ev, w.name);
+      r.city = r.city || t.city || null;
       r.sheet = true; if (w.reason) r.reason = w.reason; seen(r, at);
     }
   }
@@ -91,7 +92,7 @@ export function withdrawalItems({ sheets = [], posts = [], players = [], season,
     const sheet = sheets.find((t) => sameEvent(t, p.event)), ev = sheet ? sheetEventName(sheet) : p.event;
     const named = p.in.filter((i) => i.name);
     p.out.forEach((o) => {
-      const r = rec(ev, o); seen(r, x.at); r.post = r.post || `https://x.com/EntryLists/status/${x.id}`;
+      const r = rec(ev, o); seen(r, x.at); r.city = p.event;   // the post names the event by its city ("Paris", not the sheet's venue "Nanterre") r.post = r.post || `https://x.com/EntryLists/status/${x.id}`;
       // a replacement is told only when the post pairs exactly one player out with exactly one named player in
       if (p.out.length === 1 && named.length === 1 && !r.replacement) r.replacement = { ...who(named[0].name), ll: named[0].ll, se: named[0].se };
     });
@@ -101,7 +102,7 @@ export function withdrawalItems({ sheets = [], posts = [], players = [], season,
     const old = existing.get(r.id);
     const at = (old && old.timestamp && (!r.firstAt || old.timestamp < r.firstAt)) ? old.timestamp : r.firstAt;
     const repl = r.replacement ? ` ${r.replacement.name} takes his place${r.replacement.ll ? ' as a lucky loser' : r.replacement.se ? ' as a special exempt' : ''}.` : '';
-    out.push({ id: r.id, type: 'status', playerId: r.playerId, player: r.player, tournament: r.event, timestamp: at, timestampKind: 'observed (first sighting)',
+    out.push({ id: r.id, type: 'status', playerId: r.playerId, player: r.player, tournament: r.event, city: r.city, timestamp: at, timestampKind: 'observed (first sighting)',
       category: 'Withdrawals', text: `${r.player} withdrew from ${r.event}. ${r.reason ? 'Reason given: ' + r.reason + '.' : 'No reason given.'}${repl}`,
       reason: r.reason, ...(r.replacement ? { replacement: r.replacement.name, replacementId: r.replacement.key } : {}),
       basis: r.sheet ? 'official ATP draw sheet' : 'reported (unofficial account, not yet on the official draw sheet)', official: r.sheet,

@@ -323,6 +323,15 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   between namesakes the one ranked in the top 200 (`RANK_TIE`); still two = unresolved, never a guess. The text names him
   by surname; brothers keep their source's initials ("F. Cerundolo", "JM Cerundolo").
 - **Not read:** @Tennisform (TennisForm's own account; founder ruling, no TennisForm text).
+- **On the tournament page** (Overview, a "Withdrawals" card under Conditions / What players say; no design drawn, the
+  quotes card's tokens — DESIGN GAP): this event's latest edition on record (`city` or event name), newest first, each
+  with the reason or "No reason given", the date and the replacement. Loading = no figure; none on record = a dash.
+- **The medical timeouts of the day** (founder 2026-12-07; `tools/news-ticker/mto-day.mjs` → `news-ticker/mto-<season>.json`,
+  category Injuries): one item per UTC day with a named call, every call in call order: who took it and the score in
+  the set at the call, from his side, nothing else (founder 2026-12-07: "much more simple"): "Medical timeouts on 11 Nov:
+  Gojo, 2–5 in set 1; Ruud, 5–6 in set 1; Ruud, 0–0 in set 2." Names from the board / draw-store card when it is held,
+  else the archive's full name (last word, with its particle). A call nobody was named for is not told. The MTO source is never named.
+- **Test:** `tools/test-news-withdrawals.mjs` (withdrawals, the Overview card, the MTO day).
 - **Test:** `tools/test-news-withdrawals.mjs`.
 
 ## Alerts — pipeline Telegram chat

@@ -362,6 +362,14 @@ const CSS = [
   `${P}.tt-ov-qfoot{ margin-top:auto; padding-top:12px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }`,
   `${P}.tt-ov-qby{ font-size:13px; font-weight:700; color:var(--tt-white); }`,
   `${P}.tt-ov-qmeta{ font-size:12px; color:var(--tt-muted); }`,
+  // withdrawals (founder 2026-12-07; no design drawn: the quotes card's tokens and row, DESIGN GAP)
+  `${P}.tt-ov-wd{ padding:22px 24px; }`,
+  `${P}.tt-ov-wdrow{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:12px 0; border-bottom:1px solid ${W(6)}; }`,
+  `${P}.tt-ov-wdrow:last-child{ border-bottom:0; padding-bottom:0; }`,
+  `${P}.tt-ov-wdrow .r{ font-size:13px; color:var(--tt-soft); }`,
+  `${P}.tt-ov-wdrow .r.none{ color:var(--tt-muted); }`,
+  `${P}.tt-ov-wdrow .d{ ${MONO} font-size:11.5px; color:var(--tt-muted); text-align:right; }`,
+  `${P}.tt-ov-wdrow .x{ grid-column:1 / -1; font-size:12px; color:var(--tt-muted); padding-left:48px; }`,
   // betting market head + tiles
   `${P}.tt-ov-bm{ display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; padding-top:12px; }`,
   `${P}.tt-ov-bmt{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }`,
@@ -617,6 +625,39 @@ function quotesCardHtml(c){
     </div>`;
 }
 
+// ---------------------------------------------------------------- withdrawals
+// news-ticker/withdrawals-<season>.json (the news ticker build: the official draw sheet with its reason + @EntryLists).
+// The card shows the latest edition of THIS event that has any; none on record = a dash. Rules: news-ticker.md "Withdrawals".
+function loadWd(){
+  if (st.wd !== undefined || typeof fetch !== 'function') return;
+  st.wd = null;
+  const y = new Date().getUTCFullYear();
+  Promise.all([y, y - 1].map(s => fetch('./news-ticker/withdrawals-' + s + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)))
+    .then(fs => { st.wd = fs.filter(Boolean).flatMap(f => f.items || []); rerender(); });
+}
+const foldN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function wdOf(c){
+  if (!c || !Array.isArray(st.wd)) return null;
+  const name = foldN(c.name), ev = typeof sfEventName === 'function' ? foldN(sfEventName(c.name)) : name;
+  const mine = st.wd.filter(x => { const t = foldN(x.tournament); return foldN(x.city) === name || t === name || t === ev || (name.length > 3 && t.includes(name)); });
+  if (!mine.length) return [];
+  const season = mine.map(x => String(x.timestamp || '').slice(0, 4)).sort().pop();
+  return mine.filter(x => String(x.timestamp || '').startsWith(season)).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+}
+function wdCardHtml(c){
+  const list = wdOf(c);
+  const hd = n => `<div class="tt-ov-hd"><span class="tt-ov-t16">Withdrawals</span><span class="tt-ov-qmeta">${n}</span></div>`;
+  if (list === null) return `<div class="tt-ov-card tt-ov-wd" data-tt-wd="pending">${hd('&nbsp;')}</div>`;
+  if (!list.length) return `<div class="tt-ov-card tt-ov-wd" data-tt-wd="0">${hd('')}<div class="tt-ov-ctext tt-ov-dash">${DASH}</div></div>`;
+  const day = t => { const d = new Date(t); return Number.isFinite(+d) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''; };
+  const rows = list.map(x => {
+    const nm = x.playerId != null && typeof newsPlayerName === 'function' ? newsPlayerName(String(x.playerId), x.player) : x.player;
+    const photo = x.playerId != null && typeof playerPhotoImg === 'function' ? playerPhotoImg(String(x.playerId), nm) : '';
+    return `<div class="tt-ov-wdrow"><div class="tt-ov-qwho"><span class="tt-ov-av">${esc(initialsOf(nm))}${photo}</span><span class="tt-ov-qn"><span class="p">${esc(nm)}</span><span class="r${x.reason ? '' : ' none'}">${x.reason ? esc(cap(x.reason)) : 'No reason given'}</span></span></div><span class="d">${esc(day(x.timestamp))}</span>${x.replacement ? `<div class="x">${esc(x.replacement)} takes his place</div>` : ''}</div>`;
+  }).join('');
+  return `<div class="tt-ov-card tt-ov-wd" data-tt-wd="${list.length}">${hd(esc(String(list[0].timestamp).slice(0, 4)) + ' · ' + list.length + (list.length === 1 ? ' player' : ' players'))}<div style="margin-top:6px;">${rows}</div></div>`;
+}
+
 // ---------------------------------------------------------------- betting market head + tiles
 function yearSelect(which, val, years, fn){
   return `<span class="tt-ov-sel"><select aria-label="${which}" onchange="TTOverview.${fn || 'setYear'}('${which}', this.value)">${(years || YEARS).map(y => `<option value="${y}"${y === val ? ' selected' : ''}>${y}</option>`).join('')}</select><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="var(--tt-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5 L5 6.5 L8 3.5"></path></svg></span>`;
@@ -667,6 +708,7 @@ function detailHtml(c){
         ${speedCardHtml(c)}
         ${speedYearsHtml(c)}
         <div class="tt-ov-two"><div class="tt-ov-card tt-ov-cond"><div class="tt-ov-t16">Conditions read</div><div class="tt-ov-ctext">${esc(conditionsText(c))}</div></div>${quotesCardHtml(c)}</div>
+        ${wdCardHtml(c)}
         ${marketHtml(c)}
         ${c.hasReport ? `<div><span class="tt-ov-cta tt-ov-seg" onclick="tourxOpenReport('${jsq(c.name)}')">View tournament report ${chev()}</span></div>` : ''}
       </div>
@@ -677,7 +719,7 @@ function render(el){
   injectCss();
   if (el) st.el = el;
   if (!st.el) return;
-  loadHip(); loadHold(); loadCsh(); loadLogos();
+  loadHip(); loadHold(); loadCsh(); loadLogos(); loadWd();
   const ts = tstate();
   if (!events().some(t => t.name === ts.tsSel)) ts.tsSel = 'Wimbledon';
   const prevList = st.el.querySelector && st.el.querySelector('.tt-ov-list');
@@ -824,7 +866,7 @@ const api = {
   openQuotes(){ const ts = tstate(); st.quoteYear = 'all'; ts.quotesPanel = true; ts.speedPanel = false; ts.roiPanel = null; renderOverlays(); },
   openRoi(side){ const ts = tstate(); ts.roiPanel = side; ts.speedPanel = false; ts.quotesPanel = false; renderOverlays(); },
   _internals: { aggRows, taggedRows, marketModel, relRank, speedLabel, speedOf, speedYearOf, speedStats, conditionsText, holdOf, firstServeOf, cpiOf, cpiSeries, cpiModel, logoFileOf, tierCode, events, market, state: st,
-    railHtml, headHtml, speedCardHtml, speedYearsHtml, quotesCardHtml, marketHtml, detailHtml, speedBoxHtml, quotesBoxHtml, roiBoxHtml, CSS, TT_SPEED_SOURCE },
+    railHtml, headHtml, speedCardHtml, speedYearsHtml, quotesCardHtml, wdCardHtml, wdOf, marketHtml, detailHtml, speedBoxHtml, quotesBoxHtml, roiBoxHtml, CSS, TT_SPEED_SOURCE },
 };
 root.TTOverview = api;
 }(typeof window !== 'undefined' ? window : globalThis));

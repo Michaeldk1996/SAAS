@@ -76,3 +76,38 @@ ok('control: posts alone never invent a reason', () => {
   assert.ok(withdrawalItems({ sheets: [], posts, players, season: '2026' }).every((x) => x.reason === null && /No reason given/.test(x.text)));
 });
 console.log(`news withdrawals: ${n} checks passed`);
+
+// ---- the medical timeouts of the day (mto-day.mjs)
+import { mtoDayItems, scoreFrom, surname } from './news-ticker/mto-day.mjs';
+ok('MTO score is told from the caller\'s side', () => {
+  assert.equal(scoreFrom([[6, 2], [2, 1]], true), '2–1 in set 2'); assert.equal(scoreFrom([[6, 2], [2, 1]], false), '1–2 in set 2');
+  assert.equal(surname('A. Davidovich Fokina'), 'Davidovich Fokina'); assert.equal(surname('Thiago Agustin Tirante'), 'Tirante'); assert.equal(surname('Botic van de Zandschulp'), 'van de Zandschulp');
+});
+const mto = { matches: {
+  '11': [{ calledAt: '2026-11-11T17:53:00Z', player: 'Casper Ruud', p1: 'Alexander Shevchenko', p2: 'Casper Ruud', games: [[6], [5]], durationSeconds: 53 },
+         { calledAt: '2026-11-11T18:08:00Z', player: 'Casper Ruud', p1: 'Alexander Shevchenko', p2: 'Casper Ruud', games: [[6, 0], [7, 0]], durationSeconds: 249 }],
+  '12': [{ calledAt: '2026-11-11T15:33:00Z', player: 'Borna Gojo', p1: 'Ugo Humbert', p2: 'Borna Gojo', games: [[5], [2]], durationSeconds: 120 }],
+  '13': [{ calledAt: '2026-11-29T15:24:00Z', player: null, p1: 'Rafael Jodar', p2: 'Lorenzo Musetti', games: [[5], [6]] }] } };
+const cards = { '11': { id: 'past-11', p1: 'A. Shevchenko', p2: 'C. Ruud', p1Key: '7', p2Key: '430', tour: 'ATP Stockholm' } };
+const days = mtoDayItems({ mto, players: [{ key: '377', name: 'Borna Gojo', rank: 90 }], cardOf: (k) => cards[k] || null });
+ok('one item per day: who took it and the score in the set, in call order', () => {
+  assert.equal(days.length, 1);
+  assert.equal(days[0].text, 'Medical timeouts on 11 Nov: Gojo, 2–5 in set 1; Ruud, 5–6 in set 1; Ruud, 0–0 in set 2.');
+  assert.deepEqual(days[0].players.map((p) => p.key), ['377', '430']); assert.equal(days[0].category, 'Injuries');
+});
+ok('a call nobody was named for is not told (never guessed)', () => { assert.ok(!days.some((x) => /29 Nov|Jodar/.test(x.text))); });
+
+// ---- the tournament page card (tournaments-overview.js)
+import fs from 'node:fs'; import vm from 'node:vm';
+const ctx = { window: {}, console, document: undefined }; ctx.globalThis = ctx;
+vm.runInNewContext(fs.readFileSync(new URL('../tournaments-overview.js', import.meta.url), 'utf8'), ctx);
+const OV = ctx.window.TTOverview._internals;
+ok('Overview: this event\'s latest edition, reason or "No reason given", the replacement', () => {
+  OV.state.wd = items.concat([{ id: 'x', tournament: 'Swiss Indoors', city: 'Basel', player: 'Old', timestamp: '2025-10-20T00:00:00Z', text: 'x' }]);
+  const h = OV.wdCardHtml({ name: 'Basel' });
+  assert.match(h, /data-tt-wd="3"/); assert.match(h, /Knee/); assert.match(h, /Kovacevic takes his place/); assert.ok(!/Old/.test(h));
+  assert.match(OV.wdCardHtml({ name: 'Brussels' }), /No reason given/);
+  assert.match(OV.wdCardHtml({ name: 'Wimbledon' }), /data-tt-wd="0"/);
+  OV.state.wd = null; assert.match(OV.wdCardHtml({ name: 'Basel' }), /data-tt-wd="pending"/);   // loading: no dash, no claim
+});
+console.log(`news withdrawals + MTO day: ${n} checks passed`);

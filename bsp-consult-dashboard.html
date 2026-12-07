@@ -6140,7 +6140,8 @@ function newsLangName(code){ try { return new Intl.DisplayNames(['en'], { type: 
 function newsTickerItems(){
   return (_newsTicker || []).filter(x => x && x.id && x.text && x.player).map(x => {
     const P = (k, n) => (k != null && n) ? { key: String(k), name: newsPlayerName(String(k), n) } : null;
-    const both = [P(x.playerId, x.player), P(x.opponentId, x.opponent)].filter(p => p && p.name);
+    // an item about several players (the medical timeouts of the day) lists them all; else the player and his opponent
+    const both = (Array.isArray(x.players) && x.players.length ? x.players.map(p => P(p.key, p.name)) : [P(x.playerId, x.player), P(x.opponentId, x.opponent)]).filter(p => p && p.name);
     const tour = x.tournament ? (typeof sfEventName === 'function' ? sfEventName(x.tournament) : String(x.tournament)) : '';
     const base = { kind: 'ticker', id: 't' + x.id, ts: Date.parse(x.timestamp), tour, tourKey: '', tourFrom: '' };
     if (x.type === 'report'){

@@ -26,6 +26,7 @@ import { shotSentences } from './match-cards.mjs';
 import { pbpFacts, scoreFacts } from './pbp-facts.mjs';
 import { mergeItems, buildIndex, fileOf, observedTimes, tourKeep } from './ticker-core.mjs';
 import { withdrawalItems } from './withdrawals.mjs';
+import { mtoDayItems } from './mto-day.mjs';
 import { factSheet, composeReport, assemble, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, occasionLines, recordLines, COMPOSE_VERSION, MAX_COMPOSE_RUNS, COMPOSE_FRESH_HOURS, COMPOSE_WAIT_MIN, COMPOSE_WAIT_MAX_MIN, COMPOSE_WAIT_QUOTE_MIN, COMPOSE_UPGRADE_HOURS, COMPOSE_LATE_HOURS } from './compose.mjs';
 
 const require = createRequire(import.meta.url);
@@ -339,6 +340,22 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
       summary.withdrawals = (summary.withdrawals || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
       touched.push({ key: 'withdrawals', season, name: 'Withdrawals', items: merged.items });
       if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Withdrawals', tournamentKey: 'withdrawals', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
+
+  // the medical timeouts of the day (founder 2026-12-07) -> news-ticker/mto-<season>.json, one item per UTC day
+  { const mto = readJson('mto-matches.json');
+    if (mto && mto.matches) {
+      const byEk = new Map();
+      for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) { const m = (r && (r.card || r.match || r)) || null; if (m && m.id) byEk.set(ek(m), m); }
+      for (const m of Object.values(board)) if (m && m.id) byEk.set(ek(m), m);
+      const all = mtoDayItems({ mto, players: (index && index.players) || [], cardOf: (k) => byEk.get(String(k)) || null });
+      for (const season of new Set(all.map((x) => String(x.timestamp).slice(0, 4)))) {
+        const file = fileOf('mto', season), existing = readJson(file), fresh = all.filter((x) => String(x.timestamp).startsWith(season));
+        const merged = mergeItems((existing && existing.items) || [], fresh, nowIso);
+        summary.mtoDays = (summary.mtoDays || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+        touched.push({ key: 'mto', season, name: 'Medical timeouts', items: merged.items });
+        if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Medical timeouts', tournamentKey: 'mto', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+      }
     } }
 
   // the index covers every tournament file on disk (older editions included), not only this run's board
