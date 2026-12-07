@@ -690,6 +690,7 @@ await ok('coaching round 7 (2026-12-07, Australian Open R1): banned formulas, on
   yes(/press-conference answers/.test(fs.readFileSync(path.join(ROOT, 'tools/news-ticker/ttv-interviews.mjs'), 'utf8')));
   yes(/arg\('ratings', null\)/.test(fs.readFileSync(path.join(ROOT, 'tools/news-ticker/compose-probe.mjs'), 'utf8')));
   yes(/\[l\]: null \};   \/\/ founder round 7/.test(fs.readFileSync(path.join(ROOT, 'tools/news-ticker/build-news-ticker.mjs'), 'utf8')), 'the loser is never compared with his average');
+  yes(factSheet({ m: AO, w, l, rep: null }).text.includes('Event: Australian Open.'), 'the event is on the sheet ("his final Australian Open" was refused without it)');
   // the founder's own corrected reports are the models
   yes(C.SYSTEM.includes('Cilic started his Australian Open with two bagels against Altmaier') && !C.SYSTEM.includes('His first serve was the base of it all'), 'models');
 });

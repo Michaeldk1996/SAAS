@@ -533,6 +533,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   if (timeTold) res.push(`Match time: ${duration >= 90 ? `${Math.floor(duration / 60)} hour${duration >= 120 ? 's' : ''} ${String(duration % 60).padStart(2, '0')}` : `${duration} minutes`} (${duration} minutes; it is part of the story: put it in the opening sentence).`);
   const long = decider && (bestOf === 5 || nSets === 3);
   if (long) res.push('LONG REPORT: this match went the distance. Up to about 250 words, the extra ones for the context and the turning point.');
+  if (m.tour) res.push(`Event: ${String(m.tour).replace(/^ATP /, '')}.`);   // round 7: an opening on the occasion names the event ("his final Australian Open")
   if (m.surface) res.push(`Surface: ${m.surface}${m.venue && m.venue.indoor ? ', indoors' : ''}.`);
   for (const k of [w, l]) { const r = num(m[k + 'Rank']); if (r != null) res.push(`${surnameOf(m[k])} is ranked ${r}.`); }
   if (styles && styles[w] && styleEarned(styles[w], ms[w], ms[l])) res.push(`Playing style of ${W}: ${styles[w]} (the numbers of this match show it).`);
