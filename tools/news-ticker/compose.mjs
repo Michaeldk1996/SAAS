@@ -49,7 +49,7 @@ export const PHRASES = ['The first set could easily have gone the other way.', '
 export const RUN_IN_SET = 4;
 export const READ_DR_ONE_SIDED = 1.6, READ_TP_ONE_SIDED = 56, READ_UNRETURNED = 45, READ_LOVE_HOLDS = 3, READ_RETURN_2ND = 70, READ_BP_FACED = 6;
 export const DR_STANDS_OUT = 1.5, PERF_STANDS_OUT = 9.0, DOMINANT_DR = 1.8, DOMINANT_PERF = 9.3, DOMINANT_UE_MAX = 15;   // unforced errors join the proof only when they are few and fewer than his winners (18 errors against 17 winners is not "just")
-export const WEAK_UE_MIN = 30, WEAK_DF_MIN = 6, WEAK_FIRST_IN = 55, WEAK_SECOND_WON = 45, WEAK_SECOND_IF_FIRST_IN_UNDER = 62;
+export const WEAK_UE_MIN = 30, WEAK_DF_MIN = 10, WEAK_FIRST_IN = 55, WEAK_SECOND_WON = 45, WEAK_SECOND_IF_FIRST_IN_UNDER = 62;
 // the dominance ratio says how clear the win was (founder 2026-12-05: 1.04 is no "clear gap"; a high one is "quite dominant")
 export const RETURN_FIGURE = /against the (?:first|second) serve|on return|return points|points on return|returned|return games/i;
 export const READ_DR_EVEN = 1.15, READ_DR_DOMINANT = 1.4, ERRORS_RATE_MIN = 30;
@@ -58,9 +58,28 @@ export const H2H_MIN_MEETINGS = 10, H2H_TOP_RANK = 10;
 export const BEST_SHOT_MIN = 10, WEAK_SIDE_MIN = 12, BEST_SHOT_RATIO = 1.5;
 // founder coaching round 7 (2026-12-07, Australian Open R1)
 export const ERRORS_PER_POINT_MIN = 0.22;   // unforced errors are news only above 0.22 a point (errors ÷ points played); a long match under it: never told
-export const TOUR_MATCHES_FEW = 50;         // fewer tour-level main-draw matches than this before the match: the sheet gives the count (Spizzirri, Walton)
+export const TOUR_MATCHES_FEW = 25;         // round 8: 39 is not news (Kopriva, Quinn, Vacherot); was 50
+export const SLAM_MATCHES_FEW = 5;          // round 8: under 5 Grand Slam main-draw matches is little experience at this level         // fewer tour-level main-draw matches than this before the match: the sheet gives the count (Spizzirri, Walton)
 export const SLAM_RECORD_GAP = 8, SLAM_MIN_HERE = 8, SLAM_MIN_OTHERS = 12;   // a clearly weaker record at this Slam than at the other three (Ruud in Melbourne)
-export const EXCLAIM_GAP = 9, EXCLAIM_ACES = 20;   // "(!!!)": a first-serve figure 9+ points above his own average, or 20+ aces (Cilic, Bublik, Wawrinka, Machac)
+export const EXCLAIM_GAP = 15, EXCLAIM_ACES = 40;   // round 8: "(!!!)" only for something truly exceptional across a whole Slam (40+ aces, a first-serve figure 15+ points above his own average)
+// founder coaching round 8 (2026-12-07)
+export const ACES_TELL_MIN = 15, DF_TELL_MIN = 10;   // aces and double faults are told only when the number is really impressive (around 20 aces; 10+ double faults)
+export const CLEAN_BP_FACED_MAX = 3, CLEAN_UE_MAX = 20;   // "clean" = a dominance ratio of 1.80+, few unforced errors, very few break points faced
+export const SERVE_GOOD_FIRST_WON = 78, SERVE_GOOD_ACES = 15, SERVE_GOOD_BP_FACED_MAX = 8;   // "served very well" only on these numbers
+export const MOMENT_SCORES_MAX = 6;   // game scores in the text beyond the set and tiebreak scores: 2–3 moments, even in five sets
+export const STAT_PARA_MAX = 3;       // numbers in any one paragraph (percentages, aces, double faults, winners, errors, holds to love)
+export const QUOTA_WINDOW = 10;       // a listed phrase at most once in any 10 reports of an event, never in two in a row
+export const QUOTAS = [[/\b(?:that|this) was the (?:key )?moment\b|\bthe (?:key )?moment of the match\b/i, '"the key moment / the moment of the match"'],
+  [/\bwhen his first serve went in,? he was very hard to beat\b/i, '"when his first serve went in, he was very hard to beat"'], [/\bfrom there the match turned\b/i, '"from there the match turned"'],
+  [/\bnot the easiest\b/i, '"not the easiest ..."'], [/\b(?:big server|baseliner|counterpuncher|defender|all court|first strike)\b[^.]{0,60}\b(?:so |very |particularly )?effective\b/i, 'the archetype line ("... is so effective ...")'],
+  [/\bneeded (?:two|three|four|five) sets to get past\b/i, '"needed N sets to get past"'], [/\bis into the (?:second|third|fourth) round\b/i, '"is into the second round after beating"']];
+// a batch check (round 8): every listed phrase in a list of report texts in match order -> { counts, breaches }
+export function quotaReport(texts) {
+  const counts = {}, breaches = [];
+  QUOTAS.forEach(([re, what]) => { const at = texts.map((t, i) => (re.test(String(t)) ? i : -1)).filter((i) => i >= 0); counts[what] = at.length;
+    for (let j = 1; j < at.length; j++) if (at[j] - at[j - 1] < QUOTA_WINDOW) breaches.push(`${what} in reports ${at[j - 1] + 1} and ${at[j] + 1}`); });
+  return { counts, breaches };
+}
 export const NOTES_LOSER_MAX_STORY = 3;     // the loser's notes when he retired or the story depends on him (his body), else NOTES_LOSER_MAX
 // formulas the founder banned in round 7 (each is refused by the check)
 export const BANNED_R7 = [[/\bto lead by (?:a|one|two) sets?\b/i, '"to lead by a set" after a set'], [/\bwas the base of it all\b/i, '"was the base of it all"'],
@@ -220,7 +239,7 @@ function weekEntry(c, key, rc) {
 }
 const earlierOf = (m, key, all, limit) => all.filter((c) => c.id !== m.id && has(c, key) && startKey(c) < limit).sort((a, b) => startKey(a).localeCompare(startKey(b)));
 // The way to and from this match inside the tournament. all = every card of the edition we hold; rc(card) = its round code.
-export function pathLines(m, w, all, rc, isFinal, histW = []) {
+export function pathLines(m, w, all, rc, isFinal, histW = [], meetingsOf = null) {
   const out = [], wKey = m[w + 'Key'], me = startKey(m), W = surnameOf(m[w]);
   // no recap of anybody's week (founder 2026-11-15: "we know it from the earlier match reports"): the title, or the next opponent
   if (isFinal) { out.push(`This was the final: ${W} wins the title.`); return out; }
@@ -245,9 +264,13 @@ export function pathLines(m, w, all, rc, isFinal, histW = []) {
   // founder 2026-12-05 ("Rublev waits in the round of 16, a player he has already beaten two times"): their tour-level
   // meetings before this week, from the winner's own match history; nothing is said when there is no history to read
   { const oKey = String(next[other(sideOf(next, wKey)) + 'Key'] || ''), oSur = surnameOf(next[other(sideOf(next, wKey))]).toLowerCase();
-    const met = (histW || []).filter((r) => r && r.level === 'atp' && !r.walkover && !r.unconfirmed && !/qualif/i.test(String(r.round || '')) && String(r.date) < String(m.date)
-      && (r.oppKey != null && String(r.oppKey) !== '' ? String(r.oppKey) === oKey : String(r.opponent || '').toLowerCase().endsWith(oSur)));
-    if (histW && histW.length) { const won = met.filter((r) => r.won).length, lost = met.length - won;
+    // founder round 8 (2026-12-07): Zverev's history counted Gilles Muller's 2017 and 2018 matches as meetings with Alexandre Muller
+    // (rows with no player key were matched on the surname), so the two reports of one pair disagreed. The record now comes from the
+    // site's ONE H2H join over both players' histories (meetingsOf, H2HCore.joinMeetings); without it, by player key only, never a name.
+    void oSur;
+    const joined = meetingsOf ? meetingsOf(oKey, next[other(sideOf(next, wKey))]) : null;
+    const met = (joined || (histW || []).filter((r) => r && r.oppKey != null && String(r.oppKey) === oKey)).filter((r) => r && r.level === 'atp' && !r.walkover && !r.unconfirmed && !/qualif/i.test(String(r.round || '')) && String(r.date) < String(m.date));
+    if (joined || (histW && histW.length)) { const won = met.filter((r) => r.won).length, lost = met.length - won;
       // where and when they met (founder 2026-12-05: "in Rome three years ago")
       const last = met.slice().sort((x, y) => String(x.date).localeCompare(String(y.date))).pop(), at = last ? `${String(last.tournament || '').replace(/^ATP /, '')} ${last.year || String(last.date).slice(0, 4)}`.trim() : '';
       out.push(!met.length ? `${W} and ${O} have never met on the tour in our records.` : `${W} against ${O} on the tour before this week: ${won} win${won === 1 ? '' : 's'}, ${lost} loss${lost === 1 ? '' : 'es'}; ${met.length === 1 ? 'their only meeting' : 'their last meeting'}: ${at}, won by ${last.won ? W : O}. Say it with the next opponent when it adds something ("a player he has beaten twice in two meetings", "who beat him in their only meeting, in Rome in 2023", "who has beaten him 3 times, their last meeting in Chengdu in 2023"; never "most recently").`); } }
@@ -388,14 +411,17 @@ export function recordLines({ m, w, l, histW = [], histL = [], eventKey = null }
   const played = (h) => (h || []).filter((r) => r && r.level === 'atp' && !r.walkover && !r.unconfirmed && !/qualif|^q\d/i.test(String(r.round || '')) && String(r.eventKey) !== String(eventKey) && String(r.date) < String(m.date));
   for (const [k, h] of [[w, histW], [l, histL]]) {
     if (!h || !h.length) continue;
-    const N = surnameOf(m[k]), p = played(h);
-    if (p.length < TOUR_MATCHES_FEW) out.push(`${N} had played ${p.length === 0 ? 'no' : p.length} tour-level main-draw ${p.length === 1 ? 'match' : 'matches'} before this one in our records${k === w ? ' (an inexperienced winner: say it near the top)' : ' (say it only when the story is about him)'}.`);
+    // founder round 8: the count is tour-level main-draw matches without team events (Vacherot's 39 held 17 Davis Cup rubbers for Monaco)
+    const N = surnameOf(m[k]), p = played(h), pt = p.filter((r) => !TEAM_RE.test(String(r.tournament || '')));
+    if (pt.length < TOUR_MATCHES_FEW) out.push(`${N} had played ${pt.length === 0 ? 'no' : pt.length} tour-level main-draw ${pt.length === 1 ? 'match' : 'matches'} (team events not counted) before this one in our records${k === w ? ' (an inexperienced winner: say it near the top)' : ' (say it only when the story is about him)'}.`);
     if (!here || m.qualifying) continue;
+    const slamN = p.filter((r) => SLAM_OF(String(r.tournament || ''))).length, slamW = p.filter((r) => SLAM_OF(String(r.tournament || '')) && r.won).length;
+    if (pt.length >= TOUR_MATCHES_FEW && slamN < SLAM_MATCHES_FEW) out.push(`${N} had played only ${slamN === 0 ? 'no' : slamN} Grand Slam main-draw ${slamN === 1 ? 'match' : 'matches'} before this one in our records (${slamW} won): little experience at this level${k === w ? '; tie it to the verdict ("a big win for a player with little Grand Slam experience")' : ''}.`);
     const rec = {}; for (const r of p) { const s = SLAM_OF(String(r.tournament || '')); if (!s) continue; rec[s] = rec[s] || [0, 0]; rec[s][r.won ? 0 : 1]++; }
     const a = rec[here] || [0, 0], o = Object.entries(rec).filter(([s]) => s !== here).reduce((x, [, v]) => [x[0] + v[0], x[1] + v[1]], [0, 0]);
     const pct = (x) => Math.round(100 * x[0] / (x[0] + x[1]));
     if (k === w && a[0] + a[1] >= SLAM_MIN_HERE && o[0] + o[1] >= SLAM_MIN_OTHERS && pct(o) - pct(a) >= SLAM_RECORD_GAP)
-      out.push(`${N}'s record at ${here} before this match: ${a[0]}–${a[1]}, a weaker record than at the other Grand Slams (${o[0]}–${o[1]} together). It may go in one clause ("despite his weaker record in Melbourne").`);
+      out.push(`${N}'s record at ${here} before this match: ${a[0]}–${a[1]}, a weaker record than at the other Grand Slams (${o[0]}–${o[1]} together). Use it only when it explains something in this match, in a full sentence of its own, never in the opening and never as an add-on ("despite his weaker record ...").`);
   }
   return out;
 }
@@ -468,6 +494,11 @@ export function noteMoment(n, m, shard) {
   return seen ? `at ${g[1]}–${g[2]} ${where}` : where;
 }
 // -> { seen: sheet lines for this match, earlier: sheet lines from the winner's earlier matches, dropped: [...] }
+// founder round 8: "Something to follow up" only for a real concern — pain, cramps, a medical timeout, a physio, an injury, treatment;
+// never "it felt good", "felt fine", "did not cramp" or "came down to physical and mental"
+export const BODY_CONCERN = /\b(pain\w*|cramp\w*|medical time ?out|physio|trainer|injur\w*|treatment|strapp\w*|blister\w*|sore\w*|hurt\w*|niggle\w*|discomfort|vomit\w*|grimac\w*|limp\w*)/i;
+export const BODY_ALL_CLEAR = /\b(?:not|no|never|didn't|did not|without|felt (?:good|fine|great|okay|ok)|feels? (?:good|fine|great|okay|ok|pretty good))\b/i;
+export const bodyConcern = (n) => n && n.tone === 'bad' && BODY_CONCERN.test(String(n.note)) && !BODY_ALL_CLEAR.test(String(n.note));
 export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, earlier = [] }) {
   const sur = { [w]: surnameOf(m[w]), [l]: surnameOf(m[l]) }, side = (name) => (name === sur[w] ? w : name === sur[l] ? l : null);
   const seen = [], dropped = [], sets = (m.finalScore && m.finalScore.sets) || [];
@@ -483,6 +514,9 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
     const keep = hl.filter((n) => n.player === sur[w] && (NOTE_BREAK_MOMENT.test(n.note) || other.length <= NOTE_HIGHLIGHT_IF_AT_MOST)).slice(0, NOTE_HIGHLIGHTS_MAX);
     for (const n of hl) if (!keep.includes(n)) dropped.push({ note: n.note, why: n.player !== sur[w] ? 'a highlight of the loser: noise' : 'not a break, and the match gives more to tell' });
     notes = notes.filter((n) => n.heading !== 'highlight' || keep.includes(n)); }
+  // founder round 8: past injuries of the loser are never included (Monfils's old plantar fascia)
+  for (const n of notes.filter((n) => n.player === sur[l] && n.heading === 'comeback')) dropped.push({ note: n.note, why: 'a past injury of the loser: never included' });
+  notes = notes.filter((n) => !(n.player === sur[l] && n.heading === 'comeback'));
   const loserSetWon = notes.filter((n) => n.player === sur[l] && n.tone === 'good' && wonSet(n) === l);
   const stops = notes.filter((n) => (n.heading === 'conditions' && NOTE_INTERRUPTION.test(n.note)) || n.heading === 'retirement');   // key information first, never cut by the loser's limit
   const ordered = stops.concat(notes.filter((n) => n.player === sur[w]).concat(notes.filter((n) => n.player === 'both'), loserSetWon,
@@ -493,7 +527,7 @@ export function notesForSheet({ m, w, l, notes = [], card = null, shard = null, 
     const when = noteMoment(n, m, shard), ws = wonSet(n);
     // a set the loser won: his good notes explain it; a lapse of the winner there is a remark, never the reason
     const tag = ws === l && k === l && n.tone === 'good' ? ` [why ${sur[l]} won the ${SET_WORD[n.set]} set]` : ws === l && k === w && n.tone === 'bad' ? ` [a remark on the set ${sur[w]} lost, never "the reason" he lost it]` : '';
-    const must = n.heading === 'retirement' ? ' [key information: the retirement and its reason must be in the report]' : stops.includes(n) ? ' [key information: it must be in the report]' : n.heading === 'comeback' ? ' [context for the opening: say it near the top, in one clause]' : n.heading === 'overall' ? ' [the whole match: use it in the conclusion]' : n.heading === 'body' && k === w && n.tone === 'bad' ? ' [physical: a short paragraph near the end that ends exactly "Something to follow up for the next round."]' : n.heading === 'body' && k === w ? ' [physical: tell it near the end, as something to watch for his next match]' : n.heading === 'retirement' ? ' [key information: the retirement and its reason must be in the report]' : '';
+    const must = n.heading === 'retirement' ? ' [key information: the retirement and its reason must be in the report]' : stops.includes(n) ? ' [key information: it must be in the report]' : n.heading === 'comeback' ? ' [context for the opening: say it near the top, in one clause]' : n.heading === 'overall' ? ' [the whole match: use it in the conclusion]' : n.heading === 'body' && k === w && bodyConcern(n) ? ' [physical: a short paragraph near the end that ends exactly "Something to follow up for the next round."]' : n.heading === 'body' && k === w ? ' [his own words about his body, no concern: leave it out, or at most one short sentence with NO follow-up line]' : n.heading === 'retirement' ? ' [key information: the retirement and its reason must be in the report]' : '';
     seen.push(`${n.player === 'both' ? 'Both players' : n.player} · ${n.heading}${when ? ' · ' + when : ''}: ${n.note}${v === 'the numbers agree' ? ' [our numbers agree]' : ''}${tag}${must}`);
   }
   const out = [];
@@ -569,10 +603,15 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     add('NOT GOOD IN THE WINNER\'S MATCH (say it in one honest clause or sentence: he won, but this was not good)', weak.slice(0, 2)); }
   // Judge the performance from the numbers before judging it in words (founder 2026-11-17: 86% behind the first serve
   // and a dominance ratio of 2.01 were called "not perfect"). No weak point on the sheet = no "but" in the report.
-  let noReservation = false;
+  let noReservation = false, cleanOk = false, serveGood = false, clutchOk = true;
   { const stw = ms[w] || {}, straight = (m.finalScore.sets || []).every((x) => x[w] > x[l]), Un = num(stw['Points:Unforced errors']);
     const dominant = !weak.length && straight && ((dw != null && dw >= DOMINANT_DR) || (perf != null && perf >= DOMINANT_PERF));
-    if (dominant) add('VERDICT FROM THE NUMBERS', [`A clean, dominant win. Call it that in the summary and prove it with these numbers together: ${[perf != null && perf >= PERF_STANDS_OUT ? `a ${perf.toFixed(1)} performance rating` : null, dw != null ? `a dominance ratio of ${dw.toFixed(2)}` : null, wueOk && Un != null && Un <= DOMINANT_UE_MAX && Un < (num(stw['Points:Winners']) ?? 0) ? `just ${Un} unforced errors` : null].filter(Boolean).join(', ')}.`]);
+    // founder round 8: "clean" needs a 1.80+ dominance ratio, few unforced errors and very few break points faced (Musetti 1.20 / 40 UE / 15 faced was called clean)
+    { const bsF = stw.raw && stw.raw['Service:Break Points Saved'] ? num(stw.raw['Service:Break Points Saved'].total) : null;
+      cleanOk = !weak.length && dw != null && dw >= DOMINANT_DR && (Un == null || Un <= CLEAN_UE_MAX) && (bsF == null || bsF <= CLEAN_BP_FACED_MAX);
+      const f1 = num(stw['Service:1st serve points won']), ac = num(stw['Service:Aces']);
+      serveGood = ((f1 != null && f1 >= SERVE_GOOD_FIRST_WON) || (ac != null && ac >= SERVE_GOOD_ACES)) && (bsF == null || bsF <= SERVE_GOOD_BP_FACED_MAX); }
+    if (dominant) add('VERDICT FROM THE NUMBERS', [`${cleanOk ? 'A clean, dominant win.' : 'A dominant win (not "clean": too many errors or break points faced for that word).'} Call it that in the summary and prove it with these numbers together: ${[perf != null && perf >= PERF_STANDS_OUT ? `a ${perf.toFixed(1)} performance rating` : null, dw != null ? `a dominance ratio of ${dw.toFixed(2)}` : null, wueOk && Un != null && Un <= DOMINANT_UE_MAX && Un < (num(stw['Points:Winners']) ?? 0) ? `just ${Un} unforced errors` : null].filter(Boolean).join(', ')}.`]);
     else if (!weak.length) add('VERDICT FROM THE NUMBERS', [`No number shows a weakness in the match of ${W}. Do not write "it was not perfect", "but" or any other reservation about his performance.`]);
     noReservation = !weak.length; }
   // OUR READ OF THE MATCH (founder 2026-11-17, from the match notes he follows: say how decisive the win really was and
@@ -594,13 +633,15 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     // no longer read here; the serve figures, which belong to one player, carry the story
     if (dw != null && dw < READ_DR_EVEN) drMust = dw.toFixed(2);
     if (dw != null && dw < READ_DR_EVEN) read.push(`The points were close: dominance ratio ${W} ${dw.toFixed(2)}${dl != null ? `, ${L} ${dl.toFixed(2)}` : ''}. Never call the gap clear or the win dominant; say what decided it.`);
-    else if (dw != null && dw >= READ_DR_DOMINANT) read.push(`${W} had a clear edge on points: a dominance ratio of ${dw.toFixed(2)}${dl != null ? ` against ${dl.toFixed(2)}` : ''}.`);
+    else if (dw != null && dw >= READ_DR_DOMINANT) read.push(`${W} had a clear edge on points: a dominance ratio of ${dw.toFixed(2)}${dl != null ? ` against ${dl.toFixed(2)}` : ''}.${(m.finalScore.sets || []).length >= (bestOf === 5 ? 4 : 3) ? ' The match went long but he dominated it on points: say so ("despite the five sets, he dominated with a dominance ratio of ...").' : ''}`);
+    // founder round 8 (Halys, a 2.07 dominance ratio): a dominant win is built on playing better, not on being clutch; clutch is for close matches
+    if (dw != null && dw >= READ_DR_DOMINANT) { clutchOk = false; read.push(`${W} won this by playing better throughout, not on the big points: never build the report or its opening on break points and never call him clutch.`); }
     const wc = sw.raw && sw.raw['Return:Break Points Converted'];
     { const sv = sw.raw && sw.raw['Service:Break Points Saved'], cv = sw.raw && sw.raw['Return:Break Points Converted'], lsv = sl.raw && sl.raw['Service:Break Points Saved'], lcv = sl.raw && sl.raw['Return:Break Points Converted'];
       const n = (o, k) => num(o && o[k]);
       if (sv && cv && n(sv, 'total') > 0 && n(cv, 'total') > 0 && lsv && lcv) {
         const wBreaks = n(cv, 'won'), lBreaks = n(lcv, 'won'), wSaved = n(sv, 'won'), wFaced = n(sv, 'total'), wConv = n(cv, 'total');
-        const clear = wBreaks - lBreaks >= 2 && (wFaced - wSaved) <= 1;
+        const clear = clutchOk && wBreaks - lBreaks >= 2 && (wFaced - wSaved) <= 1;
         read.push(clear
           ? `Break points were a clear gap: ${W} saved ${wSaved} of ${wFaced} and converted ${wBreaks} of ${wConv}, ${L} broke ${lBreaks} time${lBreaks === 1 ? '' : 's'}. Tell it with his own figures ("he saved ${wSaved} of his ${wFaced} break points"); no need to compare.`
           : `Break points were similar on both sides (${W} broke ${wBreaks} time${wBreaks === 1 ? '' : 's'}, ${L} ${lBreaks}): not the story. Build the verdict on what was seen in the match, not on break points.`);
@@ -612,7 +653,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     }
     // founder 2026-12-05: the loser's saved break points are not praise ("he lost: 2 or 4 saved changes little")
     { const tpN = (sw.raw && sw.raw['Points:Total Points Won'] && num(sw.raw['Points:Total Points Won'].total)) || null;
-      for (const [k, N0, st0] of [[w, W, sw], [l, L, sl]]) { const u = num(st0['Points:Unforced errors']); if (wueOk && tpN && u != null && u / tpN > ERRORS_PER_POINT_MIN) read.push(`${N0} made ${u} unforced errors in ${tpN} points played: quite error-prone (more than ${ERRORS_PER_POINT_MIN} a point). When the errors are the story say "quite error-prone, with ${u} unforced errors", with no rate.`); } }
+      for (const [k, N0, st0] of [[w, W, sw], [l, L, sl]]) { const u = num(st0['Points:Unforced errors']); if (wueOk && tpN && u != null && u / tpN > ERRORS_PER_POINT_MIN) read.push(`${N0} made ${u} unforced errors in ${tpN} points played: error-prone (more than ${ERRORS_PER_POINT_MIN} a point). When the errors are the story say "${N0} gave a lot away, with ${u} unforced errors", with no rate and never "quite error-prone".`); } }
     add('OUR READ OF THE MATCH (use it to judge how decisive the win was and which part of his game showed it; pick what matters, in your own words)', read.slice(0, 7)); }
   add('BOX SCORE, WHOLE MATCH', [w, l].map((k) => { const s = statLine(ms[k], { wue: wueOk }); return s ? `${surnameOf(m[k])}: ${s}.` : null; }));
   // no box score per set (founder 2026-11-15: "never per set: 17% in one set is built on a handful of points")
@@ -647,6 +688,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   }
   // the notes (per player, with the moment, checked against our numbers) replace the short summary where a match has them
   const nf = notes && notes.length ? notesForSheet({ m, w, l, notes, card, shard, earlier: earlierNotes }) : null;
+  if (!serveGood) add('SERVE (round 8)', [`The serve numbers of ${W} are not strong enough to praise: never "served very well", "very hard to beat", "very solid behind his serve" or "his serve made the difference". Say what they are, or leave the serve out.`]);
   if (nf && nf.seen.length) add('SEEN IN THE MATCH (our observations, one per line: player · subject · moment. Write them in your own words and never name where they come from. "[our numbers agree]" = safe to lean on. Use the two or three that explain the match best: they never make the report longer)', nf.seen);
   else if (commentary) add('SEEN IN THE MATCH (observations; never name where they come from)', [String(commentary).trim()]);
   if (nf && nf.earlier.length) add(`IN THE EARLIER MATCHES OF ${surnameOf(m[w]).toUpperCase()} HERE (use at most ONE link across matches, in one clause, and only when it is the same story as today: "for the third match in a row …". Never a recap of his week)`, nf.earlier);
@@ -682,14 +724,14 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     if (timeTold) open.push(...(duration <= TIME_SHORT_MIN ? [`"It took ${W} only [time] to beat ${L} [score]."`] : [`"${W} needed ${five ? 'five sets and ' : ''}[time] to get past ${L}, [score]."`, `"${W} beat ${L} in a ${five ? 'five-setter' : 'three-setter'} of [time], [score], to ..."`, `"${W} came through a [time] battle against ${L}, [score]."`]));
     else if (five) open.push(`"${W} needed five sets to get past ${L}, [score] ..."`, `"${W} beat ${L} in a five-setter, [score], to ..."`);
     if (hasMile) open.push(final ? `"${W} is [what the WHAT IT MEANS section says] after beating ${L} [score] in the final."` : `"${W} is into [what the WHAT IT MEANS section says] after beating ${L} [score]."`);
-    const close = ['"All in all, ..."', '"A clear win, with ..."', '"A hard-earned win ..."', '"A solid win, with ..."', `"A [deserved / strong / mentally strong] win from ${W}, ..."`, `"Not the easiest [start] for ${W}, ..."`, '"A very clean performance from ..., with ..."', ...(weak.length ? ['"It was not perfect: ..."'] : [])];
+    const close = ['"All in all, ..."', '"A clear win, with ..."', '"A hard-earned win ..."', '"A solid win, with ..."', `"A [deserved / strong / mentally strong] win from ${W}, ..."`, ...(lostSet || (dw != null && dw < READ_DR_DOMINANT) ? [`"Not the easiest [start] for ${W}, ..." (only because the match really pushed him)`] : []), ...(cleanOk ? ['"A very clean performance from ..., with ..."', '"A near-perfect start, with ..."'] : []), ...(weak.length ? ['"It was not perfect: ..."'] : [])];
     const built = ['the key moment of the match', 'the one thing that decided it', 'how he reacted when the match was going against him (only if it did)', ...(weak.length ? ['what he still has to do better'] : []), 'how clear the difference was between the two players'];
     if (hasMile) built.push('what it means for him (the WHAT IT MEANS section)');
     if (quotes.length) built.push('the player\'s own words (a few words taken from his quote, without a second quotation)');
     const styled = res.findIndex((x) => x.startsWith('Playing style'));
     if (styled >= 0) built.push('his style of play and the conditions here');
     if (physical.length) built.push('the one doubt that stays');
-    const stat = ['"He was very solid behind his [first serve], winning ..."', 'the opponent could not do something against him ("[Loser] never got a look at his first serve: ...")', '"When his first serve went in, he was very hard to beat: ..."', '"He served very well, with ..."', `"${L} gave a lot away, with ..." (only when the sheet says he was error-prone)`, 'a link to the previous paragraph ("That [what the paragraph before showed] also showed on ...")', 'the number inside the story of a set, with no paragraph of its own'];
+    const stat = [...(serveGood ? ['"He was very solid behind his [first serve], winning ..."', 'the opponent could not do something against him ("[Loser] never got a look at his first serve: ...")', '"He served very well, with ..."'] : ['the plain figures in their own sentence, no praise word ("He hit 18 aces and won 84% of his first-serve points.")']), `"${L} gave a lot away, with ..." (only when the sheet says he was error-prone)`, 'a link to the previous paragraph ("That [what the paragraph before showed] also showed on ...")', 'the number inside the story of a set, with no paragraph of its own'];
     const builtOn = pk(built, 'b');
     // a standout summary figure is asked for in about half of the reports that have one
     const useSummary = summary.length && parseInt(crypto.createHash('sha256').update(`${m.id}|summary`).digest('hex').slice(0, 6), 16) % 2 === 0;
@@ -708,7 +750,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
   const nx = path.map((x) => /^Next for [^:]+: (.+?)(?:,| in |\.$)/.exec(x)).find(Boolean);
   // founder round 7: in a long match a normal error count says nothing (Wawrinka, Thompson): these counts stay out of the text
   const longMatch = bestOf === 5 ? nSets >= 4 : nSets === 3, ueQuiet = longMatch ? [w, l].filter((k) => errorRate(k) != null && errorRate(k) <= ERRORS_PER_POINT_MIN).map((k) => num(ms[k]['Points:Unforced errors'])) : [];
-  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, exclaim, noReservation, ueQuiet, followMust: !!(nf && nf.followMust), winnerPhysical: physical.some((x) => x.includes(W)), retiredAt: m.retired && sets.length ? sets[sets.length - 1] : null, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, interruptionMust: !!(nf && nf.interruptionMust), drMust, retirementMust: !!(nf && nf.retirementMust), physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
+  return { lines, text, quotes, hash, sets, long, winner: W, loser: L, exclaim, noReservation, cleanOk, serveGood, clutchOk, tiebreaks: tbs.filter(Boolean), straightWin: (m.finalScore.sets || []).every((x) => x[w] > x[l]), ueQuiet, followMust: !!(nf && nf.followMust), winnerPhysical: physical.some((x) => x.includes(W)), retiredAt: m.retired && sets.length ? sets[sets.length - 1] : null, next: nx ? nx[1].trim() : null, highlightMust: nf && nf.highlightMust ? nf.highlightMust : null, interruptionMust: !!(nf && nf.interruptionMust), drMust, retirementMust: !!(nf && nf.retirementMust), physicalMust: [...new Set(physicalMust)], isFinal: /final\b/.test(String(round || '')) && !/quarter|semi/.test(String(round || '')), slam: SLAM_RE.test(String(m.tour || '')) && !m.qualifying };
 }
 
 // ---- the check ------------------------------------------------------------------------------------------------------
@@ -737,6 +779,7 @@ export function sheetIndex(sheet) {
 // -> { ok, failures: string[] }
 export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   const fail = [], ix = sheetIndex(sheet), full = norm(text).trim();
+  const rev = (p) => p.replace(/^(\d+)-(\d+)$/, '$2-$1');   // the same score told from the other player's side
   // quotations first: each one word for word from the sheet, with its speaker named just before it
   const spans = [...full.matchAll(/"([^"]*)"/g)];
   if ((full.match(/"/g) || []).length % 2) fail.push('an unclosed quotation mark');
@@ -785,7 +828,6 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   if (/[*#_]|^\s*[-•]/m.test(body)) fail.push('markdown or a list');
   if (/,\s+(but|and)\b/i.test(body)) fail.push(`a comma before "${/,\s+(but|and)\b/i.exec(body)[1].toLowerCase()}" (write it without the comma, or start a new sentence)`);
   // scores and numbers
-  const rev = (p) => p.replace(/^(\d+)-(\d+)$/, '$2-$1');   // the same score told from the other player's side
   for (const p of body.match(PAIR) || []) if (!ix.pairs.has(p) && !ix.pairs.has(rev(p))) fail.push(`score "${p}" is not on the sheet`);
   for (const n of body.replace(PAIR, ' ').replace(/\bR[1-4]\b/g, ' ').match(NUMBER) || []) if (!ix.numbers.has(String(+n))) fail.push(`number "${n}" is not on the sheet`);
   for (const mm of body.matchAll(new RegExp(`\\b(${Object.keys(NUM_WORDS).join('|')})\\s+${COUNTED}\\b`, 'gi'))) {
@@ -829,6 +871,25 @@ export function checkComposed(text, sheet, { surnames = new Set() } = {}) {
   if (sheet.exclaim && !new RegExp(`${String(sheet.exclaim).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^.(]{0,40}\\(!!!\\)`).test(full)) fail.push(`"(!!!)" is not written right after ${sheet.exclaim}`);
   if (sheet.noReservation && /\bnot perfect\b/i.test(body)) fail.push('"not perfect" when no number shows a weakness');
   for (const u of sheet.ueQuiet || []) if (new RegExp(`\\b${u} unforced errors\\b`).test(body)) fail.push(`${u} unforced errors in a long match: under ${ERRORS_PER_POINT_MIN} a point it says nothing`);
+  // founder coaching round 8 (2026-12-07)
+  if (/\bsomething to follow\b/i.test(body) && !sheet.followMust && !sheet.winnerPhysical && !(sheet.physicalMust || []).length) fail.push('"Something to follow up" with no real physical concern on the sheet (pain, cramps, a medical timeout, an injury)');
+  if (/\bclean\b/i.test(body) && sheet.cleanOk === false) fail.push('"clean": needs a 1.80+ dominance ratio, few errors and very few break points faced');
+  if (sheet.serveGood === false && /\bserved (?:very|really|particularly|so|extremely) well\b|\bvery hard to beat\b|\bvery solid behind his (?:first |second )?serve\b|\bserve (?:made|was) the difference\b|\bthe one thing that decided it\b/i.test(body)) fail.push('praise for a serve whose numbers are not strong');
+  if (sheet.clutchOk === false && /\bclutch\b|\bbreak points (?:made|decided) (?:the|it)|\b(?:the )?(?:biggest|big) points (?:made|decided)\b/i.test(body)) fail.push('a dominant win built on break points or "clutch": it was built on playing better');
+  for (const [re, what] of QUOTAS) if (re.test(body) && (sheet.recent || []).slice(-(QUOTA_WINDOW - 1)).some((t) => re.test(t))) fail.push(`${what} is used in one of the last ${QUOTA_WINDOW - 1} reports of this event`);
+  if (/\b\w+ knows\b[^.]{0,80}:\s*QUOTE/.test(body)) fail.push('"X knows:" before a quote: "Afterwards, X said:" or the quote after the sentence it supports');
+  if (/\bdespite his weaker record\b/i.test(body) || /\bweaker record\b/i.test(paras[0] || '')) fail.push('the Grand Slam record as an add-on or in the opening');
+  if (/\bquite (?:error-prone|dominat\w*|clutch)\b/i.test(body)) fail.push('"quite error-prone / dominant / clutch"');
+  if (sheet.straightWin && /\bneeded (?:two|three) sets\b/i.test(body)) fail.push('"needed three sets" for a straight-sets win');
+  for (const [re, what] of [[/\bwith no break in the tiebreak\b/i, '"with no break in the tiebreak"'], [/\bcame back from one set all\b/i, '"came back from one set all"'], [/\bgave \w+ the first set\b/i, '"gave X the first set" (reads as on purpose)'], [/\bwhat the (?:night|day|win|match) meant to him\b/i, '"what the night meant to him": let the quote speak']]) if (re.test(body)) fail.push(`a sentence that does not make sense: ${what}`);
+  for (const sen of body.split(/(?<=[.!?:])\s+/)) if (/\b(?:double faults?|unforced errors?)\b/i.test(sen) && !/\d/.test(sen)) fail.push('a stat referred to without its number ("watch the double faults")');
+  for (const mm of body.matchAll(/\b(\d+) aces\b/g)) if (+mm[1] < ACES_TELL_MIN) fail.push(`${mm[1]} aces: told only from about ${ACES_TELL_MIN}`);
+  for (const mm of body.matchAll(/\b(\d+) double faults?\b/g)) if (+mm[1] < DF_TELL_MIN) fail.push(`${mm[1]} double faults: told only from ${DF_TELL_MIN}`);
+  if (/\b(?:no|zero|without a) double faults?\b/i.test(body)) fail.push('"no double faults" is not news');
+  { const setTb = new Set([...(sheet.sets || []), ...(sheet.tiebreaks || [])].flatMap((x) => [norm(x), rev(norm(x))])), moments = (body.match(PAIR) || []).filter((p) => !setTb.has(p)).length;
+    if (moments > MOMENT_SCORES_MAX) fail.push(`${moments} game scores: a scoreboard. Keep the 2–3 moments that changed the match and give the other sets one short sentence`); }
+  for (const par of paras) { const n = (par.replace(/\d\.\d+ dominance ratio|dominance ratio(?: of)? \d\.\d+/gi, ' ').replace(PAIR, ' ').match(/\d+(?:\.\d+)?%|\b\d\.\d+\b|\b\d+ (?:aces|double faults?|winners|unforced errors)\b|\bheld to love \d+|\b\d+ holds to love\b/gi) || []).length; if (n > STAT_PARA_MAX) { fail.push(`${n} numbers in one paragraph (at most ${STAT_PARA_MAX}: pick the 2–3 that tell the story)`); break; } }
+  for (const q of quoted) if (/\byou(?:'re| are) right\b|\bas you (?:said|say|mentioned)\b|\blike you said\b|\bgood question\b/i.test(q)) fail.push('a quote that answers a question the reader never sees: trim it to the sentences that stand on their own');
   if (sheet.followMust && !/Something to follow up for the next round\./.test(full)) fail.push('the winner\'s physical issue does not end on "Something to follow up for the next round."');
   if (sheet.retiredAt && !sheet.followMust && !sheet.winnerPhysical && /\bsomething to follow\b/i.test(body)) fail.push('a follow-up line after a retirement: state the facts only');
   for (const x of body.split(/(?<=[.!?])\s+/)) if (/never (?:been )?broken|without (?:being|getting) broken|(?:was|got) not broken|didn't get broken/i.test(x) && !/serv/i.test(x)) fail.push('"never broken" without the serving performance it belongs to');
@@ -926,6 +987,22 @@ Founder coaching round 7 (2026-12-07, the Australian Open first round):
 - The next opponent: in the first round his name, with the record between them when the sheet has one, said with variety ("a player he leads 5–1 in their meetings", "whom he has beaten in both of their meetings"); with no record, the name only. From the second round on, introduce him by his week as the sheet gives it, in round order.
 - A line saying how few tour-level matches a player had played goes near the top for the winner (an inexperienced winner); a line about his weaker record at this Grand Slam may go in one clause ("despite his weaker record in Melbourne").
 
+Founder coaching round 8 (2026-12-07, his review of the first-round rewrites):
+- Generalise, then prove: "Halys came with a clutch performance" only in a close match. A dominant win (a high dominance ratio) is built on playing better, never on break points.
+- When a paragraph tells two sets, give each set its own paragraph: it is easier to follow. A five-setter is not a scoreboard: only the turning point, a big save and how it was closed out carry a score; every other set gets one short sentence ("Kecmanovic took the next two sets").
+- A long match won with a high dominance ratio says it ("despite the five sets, Etcheverry dominated, with a 1.64 dominance ratio").
+- Reread every sentence before finishing. A sentence that repeats itself, contradicts the numbers or could mean the opposite is rewritten: "After losing a first-set tiebreak, Hurkacz ..." (never "with no break in the tiebreak"); "won the last two sets after losing the second in a tiebreak" (never "came back from one set all"); "Zverev lost the first set to Diallo" (never "gave Diallo the first set"); "Tsitsipas lost the first set to Mochizuki, then took the next three" (never the same thing twice); "Four sets, but still a clear win"; "A near-perfect start, with a 5.33 dominance ratio" (never "not the easiest" after a dominant win).
+- Never refer to a stat whose number is not in the report ("watch the double faults").
+- Aces and double faults only when the number is really impressive: around 20 aces, 10+ double faults in a long match. Never "1 double fault", "0 double faults" or 9 aces.
+- After the story, the stats are about the winner. The loser comes in only when he explains the result (the errors that decided it, an injury, a retirement); never a past injury of his.
+- Before you praise a stat, read it against his own level and what a strong number is: 70% of first-serve points is not "very hard to beat"; facing 19 break points is a weakness ("solid under pressure, but he gave Nardi too many chances").
+- Link two facts only when one explains the other ("That calm also showed on the errors" is a forced link): otherwise the stat starts its own sentence.
+- A quote stands on its own: trim it to the sentences that make sense without the question ("Yeah, I think that you're right" answers a question the reader never sees).
+- Introduce a quote simply ("Afterwards, Medvedev said:") or after the sentence it supports; never "X knows:".
+- Write the player's own words about his body only when they show a concern (pain, cramps, a timeout, an injury); "it felt good" is left out or one short sentence, never with "Something to follow up".
+- Phrases that came back too often are rationed (the sheet says which are not available): the key-moment label, "when his first serve went in, he was very hard to beat", "from there the match turned", "not the easiest ...", the style line, "needed N sets to get past" and "is into the second round". Usually the story already shows a moment was the key one: leave the label out.
+- No comma before "but" or "and" (the models below follow it).
+
 Hard rules:
 - Every fact comes from the fact sheet. Never use your own knowledge of the players, the tournament, rankings, injuries, past seasons or anything that happened after the match. If the sheet does not say it, it is not in the report.
 - Copy every number and every score exactly as the sheet writes it, as digits (7–5, 90%, 5 games in a row). Scores with an en dash. Do not calculate new numbers. Percentages, never the counts behind them. Never a figure for one set. Winners are printed under your text and stay out of it; unforced errors may be the one number only when they are the story.
@@ -940,38 +1017,38 @@ Hard rules:
 - The WORDING section of the sheet offers a few phrases of the founder. Use one at most, only where it fits.
 - When the sheet has no match in playing order: 80 to 120 words.
 
-Six Australian Open reports the founder corrected himself (round 7, 2026-12-07), as the models for voice, flow, how much of the match is told and which numbers are kept. Never reuse their facts or their exact sentences, and never build two reports the same way: the SHAPE section of your sheet decides the opening, the number paragraph and the ending of THIS report.
+Six Australian Open reports the founder corrected himself (round 7, 2026-12-07), as the models for voice, flow, how much of the match is told and which numbers are kept. Never reuse their facts or their exact sentences and never build two reports the same way: the SHAPE section of your sheet decides the opening, the number paragraph and the ending of THIS report.
 
 ---
 Cilic started his Australian Open with two bagels against Altmaier, before winning a much tighter third set in a tiebreak.
 
-For two sets Altmaier had no answer: Cilic broke three times in each and didn't drop a game. The third set was a different story. Altmaier found his serve, came back from 0–40 to hold for 2–2, and from there nobody broke. In the tiebreak Cilic was the better player at the end, 7–3.
+For two sets Altmaier had no answer: Cilic broke three times in each and didn't drop a game. The third set was a different story. Altmaier found his serve, came back from 0–40 to hold for 2–2 and from there nobody broke. In the tiebreak Cilic was the better player at the end, 7–3.
 
-Cilic was very solid behind his serve, winning 88% of his first-serve points (!!!), far above his 78% average on hard. He faced only one break point all match.
+Cilic was very solid behind his serve, winning 88% of his first-serve points, far above his 78% average on hard. He faced only one break point all match.
 
 A very clean performance from Cilic, with 48 winners and a 2.14 dominance ratio. A big server who strikes first like him is so effective in Melbourne's quick conditions. Next up is Shapovalov, who has beaten him 3 times.
 ---
-Bublik beat Brooksby 6–4, 6–4, 6–4, and every set started the same way: with a Bublik break in the first game.
+Bublik beat Brooksby 6–4, 6–4, 6–4 and every set started the same way: with a Bublik break in the first game.
 
-In the first two sets that one break was enough, even if he had to save a break point in the first set and come back from 15–40 in the second. The third set was the closest. Brooksby broke back for 2–2, and at 3–4 Bublik had to save two more break points to stay level. That was the key moment of the match: he broke straight after for 5–4 and served it out.
+In the first two sets that one break was enough, even if he had to save a break point in the first set and come back from 15–40 in the second. The third set was the closest. Brooksby broke back for 2–2 and at 3–4 Bublik had to save two more break points to stay level. That was the key moment of the match: he broke straight after for 5–4 and served it out.
 
-His first serve was very reliable, with 74% of first serves in (!!!) against his 65% average on hard, plus 13 aces. He saved 7 of the 8 break points he faced.
+His first serve was very reliable, with 74% of first serves in against his 65% average on hard. He saved 7 of the 8 break points he faced.
 
 A solid win, with a 1.17 dominance ratio. Fucsovics is next, a player Bublik has beaten in all 4 of their meetings.
 ---
 After a perfect start, Norrie had to come back from two sets to one down to beat Bonzi in five.
 
-He was so disciplined on his returns in the first set that Bonzi didn't win a game. Then the match changed. Bonzi served better and stopped missing, and Norrie felt he was waiting for him to miss instead of going for it himself. On a very quick court, with a low sun making it even harder, Norrie saved five set points in the second set, but Bonzi was the better player in the tiebreak, 7–2. Bonzi then took the third 6–4.
+He was so disciplined on his returns in the first set that Bonzi didn't win a game. Then the match changed. Bonzi served better and stopped missing and Norrie felt he was waiting for him to miss instead of going for it himself. On a very quick court, with a low sun making it even harder, Norrie saved five set points in the second set but Bonzi was the better player in the tiebreak, 7–2. Bonzi then took the third 6–4.
 
 Norrie showed real fight from there. He saved four break points in the opening game of the fourth set, broke for 3–1 and levelled at two sets all. In the fifth, one break at 2–2 was enough. "Yeah, I was just able to get some clarity back and some focus and just enjoy my tennis. Really pleased with how I finished the match. It was a good level in the fifth."
 
 He also hit 17 aces, which helped a lot in the tight moments.
 
-A hard-earned win, and the 1.01 dominance ratio shows how close it was. The positive is how he raised his level in the fifth set. Nava is next.
+A hard-earned win and the 1.01 dominance ratio shows how close it was. The positive is how he raised his level in the fifth set. Nava is next.
 ---
 Borges is into the second round after Auger-Aliassime retired two points into the fourth set with cramps.
 
-Auger-Aliassime was the better player early and took the first set 6–3. Borges answered in the second: after an exchange of breaks, he broke again for 4–3 and levelled at one set all. That is when the problems started for Auger-Aliassime: "I'm okay, but I just started cramping at the start of the third set." The third set stayed on serve until 4–4, where Borges needed three break points to break before serving it out 6–4.
+Auger-Aliassime was the better player early and took the first set 6–3. Borges answered in the second: after an exchange of breaks, he broke again for 4–3 and levelled at one set all. That is when the problems started for Auger-Aliassime: "I'm okay but I just started cramping at the start of the third set." The third set stayed on serve until 4–4, where Borges needed three break points to break before serving it out 6–4.
 
 Auger-Aliassime called a medical timeout late in the third set for his upper left leg, came back out for the fourth and stopped after two points. He said he couldn't remember ever cramping this early in a tournament.
 
@@ -979,19 +1056,19 @@ Not a dominant win for Borges, with a 1.07 dominance ratio, because the cramps d
 ---
 Darderi beat his training partner Garin 7–6, 7–5, 7–6 in three very tight sets.
 
-The first set had no breaks, and Darderi won the tiebreak 7–5. In the second Garin broke first, but Darderi broke straight back, broke again at 5–5 and came back from 15–40 to serve it out 7–5. In the third he broke for 4–3 and served for the match at 5–4, but Garin broke back. Darderi stayed mentally solid and took the tiebreak 7–3. "Yeah, it was difficult match, because we practice together with the same fitness coach with Cristian."
+The first set had no breaks and Darderi won the tiebreak 7–5. In the second Garin broke first but Darderi broke straight back, broke again at 5–5 and came back from 15–40 to serve it out 7–5. In the third he broke for 4–3 and served for the match at 5–4 but Garin broke back. Darderi stayed mentally solid and took the tiebreak 7–3. "Yeah, it was difficult match, because we practice together with the same fitness coach with Cristian."
 
 He was very solid on his second serve, winning 66% of those points, far above his usual 48%.
 
 Darderi said he started to feel some pain in his stomach in the last set but managed it. Something to follow up for the next round.
 
-A solid win, with a 1.50 dominance ratio, and a good sign that he still closed it in the tiebreak after being broken while serving for the match. Baez is next.
+A solid win, with a 1.50 dominance ratio and a good sign that he still closed it in the tiebreak after being broken while serving for the match. Baez is next.
 ---
-At 40, and in his final Australian Open, Wawrinka came back from a set down to beat Djere in four sets, with around 5,000 fans behind him on Kia Arena.
+At 40 and in his final Australian Open, Wawrinka came back from a set down to beat Djere in four sets, with around 5,000 fans behind him on Kia Arena.
 
-Djere broke at 5–5 to take the first set 7–5, but Wawrinka answered with a break for 3–1 in the second and levelled at 6–3. In the third he needed four break points to break for 4–3 and took the set 6–4. In the fourth Djere broke for 4–2, but Wawrinka broke straight back and won the tiebreak 7–4. He was nervous all the way: "Yeah, almost all match (smiling). No, of course, I'm always nervous. That's always been positive for me. That's mean I really care."
+Djere broke at 5–5 to take the first set 7–5 but Wawrinka answered with a break for 3–1 in the second and levelled at 6–3. In the third he needed four break points to break for 4–3 and took the set 6–4. In the fourth Djere broke for 4–2 but Wawrinka broke straight back and won the tiebreak 7–4. He was nervous all the way: "Yeah, almost all match (smiling). No, of course, I'm always nervous. That's always been positive for me. That's mean I really care."
 
-When his first serve went in, he was very hard to beat: 86% of first-serve points won (!!!), against his usual 76%. Only 49% of his first serves landed, though, and he converted just 3 of his 18 break points, so this could have been a lot shorter.
+When his first serve went in, he was very hard to beat: 86% of first-serve points won, against his usual 76%. Only 49% of his first serves landed, though and he converted just 3 of his 18 break points, so this could have been a lot shorter.
 
 Djere admitted he had been in better physical shape. Wawrinka said the work on his fitness and the long matches at the United Cup gave him confidence.
 
@@ -1003,6 +1080,7 @@ Before you answer, read your report out loud in your head. If it sounds like a l
 export function userMessage(sheet, failures = null, previous = null) {
   const q = sheet.quotes.length ? sheet.quotes.map((x, i) => `Q${i + 1} — ${x.speaker}${x.topic ? ` (${x.topic})` : ''}: "${x.text}"`).join('\n') : '(none)';
   let t = `FACT SHEET\n${sheet.text}\n\nQUOTES (word for word; use at most ${QUOTES_IN_TEXT})\n${q}`;
+  { const used = QUOTAS.filter(([re]) => (sheet.recent || []).slice(-(QUOTA_WINDOW - 1)).some((x) => re.test(x))).map(([, w]) => w); if (used.length) t += `\n\nAlready used in the last reports of this event, so NOT available here: ${used.join('; ')}.`; }
   if (failures && failures.length) t += `\n\nYour previous text was rejected by the fact check:\n${failures.slice(0, 12).map((f) => `- ${f}`).join('\n')}\n\nPrevious text:\n${previous}\n\nWrite it again and fix every point. Leave out anything the fact sheet does not carry.`;
   return t;
 }
@@ -1035,6 +1113,7 @@ export async function composeReport(sheet, opts = {}) {
   const apiKey = opts.apiKey !== undefined ? opts.apiKey : process.env.ANTHROPIC_API_KEY;
   if (!opts.writer && !apiKey) return { status: 'no-key', tries: 0, usage: { input: 0, output: 0 } };
   const usage = { input: 0, output: 0 };
+  if (opts.recent) sheet = { ...sheet, recent: opts.recent };   // round 8: the phrase quotas read the last reports of the event
   let failures = null, previous = null, model = null;
   for (let t = 1; t <= 2; t++) {
     const r = opts.writer ? await opts.writer(sheet, failures, previous) : await callModel(sheet, failures, previous, apiKey, opts.fetchFn || fetch);

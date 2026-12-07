@@ -124,6 +124,8 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     const file = fileOf(g.key, g.season);
     const existing = readJson(file);
     const old = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
+    // founder round 8: the phrase quotas read the reports written under round 8 rules, in match order
+    const quotaPool = [...old.values()].filter((x) => x.type === 'report' && x.composed && x.composed.rules >= 8 && x.composed.body).map((x) => ({ id: x.id, at: x.timestamp, text: x.composed.body }));
     const quoteItems = ((readJson(`news-quotes/${g.key}-${g.season}.json`) || {}).items) || [];
     const progT = progs.find((t) => new RegExp(`^${g.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i').test(t.feedName || ''));
     const pageRound = (m, side) => {
@@ -209,7 +211,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
             earlierNotes: allCards.filter((c) => c !== m && c.finalScore && c.finalScore.winner && [c.p1Key, c.p2Key].map(String).includes(String(m[w + 'Key'])) && String(c.date) < String(m.date) && (commentaryByMatch[ek(c)] || {}).notes)
               .sort((a, b) => String(a.date).localeCompare(String(b.date))).map((c) => ({ opponent: surnameOf(String(c.p1Key) === String(m[w + 'Key']) ? c.p2 : c.p1), round: roundCode(rwOf(c)), notes: commentaryByMatch[ek(c)].notes })),
             quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts, physicalMust: phys.must || [],
-            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final', ((shard(m[w + 'Key']) || {}).matches) || []), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
+            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final', ((shard(m[w + 'Key']) || {}).matches) || [], (oKey, oName) => { const sw = shard(m[w + 'Key']), so = shard(oKey); if (!sw || !so) return null; try { return H2HCore.played(H2HCore.joinMeetings({ full: m[w], short: m[w], key: String(m[w + 'Key']), id: sw.id || null }, { full: oName, short: oName, key: String(oKey), id: so.id || null }, sw.matches || [], so.matches || [], H2HCore.nameCounts(names || []), [])); } catch (e) { return null; } }), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
             milestones: milestoneLines({ m, w, l, round: rw, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] }) .concat(recordLines({ m, w, l, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] })).concat(occasionLines({ m, w, l, eventKey: ek(m), countryOf: (k) => { const pl0 = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return pl0 ? pl0.country : null; }, hist: { [w]: ((shard(m[w + 'Key']) || {}).matches) || [], [l]: ((shard(m[l + 'Key']) || {}).matches) || [] } })) });
           const pc = prev && prev.composed && prev.composed.version === COMPOSE_VERSION ? prev.composed : null;
           const ageH = (Date.parse(nowIso) - Date.parse(obs && obs.endedAt ? obs.endedAt : startIso(m))) / 3600000;
@@ -234,9 +236,10 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
           if (frozen) composed = pc;
           else if (composeCalls < (ageH <= COMPOSE_FRESH_HOURS ? COMPOSE_MAX : COMPOSE_MAX - 2)) {
             composeCalls++;
-            const c = await composeReport(sheet, { writer, apiKey, surnames });
+            const recent = quotaPool.filter((x) => x.id !== id && x.at && startIso(m) && x.at < startIso(m)).sort((a, b) => a.at.localeCompare(b.at)).map((x) => x.text);
+            const c = await composeReport(sheet, { writer, apiKey, surnames, recent });
             if (c.usage) { summary.voice.tokens.input += c.usage.input; summary.voice.tokens.output += c.usage.output; }
-            if (c.status === 'ok') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
+            if (c.status === 'ok') { quotaPool.push({ id, at: startIso(m), text: c.text }); composed = { version: COMPOSE_VERSION, rules: 8, sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
             else if (c.status === 'failed-check') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'failed-check', tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), failures: c.failures.slice(0, 8), ...(pc && pc.body ? { body: pc.body, status: 'ok', keptAfterFailedRewrite: true } : {}) }; summary.composeFailed = (summary.composeFailed || 0) + 1; summary.composeFailures = (summary.composeFailures || []).concat(`${ek(m)}: ${c.failures.slice(0, 3).join(' | ')}`).slice(0, 10); }
             else { composed = pc; summary.voice.errors++; summary.voice.lastError = `compose ${c.status}${c.detail ? ': ' + c.detail : ''}`; }
           } else { composed = pc; if (oldC) keepOld = true; else if (!pc) waiting = true; }

@@ -26,7 +26,7 @@ export const SERVE_LOST_MAX = 10, SERVE_PTS_MIN = 30;   // "lost only N points o
 export const SERVE_MAX = 3;   // figures in one serve sentence
 export const LOSER_RETURN_FACTOR = 2;   // a loser's return figure is news only at twice the usual gap
 export const LOSER_MAX = 2;   // the loser gets ONE sentence: at most his two worst numbers
-export const NOTABLE = { aces: 10, doubleFaults: 5, winners: 30, unforcedErrors: 30, bpAllOrNone: 3, bpMany: 8 };
+export const NOTABLE = { aces: 15, doubleFaults: 10, winners: 30, unforcedErrors: 30, bpAllOrNone: 3, bpMany: 8 };
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const SURF = { hard: 'Hard', clay: 'Clay', grass: 'Grass' };
