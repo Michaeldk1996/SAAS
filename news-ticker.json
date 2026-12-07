@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T14:35:17.151Z",
+ "generatedAt": "2026-12-07T14:58:22.710Z",
  "tournaments": [
   {
    "key": "tour",
@@ -42,6 +42,18 @@
    "updatedAt": "2026-12-07T05:25:21.859Z"
   },
   {
+   "key": "mto",
+   "season": "2026",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2026.json",
+   "items": 6,
+   "byType": {
+    "status": 6
+   },
+   "latestTimestamp": "2026-11-19T15:15:03+00:00",
+   "updatedAt": "2026-12-07T14:58:22.710Z"
+  },
+  {
    "key": "1681",
    "season": "2026",
    "name": "Stockholm",
@@ -54,6 +66,18 @@
    },
    "latestTimestamp": "2026-11-14T16:03:27.000Z",
    "updatedAt": "2026-11-20T09:18:14.552Z"
+  },
+  {
+   "key": "withdrawals",
+   "season": "2026",
+   "name": "Withdrawals",
+   "file": "news-ticker/withdrawals-2026.json",
+   "items": 50,
+   "byType": {
+    "status": 50
+   },
+   "latestTimestamp": "2026-11-09T11:15:41Z",
+   "updatedAt": "2026-12-07T14:58:22.710Z"
   },
   {
    "key": "1725",
