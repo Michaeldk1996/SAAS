@@ -16,6 +16,11 @@ for (const f of ['matches.json', 'draw-matches.json', 'mto-matches.json', 'surfa
 if (arg('ratings', null)) fs.copyFileSync(arg('ratings'), path.join(dir, 'surface-ratings.json'));
 const ix = JSON.parse(fs.readFileSync(path.join(dir, 'news-ticker.json'), 'utf8'));
 for (const t of ix.tournaments || []) await get(t.file);
+// --seed <file> ({eventKey: {text}}): reports written in an earlier probe run count as round-8 reports for the phrase quotas
+if (arg('seed', null)) { const seed = JSON.parse(fs.readFileSync(arg('seed'), 'utf8'));
+  for (const t of ix.tournaments || []) { const f = path.join(dir, t.file), j = JSON.parse(fs.readFileSync(f, 'utf8')); let n = 0;
+    for (const x of j.items || []) if (x.type === 'report' && seed[String(x.eventKey)]) { x.composed = { ...(x.composed || {}), rules: 8, body: seed[String(x.eventKey)].text, ...(seed[String(x.eventKey)].at ? { at: seed[String(x.eventKey)].at } : {}) }; n++; }
+    if (n) { fs.writeFileSync(f, JSON.stringify(j)); console.log(`seed: ${n} reports in ${t.file}`); } } }
 const cards = [...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'matches.json'), 'utf8'))), ...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'draw-matches.json'), 'utf8')).matches || {}).map((x) => x.match)]
   .filter((m) => m && m.tourBadge === 'ATP' && (!only || String(m.tournamentKey) === only));
 // --cards <file>: board cards rebuilt read-only for matches that left the board and the draw store (a JSON array in the
@@ -50,8 +55,9 @@ if (notesFile) {
     if (n.status === 'ok' && n.notes.length) { cj.byMatch[r.eventKey] = { ...(cj.byMatch[r.eventKey] || { at: new Date().toISOString() }), notes: n.notes }; eksN.push(String(r.eventKey)); }
   }
   fs.writeFileSync(cf, JSON.stringify(cj));
-  for (const t of ix.tournaments || []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, t.file), 'utf8')).items || []) if (x.type === 'report' && eksN.includes(String(x.eventKey)) && (!writeOnly || writeOnly.includes(String(x.eventKey)))) before.set(x.id, x.text);
-  process.env.NEWS_COMPOSE_ONLY = eksN.filter((e) => !writeOnly || writeOnly.includes(e)).join(',');
+  for (const t of ix.tournaments || []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, t.file), 'utf8')).items || []) if (x.type === 'report' && (eksN.includes(String(x.eventKey)) || (writeOnly && writeOnly.includes(String(x.eventKey)))) && (!writeOnly || writeOnly.includes(String(x.eventKey)))) before.set(x.id, x.text);
+  // --compose writes every listed match, notes or none (AO R2: 9 matches without notes were silently skipped)
+  process.env.NEWS_COMPOSE_ONLY = writeOnly ? writeOnly.join(',') : eksN.join(',');
 }
 process.argv.push('--dir', dir);
 const { build } = await import('./build-news-ticker.mjs');
@@ -63,6 +69,7 @@ for (const f of fs.readdirSync(path.join(dir, 'news-ticker'))) {
     console.log(`\n######## ${x.id} ${x.player} d. ${x.opponent} (${x.round}) — ${x.composed.status}, ${x.composed.tries} tr${x.composed.tries === 1 ? 'y' : 'ies'}${x.composed.failures ? ' — ' + x.composed.failures.join(' | ') : ''}`);
     if (before.has(x.id)) console.log(`---- ON THE SITE TODAY ----\n${before.get(x.id)}\n---- WITH THE NOTES ----`);
     console.log(x.text);
+    if (x.composed.rejected) console.log(`REJECTED ${x.id}\n${x.composed.rejected}\nEND-REJECTED`);
     if (x.composed.retryWhy) console.log(`RETRYWHY ${x.id} ${JSON.stringify(x.composed.retryWhy)}`);
     if (x.composed.usage) console.log(`USAGE ${x.id} ${JSON.stringify(x.composed.usage)} words ${String(x.composed.body || '').split(/\s+/).length}`);
   }

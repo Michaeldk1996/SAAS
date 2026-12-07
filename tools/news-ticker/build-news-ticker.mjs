@@ -125,7 +125,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     const existing = readJson(file);
     const old = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
     // founder round 8: the phrase quotas read the reports written under round 8 rules, in match order
-    const quotaPool = [...old.values()].filter((x) => x.type === 'report' && x.composed && x.composed.rules >= 8 && x.composed.body).map((x) => ({ id: x.id, at: x.timestamp, text: x.composed.body }));
+    const quotaPool = [...old.values()].filter((x) => x.type === 'report' && x.composed && x.composed.rules >= 8 && x.composed.body).map((x) => ({ id: x.id, at: x.composed.at || x.timestamp, text: x.composed.body }));   // match order: the start of the match the report is about
     const quoteItems = ((readJson(`news-quotes/${g.key}-${g.season}.json`) || {}).items) || [];
     const progT = progs.find((t) => new RegExp(`^${g.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i').test(t.feedName || ''));
     const pageRound = (m, side) => {
@@ -239,8 +239,8 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
             const recent = quotaPool.filter((x) => x.id !== id && x.at && startIso(m) && x.at < startIso(m)).sort((a, b) => a.at.localeCompare(b.at)).map((x) => x.text);
             const c = await composeReport(sheet, { writer, apiKey, surnames, recent });
             if (c.usage) { summary.voice.tokens.input += c.usage.input; summary.voice.tokens.output += c.usage.output; }
-            if (c.status === 'ok') { quotaPool.push({ id, at: startIso(m), text: c.text }); composed = { version: COMPOSE_VERSION, rules: 8, sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
-            else if (c.status === 'failed-check') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'failed-check', tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), failures: c.failures.slice(0, 8), ...(pc && pc.body ? { body: pc.body, status: 'ok', keptAfterFailedRewrite: true } : {}) }; summary.composeFailed = (summary.composeFailed || 0) + 1; summary.composeFailures = (summary.composeFailures || []).concat(`${ek(m)}: ${c.failures.slice(0, 3).join(' | ')}`).slice(0, 10); }
+            if (c.status === 'ok') { quotaPool.push({ id, at: startIso(m), text: c.text }); composed = { version: COMPOSE_VERSION, rules: 8, at: startIso(m), sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
+            else if (c.status === 'failed-check') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'failed-check', tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), failures: c.failures.slice(0, 8), rejected: c.rejected || null, ...(pc && pc.body ? { body: pc.body, status: 'ok', keptAfterFailedRewrite: true } : {}) }; summary.composeFailed = (summary.composeFailed || 0) + 1; summary.composeFailures = (summary.composeFailures || []).concat(`${ek(m)}: ${c.failures.slice(0, 3).join(' | ')}`).slice(0, 10); }
             else { composed = pc; summary.voice.errors++; summary.voice.lastError = `compose ${c.status}${c.detail ? ': ' + c.detail : ''}`; }
           } else { composed = pc; if (oldC) keepOld = true; else if (!pc) waiting = true; }
           // an older report whose new write did not pass keeps its published text and is not tried again
