@@ -60,3 +60,15 @@ A member's own bookmakers and drop size, sent to the same Telegram link. Separat
   nothing is sent while `config.live` is false (`not sent: live off`). The message states the book, the players, both
   prices and the drop; no close, no advice.
 - **Not built:** daily cap and quiet hours for these messages.
+
+## MTO alerts (owner 2026-12-07) — `tools/sharp-mto.sql`, card in `account.html`
+Each medical timeout the MTO bot files (`mto.md`), sent to the member's own Telegram link. Replaces the MTO channel
+invite (functions/telegramAccess.js, removed the same day): one alerts bot, each member picks what he gets.
+- **Who:** Sharp+ and admins, decided by the member sync (`mtoEnabled`); `config.beta_only` = admins only.
+- **Where he sets it:** Account settings → "MTO alerts" (`users/{uid}.sharpDrops.mtoAlerts`, cleaned by
+  `SharpDropsCore.normalizeMtoAlerts`): on/off (starts off) and tours **ATP** / **Challenger** (starts ATP). Men's
+  singles only: no ITF, no women (owner: "atp and challenger, only for men").
+- **What is sent:** every `mto.archive` row with scope `post`, not a duplicate, called less than
+  `mto_rec.config.post_max_age` ago, whose `tour` (NULL = ATP) he ticked. Text = `mto.render`, the channel's own post,
+  HTML. One message per timeout per member (`sharp_bot.mto_deliveries`, append-only); nothing while `config.live` is
+  false. pg_cron `sharp-bot-mto` every 10 s. **Tests:** `test-sharp-mto-sql.py` (+ `--mutants`).

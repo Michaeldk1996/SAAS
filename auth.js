@@ -564,6 +564,7 @@
           var prevSd = (_cachedUser && _cachedUser.sharpDrops) || {};
           var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings || prevSd.settings),
                      dropAlerts: global.SharpDropsCore.normalizeDropAlerts(patch.sharpDrops.dropAlerts || prevSd.dropAlerts),
+                     mtoAlerts: global.SharpDropsCore.normalizeMtoAlerts(patch.sharpDrops.mtoAlerts || prevSd.mtoAlerts),
                      updatedAt: global.firebase.firestore.FieldValue.serverTimestamp() };
           // the link code and zone a patch does not carry are kept (the Account card saves only dropAlerts)
           var sdCode = patch.sharpDrops.linkCode || prevSd.linkCode, sdTz = patch.sharpDrops.tz || prevSd.tz;

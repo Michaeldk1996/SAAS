@@ -5,6 +5,7 @@ name: sharp-drops
 #   install   the throwaway-Postgres test first; apply tools/sharp-drops.sql (additive, idempotent, schema sharp_bot);
 #             schedule sharp-bot-tick (20 s) and sharp-bot-grade (15 min); the read-back. Sends nothing: config.live stays false.
 #             Book drops (owner 2026-12-07): also applies tools/sharp-book-drops.sql and schedules sharp-book-drops (30 s).
+#             MTO alerts (owner 2026-12-07): also applies tools/sharp-mto.sql and schedules sharp-bot-mto (10 s).
 #   live-on   config.live = true (alerts reach linked members).    live-off   config.live = false.
 #   report    the read-back only.                                   rollback   unschedule both jobs (tables stay).
 # Main only. Changes no other bot, no Telegram secret, no Firestore rule.
@@ -37,7 +38,7 @@ jobs:
         with: { node-version: '24' }
       - name: SQL test (throwaway Postgres)
         if: env.MODE == 'install'
-        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py
+        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-mto-sql.py
       - name: Apply / switch / roll back
         if: env.MODE != 'report' && env.MODE != 'sync'
         run: |
@@ -53,7 +54,7 @@ jobs:
               except urllib.error.HTTPError as e: return e.code, e.read()[:600].decode('utf8', 'replace')
           mode = os.environ['MODE']
           if mode == 'rollback':
-              st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops')")
+              st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops', 'sharp-bot-mto')")
               print('rollback HTTP', st, r if st >= 400 else ''); sys.exit(1 if st >= 400 else 0)
           if mode in ('live-on', 'live-off'):
               st, r = sql(f"update sharp_bot.config set live = {'true' if mode == 'live-on' else 'false'} where id; select live from sharp_bot.config")
@@ -63,6 +64,11 @@ jobs:
           st, r = sql(open('tools/sharp-book-drops.sql').read()); print('apply book drops HTTP', st)
           if st >= 400: print(r); sys.exit(1)
           st, r = sql("select cron.schedule('sharp-book-drops', '30 seconds', 'select sharp_bot.deliver_book_drops()')"); print('schedule book drops HTTP', st, r)
+          if st >= 400: sys.exit(1)
+          # MTO alerts (owner 2026-12-07): needs the MTO bot's archive (tools/mto-bot.sql, installed by mto-bot.yml)
+          st, r = sql(open('tools/sharp-mto.sql').read()); print('apply MTO alerts HTTP', st)
+          if st >= 400: print(r); sys.exit(1)
+          st, r = sql("select cron.schedule('sharp-bot-mto', '10 seconds', 'select sharp_bot.deliver_mto()')"); print('schedule MTO alerts HTTP', st, r)
           if st >= 400: sys.exit(1)
           st, r = sql("select cron.schedule('sharp-bot-tick', '20 seconds', 'select sharp_bot.tick()') a, "
                       "cron.schedule('sharp-bot-grade', '*/15 * * * *', 'select sharp_bot.grade()') b"); print('schedule HTTP', st, r)
@@ -87,7 +93,7 @@ jobs:
           python3 - <<'PY'
           import json, os, re, sys, urllib.request, urllib.error
           ref = re.sub(r'^https://([^.]+)\..*$', r'\1', os.environ['SUPABASE_URL'].strip())
-          q = ("select sharp_bot.report(24) r, sharp_bot.book_report(24) book_drops, (select coalesce(json_agg(json_build_object('job', jobname, 'active', active)), '[]') "
+          q = ("select sharp_bot.report(24) r, sharp_bot.book_report(24) book_drops, sharp_bot.mto_report(24) mto_alerts, (select coalesce(json_agg(json_build_object('job', jobname, 'active', active)), '[]') "
                "from cron.job where jobname like 'sharp-bo%') cron")
           req = urllib.request.Request(f'https://api.supabase.com/v1/projects/{ref}/database/query',
               data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'],
@@ -96,6 +102,6 @@ jobs:
               with urllib.request.urlopen(req, timeout=120) as r: row = json.loads(r.read())[0]
           except urllib.error.HTTPError as e: print('read-back HTTP', e.code, e.read()[:400].decode('utf8', 'replace')); sys.exit(1)
           print(json.dumps(row, indent=1))
-          if os.environ['MODE'] == 'install' and len([j for j in (row.get('cron') or []) if j.get('active')]) != 3:
-              print('::error::sharp jobs not all three active'); sys.exit(1)
+          if os.environ['MODE'] == 'install' and len([j for j in (row.get('cron') or []) if j.get('active')]) != 4:
+              print('::error::sharp jobs not all four active'); sys.exit(1)
           PY

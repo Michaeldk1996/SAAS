@@ -66,6 +66,9 @@ alter table sharp_bot.members add column if not exists drop_enabled  boolean not
 alter table sharp_bot.members add column if not exists drop_books    text[]  not null default '{}';
 alter table sharp_bot.members add column if not exists book_drop_min numeric not null default 5;
 alter table sharp_bot.members add column if not exists drop_tiers    text[]  not null default '{ATP,Challenger,ITF}';
+-- MTO alerts (owner 2026-12-07; tools/sharp-mto.sql): mto_enabled = switched on AND Sharp+ or admin (the member sync).
+alter table sharp_bot.members add column if not exists mto_enabled   boolean not null default false;
+alter table sharp_bot.members add column if not exists mto_tours     text[]  not null default '{ATP}';
 
 create table if not exists sharp_bot.alerts (
     id             bigserial primary key,
@@ -513,12 +516,14 @@ begin
         drop_enabled = coalesce((r ->> 'dropEnabled')::boolean, false),
         drop_books = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropBooks') x), '{}'),
         book_drop_min = least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
-        drop_tiers = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}')
+        drop_tiers = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'),
+        mto_enabled = coalesce((r ->> 'mtoEnabled')::boolean, false),
+        mto_tours = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}')
      where uid = r ->> 'uid';
     if not found then
       insert into sharp_bot.members (uid, name, admin, enabled, link_code, levels, drop_min, drop_max, price_min, price_max,
           window_min, steps_only, books, daily_cap, quiet_from, quiet_to, tz, updated_at,
-          drop_enabled, drop_books, book_drop_min, drop_tiers)
+          drop_enabled, drop_books, book_drop_min, drop_tiers, mto_enabled, mto_tours)
       values (r ->> 'uid', r ->> 'name', coalesce((r ->> 'admin')::boolean, false), coalesce((r ->> 'enabled')::boolean, true),
           upper(nullif(r ->> 'linkCode', '')),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'levels') x), '{ATP,ATP Q,CH,CH Q}'),
@@ -531,7 +536,9 @@ begin
           coalesce((r ->> 'dropEnabled')::boolean, false),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropBooks') x), '{}'),
           least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
-          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'));
+          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'),
+          coalesce((r ->> 'mtoEnabled')::boolean, false),
+          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}'));
     end if;
     n := n + 1;
   end loop;

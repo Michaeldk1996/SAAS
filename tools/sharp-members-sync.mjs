@@ -26,11 +26,13 @@ export function rowFor(uid, data, admins, beta, now = Date.now()) {
   if (beta && !admin) return null;
   const s = Core.normalize(sd.settings || sd);
   const da = Core.normalizeDropAlerts(sd.dropAlerts);   // book drops (owner 2026-12-07): Sharp+ and admins only
+  const ma = Core.normalizeMtoAlerts(sd.mtoAlerts);     // MTO alerts (owner 2026-12-07): Sharp+ and admins only
   const code = typeof sd.linkCode === 'string' && /^SFY-[A-Z0-9]{6}$/.test(sd.linkCode) ? sd.linkCode : null;
   return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled, linkCode: code,
            levels: s.levels, dropMin: s.dropMin, dropMax: s.dropMax, priceMin: s.priceMin, priceMax: s.priceMax,
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
            dropEnabled: da.enabled && (admin || sharpPlus(data, now)), dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,
+           mtoEnabled: ma.enabled && (admin || sharpPlus(data, now)), mtoTours: ma.tours,
            quietFrom: s.quietFrom, quietTo: s.quietTo, tz: typeof sd.tz === 'string' ? sd.tz.slice(0, 64) : 'Europe/Brussels' };
 }
 

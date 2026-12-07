@@ -86,7 +86,16 @@
              minDrop: isFinite(size) ? Math.min(50, Math.max(1, Math.round(size * 2) / 2)) : DROP_DEFAULTS.minDrop,
              tiers: tiers.length ? tiers : DROP_TIERS.slice() };
   }
+  // ── MTO alerts (owner 2026-12-07): medical timeouts sent to the member's Telegram, men's singles only ──
+  var MTO_TOURS = ['ATP', 'Challenger'];
+  // cleaned settings: off unless exactly true; known tours only, none ticked = ATP (the starting setting); never throws
+  function normalizeMtoAlerts(doc) {
+    var d = doc && typeof doc === 'object' ? doc : {};
+    var tours = uniq(d.tours, MTO_TOURS);
+    return { enabled: d.enabled === true, tours: tours.length ? tours : ['ATP'] };
+  }
   return { LEVELS: LEVELS, BOOKS: BOOKS, DEFAULTS: DEFAULTS, DROP_BANDS: DROP_BANDS, PRICE_BANDS: PRICE_BANDS, WINDOWS: WINDOWS,
            normalize: normalize, passes: passes, newCode: newCode,
-           DROP_BOOKS: DROP_BOOKS, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts };
+           DROP_BOOKS: DROP_BOOKS, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts,
+           MTO_TOURS: MTO_TOURS, normalizeMtoAlerts: normalizeMtoAlerts };
 });

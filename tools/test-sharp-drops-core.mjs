@@ -88,6 +88,23 @@ check('Sharp+ whose access ends tomorrow (Firestore timestamp shape) gets them',
   rowFor('someone', bd({ plan: 'pro', accessUntil: { toMillis: () => NOW_MS + 864e5 } }), admins, false, NOW_MS).dropEnabled === true);
 check('an admin gets book drops without a plan', rowFor(admins[0], bd({}), admins, true, NOW_MS).dropEnabled === true);
 check('beta: a Sharp+ non-admin is still not written', rowFor('someone', bd({ plan: 'pro' }), admins, true, NOW_MS) === null);
+
+// MTO alerts (owner 2026-12-07)
+const mo = Core.normalizeMtoAlerts({});
+check('MTO alerts start off, ATP only', mo.enabled === false && mo.tours.join() === 'ATP', JSON.stringify(mo));
+check('MTO: an unknown tour (ITF, WTA) is dropped; none left = ATP', Core.normalizeMtoAlerts({ tours: ['ITF', 'WTA'] }).tours.join() === 'ATP'
+  && Core.normalizeMtoAlerts({ tours: ['Challenger', 'Challenger', 'ITF'] }).tours.join() === 'Challenger');
+check('MTO: on only when enabled is exactly true; garbage never throws', Core.normalizeMtoAlerts({ enabled: 'yes' }).enabled === false
+  && Core.normalizeMtoAlerts({ enabled: true }).enabled === true && (() => { try { Core.normalizeMtoAlerts('x'); Core.normalizeMtoAlerts(null); return true; } catch { return false; } })());
+const mt = (extra, ma) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', mtoAlerts: ma } });
+const mSP = rowFor('someone', mt({ plan: 'pro' }, { enabled: true, tours: ['Challenger'] }), admins, false, NOW_MS);
+check('Sharp+ with MTO alerts on is written with his tours', mSP.mtoEnabled === true && mSP.mtoTours.join() === 'Challenger', JSON.stringify(mSP));
+check('Sharp (edge) and an ended Sharp+ do not get MTO alerts', rowFor('someone', mt({ plan: 'edge' }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === false
+  && rowFor('someone', mt({ plan: 'pro', accessUntil: new Date(NOW_MS - 1).toISOString() }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === false);
+check('an admin gets MTO alerts without a plan; switched off = off', rowFor(admins[0], mt({}, { enabled: true }), admins, true, NOW_MS).mtoEnabled === true
+  && rowFor(admins[0], mt({}, { enabled: false }), admins, true, NOW_MS).mtoEnabled === false);
+check('auth.js keeps mtoAlerts through the core when a patch does not carry them',
+  /mtoAlerts:\s*global\.SharpDropsCore\.normalizeMtoAlerts\(patch\.sharpDrops\.mtoAlerts\s*\|\|\s*prevSd\.mtoAlerts\)/.test(authSrc));
 check('book drops switched off by the member stay off', rowFor('someone', { plan: 'pro', sharpDrops: { v: 1, dropAlerts: { enabled: false, books: ['Superbet'] } } }, admins, false, NOW_MS).dropEnabled === false);
 // CONTROL: the plan is what decides (same document, plan changed)
 check('CONTROL: the Sharp member becomes eligible the moment the plan reads Sharp+',
