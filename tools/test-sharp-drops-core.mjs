@@ -54,5 +54,44 @@ check('no sharpDrops → nothing', rowFor(admins[0], { displayName: 'X' }, admin
 // CONTROL: the beta rule is what keeps the non-admin out
 check('CONTROL: the same non-admin with beta off is written', rowFor('someone', doc, admins, false) !== null);
 
+// ── Book drops (owner 2026-12-07): bookmakers + drop size per member, Sharp+ only ──
+const da = Core.normalizeDropAlerts({});
+check('book drops default = off, no books, 5%, all three levels',
+  JSON.stringify(da) === JSON.stringify({ enabled: false, books: [], minDrop: 5, tiers: ['ATP', 'Challenger', 'ITF'] }), JSON.stringify(da));
+check('the five books, no Pinnacle', JSON.stringify(Core.DROP_BOOKS) === JSON.stringify(['Bet105', 'Superbet', 'Napoleon Sports BE', 'Polymarket', 'Kalshi']));
+check('a size under 1% is raised to 1, over 50 lowered to 50', Core.normalizeDropAlerts({ minDrop: 0.2 }).minDrop === 1 && Core.normalizeDropAlerts({ minDrop: 80 }).minDrop === 50);
+check('a size is rounded to the nearest 0.5', Core.normalizeDropAlerts({ minDrop: 3.3 }).minDrop === 3.5 && Core.normalizeDropAlerts({ minDrop: 2 }).minDrop === 2);
+check('a size that is not a number takes the default 5', Core.normalizeDropAlerts({ minDrop: 'x' }).minDrop === 5 && Core.normalizeDropAlerts({ minDrop: null }).minDrop === 5);
+check('an unknown book (Pinnacle) is dropped, never stored', JSON.stringify(Core.normalizeDropAlerts({ books: ['Pinnacle', 'Bet105', 'Bet105'] }).books) === '["Bet105"]');
+check('no level ticked = all three; an unknown level dropped', Core.normalizeDropAlerts({ tiers: [] }).tiers.length === 3
+  && JSON.stringify(Core.normalizeDropAlerts({ tiers: ['ATP', 'WTA'] }).tiers) === '["ATP"]');
+check('on only when enabled is exactly true', Core.normalizeDropAlerts({ enabled: 'yes' }).enabled === false && Core.normalizeDropAlerts({ enabled: true }).enabled === true);
+check('book drops: garbage never throws', (() => { try { Core.normalizeDropAlerts('x'); Core.normalizeDropAlerts(null); return true; } catch { return false; } })());
+const authSrc = fs.readFileSync(new URL('../auth.js', import.meta.url), 'utf8');
+check('auth.js saves dropAlerts through the core and keeps the part the patch does not carry',
+  /dropAlerts:\s*global\.SharpDropsCore\.normalizeDropAlerts\(/.test(authSrc) && /patch\.sharpDrops\.settings\s*\|\|\s*prevSd\.settings/.test(authSrc)
+  && /patch\.sharpDrops\.dropAlerts\s*\|\|\s*prevSd\.dropAlerts/.test(authSrc));
+
+// member sync: who gets book drops
+const NOW_MS = Date.UTC(2026, 11, 7);
+const bd = (extra) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', tz: 'UTC',
+  dropAlerts: { enabled: true, books: ['Superbet'], minDrop: 3, tiers: ['ATP'] } } });
+const rSP = rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS);
+check('Sharp+ with book drops on is written with his books, size and levels',
+  rSP.dropEnabled === true && rSP.dropBooks.join() === 'Superbet' && rSP.bookDropMin === 3 && rSP.dropTiers.join() === 'ATP', JSON.stringify(rSP));
+check('plan code 9 (set by hand) is Sharp+ too', rowFor('someone', bd({ plan: 9 }), admins, false, NOW_MS).dropEnabled === true);
+check('Sharp (edge) does not get book drops', rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === false);
+check('a free member does not get book drops', rowFor('someone', bd({}), admins, false, NOW_MS).dropEnabled === false);
+check('Sharp+ whose access ended yesterday does not get book drops',
+  rowFor('someone', bd({ plan: 'pro', accessUntil: new Date(NOW_MS - 864e5).toISOString() }), admins, false, NOW_MS).dropEnabled === false);
+check('Sharp+ whose access ends tomorrow (Firestore timestamp shape) gets them',
+  rowFor('someone', bd({ plan: 'pro', accessUntil: { toMillis: () => NOW_MS + 864e5 } }), admins, false, NOW_MS).dropEnabled === true);
+check('an admin gets book drops without a plan', rowFor(admins[0], bd({}), admins, true, NOW_MS).dropEnabled === true);
+check('beta: a Sharp+ non-admin is still not written', rowFor('someone', bd({ plan: 'pro' }), admins, true, NOW_MS) === null);
+check('book drops switched off by the member stay off', rowFor('someone', { plan: 'pro', sharpDrops: { v: 1, dropAlerts: { enabled: false, books: ['Superbet'] } } }, admins, false, NOW_MS).dropEnabled === false);
+// CONTROL: the plan is what decides (same document, plan changed)
+check('CONTROL: the Sharp member becomes eligible the moment the plan reads Sharp+',
+  rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === false && rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS).dropEnabled === true);
+
 console.log(`test-sharp-drops-core: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

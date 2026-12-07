@@ -561,10 +561,14 @@
         // Sharp drop alerts (founder 2026-11-14): settings cleaned by the one core (sharp-drops-core.js), a link code of the
         // core's shape, an IANA zone. The bot's own link state (sharpDrops.telegram) is written only by the server sync.
         if (patch.sharpDrops && typeof patch.sharpDrops === 'object' && global.SharpDropsCore) {
-          var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings),
+          var prevSd = (_cachedUser && _cachedUser.sharpDrops) || {};
+          var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings || prevSd.settings),
+                     dropAlerts: global.SharpDropsCore.normalizeDropAlerts(patch.sharpDrops.dropAlerts || prevSd.dropAlerts),
                      updatedAt: global.firebase.firestore.FieldValue.serverTimestamp() };
-          if (typeof patch.sharpDrops.linkCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(patch.sharpDrops.linkCode)) sd.linkCode = patch.sharpDrops.linkCode;
-          if (isValidIana(patch.sharpDrops.tz)) sd.tz = patch.sharpDrops.tz;
+          // the link code and zone a patch does not carry are kept (the Account card saves only dropAlerts)
+          var sdCode = patch.sharpDrops.linkCode || prevSd.linkCode, sdTz = patch.sharpDrops.tz || prevSd.tz;
+          if (typeof sdCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(sdCode)) sd.linkCode = sdCode;
+          if (isValidIana(sdTz)) sd.tz = sdTz;
           updates.sharpDrops = sd;
         }
         if (patch.notifications && typeof patch.notifications === 'object') {

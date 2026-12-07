@@ -72,6 +72,21 @@
     for (var i = 0; i < 6; i++) c += A.charAt(Math.floor(r() * A.length));
     return c;
   }
+  // ── Book drops (owner 2026-12-07): a member's own bookmakers and drop size, sent to his Telegram ──
+  // books with a price history the bot can read; Pinnacle is left out (its history arrives up to 15 min late)
+  var DROP_BOOKS = ['Bet105', 'Superbet', 'Napoleon Sports BE', 'Polymarket', 'Kalshi'];
+  var DROP_TIERS = ['ATP', 'Challenger', 'ITF'];
+  var DROP_DEFAULTS = { enabled: false, books: [], minDrop: 5, tiers: DROP_TIERS.slice() };
+  // cleaned settings: size 1–50% in steps of 0.5 (default 5), known books and levels only; never throws
+  function normalizeDropAlerts(doc) {
+    var d = doc && typeof doc === 'object' ? doc : {};
+    var tiers = uniq(d.tiers, DROP_TIERS);
+    var size = d.minDrop == null || d.minDrop === '' ? NaN : Number(d.minDrop);
+    return { enabled: d.enabled === true, books: uniq(d.books, DROP_BOOKS),
+             minDrop: isFinite(size) ? Math.min(50, Math.max(1, Math.round(size * 2) / 2)) : DROP_DEFAULTS.minDrop,
+             tiers: tiers.length ? tiers : DROP_TIERS.slice() };
+  }
   return { LEVELS: LEVELS, BOOKS: BOOKS, DEFAULTS: DEFAULTS, DROP_BANDS: DROP_BANDS, PRICE_BANDS: PRICE_BANDS, WINDOWS: WINDOWS,
-           normalize: normalize, passes: passes, newCode: newCode };
+           normalize: normalize, passes: passes, newCode: newCode,
+           DROP_BOOKS: DROP_BOOKS, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts };
 });

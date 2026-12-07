@@ -13,16 +13,24 @@ export function adminUids(src) {
   return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
 }
 // One Firestore user → the RPC row, or null (no settings, no link code, or not allowed in the beta).
-export function rowFor(uid, data, admins, beta) {
+// Sharp+ = plan 'pro' (or the hand-set code 9) with access not ended: the same rule as auth.js effectivePlan.
+function sharpPlus(data, now) {
+  if (!({ pro: 1, 9: 1 })[String(data.plan)]) return false;
+  const v = data.accessUntil, until = v && typeof v.toMillis === 'function' ? v.toMillis() : (v ? +new Date(v) : null);
+  return !(until && until <= now);
+}
+export function rowFor(uid, data, admins, beta, now = Date.now()) {
   const sd = data && data.sharpDrops;
   if (!sd || typeof sd !== 'object') return null;
   const admin = admins.includes(uid);
   if (beta && !admin) return null;
   const s = Core.normalize(sd.settings || sd);
+  const da = Core.normalizeDropAlerts(sd.dropAlerts);   // book drops (owner 2026-12-07): Sharp+ and admins only
   const code = typeof sd.linkCode === 'string' && /^SFY-[A-Z0-9]{6}$/.test(sd.linkCode) ? sd.linkCode : null;
   return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled, linkCode: code,
            levels: s.levels, dropMin: s.dropMin, dropMax: s.dropMax, priceMin: s.priceMin, priceMax: s.priceMax,
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
+           dropEnabled: da.enabled && (admin || sharpPlus(data, now)), dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,
            quietFrom: s.quietFrom, quietTo: s.quietTo, tz: typeof sd.tz === 'string' ? sd.tz.slice(0, 64) : 'Europe/Brussels' };
 }
 
