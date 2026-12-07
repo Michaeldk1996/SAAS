@@ -40,6 +40,9 @@ and the Sharp drops page. Research behind every number: `vigshift-backtest-*-rep
 - **Edge vs close** = bet_at × closing no-vig probability − 1; P&L 1 u at the Bet105 price at the alert and at bet_at.
 
 ## Telegram
+- **One tap (owner 2026-12-07):** the Account cards' "Open in Telegram" opens @StennisfyBot with `/start <code>`. A code
+  the bot does not know yet (new, not synced) waits in `sharp_bot.pending_links` and is linked on the poll after the
+  sync brings it (kept 24 h). **Tests:** `test-sharp-drops-sql.py` "one tap".
 - Bot token: Vault `sharp_telegram_bot_token`, else the drop bots' `ten287_telegram_bot_token` (beta). Linking: the
   member sends `/start <code>` (the code from his page); `/stop` pauses, `/start` again resumes. Updates are read with
   `getUpdates` through pg_net — nothing else may consume that bot's updates (no webhook).

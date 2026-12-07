@@ -132,6 +132,14 @@ create table if not exists sharp_bot.tg_requests (
 create table if not exists sharp_bot.events (
     id bigserial primary key, kind text not null, detail jsonb, at timestamptz not null default now()
 );
+-- One tap (owner 2026-12-07): a /start code the bot does not know YET (the member sync copies a new code within 10 min)
+-- is kept here and linked as soon as the code arrives; kept 24 h. One per chat: the latest code wins.
+create table if not exists sharp_bot.pending_links (
+    chat_id  bigint primary key,
+    code     text not null,
+    at       timestamptz not null default now()
+);
+alter table sharp_bot.pending_links enable row level security;
 
 alter table sharp_bot.config      enable row level security;
 alter table sharp_bot.members     enable row level security;
@@ -385,6 +393,17 @@ begin
   return n;
 end $$;
 
+-- link one private chat to one member: a chat belongs to one member, a member has one chat
+create or replace function sharp_bot.link_chat(p_chat bigint, p_uid text) returns void
+language plpgsql as $$
+begin
+  update sharp_bot.members set chat_id = null where chat_id = p_chat and uid <> p_uid;
+  update sharp_bot.members set chat_id = p_chat, linked_at = now(), tg_paused = false where uid = p_uid;
+  delete from sharp_bot.pending_links where chat_id = p_chat;
+  perform sharp_bot.tg_send(p_chat, 'Linked. You will get the Stennisfy alerts you switched on in Account settings. Send /stop to pause.');
+  insert into sharp_bot.events (kind, detail) values ('linked', jsonb_build_object('uid', p_uid));
+end $$;
+
 -- TELEGRAM: read the bot's updates (getUpdates through pg_net), link /start <code>, pause /stop, resume /start.
 create or replace function sharp_bot.tg_poll() returns integer
 language plpgsql as $$
@@ -412,11 +431,13 @@ begin
           code := upper(btrim(regexp_replace(txt, '^/start\s+', '', 'i')));
           select * into m from sharp_bot.members where link_code = code;
           if m.uid is not null then
-            update sharp_bot.members set chat_id = null where chat_id = chat and uid <> m.uid;
-            update sharp_bot.members set chat_id = chat, linked_at = now(), tg_paused = false where uid = m.uid;
-            perform sharp_bot.tg_send(chat, 'Linked. You will get Stennisfy sharp drop alerts that match your settings. Send /stop to pause.');
-            insert into sharp_bot.events (kind, detail) values ('linked', jsonb_build_object('uid', m.uid));
+            perform sharp_bot.link_chat(chat, m.uid);
             n := n + 1;
+          elsif txt ~* '^/start' and code ~ '^SFY-[A-Z0-9]{3,12}$' then
+            -- a code made in the last minutes: the member sync has not copied it yet; linked when it arrives
+            insert into sharp_bot.pending_links (chat_id, code) values (chat, code)
+            on conflict (chat_id) do update set code = excluded.code, at = now();
+            perform sharp_bot.tg_send(chat, 'Got it. Linking takes up to 10 minutes; you will get a message here when it is done.');
           elsif txt ~* '^/start' then
             perform sharp_bot.tg_send(chat, 'That code is not known. Copy it again from the Sharp drops page on Stennisfy.');
           end if;
@@ -428,6 +449,13 @@ begin
      where id = r.id;
     if mx is not null then update sharp_bot.config set tg_offset = mx + 1; end if;
   end loop;
+  -- one tap: link each waiting chat whose code has arrived; forget one waiting longer than 24 h
+  for r in select p.chat_id, x.uid from sharp_bot.pending_links p join sharp_bot.members x on x.link_code = p.code
+            where p.at > now() - interval '24 hours' loop
+    perform sharp_bot.link_chat(r.chat_id, r.uid);
+    n := n + 1;
+  end loop;
+  delete from sharp_bot.pending_links where at <= now() - interval '24 hours';
   update sharp_bot.tg_requests set processed_at = now(), note = 'no response'
    where processed_at is null and fired_at < now() - interval '2 minutes';
   delete from sharp_bot.tg_requests where fired_at < now() - interval '2 days';
