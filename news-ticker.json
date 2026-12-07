@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T16:49:47.640Z",
+ "generatedAt": "2026-12-07T17:09:21.492Z",
  "tournaments": [
   {
    "key": "tour",
@@ -8,11 +8,11 @@
    "file": "news-ticker/tour-2026.json",
    "items": 296,
    "byType": {
-    "digest": 60,
-    "quote": 236
+    "quote": 236,
+    "digest": 60
    },
-   "latestTimestamp": "2026-12-07T16:06:06.000Z",
-   "updatedAt": "2026-12-07T16:49:47.640Z"
+   "latestTimestamp": "2026-12-07T16:14:33.169Z",
+   "updatedAt": "2026-12-07T17:09:21.492Z"
   },
   {
    "key": "3120",
@@ -166,6 +166,40 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-f6ea1aa15d4ca2",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T16:14:33.169Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I miss him, tennis needs him",
+   "originalText": "Il me manque, le tennis a besoin de lui",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "La DH Les Sports+",
+   "sourceUrl": "https://www.dhnet.be/sports/tennis/2026/12/07/carlos-alcaraz-a-t-il-trouve-lamour-lespagnol-a-ete-repere-avec-une-celebre-mannequin-a-miami-WAY2DBSG2VGZFESMPUXLYDQ7LI/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Jannik Sinner's prolonged absence from tennis",
+   "settingTried": true,
+   "sourceHash": "c7ccfc57f484c4f7",
+   "publishedAt": "2026-11-26T02:48:24.212Z",
+   "revisedAt": "2026-12-07T17:09:21.492Z",
+   "revision": 2,
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-930b6f5e04a96b",
    "type": "digest",
@@ -1496,38 +1530,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On the boost that powered his following season",
    "sourceHash": "2652c00438777ced",
-   "publishedAt": "2026-12-05T00:25:53.844Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-215e44cc2995cc",
-   "type": "quote",
-   "playerId": "2832",
-   "opponentId": null,
-   "player": "T. Fritz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-03T22:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I think people just really don't understand the difference between being on a tour and playing when there's so much stress and all the things you have to do to prepare and play, like the mental and physical toll that playing on tour is taking on you,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/people-just-really-dont-understand-taylor-fritz-defends-playing-tennis-in-the-off-season",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On playing World Team Tennis in the off-season",
-   "settingTried": true,
-   "sourceHash": "e6ada760c988cc58",
    "publishedAt": "2026-12-05T00:25:53.844Z",
    "file": "news-ticker/tour-2026.json"
   }
