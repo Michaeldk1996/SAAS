@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-07T14:13:56.633Z",
+ "updatedAt": "2026-12-07T15:44:27.981Z",
  "items": [
   {
    "id": "quote-a0c128b3ac5799",
@@ -67,6 +67,66 @@
    "settingTried": true,
    "sourceHash": "65bdb474f366b23e",
    "publishedAt": "2026-12-07T01:39:50.483Z"
+  },
+  {
+   "id": "quote-2a889537717ca4",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "At that moment I felt like I was one of the two best players in the world, … I felt amazing going into that event. I won the Olympics, I won Cincinnati. I lost to Novak in a very tough five-setter at the US Open , but I still felt like I could beat anyone.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/zverev-nitto-atp-finals-moments-in-time-december-2026",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "sourceHash": "7305db4bfd680a11",
+   "publishedAt": "2026-12-07T15:44:27.981Z",
+   "topicTried": true
+  },
+  {
+   "id": "quote-89427d182d3827",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's so unique, so special in its own way, and I definitely felt like I wanted to be part of that event,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/zverev-nitto-atp-finals-moments-in-time-december-2026",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On why he wanted to play this event",
+   "sourceHash": "04b16223110cb1a5",
+   "publishedAt": "2026-12-07T15:44:27.981Z"
   },
   {
    "id": "quote-0e8261d7eacf68",
@@ -7246,6 +7306,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-cdcb79486946ea",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1980",
+   "player": "A. Zverev",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-07T00:00:00.000Z",
+   "members": [
+    "quote-2a889537717ca4",
+    "quote-89427d182d3827"
+   ],
+   "memberHash": "f282a77851a7e1d1",
+   "digestedAt": "2026-12-07T15:44:27.981Z",
+   "blocks": [
+    {
+     "label": "on feeling like one of the world's two best",
+     "text": "At that moment I felt like I was one of the two best players in the world. I felt amazing going into that event. I won the Olympics, I won Cincinnati. I lost to Novak in a very tough five-setter at the US Open, but I still felt like I could beat anyone.",
+     "from": [
+      "quote-2a889537717ca4"
+     ]
+    },
+    {
+     "label": "on why he wanted to play this event",
+     "text": "It's so unique, so special in its own way, and I definitely felt like I wanted to be part of that event.",
+     "from": [
+      "quote-89427d182d3827"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-7046cc48b43b9c",
