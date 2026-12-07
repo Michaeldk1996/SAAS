@@ -28,8 +28,11 @@ MUTANTS = [
     ('a pause / trainer row is taken as an MTO', "continue when e->>'type' not in ('medical_timeout_start', 'medical_timeout_end');", ''),
     ('an unnamed row after a named one is posted again', "and (a.player_side is not distinct from side or (side is null and a.player_side is not null))", "and a.player_side is not distinct from side"),
     ('the duplicate guard is gone', "del := case when dup is not null then 'duplicate'", "dup := null; del := case when dup is not null then 'duplicate'"),
-    ('every tour is archived', "if lower(coalesce(m.tour, '')) <> 'atp' or m.is_doubles is distinct from false then", 'if false then'),
-    ('our own Challenger fixture is ignored', "if scope like 'held: not ATP%' then return null; end if;", ''),
+    ('every tour is archived', "if lower(coalesce(m.tour, '')) not in ('atp', 'challenger') or m.is_doubles is distinct from false then", 'if false then'),
+    ('our own WTA 125 fixture is ignored', "if scope like 'held: not ATP%' then  ", "if false then  "),
+    ('a men\'s Challenger MTO is not posted', "if scope = 'held: not ATP (Challenger Men Singles)' then scope := 'post'; end if;", ''),
+    ('a Challenger row is labelled ATP', "= 'Challenger Men Singles' then 'Challenger' else 'ATP' end)", "= 'Challenger Men Singles' then 'ATP' else 'ATP' end)"),
+    ('the site export shows Challenger rows', "and coalesce(a.tour, 'ATP') = 'ATP'        --", "and true        --"),
     ('the player is guessed when the source gives none', 'side integer := e.player;', 'side integer := coalesce(e.player, 1);'),
     ('posts go to the drops chat', "msg := mto.render(a);\n    rid := mto.send(msg, 'mto_telegram_chat_id');", "msg := mto.render(a);\n    rid := mto.send(msg, 'ten287_telegram_chat_id');"),
     ('an old MTO is posted', 'if coalesce(a.called_at, a.seen_at) < v_at - cfg.post_max_age then', 'if false then'),
@@ -257,8 +260,12 @@ try:
     check('an unnamed row for a timeout already posted with its player (same match and score, inside 15 min) is a duplicate: never posted',
           d3['delivery'] == 'duplicate' and d3['dup_of'] is not None and d3['player_side'] is None, d3)
 
-    # scope: ATP singles only, by the feed AND by our own fixture
+    # scope: ATP singles and men's Challenger singles (owner 2026-12-07), by the feed AND by our own fixture
     ch = dict(MATCHES[216489], id=777001, tour='challenger')
+    ch['players'] = {'p1': dict(MATCHES[216489]['players']['p1'], name='Jan Choinski'), 'p2': dict(MATCHES[216489]['players']['p2'], name='Hugo Grenier')}
+    wta = dict(MATCHES[216489], id=777005, tour='challenger')
+    wta['players'] = {'p1': dict(MATCHES[216489]['players']['p1'], name='Anna Bondar'), 'p2': dict(MATCHES[216489]['players']['p2'], name='Moyuka Uchijima')}
+    itf = dict(MATCHES[216489], id=777006, tour='itf')
     dbl = dict(MATCHES[216489], id=777002, is_doubles=True)
     notours = dict(MATCHES[216489], id=777003)
     notours['players'] = {'p1': dict(MATCHES[216489]['players']['p1'], name='Xavier Nobody'), 'p2': dict(MATCHES[216489]['players']['p2'], name='Yann Noone')}
@@ -266,13 +273,25 @@ try:
     challfx['players'] = {'p1': dict(MATCHES[216489]['players']['p1'], name='Learner Tien'), 'p2': dict(MATCHES[216489]['players']['p2'], name='Reilly Opelka')}
     q("insert into drops_scope.fixture (event_key, event_date, event_time, start_utc, first_player, second_player, sk1, sk2, event_type_type, event_qualification, tournament_name, tournament_round) "
       "values (9002, '2026-11-08', '11:10', '2026-11-08 11:10+00', 'L. Tien', 'R. Opelka', drops_scope.sk('L. Tien'), drops_scope.sk('R. Opelka'), 'Challenger Men Singles', 'False', 'T', 'R')")
-    extra = {777001: ch, 777002: dbl, 777003: notours, 777004: challfx}
+    q("insert into drops_scope.fixture (event_key, event_date, event_time, start_utc, first_player, second_player, sk1, sk2, event_type_type, event_qualification, tournament_name, tournament_round) "
+      "values (9003, '2026-11-08', '11:10', '2026-11-08 11:10+00', 'J. Choinski', 'H. Grenier', drops_scope.sk('J. Choinski'), drops_scope.sk('H. Grenier'), 'Challenger Men Singles', 'False', 'Helsinki', 'Helsinki - 1/4-finals'), "
+      "(9004, '2026-11-08', '11:10', '2026-11-08 11:10+00', 'A. Bondar', 'M. Uchijima', drops_scope.sk('A. Bondar'), drops_scope.sk('M. Uchijima'), 'Challenger Women Singles', 'False', 'T', 'R')")
+    extra = {777001: ch, 777002: dbl, 777003: notours, 777004: challfx, 777005: wta, 777006: itf}
     drain(page(dict(real, id=9200001, match_id=777001), dict(real, id=9200002, match_id=777002),
-               dict(real, id=9200003, match_id=777003), dict(real, id=9200004, match_id=777004)), extra)
-    check('a Challenger match and a doubles match are never archived',
-          one("select count(*) from mto.archive where source_match_id in (777001, 777002)") == '0')
-    check('a match the feed calls ATP but our fixture says is a Challenger is never archived',
-          one("select count(*) from mto.archive where source_match_id = 777004") == '0')
+               dict(real, id=9200003, match_id=777003), dict(real, id=9200004, match_id=777004),
+               dict(real, id=9200005, match_id=777005), dict(real, id=9200006, match_id=777006)), extra)
+    c1 = json.loads(one("select row_to_json(a) from mto.archive a where source_match_id = 777001") or '{}')
+    check('a men\'s Challenger MTO is archived as Challenger, posted, with our fixture\'s round',
+          c1.get('tour') == 'Challenger' and c1.get('scope') == 'post' and c1.get('event_key') == 9003 and c1.get('round') == '1/4-finals'
+          and c1.get('tournament') == 'Helsinki', c1)
+    check('a match the feed calls ATP but our fixture says is a men\'s Challenger is archived as Challenger',
+          one("select tour || '/' || scope from mto.archive where source_match_id = 777004") == 'Challenger/post')
+    check('a WTA 125 (feed: challenger; our fixture: Challenger Women Singles), an ITF and a doubles match are never archived',
+          one("select count(*) from mto.archive where source_match_id in (777002, 777005, 777006)") == '0')
+    rc_, ev_ = q("select count(*) from mto_rec.events where match_id in (777002, 777005, 777006)")
+    check("…and nothing of them is kept", ev_ == "0", (rc_, ev_))
+    check('the ATP rows are labelled ATP', one("select string_agg(distinct tour, ',') from mto.archive where source_match_id in (216489, 216536, 216324, 216399)") == 'ATP')
+    check('a Challenger tier with no table entry reads Challenger', one("select mto.level('Nowhere', 'challenger_100')") == 'Challenger')
     h = one("select delivery from mto.archive where source_match_id = 777003")
     check('an ATP match with no api-tennis fixture is held, not posted', h.startswith('held: no api-tennis fixture'), h)
 
@@ -359,6 +378,9 @@ try:
           'Casper Ruud' in wk.split('Not posted:')[1] and 'failed: Timeout of 5000 ms reached' in wk and 'Etcheverry' not in wk, wk)
     check('weekly: median delay with its n', f'Median call → post: 40 s (n={nw - 1})' in wk, wk)
     check('weekly: no source named', 'Live Tennis' not in wk and 'Source' not in wk, wk)
+    nch = int(one("select count(*) from mto.archive where dup_of is null and called_at > now() - interval '7 days' and tour = 'Challenger'"))
+    check('weekly: ATP and Challenger counted apart, over the same total', nch == 2 and f'(ATP {nw - nch} · Challenger {nch})' in wk
+          and "ATP + men's Challenger singles" in wk, wk)
     q("update mto.archive set called_at = now() - interval '30 days'")
     wk0 = one("select mto.weekly_text()")
     check('weekly: an empty week says 0 and gives no rate or median', 'Medical timeouts detected: <b>0</b>' in wk0 and 'FAILED to send: <b>0 of 0</b>' in wk0 and 'Median call → post: —' in wk0, wk0)
@@ -380,8 +402,10 @@ try:
     q(f"update public.live_snapshot set board = {lit(LIVE)}::jsonb, updated_at = now()")
     tick()
     check('ATP singles live on our board: a read every tick', one("select count(*) from mto_rec.requests where kind = 'events'") == str(int(n0) + 1))
-    q("update public.live_snapshot set board = $j${\"matches\":[{\"event_type_type\":\"Challenger Men Singles\",\"event_live\":\"1\",\"event_status\":\"Set 1\"}]}$j$::jsonb")
-    check('a Challenger match in play is not "ATP live"', one("select mto.atp_live()") == 'f')
+    q("update public.live_snapshot set board = $j${\"matches\":[{\"event_type_type\":\"Challenger Men Singles\",\"event_live\":\"1\",\"event_status\":\"Set 1\"}]}$j$::jsonb, updated_at = now()")
+    check('a men\'s Challenger match in play counts as live (a read every tick)', one("select mto.atp_live()") == 't')
+    q("update public.live_snapshot set board = $j${\"matches\":[{\"event_type_type\":\"Challenger Women Singles\",\"event_live\":\"1\",\"event_status\":\"Set 1\"}]}$j$::jsonb")
+    check('a WTA 125 match in play does not', one("select mto.atp_live()") == 'f')
 
     # failure alert
     q("update mto_rec.state set last_ok_at = now(), watermark = now()")
@@ -411,7 +435,8 @@ try:
           and ex['12178198'][0]['server'] == 'Lorenzo Sonego', ex.get('12178198'))
     check('export: duplicates are left out, a second MTO stays', [r['calledAt'][:16] for r in ex['12178198']] == ['2026-11-08T12:20', '2026-11-08T12:50', '2026-11-08T12:58'], ex.get('12178198'))
     check('export: no source is named (the file is public, the source is private)', 'source' not in json.dumps(ex).lower() and 'Live Tennis' not in json.dumps(ex), ex.get('12178198'))
-    check('export: a match with no MTO is absent (no empty entry)', all(len(v) > 0 for v in ex.values()) and '9002' not in ex, list(ex))
+    check('export: a match with no MTO is absent (no empty entry)', all(len(v) > 0 for v in ex.values()) and '9004' not in ex, list(ex))
+    check('export: the site keeps ATP only (Challenger MTOs go to Telegram only)', '9002' not in ex and '9003' not in ex, list(ex))
     rc, out = q("select public.mto_export()", 'anon'); check('export is not readable by the publishable key', rc != 0, out)
     rc, out = q("select mto.report(24)"); rep = json.loads(out) if rc == 0 else {}
     check('report runs', rc == 0 and rep.get('archive', {}).get('rows', 0) >= 4 and rep.get('key') is True, out)
