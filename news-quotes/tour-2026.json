@@ -2,8 +2,39 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-07T15:44:27.981Z",
+ "updatedAt": "2026-12-07T16:15:03.420Z",
  "items": [
+  {
+   "id": "quote-49c68888ea8d7a",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T16:06:06.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "As number one, I have greater pressure that I want to take on",
+   "originalText": "Como número uno tengo una presión más grande que quiero asumir",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Marca",
+   "sourceUrl": "https://www.marca.com/tenis/2026/12/07/landaluce-grupo-cina-blanch-schwaerzler-finales-next-gen.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the pressure of being Next Gen Finals top seed",
+   "settingTried": true,
+   "sourceHash": "633f7dc43f23f292",
+   "publishedAt": "2026-12-07T16:15:03.420Z"
+  },
   {
    "id": "quote-a0c128b3ac5799",
    "type": "quote",
@@ -7306,6 +7337,39 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-930b6f5e04a96b",
+   "type": "digest",
+   "version": 1,
+   "playerId": "39864",
+   "player": "M. Landaluce",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-07T16:06:06.000Z",
+   "members": [
+    "quote-49c68888ea8d7a",
+    "quote-a0c128b3ac5799"
+   ],
+   "memberHash": "b69d6ae10c701d1f",
+   "digestedAt": "2026-12-07T16:15:03.420Z",
+   "blocks": [
+    {
+     "label": "on the pressure of being Next Gen Finals top seed",
+     "text": "As number one, I have greater pressure that I want to take on. This year I was the underdog at almost every tournament I played, so it's good to slowly develop a certain sense of responsibility.",
+     "from": [
+      "quote-49c68888ea8d7a",
+      "quote-a0c128b3ac5799"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-cdcb79486946ea",
