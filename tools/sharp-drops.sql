@@ -435,8 +435,8 @@ begin
             n := n + 1;
           elsif txt ~* '^/start' and code ~ '^SFY-[A-Z0-9]{3,12}$' then
             -- a code made in the last minutes: the member sync has not copied it yet; linked when it arrives
-            insert into sharp_bot.pending_links (chat_id, code) values (chat, code)
-            on conflict (chat_id) do update set code = excluded.code, at = now();
+            delete from sharp_bot.pending_links where chat_id = chat;   -- the latest code wins (no upsert: archive guard)
+            insert into sharp_bot.pending_links (chat_id, code) values (chat, code);
             perform sharp_bot.tg_send(chat, 'Got it. Linking takes up to 10 minutes; you will get a message here when it is done.');
           elsif txt ~* '^/start' then
             perform sharp_bot.tg_send(chat, 'That code is not known. Copy it again from the Sharp drops page on Stennisfy.');
