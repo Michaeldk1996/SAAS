@@ -212,6 +212,7 @@ Rules:
 - Keep every remark on how a player played in a set he won: his serve, his forehand, his depth, his returns. Those explain the set.
 - The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
 - "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
+- The text may instead be press reports and the players' own press-conference answers (a Grand Slam). Then what a player says about the match is a note in your words with "said" ("Thompson said his team told him to go to the net and he knew he had to"), under its heading: tactics, nerves, a turning point, his body, the conditions ("Norrie said the court was very quick and the low sun made the second set hard": player "both", heading conditions). Keep the facts the reports give about the match: a count ("Wawrinka converted only three of his 18 break points"), the crowd ("about 5000 fans at Kia Arena were behind Wawrinka"), a player cramping and when. Founder 2026-12-07: this material was too often left out.
 - If the transcript carries nothing worth reporting, reply {"notes":[]}`;
 const foldWords = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // -> { notes: the notes that pass, dropped: [{ note, why }] }

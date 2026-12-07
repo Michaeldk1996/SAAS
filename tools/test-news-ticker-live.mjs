@@ -318,17 +318,21 @@ await ok('standouts: a rate is reported only when it is far from the player\'s o
     { key: '9', surfaces: { Hard: { last52: node(12), career: node(20) }, All: { last52: node(29) } } }] };
   assert.equal(MIN_BASE, 30);
   assert.deepEqual([baselineFor(RT, 437, 'hard').label, baselineFor(RT, 437, 'hard').matches], ['on hard over the last 52 weeks', 47]);
-  assert.equal(baselineFor(RT, 437, 'clay').label, 'on clay in his career', 'a thin 52-week sample falls back to the career on that surface');
+  // founder round 7 (2026-12-07): "use the last 52 weeks average": a thin surface window falls back to all surfaces over the last 52 weeks, never to the career
+  assert.equal(baselineFor(RT, 437, 'clay').label, 'on all surfaces over the last 52 weeks', 'a thin 52-week surface sample falls back to all surfaces, never the career');
   assert.equal(baselineFor(RT, 437, 'carpet').label, 'on all surfaces over the last 52 weeks');
-  assert.equal(baselineFor(RT, 9, 'hard'), null, 'under 30 matches everywhere: no comparison, never a guess');
+  assert.equal(baselineFor(RT, 9, 'hard').label, 'on all surfaces over the last 52 weeks', '15+ matches in the last 52 weeks on all surfaces is a baseline');
+  assert.equal(baselineFor({ players: [{ key: '8', surfaces: { Hard: { last52: node(12), career: node(200) }, All: { last52: node(14) } } }] }, 8, 'hard'), null, 'under 15 matches in the last 52 weeks: no comparison, never the career, never a guess');
   assert.equal(baselineFor(RT, 1, 'hard'), null); assert.equal(baselineFor(null, 437, 'hard'), null);
   const ms = (o, raw) => ({ p1: { ...o, raw } });
   const B = baselineFor(RT, 437, 'hard');
   const show = (u) => u.map((x) => [x.text, x.tone, x.kind]);
-  const u = standoutUnits(ms({ 'Service:1st serve points won': 88.9, 'Service:2nd serve points won': 40, 'Service:1st serve percentage': 64, 'Service:Aces': 14 },
-    { 'Service:1st serve points won': { won: 32, total: 36 }, 'Service:2nd serve points won': { won: 8, total: 20 } }), 'p1', 'H. Rune', B, { bp: { saved: 2, faced: 4 } });
-  assert.deepEqual(show(u), [['H. Rune hit 14 aces, won 89% of his first-serve points (32 of 36), compared with his 74% average on hard over the last 52 weeks and won 40% of his second-serve points (8 of 20), compared with his usual 54%.', null, 'serve']],
+  const u = standoutUnits(ms({ 'Service:1st serve points won': 88.9, 'Service:2nd serve points won': 30, 'Service:1st serve percentage': 64, 'Service:Aces': 14 },
+    { 'Service:1st serve points won': { won: 32, total: 36 }, 'Service:2nd serve points won': { won: 6, total: 20 } }), 'p1', 'H. Rune', B, { bp: { saved: 2, faced: 4 } });
+  assert.deepEqual(show(u), [['H. Rune hit 14 aces, won 89% of his first-serve points (32 of 36), compared with his 74% average on hard over the last 52 weeks and won 30% of his second-serve points (6 of 20), compared with his usual 54%.', null, 'serve']],
     'the serve numbers sit in one sentence; the baseline is named once; first-in 64 v 62 and 2 of 4 break points are not news; good + bad = no tone');
+  // founder round 7 (2026-12-07): the second serve is news only on a gap of about 20 points (40% against 54% is not)
+  assert.ok(!/second-serve/.test(standoutUnits(ms({ 'Service:1st serve points won': 88.9, 'Service:2nd serve points won': 40, 'Service:Aces': 14 }, { 'Service:1st serve points won': { won: 32, total: 36 }, 'Service:2nd serve points won': { won: 8, total: 20 } }), 'p1', 'H. Rune', B, {})[0].text), 'a 14-point second-serve gap is not news');
   assert.deepEqual(u[0].fields[1], { metric: 'firstWon', value: 89, won: 32, total: 36, baseline: 74, scope: 'last52', surface: 'Hard', n: 47 });
   // aces make the serve news: first-serve points won rides along without a comparison when it is close to his baseline
   assert.deepEqual(show(standoutUnits(ms({ 'Service:1st serve points won': 80, 'Service:Aces': 14 }, { 'Service:1st serve points won': { won: 28, total: 35 } }), 'p1', 'B. Gojo', B)),
@@ -354,11 +358,11 @@ await ok('standouts: a rate is reported only when it is far from the player\'s o
   const LS = { 'Service:1st serve points won': 58.3, 'Service:2nd serve points won': 40, 'Service:Double Faults': 6, 'Service:Aces': 12, 'Return:1st return points won': 45, 'Return:2nd return points won': 38 };
   const LR = { 'Service:1st serve points won': { won: 28, total: 48 }, 'Service:2nd serve points won': { won: 8, total: 20 }, 'Return:1st return points won': { won: 18, total: 40 }, 'Return:2nd return points won': { won: 12, total: 32 } };
   assert.deepEqual(show(L(LS, LR, { bp: { saved: 4, faced: 7 } })),
-    [['C. Norrie struggled on his first serve, winning only 58% of the points (28 of 48), compared with his 74% average on hard over the last 52 weeks and on his second serve, winning only 40% of the points (8 of 20), compared with his usual 54%.', 'bad', 'loser']],
+    [['C. Norrie struggled on his first serve, winning only 58% of the points (28 of 48), compared with his 74% average on hard over the last 52 weeks and made 6 double faults.', 'bad', 'loser']],
     'serve first; his 12 aces, his 4 of 7 break points and a second-serve return 12 points off (not twice the gap) are not in it');
   // a figure the winner's sentence already told is not told again from the loser's side
   assert.deepEqual(show(L(LS, LR, { skip: new Set(['firstWon']) })),
-    [['C. Norrie struggled on his second serve, winning only 40% of the points (8 of 20), compared with his 54% average on hard over the last 52 weeks and made 6 double faults.', 'bad', 'loser']]);
+    [['C. Norrie made 6 double faults.', 'bad', 'loser']]);
   // a return figure is the loser's story only when it is really far off (twice the gap: 20 points on second-serve return)
   assert.deepEqual(show(L({ 'Return:2nd return points won': 28 }, { 'Return:2nd return points won': { won: 9, total: 32 } })),
     [['C. Norrie struggled against the second serve, winning only 28% of the points (9 of 32), compared with his 50% average on hard over the last 52 weeks.', 'bad', 'loser']]);

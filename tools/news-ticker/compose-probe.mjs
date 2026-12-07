@@ -12,6 +12,8 @@ const BASE = arg('base', 'https://app.stennisfy.com').replace(/\/$/, ''), only =
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'compose-probe-'));
 const get = async (p) => { const r = await fetch(`${BASE}/${p}`, { signal: AbortSignal.timeout(90000) }); if (!r.ok) return null; const f = path.join(dir, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); return f; };
 for (const f of ['matches.json', 'draw-matches.json', 'mto-matches.json', 'surface-ratings.json', 'player-index.json', 'tournament-progression.json', 'news-ticker.json', 'playing-styles.json']) await get(f);
+// --ratings <file>: the averages as they stood before the event (a past event's report must not read later matches)
+if (arg('ratings', null)) fs.copyFileSync(arg('ratings'), path.join(dir, 'surface-ratings.json'));
 const ix = JSON.parse(fs.readFileSync(path.join(dir, 'news-ticker.json'), 'utf8'));
 for (const t of ix.tournaments || []) await get(t.file);
 const cards = [...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'matches.json'), 'utf8'))), ...Object.values(JSON.parse(fs.readFileSync(path.join(dir, 'draw-matches.json'), 'utf8')).matches || {}).map((x) => x.match)]
