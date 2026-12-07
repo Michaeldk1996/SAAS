@@ -41,3 +41,22 @@ and the Sharp drops page. Research behind every number: `vigshift-backtest-*-rep
 - Bot token: Vault `sharp_telegram_bot_token`, else the drop bots' `ten287_telegram_bot_token` (beta). Linking: the
   member sends `/start <code>` (the code from his page); `/stop` pauses, `/start` again resumes. Updates are read with
   `getUpdates` through pg_net — nothing else may consume that bot's updates (no webhook).
+
+## Book drops (owner 2026-12-07) — `tools/sharp-book-drops.sql`, card in `account.html`
+A member's own bookmakers and drop size, sent to the same Telegram link. Separate from the Sharp drops above: no
+"bet at", no grading, no record page.
+- **Who:** Sharp+ (`plan` pro / 9, access not expired) and admins; the member sync decides it (`dropEnabled`). While
+  `config.beta_only` is true: admins only. **Test:** plan edge → false; expired pro → false (`test-sharp-drops-core.mjs`).
+- **Where he sets it:** Account settings → "Dropping odds alerts" (`users/{uid}.sharpDrops.dropAlerts`, cleaned by
+  `SharpDropsCore.normalizeDropAlerts`). Saving it never erases the Sharp drops settings, and the reverse.
+- **Books:** Bet105, Superbet, Napoleon Sports BE, Polymarket, Kalshi. **No Pinnacle** (its history arrives about
+  15 minutes late). **Test:** an unknown book is dropped from the settings.
+- **Drop size:** his own, 1–50% in steps of 0.5, default 5. Window 10 minutes, fixed. Levels: ATP, Challenger, ITF.
+- **Detection = each book's own bot** (its loader with the live cut, its scan, its price floor / depth), called at
+  the member's size with mode `backtest`, run `members`: the 5% bots, the shared drop chat and the Dropping Odds page
+  (mode `live`) never see these rows. One scan per size, so a small drop sent to one member never hides a later bigger
+  one from a member with a larger size. A book nobody ticked is not loaded. **Tests:** `test-sharp-book-drops-sql.py`.
+- **Delivery:** one message per drop per member (30-minute cooldown per player per match per size, the bots' own);
+  nothing is sent while `config.live` is false (`not sent: live off`). The message states the book, the players, both
+  prices and the drop; no close, no advice.
+- **Not built:** daily cap and quiet hours for these messages.

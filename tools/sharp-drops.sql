@@ -60,6 +60,12 @@ create table if not exists sharp_bot.members (
     linked_at    timestamptz,
     tg_paused    boolean not null default false
 );
+-- Book drops (owner 2026-12-07; tools/sharp-book-drops.sql): the member's own bookmakers, drop size and levels.
+-- drop_enabled is already "switched on AND Sharp+ or admin": the member sync decides it (tools/sharp-members-sync.mjs).
+alter table sharp_bot.members add column if not exists drop_enabled  boolean not null default false;
+alter table sharp_bot.members add column if not exists drop_books    text[]  not null default '{}';
+alter table sharp_bot.members add column if not exists book_drop_min numeric not null default 5;
+alter table sharp_bot.members add column if not exists drop_tiers    text[]  not null default '{ATP,Challenger,ITF}';
 
 create table if not exists sharp_bot.alerts (
     id             bigserial primary key,
@@ -503,11 +509,16 @@ begin
         window_min = coalesce((r ->> 'windowMin')::int, 180), steps_only = coalesce((r ->> 'stepsOnly')::boolean, false),
         books = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'books') x), '{Bet105,Kalshi}'),
         daily_cap = coalesce((r ->> 'dailyCap')::int, 0), quiet_from = nullif(r ->> 'quietFrom', ''),
-        quiet_to = nullif(r ->> 'quietTo', ''), tz = coalesce(nullif(r ->> 'tz', ''), 'Europe/Brussels'), updated_at = now()
+        quiet_to = nullif(r ->> 'quietTo', ''), tz = coalesce(nullif(r ->> 'tz', ''), 'Europe/Brussels'), updated_at = now(),
+        drop_enabled = coalesce((r ->> 'dropEnabled')::boolean, false),
+        drop_books = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropBooks') x), '{}'),
+        book_drop_min = least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
+        drop_tiers = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}')
      where uid = r ->> 'uid';
     if not found then
       insert into sharp_bot.members (uid, name, admin, enabled, link_code, levels, drop_min, drop_max, price_min, price_max,
-          window_min, steps_only, books, daily_cap, quiet_from, quiet_to, tz, updated_at)
+          window_min, steps_only, books, daily_cap, quiet_from, quiet_to, tz, updated_at,
+          drop_enabled, drop_books, book_drop_min, drop_tiers)
       values (r ->> 'uid', r ->> 'name', coalesce((r ->> 'admin')::boolean, false), coalesce((r ->> 'enabled')::boolean, true),
           upper(nullif(r ->> 'linkCode', '')),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'levels') x), '{ATP,ATP Q,CH,CH Q}'),
@@ -516,7 +527,11 @@ begin
           coalesce((r ->> 'windowMin')::int, 180), coalesce((r ->> 'stepsOnly')::boolean, false),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'books') x), '{Bet105,Kalshi}'),
           coalesce((r ->> 'dailyCap')::int, 0), nullif(r ->> 'quietFrom', ''), nullif(r ->> 'quietTo', ''),
-          coalesce(nullif(r ->> 'tz', ''), 'Europe/Brussels'), now());
+          coalesce(nullif(r ->> 'tz', ''), 'Europe/Brussels'), now(),
+          coalesce((r ->> 'dropEnabled')::boolean, false),
+          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropBooks') x), '{}'),
+          least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
+          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'));
     end if;
     n := n + 1;
   end loop;

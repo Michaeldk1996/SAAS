@@ -27,7 +27,7 @@ for (const f of ['sharp-drops-core.js', 'sharp-drops-page.js', 'sharp-drops-page
   check(`${f} in all three code deploy lists`, (pipe.split(f).length - 1) >= 2 && pub.includes(`'${f}'`) && sc.includes(f));
 const auth = readFileSync(join(ROOT, 'auth.js'), 'utf8');
 check('auth.js stores sharpDrops cleaned by the core, never the bot’s link state', /updates\.sharpDrops = sd/.test(auth)
-  && /SharpDropsCore\.normalize\(patch\.sharpDrops\.settings\)/.test(auth) && !/sd\.telegram\s*=/.test(auth));
+  && /SharpDropsCore\.normalize\(patch\.sharpDrops\.settings \|\| prevSd\.settings\)/.test(auth) && !/sd\.telegram\s*=/.test(auth));
 
 const FIX = {
   user: { linkCode: 'SFY-ABC234', settings: {}, telegram: { linked: false } },

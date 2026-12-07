@@ -93,5 +93,13 @@ check('book drops switched off by the member stay off', rowFor('someone', { plan
 check('CONTROL: the Sharp member becomes eligible the moment the plan reads Sharp+',
   rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === false && rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS).dropEnabled === true);
 
+// Account settings card (owner 2026-12-07): wiring, no browser
+const acct = fs.readFileSync(new URL('../account.html', import.meta.url), 'utf8');
+check('account.html loads the core before auth.js (auth.js cleans the save with it)',
+  acct.indexOf('<script src="sharp-drops-core.js"></script>') > 0 && acct.indexOf('<script src="sharp-drops-core.js"></script>') < acct.indexOf('<script src="auth.js"></script>'));
+check('the card sits after Notifications and is drawn at boot', acct.indexOf('id="notifList"') < acct.indexOf('id="dropCard"') && /renderNotif\(\);\s*renderDrop\(\);/.test(acct));
+check('the card is for Sharp+ and admins only', /user\.tier === 'pro' \|\| \(cfg\.ADMIN_UIDS \|\| \[\]\)\.indexOf\(user\.uid\) >= 0/.test(acct));
+check('the card lists the core’s books and levels, never its own list', /DC\.DROP_BOOKS/.test(acct) && /DC\.DROP_TIERS/.test(acct));
+
 console.log(`test-sharp-drops-core: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

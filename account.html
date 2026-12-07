@@ -291,6 +291,11 @@
   .pw-grid input:focus{ border-color:var(--sf-brand-line); }
   .warn{ font-size:13px; color:var(--sf-neg); background:color-mix(in srgb, var(--neg) 7%, transparent); border:1px solid color-mix(in srgb, var(--neg) 30%, transparent);
     border-radius:9px; padding:12px 14px; max-width:520px; }
+  /* dropping odds alerts (owner 2026-12-07) */
+  .drop-code{ font-family:var(--sf-font-mono); font-size:12.5px; color:var(--text); background:var(--inner);
+    border:1px solid var(--edge-6); border-radius:8px; padding:9px 13px; user-select:all; }
+  .drop-size{ width:64px; min-width:0; box-sizing:border-box; text-align:right; cursor:text; }
+  .drop-unit{ font-size:12.5px; color:var(--text-label); }
   .msg{ font-size:12.5px; margin-top:10px; min-height:15px; }
   .msg.ok{ color:var(--text-soft); } .msg.err{ color:var(--text); }   /* status is words, not green/red (TEN-376) */
   .flag{ font-family:var(--sf-font-ui); font-size:12px; color:var(--text-label); }
@@ -530,6 +535,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <div class="msg" id="notifMsg"></div>
   </section>
 
+  <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp+ — the member's bookmakers and drop size, sent to his Telegram -->
+  <section class="card hoverable" id="dropCard">
+    <div class="card-h">Dropping odds alerts</div>
+    <div id="dropBody"></div>
+    <div class="msg" id="dropMsg"></div>
+  </section>
+
   <!-- SECURITY -->
   <section class="card hoverable">
     <div class="card-h">Security</div>
@@ -598,6 +610,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
+<script src="sharp-drops-core.js"></script>
 <script src="auth.js"></script>
 <script>
 (function(){
@@ -839,6 +852,73 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('deleteBtn').onclick = function(){ $('delReveal').classList.toggle('open'); };
   $('delCancel').onclick = function(){ $('delReveal').classList.remove('open'); };
 
+  /* ---------- dropping odds alerts (owner 2026-12-07) ----------
+     Sharp+ and admins: Telegram link code, on/off, bookmakers, drop size, levels. Every change saves at once, cleaned by
+     the one core (sharp-drops-core.js); the bot follows within 10 minutes (the member sync). */
+  var DC = window.SharpDropsCore, dropTg = null;
+  function dropAllowed(){
+    var cfg = window.ADMIN_CONFIG || {};
+    return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
+  }
+  function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
+  function dropCode(){ return (user.sharpDrops && user.sharpDrops.linkCode) || null; }
+  function dropZone(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch(e){ return 'UTC'; } }
+  function dropSave(next, open){   // open = the id of a menu to leave open after the save
+    setMsg('dropMsg', 'Saving…', true);
+    return Stennisfy.updateProfile({ sharpDrops: { dropAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+      .then(function(u){ user = u; renderDrop(open); setMsg('dropMsg', 'Saved. The bot follows within 10 minutes.', true); })
+      .catch(function(err){ renderDrop(open); setMsg('dropMsg', (err && err.message) || 'Could not save.', false); });
+  }
+  function dropMenu(id, label, all, sel){
+    return '<div class="dd"><div class="dd-btn" data-drop-open="'+id+'"><span>'+(sel.length ? sel.length+' selected' : '—')+'</span><span class="dd-caret">▾</span></div>'
+      + '<div class="dd-menu" id="'+id+'" aria-label="'+esc(label)+'">' + all.map(function(x){
+          return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+esc(x)+'</div>';
+        }).join('') + '</div></div>';
+  }
+  function dropRow(l, sub, r){ return '<div class="row"><div class="row-l"><div class="rl">'+l+'</div><div class="rs">'+sub+'</div></div><div class="row-r">'+r+'</div></div>'; }
+  function renderDrop(open){
+    if(!DC){ $('dropCard').style.display='none'; return; }
+    if(!dropAllowed()){
+      $('dropBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time the odds drop at the bookmakers you choose.',
+        '<a class="btn" href="funnel.html">See plans</a>');
+      return;
+    }
+    var st = dropSet(), c = dropCode();
+    if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
+    var tg = dropTg || {};
+    var state = tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. Send /stop to the bot to pause.')
+                          : 'Open the Stennisfy alerts bot in Telegram and send this message once. Linking takes up to 10 minutes.';
+    $('dropBody').innerHTML =
+        dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+                                                    + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : ''))
+      + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" id="dropTog"><span class="knob"></span></span>')
+      + dropRow('Bookmakers', 'Only drops at the bookmakers you tick are sent.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books))
+      + dropRow('Drop size', 'How far the price must fall within 10 minutes.',
+                '<input class="dd-btn drop-size" id="dropSize" type="number" min="1" max="50" step="0.5" value="'+st.minDrop+'" aria-label="Drop size in percent"><span class="drop-unit">% or more</span>')
+      + dropRow('Levels', 'Tournament levels you want alerts for.', dropMenu('dropTiers', 'Levels', DC.DROP_TIERS, st.tiers));
+    if(open && $(open)) $(open).classList.add('open');
+    $('dropTog').onclick = function(){ var n = dropSet(); n.enabled = !n.enabled; dropSave(n); };
+    $('dropSize').onchange = function(){ var n = dropSet(); n.minDrop = this.value; dropSave(n); };
+    if($('dropCopy')) $('dropCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('dropMsg','Copied.',true); }); };
+    $('dropBody').querySelectorAll('[data-drop-open]').forEach(function(b){
+      b.onclick = function(e){ e.stopPropagation(); var m = $(b.getAttribute('data-drop-open')), was = m.classList.contains('open');
+        $('dropBody').querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); m.classList.toggle('open', !was); };
+    });
+    $('dropBody').querySelectorAll('.dd-menu').forEach(function(m){
+      var key = m.id === 'dropBooks' ? 'books' : 'tiers';
+      m.querySelectorAll('.dd-opt').forEach(function(o){
+        o.onclick = function(e){ e.stopPropagation();
+          var n = dropSet(), v = o.getAttribute('data-drop-opt'), i = n[key].indexOf(v);
+          if(i >= 0) n[key].splice(i, 1); else n[key].push(v);
+          dropSave(n, m.id);
+        };
+      });
+    });
+    // the first visit makes the link code (the same code the Sharp drops page uses)
+    if(!c && !renderDrop._making){ renderDrop._making = true; dropSave(st).then(function(){ renderDrop._making = false; }); }
+  }
+  document.addEventListener('click', function(){ var b = $('dropBody'); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); });
+
   /* ---------- boot (protected route) ---------- */
   Stennisfy.requireAuth('auth.html').then(function(u){
     if(!u) return;
@@ -852,6 +932,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     renderBookMenu();
     renderTz();
     renderNotif();
+    renderDrop();
     // Password last-changed: Firebase exposes no password-change timestamp, so
     // the sublabel renders an em dash (never the export's standby "3 months ago").
   });
