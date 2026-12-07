@@ -774,6 +774,7 @@ await ok('coaching round 8b (2026-12-07, his 16 second-round models): an opinion
   refuses(GOOD.replace('The first set was decided by one break.', 'The first set was decided by one break, and the difference between the two players was clear.'), /filler/);
   refuses(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Up next: Tirante.'), /next opponent with no view/);
   refuses(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Tirante is next.'), /next opponent with no view/);
+  yes(!check(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Tirante is next. He has dropped 1 set this week.')).failures.some((f) => /no view/.test(f)), 'a view after "X is next." passes');
   // B1: no start times (a Grand Slam's past cards): the next opponent's same-day second-round win is in his week, up to his NEXT match
   const cd = (id, date, a, b, ka, kb, sets, st) => ({ id, date, time: null, p1: a, p2: b, p1Key: ka, p2Key: kb, tour: 'ATP Australian Open', finalScore: sets ? { winner: 'p1', sets } : null, matchStats: st || null });
   const box = (rw, sw, bpT, bpW, fin, fw) => ({ 'Points:Return Points Won': rw, 'Points:Service Points Won': sw, 'Service:1st serve percentage': fin, 'Service:1st serve points won': fw, raw: { 'Service:Break Points Saved': { won: bpW, total: bpT } } });
