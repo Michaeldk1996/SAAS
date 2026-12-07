@@ -316,7 +316,7 @@ check('founder 2026-11-28: the finished card prices from Bet105 history — open
       html({ key: PARIS, sel: who, cmp: true, b: F.slots.map(x => String(x.playerKey)).find(k => k && k !== who && k !== ok0) });
       T.S.opp = { who: 'a', r: ri }; win.TTDraw.render(root);
       const o = text(root.innerHTML);
-      ok(/Closing price 2\.10 · Opp 1\.80 Price move Opened 2\.00 · drifted \+5\.0%/.test(o), 'Bet105 open → close: ' + (o.match(/Closing price.{0,90}/) || [])[0]);
+      ok(/Closing price 2\.11 · Opp 1\.81 Price move Opened 2\.01 · drifted \+5\.0%/.test(o) && !/Bet105/.test(o), 'shown as Pinnacle = Bet105 / 0.9956 (2.10 → 2.11, owner 2026-12-07), the move unchanged: ' + (o.match(/Closing price.{0,90}/) || [])[0]);
       ok(/Upset/.test(o), 'won as the longer Bet105 price = Upset');
     } finally { delete win.PriceHistoryBox; delete ctx.ocsMatchKey; delete ctx.ocsNameKey; delete ctx.cardStartMs; for (const k of Object.keys(T.B105)) delete T.B105[k]; }
   });

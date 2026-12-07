@@ -28,7 +28,7 @@
   // The roster: only books this page has a source for (README books are placeholders). Sharp = Pinnacle, Bet105
   // (Betfair has no source since 8 Nov); Soft = Superbet, Napoleon Sports BE. Prediction markets: none in the feed, so
   // every prediction-market element stays hidden (no group, no menu, no amber line, no count).
-  var BOOKS = [['Pinnacle', 'sharp'], ['Bet105', 'sharp'], ['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];
+  var BOOKS = [['Pinnacle', 'sharp'], ['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];
   // Prediction markets (founder 2026-11-28: "link it"): Polymarket and Kalshi, from our own recorders through the
   // endpoint's lines when it carries them; never a sharp or soft reading, only their own line, row and the best price.
   var PRED_BOOKS = [['Polymarket', 'pred'], ['Kalshi', 'pred']];
@@ -61,16 +61,19 @@
     var io = r1(100 / o), inn = r1(100 / n);
     return { kind: n < o ? 'drop' : n > o ? 'up' : 'flat', o: o, n: n, d: r1((o - n) / o * 100), io: io, inn: inn, pts: r1(inn - io) };
   }
-  // The sharp reading (founder 2026-11-23): Pinnacle; where Pinnacle has no line, Bet105's price with its margin removed
-  // (bk[B105_NM], built from Bet105's two sides). Never a soft book. `src` names which one the figures came from.
-  var B105_NM = '_b105nm';
+  // Pinnacle from Bet105 (owner 2026-12-07: "just call it Pinnacle"): Bet105's price / 0.9956 (Bet105 = Pinnacle x 0.9956, measured on 3,489 moments,
+  // 6-31 Oct). It moves ~2 s after Pinnacle; the real Pinnacle feed reaches us 10-25 min late. Members never see "Bet105".
+  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';   // the dashboard's PIN_LIVE_K
+  function pinLiveSeries(list) { return (list || []).map(function (p) { var v = num(p[1]); return [p[0], v != null ? v * PIN_LIVE : p[1]]; }); }
+  // The sharp reading = Pinnacle: Oddspapi's own line on a board card (attached later, it replaces the Bet105 one), else
+  // Bet105 / 0.9956. One row, one name. Never a soft book.
   // founder 2026-12-07: each book's no-vig price (power method, devig.js) shown beside its real price, never instead of it
   var DV = typeof window === 'object' && window && window.Devig ? window.Devig : typeof require === 'function' ? require('./devig.js') : null;
-  function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : bk[B105_NM] ? B105_NM : null; }
+  function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : null; }
   function sharpOf(bk) {
     var k = sharpKey(bk);
     if (!k) return { kind: 'none' };
-    var r = rd(bk[k].first, bk[k].now); r.src = k === 'Pinnacle' ? 'Pinnacle' : 'Bet105';
+    var r = rd(bk[k].first, bk[k].now); r.src = k;
     return r;
   }
   // bk = { book: { first: price | null, now: price, … } }
@@ -329,43 +332,24 @@
         var key = mk + '|' + nk(w[1]);
         if (out[key] && w[0] === 'other') return;           // the side's own line wins
         var bk = {};
-        Object.keys(l.books || {}).forEach(function (name) {
+        Object.keys(l.books || {}).forEach(function (feedName) {
+          var name = feedName === PIN_LIVE_FEED ? 'Pinnacle' : feedName;
           if (!BOOK_CLS[name]) return;
-          var B = l.books[name] || {}, seen = Date.parse(B.lastSeen);
+          var B = l.books[feedName] || {};
+          if (feedName === PIN_LIVE_FEED) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
+          var seen = Date.parse(B.lastSeen);
           if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;
           var o = bookOf(pts(B[w[0]], isFinite(cut) ? cut : null));
           var oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
           if (o && oth.length && DV) { var fp = DV.fairPair(o.now, oth[oth.length - 1].v); o.nv = fp ? 1 / fp[0] : null; }
           if (o) { o.seen = isFinite(seen) ? seen : null; bk[name] = o; }
         });
-        var b105 = l.books && l.books.Bet105, b105seen = b105 ? Date.parse(b105.lastSeen) : NaN;
-        if (bk.Bet105 && b105) {
-          var nm = bookOf(noMargin(pts(b105[w[0]], isFinite(cut) ? cut : null), pts(b105[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null)));
-          if (nm) { nm.seen = isFinite(b105seen) ? b105seen : null; bk[B105_NM] = nm; }
-        }
-        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk,
+        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk, pin105: bk.Pinnacle || null,
           tier: tierOf(m.tier), tierRaw: m.tier, start: m.scheduledStart || null, eventKey: (m.match && m.match.eventKey) || null,
           status: (m.match && m.match.status) || 'unknown', liveAt: (m.match && m.match.liveAt) || null, cutAt: (m.match && m.match.cutAt) || null };
       });
     });
     return Object.keys(out).map(function (k) { return out[k]; });
-  }
-  // Bet105 without its margin (founder 2026-11-23): each Bet105 tick on either side is paired with the other side's last
-  // Bet105 price at or before it (one source, the Odds tab's pairing rule); no pair before both sides posted. The fair
-  // price of this side = 1 / (its share of the two implied chances) = 1 + own / other. Same-value re-stamps collapse.
-  function noMargin(own, other) {
-    var ev = own.map(function (p) { return { t: p.t, s: p.v }; }).concat(other.map(function (p) { return { t: p.t, o: p.v }; }))
-      .sort(function (a, b) { return a.t - b.t; });
-    var s = null, o = null, out = [];
-    ev.forEach(function (e) {
-      if (e.s != null) s = e.s; if (e.o != null) o = e.o;
-      if (s == null || o == null) return;
-      var v = 1 + s / o, last = out[out.length - 1];
-      if (last && last.t === e.t) { last.v = v; return; }
-      if (last && r2(last.v) === r2(v)) return;
-      out.push({ t: e.t, v: v });
-    });
-    return out;
   }
   // Pinnacle from a board card's chart shard, for the card's side of this selection: one source, never spliced
   function pinnacleOf(chart, cardSide, cut) {
@@ -385,7 +369,6 @@
   function movedAtOf(s) {
     var mv = null, first = null;
     Object.keys(s.bk).forEach(function (b) {
-      if (b === B105_NM) return;   // a derived line, not a book's own move
       var o = s.bk[b];
       if (o.moveT != null && (mv == null || o.moveT > mv)) mv = o.moveT;
       if (first == null || o.firstT < first) first = o.firstT;
@@ -465,7 +448,7 @@
   }
   function meterH(r) { return r.kind === 'drop' ? Math.min(100, Math.max(8, r.d / 40 * 100)).toFixed(0) + '%' : '0%'; }
   function sharpCell(c, big) {
-    return cell(c.sharp, big, c.sharp.src === 'Bet105' ? 'Bet105' : '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line');
+    return cell(c.sharp, big, '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line');
   }
   function softCell(c, big) {
     var so = c.soft;
@@ -617,7 +600,7 @@
             <div data-dounit title="Rank the biggest drops by the price drop in % or by the shift in implied chance in points" style="display:flex; align-items:center; gap:2px;">
               ${(v.unitOpts||[]).map((o)=>`<span data-dc-click="${H(o.onClick)}" style="padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh14">${E(o.label)}</span>`).join('')}
             </div></div>
-            <span data-dohelp style="position:relative; display:flex; margin-left:auto;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; cursor:help; transition:color .14s ease;" class="dxh15"><span style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); flex:none;">?</span></span>${v.tip?`<span style="position:absolute; right:0; top:calc(100% + 8px); width:340px; max-width:calc(100vw - 150px); box-sizing:border-box; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}</span>
+            <span data-dohelp style="position:relative; display:flex; margin-left:auto;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; cursor:help; transition:color .14s ease;" class="dxh15"><span style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); flex:none;">?</span></span>${v.tip?`<span style="position:absolute; right:0; top:calc(100% + 8px); width:340px; max-width:calc(100vw - 150px); box-sizing:border-box; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}</span>
           </div>
         </div>
                 <div style="display:flex; flex-direction:column;">
@@ -685,7 +668,7 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <span data-dc-click="${H(v.tipToggle)}" style="display:flex; align-items:center; gap:8px; min-height:44px; font-size:12.5px; font-weight:600; color:var(--do2-text2); cursor:pointer;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style=" width:16px; height:16px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; letter-spacing:0; color:var(--do2-text2); cursor:help; flex:none; transition:color .14s ease, border-color .14s ease;" class="dxh18">?</span>How to read these figures</span>
-        ${v.tip?`<span style="position:relative; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}
+        ${v.tip?`<span style="position:relative; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}
       </div>
       <div class="dohs" style="display:flex; gap:6px; overflow-x:auto; margin:0 -14px; padding:0 14px;">
         ${(v.mkOpts||[]).map((o)=>`
@@ -1119,7 +1102,7 @@
     var softFirst = softTwo.length ? Math.min.apply(null, softTwo.map(function (b) { return bk[b].firstT; })) : null;
     var sOne = SOFT_NAMES.filter(function (b) { return bk[b]; });
     var softOpenT = softFirst != null ? softFirst : sOne.length ? Math.min.apply(null, sOne.map(function (b) { return bk[b].firstT; })) : null;
-    var mean = isMean(c), strong = mean && c.sharp.pts >= 5, who = c.sharp.src === 'Bet105' ? 'Bet105' : 'Pinnacle';
+    var mean = isMean(c), strong = mean && c.sharp.pts >= 5, who = c.sharp.src;
     var o = {
       pinOpenPx: c.sharp.o != null ? f2(c.sharp.o) : c.sharp.n != null ? f2(c.sharp.n) : '',
       softOpenPx: c.soft.r.o != null ? f2(c.soft.r.o) : c.soft.r.n != null ? f2(c.soft.r.n) : '',
@@ -1149,7 +1132,8 @@
   }
   function rowVals3(s, now, set) {
     var c = calc(s.bk), so = c.soft, bw = so.quotes === 1 ? 'soft book' : 'soft books', t = startMs(s), mv = movedAtOf(s);
-    var shName = c.sharp.src === 'Bet105' ? 'Sharp · Bet105 (no margin)' : 'Sharp · Pinnacle';
+    var shName = 'Sharp · ' + (c.sharp.src || 'Pinnacle');
+    if (typeof bookLogoHtml === 'function' && bookLogoHtml(c.sharp.src || 'Pinnacle')) shName = RAW('Sharp · ' + bookLogoHtml(c.sharp.src || 'Pinnacle') + esc(c.sharp.src || 'Pinnacle'));
     var v = timing(s, c, now);
     var x = { id: s.id, shLbl: shName,
       sh: cell3(c.sharp, 23, T.red, '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line'),
@@ -1184,8 +1168,8 @@
   }
 
   function drawerVals(s, S, now, set, mobile) {
-    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk === 'Pinnacle' ? 'Pinnacle' : sk ? 'Bet105' : null;
-    var sharpName = sk === 'Pinnacle' ? 'Pinnacle' : 'Bet105 (no margin)';
+    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk || null;
+    var sharpName = sk || 'Pinnacle';
     var quotedN = ALL3.filter(function (b) { return bk[b]; });
     var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLS3[b] !== 'pred'; });
     var defBook = nonPin[0]; nonPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
@@ -1285,8 +1269,7 @@
     var extra = {
       ch: ch, shLbl: v.shLbl.replace('Sharp · ', 'Sharp · '),
       chartNote: selSingle ? 'One price recorded at ' + selName + ' so far. Its line appears once a second snapshot arrives.' : '',
-      pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.'
-        : sk !== 'Pinnacle' ? 'Pinnacle has no line on this selection, so the sharp line is Bet105 with its margin removed.' : '',
+      pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.' : '',
       summary: cnt(function (b) { return b.r.kind !== 'one'; }) === 0 ? 'Quoted at ' + qd.length + ' of ' + ALL3.length + ' books and markets, with one recorded price so far, so no drop yet.'
         : 'Down at ' + cnt(dn) + ' of ' + qd.length + ' quoting this line (' + [['sharp', 'sharp', 'no sharp line'], ['soft', 'soft', 'no soft line'], ['pred', 'prediction markets', 'no prediction market quoting']].map(function (k) {
           var q = cnt(function (b) { return b.cls === k[0]; }); return q ? cnt(function (b) { return dn(b) && b.cls === k[0]; }) + ' of ' + q + ' ' + k[1] : k[2]; }).join(', ') + ').',
@@ -1406,7 +1389,7 @@
   // row per finished, flagged selection. Its sharp reading is Bet105 without its margin (the store holds no Pinnacle
   // series; founder 2026-11-28: "Bet105 is Pinnacle with a margin"), named so everywhere the file says Pinnacle. A close
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
-  var ARCH_SHARP = 'Bet105 (no margin)';
+  var ARCH_SHARP = 'Pinnacle';
   function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', strong: false, band: 'all', oMin: '', oMax: '', open: null, tip: null, oddsMenu: false }; }
   function archLoad() {
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
@@ -1666,7 +1649,7 @@
       s.cardStart = cs != null && isFinite(cs) ? cs : null;
       s.photoKey = photoKeyFor(s, b, typeof cardStartMs === 'function' ? cardStartMs : null);   // eslint-disable-line no-undef
       s.round = m.card && typeof roundBadgeText === 'function' && m.card.tournamentRound ? roundBadgeText(m.card.tournamentRound) : null;   // eslint-disable-line no-undef
-      delete s.bk.Pinnacle;
+      if (s.pin105) s.bk.Pinnacle = s.pin105; else delete s.bk.Pinnacle;   // Bet105 / 0.9956 until a card's own Pinnacle line replaces it
       if (m.card) {
         if (!m.card._oddsLoaded && !m.card._doShardAsked && typeof ensureOddsMovement === 'function') {   // eslint-disable-line no-undef
           m.card._doShardAsked = true;

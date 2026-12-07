@@ -296,11 +296,11 @@ test('Bet105 row: the margin-removed price, read only; gap = the fair % as print
   const h = api.render();
   const row = h.match(/<div class="sm-row"><span><\/span><span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0];
   const nv = (1 / 3.0) / (1 / 3.0 + 1 / 1.42), g = Math.round(E.stage3.fair.p1.prob * 1000) / 10 - nv * 100;
-  assert.match(text(row), new RegExp('^' + (g < 0 ? '−' : '\\+') + Math.abs(g).toFixed(1) + ' pts 3\\.01 Bet105 margin removed 1\\.43 '), text(row));
+  assert.match(text(row), new RegExp('^' + (g < 0 ? '−' : '\\+') + Math.abs(g).toFixed(1) + ' pts 3\\.01 Pinnacle 1\\.43 '), text(row));
   assert.ok(!/<input/.test(row), 'Bet105 is not editable');
-  assert.match(row, /title="bet105’s price with its fixed 0\.44% margin removed/);
+  assert.match(row, /title="Pinnacle\./);
   const st = text(boot({ kibl: B105(3.0, 1.42, false) }).api.render().match(/<span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0]);
-  assert.match(st, /^— — Bet105 margin removed — —$/, 'a stale stream is a dash everywhere');
+  assert.match(st, /^— — Pinnacle — —$/, 'a stale stream is a dash everywhere');
   const mk = h.slice(h.indexOf('sm-card sm-mk'), h.indexOf('sm-card sm-vl'));
   assert.ok(mk.length > 100 && !/bet105/i.test(mk), 'no Bet105 row in Market context (the handoff: four rows)');
 });
@@ -324,19 +324,19 @@ test('Bet105 pop-up: the Today’s Matches data path on margin-removed prices; l
   const rows = [{ at: Date.parse('2026-10-09T10:00:00Z'), price: 3.0 }, { at: Date.parse('2026-10-09T12:00:00Z'), price: 3.1 }, { at: Date.parse('2026-10-10T01:00:00Z'), price: 3.05 }];
   vm.runInContext("window.PriceHistoryBox = { fmtWhen: t => new Date(t).toISOString().slice(5,16), fmtDelta: d => (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d).toFixed(3) }", api.__ctx || boot().ctx);
   const h = api.edgeB105PopHtml('L. Darderi', rows, 3.05, null);
-  assert.match(text(h), /^Odds movement Bet105 · margin removed L\. Darderi 3\.00 → 3\.05 \+1\.7% 2 moves /);
+  assert.match(text(h), /^Odds movement Pinnacle L\. Darderi 3\.00 → 3\.05 \+1\.7% 2 moves /);
   assert.match(text(api.edgeB105PopHtml('L. Darderi', [], null, 'Price history unavailable')), /— → — Price history unavailable$/);
   assert.match(BLOCK, /rows = raw\.filter\(r => r\.price >= 1\.01\)\.map\(r => \(\{ at: r\.at, price: r\.price \/ EDGE_B105_K \}\)\);/, 'the ledger is the margin-removed price');
   assert.match(BLOCK, /PH\.changesOnly\(PH\.sideRows\(payload, ocsNameKey\(m\[s\]\), ocsNameKey\)\.filter\(r => !isFinite\(st\) \|\| r\.at <= st\)\)/, 'the shared rows, cut at the start');
   assert.match(BLOCK, /const up = r\.bottom \+ 400 > vh && r\.top > 400;/, 'above the odd when within 400px of the bottom');
   assert.match(BLOCK, /edgePopTimer = setTimeout\(edgeB105Hide, 160\)/, '160 ms leave delay');
 });
-test('Bet105 line: isolation — the derived price lives on the Model page only', () => {
+test('Bet105 line: isolation — the derived price lives on the Model page, and as Pinnacle on Dropping Odds, its archive and the Tournaments draw only (owner 2026-12-07)', () => {
   const { execFileSync } = createRequire(import.meta.url)('child_process');
   const files = execFileSync('git', ['ls-files'], { cwd: HERE, encoding: 'utf8' }).split('\n')
     .filter(f => /\.(js|mjs|py|html|sql|yml)$/.test(f) && !/^(test-|tools\/test-|tools\/fixtures\/|design|\.ten)/.test(f) && f !== 'bsp-consult-dashboard.html');
   const hits = files.filter(f => { try { return /EDGE_B105_K|bet105 \(margin removed\)|Pinnacle line \(from Bet105\)|0\.9956/.test(readFileSync(join(HERE, f), 'utf8')); } catch { return false; } });
-  assert.deepEqual(hits, [], 'no other page, pipeline file or builder carries the derived line');
+  assert.deepEqual(hits, ['drops-page.js', 'stennisfy-drops/archive.mjs', 'tournaments-draw.js'], 'no other page, pipeline file or builder carries the derived line (the Tournaments draw shows it as Pinnacle, owner 2026-12-07)');
   assert.doesNotMatch(html.replace(BLOCK, ''), /EDGE_B105_K|edgeB105/, 'the dashboard uses it inside the Model block only');
 });
 

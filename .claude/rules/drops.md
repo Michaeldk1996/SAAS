@@ -202,10 +202,10 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   half away from zero): drop % = (first − now) / first, implied = 100 / price, pts = implied now − implied first. The first
   price is the first one Stennisfy recorded, never claimed as the opening line: the subtitle reads "Prices that have
   shortened since we first recorded them." (founder 2026-11-28, over the file's "since they opened"). **Sharp = Pinnacle;
-  where Pinnacle has no line, Bet105 without its margin** (founder 2026-11-23; 2026-11-28: "Bet105 is Pinnacle with a
-  margin"): each Bet105 tick paired with the other side's last Bet105 price at or before it, fair = 1 + own / other; every
-  place it shows names it ("Sharp · Bet105 (no margin)", the legend, a chart note); Bet105 is then not offered as the
-  compared line; best now and the Bet105 bookmaker row stay the quoted price. Soft = the average of the soft books with two
+  where Pinnacle has no line, Pinnacle** (owner 2026-12-07, replaces the 2026-11-23 "Bet105 without its margin"):
+  Pinnacle = every Bet105 price / 0.9956 (Bet105 = Pinnacle × 0.9956, the Model page's factor), keeping Pinnacle's
+  own margin, never de-vigged. **Members never read "Bet105"**: the roster row, the sharp label ("Sharp · Pinnacle"),
+  the legend and the chart note all say Pinnacle; it is not offered as the compared line while it is the sharp one. Soft = the average of the soft books with two
   prices; prediction markets are never soft or sharp, only their own line, row and the best price. **Test:** the README's
   2.12 → 1.46 = 31.1%, +21.3 pts; own 2.10 / other 1.80 → 2.1667; never the soft figure in the sharp slot.
 - **Meaningful only and the Sharp move chip** (the file's `isMean`): the sharp reading — Pinnacle, or Bet105 without its
@@ -219,7 +219,7 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   sort, else either. **Test:** the soft order on the frozen feed (fails on the pre-fix build), the soft filter.
 - **Missing is a dash plus its reason** ("No sharp line", "No line", "One price", "No move"), never a zero.
 - **Owner 2026-12-01 (design pass in chat, approved from Before / After pictures):** (1) the "?" box says what the page
-  does: "Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed."
+  does: "Sharp is Pinnacle, which tends to move first." (owner 2026-12-07)
   and Meaningful only "Keeps a selection when the sharp line has moved it by …" (was "Sharp is Pinnacle" / "when Pinnacle
   has moved it", older than the 23 / 28 Nov rulings); (2) a last block "Drops and the list": "Drops at the top counts the
   selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold
@@ -238,8 +238,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   Retired with a winner; a walkover never). `drops_archive.collect()` (pg_cron `drops-archive-collect`, :07 / :37) stores its
   recorded series cut before the verified start (`live_flip_log_current`), insert-only, 90 days (`tools/drops-archive.sql`);
   the endpoint's `/archive.json` computes the figures (`stennisfy-drops/archive.mjs`) and adds each match's set score from
-  api-tennis. Sharp = Bet105 without its margin (the store holds no Pinnacle; founder 2026-11-28 "Bet105 is Pinnacle with a
-  margin"), named so wherever the file says Pinnacle. **A close only at a verified start**: without one the Closed cell is a
+  api-tennis. Sharp = Pinnacle = Bet105 / 0.9956 (the store holds no Pinnacle; owner 2026-12-07), named so wherever the file
+  says Pinnacle. **A close only at a verified start**: without one the Closed cell is a
   dash and the drop reads to the last recorded price. A rise is not a move (only drops are listed). Yield = 1u at the price
   right after the biggest sharp move, shown from 5 moves. Opened from the header link; back and Escape return.
   **Test:** `tools/test-drops-archive.mjs` (the reader; Bet105 no-margin = the page's rule point for point), `tools/test-drops-archive-sql.py`

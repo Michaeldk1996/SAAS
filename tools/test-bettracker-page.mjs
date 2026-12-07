@@ -183,7 +183,7 @@ async function browser() {
     await type('[data-f="tour"]', 'Vienna'); await type('[data-f="stake"]', '1');
     check('Single: odds 2.10, Post live', (await T('#btOdds')) === '2.10' && await E(`document.querySelector('#btPost').classList.contains('is-ok')`));
     check('ready hint verbatim (v26)', (await T('#btHint')) === 'Ready — the ticket on the right is what gets posted.');
-    check('Ticket: the selection, its context and Wins / Loses', (await T('.bt-tk-name')) === 'A. de Minaur to win' && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v')].map(e=>e.textContent)`)) === JSON.stringify(['Single · pre-match', 'Match winner', 'bet105', '2.10', '1.00% of bankroll'])
+    check('Ticket: the selection, its context and Wins / Loses', (await T('.bt-tk-name')) === 'A. de Minaur to win' && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v')].map(e=>e.textContent)`)) === JSON.stringify(['Single · pre-match', 'Match winner', 'Pinnacle', '2.10', '1.00% of bankroll'])
       && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-fig')].map(e=>e.textContent)`)) === '["+1.10%","−1.00%"]', JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v,.bt-tk-fig')].map(e=>e.textContent)`)));
     await click('#btPost');
     check('posting closes the panel and lands a pending row', await E(`!document.querySelector('.bt-log') && document.querySelectorAll('.bt-tr.is-pending').length === 1`));
@@ -209,7 +209,7 @@ async function browser() {
     check('pending rows: WON / LOST / VOID, no Close and no dash in its place', await E(`[...document.querySelectorAll('.bt-tr.is-pending')].every(r => r.querySelectorAll('.bt-settle').length === 3 && !r.querySelector('.bt-close') && r.querySelector('.bt-price').textContent.indexOf('—') < 0)`));
     check('the ledger has five columns: Bet, Odds → Close, Stake, Result, P/L', JSON.stringify(await E(`[...document.querySelectorAll('.bt-thead > *')].map(e=>e.textContent)`)) === JSON.stringify(['Bet', 'Odds → Close?', 'Stake', 'Result', 'P/L']));
     check('a day line heads each run of rows: the day, its bets, "pending" until one is settled', await E(`(function(){ var d = document.querySelector('.bt-table .bt-day'); return d === document.querySelector('.bt-thead').nextElementSibling && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d+ [A-Z][a-z]{2}/.test(d.querySelector('.bt-day-d').textContent) && /^\\d+ bets?$/.test(d.querySelector('.bt-day-n').textContent) && d.querySelector('.bt-day-pl').textContent === 'pending'; })()`));
-    check('market and bookmaker lead the grey line under the bet', await E(`[...document.querySelectorAll('.bt-tr.is-pending .bt-betmeta')].some(e => e.textContent.indexOf('Match winner · bet105 · Vienna') === 0)`));
+    check('market and bookmaker lead the grey line under the bet', await E(`[...document.querySelectorAll('.bt-tr.is-pending .bt-betmeta')].some(e => e.textContent.indexOf('Match winner · Pinnacle · Vienna') === 0)`));
 
     // ── settle WON · LOST · VOID, lock one ──
     const rowSel = (txt) => `[...document.querySelectorAll('.bt-tr')].find(r => r.querySelector('.bt-bettext') && r.querySelector('.bt-bettext').textContent === ${JSON.stringify(txt)})`;

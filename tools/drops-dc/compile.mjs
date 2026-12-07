@@ -18,7 +18,8 @@ if (!ARCHIVE) {
 const cut = body.indexOf('<sc-if value="{{ drawerOpen }}"');
 let desk = body.slice(0, cut), drw = body.slice(cut);
 function sub(s, from, to, n) { const k = s.split(from).length - 1; if (k !== n) throw new Error(`"${from}" found ${k}x, expected ${n}`); return s.split(from).join(to); }
-desk = sub(desk, '>Sharp · Pinnacle</span>', '>{{ r.shLbl }}</span>', 2);   // the sharp source: Pinnacle, else Bet105 (no margin)
+desk = sub(desk, '>Sharp · Pinnacle</span>', '>{{ r.shLbl }}</span>', 2);   // the sharp source (Pinnacle)
+desk = sub(desk, 'Sharp is Pinnacle, which tends to move first; where Pinnacle has no line, it is Bet105 with its margin removed.', "Sharp is Pinnacle, which tends to move first.", 2);   // owner 2026-12-07: Bet105 is shown as Pinnacle
 desk = sub(desk, '<a data-doarchive href="Dropping Odds Archive.dc.html"', '<sc-if value="{{ hasArchive }}"><a data-doarchive href="{{ archiveHref }}" onClick="{{ openArchive }}"', 1);
 desk = sub(desk, 'Biggest moves of the past days ›</a>', 'Biggest moves of the past days ›</a></sc-if>', 1);
 desk = sub(desk, 'vs {{ r.oName }} · {{ r.ev }}', 'vs {{ r.oName }}{{ r.evSep }}', 2);   // no event (no board card): the segment is left out (drops.md)

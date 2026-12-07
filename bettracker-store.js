@@ -90,7 +90,8 @@
       });
       if (changed) write(doc);
       return copy(doc.bets.filter(function (b) { return bankId == null || b.bank === bankId; })
-        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; }));
+        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; }))
+        .map(function (b) { if (/^bet105$/i.test(b.book || '')) b.book = 'Pinnacle'; return b; });   // owner 2026-12-07: bet105 reads as Pinnacle (label only; the stored record keeps it)
     }
     function valid(b) {
       return b && typeof b.id === 'number' && isFinite(b.id) && typeof b.bank === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(String(b.date))

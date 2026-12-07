@@ -8,6 +8,13 @@ Hard invariants that apply everywhere are in the root `CLAUDE.md`.
 ## Sources
 
 **Kibl — Bet105 (`feed_source_id` 171). PRIMARY.**
+> **Shown as "Pinnacle" (owner 2026-12-07: "just call it Pinnacle").** Members never read "Bet105" on Today's Matches (card price, book
+> line, pop-up, Market Signal row), the Odds tab chart row, the Model page row or Dropping Odds. Every Bet105 price a
+> member reads there is Bet105 / 0.9956 (`PIN_LIVE_K`; Bet105 = Pinnacle × 0.9956, 3,489 moments 6–31 Oct), applied where
+> the page reads the card state, the Live page's in-play price (`livePriceOf`), the Tournaments draw's finished card (`_ocsOf`), the Kibl stream (`_streamNowOver`), the chart shard (`pinLiveChart`) and the
+> price history (price-history-box.js) — display only, stored rows keep Bet105's own price. The real Pinnacle feed (Oddspapi) wins wherever it has a
+> price; Bet105 is one Pinnacle row, never a second. The Market Signal close tick is the stored Pinnacle close only. Picks, Bet tracker and Sharp Drops: label only (owner 2026-12-07) — they say
+> Pinnacle but keep Bet105's own price, book value and P/L (bets are really placed there); Bet tracker shows a stored `bet105` as Pinnacle.
 Free, no quota. Sharp book, affiliate partner. Match winner only so far.
 **No history endpoint** — uncaptured prices are lost permanently, so the archive must run daily.
 Every timestamp is **Kibl insert time, never book-post time** — label it that way everywhere.

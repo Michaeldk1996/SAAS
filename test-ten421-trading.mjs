@@ -263,7 +263,7 @@ test('Data 5: price + book = the player\'s Today\'s Matches card (its Now pair, 
     } else { dashed++; assert.equal(r.price, '—'); }
   }));
   assert.ok(priced >= 10, 'fixture guard: priced rows exist');
-  assert.ok(rows.some(r => r.book === 'Bet105'), 'the cards\' book today is Bet105 (MC_BOOK_NAMES casing)');
+  assert.ok(rows.some(r => r.book === 'Pinnacle'), 'the cards\' book today is Bet105, shown as Pinnacle (owner 2026-12-07)');
 });
 
 test('R3: the price = the card face — a started match whose book went quiet shows — like its card; live rows take today\'s card only', async () => {

@@ -177,7 +177,7 @@ function suite(C) {
   eq('upcoming today = 5', up.length, 5); eq('completed 26 Oct = 4', done.length, 4);
   const bx = C.betsBox(up, 'upcoming', today, today);
   eq('bets box title', bx.title, 'Today · 5 bets');
-  eq('bets box meta', bx.meta, '5% staked · 2 outright · posted time · line @ bet105 price · stake');
+  eq('bets box meta', bx.meta, '5% staked · 2 outright · posted time · line @ Pinnacle price · stake');
   eq('bets box meta = design u(5,1)', bx.meta.split(' ')[0], O.u(5, 1).replace('+', ''));
   const bxc = C.betsBox(done, 'completed', '2026-10-26', today);
   eq('settled box title', bxc.title, 'Mon 26 · settled · 4 bets');

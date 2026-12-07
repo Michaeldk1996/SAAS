@@ -12,8 +12,8 @@ const MUTANTS = [
   ['js', 'a stale book still quoting', "          if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;", ""],
   ['js', 'prices after the live start kept', "      .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01 && !(cut != null && p.t >= cut); })", "      .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01; })"],
   ['js', 'started matches listed', "    if (s.liveAt || s.cutAt || s.status === 'in_play' || s.status === 'finished') return false;", ""],
-  ['js', 'Bet105 no-margin = the quoted price', "      var v = 1 + s / o, last = out[out.length - 1];", "      var v = s, last = out[out.length - 1];"],
-  ['js', 'Bet105 no-margin over Pinnacle', "  function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : bk[B105_NM] ? B105_NM : null; }", "  function sharpKey(bk) { return bk[B105_NM] ? B105_NM : bk.Pinnacle ? 'Pinnacle' : null; }"],
+  ['js', 'Bet105 shown at its own price, not / 0.9956', "  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';", "  var PIN_LIVE = 1, PIN_LIVE_FEED = 'Bet105';"],
+  ['js', 'the Bet105 feed not read as Pinnacle', "          var name = feedName === PIN_LIVE_FEED ? 'Pinnacle' : feedName;", "          var name = feedName;"],
   // the soft sort (founder 2026-11-27) and its filter
   ['js', 'the pre-fix soft sort: no soft line ranks above a soft rise', "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity;", "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -1;"],
   ['js', 'Biggest soft drop ranks the sharp reading', "if (btype === 'soft') return vOf(c.soft.r);", "if (btype === 'soft') return vOf(c.sharp);"],
@@ -23,15 +23,13 @@ const MUTANTS = [
   // Meaningful only (isMean, Bet105 counts: founder 2026-11-28)
   ['js', 'Meaningful only does not filter', "    if (S.mean && !isMean(c)) return false;", ""],
   ['js', 'isMean without the soft-follow condition', "(sh.pts >= 2 && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes)", "(sh.pts >= 2)"],
-  ['js', 'Bet105 no-margin moves never meaningful', "    var sh = c.sharp;\n    return sh.kind === 'drop'", "    var sh = c.sharp;\n    return sh.src === 'Pinnacle' && sh.kind === 'drop'"],
+  ['js', 'the Bet105 Pinnacle line dropped when a row meets its card', "      if (s.pin105) s.bk.Pinnacle = s.pin105; else delete s.bk.Pinnacle;", "      delete s.bk.Pinnacle;"],
   // design copy and bindings
   ['js', 'the subtitle back to "since they opened"', "Prices that have shortened since we first recorded them.", "Prices that have shortened since they opened."],
-  ['js', 'the sharp label always Pinnacle', "var shName = c.sharp.src === 'Bet105' ? 'Sharp · Bet105 (no margin)' : 'Sharp · Pinnacle';", "var shName = 'Sharp · Pinnacle';"],
   ['js', 'the archive link not drawn', "v.deskPad = '30px 40px 70px 24px'; v.hasArchive = true;", "v.deskPad = '30px 40px 70px 24px'; v.hasArchive = false;"],
   ['js', 'the archive calls a snapshot a close', "closePx: m.c != null ? f2(m.c) : '—', onOpen:", "closePx: f2(m.c != null ? m.c : m.n), onOpen:"],
   ['js', 'the archive lists rises', "      return m && m.drop > 0 && isFinite(t)", "      return m && isFinite(t)"],
   ['js', 'the archive yield under 5 moves', "val: priced.length >= 5 ?", "val: priced.length >= 1 ?"],
-  ['js', 'the archive names Pinnacle for Bet105', "  var ARCH_SHARP = 'Bet105 (no margin)';", "  var ARCH_SHARP = 'Pinnacle';"],
   ['js', 'Match analysis offered without a board card', "maD: !mobile && card ? 'flex' : 'none',", "maD: !mobile ? 'flex' : 'none',"],
   ['js', 'feed strings unescaped', "  function E(x) { return x == null ? '' : x.__raw != null ? x.__raw : esc(x); }", "  function E(x) { return x == null ? '' : x.__raw != null ? x.__raw : String(x); }"],
   ['js', 'the card edge off the design at rest', 'title="Show the price history" style="display:flex; flex-direction:column; border-radius:16px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);', 'title="Show the price history" style="display:flex; flex-direction:column; border-radius:16px; background:var(--do2-inner); border:1px solid var(--do2-hair);'],

@@ -299,7 +299,7 @@
     }
     var or = picks.filter(isOutright).length;
     return { show: n > 1, title: label + ' ' + MID + ' ' + n + (n === 1 ? ' bet' : ' bets'),
-      meta: staked + ' ' + MID + ' ' + or + ' outright ' + MID + ' posted time ' + MID + ' line @ bet105 price ' + MID + ' stake' };
+      meta: staked + ' ' + MID + ' ' + or + ' outright ' + MID + ' posted time ' + MID + ' line @ Pinnacle price ' + MID + ' stake' };
   }
   // where a pick is played: "Vienna Open R32 · 20:30"; outrights: the event
   function whereText(p) {

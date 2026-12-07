@@ -303,7 +303,7 @@ test('hover boxes close when the pointer moves anywhere else (the body re-render
 
 // founder 2026-11-26: the in-play price = Bet105 (kibl_live_ml), pushed, shown whatever the feed's delay; a closed market
 // reads "Suspended" as on Bet105; only a stream worker that stopped writing leaves the price out
-test('in-play price: Bet105, each player placed by Kibl\'s name order; Suspended as Bet105 shows it; no guess between fixtures', async () => {
+test('in-play price: Pinnacle (Bet105 / 0.9956), each player placed by Kibl\'s name order; Suspended as the book shows it; no guess between fixtures', async () => {
   const T = Date.now(), iso = ms => new Date(ms).toISOString();
   const state = (o = {}) => ({ now: iso(T), pos: { ins: iso(T - 1000 - (o.lag || 0) - (o.dead || 0)), rcv: iso(T - 900 - (o.dead || 0)) },
     fx: [{ id: 5, name: '777 Lorenzo Musetti vs Yibing Zhou', league: 19, start: '2026-10-09T08:00:00Z',
@@ -313,14 +313,14 @@ test('in-play price: Bet105, each player placed by Kibl\'s name order; Suspended
   const run = (src, o) => { const c = boot(src); c.LivePage._lp.apply(state(o)); c.LivePage._lp.LP.readAt = T; return c; };
   await both('players swapped', s => s.replace('hits.push({ f, a: hi, b: lo })', 'hits.push({ f, a: lo, b: hi })'), src => {
     const c = run(src), m = c.LivePage._vm(board()[0], 0);        // Y. Zhou v L. Musetti: Kibl lists Musetti first
-    assert.equal(JSON.stringify(m.lp.v), '[2.9,1.4]', 'a side unchanged for 20 min is still Bet105\'s price');
+    assert.equal(JSON.stringify(m.lp.v.map(x => +x.toFixed(4))), '[2.9128,1.4062]', 'a side unchanged for 20 min is still the price: Pinnacle = Bet105 / 0.9956 (owner 2026-12-07)');
     const h = c.LivePage._html.card({ m, sig: c.LivePage._sig(m) });
-    assert.match(h, />2\.90</); assert.match(h, />1\.40</); assert.match(h, /Bet105 in-play/);
-    const mh = c.LivePage._html.modalHead(m); assert.match(mh, />2\.90</); assert.match(mh, />1\.40</);
+    assert.match(h, />2\.91</); assert.match(h, />1\.41</); assert.match(h, /Pinnacle in-play/); assert.doesNotMatch(h, /Bet105/);
+    const mh = c.LivePage._html.modalHead(m); assert.match(mh, />2\.91</); assert.match(mh, />1\.41</);
   });
   await both('delay gate back', s => s.replace('return lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;', 'return rcv - ins <= 5000 && lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;'), src => {
     const m = run(src, { lag: 60000 }).LivePage._vm(board()[0], 0);
-    assert.equal(JSON.stringify(m.lp.v), '[2.9,1.4]', 'a worker a minute behind Kibl still shows Bet105\'s price');
+    assert.equal(JSON.stringify(m.lp.v.map(x => +x.toFixed(4))), '[2.9128,1.4062]', 'a worker a minute behind Kibl still shows the price');
   });
   await both('stopped worker ignored', s => s.replace('return lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;', 'return true;'), src => {
     const m = run(src, { dead: 180000 }).LivePage._vm(board()[0], 0);

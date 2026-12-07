@@ -274,7 +274,7 @@ test('hidden tab: the channel is left and the socket closed, "● live" goes, an
   const sp = S(CARD, OCS(null, null, null));
   assert.equal(sp.live, false, 'paused: never live');
   assert.equal(ctx.KNS.mcNowSrcHtml(sp).includes('● live'), false);
-  assert.equal(sp.p1, 4.8, 'the last real price stays, with its real time');
+  assert.equal(sp.p1, 4.8 / 0.9956, 'the last real price stays (as Pinnacle, Bet105 / 0.9956), with its real time');
   assert.deepEqual(ctx.__paints, [false], 'painted AT the pause, not live — no stale "● live" to come back to');
   const reads = fetches.length;
   ctx.document.hidden = false; listeners.visibilitychange();
@@ -292,13 +292,13 @@ test('stream wins only when NEWER than the poller, and only for the card\'s own 
   joinOk(sockets[0]);
   const S = ctx.KNS._streamNowOver;
   const newer = S(CARD, OCS(5.0, 1.15, '2026-09-24T04:00:00Z'));
-  assert.equal(newer.p1, 4.8); assert.equal(newer.p2, 1.18);        // placed by SURNAME, not order
+  assert.equal(newer.p1, 4.8 / 0.9956); assert.equal(newer.p2, 1.18 / 0.9956);   // Pinnacle = Bet105 / 0.9956        // placed by SURNAME, not order
   assert.equal(newer.src, 'stream'); assert.equal(newer.live, true);
   assert.equal(S(CARD, OCS(5.0, 1.15, '2026-09-24T04:25:00Z')), null, 'older stream price never shown');
   assert.equal(S(CARD, OCS(5.0, 1.15, '2026-09-24T04:20:00Z')), null, 'equal time keeps the poller');
   assert.equal(S(CARD, OCS(5.0, 1.15, '2026-09-24T04:00:00Z', 'bet365')), null,
                'a bet365-selected card never takes a Bet105 Now (whole-card rule)');
-  assert.equal(S(CARD, OCS(null, null, null)).p1, 4.8, 'no poller Now: the stream fills it');
+  assert.equal(S(CARD, OCS(null, null, null)).p1, 4.8 / 0.9956, 'no poller Now: the stream fills it (Pinnacle)');
 });
 
 test('a suspended stream pair never renders; the poller keeps the card', async () => {
@@ -346,7 +346,7 @@ test('a dead stream is never labelled live, and the real time is shown', async (
     assert.equal(sp.live, want);
     const line = ctx.KNS.mcNowSrcHtml(sp);
     assert.equal(line.includes('● live'), want);
-    assert.match(line, /Bet105 · updated 04:20 · 10m ago/);
+    assert.match(line, /Pinnacle · updated 04:20 · 10m ago/);
   }
 });
 
@@ -386,7 +386,7 @@ test('a card this page is not subscribed to is never live', async () => {
   joinOk(sockets[0]);
   assert.equal(ctx.KNS._streamNowOver(CARD, OCS(null, null, null)).live, true);
   const sp = ctx.KNS._streamNowOver(other, OCS(null, null, null));
-  assert.equal(sp.p1, 1.5, 'its last real price still shows, with its time');
+  assert.equal(sp.p1, 1.5 / 0.9956, 'its last real price still shows (as Pinnacle), with its time');
   assert.equal(sp.live, false, 'but not "● live": nothing is pushing it to this page');
 });
 
@@ -398,13 +398,13 @@ test('Realtime push: one card row moves both sides; an older side never moves No
     { event: 'postgres_changes', topic, payload: { data: { record: rec } } }) });
   push(CR(1.12, '2026-09-24T04:25:00Z', 5.5, '2026-09-24T04:25:00Z'));
   let sp = ctx.KNS._streamNowOver(CARD, OCS(null, null, null));
-  assert.equal(sp.p2, 1.12); assert.equal(sp.p1, 5.5);
+  assert.equal(sp.p2, 1.12 / 0.9956); assert.equal(sp.p1, 5.5 / 0.9956);   // Pinnacle
   push(CR(1.30, '2026-09-24T04:10:00Z', 6.0, '2026-09-24T04:27:00Z'));
   sp = ctx.KNS._streamNowOver(CARD, OCS(null, null, null));
-  assert.equal(sp.p2, 1.12, 'the older Borges side is refused');
-  assert.equal(sp.p1, 6.0, 'the newer Ugo Carabelli side in the same row applies');
+  assert.equal(sp.p2, 1.12 / 0.9956, 'the older Borges side is refused');
+  assert.equal(sp.p1, 6.0 / 0.9956, 'the newer Ugo Carabelli side in the same row applies');
   push(CR(1.01, '2026-09-24T04:29:00Z', 9.0, '2026-09-24T04:29:00Z'), 'realtime:kibl-now-old');
-  assert.equal(ctx.KNS._streamNowOver(CARD, OCS(null, null, null)).p1, 6.0, 'a left channel\'s push is ignored');
+  assert.equal(ctx.KNS._streamNowOver(CARD, OCS(null, null, null)).p1, 6.0 / 0.9956, 'a left channel\'s push is ignored');
   assert.equal(ctx.window.KiblNow.samples.length, 2, 'only applied pushes are delay samples');
 });
 

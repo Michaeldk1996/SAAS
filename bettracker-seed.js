@@ -21,11 +21,11 @@
         const m=d.getMonth()+1; const t=R()<.14?pick(CH):pick(T[m]||T[10]);
         let a=pick(P),b=pick(P); while(b===a) b=pick(P);
         const mr=R(); const market=mr<.56?'Match winner':mr<.78?'Games handicap':'Total games';
-        const br=R(); const book=br<.55?'bet105':br<.85?'Pinnacle':'bet365';
+        const br=R(); const book=br<.85?'Pinnacle':'bet365';
         const p = market==='Match winner'? .30+R()*.50 : .44+R()*.12;
         const fair=1/p; const odds=+(fair*(1+N(.035)+.065)).toFixed(2);
         const tilt = i>=2 && lossRun>=2;
-        let e=0; if(t[2]==='Clay') e-=.06; if(odds>=2.6) e-=.08; if(market==='Total games') e+=.06; if(t[1]==='Chall') e-=.06; if(t[1]==='Slam') e+=.03; if(book==='bet105') e+=.02; if(book==='bet365') e-=.03; if(tilt) e-=.08;
+        let e=0; if(t[2]==='Clay') e-=.06; if(odds>=2.6) e-=.08; if(market==='Total games') e+=.06; if(t[1]==='Chall') e-=.06; if(t[1]==='Slam') e+=.03; if(book==='bet365') e-=.03; if(tilt) e-=.08;
         const pT=Math.min(.95,Math.max(.05,p*(1+e)));
         const close=+((1/pT)*(1+N(.03))).toFixed(2); const fairM=+((1/pT)*(1+N(.04))).toFixed(2);
         let stake = odds<1.8?1.5:1; if(tilt) stake*=2;
@@ -38,7 +38,7 @@
       }
     }
     const today=new Date(2026,9,27);
-    out.push({id:id++, date:today, tour:'Vienna', level:'500', surface:'Indoor hard', market:'Match winner', book:'bet105', odds:2.10, close:null, stake:1, res:null, tilt:false, text:'A. de Minaur to win', line:null, pending:true, bank:'main', timing:'pre'});
+    out.push({id:id++, date:today, tour:'Vienna', level:'500', surface:'Indoor hard', market:'Match winner', book:'Pinnacle', odds:2.10, close:null, stake:1, res:null, tilt:false, text:'A. de Minaur to win', line:null, pending:true, bank:'main', timing:'pre'});
     out.push({id:id++, date:today, tour:'Basel', level:'500', surface:'Indoor hard', market:'Total games', book:'Pinnacle', odds:1.87, close:null, stake:1.5, res:null, tilt:false, text:'Over 22.5 games · B. Shelton v H. Rune', line:'Over 22.5', pending:true, bank:'main', timing:'live'});
     return out;
   }

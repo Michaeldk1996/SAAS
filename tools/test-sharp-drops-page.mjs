@@ -97,8 +97,8 @@ async function browser() {
       JSON.stringify(def) === JSON.stringify({ lv: ['ATP', 'ATP Q', 'CH', 'CH Q'], drop: ['2–3%'], price: ['Under 1.80'], win: ['3 h'], books: ['Bet105', 'Kalshi'] }), JSON.stringify(def));
     check('books without a feed are disabled ("soon")', await q(`return qa('[data-book]:disabled').length === 5 && q('[data-book="Polymarket"]').textContent.includes('soon')`));
     check('the record shows only alerts that pass the settings (Halys, Chall — not the 4.5% drop, the 2.34 dog, the ITF)', await q(`return rows()`) === 2, await q(`return rows()`));
-    check('header stats from the filtered rows: 2 alerts, 1 · 1, ROI −17.0%', await q(`return stat('Alerts') === '2' && stat('Won · Lost') === '1 · 1' && stat('ROI at Bet105') === '−17.0%'`),
-      await q(`return [stat('Alerts'), stat('Won · Lost'), stat('ROI at Bet105')].join(' | ')`));
+    check('header stats from the filtered rows: 2 alerts, 1 · 1, ROI −17.0%', await q(`return stat('Alerts') === '2' && stat('Won · Lost') === '1 · 1' && stat('ROI at Pinnacle') === '−17.0%'`),
+      await q(`return [stat('Alerts'), stat('Won · Lost'), stat('ROI at Pinnacle')].join(' | ')`));
     check('a missing price is a dash, never 0 (Chall has no Kalshi price)', await q(`return qa('.sd-table tbody tr')[1].children[7].textContent === '—'`));
     check('Save is off until something changes', await q(`return q('[data-act="save"]').disabled`));
     await q(`click('[data-seg="price"] button', 'Any price')`);

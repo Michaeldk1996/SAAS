@@ -23,7 +23,7 @@
   // owner 2026-12-05: three bet types as tabs. Outright stays D.market === 'Outright' inside; a match typed by hand is D.manual.
   var OR_DEF = 'To win the tournament', YMD = /^\d{4}-\d{2}-\d{2}$/;
   var MKT_CODE = { 'Match winner': 'ml', 'Games handicap': 'gh', 'Total games': 'tg' };
-  var BOOKS = ['bet105', 'Pinnacle', 'bet365', 'Other'];
+  var BOOKS = ['bet105', 'bet365', 'Other'];   // owner 2026-12-07: the bet105 chip reads "Pinnacle" (label only; posts keep book = bet105 and its price)
   var D = null;   // the open drawer's state, or null
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -115,7 +115,7 @@
   function manual() { var q = feedQuote(); return D.mode === 'new' && !(q && !q.loading); }
   function stakeVal() { var t = parseFloat(String(D.stake || '').replace(',', '.')); return isFinite(t) ? t : null; }
   function stakeOk() { var s = stakeVal(); return s != null && s >= 0.1 && s <= 10; }
-  function bookName() { return D.book === 'Other' ? (String(D.bookCustom || '').trim() || 'Other') : D.book; }
+  function bookName() { return D.book === 'Other' ? (String(D.bookCustom || '').trim() || 'Other') : D.book === 'bet105' ? 'Pinnacle' : D.book; }
   function selName() {
     if (D.market === 'Outright') return String(D.orSel || '').trim();
     var m = M(); return m ? (D.manual || D.sel === 'a' ? m.p1 : m.p2) : '';
@@ -309,7 +309,7 @@
             + '<span class="pkd-hit-s">' + esc(eventName(m) + (roundOf(m) ? ' ' + roundOf(m) : '') + ' ' + MID + ' ' + hhmmMs(t)) + '</span></span>'
             + '<span class="pkd-hit-p">' + C.f2(priceOf(m, 'a')) + '</span><span class="pkd-hit-p">' + C.f2(priceOf(m, 'b')) + '</span></div>';
         }).join('')
-        + (hits.length ? '<span class="pkd-sfoot">Today’s slate ' + MID + ' bet105 per side ' + MID + ' matches leave the list at scheduled start</span>'
+        + (hits.length ? '<span class="pkd-sfoot">Today’s slate ' + MID + ' Pinnacle per side ' + MID + ' matches leave the list at scheduled start</span>'
           : '<div class="pkd-hit-none">No match left on today’s list' + (q ? ' for “' + esc(D.q) + '”' : '') + '. Use “Other match” or “Outright” above.</div>') + '</div>';
     }
     return out + '</div>';
@@ -326,7 +326,7 @@
       var on = sel === s, other = px[1 - i], fav = px[i] != null && other != null && px[i] < other;
       return '<div class="pkd-selrow' + (on ? ' on' : '') + '"' + (newMode ? ' data-pkd="sel" data-k="' + s + '"' : '') + '><span class="pkd-selbar"></span><span class="pkd-av">' + esc(initials(names[i])) + '</span>'
         + '<span class="pkd-seln"><span class="pkd-seln-t">' + esc(names[i] || '—') + '</span>' + (fav ? '<span class="pkd-fav">FAV</span>' : '') + '</span>'
-        + '<span class="pkd-selpx"><span class="pkd-selp">' + C.f2(px[i]) + '</span><span class="pkd-bk">bet105</span></span></div>';
+        + '<span class="pkd-selpx"><span class="pkd-selp">' + C.f2(px[i]) + '</span><span class="pkd-bk">' + (typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '') + 'Pinnacle</span></span></div>';
     }).join('');
     return '<div class="pkd-sec pkd-sec6' + (newMode ? '' : ' pkd-off') + (newMode && !D.searchOpen ? ' pkd-sec--tight' : '') + '">'
       + caps('Selection ' + MID + ' click a player', newMode ? '<button type="button" class="pkd-link" data-pkd="changematch">Change match</button>' : '') + '<div class="pkd-sels">' + rows + '</div></div>';
@@ -360,9 +360,9 @@
           return chipBtn(t, !D.lineCustom && D.line === x.line, 'line', '|' + x.line, true); }).join('');
       }
       out += '<div class="pkd-lines">' + lineChips + '<input class="pkd-txt pkd-line" id="pkdLineCustom" value="' + esc(D.lineCustom) + '" placeholder="' + (D.market === 'Games handicap' ? 'Other line, e.g. +4.5' : 'Other line, e.g. Over 23.5') + '"></div>'
-        + '<span class="pkd-note">' + (lineChips ? 'Chips = lines Kibl quotes on bet105 right now (' + C.hhmm(new Date().toISOString()) + '). Type any other line in the box — +3, +4, Over 23.5 … — and the price is typed too.' : 'No feed for this market — type the line and the price.') + '</span>';
+        + '<span class="pkd-note">' + (lineChips ? 'Chips = lines quoted on Pinnacle right now (' + C.hhmm(new Date().toISOString()) + '). Type any other line in the box — +3, +4, Over 23.5 … — and the price is typed too.' : 'No feed for this market — type the line and the price.') + '</span>';
     }
-    out += '<div class="pkd-bookblk' + (isOr ? ' is-first' : '') + '">' + caps('Bookmaker') + '<div class="pkd-chips">' + BOOKS.map(function (b) { return chipBtn(b, book === b, 'book', b); }).join('')
+    out += '<div class="pkd-bookblk' + (isOr ? ' is-first' : '') + '">' + caps('Bookmaker') + '<div class="pkd-chips">' + BOOKS.map(function (b) { return chipBtn(b === 'bet105' ? 'Pinnacle' : b, book === b, 'book', b); }).join('')
       + (newMode && D.book === 'Other' ? '<input class="pkd-txt' + (D.bookCustom ? ' is-filled' : '') + '" id="pkdBook" value="' + esc(D.bookCustom) + '" placeholder="Book name">' : '') + '</div></div></div>';
     return out;
   }
@@ -371,17 +371,17 @@
     if (D.mode !== 'new') {
       var p = D.pick;
       return '<div class="pkd-sec">' + caps('Posted price ' + MID + ' locked') + '<div class="pkd-pbox"><span class="pkd-px">' + C.f2(p.posted_price) + '</span>'
-        + '<span class="pkd-psrc"><span class="pkd-psrc-a">' + esc((p.book || 'bet105') + ' ' + MID + ' ' + C.surname(((p.selection === 'b' ? p.player_b : p.player_a) || {}).name || '') + ' ' + MID + ' ' + C.marketLabel(p) + (p.line ? ' ' + p.line : '')) + '</span>'
+        + '<span class="pkd-psrc"><span class="pkd-psrc-a">' + esc((/^bet105$/i.test(p.book || 'bet105') ? 'Pinnacle' : p.book) + ' ' + MID + ' ' + C.surname(((p.selection === 'b' ? p.player_b : p.player_a) || {}).name || '') + ' ' + MID + ' ' + C.marketLabel(p) + (p.line ? ' ' + p.line : '')) + '</span>'
         + '<span class="pkd-psrc-b">posted ' + esc(hhmmss(p.posted_at)) + '</span></span><span class="pkd-lock" title="Price is locked at posting">' + LOCK + '</span></div>'
         + '<span class="pkd-note">Price can never change after posting.</span></div>';
     }
     var q = feedQuote();
     if (q && !q.loading) {
-      var src = 'bet105 ' + MID + ' ' + C.surname(selName()) + ' ' + MID + ' ' + D.market + (lineText() ? ' ' + lineText() : '');
-      return '<div class="pkd-sec">' + caps('Price ' + MID + ' live bet105, read-only') + '<div class="pkd-pbox"><span class="pkd-px">' + C.f2(q.price) + '</span>'
+      var src = 'Pinnacle ' + MID + ' ' + C.surname(selName()) + ' ' + MID + ' ' + D.market + (lineText() ? ' ' + lineText() : '');
+      return '<div class="pkd-sec">' + caps('Price ' + MID + ' live Pinnacle, read-only') + '<div class="pkd-pbox"><span class="pkd-px">' + C.f2(q.price) + '</span>'
         + '<span class="pkd-psrc"><span class="pkd-psrc-a">' + esc(src) + '</span><span class="pkd-psrc-b">' + esc(q.insertedOn ? hhmmss(q.insertedOn) : '—') + '</span></span>'
         + '<button type="button" class="pkd-refresh" data-pkd="refresh" title="Refresh price"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M16 10a6 6 0 11-1.8-4.3M16 3.5v3h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>'
-        + '<span class="pkd-note">Live bet105 price — read-only; refresh if it has moved. Pick another book or type a line Kibl doesn’t quote to enter a price by hand.</span></div>';
+        + '<span class="pkd-note">Live Pinnacle price — read-only; refresh if it has moved. Pick another book or type a line Pinnacle doesn’t quote to enter a price by hand.</span></div>';
     }
     var typed = parseFloat(String(D.priceTyped || '').replace(',', '.')), bad = D.priceTyped !== '' && !(typed > 1);
     var mline = D.market === 'Outright' && !D.marketCustom
@@ -390,7 +390,7 @@
     return '<div class="pkd-sec">' + caps('Price ' + MID + ' typed') + '<div class="pkd-pbox pkd-pbox--typed' + (bad ? ' is-bad' : '') + '">'
       + '<input class="pkd-pin" id="pkdPrice" inputmode="decimal" autocomplete="off" placeholder="2.10" value="' + esc(D.priceTyped) + '">'
       + '<span class="pkd-psrc"><span class="pkd-psrc-a">' + esc(mline) + '</span><span class="pkd-psrc-b">typed by you ' + MID + ' decimal odds</span></span><span class="pkd-manual">MANUAL</span></div>'
-      + '<span class="pkd-note">' + (q && q.loading ? 'Reading the bet105 price… ' : '') + 'Typed price — not from a feed. Stored with source = manual and shown on the card as ' + esc(bookName()) + '; CLV still runs against the Pinnacle close.</span></div>';
+      + '<span class="pkd-note">' + (q && q.loading ? 'Reading the Pinnacle price… ' : '') + 'Typed price — not from a feed. Stored with source = manual and shown on the card as ' + esc(bookName()) + '; CLV still runs against the Pinnacle close.</span></div>';
   }
   function stakeSection() {
     var s = stakeVal(), p = D.mode === 'new' ? priceNow() : D.pick.posted_price, hint, bad = false;

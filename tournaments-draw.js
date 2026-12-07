@@ -1154,7 +1154,7 @@ function playedFacts(ev, c, meKey, oKey) {
   const id = analysisId(ev, c.match), row = id && typeof matchById === 'function' ? matchById(id) : null;
   const b = b105Facts(ev, c, row), mine = b.rows[String(meKey)] || [], theirs = b.rows[String(oKey)] || [];
   if (b.state === 'ok' && mine.length && theirs.length)
-    return Object.assign(rest(), { cp: mine[mine.length - 1].price, co: theirs[theirs.length - 1].price, op: mine[0].price, src: 'bet105', verified: b.verified });
+    return Object.assign(rest(), { cp: mine[mine.length - 1].price / 0.9956, co: theirs[theirs.length - 1].price / 0.9956, op: mine[0].price / 0.9956, src: 'bet105', verified: b.verified });   // owner 2026-12-07: shown as Pinnacle = Bet105 / 0.9956
   if (b.state === 'loading') return Object.assign(rest(), { cp: null, co: null, op: null, src: 'loading' });
   const me1 = row ? String(row.p1Key) === String(meKey) : true, W = me1 ? ['p1', 'p2'] : ['p2', 'p1'];
   const px = (fn, w) => { try { const v = row && typeof fn === 'function' ? fn(row, w) : null; return typeof v === 'number' && v >= 1.01 ? v : null; } catch (e) { return null; } };
@@ -1184,12 +1184,12 @@ function playedCard(ev, c, P, o, f, nm) {
   const flag = dog == null ? '' : won === dog ? (won ? 'Upset' : 'Upset loss') : 'As priced', flagC = flag === 'Upset loss' ? C.red : flag === 'Upset' ? C.white : C.muted;
   const why = dog == null ? 'No closing price on record for this match' : `${nm} ${won ? 'won' : 'lost'} as the ${dog ? 'underdog' : 'favourite'} at the close.`;
   const sets = (c.score || '').split(/\s+/).filter(Boolean).map(x => x.split('-').map(Number)), sw = sets.filter(g => g[0] > g[1]).length;
-  let mv = DASH, mvT = pf.src === 'loading' ? 'Loading Bet105 prices' : pf.src === 'pinnacle' ? "No Pinnacle opening price on record for this match (the open on file is another book's)" : 'Needs the opening and the closing price of the same book';
+  let mv = DASH, mvT = pf.src === 'loading' ? 'Loading Pinnacle prices' : pf.src === 'pinnacle' ? "No Pinnacle opening price on record for this match (the open on file is another book's)" : 'Needs the opening and the closing price of the same book';
   if (pf.cp != null && pf.op != null) { const a = r2(pf.op), b = r2(pf.cp), d = b - a;
     mv = Math.abs(d) < 0.005 ? 'No move' : `Opened ${a.toFixed(2)} · ${d > 0 ? 'drifted +' : 'shortened ' + MINUS}${(Math.abs(d) / a * 100).toFixed(1)}%`;
-    mvT = (pf.src === 'bet105' ? "Bet105: his first recorded price to his last pre-match price" : 'Move from his opening price to his closing price') + ', as a share of the opening price, on the prices shown'; }
+    mvT = (pf.src === 'bet105' ? "Pinnacle: his first recorded price to his last pre-match price" : 'Move from his opening price to his closing price') + ', as a share of the opening price, on the prices shown'; }
   const h2h = f.h2h ? `${f.h2h.a}${NDASH}${f.h2h.b}` : DASH;
-  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${pf.cp.toFixed(2)} · Opp ${pf.co.toFixed(2)}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Bet105's last pre-match price (recorded by Kibl), both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Bet105 prices' : 'No closing price on record for this match')],
+  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${pf.cp.toFixed(2)} · Opp ${pf.co.toFixed(2)}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Pinnacle's last pre-match price, both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Pinnacle prices' : 'No closing price on record for this match')],
     ['Price move', mv, mvT],
     ['Dominance ratio', pf.dr != null ? pf.dr.toFixed(2) : DASH, pf.dr != null ? `His return points won % ÷ his opponent's (our box score, n = ${pf.drN} return points)` : 'No box score with point counts for this match'],
     ['Head to head now', h2h, f.h2h ? `${f.h2h.n} meetings, this match included (ATP head-to-head population)` : 'Loading the head to head']];

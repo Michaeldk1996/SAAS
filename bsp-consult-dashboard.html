@@ -867,6 +867,7 @@ window.sfEarlyFetch = function (u, init) {
   [data-page="matches"] .match-card.mx-match .mc-players .mc-row .mc-name{ cursor:default; }
   /* A4: the odds-movement pop-up is not a target */
   [data-page="matches"] .phb{ cursor:default; }
+  .sf-pin{ display:inline-block; width:14px; height:14px; flex:none; margin-right:5px; vertical-align:-2px; border-radius:3px; background:url(assets/books/pinnacle.svg) center / cover no-repeat; }
   /* §1 (PASS 4) — card row vertical padding is 13px, read from the export source. */
   /* §3+§5 (PASS 5) — the row carries NO horizontal padding: the .match-card's own
      16px/18px padding already insets the row, and the export's player row sits flush to
@@ -7714,6 +7715,8 @@ function _ocsOf(m){
           s1[slot] = null; s2[slot] = null;
         }
       }
+      if (String(e.book || '').toLowerCase() === 'bet105')
+        for (const sd of [s1, s2]) for (const slot of ['open', 'now', 'close']) if (sd[slot] != null) sd[slot] = sd[slot] / 0.9956;   // Pinnacle from Bet105 (PIN_LIVE_K)
       out = { book: e.book, source: e.source, label: e.label || null,
               tsKind: e.tsKind || null, startTsSource: e.startTsSource || null,
               startTs: e.startTs || null, closeTsKind: e.closeTsKind || null,
@@ -8027,7 +8030,12 @@ const MX_BOOK_LABELS = {
   betano: 'Betano',
   '888sport': '888sport',
   marathonbet: 'Marathon',
+  bet105: 'Pinnacle',   // owner 2026-12-07: members never read "Bet105"; its price / 0.9956 is shown as Pinnacle
 };
+// Pinnacle from Bet105 = Bet105's price / 0.9956 (Bet105 = Pinnacle x 0.9956, the Model page's factor, 3,489 moments 6-31 Oct). Display
+// prices only, written inline where the card state (_ocsOf), the Kibl stream (_streamNowOver) and the chart shard
+// (pinLiveChart) are read — the tests load those functions one by one — never applied to stored rows.
+const PIN_LIVE_K = 1 / 0.9956;
 function mxBookLabel(book){
   if (!book) return book;
   // Keyed on a normalised form so casing and spacing are the vendor's business,
@@ -8089,7 +8097,7 @@ function mcPriceTitle(pair, px){
 // clock — Kibl's insert time for Kibl, the book's for the rest — never the time
 // we looked. "live" appears only for a stream price while the stream is healthy;
 // with no clock the line says so rather than borrowing one.
-const MC_BOOK_NAMES = { bet105: 'Bet105', sports411: 'Sports411' };
+const MC_BOOK_NAMES = { bet105: 'Pinnacle', sports411: 'Sports411' };
 function mcAgoTxt(t){
   const s = Math.max(0, Math.round((Date.now() - t) / 1000));
   if (s < 60) return 'just now';
@@ -8097,6 +8105,9 @@ function mcAgoTxt(t){
   if (s < 86400) return Math.round(s / 3600) + 'h ago';
   return Math.round(s / 86400) + 'd ago';
 }
+// owner 2026-12-07: Pinnacle's logo (assets/books/pinnacle.svg, from the owner's image) before every "Pinnacle" book name
+function bookLogoHtml(name){ return /^pinnacle$/i.test(String(name || '').trim()) ? '<span class="sf-pin" aria-hidden="true"></span>' : ''; }
+window.bookLogoHtml = bookLogoHtml;
 function mcNowSrcHtml(pair){
   if (!pair || !pair.book) return '';
   const key = String(pair.book).toLowerCase();
@@ -8104,7 +8115,7 @@ function mcNowSrcHtml(pair){
   const t = Date.parse(pair.at || '');
   const when = isFinite(t) ? `updated ${ocsFmtClock(pair.at)} · ${mcAgoTxt(t)}` : 'update time —';
   const live = (pair.src === 'stream' && pair.live) ? '<span class="mc-nowlive">● live</span>' : '';
-  return `<div class="mc-nowsrc">${live}${psEsc(name)} · ${when}</div>`;
+  return `<div class="mc-nowsrc">${live}${(typeof bookLogoHtml === 'function' ? bookLogoHtml(name) : '')}${psEsc(name)} · ${when}</div>`;
 }
 function mcTitleAttr(txt){
   // TEN-270 item 6 (founder 2026-09-24): the price-history box REPLACES the
@@ -8563,6 +8574,7 @@ function _streamNowOver(m, o){
     }
     if (!newer) return null;
   }
+  if (String(sp.book || o.book).toLowerCase() === 'bet105') return Object.assign({}, sp, { p1: Number(sp.p1) / 0.9956, p2: Number(sp.p2) / 0.9956, bookName: 'Pinnacle' });   // Pinnacle from Bet105 (PIN_LIVE_K)
   return sp;
 }
 function _mcNowPair(m){
@@ -9966,7 +9978,7 @@ function mcSigRowHtml(r, W, tick){
   if (r.dash) cls.push('dash');
   if (r.go) cls.push('go');
   const go = r.go ? ` role="button" tabindex="0" data-sig-model="${psEsc(String(r.go))}"` : '';
-  const name = `<span class="mc-sg-src"><span class="mc-sg-nl"><span class="mc-sg-name">${psEsc(r.label)}</span>${r.lock ? SIG_LOCK : ''}${r.best ? '<span class="mc-sg-best" title="Best · gave the winner the highest chance in its group (books / ratings)">BEST</span>' : ''}</span>`
+  const name = `<span class="mc-sg-src"><span class="mc-sg-nl">${typeof bookLogoHtml === 'function' ? bookLogoHtml(r.label) : ''}<span class="mc-sg-name">${psEsc(r.label)}</span>${r.lock ? SIG_LOCK : ''}${r.best ? '<span class="mc-sg-best" title="Best · gave the winner the highest chance in its group (books / ratings)">BEST</span>' : ''}</span>`
     + `</span>`;
   const trade = r.trade && !r.dash ? `<span class="mc-sg-trade">${psEsc(r.trade)}</span>` : '';
   const bl = r.blur ? ' is-blur' : '';
@@ -10010,16 +10022,15 @@ function mcSigBody(m){
     const bl1 = bS ? mcSigLastBefore(bS.p1, cut105) : null, bl2 = bS ? mcSigLastBefore(bS.p2, cut105) : null;
     const b105card = ocsBook === 'bet105' ? mcSigPair(o.p1.close, o.p2.close) : null;
     const b105 = b105card || (bl1 && bl2 ? mcSigPair(bl1.v, bl2.v) : null);
-    const b105Src = b105card ? 'Bet105 (Kibl) · the card close · Kibl insert time'
-      : b105 && Number.isFinite(st105) ? `Bet105 (Kibl) · last price before the start (our live sighting ${mcSigClock(o.startTs)}) · Kibl insert time`
-      : b105 ? `Bet105 (Kibl) · last pre-match price recorded ${mcSigClock(bl1.at > bl2.at ? bl1.at : bl2.at)} · no live sighting of the start, not a confirmed close · Kibl insert time`
-      : !bS ? 'Bet105 · no Bet105 price for this match' : 'Bet105 · no Bet105 price before the start';
+    const b105Src = b105card ? 'Pinnacle · the card close'
+      : b105 && Number.isFinite(st105) ? `Pinnacle · last price before the start (our live sighting ${mcSigClock(o.startTs)})`
+      : b105 ? `Pinnacle · last pre-match price recorded ${mcSigClock(bl1.at > bl2.at ? bl1.at : bl2.at)} · no live sighting of the start, not a confirmed close`
+      : !bS ? 'Pinnacle · no close for this match' : 'Pinnacle · no price before the start';
     const eA = mcSigEloPre(m, 'all'), eS = slot ? mcSigEloPre(m, slot) : { p: null, why: 'no match surface' };
     const j = (mxJClose(m, 'p1') != null && mxJClose(m, 'p2') != null) ? mcSigPair(mxJClose(m, 'p1'), mxJClose(m, 'p2')) : null;
     const pinAge = mxPinCloseAgeMin(m, W === 'a' ? 'p1' : 'p2');
     rows = [
-      bookRow('Pinnacle', pin ? mcSigPair(pin.p1, pin.p2) : null, pin ? `Pinnacle close (${pin.source || 'Oddspapi Pinnacle +30s'}) · last price before the start${pinAge != null ? ` · ${pinAge} min before` : ''}` : 'Pinnacle · no close for this match'),
-      bookRow('Bet105', b105, b105Src),
+      Object.assign(bookRow('Pinnacle', pin ? mcSigPair(pin.p1, pin.p2) : b105, pin ? `Pinnacle close (${pin.source || 'Oddspapi Pinnacle +30s'}) · last price before the start${pinAge != null ? ` · ${pinAge} min before` : ''}` : b105Src), { realPin: !!pin }),   // owner 2026-12-07: Oddspapi's close, else Bet105 / 0.9956 — one Pinnacle row
       bookRow('Bet365', j, j ? 'Bet365 (api-tennis) · stored last odds before start · no timestamp, no lag check' : 'Bet365 · no close for this match'),
       estRow('Elo Overall', eA, mcSigEloPreTitle('all', surfCap, eA)),
       estRow(surfLabel, eS, mcSigEloPreTitle(slot, surfCap, eS)),
@@ -10034,13 +10045,12 @@ function mcSigBody(m){
       : pin ? `Pinnacle +30s (Oddspapi) · first tick ${mcSigClock(pf1 ? pf1.at : (o && o.p1.openTs))}` : 'Pinnacle · no price for this match';
     const bS = ch['Bet105'], bf1 = bS && mcSigFirst(bS.p1), bf2 = bS && mcSigFirst(bS.p2);
     const b105 = (ocsBook === 'bet105' ? mcSigPair(o.p1.open, o.p2.open) : null) || (bf1 && bf2 ? mcSigPair(bf1.v, bf2.v) : null);
-    const b105Src = b105 ? `Bet105 (Kibl) · open ${mcSigClock(ocsBook === 'bet105' ? o.p1.openTs : bf1.at)} · Kibl insert time` : 'Bet105 · no price for this match';
+    const b105Src = b105 ? `Pinnacle · open ${mcSigClock(ocsBook === 'bet105' ? o.p1.openTs : bf1.at)}` : 'Pinnacle · no price for this match';
     const bo = m.bookOpens && m.bookOpens.bet365, b365 = bo ? mcSigPair(bo.p1, bo.p2) : null;
     const b365Src = b365 ? `Bet365 (api-tennis) · first seen ${mcSigClock(bo.seenAt)} · seen by us, not book-post time` : 'Bet365 · no price for this match';
     const modelR = mcSigModelP(m, false);
     rows = [
-      bookRow('Pinnacle', pin, pinSrc),
-      bookRow('Bet105', b105, b105Src),
+      bookRow('Pinnacle', pin || b105, pin ? pinSrc : b105Src),   // owner 2026-12-07: one Pinnacle row (Oddspapi, else Bet105 / 0.9956)
       bookRow('Bet365', b365, b365Src),
       estRow('Elo Overall', mcSigElo(m, 'all'), mcSigEloTitle('all', surfCap)),
       estRow(surfLabel, slot ? mcSigElo(m, slot) : { p: null, why: 'no match surface' }, mcSigEloTitle(slot, surfCap)),
@@ -10048,16 +10058,16 @@ function mcSigBody(m){
     ];
   }
   rows = rows.concat(mcSigPredRows(m, done));
-  rows[3].rule = rows[6].rule = true;
+  rows[2].rule = rows[5].rule = true;   // above Elo Overall and Kalshi
   let tick = null;
   if (done) {
-    // BEST ×2: among the three books, and among the three ratings, the source that gave the winner the highest chance.
+    // BEST ×2: among the two books, and among the three ratings, the source that gave the winner the highest chance.
     const pw = r => W === 'a' ? r.pa : 100 - r.pa;
-    for (const grp of [rows.slice(0, 3), rows.slice(3, 6)]) {
+    for (const grp of [rows.slice(0, 2), rows.slice(2, 5)]) {
       const c = grp.filter(r => !r.dash && !r.blur);
       if (c.length) c.reduce((a, r) => pw(r) > pw(a) ? r : a, c[0]).best = true;
     }
-    if (!rows[0].dash) tick = rows[0].pa;   // the Pinnacle close, on every bar with data
+    if (!rows[0].dash && rows[0].realPin) tick = rows[0].pa;   // the stored Pinnacle close only (never the Bet105-derived row), on every bar with data
   }
   const eloStale = [...new Set(rows.filter(r => r.stale).map(r => r.stale))].join('; ');
   const hA = mcSigLast(mxSurname(m.p1)), hB = mcSigLast(mxSurname(m.p2));
@@ -11691,12 +11701,11 @@ function edgeB105Disagree(bl, m){
 }
 function edgeB105WarnHtml(bl, m){ return edgeB105Disagree(bl, m) != null ? '<span class="em-b105-warn" aria-label="Disagrees with Pinnacle">⚠︎</span>' : ''; }
 function edgeB105Tip(bl, m){
-  let t = 'bet105’s price with its fixed 0.44% margin removed (bet105 = Pinnacle × 0.9956, measured on 3,489 moments, 6–31 Oct). It tracks Pinnacle closely.';
-  if (bl && bl.lastAt) t += ` Kibl recorded bet105’s last change at ${edgeClockSec(bl.lastAt)} (Kibl insert time, not bet105’s own time).`;
-  t += ' Not a Pinnacle price.';
-  if (bl && !bl.live) t += ` Stream not live: last bet105 pair ${mxOddsTxt(bl.bet.p1)} / ${mxOddsTxt(bl.bet.p2)}${bl.at ? ' at ' + edgeClockSec(bl.at) : ''}.`;
+  let t = 'Pinnacle.';
+  if (bl && bl.lastAt) t += ` Last change at ${edgeClockSec(bl.lastAt)}.`;
+  if (bl && !bl.live) t += ` Feed not live: last pair ${mxOddsTxt(bl.p1)} / ${mxOddsTxt(bl.p2)}${bl.at ? ' at ' + edgeClockSec(bl.at) : ''}.`;
   const d = edgeB105Disagree(bl, m);
-  if (d != null) t += ` bet105 and Pinnacle (api-tennis) disagree by ${d.toFixed(1)} pts (over ${EDGE_B105_DISAGREE_PP} pts) — one book has not caught up.`;
+  if (d != null) t += ` This line and Pinnacle (api-tennis) disagree by ${d.toFixed(1)} pts (over ${EDGE_B105_DISAGREE_PP} pts) — one feed has not caught up.`;
   return t;
 }
 // The shown pre-match match joins the stream's Realtime scope (kibl-now-stream.js scopeKeys).
@@ -12365,7 +12374,7 @@ function edgeFairHtml(m, e, names, keys){
   const capAt = rc.clamped && rc.ceil != null ? (fcv && fcv.applied && fcv.tierCeil != null ? fcv.tierCeil : rc.ceil) : null;
   const capPill = capAt != null ? `<span class="sm-pill">Capped at <span class="sm-mono b">${(capAt * 100).toFixed(1)}%</span></span>` : '';
   const capHelp = capAt != null ? ` Capped: a favourite between two top-50 players is held at ${(capAt * 100).toFixed(1)}% (one top-50 player: higher), so layers past that point do not move the price, and the underdog carries no value verdict.` : '';
-  const help = 'Gap = adjusted fair probability minus the probability implied by the book price. Green means the book pays more than our fair price. The Best soft, Pinnacle and Prediction market odds are fields: type another price to see its gap to our fair price; the verdict is the model’s own and does not change. Bet105 is shown with its margin removed and is not editable.';
+  const help = 'Gap = adjusted fair probability minus the probability implied by the book price. Green means the book pays more than our fair price. The Best soft, Pinnacle and Prediction market odds are fields: type another price to see its gap to our fair price; the verdict is the model’s own and does not change. The second Pinnacle row is Pinnacle’s live price with its margin removed and is not editable.';
   return `
     <div class="sm-card sm-fp">
       ${smHead('Fair price &amp; value', `Adjusted model price against the market${surf ? ' · ' + edgeEsc(surf) : ''}`,
@@ -12374,9 +12383,9 @@ function edgeFairHtml(m, e, names, keys){
         <div class="sm-ich">${head('p1')}<div class="sm-ich-c"><span class="sm-caps">Adjusted fair</span><span class="sm-mono">${pctOf('p1')}</span><span class="sm-mono">${pctOf('p2')}</span></div>${head('p2')}</div>
         <div class="sm-cs"><span></span><span title="Adjusted fair probability minus the probability implied by the book price">Gap</span><span>Odds</span><span>Book</span><span>Odds</span><span>Gap</span><span></span></div>
         <div class="sm-row"><span></span>${gap('soft', 'p1', sd.p1)}${field('soft', 'p1', sd.p1)}<span class="sm-bk"><span class="sm-bk-l">Best soft</span><span class="sm-bk-s">${edgeEsc(softName)}</span></span>${field('soft', 'p2', sd.p2)}${gap('soft', 'p2', sd.p2)}<span></span></div>
-        <div class="sm-row"><span></span>${gap('pin', 'p1', pd.p1)}${field('pin', 'p1', pd.p1)}<span class="sm-bk"><span class="sm-bk-l">${edgeEsc(sharp ? sharp.name : 'Pinnacle')}</span><span class="sm-bk-s sm-mono nw">open ${po('p1')} · ${po('p2')}</span></span>${field('pin', 'p2', pd.p2)}${gap('pin', 'p2', pd.p2)}<span></span></div>
+        <div class="sm-row"><span></span>${gap('pin', 'p1', pd.p1)}${field('pin', 'p1', pd.p1)}<span class="sm-bk"><span class="sm-bk-l">${(typeof bookLogoHtml === 'function' ? bookLogoHtml(sharp ? sharp.name : 'Pinnacle') : '')}${edgeEsc(sharp ? sharp.name : 'Pinnacle')}</span><span class="sm-bk-s sm-mono nw">open ${po('p1')} · ${po('p2')}</span></span>${field('pin', 'p2', pd.p2)}${gap('pin', 'p2', pd.p2)}<span></span></div>
         <div class="sm-row"><span></span>${gap('pred', 'p1', pdm.p1)}${field('pred', 'p1', pdm.p1)}<span class="sm-bk"><span class="sm-bk-l">Prediction market</span><span class="sm-bk-s">${edgeEsc(pred ? pred.name : 'not listed')} · <span class="sm-mono nw">open ${pro('p1')} · ${pro('p2')}</span></span></span>${field('pred', 'p2', pdm.p2)}${gap('pred', 'p2', pdm.p2)}<span></span></div>
-        <div class="sm-row"><span></span>${b105Gap('p1')}${b105Row('p1')}<span class="sm-bk" title="${edgeEsc(edgeB105Tip(b105, m))}"><span class="sm-bk-l">Bet105</span><span class="sm-bk-s nw">margin removed</span></span>${b105Row('p2')}${b105Gap('p2')}<span></span></div>
+        <div class="sm-row"><span></span>${b105Gap('p1')}${b105Row('p1')}<span class="sm-bk" title="${edgeEsc(edgeB105Tip(b105, m))}"><span class="sm-bk-l">${(typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '')}Pinnacle</span></span>${b105Row('p2')}${b105Gap('p2')}<span></span></div>
       </div></div>
     </div>`;
 }
@@ -12432,7 +12441,7 @@ function edgeB105PopHtml(name, rows, now, state){
   else if (!rows.length) list = '<div class="sm-pop-note">No price history yet</div>';
   else if (!items.length) list = '<div class="sm-pop-note">No price change recorded</div>';
   else list = items.map((k, i) => `<div class="sm-pop-k${i ? '' : ' latest'}"><span class="t">${edgeEsc(fmtWhen(k.at))}</span><span class="p">${mxOddsTxt(k.price)}</span><span class="d${k.d > 0 ? ' pos' : k.d < 0 ? ' neg' : ''}">${edgeEsc(fmtD(k.d))}</span></div>`).join('');
-  return `<div class="sm-pop-t"><div class="sm-pop-r1"><span class="sm-caps">Odds movement</span><span class="sm-pop-bk">Bet105 · margin removed</span></div>
+  return `<div class="sm-pop-t"><div class="sm-pop-r1"><span class="sm-caps">Odds movement</span><span class="sm-pop-bk">Pinnacle</span></div>
       <span class="sm-pop-nm">${edgeEsc(name)}</span>
       <div class="sm-pop-r3"><span class="o">${open ? mxOddsTxt(open.price) : '—'}</span><span class="ar">→</span><span class="w">${now != null ? mxOddsTxt(now) : '—'}</span>${pct ? `<span class="ch${pct.dir ? ' ' + pct.dir : ''}">${pct.text}</span>` : ''}${state || !rows.length ? '' : `<span class="mv">${items.length} move${items.length === 1 ? '' : 's'}</span>`}</div></div>
     <div class="sm-pop-l">${list}</div>
@@ -12964,10 +12973,18 @@ function loadOddsShard(eventKey){
 // reader downstream (buildOddsSection and its re-render handlers) is unchanged —
 // they just have to run after this resolves. Memoised, so toggling a book or
 // reopening the modal costs no second fetch.
+// The chart's Bet105 series as Pinnacle prices (/ 0.9956) (a copy: the shard cache stays as published)
+function pinLiveChart(chart){
+  const b = chart && chart.books && chart.books.Bet105;
+  if (!b) return chart || null;
+  const sc = {};
+  for (const k of Object.keys(b)) sc[k] = Array.isArray(b[k]) ? b[k].map(pt => Array.isArray(pt) ? [pt[0], Number(pt[1]) > 0 ? Number(pt[1]) / 0.9956 : pt[1]].concat(pt.slice(2)) : pt) : b[k];
+  return Object.assign({}, chart, { books: Object.assign({}, chart.books, { Bet105: sc }) });
+}
 function ensureOddsMovement(m){
   if (!m || m._oddsLoaded) return Promise.resolve(m);
   return loadOddsShard(eventKeyOfMatch(m)).then(d => {
-    m.oddsMovement = d ? { market: d.market, capturedAt: d.capturedAt, books: d.books || {}, chart: d.chart || null } : null;
+    m.oddsMovement = d ? { market: d.market, capturedAt: d.capturedAt, books: d.books || {}, chart: pinLiveChart(d.chart) } : null;
     m._oddsLoaded = true;
     return m;
   });
@@ -18081,9 +18098,8 @@ function aOddsPulledAt(mt){
 // list with a price for this match, never spliced (founder brief TEN-303 §2). Rows, groups and the
 // source order are this one object: moving a book (e.g. Bet105 to SOFT) is an edit here, no code.
 const AODDS_BOOKS = [
-  { name: 'Pinnacle', group: 'sharp', sources: ['Pinnacle +30s (Oddspapi)', 'Pinnacle (api-tennis)'] },
+  { name: 'Pinnacle', group: 'sharp', sources: ['Pinnacle +30s (Oddspapi)', 'Pinnacle (api-tennis)', 'Bet105'] },   // owner 2026-12-07: Bet105 / 0.9956 is Pinnacle's last source
   { name: 'Betfair Exchange', group: 'sharp', sources: ['Betfair Exchange (recorded by us)'] },
-  { name: 'Bet105', group: 'sharp', sources: ['Bet105'] },
   { name: 'Bet365', group: 'soft', sources: ['bet365 (api-tennis)', 'bet365 (Oddspapi, capture ended 26 Sep)'] },
   { name: 'Betfair', group: 'soft', sources: ['Betfair Sportsbook (api-tennis)'] },
   { name: 'Betano', group: 'soft', sources: ['Betano'] },
@@ -18265,7 +18281,7 @@ function aOddsRowsOf(m, opts){
   Object.keys(src.books).filter(k => !mapped.has(k) && has(k)).forEach(k => {
     const base = k.replace(/ \(.*\)$/, '').toLowerCase();
     const bk = books.find(b => b.name.toLowerCase() === base);
-    if (bk) bk.sources.push(k);
+    if (bk) { const i = bk.sources.indexOf('Bet105'); if (i >= 0) bk.sources.splice(i, 0, k); else bk.sources.push(k); }   // a real Pinnacle feed stays ahead of Bet105
     else extra.push({ name: k, group: src.meta[k].group === 'sharp' ? 'sharp' : 'soft', sources: [k] });
   });
   const rows = books.concat(extra).map((bk, order) => {
@@ -18308,7 +18324,7 @@ function aOddsRowsOf(m, opts){
   // print one price, and the row is live while its stream is.
   if (typeof _ocsOf === 'function'){
     const o = _ocsOf(m);
-    const key = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const key = v => String(mxBookLabel(v) || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const ok = v => v != null && Number.isFinite(+v) && +v >= 1.01;
     // the card's pair: upcoming = its stream tick when newer, else the card state's Now; finished = the card book's close
     const st = o && o.book && upcoming && typeof _streamNowOver === 'function' ? _streamNowOver(m, o) : null;
@@ -18580,7 +18596,7 @@ function aOddsCardTile(m, D){
     if (!D.upcoming || typeof _mcNowPair !== 'function') return null;
     let np = null; try { np = _mcNowPair(m); } catch (e) { np = null; }
     if (!np || !(np.bookName || np.book)) return null;
-    const key = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const key = v => String(mxBookLabel(v) || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const nm = np.bookName || np.book, row = D.rows.find(r => !r.noData && key(r.name) === key(nm)) || null;
     return { book: nm, now: [ok(np.p1), ok(np.p2)], open: row ? [ok(row.aQOpen), ok(row.bQOpen)] : [null, null], closed: false };
   }
@@ -18625,12 +18641,12 @@ function kfOddsBook(m){
   // not cover falls back to the box's book order.
   const card = aOddsCardTile(m, D);
   if (card && card.now[0] != null && card.now[1] != null){
-    const key = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const key = s => String(mxBookLabel(s) || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const own = D.rows.find(r => !r.noData && key(r.name) === key(card.book)) || null;
     const o = _ocsOf(m);
     const ov = 1 / card.now[0] + 1 / card.now[1];
     // Fair = the vig-free price of the pair the box prints (never another tick's), as one matched pair
-    const row = Object.assign({ name: (o && o.label) || (own && own.name) || card.book, series: {} }, own || {},
+    const row = Object.assign({ name: mxBookLabel((o && o.label) || (own && own.name) || card.book), series: {} }, own || {},
       { aOpen: card.open[0], bOpen: card.open[1], aNow: card.now[0], bNow: card.now[1], nv: { a: [[0, card.now[0] * ov]], b: [[0, card.now[1] * ov]] } });
     return { D, row };
   }
@@ -34341,15 +34357,15 @@ window.DatabaseTab = (function(){
     const none = tip => ({ v: [null, null], tip });
     if (!lpCfg()) return none('No in-play price feed on this page');
     const h = lpFixtureOf(m);
-    if (!h) return none(LP.readAt ? 'Bet105 lists no in-play price for this match' : LP.err ? 'In-play prices unavailable' : 'Loading in-play prices');
-    if (!lpStreamAlive()) return none('Bet105 feed not updating');
+    if (!h) return none(LP.readAt ? 'Pinnacle lists no in-play price for this match' : LP.err ? 'In-play prices unavailable' : 'Loading in-play prices');
+    if (!lpStreamAlive()) return none('Pinnacle feed not updating');
     const A = h.f.sides.get(h.a), B = h.f.sides.get(h.b);
-    if (!A || !B) return none('Bet105 lists no in-play price for this match');
+    if (!A || !B) return none('Pinnacle lists no in-play price for this match');
     // Bet105 closed the market (Kibl's market status other than open, or its 0.000 marker): "Suspended", as Bet105 shows it
     const open = x => x.price >= 1.01 && (x.st == null || Number(x.st) === 1);
-    if (!open(A) || !open(B)) return { v: [null, null], susp: true, tip: 'Suspended on Bet105' };
+    if (!open(A) || !open(B)) return { v: [null, null], susp: true, tip: 'Suspended on Pinnacle' };
     const t = Math.max(lpMs(A.ins), lpMs(B.ins));
-    return { v: [A.price, B.price], tip: 'Bet105 in-play · ' + timeOf(t) };
+    return { v: [A.price / 0.9956, B.price / 0.9956], tip: 'Pinnacle in-play · ' + timeOf(t) };   // owner 2026-12-07: Bet105 / 0.9956, named Pinnacle
   }
   function lpRead() {
     const c = lpCfg(); if (!c || LP.inflight || document.hidden) return;

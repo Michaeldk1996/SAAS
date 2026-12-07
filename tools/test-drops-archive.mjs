@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { summarise, noMargin, pts, scoreOf, bigStep, createArchiveService } from '../stennisfy-drops/archive.mjs';
+import { summarise, pts, scoreOf, bigStep, createArchiveService } from '../stennisfy-drops/archive.mjs';
 import { createDropsService } from '../stennisfy-drops/server.mjs';
 
 const req = createRequire(import.meta.url);
@@ -22,20 +22,21 @@ const REC = {
   },
 };
 
-await t('Bet105 without its margin = the live page\'s rule, point for point (drops-page.js)', () => {
+await t('Pinnacle from Bet105 (/ 0.9956) = the live page\'s rule, point for point (drops-page.js)', () => {
   const page = req('../drops-page.js');
   const line = { key: 'k', playerA: 'Alan Alpha', playerB: 'Bruno Beta', side: 'Alan Alpha', books: { Bet105: { ...REC.books.Bet105, lastSeen: at(9) } } };
   const row = { id: 'x', book: 'Bet105', tier: 'Challenger', playerA: 'Alan Alpha', playerB: 'Bruno Beta', side: 'Alan Alpha', detectedAt: at(3), scheduledStart: at(10), match: { status: 'not_started' } };
   const sel = page.buildSelections([line], [row], T0 + 9 * H).find((s) => /Alpha/.test(s.side));
-  const ours = noMargin(pts(REC.books.Bet105.side), pts(REC.books.Bet105.other));
-  assert.equal(JSON.stringify(ours.map((p) => +p.v.toFixed(4))), JSON.stringify(sel.bk._b105nm.series.map((p) => +p.v.toFixed(4))));
+  const ours = pts(REC.books.Bet105.side).map((p) => p.v / 0.9956);
+  assert.equal(JSON.stringify(ours.map((v) => +v.toFixed(4))), JSON.stringify(sel.bk.Pinnacle.series.map((p) => +p.v.toFixed(4))));
+  assert.equal(sel.bk.Bet105, undefined, 'no Bet105 row on the page');
 });
 
-await t('a record: sharp (Bet105 no margin) and soft (the average of the soft books with two prices), drop / pts on the 2 dp prices, the soft delay', () => {
+await t('a record: sharp (Pinnacle = Bet105 / 0.9956) and soft (the average of the soft books with two prices), drop / pts on the 2 dp prices, the soft delay', () => {
   const r = summarise(REC, { event_status: 'Finished', scores: [{ score_first: '6', score_second: '4' }, { score_first: '7.7', score_second: '6.5' }] });
-  assert.equal(r.sharp.o, 2.17); assert.equal(r.sharp.c, 1.67); assert.equal(r.sharp.drop, 23); assert.equal(r.sharp.pts, 13.8);
-  assert.equal(JSON.stringify(r.sharp.mv), JSON.stringify({ from: 2.17, to: 1.89, at: at(3), fromAt: at(0), pct: 12.9 }), 'the largest single step');
-  assert.equal(JSON.stringify(r.sharp.line), JSON.stringify([[at(0), 2.17], [at(3), 1.89], [at(6), 1.67]]), 'the drawn line = the recorded prices');
+  assert.equal(r.sharp.o, 2.11); assert.equal(r.sharp.c, 1.61); assert.equal(r.sharp.drop, 23.7); assert.equal(r.sharp.pts, 14.7);
+  assert.equal(JSON.stringify(r.sharp.mv), JSON.stringify({ from: 2.11, to: 1.61, at: at(3), fromAt: at(0), pct: 23.7 }), 'the largest single step');
+  assert.equal(JSON.stringify(r.sharp.line), JSON.stringify([[at(0), 2.11], [at(3), 1.61]]), 'the drawn line = the recorded prices');
   assert.equal(JSON.stringify(r.soft.line), JSON.stringify([[at(1), 2.15], [at(4), 2.05], [at(5), 1.85], [at(7), 1.75]]), 'the soft line = the average of the soft books\' last prices');
   assert.equal(r.soft.o, 2.15); assert.equal(r.soft.c, 1.75); assert.equal(r.soft.book, 'avg');
   assert.equal(r.soft.mv.from, 2.2); assert.equal(r.soft.mv.to, 1.8, 'the largest step at any soft book');
@@ -46,7 +47,7 @@ await t('a record: sharp (Bet105 no margin) and soft (the average of the soft bo
 await t('no verified start: no close (never a snapshot called a close); the drop still reads to the last recorded price', () => {
   const r = summarise({ ...REC, start_at: null }, null);
   assert.equal(r.sharp.c, null); assert.equal(r.soft.c, null); assert.equal(r.score, null, 'no fixture: no score, never a guess');
-  assert.equal(r.sharp.drop, 23);
+  assert.equal(r.sharp.drop, 23.7);
 });
 
 await t('orientation: the score and the result follow the side; a retirement is marked', () => {

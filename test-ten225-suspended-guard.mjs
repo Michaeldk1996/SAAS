@@ -420,9 +420,9 @@ console.log('\nTEN-225 item G1 — vendor-confirmed book labels');
         api.mxBookLabel('WilliamHill') === 'William Hill' && api.mxBookLabel('bet365') === 'Bet365' && api.mxBookLabel('BET365') === 'Bet365'
         && api.mxBookLabel('1XBET') === '1xBet' && api.mxBookLabel('888Sport') === '888sport'
         && api.mxBookLabel('Marathon Bet') === 'Marathon');
-  check('exactly TEN entries in the map (3 vendor-confirmed + 7 TEN-384 house-style), so another '
-      + 'cannot be added without this assertion being revisited',
-        Object.keys(api.MX_BOOK_LABELS).length === 10,
+  check('exactly ELEVEN entries in the map (3 vendor-confirmed + 7 TEN-384 house-style + bet105 -> Pinnacle, owner '
+      + '2026-12-07), so another cannot be added without this assertion being revisited',
+        Object.keys(api.MX_BOOK_LABELS).length === 11 && api.mxBookLabel('bet105') === 'Pinnacle',
         JSON.stringify(Object.keys(api.MX_BOOK_LABELS)));
   check('null / empty is passed through rather than becoming a label',
         api.mxBookLabel(null) === null && api.mxBookLabel('') === '');

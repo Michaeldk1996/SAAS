@@ -152,7 +152,7 @@ async function browser() {
       const out = { heads: [...document.querySelectorAll('#picksRoot .pk-bands-hd')].map(t), p1: t(document.querySelector('#picksRoot [data-sheet="p1"] .pk-b3-s')), p9: t(document.querySelector('#picksRoot [data-sheet="p9"] .pk-b3-s')), tsub: t(document.querySelector('#picksRoot .pk-tsub')) };
       PicksPage._inject(${FIXTURE}); return out; })()`);
     check('1a over two days: one group "Open · 6 bets", line 2 names the day (Today / Wed 28; the design demo calendar reads Tue), sub "Today and the next 1 day"',
-      two.heads.length === 1 && two.heads[0] === 'Open · 6 betsall at bet105 · click a bet for the analysis'
+      two.heads.length === 1 && two.heads[0] === 'Open · 6 betsall at Pinnacle · click a bet for the analysis'
       && /^posted 09:41 · Today · Vienna Open R32 · 20:30$/.test(two.p1) && /^posted 18:20 · Wed 28 · Paris Masters R64 · 11:00$/.test(two.p9) && two.tsub === 'Today and the next 1 day', JSON.stringify(two));
     // what auth.js syncActiveTimezone does on a late auth-state change: write the DEVICE zone into stennisfy.tz. With the
     // device zone pinned to Brussels the fixture still reads 09:41 (control: a UTC device reads 08:41 — the gate's red)
@@ -165,10 +165,10 @@ async function browser() {
     check('Close ink: white 1.78 on the band and in the sheet (board 1a closeC), grey dash with none', ci.band === 'rgb(231, 233, 238)' && ci.none === 'rgb(163, 170, 190)' && ci.sheet.length > 0 && ci.sheet.every(c => c === 'rgb(231, 233, 238)'), JSON.stringify(ci));
     check('1a header copy', a.title === 'Picks' && a.sub === 'Hand-picked daily from the Stennisfy model and strategy.', JSON.stringify(a).slice(0, 300));
     check('1a header stats Bets today · Match · Outright · Staked · If all land', a.stats.join(' | ') === 'BETS TODAY 5 | MATCH 3 | OUTRIGHT 2 | STAKED 5% | IF ALL LAND +6.4%' || a.stats.join(' | ') === 'Bets today 5 | Match 3 | Outright 2 | Staked 5% | If all land +6.4%', a.stats.join(' | '));
-    check('1a five bands, head "Open · 5 bets" + "all at bet105 · click a bet for the analysis"', a.bands.length === 5 && a.head === 'Open · 5 bets all at bet105 · click a bet for the analysis', JSON.stringify([a.bands, a.head]));
+    check('1a five bands, head "Open · 5 bets" + "all at Pinnacle · click a bet for the analysis"', a.bands.length === 5 && a.head === 'Open · 5 bets all at Pinnacle · click a bet for the analysis', JSON.stringify([a.bands, a.head]));
     check('1a two tabs, sub "Today"; no dates, day chips, tournaments, search or cards', a.tabs.join('|') === 'Upcoming|Completed' && a.tsub === 'Today' && a.old === 0, JSON.stringify(a));
     check('1a Pro: nothing blurred', a.blur === 0, a.blur);
-    check('1a band: tag · players · bet line @ price bet105 · posted time · stake · trail · CLV', /^WINNER MB M\. Berrettini TE T\. M\. Etcheverry FAV Berrettini to win @ 2\.02 bet105 posted 09:41 · Vienna Open R32 · 20:30 Stake 1% 1\.95 2\.02 2\.10 — Open Posted Now Close CLV —$/.test(a.p1), a.p1);
+    check('1a band: tag · players · bet line @ price Pinnacle · posted time · stake · trail · CLV', /^WINNER MB M\. Berrettini TE T\. M\. Etcheverry FAV Berrettini to win @ 2\.02 Pinnacle posted 09:41 · Vienna Open R32 · 20:30 Stake 1% 1\.95 2\.02 2\.10 — Open Posted Now Close CLV —$/.test(a.p1), a.p1);
     check('1a FAV on the lower current price (Etcheverry)', /Etcheverry/.test(a.fav), a.fav);
     check('1a live band labels Now as Last', a.p2tl.join('|') === 'Open|Posted|Last|Close', a.p2tl.join('|'));
     check('1a outright band: "Open position" + settles line, no trail', a.o1 === 'Open position Settles 16 Nov · no open / now / close for outrights', a.o1);
@@ -312,7 +312,7 @@ async function browser() {
     check('1f price + stake boxes are autocomplete="off" in the rendered drawer', d1.ac.join(',') === 'off,off', JSON.stringify(d1.ac));
     check('1f2 no feed price → a typed price tagged MANUAL; Post off until it is valid', d1.typed && d1.manual === 'MANUAL' && d1.postOff, JSON.stringify(d1).slice(0, 300));
     check('stake helper: "Wins → +1.1% · loses → −1% · at 2.10"; Post on', d1.hint === 'Wins → +1.1% · loses → −1% · at 2.10' && d1.postOn, d1.hint);
-    check('"You post" summary', d1.sum === 'M. Berrettini to win @ 2.10 bet105 · 1%', d1.sum);
+    check('"You post" summary', d1.sum === 'M. Berrettini to win @ 2.10 Pinnacle · 1%', d1.sum);
     const pk = d1.pick;
     check('the posted pick carries the match identity read from the board (event key + both player ids)', pk.kind === 'match' && pk.match_id === 999001 && pk.player_a.id === 111 && pk.player_b.id === 222
       && pk.player_a.name === 'M. Berrettini' && pk.tournament === 'Vienna Open' && pk.round === 'R32' && pk.surface === 'Hard' && /T/.test(pk.scheduled_at), JSON.stringify(pk));
@@ -350,7 +350,7 @@ async function browser() {
     check('Other match: opens on the search, the tab swaps it for typed boxes; Post only with player + opponent + tournament + day', dm.search && dm.noSearch && dm.sels === 0 && dm.offNoOpp && dm.miss === 'Still needed: the opponent' && dm.on && dm.back, JSON.stringify(dm).slice(0, 400));
     check('typed match pick: a match with no event key and no player ids, manual price, the day alone when no time is typed', dm.pick.kind === 'match' && dm.pick.match_id === null && dm.pick.player_a.id === null && dm.pick.player_b.id === null
       && dm.pick.player_a.name === 'A. Sample' && dm.pick.player_b.name === 'B. Example' && dm.pick.tournament === 'Sample Open' && dm.pick.date === '2030-01-09' && dm.pick.scheduled_at === null
-      && dm.pick.selection === 'a' && dm.pick.price_source === 'manual' && dm.pick.posted_price === 2.1 && dm.sum === 'A. Sample to win @ 2.10 bet105 · 1%' && /^2030-01-0[89]T/.test(dm.timed), JSON.stringify([dm.pick, dm.sum, dm.timed]));
+      && dm.pick.selection === 'a' && dm.pick.price_source === 'manual' && dm.pick.posted_price === 2.1 && dm.sum === 'A. Sample to win @ 2.10 Pinnacle · 1%' && /^2030-01-0[89]T/.test(dm.timed), JSON.stringify([dm.pick, dm.sum, dm.timed]));
     const d4 = await DR(`const p = { id: 'pk1', kind: 'match', status: 'posted', posted_at: new Date(Date.now() - 3 * 60000).toISOString(), posted_price: 2.02, stake: 1, note: 'n', book: 'bet105',
         selection: 'a', market: 'Match winner', line: null, tournament: 'Vienna Open', round: 'R32', surface: 'Hard', scheduled_at: new Date(Date.now() + 3600e3).toISOString(),
         player_a: { name: 'M. Berrettini', initials: 'MB' }, player_b: { name: 'T. M. Etcheverry', initials: 'TE' } };

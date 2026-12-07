@@ -11,13 +11,13 @@ const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
 export { HTML, slice, constSrc };
 export const V2 = readFileSync(process.env.TEN303_V2 || join(HERE, 'match-analysis-v2.js'), 'utf8');
 export const CONSTS = ['FH_AC', 'FH_MONO', 'KF_BOOK_PREF', 'AODDS_STALE_MS', 'AODDS_LEGACY_BET365', 'AODDS_ORDER', 'AODDS_ALIAS', 'AODDS_AT_CLOCK', 'AODDS_CONFIG',
-  'AODDS_BOOKS', 'AODDS_MARKET_TILES', 'AODDS_STEAM', 'AODDS_LINE_SHAPE', 'AODDS_DASH', 'AODDS_C', 'AODDS_RECV', 'AODDS_CHECKED', 'AODDS_SIDES'];
+  'AODDS_BOOKS', 'AODDS_MARKET_TILES', 'AODDS_STEAM', 'AODDS_LINE_SHAPE', 'AODDS_DASH', 'AODDS_C', 'AODDS_RECV', 'AODDS_CHECKED', 'AODDS_SIDES', 'MX_BOOK_LABELS'];
 // the page's Odds functions that the rebuild kept (the old table / pop-up / Key factors renderers were deleted)
 export const FNS = ['acctTzOffsetMin', 'cardStartMs', 'aOddsStartMs', 'escapeHtml', 'aOddsStep', 'aOddsBooksOf', 'aOddsHasSeries',
   'aOddsPulledAt', 'aOddsHM', 'aOddsDM', 'aOddsStamp', 'aOddsWhen', 'aOddsFmt', 'aOddsMovePct', 'aOddsSrcTitle', 'aOddsGapsMs', 'aOddsInGap',
   'aOddsPairTicks', 'aOddsNoVig', 'aOddsRowsOf', 'aOddsMonotone', 'aOddsDispSeries', 'aOddsLinePaths', 'aOddsMvChart', 'aOddsTipHtml',
   'aOddsStatusOf', 'aOddsBookTip', 'aOddsTipHide', 'initAOddsTips', 'renderOddsSection', 'aOddsSetMode', 'aOddsSetMarket',
-  'aOddsOpenMv', 'aOddsCloseMv', 'aOddsCardTile', 'buildOddsSection', 'kfOddsBook'];
+  'aOddsOpenMv', 'aOddsCloseMv', 'aOddsCardTile', 'buildOddsSection', 'kfOddsBook', 'mxBookLabel'];
 // the rebuild's Odds code only (oddsMove … dayBands), for the source-level checks
 export function v2OddsSrc(v2 = V2) { return v2.slice(v2.indexOf('  function oddsMove('), v2.indexOf('  // MARKET EDGE (LOCKED')); }
 

@@ -74,12 +74,12 @@
     var stats = [
       ['Alerts', String(rows.length)],
       ['Won · Lost', g.length ? w + ' · ' + (g.length - w) : DASH],
-      ['ROI at Bet105', g.length ? sgn(100 * pl / g.length, 1, '%') : DASH],
+      ['ROI at Pinnacle', g.length ? sgn(100 * pl / g.length, 1, '%') : DASH],
       ['Edge vs close', ed.length ? sgn(ed.reduce(function (s, r) { return s + Number(r.edge); }, 0) / ed.length, 1, '%') : DASH],
       ['Updated', S.feed && S.feed.generatedAt ? new Date(S.feed.generatedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : DASH]
     ];
     return '<div class="sfh sd-head"><div class="sfh__text"><h1 class="sfh__title">Sharp drops</h1>'
-      + '<p class="sfh__sub">Fast Bet105 drops before a match, sent to your Telegram, graded on the Pinnacle close'
+      + '<p class="sfh__sub">Fast Pinnacle drops before a match, sent to your Telegram, graded on the Pinnacle close'
       + '<span class="sfh__tail"> · Beta · your settings, last 60 days</span></p></div>'
       + '<div class="sfh__stats">' + stats.map(function (s) {
         return '<div class="sfh__stat"><span class="sfh__l">' + s[0] + '</span><span class="sfh__v' + (s[1] === DASH ? ' sfh__v--none' : '') + '">' + esc(s[1]) + '</span></div>';
@@ -105,7 +105,8 @@
     }).join('');
     var books = C.BOOKS.map(function (b) {
       return '<button type="button" class="sd-chip" data-book="' + esc(b.name) + '" aria-pressed="' + (s.books.indexOf(b.name) >= 0) + '"'
-        + (b.live ? '' : ' disabled title="No feed yet"') + '>' + esc(b.name) + (b.live ? (b.note ? ' <small>' + esc(b.note) + '</small>' : '') : ' <small>soon</small>') + '</button>';
+        + (b.live ? '' : ' disabled title="No feed yet"') + '>' + (b.name === 'Bet105' ? (typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '') : '') + esc(b.name === 'Bet105' ? 'Pinnacle' : b.name) +   // owner 2026-12-07: label only, the setting keeps Bet105
+        (b.live ? (b.note ? ' <small>' + esc(b.note) + '</small>' : '') : ' <small>soon</small>') + '</button>';
     }).join('');
     return '<section class="sd-card sd-set" aria-label="Alert settings">'
       + '<div class="sd-row sd-row--top"><div class="sd-cap">Your alerts</div>'
@@ -113,7 +114,7 @@
       + '<div class="sd-field"><span class="sd-cap">Levels</span><div class="sd-chips">' + levels + '</div></div>'
       + '<div class="sd-field"><span class="sd-cap">Price drop within 5 minutes</span>' + seg('drop', C.DROP_BANDS, bandId(C.DROP_BANDS, s.dropMin, s.dropMax))
       + '<span class="sd-note">Drops over 6% usually come back before the start.</span></div>'
-      + '<div class="sd-field"><span class="sd-cap">Bet105 price after the drop</span>' + seg('price', C.PRICE_BANDS, bandId(C.PRICE_BANDS, s.priceMin, s.priceMax)) + '</div>'
+      + '<div class="sd-field"><span class="sd-cap">Pinnacle price after the drop</span>' + seg('price', C.PRICE_BANDS, bandId(C.PRICE_BANDS, s.priceMin, s.priceMax)) + '</div>'
       + '<div class="sd-field"><span class="sd-cap">How long before the start</span>'
       + seg('window', C.WINDOWS.map(function (w) { return { id: String(w), label: w < 60 ? w + ' min' : (w / 60) + ' h' }; }), String(s.windowMin)) + '</div>'
       + '<div class="sd-field"><span class="sd-cap">Move shape</span>' + seg('shape', [{ id: 'any', label: 'Any' }, { id: 'steps', label: '2+ steps only' }], s.stepsOnly ? 'steps' : 'any')
@@ -135,7 +136,7 @@
     else if (!S.feed) body = '<p class="sd-empty">Loading the record…</p>';
     else if (!rows.length) body = '<p class="sd-empty">No alerts match these settings in the last 60 days yet.</p>';
     else body = '<div class="sd-scroll"><table class="sd-table"><thead><tr><th>Alert</th><th>Level</th><th>Backed</th><th>Event</th>'
-      + '<th class="n">Bet105</th><th class="n">Drop</th><th class="n">Bet at</th><th class="n">Kalshi</th><th class="n">Close</th>'
+      + '<th class="n">Pinnacle</th><th class="n">Drop</th><th class="n">Bet at</th><th class="n">Kalshi</th><th class="n">Close</th>'
       + '<th class="n">Edge</th><th>Result</th><th class="n">P&amp;L</th></tr></thead><tbody>' + rows.slice(0, 100).map(function (r) {
         var lv = (C.LEVELS.find(function (l) { return l.code === r.level; }) || { label: r.level }).label;
         var res = r.result === 'W' || r.result === 'L' ? '<span class="sd-res sd-res--' + r.result + '">' + r.result + '</span>'
@@ -150,7 +151,7 @@
       + (rows.length > 100 ? '<p class="sd-note">Showing the newest 100 of ' + rows.length + '.</p>' : '');
     return '<section class="sd-card sd-rec" aria-label="Record"><div class="sd-cap">Record · your settings</div>'
       + '<p class="sd-note">Every alert stays in the record, winners and losers. Close = the Pinnacle closing price (Oddspapi); '
-      + 'edge = the bet-at price against it; P&amp;L = 1 unit at the Bet105 price at the alert.</p>' + body + '</section>';
+      + 'edge = the bet-at price against it; P&amp;L = 1 unit at the Pinnacle price at the alert.</p>' + body + '</section>';
   }
   function render() {
     var el = root(); if (!el) return;

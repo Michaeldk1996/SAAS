@@ -31,7 +31,7 @@
   var PERIODS = { '30d': 'Last 30 days', '90d': 'Last 90 days', season: 'Season', all: 'All time', custom: 'Custom range' };
   var MARKETS = ['Match winner', 'Set winner', 'First set winner', 'Games handicap', 'Sets handicap', 'Total games', 'Total sets',
     'Correct score (sets)', 'Tiebreak in match', 'Player to win a set', 'Outright'];
-  var BOOKS = ['bet105', 'Pinnacle', 'bet365', 'Betfair Exchange', 'Betfair Sportsbook', 'Unibet', 'Betway', 'William Hill', '888sport', 'bwin',
+  var BOOKS = ['Pinnacle', 'bet365', 'Betfair Exchange', 'Betfair Sportsbook', 'Unibet', 'Betway', 'William Hill', '888sport', 'bwin',
     'Ladbrokes', 'Betsson', 'Stake', 'Napoleon', 'Circus', 'Golden Palace', 'Betcenter', 'Tipico', 'Winamax', 'Superbet', 'Polymarket', 'Kalshi'];
   var TYPES = ['Single', 'Combination', 'Parlay'];
 

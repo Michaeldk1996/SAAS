@@ -209,7 +209,7 @@
     const moves = mdl.rows.filter(r => !r.gap).length;
     const counted = mdl.historyAvailable && !state;
     const mono = t => `<span class="phb-mono">${esc(t)}</span>`;
-    let h = `<div class="phb-r1"><span class="phb-cap">Odds movement</span><span class="phb-book">${book}</span></div>`;
+    let h = `<div class="phb-r1"><span class="phb-cap">Odds movement</span><span class="phb-book">${typeof bookLogoHtml === 'function' ? bookLogoHtml(mdl.book) : ''}${book}</span></div>`;
     h += `<div class="phb-hd"><div class="phb-r2"><span class="phb-open">${esc(fmtPrice(op))}</span><span class="phb-arr">→</span>`
        + `<b class="phb-now">${esc(fmtPrice(now))}</b>`
        + (pct ? `<span class="phb-pct${pct.dir ? ' ' + pct.dir : ''}">${pct.text}</span>` : '')
@@ -493,7 +493,9 @@
       place(target);
       return;
     }
-    const rows = sideRows(payload, ocsNameKey(m[who]), ocsNameKey);
+    // owner 2026-12-07: Bet105's history is shown as Pinnacle (PIN_LIVE_K, the page's one factor)
+    const plk = typeof PIN_LIVE_K === 'number' ? PIN_LIVE_K : 1;
+    const rows = sideRows(payload, ocsNameKey(m[who]), ocsNameKey).map(r => ({ at: r.at, price: r.price * plk }));
     // Gaps up to NOW on an upcoming card, up to the Close on a completed one: an
     // outage after the last change must still show (review finding 4).
     const endAt = card.completed ? (card.close && ms(card.close.at)) : Date.now();

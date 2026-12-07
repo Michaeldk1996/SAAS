@@ -41,7 +41,7 @@
   function qm(t) { return t ? '<span class="bt-q" title="' + esc(t) + '">?</span>' : ''; }   // the app's "?" help mark
   var CHIP = { won: 'WON', lost: 'LOST', void: 'VOID' };
   var SEAL_SVG = '<svg viewBox="0 0 24 24" width="7" height="7" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>';
-  var FORM0 = { legs: [{ text: '', odds: '' }], tour: '', market: 'Match winner', marketOther: '', level: '500', surface: 'Indoor hard', book: 'bet105', bookOther: '', stake: '', timing: 'pre', type: 'Single' };
+  var FORM0 = { legs: [{ text: '', odds: '' }], tour: '', market: 'Match winner', marketOther: '', level: '500', surface: 'Indoor hard', book: 'Pinnacle', bookOther: '', stake: '', timing: 'pre', type: 'Single' };
 
   var NOF = function () { return { level: [], odds: [], surface: [], market: [] }; };
   var S = { pick: null, editId: null, bank: null, view: 'results', lf: 'all', month: null, logOpen: false, form: JSON.parse(JSON.stringify(FORM0)), banks: [], raw: [],
@@ -114,7 +114,7 @@
   function field(label, inner, extra) { return '<label class="bt-field' + (extra || '') + '"><span class="bt-caps10">' + esc(label) + '</span>' + inner + '</label>'; }
   function ticketHtml() {
     var T = M.ticket(S.form), c = M.formCheck(S.form);
-    var kv = function (k, v, id) { return '<div class="bt-tk-row"><span class="bt-tk-k">' + k + '</span><span class="bt-tk-v"' + (id ? ' id="' + id + '"' : '') + '>' + esc(v) + '</span></div>'; };
+    var kv = function (k, v, id) { return '<div class="bt-tk-row"><span class="bt-tk-k">' + k + '</span><span class="bt-tk-v"' + (id ? ' id="' + id + '"' : '') + '>' + (k === 'Book' ? (typeof bookLogoHtml === 'function' ? bookLogoHtml(v) : '') : '') + esc(v) + '</span></div>'; };
     return '<span class="bt-tk-top"><span class="bt-caps10">Ticket</span>' + (S.editId != null ? '' : '<span class="bt-tk-pend">PENDING</span>') + '</span>'
       + '<div class="bt-tk-sel">' + (T.hasSel && avs(T.sel) ? '<span class="bt-avs">' + avs(T.sel) + '</span>' : '') + '<span class="bt-tk-name' + (T.hasSel ? '' : ' is-ph') + '">' + esc(T.sel) + '</span><span class="bt-tk-ctx">' + esc(T.ctx) + '</span></div>'
       + '<div class="bt-tk-kv">' + kv('Type', T.type) + kv('Market', T.market) + kv('Book', T.book) + kv('Odds', T.odds) + kv('Stake', T.stake) + '</div>'

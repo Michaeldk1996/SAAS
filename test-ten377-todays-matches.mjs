@@ -90,7 +90,7 @@ test('header stats: Books counts distinct bookmakers once per label (Pncl = Pinn
     { bookNow: { Pncl: {} }, bookOpens: { Betano: {}, Pinnacle: {} }, odds: { bookmaker: 'Pncl' }, __pair: { book: 'bet105' } },
     { bookNow: {}, bookOpens: { '1xBet': {} }, __ocs: { book: 'bet105' } },
   ];
-  assert.equal(A.mcBoardBooks(list), 4, 'Pinnacle, Betano, bet105, 1xBet');
+  assert.equal(A.mcBoardBooks(list), 3, 'Pinnacle (bet105 is shown as Pinnacle since 2026-12-07), Betano, 1xBet');
   assert.equal(A.mcBoardBooks([]), 0, 'an empty board is a real 0');
 });
 
@@ -209,7 +209,7 @@ test('review 4/8: Completed and Upcoming always draw three tiles; an empty tile 
   assert.doesNotMatch(body, /sp\.book \? ' · ' \+ sp\.book/, 'no "· book" suffix');
   assert.match(body, /const stripHtml = `<div class="mc-story-strip">\$\{panels\.join\(''\)\}<\/div>`;/, 'Completed strip is unconditional');
 });
-test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger, eight rows in order, dash rows for every missing source, nothing constant', () => {
+test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger, seven rows in order (one Pinnacle row since 2026-12-07), dash rows for every missing source, nothing constant', () => {
   // The weekly Elo history before the Completed match (26 Oct): a snapshot of 20 Oct (used), one of 26 Oct (the match day —
   // never used: strictly before the match day).
   const HIST = { conflicts: {}, snapshots: [
@@ -230,7 +230,7 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
     ${slice('mcSigPolyUsd')} ${slice('mcSigLiqRec')} ${slice('mcSigSurKey')} ${slice('mcSigK')} ${slice('mcSigLast')} ${slice('mcSigPredRows')} ${slice('mcSigModelDress')} ${slice('mcSigRowHtml')} ${slice('mcSigBody')}
     return { mcSigPanel, mcSigBody };`)(opts, HIST);
   const names = h => [...h.matchAll(/mc-sg-name">([^<]*)</g)].map(x => x[1]);
-  const EIGHT = ['Pinnacle', 'Bet105', 'Bet365', 'Elo Overall', 'Elo Hard', 'Stennisfy Model', 'Kalshi', 'Polymarket'];
+  const EIGHT = ['Pinnacle', 'Bet365', 'Elo Overall', 'Elo Hard', 'Stennisfy Model', 'Kalshi', 'Polymarket'];
   const up = { id: 'u1', p1: 'A. Rublev', p2: 'R. Safiullin', surface: 'hard', _oddsLoaded: true,
     pinnacleOpen: { p1: 1.6, p2: 2.44 }, bookOpens: { bet365: { p1: 1.57, p2: 2.37, seenAt: '2026-10-26T10:00:00Z' } },
     oddsMovement: { chart: { books: { Bet105: { p1: [['2026-10-25T10:00:00Z', 1.64]], p2: [['2026-10-25T10:00:00Z', 2.33]] } } } },
@@ -254,7 +254,7 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
   assert.match(pro, /class="mc-sg-row mc-sg-lr go"[^>]*role="button" tabindex="0" data-sig-model="u1"/, 'Pro: the model row opens the model page');
   assert.doesNotMatch(free, /data-sig-model/);
   const bare = S({ elo: { elo: {} } }).mcSigBody({ id: 'u2', p1: 'A', p2: 'B', surface: 'clay', _oddsLoaded: true });
-  assert.equal((bare.match(/class="mc-sg-row mc-sg-lr(?: rule)? dash(?: go)?"/g) || []).length, 8, 'no source → eight dash rows, never a zero');
+  assert.equal((bare.match(/class="mc-sg-row mc-sg-lr(?: rule)? dash(?: go)?"/g) || []).length, 7, 'no source → seven dash rows, never a zero');
   assert.doesNotMatch(bare, />0\.00<|>0%</);
   assert.match(S().mcSigPanel({ id: 'u3', p1: 'A', p2: 'B' }), /Loading…/, 'not drawn before its sources load');
   // Completed (CHANGES §3): both players at the close, the winner's side lead, the Pinnacle close as a tick, BEST ×2
@@ -266,7 +266,7 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
   assert.doesNotMatch(d, /Price on|won/);
   assert.deepEqual(names(d), EIGHT);
   assert.equal((d.match(/mc-sg-best"[^>]*>BEST/g) || []).length, 2, 'one BEST among the books, one among the ratings');
-  assert.match(d, /Pinnacle<\/span><span class="mc-sg-best"/, 'the book that gave the winner the highest chance (Pinnacle 62.2% > Bet365 62.0% > Bet105 61.4%)');
+  assert.match(d, /Pinnacle<\/span><span class="mc-sg-best"/, 'the book that gave the winner the highest chance (Pinnacle 62.2% > Bet365 62.0%)');
   assert.match(d, /Elo Hard<\/span><span class="mc-sg-best"/, 'the rating that gave the winner the highest chance (hElo 70.3% > Elo 64.0% = model 64%)');
   // founder 2026-11-12: Elo on a finished match = the weekly report BEFORE the match day (20 Oct), never the match day's
   assert.match(d, /title="Tennis Abstract weekly report before the match · Elo \(all surfaces\) · report of 2026-10-20 · win % → fair odds">[\s\S]*?<span class="mc-sg-o lead">1\.56</, 'Elo 1900 v 1800 → 64.0% → 1.56');
@@ -274,7 +274,7 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
   assert.match(d, /<span class="mc-sg-o lead">1\.58<\/span>/, 'winner\'s odds white 700');
   assert.match(d, /<span class="mc-sg-o">2\.60<\/span>/, 'loser\'s grey 500');
   const ticks = [...d.matchAll(/class="tk" style="left:([0-9.]+)%"/g)].map(x => x[1]);
-  assert.equal(ticks.length, 6, 'a tick on every row with data (3 books + Elo + Elo Hard + the model)');
+  assert.equal(ticks.length, 5, 'a tick on every row with data (2 books + Elo + Elo Hard + the model)');
   assert.ok(ticks.every(t => t === ticks[0]) && Math.abs(Number(ticks[0]) - 62.2) < 0.1, 'all at the Pinnacle close');
   assert.match(d, /<span class="a win" style="width:62\.2/);
   assert.equal((d.match(/class="mc-sg-row mc-sg-lr(?: rule)? dash(?: go)?"/g) || []).length, 2, 'only Kalshi + Polymarket (no market) dash');
@@ -304,18 +304,18 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
   assert.match(S({ plan: 'pro', hist: H4 }).mcSigBody(done), /report of 2026-10-20 · win % → fair odds">[\s\S]*?1\.56/);
   H4.snapshots[0].ratings['etcheverry|y'] = 1700;
   assert.equal((S({ plan: 'pro', hist: H4 }).mcSigBody(done).match(/class="mc-sg-row mc-sg-lr(?: rule)? dash(?: go)?"/g) || []).length, 4, 'CONTROL: two players of that surname → Elo rows dash');
-  // Bet105 when it is not the card's book: the Kibl series' last price at or before our live sighting (the card state's start)
+  // No stored Pinnacle close: the one Pinnacle row falls back to Bet105 / 0.9956. Bet105 when it is not the card's book: the Kibl series' last price at or before our live sighting (the card state's start)
   const ser = { Bet105: { p1: [['2026-10-26T10:00:00Z', 1.70], ['2026-10-26T11:58:00Z', 1.66], ['2026-10-26T12:05:00Z', 1.30]], p2: [['2026-10-26T10:00:00Z', 2.20], ['2026-10-26T11:59:00Z', 2.30]] } };
-  const nb = Object.assign({}, done, { __ocs: { book: 'pinnacle+30', startTs: '2026-10-26T12:00:00Z', p1: {}, p2: {} }, oddsMovement: { chart: { books: ser } } });
+  const nb = Object.assign({}, done, { __pin: null, __ocs: { book: 'pinnacle+30', startTs: '2026-10-26T12:00:00Z', p1: {}, p2: {} }, oddsMovement: { chart: { books: ser } } });
   const nbH = S({ plan: 'pro' }).mcSigBody(nb);
-  assert.match(nbH, /title="Bet105 \(Kibl\) · last price before the start \(our live sighting [^)]*\) · Kibl insert time"[\s\S]*?<span class="mc-sg-o lead">1\.66<\/span>[\s\S]*?2\.30</, '1.66 / 2.30, never the 12:05 in-play 1.30');
+  assert.match(nbH, /title="Pinnacle · last price before the start \(our live sighting [^)]*\)"[\s\S]*?<span class="mc-sg-o lead">1\.66<\/span>[\s\S]*?2\.30</, '1.66 / 2.30, never the 12:05 in-play 1.30');
   // No live sighting: the series is pre-match only, so its last price is shown, labelled not a confirmed close.
   const ns = S({ plan: 'pro' }).mcSigBody(Object.assign({}, nb, { __ocs: { book: 'pinnacle+30', p1: {}, p2: {} },
     oddsMovement: { chart: { books: { Bet105: { p1: ser.Bet105.p1.slice(0, 2), p2: ser.Bet105.p2 } } } } }));
-  assert.match(ns, /title="Bet105 \(Kibl\) · last pre-match price recorded [^"]* · no live sighting of the start, not a confirmed close · Kibl insert time"[\s\S]*?1\.66/);
-  assert.doesNotMatch(ns, /Bet105[^"]*close · Kibl insert time"[^>]*>[\s\S]{0,200}last price before the start/, 'never labelled a close');
+  assert.match(ns, /title="Pinnacle · last pre-match price recorded [^"]* · no live sighting of the start, not a confirmed close"[\s\S]*?1\.66/);
+  assert.doesNotMatch(ns, /Pinnacle[^"]*the card close"[^>]*>[\s\S]{0,200}last price before the start/, 'never labelled a close');
   const none = S({ plan: 'pro' }).mcSigBody(Object.assign({}, nb, { oddsMovement: { chart: { books: {} } } }));
-  assert.match(none, /title="Bet105 · no Bet105 price for this match"/, 'no series → dash');
+  assert.match(none, /title="Pinnacle · no close for this match"/, 'no series → dash');
   const dFree = S().mcSigBody(done);
   assert.doesNotMatch(dFree, /Stennisfy Model<\/span>(?:<svg[^]*?<\/svg>)?<span class="mc-sg-best"/, 'a blurred model never carries BEST');
   const dFreeNoElo = S({ hist: null }).mcSigBody(done);
