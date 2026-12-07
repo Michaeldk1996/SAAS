@@ -25,6 +25,7 @@ import { reportText, statusItems, h2hAfter, roundWords, breakPoints, mtoSentence
 import { shotSentences } from './match-cards.mjs';
 import { pbpFacts, scoreFacts } from './pbp-facts.mjs';
 import { mergeItems, buildIndex, fileOf, observedTimes, tourKeep } from './ticker-core.mjs';
+import { withdrawalItems } from './withdrawals.mjs';
 import { factSheet, composeReport, assemble, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, occasionLines, recordLines, COMPOSE_VERSION, MAX_COMPOSE_RUNS, COMPOSE_FRESH_HOURS, COMPOSE_WAIT_MIN, COMPOSE_WAIT_MAX_MIN, COMPOSE_WAIT_QUOTE_MIN, COMPOSE_UPGRADE_HOURS, COMPOSE_LATE_HOURS } from './compose.mjs';
 
 const require = createRequire(import.meta.url);
@@ -322,6 +323,23 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     touched.push({ key: 'tour', season, name: 'ATP Tour', items: merged.items });
     if (merged.added || merged.revised || dropped || !existing) { writeAtomic(file, { tournament: 'ATP Tour', tournamentKey: 'tour', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
   }
+
+  // tournament withdrawals (founder 2026-12-07): the official draw sheets (with the reason) + @EntryLists (fast, no
+  // reason) -> news-ticker/withdrawals-<season>.json, one item per player per event, same merge, same off switch
+  { const posts = ((readJson('news-quotes/entrylists.json') || {}).posts) || [];
+    const sheets = [readJson('draws-archive.json'), readJson('draws.json')].flatMap((d) => Object.values((d && d.tournaments) || {}));
+    const seasons = new Set([...posts.map((x) => String(x.at || '').slice(0, 4)), ...sheets.map((t) => String(t.startDate || '').slice(0, 4))].filter((y) => /^\d{4}$/.test(y)));
+    for (const season of seasons) {
+      const file = fileOf('withdrawals', season), existing = readJson(file);
+      const prev = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
+      const fresh = withdrawalItems({ sheets: sheets.filter((t) => String(t.startDate || '').startsWith(season)), posts, players: (index && index.players) || [], season, existing: prev }).filter((x) => !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      if (!fresh.length && !kept.length) continue;
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.withdrawals = (summary.withdrawals || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'withdrawals', season, name: 'Withdrawals', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Withdrawals', tournamentKey: 'withdrawals', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
 
   // the index covers every tournament file on disk (older editions included), not only this run's board
   const dir = path.join(DIR, 'news-ticker');

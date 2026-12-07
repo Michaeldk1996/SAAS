@@ -304,6 +304,27 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
 ## On the News page (founder 2026-11-12: "it needs to be there in news")
 - Every ticker item shows on the News page with the articles: rules in `news.md` "Ticker items".
 
+## Withdrawals (founder 2026-12-07: "we need fast info about the withdrawals")
+- **Dropping off an entry list is not a withdrawal** (founder 2026-12-07) and is never read as one.
+- **Two sources, one item per player per event** (`tools/news-ticker/withdrawals.mjs`, run in the ticker build →
+  `news-ticker/withdrawals-<season>.json`, category Withdrawals → "Withdrawals & Injuries" on the News page):
+  1. **The official ATP draw sheet's Withdrawals block** (`draws.json` + `draws-archive.json`, tools/draws): every player
+     who withdrew after the entry deadline, with the reason ("A. Bublik (knee)"). Marked `official`.
+  2. **@EntryLists on X** (`tools/news-ticker/entry-lists-x.mjs`, `.github/workflows/entrylists.yml`, every 15 minutes,
+     `X_BEARER_TOKEN`): fast, unofficial, no reason ("Basel update: OUT: Bublik IN: Lucky Loser"). Reads ONLY posts newer
+     than the last one seen (`news-quotes/entrylists-state.json`); an empty poll writes and commits nothing. Measured
+     7 Dec 2026: 60 posts from 22 Apr to 9 Nov 2026 (about $0.05 a month at $0.005 a post). Raw posts are kept in
+     `news-quotes/entrylists.json` (400 days).
+- **The reason only from a source that gives it**; none = "No reason given." **Test:** posts alone never carry a reason.
+- **Time = the first sighting** (the post, else the sheet version that first listed him); a stored earlier time is kept.
+- **A replacement** ("Kovacevic takes his place as a lucky loser") only when one post pairs exactly one player out with
+  exactly one named player in.
+- **Names by identity:** the surname's words (a scrambled api-tennis name still matches), the initials when given, and
+  between namesakes the one ranked in the top 200 (`RANK_TIE`); still two = unresolved, never a guess. The text names him
+  by surname; brothers keep their source's initials ("F. Cerundolo", "JM Cerundolo").
+- **Not read:** @Tennisform (TennisForm's own account; founder ruling, no TennisForm text).
+- **Test:** `tools/test-news-withdrawals.mjs`.
+
 ## Alerts — pipeline Telegram chat
 - A day with finished ATP matches and 0 reports (one message per day).
 - The quote job failing; no new quote for 24 hours while a tournament is on (one message per 24 hours).
