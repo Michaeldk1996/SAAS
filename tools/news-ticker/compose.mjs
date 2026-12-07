@@ -170,7 +170,7 @@ export function setStory(shard, m, bestOf = 3) {
       if (run.n >= best.n) best = { k: run.k, n: run.n, end: j === games.length - 1 };
     });
     const f = fs[i], wk = f.p1 > f.p2 ? 'p1' : 'p2';
-    out.push(`${sw[0].toUpperCase()}${sw.slice(1)} set: ${N(wk)} won it ${f[wk]}–${f[other(wk)]}${tbs[i] ? ` (tiebreak ${tbs[i]})` : ''}.${breaks === 0 ? ' No break of serve in this set.' : ''}`);
+    out.push(`${sw[0].toUpperCase()}${sw.slice(1)} set: ${N(wk)} won it ${f[wk]}–${f[other(wk)]}${tbs[i] ? ` (tiebreak ${tbs[i]})` : ''}.${breaks === 0 ? (tbs[i] ? ' No break of serve in this set: both held to 6–6.' : ' No break of serve in this set.') : ''}`);
     if (level && firstBreakAt >= 0) lines.splice(firstBreakAt, 0, `The set stayed on serve until ${level}.`);
     out.push(...lines.map((x) => `  ${x}`));
     // a run of games is told inside its set (founder 2026-11-15: "he won 5 games in a row to win 6–1"), never across two sets
