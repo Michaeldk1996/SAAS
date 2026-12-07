@@ -1011,6 +1011,7 @@ jobs:
           # Round 2 item 1.3 (founder 2026-10-25): the two retirement rules (window.Settlement). market-edge-core.js delegates
           # to it and throws without it, so not copied = 404 => Market edge and the Database figures break. Required.
           cp settlement.js _site/
+          cp devig.js _site/
           cp market-edge-core.js _site/
           # TEN-384 fx2: the canonical tournament identity table (window.TournamentIdentity). The page
           # merges a served tournament-history shard's same-event rows through it ("London" + "Queen's
@@ -1426,7 +1427,7 @@ jobs:
           # every run alongside matches.json.
           for f in index.html bsp-consult-dashboard.html auth.html auth.js analytics.js account.html funnel.html verify.html \
                    live-tab.js live-moments.js kibl-now-stream.js price-history-box.js house-ratings.js line-prices.js \
-                   holdbreak-heatmap.js player-profile-v2.js settlement.js market-edge-core.js tournament-identity.js h2h-core.js wue-sheet.js draw-view.js \
+                   holdbreak-heatmap.js player-profile-v2.js settlement.js market-edge-core.js devig.js tournament-identity.js h2h-core.js wue-sheet.js draw-view.js \
                    esc-nav.js pbp-integrity.js \
                    matches.json player-profiles.json career-splits-tour.json form-index.json \
                    player-index.json profile-roster.json \

@@ -64,6 +64,8 @@
   // The sharp reading (founder 2026-11-23): Pinnacle; where Pinnacle has no line, Bet105's price with its margin removed
   // (bk[B105_NM], built from Bet105's two sides). Never a soft book. `src` names which one the figures came from.
   var B105_NM = '_b105nm';
+  // founder 2026-12-07: each book's no-vig price (power method, devig.js) shown beside its real price, never instead of it
+  var DV = typeof window === 'object' && window && window.Devig ? window.Devig : typeof require === 'function' ? require('./devig.js') : null;
   function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : bk[B105_NM] ? B105_NM : null; }
   function sharpOf(bk) {
     var k = sharpKey(bk);
@@ -332,6 +334,8 @@
           var B = l.books[name] || {}, seen = Date.parse(B.lastSeen);
           if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;
           var o = bookOf(pts(B[w[0]], isFinite(cut) ? cut : null));
+          var oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
+          if (o && oth.length && DV) { var fp = DV.fairPair(o.now, oth[oth.length - 1].v); o.nv = fp ? 1 / fp[0] : null; }
           if (o) { o.seen = isFinite(seen) ? seen : null; bk[name] = o; }
         });
         var b105 = l.books && l.books.Bet105, b105seen = b105 ? Date.parse(b105.lastSeen) : NaN;
@@ -931,14 +935,14 @@
                 <span style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:800;">${E(g.label)}</span><span style="font-size:12.5px; color:var(--do2-grey);">${E(g.desc)}</span></span>
                 <span style="font-size:12.5px; color:var(--do2-grey);">${E(g.meta)}</span>
               </div>
-              <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span title="Each book's own price with its margin removed (both sides, power method). Compare it with Now." style="text-align:center; cursor:help;">No vig</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
                   </span>
-                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span title="${E(k.nvTip)}" style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-text2);">${E(k.nv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
                 </div>
               `).join('')}
             </div>
@@ -951,14 +955,14 @@
                 <span style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:800;">${E(g.label)}</span><span style="font-size:12.5px; color:var(--do2-grey);">${E(g.desc)}</span></span>
                 <span style="font-size:12.5px; color:var(--do2-grey);">${E(g.meta)}</span>
               </div>
-              <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span title="Each book's own price with its margin removed (both sides, power method). Compare it with Now." style="text-align:center; cursor:help;">No vig</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh27">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh27">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
                   </span>
-                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span title="${E(k.nvTip)}" style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-text2);">${E(k.nv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
                 </div>
               `).join('')}
             </div>
@@ -1256,6 +1260,7 @@
       var name = b[0], cls = b[1], p = bk[name], sel = name === selName, r = p ? rd(p.first, p.now) : { kind: 'none' };
       var onChart = sel || name === prName || (name === sharpBook && pinOn);
       return { book: name, bName: name, cls: cls, r: r, quoted: !!p, open: r.o != null ? f2(r.o) : '—', now: p ? f2(r.n) : '—',
+        nv: p && p.nv ? f2(p.nv) : '—', nvTip: p && p.nv ? name + "'s price with its margin removed (both sides, power method). Its real price now: " + f2(r.n) : 'Needs both sides quoted at ' + name,
         nc: p ? T.text : T.grey, ncol: p ? T.text : T.dim2,
         dropLbl: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         dotC: sel ? selC : (name === sharpBook && pinOn ? BLUE : name === prName ? AMB : 'transparent'),

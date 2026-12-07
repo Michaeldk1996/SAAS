@@ -27,11 +27,12 @@
   function price(v) { var n = num(v); return n != null && n > 1 ? n : null; }
 
   // ── SPEC §11 computations ────────────────────────────────────────────────────────────────────────────────────────
-  // margin-removed chance of the picked side, from the picked and the other side's price
+  // margin-removed chance of the picked side, from the picked and the other side's price (power method, devig.js)
+  var Devig = root.Devig || require('./devig.js');
   function fair(p, q) {
     p = price(p); q = price(q);
     if (p == null || q == null) return null;
-    return (1 / p) / ((1 / p) + (1 / q));
+    return Devig.fairChance(p, q);
   }
   // posted × fair(close, opp_close) − 1; null (a dash) when either close leg is missing
   function clv(posted, close, oppClose) {

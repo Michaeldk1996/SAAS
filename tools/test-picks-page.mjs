@@ -266,7 +266,7 @@ async function browser() {
     check('1e total row repeats the thin strip (dashes, with the count)', e.total === 'Total 4 settled · Last 30 d — — —', e.total);
     const so = await R(`q('.pk-lh:nth-child(6)').click(); const a1 = qa('.pk-lr .pk-lclv').map(txt); const on = txt(q('.pk-lh.on')); q('.pk-lh:nth-child(6)').click(); const a2 = qa('.pk-lr .pk-lclv').map(txt);
       q('.pk-back').click(); return { a1, a2, on, back: !!q('.pk-ctrl') };`);
-    check('1e sort: a new head sorts descending, the same head flips', so.on === 'CLV ▼' && so.a1.join(' ') === '+1.9% +0.3% −1.8% −11.5%' && so.a2.join(' ') === '−11.5% −1.8% +0.3% +1.9%', JSON.stringify(so));
+    check('1e sort: a new head sorts descending, the same head flips', so.on === 'CLV ▼' && so.a1.join(' ') === '+2.3% +1.1% −2.3% −13.5%' && so.a2.join(' ') === '−13.5% −2.3% +1.1% +2.3%', JSON.stringify(so));
     check('1e back to picks restores the controls', so.back);
     const hov = await R(`set({}); return qa('.pk-per').map(b => b.title);`);
     check('period hover: Season = "1 January to today"', hov[2] === '1 January to today' && /30 days/.test(hov[0]) && /90 days/.test(hov[1]), JSON.stringify(hov));

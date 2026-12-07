@@ -70,7 +70,7 @@ check('td-feed: the Tennis-Data row with no Pinnacle pair takes the fill price, 
 const TD_HEAD = 'date,tournament,series,court,surface,round,bestof,winner,loser,wrank,lrank,comment,b365w,b365l,psw,psl,maxw,maxl,avgw,avgl,avgsrc';
 function build(feed) {
   const d = mkdtempSync(join(tmpdir(), 'early-'));
-  for (const f of ['build-database-yield.js', 'settlement.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js']) copyFileSync(join(ROOT, f), join(d, f));
+  for (const f of ['build-database-yield.js', 'settlement.js', 'devig.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js']) copyFileSync(join(ROOT, f), join(d, f));
   mkdirSync(join(d, 'odds-archive'));
   writeFileSync(join(d, 'odds-archive', '2026.csv'), [TD_HEAD,
     '2026-06-01,X Open,ATP250,Outdoor,Hard,1st Round,3,Alpha A.,Beta B.,10,20,Completed,1.5,2.5,,,,,,,file',

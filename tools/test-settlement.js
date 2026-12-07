@@ -82,7 +82,7 @@ function fixture(dir) {
     retired: [ret('Rdog A.', 'Rfav A.', 'c'), ret('Rdog B.', 'Rfav B.', 'i'), ret('Rdog C.', 'Rfav C.', 'm'), ret('Rfav D.', 'Rdog D.', 'c')] }));
 }
 const COPY = ['build-database-yield.js', 'build-tournament-market.js', 'build-odds-performance.js', 'build-market-edge.js', 'market-edge-core.js',
-  'td-identity.js', 'settlement.js'];
+  'td-identity.js', 'settlement.js', 'devig.js'];
 function runFixture(srcRoot, mutate) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'settle-'));
   for (const f of COPY) { let t = fs.readFileSync(path.join(srcRoot, f), 'utf8'); if (mutate && mutate[f]) t = mutate[f](t); fs.writeFileSync(path.join(dir, f), t); }

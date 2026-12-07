@@ -15,7 +15,7 @@
  *   describe.
  *
  *   expectedWinRate  de-vigged implied probability from the closing average price, averaged
- *                    over his matches. Two-way de-vig: p = (1/o) / (1/o + 1/oOpp), which
+ *                    over his matches. Two-way de-vig (power method, devig.js), which
  *                    strips the bookmaker margin so the baseline is a fair probability
  *                    rather than one that sums to ~105%.
  *   vsMarket         actualWinRate - expectedWinRate, in percentage points. Positive means
@@ -397,14 +397,8 @@ const num = (v) => {
 
 const round1 = (v) => (v === null ? null : Math.round(v * 10) / 10);
 
-/** Two-way de-vig: strip the bookmaker margin so the two probabilities sum to 1. */
-function devig(priceFor, priceAgainst) {
-  if (!priceFor || !priceAgainst) return null;
-  const a = 1 / priceFor;
-  const b = 1 / priceAgainst;
-  const total = a + b;
-  return total > 0 ? a / total : null;
-}
+/** Two-way de-vig: strip the bookmaker margin so the two probabilities sum to 1 (power method, devig.js). */
+const devig = require('./devig.js').fairChance;
 
 // Founder ruling 2026-10-25 (round 2 item 1.3): two populations per bucket, decided by settlement.js. The win-rate
 // figures (matches, wins, expected, vsMarket, ci95, z) count every match with an official winner (matchWinner: a

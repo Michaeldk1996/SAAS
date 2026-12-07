@@ -11,6 +11,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import Devig from '../devig.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORE_SRC = fs.readFileSync(path.join(ROOT, 'picks-core.js'), 'utf8');
@@ -23,7 +24,7 @@ const MINUS = '−', EN = '–', DASH = '—';
 // are drawn in Europe/Brussels, so the suite pins that zone; the member-zone checks below load another one.
 function load(src, tz = 'Europe/Brussels') {
   const sandbox = { module: { exports: {} }, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, isNaN,
-    localStorage: { getItem: k => (k === 'stennisfy.tz' ? tz : null) } };
+    Devig, localStorage: { getItem: k => (k === 'stennisfy.tz' ? tz : null) } };
   sandbox.globalThis = sandbox;
   vm.runInNewContext(src, sandbox, { filename: 'picks-core.js' });
   return sandbox.module.exports;
@@ -31,7 +32,7 @@ function load(src, tz = 'Europe/Brussels') {
 
 // ── the oracle: the LOCKED design's own helpers (Picks LOCKED 2026-10-27.dc.html, class Component) ──────────────────
 const O = {
-  fair: (p, q) => (1 / p) / ((1 / p) + (1 / q)),
+  fair: (p, q) => Devig.fairChance(p, q),   // founder 2026-12-07: power-method devig replaces the design's proportional one
   clv(posted, close, closeOpp) { if (!close || !closeOpp) return null; return posted * O.fair(close, closeOpp) - 1; },
   units(status, posted, stake) { if (status === 'won') return stake * (posted - 1); if (status === 'lost') return -stake; return 0; },
   pct(x) { if (x == null) return '—'; const v = x * 100; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; },
@@ -49,14 +50,14 @@ function suite(C) {
   ok('the demo fixture holds the 9 demo rows', SERVED.picks.length === DEMO.today.length + DEMO.settled_sun_26.length && SERVED.picks.length === 9);
 
   // ── fair / clv (posted × fair(close, opp_close) − 1) ──
-  near('fair(1.78, 2.15)', C.fair(1.78, 2.15), 0.5470708);
+  near('fair(1.78, 2.15)', C.fair(1.78, 2.15), 0.5489505);
   eq('fair missing leg', C.fair(1.78, null), null);
-  near('clv p2 (live, close 1.78/2.15)', C.clvOf(by.p2), 0.0120865);
-  eq('clv p2 text', C.pct(C.clvOf(by.p2)), '+1.2%');
-  near('clv s1', C.clvOf(by.s1), 0.0193350);
-  eq('clv s2 text (true minus)', C.pct(C.clvOf(by.s2)), MINUS + '11.5%');
-  eq('clv s3 (void) text', C.pct(C.clvOf(by.s3)), MINUS + '1.8%');
-  eq('clv s4 text', C.pct(C.clvOf(by.s4)), '+0.3%');
+  near('clv p2 (live, close 1.78/2.15)', C.clvOf(by.p2), 0.0155585);   // 1.85 × fair(1.78, 2.15) − 1, power-method devig
+  eq('clv p2 text', C.pct(C.clvOf(by.p2)), '+1.6%');
+  near('clv s1', C.clvOf(by.s1), 0.0229142);
+  eq('clv s2 text (true minus)', C.pct(C.clvOf(by.s2)), MINUS + '13.5%');
+  eq('clv s3 (void) text', C.pct(C.clvOf(by.s3)), MINUS + '2.3%');
+  eq('clv s4 text', C.pct(C.clvOf(by.s4)), '+1.1%');
   eq('clv p1 posted → dash', C.pct(C.clvOf(by.p1)), DASH);
   eq('clv outright → null', C.clvOf(by.o1), null);
   // Close is "—" until live, even when a posted row carries one (manufactured state; control for closeOf)

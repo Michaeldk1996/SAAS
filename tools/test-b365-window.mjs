@@ -31,7 +31,7 @@ const APPROX = ['date,tournament,winner,loser,psw,psl,eventKey,snapshotId,source
   '2026-06-10,Stuttgart Open,Xi X.,Omi O.,1.7,2.2,2,2,oddspapi Pinnacle (start − 10),2026-06-10T10:50:00Z,30',
   '2026-06-10,Stuttgart Open,Xi X.,Omi O.,1.72,2.15,2,3,api-tennis Pinnacle,,',
   '2026-07-01,Wimbledon,Pi P.,Rho R.,1.3,3.6,3,4,api-tennis Pinnacle,,'];
-const FILES = ['build-database-yield.js', 'settlement.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js',
+const FILES = ['build-database-yield.js', 'settlement.js', 'devig.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js',
   'build-favourites-by-round.js', 'build-tournament-market.js', 'build-market-edge.js'];
 const root = process.env.B365W_ROOT || ROOT;
 const req = createRequire(import.meta.url);

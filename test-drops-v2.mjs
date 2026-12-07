@@ -17,7 +17,8 @@ const CSS = process.env.DROPSV2_CSS ? fs.readFileSync(process.env.DROPSV2_CSS, '
 const FIX = JSON.parse(read('tools/fixtures/drops-v2.json'));
 const NOW = Date.parse(FIX.now);
 const H = 3600e3;
-const M = (() => { const mod = { exports: {} }; vm.runInNewContext(SRC, { module: mod, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, parseFloat, RegExp }); return mod.exports; })();
+const DEVIG = createRequire(import.meta.url)('./devig.js');
+const M = (() => { const mod = { exports: {} }; vm.runInNewContext(SRC, { module: mod, window: { Devig: DEVIG }, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, parseFloat, RegExp }); return mod.exports; })();
 
 // the synthetic ATP selection: Alan Alpha v Bruno Beta, Pinnacle 2.12 -> 1.46 on the board card (README's own example)
 const iso = (h) => new Date(NOW - h * H).toISOString();
@@ -95,6 +96,17 @@ test('selections: one per match side from the endpoint lines; the side\'s own li
   const c = M.buildSelections([ATP_LINE], [cut], NOW).find((x) => /Alpha/.test(x.side));
   assert.ok(c.bk.Bet105.series.every((p) => p.t < NOW - 5 * H), 'every price is before the live start');
   assert.equal(M.isUpcoming(c, NOW), false, 'a started match is not listed (upcoming only, drops.md r2)');
+});
+
+test('no vig: each book keeps its real price; its no-vig price (power method on its own two sides) sits beside it', () => {
+  const v = M.buildSelections(FIX.lines, FIX.rows, NOW).find((x) => /Villanueva/.test(x.side)), b = v.bk.Superbet;
+  const line = FIX.lines.find((l) => l.books && l.books.Superbet && [l.playerA, l.playerB].some((n) => /Villanueva/.test(n)));
+  const own = /Villanueva/.test(line.side) ? 'side' : 'other', oth = own === 'side' ? 'other' : 'side';
+  const last = (k) => { const a = line.books.Superbet[k].slice().sort((x, y) => Date.parse(x[0]) - Date.parse(y[0])); return +a[a.length - 1][1]; };
+  assert.equal(b.now, last(own), 'the real price is untouched');
+  assert.ok(Math.abs(b.nv - 1 / DEVIG.fairPair(last(own), last(oth))[0]) < 1e-9, 'no vig = power method on the two latest sides');
+  assert.ok(b.nv > b.now, 'the no-vig price is above the real price (the margin taken out)');
+  assert.match(M.dcDrawer.toString(), /No vig/, 'the opened card shows a No vig column');
 });
 
 test('sort Biggest sharp drop (default): every sharp reading first, by its drop; then the rest by their soft drop', async () => {

@@ -8,6 +8,7 @@
 // - hint-* attributes dropped; elements with overflow:auto|scroll get data-dc-scroll (scroll kept across renders)
 import fs from 'node:fs';
 import { COLOURS, mapColours } from './colours.mjs';
+import { addNoVig } from './novig-col.mjs';
 
 const src = fs.readFileSync(process.argv[2], 'utf8');
 let body = src.slice(src.indexOf('</helmet>') + 9, src.indexOf('</x-dc>'));
@@ -156,7 +157,7 @@ const mob = blocks.isMob.kids.find((k) => k.name === 'div');
 const mobCol = mob.kids.filter((k) => k.name === 'div')[1];
 const sheet = blocks.isMob.kids.find((k) => k.lname === 'sc-if' && /sheetOpen/.test(k.attrs.find((x) => x[0] === 'value')[1]));
 out += fn('dcMob', [mobCol, sheet]);
-out += fn('dcDrawer', blocks.drawerOpen.kids);
+out += addNoVig(fn('dcDrawer', blocks.drawerOpen.kids));
 out += '  var DC_HOVER_CSS = ' + JSON.stringify(hover.join('\n')) + ';\n';
 fs.writeFileSync(process.argv[3], out);
 console.log('ok', Object.keys(blocks).join(','), 'hover', hoverN, 'bytes', out.length);

@@ -21,6 +21,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import Devig from '../devig.js';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,7 +46,7 @@ export function cardKey(date, p1, p2) {
   const a = nameKey(p1), b = nameKey(p2);
   return !date || !a || !b || a === b ? null : `${String(date).slice(0, 10)}|${[a, b].sort().join('|')}`;
 }
-export function noVig(p, q) { const a = px(p), b = px(q); return a == null || b == null ? null : r6(1 / ((1 / a) / (1 / a + 1 / b))); }
+export function noVig(p, q) { const a = px(p), b = px(q); return a == null || b == null ? null : r6(1 / Devig.fairChance(a, b)); }
 export function edgeOf(prob, price) { const p = num(prob), o = num(price); return p == null || o == null || o <= 1 ? null : r6(p * o - 1); }
 export const CAPPED = 'Capped (likely model error)';
 export function tierOf(edge, tiers = CFG.tiers, cap = CFG.edgeCap) {

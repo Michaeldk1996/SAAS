@@ -34091,6 +34091,8 @@ window.DatabaseTab = (function(){
 <!-- Founder ruling 2026-10-25 (round 2 item 1.3): the two retirement rules (window.Settlement: settleBet, matchWinner).
      Before market-edge-core.js, which delegates its retirement settlement to it (it throws without it). -->
 <script src="settlement.js"></script>
+<!-- founder 2026-12-07: the power-method devig (window.Devig). Before picks-core.js, which reads it. -->
+<script src="devig.js"></script>
 <script src="market-edge-core.js"></script>
 <!-- TEN-384 fx2: the canonical tournament identity table (window.TournamentIdentity) the builders group on;
      the page folds a served tournament-history shard's same-event rows through it. -->
