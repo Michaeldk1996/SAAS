@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-07T05:25:21.859Z",
+ "generatedAt": "2026-12-07T14:11:01.554Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 290,
+   "items": 291,
    "byType": {
-    "quote": 232,
+    "quote": 233,
     "digest": 58
    },
-   "latestTimestamp": "2026-12-07T01:30:00.000Z",
-   "updatedAt": "2026-12-07T02:06:56.840Z"
+   "latestTimestamp": "2026-12-07T13:30:00.000Z",
+   "updatedAt": "2026-12-07T14:11:01.554Z"
   },
   {
    "key": "3120",
@@ -132,6 +132,37 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-a0c128b3ac5799",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T13:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "This year I was the underdog at almost every tournament I played. So it's good to slowly develop a certain sense of responsibility",
+   "originalText": "In diesem Jahr war ich bei fast allen Turnieren, an denen ich teilgenommen habe, der Außenseiter. Es ist also gut, langsam ein gewisses Verantwortungsgefühl zu entwickeln",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/next-gen-atp-finals-schwaerzler-trifft-auf-landaluce-cina-und-blanch",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "1c5839f507880439",
+   "publishedAt": "2026-12-07T14:11:01.554Z",
+   "topic": "On being the underdog at most tournaments",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-7000ea209746e6",
    "type": "quote",
@@ -1452,42 +1483,6 @@
    "topic": "On criticism of Zverev's 2026 Grand Slam titles",
    "setting": "at the tournament in St. Petersburg",
    "sourceHash": "23d0cc24f27f3c84",
-   "publishedAt": "2026-12-02T16:23:31.045Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-eb0486c5e7a582",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-02T15:15:18.000Z",
-   "members": [
-    "quote-431477eba9e7cc",
-    "quote-7a70dd24a27cb8"
-   ],
-   "memberHash": "b9a6b2b430c680c2",
-   "digestedAt": "2026-12-02T16:03:25.038Z",
-   "blocks": [
-    {
-     "label": "on his goal of winning 20 Grand Slams",
-     "text": "If we look at the next 10 years, it's a bit of a stretch... To be honest, yes. I hope it continues at this pace, but in tennis you have to give your best every season, and that's the most difficult part.",
-     "from": [
-      "quote-7a70dd24a27cb8",
-      "quote-431477eba9e7cc"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "d6b6e8d075e7780a",
    "publishedAt": "2026-12-02T16:23:31.045Z",
    "file": "news-ticker/tour-2026.json"
   }
