@@ -476,17 +476,6 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <a class="btn" id="upgradeBtn" href="funnel.html">Upgrade to Pro</a>
   </section>
 
-  <!-- MTO ALERTS (Sharp+ only, founder 2026-12-07): a personal invite to the Telegram channel; functions/telegramAccess.js -->
-  <section class="card hoverable" id="mtoCard" style="display:none">
-    <div class="row">
-      <div class="row-l">
-        <div class="rl">MTO alerts on Telegram</div>
-        <div class="rs">Every ATP medical timeout, posted live. Included in Sharp+.</div>
-      </div>
-      <div class="row-r"><button class="btn" id="mtoJoin">Join the channel</button></div>
-    </div>
-  </section>
-
   <!-- PREFERENCES -->
   <section class="card hoverable">
     <div class="card-h">Preferences</div>
@@ -551,6 +540,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <div class="card-h">Dropping odds alerts</div>
     <div id="dropBody"></div>
     <div class="msg" id="dropMsg"></div>
+  </section>
+
+  <!-- MTO ALERTS (owner 2026-12-07): Sharp+ — each medical timeout for the tours the member ticks, sent by the same bot -->
+  <section class="card hoverable" id="mtoCard">
+    <div class="card-h">MTO alerts</div>
+    <div id="mtoBody"></div>
+    <div class="msg" id="mtoMsg"></div>
   </section>
 
   <!-- SECURITY -->
@@ -704,23 +700,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('planName').textContent = pm.label;
     var until = user.plan === 'pro' && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
-    $('mtoCard').style.display = user.tier === 'pro' ? '' : 'none';
     var up = $('upgradeBtn');
     if (user.plan === 'pro'){ up.style.display='none'; }
     else { up.style.display=''; up.textContent = 'Upgrade to Pro'; }
   }
-
-  /* ---------- MTO Telegram channel (Sharp+) ---------- */
-  $('mtoJoin').addEventListener('click', function(){
-    var btn = this, tab = window.open('', '_blank');   // opened in the click itself, or the browser blocks it
-    btn.disabled = true;
-    firebase.auth().currentUser.getIdToken()
-      .then(function(t){ return fetch('https://us-central1-tennis-edge-75cd9.cloudfunctions.net/mtoInvite', { method:'POST', headers:{ Authorization:'Bearer ' + t } }); })
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.url) throw new Error(d.error || 'Could not get the invite.'); return d.url; }); })
-      .then(function(url){ if (tab) tab.location = url; else location.href = url; })
-      .catch(function(err){ if (tab) tab.close(); toast(err.message || 'Could not get the invite.'); })
-      .then(function(){ btn.disabled = false; });
-  });
 
   /* ---------- odds format (segmented) ---------- */
   function renderOdds(){
@@ -941,7 +924,42 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     // the first visit makes the link code (the same code the Sharp drops page uses)
     if(!c && !renderDrop._making){ renderDrop._making = true; dropSave(st).then(function(){ renderDrop._making = false; }); }
   }
-  document.addEventListener('click', function(){ var b = $('dropBody'); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); });
+  document.addEventListener('click', function(){ ['dropBody', 'mtoBody'].forEach(function(id){ var b = $(id); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); }); });
+
+  /* ---------- MTO alerts (owner 2026-12-07) ----------
+     Sharp+ and admins: on/off and the tours (ATP, Challenger; men's singles), saved through the one core like the card
+     above. Same Telegram link and bot; the bot follows within 10 minutes (the member sync). */
+  function mtoSet(){ return DC.normalizeMtoAlerts(user.sharpDrops && user.sharpDrops.mtoAlerts); }
+  function mtoSave(next, open){
+    setMsg('mtoMsg', 'Saving…', true);
+    return Stennisfy.updateProfile({ sharpDrops: { mtoAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+      .then(function(u){ user = u; renderMto(open); setMsg('mtoMsg', 'Saved. The bot follows within 10 minutes.', true); })
+      .catch(function(err){ renderMto(open); setMsg('mtoMsg', (err && err.message) || 'Could not save.', false); });
+  }
+  function renderMto(open){
+    if(!DC || !DC.normalizeMtoAlerts){ $('mtoCard').style.display='none'; return; }
+    if(!dropAllowed()){
+      $('mtoBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time a medical timeout is called.',
+        '<a class="btn" href="funnel.html">See plans</a>');
+      return;
+    }
+    var st = mtoSet(), tg = dropTg || {};
+    $('mtoBody').innerHTML =
+        dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. The same bot as Dropping odds alerts.')
+                                      : 'Link Telegram once in Dropping odds alerts above. Both use the same bot.', '')
+      + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
+      + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
+    if(open && $(open)) $(open).classList.add('open');
+    $('mtoTog').onclick = function(){ var n = mtoSet(); n.enabled = !n.enabled; mtoSave(n); };
+    $('mtoBody').querySelector('[data-drop-open]').onclick = function(e){ e.stopPropagation(); $('mtoTours').classList.toggle('open'); };
+    $('mtoTours').querySelectorAll('.dd-opt').forEach(function(o){
+      o.onclick = function(e){ e.stopPropagation();
+        var n = mtoSet(), v = o.getAttribute('data-drop-opt'), i = n.tours.indexOf(v);
+        if(i >= 0) n.tours.splice(i, 1); else n.tours.push(v);
+        mtoSave(n, 'mtoTours');
+      };
+    });
+  }
 
   /* ---------- boot (protected route) ---------- */
   Stennisfy.requireAuth('auth.html').then(function(u){
@@ -957,6 +975,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     renderTz();
     renderNotif();
     renderDrop();
+    renderMto();
     // Password last-changed: Firebase exposes no password-change timestamp, so
     // the sublabel renders an em dash (never the export's standby "3 months ago").
   });

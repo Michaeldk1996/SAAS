@@ -13,10 +13,9 @@ name: Deploy Whop Webhook (Firebase Functions)
 #   KIT_API_KEY               - (optional) Kit API key (written to functions/.env as
 #                               STENNISFY_KIT_API_KEY: Firebase reserves KIT_): buyers get the Kit tag
 #                               "Stennisfy member"; without it Kit is left alone
-#   TELEGRAM_ACCESS_BOT_TOKEN - (optional) token of the access bot (its own bot, NOT the drop bot), admin of the MTO
-#                               channel with "Invite users via link" + "Ban users". With it and TELEGRAM_MTO_CHAT_ID,
-#                               Sharp+ members are let into the MTO channel and removed when Sharp+ ends
-#                               (functions/telegramAccess.js); without it that part answers "not configured"
+#   TELEGRAM_ACCESS_BOT_TOKEN - (optional) the retired MTO channel access bot: only used to switch its webhook off.
+#                               The MTO channel invite was replaced by personal MTO alerts (owner 2026-12-07,
+#                               tools/sharp-mto.sql); the three functions it fed are deleted by this workflow.
 # The Sharp / Sharp+ product ids are in functions/index.js (PRODUCT_TIER).
 
 on:
@@ -64,8 +63,6 @@ jobs:
           WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
           WHOP_WEBHOOK_SECRET: ${{ secrets.WHOP_WEBHOOK_SECRET }}
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
-          TELEGRAM_ACCESS_BOT_TOKEN: ${{ secrets.TELEGRAM_ACCESS_BOT_TOKEN }}
-          TELEGRAM_MTO_CHAT_ID: ${{ secrets.TELEGRAM_MTO_CHAT_ID }}
         run: |
           if [ -z "$WHOP_WEBHOOK_SECRET" ]; then
             echo "::error::Missing repository secret WHOP_WEBHOOK_SECRET"; exit 1
@@ -78,30 +75,29 @@ jobs:
           if [ -z "$KIT_API_KEY" ]; then
             echo "::warning::No KIT_API_KEY: buyers are not tagged in Kit, so the checkout reminder also reaches them"
           fi
-          if [ -z "$TELEGRAM_ACCESS_BOT_TOKEN" ] || [ -z "$TELEGRAM_MTO_CHAT_ID" ]; then
-            echo "::warning::No TELEGRAM_ACCESS_BOT_TOKEN / TELEGRAM_MTO_CHAT_ID: the MTO channel invite answers 'not configured'"
-          fi
-          printf 'WHOP_WEBHOOK_SECRET=%s\nWHOP_API_KEY=%s\nSTENNISFY_KIT_API_KEY=%s\nTELEGRAM_ACCESS_BOT_TOKEN=%s\nTELEGRAM_MTO_CHAT_ID=%s\n' "$WHOP_WEBHOOK_SECRET" "$WHOP_API_KEY" "$KIT_API_KEY" "$TELEGRAM_ACCESS_BOT_TOKEN" "$TELEGRAM_MTO_CHAT_ID" > functions/.env
+          printf 'WHOP_WEBHOOK_SECRET=%s\nWHOP_API_KEY=%s\nSTENNISFY_KIT_API_KEY=%s\n' "$WHOP_WEBHOOK_SECRET" "$WHOP_API_KEY" "$KIT_API_KEY" > functions/.env
 
       - name: Self-check the access logic
-        run: node functions/test/access.test.js && node functions/test/telegram-access.test.js
+        run: node functions/test/access.test.js
 
       - name: Deploy whopWebhook
         run: |
-          firebase deploy --only functions:whopWebhook,functions:mtoInvite,functions:mtoTelegramHook,functions:mtoAccessSync \
+          firebase deploy --only functions:whopWebhook \
             --project "$FIREBASE_PROJECT" --non-interactive --force
 
-      # Telegram sends the access bot's join requests to mtoTelegramHook, signed with sha256(token) (hookSecret).
-      - name: Point the access bot at mtoTelegramHook
+      # The MTO channel invite is retired (owner 2026-12-07: personal MTO alerts instead). Idempotent: a function already
+      # gone is not an error; the access bot stops receiving join requests.
+      - name: Remove the retired MTO channel access
         env:
           TELEGRAM_ACCESS_BOT_TOKEN: ${{ secrets.TELEGRAM_ACCESS_BOT_TOKEN }}
         run: |
-          if [ -z "$TELEGRAM_ACCESS_BOT_TOKEN" ]; then echo "No access bot token: skipped"; exit 0; fi
-          secret=$(printf '%s' "$TELEGRAM_ACCESS_BOT_TOKEN" | sha256sum | cut -d' ' -f1)
-          curl -sS --fail-with-body "https://api.telegram.org/bot${TELEGRAM_ACCESS_BOT_TOKEN}/setWebhook" \
-            --data-urlencode "url=https://us-central1-${FIREBASE_PROJECT}.cloudfunctions.net/mtoTelegramHook" \
-            --data-urlencode "secret_token=${secret}" \
-            --data-urlencode 'allowed_updates=["chat_join_request"]'
+          existing=$(firebase functions:list --project "$FIREBASE_PROJECT" 2>/dev/null | grep -oE 'mtoInvite|mtoTelegramHook|mtoAccessSync' | sort -u | tr '\n' ' ')
+          if [ -n "$existing" ]; then
+            firebase functions:delete $existing --region us-central1 --project "$FIREBASE_PROJECT" --force
+          else echo "No MTO access functions left"; fi
+          if [ -n "$TELEGRAM_ACCESS_BOT_TOKEN" ]; then
+            curl -sS --fail-with-body "https://api.telegram.org/bot${TELEGRAM_ACCESS_BOT_TOKEN}/deleteWebhook"
+          fi
 
       - name: Print webhook URL
         run: |

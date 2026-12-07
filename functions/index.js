@@ -256,11 +256,6 @@ async function handleEvent(action, data) {
   return { status: 'ok', uid, plan: doc.plan, accessUntil: a.active && a.accessUntil ? a.accessUntil.toISOString() : null, kit };
 }
 
-// MTO Telegram channel for Sharp+ members: invite, let in, remove (functions/telegramAccess.js).
-const telegramAccess = require('./telegramAccess');
-exports.mtoInvite = telegramAccess.mtoInvite;
-exports.mtoTelegramHook = telegramAccess.mtoTelegramHook;
-exports.mtoAccessSync = telegramAccess.mtoAccessSync;
 
 exports.accessFor = accessFor;
 exports.syncKitMember = syncKitMember;
