@@ -7,6 +7,7 @@ name: sharp-drops
 #             Book drops (owner 2026-12-07): also applies tools/sharp-book-drops.sql and schedules sharp-book-drops (30 s).
 #             MTO alerts (owner 2026-12-07): also applies tools/sharp-mto.sql and schedules sharp-bot-mto (10 s).
 #   live-on   config.live = true (alerts reach linked members).    live-off   config.live = false.
+#   open      config.beta_only = false: every Sharp+ member, not only admins (owner opened it 2026-12-07).  close   back to admins.
 #   report    the read-back only.                                   rollback   unschedule both jobs (tables stay).
 # Main only. Changes no other bot, no Telegram secret, no Firestore rule.
 on:
@@ -16,7 +17,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [report, sync, install, live-on, live-off, rollback]
+        options: [report, sync, install, live-on, live-off, open, close, rollback]
         default: report
 permissions:
   contents: read
@@ -56,6 +57,9 @@ jobs:
           if mode == 'rollback':
               st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops', 'sharp-bot-mto')")
               print('rollback HTTP', st, r if st >= 400 else ''); sys.exit(1 if st >= 400 else 0)
+          if mode in ('open', 'close'):
+              st, r = sql(f"update sharp_bot.config set beta_only = {'false' if mode == 'open' else 'true'} where id; select beta_only from sharp_bot.config")
+              print(mode, 'HTTP', st, r); sys.exit(1 if st >= 400 else 0)
           if mode in ('live-on', 'live-off'):
               st, r = sql(f"update sharp_bot.config set live = {'true' if mode == 'live-on' else 'false'} where id; select live from sharp_bot.config")
               print(mode, 'HTTP', st, r); sys.exit(1 if st >= 400 else 0)
@@ -79,7 +83,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          SHARP_BETA: '1'
+          SHARP_BETA: '0'   # owner 2026-12-07: members are synced (Sharp+ only, rowFor); sharp_bot.config.beta_only still gates sending
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT is not set — no sync"; exit 1; fi
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"

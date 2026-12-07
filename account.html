@@ -882,6 +882,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+esc(x)+'</div>';
         }).join('') + '</div></div>';
   }
+  // one tap: Telegram opens the bot with "/start <code>" ready, the member taps Start (the bot reads it as the code)
+  var ALERTS_BOT = 'StennisfyBot';
+  function tgOpen(c){ return c ? '<a class="btn" href="https://t.me/'+ALERTS_BOT+'?start='+encodeURIComponent(c)+'" target="_blank" rel="noopener">Open in Telegram</a>' : ''; }
   function dropRow(l, sub, r){ return '<div class="row"><div class="row-l"><div class="rl">'+l+'</div><div class="rs">'+sub+'</div></div><div class="row-r">'+r+'</div></div>'; }
   function renderDrop(open){
     if(!DC){ $('dropCard').style.display='none'; return; }
@@ -894,10 +897,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
     var tg = dropTg || {};
     var state = tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. Send /stop to the bot to pause.')
-                          : 'Open the Stennisfy alerts bot in Telegram and send this message once. Linking takes up to 10 minutes.';
+                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes up to 10 minutes.';
     $('dropBody').innerHTML =
         dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
-                                                    + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : ''))
+                                                    + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
       + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" id="dropTog"><span class="knob"></span></span>')
       + dropRow('Bookmakers', 'Only drops at the bookmakers you tick are sent.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books))
       + dropRow('Drop size', 'How far the price must fall within 10 minutes.',
@@ -922,7 +925,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       });
     });
     // the first visit makes the link code (the same code the Sharp drops page uses)
-    if(!c && !renderDrop._making){ renderDrop._making = true; dropSave(st).then(function(){ renderDrop._making = false; }); }
+    if(!c && !renderDrop._making){ renderDrop._making = true; dropSave(st).then(function(){ renderDrop._making = false; renderMto(); }); }
   }
   document.addEventListener('click', function(){ ['dropBody', 'mtoBody'].forEach(function(id){ var b = $(id); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); }); });
 
@@ -946,7 +949,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var st = mtoSet(), tg = dropTg || {};
     $('mtoBody').innerHTML =
         dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. The same bot as Dropping odds alerts.')
-                                      : 'Link Telegram once in Dropping odds alerts above. Both use the same bot.', '')
+                                      : 'Tap Open in Telegram, then Start. One link for both alert cards; it takes up to 10 minutes.', tg.linked ? '' : tgOpen(dropCode()))
       + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');

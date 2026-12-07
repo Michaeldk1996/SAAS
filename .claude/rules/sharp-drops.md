@@ -8,7 +8,9 @@ and the Sharp drops page. Research behind every number: `vigshift-backtest-*-rep
 - **Personal bot DMs.** One Telegram bot; a member links it once and receives only the alerts that match HIS settings.
   **Test:** an alert reaches a member's chat only when every one of his filters passes; a member with no linked chat
   gets nothing; no alert is posted to a shared channel.
-- **Beta: the founder only.** Until the founder opens it, only admin accounts (the `isBspAdmin` allow-list) are synced
+- **Opened 2026-12-07 (owner: all three alert types, Sharp+ members).** The sync writes every member (`SHARP_BETA=0`);
+  every alert type is Sharp+ or admin only in `rowFor`. `sharp-drops.yml` mode `open` / `close` sets `config.beta_only`.
+- **Beta (before 2026-12-07): the founder only.** Until the founder opens it, only admin accounts (the `isBspAdmin` allow-list) are synced
   and receive alerts, and only they see the page. **Test:** the member sync writes no non-admin row; `deliver()` sends
   to no row with `admin = false` while `config.beta_only` is true.
 - **Default rule = favourite under 1.80, drop 2–3% within 5 minutes**, levels ATP, ATP qualifying, Challenger,

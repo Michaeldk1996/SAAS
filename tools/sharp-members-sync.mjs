@@ -28,7 +28,8 @@ export function rowFor(uid, data, admins, beta, now = Date.now()) {
   const da = Core.normalizeDropAlerts(sd.dropAlerts);   // book drops (owner 2026-12-07): Sharp+ and admins only
   const ma = Core.normalizeMtoAlerts(sd.mtoAlerts);     // MTO alerts (owner 2026-12-07): Sharp+ and admins only
   const code = typeof sd.linkCode === 'string' && /^SFY-[A-Z0-9]{6}$/.test(sd.linkCode) ? sd.linkCode : null;
-  return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled, linkCode: code,
+  // every alert type is Sharp+ (or admin) only: opening the beta (owner 2026-12-07) must not reach Sharp or free accounts
+  return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled && (admin || sharpPlus(data, now)), linkCode: code,
            levels: s.levels, dropMin: s.dropMin, dropMax: s.dropMax, priceMin: s.priceMin, priceMax: s.priceMax,
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
            dropEnabled: da.enabled && (admin || sharpPlus(data, now)), dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,

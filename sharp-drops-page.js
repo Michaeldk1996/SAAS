@@ -11,7 +11,7 @@
   'use strict';
   var C = window.SharpDropsCore;
   if (!C) return;
-  var BOT_NAME = '';                 // the bot's @username once the members' bot exists; '' = the drop bot (beta)
+  var BOT_NAME = 'StennisfyBot';     // the alerts bot members link (owner 2026-12-07: the drop bot, @StennisfyBot)
   var DASH = '—', REFRESH_MS = 60000;
   var S = { active: false, feed: null, failed: false, draft: null, saved: null, status: '', timer: null, fixture: null };
 

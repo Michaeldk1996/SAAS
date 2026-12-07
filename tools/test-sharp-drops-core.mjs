@@ -89,6 +89,12 @@ check('Sharp+ whose access ends tomorrow (Firestore timestamp shape) gets them',
 check('an admin gets book drops without a plan', rowFor(admins[0], bd({}), admins, true, NOW_MS).dropEnabled === true);
 check('beta: a Sharp+ non-admin is still not written', rowFor('someone', bd({ plan: 'pro' }), admins, true, NOW_MS) === null);
 
+// opened 2026-12-07: Sharp drops too is Sharp+ (or admin) only
+const sdDoc = (extra) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', settings: { enabled: true } } });
+check('Sharp drops: a Sharp+ member is on, Sharp and free are off, an admin is on',
+  rowFor('someone', sdDoc({ plan: 'pro' }), admins, false, NOW_MS).enabled === true && rowFor('someone', sdDoc({ plan: 'edge' }), admins, false, NOW_MS).enabled === false
+  && rowFor('someone', sdDoc({}), admins, false, NOW_MS).enabled === false && rowFor(admins[0], sdDoc({}), admins, true, NOW_MS).enabled === true);
+
 // MTO alerts (owner 2026-12-07)
 const mo = Core.normalizeMtoAlerts({});
 check('MTO alerts start off, ATP only', mo.enabled === false && mo.tours.join() === 'ATP', JSON.stringify(mo));
