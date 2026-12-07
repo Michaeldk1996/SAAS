@@ -668,9 +668,17 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     const five = bestOf === 5 && nSets === 5, hasMile = milestones.length > 0, final = /\bfinal$/.test(String(round || ''));
     const lostSet = (m.finalScore.sets || []).some((x) => x[l] > x[w]), nW = ['', '', '', 'three', 'four', 'five'][nSets] || String(nSets);
     // founder round 7: the opening tells the story (the occasion, the comeback, the turning point), never a formula
-    const open = [`the moment that decided it ("${W} beat ${L} in ${nSets === 2 || (bestOf === 5 && nSets === 3) ? 'straight sets' : `${nW} sets`}, and the turning point came [when]")`, `what kind of match it was ("${W} was in control from the first game to the last against ${L}", "${W} needed ${nW} sets to get past ${L}, and [what made the difference]")`];
-    if (lostSet) open.push(`the comeback ("After [what happened], ${W} came back from [a set down / two sets to one down] to beat ${L} [in N sets]")`);
-    if (hasMile || occasion) open.push(`the occasion from WHAT IT MEANS ("${W} opened his campaign against [the local player] ${L}, and ...", "At [age], in his final [event], ...")`);
+    // founder round 7: eight story openings, one picked per match among those that fit; each example gives the IDEA, never the words
+    // (the first rewrite copied "the turning point came" into 10 of 45 openings and "in control from the first game to the last" into 5)
+    const straightW = !lostSet;
+    const open = [`the moment that decided it, named in the first sentence (idea: "his best moment came right when the second set was slipping away")`,
+      `a pattern of the match (idea: "every set started the same way, with a break in the first game")`,
+      `what decided a close match (idea: "the big moments on break points made the difference")`,
+      `the score with one clause of what kind of day it was (idea: "6–4, 6–4, 6–3 on a big serving day")`];
+    if (lostSet) open.push(`the comeback, with what he came back from (idea: "after a perfect start, he had to come back from two sets to one down")`);
+    if (straightW && !((dominanceRatio(ms[w]) || 0) >= READ_DR_ONE_SIDED)) open.push(`the contrast with the score (idea: "a lot tougher than the straight-sets score suggests")`);
+    if (straightW && (dominanceRatio(ms[w]) || 0) >= READ_DR_ONE_SIDED) open.push(`how one-sided it was, said plainly (idea: "never gave him a look")`);
+    if (hasMile || occasion) open.push(`the occasion from WHAT IT MEANS (idea: the local player, a debut, a defending champion's first match, a last appearance)`);
     if (timeTold) open.push(...(duration <= TIME_SHORT_MIN ? [`"It took ${W} only [time] to beat ${L} [score]."`] : [`"${W} needed ${five ? 'five sets and ' : ''}[time] to get past ${L}, [score]."`, `"${W} beat ${L} in a ${five ? 'five-setter' : 'three-setter'} of [time], [score], to ..."`, `"${W} came through a [time] battle against ${L}, [score]."`]));
     else if (five) open.push(`"${W} needed five sets to get past ${L}, [score] ..."`, `"${W} beat ${L} in a five-setter, [score], to ..."`);
     if (hasMile) open.push(final ? `"${W} is [what the WHAT IT MEANS section says] after beating ${L} [score] in the final."` : `"${W} is into [what the WHAT IT MEANS section says] after beating ${L} [score]."`);
@@ -689,7 +697,7 @@ export function factSheet({ m, w, l, rep, shard = null, round = null, duration =
     if (styled >= 0 && !/style of play/.test(builtOn)) { const at = lines.indexOf(res[styled]); if (at >= 0) lines.splice(at, 1); }
     const nextUp = ['"Next is [opponent] in [round]."', '"[Opponent] is next."', '"He plays [opponent] in [round]."', '"[Opponent] waits in [round]."', '"Up next: [opponent]."', 'inside the last sentence ("... and now gets [opponent] in [round]")'];
     const lead = ['what he felt at that moment', 'the game or the set the quote is about ("On that game at 5–4 he said:")', 'what it meant to him', 'a short plain "[Name] afterwards:"', 'his own verdict on the match ("[Name] knows ...:")'];
-    add('SHAPE OF THIS REPORT (follow it, so that no two reports are built the same way)', [`Opening sentence, in this form: ${pk(open, 'o')}`, `The quote is introduced through ${pk(lead, 'q')}.`, `The number: ${useSummary ? `use ${/Performance rating/.test(summary[summary.length - 1]) ? 'the performance rating' : 'the dominance ratio'} from the SUMMARY FIGURES section, in the last paragraph or as the number of the report` : pk(stat, 's')}`,
+    add('SHAPE OF THIS REPORT (follow it, so that no two reports are built the same way)', [`Opening sentence, in this form: ${pk(open, 'o')}. Take the idea, never the example's words: "the turning point came", "in control from the first game to the last" and "opened his campaign" are phrases the other reports of the week already use`, `The quote is introduced through ${pk(lead, 'q')}.`, `The number: ${useSummary ? `use ${/Performance rating/.test(summary[summary.length - 1]) ? 'the performance rating' : 'the dominance ratio'} from the SUMMARY FIGURES section, in the last paragraph or as the number of the report` : pk(stat, 's')}`,
       `Last paragraph: open it with ${pk(close, 'c')} and build it on ${builtOn}.`, ...(final ? [] : [`The next opponent: ${pk(nextUp, 'n')}`])]); }
   // the founder's phrases: each report is offered a few of them, so no sentence returns in every report
   const ph = PHRASES.map((x, i) => [crypto.createHash('sha256').update(`${m.id}|${i}`).digest('hex'), x]).sort((x, y) => x[0].localeCompare(y[0])).slice(0, 4).map((x) => x[1]);
