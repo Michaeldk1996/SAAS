@@ -166,7 +166,7 @@ Source: his "Round 8 training" brief (Parts A–F; kept outside the repo). Repla
 - **Errors per point (B7):** in a match of 4+ sets, a count of 50+ also comes as a rate ("around 0.25 unforced errors per point"). Holds to love are no longer on the sheet.
 - **The head to head from the winner's side (B2):** "who has lost all 4 of their meetings" is refused.
 - **The next opponent is never bare:** "Up next: X." / "X is next." is refused.
-- **Refused as nonsense or filler:** "not the easiest performance / scoreline", "A hard-earned win this was not", "on a day when he had to lose a set before …", "after losing the first set … came back from a set down", "finished the match on X's serve", "the difference between the two players was clear", "were less good"; banned: "Credit to him", "lost it badly", "back and forth".
+- **Refused as nonsense or filler:** "not the easiest performance / scoreline", "A hard-earned win this was not", "on a day when he had to lose a set before …", "after losing the first set … came back from a set down", "finished the match on X's serve", "the difference (or gap) between the two players was clear", "were less good"; banned: "Credit to him", "lost it badly", "back and forth".
 - **His own phrases are rationed too** (once per 10 reports, never two in a row): "needed X break points but finally broke", "Now, the next one is a real test", "got better with every set", "looks more and more comfortable", "will be difficult to beat this week", "the trend inside the match is positive", "not his best day on serve", "is into the round of 32".
 - **Data checked (B3, B5):** Baez's 64% average on hard is right (63.5%, 25 matches in the 52 weeks before the event). Averages come only from the last 52 weeks (round 7).
 

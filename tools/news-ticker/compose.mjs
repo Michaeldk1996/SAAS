@@ -91,7 +91,7 @@ export const OPINION_RE = /\b(?:I|me|my)\b|\bwhat (?:made|makes|kept|got|stands?
 // round 8b: sentences that do not make sense or say nothing, and three more banned formulas
 export const BANNED_R8B = [[/\bnot the easiest (?:performance|scoreline)\b/i, '"not the easiest performance / scoreline" does not make sense'], [/\ba hard-earned win this was not\b/i, '"A hard-earned win this was not"'],
   [/\bon a day when he had to lose a set before\b/i, '"on a day when he had to lose a set before he found his level"'], [/\bafter losing the first set\b[^.]*\bcame back from a set down\b/i, 'the same thing said twice ("after losing the first set ... came back from a set down")'],
-  [/\bfinished the match on \w+'s serve\b/i, 'filler: "finished the match on X\'s serve"'], [/\bthe difference between the two players was clear\b/i, 'filler: "the difference between the two players was clear"'],
+  [/\bfinished the match on \w+'s serve\b/i, 'filler: "finished the match on X\'s serve"'], [/\bthe (?:difference|gap) between the two (?:players|of them) was clear\b/i, 'filler: "the difference / gap between the two players was clear"'],
   [/\b(?:were|was) less good\b/i, 'a stiff phrase ("were less good")'], [/\bcredit to him\b/i, '"Credit to him"'], [/\blost it badly\b|\blost the set badly\b/i, '"lost it badly"'], [/\bback and forth\b/i, '"back and forth"']];
 export const NOTES_LOSER_MAX_STORY = 3;     // the loser's notes when he retired or the story depends on him (his body), else NOTES_LOSER_MAX
 // formulas the founder banned in round 7 (each is refused by the check)
