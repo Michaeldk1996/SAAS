@@ -2,8 +2,41 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-07T16:15:03.420Z",
+ "updatedAt": "2026-12-07T16:44:52.014Z",
  "items": [
+  {
+   "id": "quote-f6ea1aa15d4ca2",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-07T16:14:33.169Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I miss him, tennis needs him",
+   "originalText": "Il me manque, le tennis a besoin de lui",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "La DH Les Sports+",
+   "sourceUrl": "https://www.dhnet.be/sports/tennis/2026/12/07/carlos-alcaraz-a-t-il-trouve-lamour-lespagnol-a-ete-repere-avec-une-celebre-mannequin-a-miami-WAY2DBSG2VGZFESMPUXLYDQ7LI/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Jannik Sinner's prolonged absence from tennis",
+   "settingTried": true,
+   "sourceHash": "c7ccfc57f484c4f7",
+   "publishedAt": "2026-11-26T02:06:51.017Z",
+   "revisedAt": "2026-12-07T16:44:52.014Z",
+   "revision": 2
+  },
   {
    "id": "quote-49c68888ea8d7a",
    "type": "quote",
@@ -2282,39 +2315,6 @@
    ],
    "sourceHash": "d487eb92ef42f13c",
    "publishedAt": "2026-11-26T07:08:11.520Z"
-  },
-  {
-   "id": "quote-f6ea1aa15d4ca2",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-11-26T06:30:18.164Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I miss him, tennis needs him",
-   "originalText": "Il me manque, le tennis a besoin de lui",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "La DH Les Sports+",
-   "sourceUrl": "https://www.dhnet.be/sports/tennis/2026/11/26/open-daustralie-sinner-forfait-pour-lopen-daustralie-apres-son-operation-du-genou-HRBUUS2G2VE2PDUINRV54GNRVA/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Jannik Sinner's prolonged absence from tennis",
-   "settingTried": true,
-   "sourceHash": "f1bfee957aba3b9b",
-   "publishedAt": "2026-11-26T02:06:51.017Z",
-   "revisedAt": "2026-11-26T06:38:02.291Z",
-   "revision": 1
   },
   {
    "id": "quote-797d7f3bddbbe3",
@@ -8106,47 +8106,6 @@
    "model": "claude-opus-5-5"
   },
   {
-   "id": "digest-8c342461fe77c1",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-11-26T06:30:18.164Z",
-   "members": [
-    "quote-611a6472c5f726",
-    "quote-f6ea1aa15d4ca2",
-    "quote-f8e9bc79d4870a"
-   ],
-   "memberHash": "870c3146b4c0af00",
-   "digestedAt": "2026-11-28T10:55:14.105Z",
-   "blocks": [
-    {
-     "label": "on Sinner's knee surgery and comeback",
-     "text": "The decision of making the surgery, I think his team made a good decision. He's young, has a lot of years ahead of him. I'm sure he's going to come back even stronger, even better.",
-     "from": [
-      "quote-f8e9bc79d4870a",
-      "quote-611a6472c5f726"
-     ]
-    },
-    {
-     "label": "on Sinner's prolonged absence from tennis",
-     "text": "I miss him, tennis needs him.",
-     "from": [
-      "quote-f6ea1aa15d4ca2"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5"
-  },
-  {
    "id": "digest-a7a98c888fe3a0",
    "type": "digest",
    "version": 1,
@@ -8196,6 +8155,39 @@
      "text": "No, not at all. It's not a court case. It's a... what is it called?",
      "from": [
       "quote-0ee6b1e1c93196"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
+  },
+  {
+   "id": "digest-8c342461fe77c1",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-11-26T05:45:00.000Z",
+   "members": [
+    "quote-611a6472c5f726",
+    "quote-f8e9bc79d4870a"
+   ],
+   "memberHash": "56e18e5f335148ca",
+   "digestedAt": "2026-12-07T16:44:52.014Z",
+   "blocks": [
+    {
+     "label": "on Sinner's knee surgery and comeback",
+     "text": "The decision of making the surgery, I think his team made a good decision. He's young, has a lot of years ahead of him. I'm sure he's going to come back even stronger, even better.",
+     "from": [
+      "quote-f8e9bc79d4870a",
+      "quote-611a6472c5f726"
      ]
     }
    ],
