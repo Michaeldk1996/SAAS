@@ -12,7 +12,9 @@
  */
 const crypto = require('crypto');
 const { onRequest } = require('firebase-functions/v2/https');
-const { onDocumentWritten } = require('firebase-functions/v2/firestore');
+// 1st gen for the document trigger: a 2nd gen one needs Eventarc / Pub/Sub roles the deploy key may not grant
+// (deploy run 47729568770, 2026-12-07: "failed to modify the IAM policy").
+const functionsV1 = require('firebase-functions/v1');
 const { defineString } = require('firebase-functions/params');
 const logger = require('firebase-functions/logger');
 const admin = require('firebase-admin');
@@ -132,9 +134,9 @@ exports.mtoTelegramHook = onRequest({ region: 'us-central1', cors: false }, asyn
   }
 });
 
-exports.mtoAccessSync = onDocumentWritten({ document: 'users/{uid}', region: 'us-central1' }, async (event) => {
+exports.mtoAccessSync = functionsV1.region('us-central1').firestore.document('users/{uid}').onWrite(async (change, context) => {
   if (!BOT_TOKEN.value().trim() || !CHAT_ID.value().trim()) return;
-  const after = event.data.after.exists ? event.data.after.data() : null;
-  const result = await syncAccess(realIo(), event.params.uid, after);
-  if (result === 'removed') logger.info('MTO channel: member removed', { uid: event.params.uid });
+  const after = change.after.exists ? change.after.data() : null;
+  const result = await syncAccess(realIo(), context.params.uid, after);
+  if (result === 'removed') logger.info('MTO channel: member removed', { uid: context.params.uid });
 });
