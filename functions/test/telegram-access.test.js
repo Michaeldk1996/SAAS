@@ -5,7 +5,7 @@ const load = Module._load;
 Module._load = function (req, ...rest) {
   if (req === 'firebase-admin') return { initializeApp() {}, firestore: () => ({}) };
   if (req === 'firebase-functions/v2/https') return { onRequest: (o, f) => f };
-  if (req === 'firebase-functions/v2/firestore') return { onDocumentWritten: (o, f) => f };
+  if (req === 'firebase-functions/v1') return { region: () => ({ firestore: { document: () => ({ onWrite: (f) => f }) } }) };
   if (req === 'firebase-functions/params') return { defineString: () => ({ value: () => '' }) };
   if (req === 'firebase-functions/logger') return { info() {}, warn() {}, error() {} };
   return load.call(this, req, ...rest);
