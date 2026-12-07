@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { styleEarned, occasionLines, factSheet, checkComposed, composeReport, assemble, setStory, tiebreakScores, pathLines, physicalParagraph, matchQuotes, roundCode, noCommaBefore, milestoneLines, COMPOSE_VERSION } from './news-ticker/compose.mjs';
+import { styleEarned, occasionLines, factSheet, checkComposed, composeReport, assemble, setStory, tiebreakScores, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, COMPOSE_VERSION } from './news-ticker/compose.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FX = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/fixtures/news-compose/stockholm-sf.json'), 'utf8'));
@@ -22,7 +22,7 @@ const rc = (c) => roundCode(String(c.tournamentRound).split(' - ').pop().trim().
 const QUOTES = matchQuotes(M, '12179838', FX.quotes);
 const SHEET = factSheet({ m: M, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', card: FX.card, quotes: QUOTES, path: pathLines(M, w, FX.cards, rc, false) });
 const SUR = new Set(['sinner', 'alcaraz', 'fritz', 'musetti', 'tirante']);
-const GOOD = `Fritz beat Musetti 6–4, 6–2 in the SF to reach the final. It was a very convincing win in straight sets.
+const GOOD = `Fritz beat Musetti 6–4, 6–2 in the SF to reach the final. For me, it was a very convincing win in straight sets.
 
 The first set was decided by one break. Fritz broke for 2–1 and that was enough to take it. The second set was a different Fritz: he broke for 2–1 and again for 4–1 and made only 1 unforced error in the whole set. He explained it himself: "I just lost to Lorenzo in a final not too long ago, so I knew I had to change a lot of things and play a certain type of way. I executed what I wanted to do really well."
 
@@ -49,7 +49,8 @@ await ok('the sheet carries the result, the breaks in playing order, both box sc
     yes(/## NOT GOOD IN THE WINNER'S MATCH[^\n]*\nFritz made 54 unforced errors against 47 winners\.\nFritz made 11 double faults\./.test(bad), bad.split('## BOX')[0].slice(-300)); yes(!/NOT GOOD IN THE WINNER/.test(t), 'a clean match has no such section'); }
   yes(!/SUMMARY FIGURES/.test(factSheet({ m: { ...M, matchStats: { p1: { ...M.matchStats.p1, 'Points:Return Points Won': 38, 'Points:Service Points Won': 66 }, p2: M.matchStats.p2 } }, w, l, rep: null }).text), 'an ordinary one is not');
   // founder 2026-11-15: never a figure per set, no recap of the week, head to head only in a big rivalry
-  yes(!/in the (first|second) set: \d+ aces/.test(t) && !/this week/.test(t) && !/[Hh]ead.to.head|first meeting/.test(t), 'per-set numbers, a week recap or a head to head is on the sheet');
+  // round 8b (A2): his earlier rounds this week are on the sheet as box-score facts; no other week recap
+  yes(!/in the (first|second) set: \d+ aces/.test(t) && !/this week/.test(t.replace(/^.* this week: beat .*$/gm, '').replace(/^.*has dropped \d+ sets? this week.*$/gm, '')) && !/[Hh]ead.to.head|first meeting/.test(t), 'per-set numbers, a week recap or a head to head is on the sheet');
   yes(/## CONDITIONS\n/.test(t), 'every sheet says what the conditions are');
   yes(/(best shot of Fritz|Fritz did most of his damage with the forehand|forehand of Fritz made the difference|winners of Fritz came from the forehand|forehand was the big weapon of Fritz)/.test(t), 'the forehand of Fritz is named (13 to 6), in one of the wordings');
   yes(!/(of|with the) Musetti|Musetti (did|missed|played)|backhand of|errors of Fritz|all or nothing/.test(t.split('## SHOT NUMBERS')[1].split('##')[0].replace(/^Musetti: .*$/gm, '')), 'no best shot under 10 winners, no weak side under 12 errors');
@@ -164,9 +165,8 @@ await ok('refuses a shot, the body or a title that no line of the sheet carries 
   yes(!check(GOOD).failures.some((f) => /next opponent/.test(f)), 'named: no failure');
   yes(!checkComposed(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Now for the final.'), { ...SHEET, isFinal: true }, { surnames: SUR }).failures.some((f) => /next opponent/.test(f)), 'a final has no next opponent');
 });
-await ok('refuses a comma before "but" or "and" (founder 2026-11-14) — outside a quotation only', () => {
-  refuses(GOOD.replace('and that was enough to take it', ', but that was enough to take it'), /comma before "but"/);
-  refuses(GOOD.replace('he broke for 2–1 and again for 4–1', 'he broke for 2–1, and again for 4–1'), /comma before "and"/);
+await ok('a comma before "but" or "and" is kept (founder round 8b, C27: punctuation as in his models, which keep it)', () => {
+  eq(check(GOOD.replace('and that was enough to take it', ', but that was enough to take it').replace(' , but', ', but')).failures, []);
 });
 await ok('a wing with most of the winners AND most of the errors is "all or nothing" / "high risk and high reward", and the wording changes from match to match', () => {
   const card = JSON.parse(JSON.stringify(FX.card)); card.p1.fhWinners = 20; card.p1.bhWinners = 8; card.p1.fhUnforced = 18; card.p1.bhUnforced = 9;
@@ -193,7 +193,9 @@ await ok('the first sentence gives the score; no chain of very short sentences; 
 await ok('the way on is one line: the next opponent, or the title; nobody\'s week is told again', () => {
   const t = pathLines(FX.cards.find((c) => c.id === 'past-12179750'), 'p2', FX.cards, rc, false);
   // founder round 7 (2026-12-07): from the second round on, the next opponent's week in round order (only what he had won before this match)
-  eq(t, ['Next for Tirante: Fritz in the final.', 'The week of Fritz so far, in round order: beat Norrie in straight sets (the round of 16), then walkover from Rune, no match played (the QF). Introduce him by it in one clause, in this order, never with scores.']);
+  // round 8b (B1): his week runs up to his next match, so it ends with the same round as this one (the SF), with its box-score facts (A3)
+  eq(t.slice(0, 3), ['Next for Tirante: Fritz in the final.', 'The week of Fritz so far, in round order: beat Norrie in straight sets (the round of 16), then walkover from Rune, no match played (the QF), then beat Musetti in straight sets (the SF). Introduce him by his LATEST result, never with scores.',
+    'Fritz in his latest match (the SF): beat Musetti in straight sets, dominance ratio 2.10, 71% of first serves in, 81% of first-serve points won. Build the angle for the next match from this and Tirante\'s own numbers (founder: "Marozsan faced 12 break points; Medvedev returns too well to let him off with that many").']);
   eq(pathLines(FX.cards.find((c) => c.id === 'past-12179750'), 'p2', FX.cards, rc, true), ['This was the final: Tirante wins the title.']);
 });
 await ok('physical facts: where in the set, the pattern across rounds, the follow-up of a flagged player, never a reason; no paragraph is added by code', () => {
@@ -256,7 +258,7 @@ await ok('founder corrections 2026-11-17: the verdict follows the numbers, the o
 await ok('our read of the match (founder 2026-11-17): how the points compare with the score, serves that did not come back, holds to love, the second serve, the rallies — from our own numbers only', () => {
   const read = (t) => (t.split('## OUR READ OF THE MATCH')[1] || '').split('##')[0];
   const base = read(SHEET.text.replace('', '')), withCard = read(factSheet({ m: M, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', card: FX.card }).text);
-  yes(withCard.includes('Fritz held to love 3 times.') && withCard.includes('Fritz did not face a single break point.') && withCard.includes('Fritz won more points than Musetti in the short rallies and in the long ones.'), withCard);
+  yes(!withCard.includes('held to love') && withCard.includes('Fritz did not face a single break point.') && withCard.includes('Fritz won more points than Musetti in the short rallies and in the long ones.'), withCard);
   void base;
   // two 6–4 sets with a dominance ratio of 2.10: the points were more one-sided than the score
   const tight = { ...M, finalScore: { ...M.finalScore, display: '6-4, 6-4', sets: [{ p1: 6, p2: 4 }, { p1: 6, p2: 4 }] } };
@@ -278,11 +280,12 @@ await ok('the ATP Finals group stage (founder 2026-11-18): the sheet says which 
   yes(t[1] === 'Next for Zverev: Fils, in another GROUP match. It is not a semi-final, whatever else the sheet says about reaching the semi-finals.', t[1]);
   yes(pathLines(all[0], 'p1', all, grc, false)[0].includes('the first of the 3 group matches'), 'the first group match');
   // a knockout card keeps the plain wording
-  eq(pathLines(M, w, FX.cards, rc, false), ['Next for Fritz: Tirante in the final.', 'The week of Tirante so far, in round order: beat Tabilo in straight sets (the SF). Introduce him by it in one clause, in this order, never with scores.']);
+  { const k = pathLines(M, w, FX.cards, rc, false); eq(k.slice(0, 2), ['Next for Fritz: Tirante in the final.', 'The week of Tirante so far, in round order: beat Tabilo in straight sets (the SF). Introduce him by his LATEST result, never with scores.']); }
   yes(factSheet({ m: all[1], w: 'p1', l: 'p2', rep: null, round: 'group stage', path: t }).text.includes('Zverev beat Shelton 6–2, 7–6 in the group stage.'), 'the result line names the group stage');
 });
 await ok('refuses first person, a named source, an initial, a question, markdown and a missing "All in all"', () => {
-  refuses(GOOD.replace('The second set was a different Fritz:', 'I think the second set was a different Fritz:'), /first person/);
+  refuses(GOOD.replace('The second set was a different Fritz:', 'We think the second set was a different Fritz:'), /"we" \/ "our"/);
+  eq(check(GOOD.replace('The second set was a different Fritz:', 'I think the second set was a different Fritz:')).failures, [], 'round 8b: the first person singular is the founder\'s voice');
   refuses(GOOD.replace('He ended with', 'According to the data he ended with'), /names a source/);
   refuses(GOOD.replace('Fritz beat Musetti', 'Fritz beat L. Musetti'), /initial/);
   refuses(GOOD.replace('Fritz won it with his serve.', 'Did Fritz win it with his serve?'), /question mark/);
@@ -302,14 +305,13 @@ await ok('a text that fails is sent back once with the reasons; a second failure
   // founder 2026-12-02: Grand Slam reports by Fable 5.2, every other by the default model
   { const seen = []; const fetchFn = async (u, o) => { seen.push(JSON.parse(o.body).model); return { ok: true, json: async () => ({ content: [{ type: 'text', text: GOOD }], usage: { input_tokens: 1, output_tokens: 1 } }) }; };
     await composeReport({ ...SHEET, slam: true }, { apiKey: 'k', fetchFn, surnames: SUR }); await composeReport(SHEET, { apiKey: 'k', fetchFn, surnames: SUR });
-    eq([seen[0], seen[seen.length - 1]], ['claude-fable-5-2', 'claude-opus-5-5']);
+    eq([seen[0], seen[seen.length - 1]], ['claude-opus-5-5', 'claude-opus-5-5'], 'founder 2026-12-07: Opus 5.5 for every report, Grand Slams included');
     eq(factSheet({ m: { ...M, tour: 'ATP US Open' }, w, l, rep: null, shard: FX.pbp, round: 'semi-finals', card: FX.card, quotes: QUOTES, path: [] }).slam, true);
     eq(SHEET.slam, false, 'an ATP Finals card is not a Slam'); }
 });
-await ok('a comma before "but" / "and" is removed by code, never inside a quotation, and the report is then published', async () => {
-  eq(noCommaBefore('He broke, but lost. A, B, and C. He said: "yes, and no, but maybe" and left, and won.'), 'He broke but lost. A, B and C. He said: "yes, and no, but maybe" and left and won.');
+await ok('the writer\'s comma before "but" reaches the report unchanged (round 8b)', async () => {
   const r = await composeReport(SHEET, { surnames: SUR, writer: async () => ({ status: 'ok', text: GOOD.replace('and that was enough to take it', ', but that was enough to take it').replace(' , but', ', but') }) });
-  eq([r.status, r.tries], ['ok', 1]); yes(!/, but /.test(r.text.replace(/"[^"]*"/g, '')));
+  eq([r.status, r.tries], ['ok', 1]); yes(/, but that was enough/.test(r.text));
 });
 await ok('assemble: the physical paragraph goes before the verdict, the closing lines last', () => {
   eq(assemble('A.\n\nB.\n\nAll in all, C.', ['Physically, it is something to follow.', 'X took a medical timeout.'], ['R1', 'R2']), 'A.\n\nB.\n\nPhysically, it is something to follow. X took a medical timeout.\n\nAll in all, C.\n\nR1\n\nR2');
@@ -653,14 +655,19 @@ await ok('coaching round 7 (2026-12-07, Australian Open R1): banned formulas, on
   // the sheet names the most impressive figure: a first-serve figure 9+ points above his average, or 20+ aces; never the second serve
   const rep = (fields) => ({ sentences: ['x'], fields: { standouts: fields } });
   const exOf = (fields) => factSheet({ m: M, w, l, rep: rep(fields) }).exclaim;
-  eq(exOf([{ player: 'winner', metric: 'firstWon', value: 88, baseline: 72 }]), '88%', 'round 8: 15+ points above his average');
+  eq(exOf([{ player: 'winner', metric: 'firstWon', value: 88, baseline: 72 }]), null, 'round 8b: a first serve 15+ points above his level is "far above his usual level", no (!!!)');
+  // round 8b: (!!!) for a dominance ratio of 4.00+ (Djokovic's 5.33) or 40+ aces, read from the box score
+  const msX = (o) => { const c = JSON.parse(JSON.stringify(M.matchStats)); Object.assign(c[w], o); return factSheet({ m: { ...M, matchStats: c }, w, l, rep: null }).exclaim; };
+  eq(msX({ 'Points:Return Points Won': 53.3, 'Points:Service Points Won': 90 }), '5.33', 'a 5.33 dominance ratio');
+  eq(msX({ 'Points:Return Points Won': 30, 'Points:Service Points Won': 90 }), null, 'a 3.00 dominance ratio is not (!!!)');
+  eq(msX({ 'Service:Aces': 41 }), '41 aces', '41 aces');
   eq(exOf([{ player: 'winner', metric: 'firstWon', value: 88, baseline: 78 }]), null, 'round 8: 10 points above is no longer (!!!)');
   eq(exOf([{ player: 'winner', metric: 'firstWon', value: 80, baseline: 74 }]), null, '6 points above his average is not (!!!)');
   eq(exOf([{ player: 'winner', metric: 'secondWon', value: 71, baseline: 51 }]), null, 'the second serve never takes (!!!) (Thompson)');
-  eq(exOf([{ player: 'winner', metric: 'aces', value: 41 }, { player: 'winner', metric: 'firstWon', value: 84, baseline: 76 }]), '41 aces');
+
   eq(exOf([{ player: 'winner', metric: 'aces', value: 21 }]), null, 'round 8: 21 aces is no longer (!!!)');
   eq(exOf([{ player: 'loser', metric: 'firstWon', value: 90, baseline: 70 }]), null, 'never the loser');
-  yes(/write "\(!!!\)" right after it/.test(factSheet({ m: M, w, l, rep: rep([{ player: 'winner', metric: 'firstIn', value: 80, baseline: 65 }]) }).text));
+  { const c = JSON.parse(JSON.stringify(M.matchStats)); c[w]['Service:Aces'] = 41; yes(/Write "\(!!!\)" right after it/.test(factSheet({ m: { ...M, matchStats: c }, w, l, rep: null }).text)); }
   // unforced errors: news only above 0.22 a point; in a long match a lower count is refused
   const ms3 = JSON.parse(JSON.stringify(M.matchStats)); ms3.p1['Points:Unforced errors'] = 43; ms3.p1['Points:Winners'] = 35; ms3.p2['Points:Unforced errors'] = 67; ms3.p1.raw = { ...(ms3.p1.raw || {}), 'Points:Total Points Won': { won: 140, total: 266 } };
   const long = { ...M, matchStats: ms3, finalScore: { ...M.finalScore, sets: [{ p1: 5, p2: 7 }, { p1: 6, p2: 3 }, { p1: 6, p2: 4 }, { p1: 7, p2: 6 }] } };
@@ -683,12 +690,14 @@ await ok('coaching round 7 (2026-12-07, Australian Open R1): banned formulas, on
   eq(C.notesForSheet({ m: M, w, l, notes: [ln(1, 'body'), ln(2), ln(3), ln(4)] }).seen.length, 3);
   // the record lines: few tour-level matches; a clearly weaker record at this Grand Slam; nothing dated after the match
   const AO = { ...M, tour: 'Australian Open', date: '2026-01-18' }, row = (t, won, date = '2025-06-01', extra = {}) => ({ level: 'atp', tournament: t, won, date, round: '1/32-finals', ...extra });
-  const few = [...Array(16)].map((_, i) => row('ATP Rio', i % 2 === 0)).concat([row('ATP Rio', true, '2026-05-01'), row('Australian Open', true, '2026-01-14', { round: 'Qualifying' })]);
-  eq(C.recordLines({ m: AO, w, l, histW: few, histL: [] }), ['Fritz had played 16 tour-level main-draw matches (team events not counted) before this one in our records (an inexperienced winner: say it near the top).']);
+  // round 8b (B8): the tour-level count is news under 10 (Fery's 6); 16 is not, and at a Grand Slam the Slam count speaks instead
+  eq(C.recordLines({ m: AO, w, l, histW: [...Array(16)].map((_, i) => row('ATP Rio', i % 2 === 0)), histL: [] }), ['Fritz had played no Grand Slam main-draw matches before this one in our records (0 won): little experience at this level; tie it to the verdict ("a big win for a player with little Grand Slam experience").']);
+  const few = [...Array(6)].map((_, i) => row('ATP Rio', i % 2 === 0)).concat([row('ATP Rio', true, '2026-05-01'), row('Australian Open', true, '2026-01-14', { round: 'Qualifying' })]);
+  eq(C.recordLines({ m: AO, w, l, histW: few, histL: [] }), ['Fritz had played 6 tour-level main-draw matches (team events not counted) before this one in our records (an inexperienced winner: say it near the top).']);
   const ruud = [...Array(8)].map((_, i) => row('Australian Open', i < 4)).concat([...Array(20)].map((_, i) => row('French Open', i < 14)), [...Array(60)].map(() => row('ATP Halle', true)));
   const rl = C.recordLines({ m: AO, w, l, histW: ruud, histL: [] });
-  eq(rl, ["Fritz's record at the Australian Open before this match: 4–4, a weaker record than at the other Grand Slams (14–6 together). Use it only when it explains something in this match, in a full sentence of its own, never in the opening and never as an add-on (\"despite his weaker record ...\")."]);
-  eq(C.recordLines({ m: AO, w, l, histW: [...Array(8)].map((_, i) => row('Australian Open', i < 5)).concat([...Array(20)].map((_, i) => row('French Open', i < 12)), [...Array(60)].map(() => row('ATP Halle', true))), histL: [] }), [], '62% here against 60% elsewhere is no story');
+  eq(rl.filter((x) => !x.startsWith("MOMENTUM")), ["Fritz's record at the Australian Open before this match: 4–4, a weaker record than at the other Grand Slams (14–6 together). Use it only when it explains something in this match, in a full sentence of its own, never in the opening and never as an add-on (\"despite his weaker record ...\")."]);
+  eq(C.recordLines({ m: AO, w, l, histW: [...Array(8)].map((_, i) => row('Australian Open', i < 5)).concat([...Array(20)].map((_, i) => row('French Open', i < 12)), [...Array(60)].map(() => row('ATP Halle', true))), histL: [] }).filter((x) => !x.startsWith("MOMENTUM")), [], '62% here against 60% elsewhere is no story');
   eq(C.recordLines({ m: { ...M, tour: 'ATP Stockholm' }, w, l, histW: ruud, histL: [] }), [], 'not a Grand Slam: no Slam line');
   // the notes step reads press reports and press conferences; the probe can be given the averages from before the event
   yes(/press-conference answers/.test(fs.readFileSync(path.join(ROOT, 'tools/news-ticker/ttv-interviews.mjs'), 'utf8')));
@@ -696,7 +705,7 @@ await ok('coaching round 7 (2026-12-07, Australian Open R1): banned formulas, on
   yes(/\[l\]: null \};   \/\/ founder round 7/.test(fs.readFileSync(path.join(ROOT, 'tools/news-ticker/build-news-ticker.mjs'), 'utf8')), 'the loser is never compared with his average');
   yes(factSheet({ m: AO, w, l, rep: null }).text.includes('Event: Australian Open.'), 'the event is on the sheet ("his final Australian Open" was refused without it)');
   // the founder's own corrected reports are the models
-  yes(C.SYSTEM.includes('Cilic started his Australian Open with two bagels against Altmaier') && !C.SYSTEM.includes('His first serve was the base of it all'), 'models');
+  yes(C.SYSTEM.includes('Cerundolo got better with every set against Dzumhur') && !C.SYSTEM.includes('His first serve was the base of it all'), 'models');
 });
 
 await ok('coaching round 8 (2026-12-07): the one H2H join, a follow-up only for a real concern, "clean" / serve praise / "clutch" only on the numbers, the phrase quotas, the scoreboard, the stat paragraph, aces and double faults, quotes that stand alone', async () => {
@@ -724,9 +733,9 @@ await ok('coaching round 8 (2026-12-07): the one H2H join, a follow-up only for 
   const rec = ['Zverev is into the second round after beating X.'];
   refuses2(GOOD.replace('Fritz beat Musetti 6–4, 6–2 in the SF to reach the final.', 'Fritz is into the second round after beating Musetti 6–4, 6–2.'), { ...SHEET, recent: rec }, /used in one of the last 9 reports/);
   yes(checkComposed(GOOD.replace('Fritz beat Musetti 6–4, 6–2 in the SF to reach the final.', 'Fritz is into the second round after beating Musetti 6–4, 6–2.'), { ...SHEET, recent: [...rec, ...Array(9).fill('x')] }, { surnames: SUR }).failures.every((f) => !/last 9/.test(f)), 'ten reports later it is free again');
-  yes(/NOT available here: "is into the second round after beating"/.test(C.userMessage({ ...SHEET, recent: rec })));
+  yes(/NOT available here: "is into the second round \/ round of 32 after beating"/.test(C.userMessage({ ...SHEET, recent: rec })), C.userMessage({ ...SHEET, recent: rec }).slice(-300));
   const qr = C.quotaReport(['A is into the second round.', 'x', 'B is into the second round.', ...Array(9).fill('y'), 'C is into the second round.']);
-  eq(qr.counts['"is into the second round after beating"'], 3); eq(qr.breaches.length, 1, JSON.stringify(qr));
+  eq(qr.counts['"is into the second round / round of 32 after beating"'], 3); eq(qr.breaches.length, 1, JSON.stringify(qr));
   // banned outright and sentences that do not make sense
   for (const [add, re] of [['Fritz knows the stakes: "I just played well"', /X knows/], ['Despite his weaker record here, he won.', /Grand Slam record/], ['Musetti was quite error-prone.', /quite error-prone/],
     ['He lost a set with no break in the tiebreak.', /no break in the tiebreak/], ['He came back from one set all.', /one set all/], ['Fritz gave Musetti the first set.', /gave X the first set/],
@@ -744,14 +753,47 @@ await ok('coaching round 8 (2026-12-07): the one H2H join, a follow-up only for 
   const AO = { ...M, tour: 'Australian Open', date: '2026-01-18' }, row = (tn, won) => ({ level: 'atp', tournament: tn, won, date: '2025-06-01', round: '1/32-finals' });
   const kop = [...Array(37)].map((_, i) => row('ATP Rio', i % 2 === 0)).concat([row('Australian Open', false), row('Wimbledon', true)]);
   eq(C.recordLines({ m: AO, w, l, histW: kop, histL: [] }), ['Fritz had played only 2 Grand Slam main-draw matches before this one in our records (1 won): little experience at this level; tie it to the verdict ("a big win for a player with little Grand Slam experience").'], '39 tour-level matches is not news; 2 at the Slams is');
-  eq(C.recordLines({ m: AO, w, l, histW: [...Array(20)].map((_, i) => row('ATP Rio', true)).concat([...Array(17)].map(() => row('Davis Cup', true))), histL: [] }).join(' ').includes('Fritz had played 20 tour-level main-draw matches (team events not counted)'), true, 'Davis Cup rubbers are not counted (Vacherot)');
+  eq(C.recordLines({ m: AO, w, l, histW: [...Array(20)].map((_, i) => row('ATP Rio', true)).slice(0, 6).concat([...Array(17)].map(() => row('Davis Cup', true))), histL: [] }).join(' ').includes('Fritz had played 6 tour-level main-draw matches (team events not counted)'), true, 'Davis Cup rubbers are not counted (Vacherot)');
   // the models: no comma before but/and, no (!!!)
-  const mods = C.SYSTEM.slice(C.SYSTEM.indexOf('Six Australian Open reports'));
-  yes(!/,\s+(but|and)\b/.test(mods.replace(/"[^"]*"/g, '')) && !/\(!!!\)/.test(mods), 'models follow the comma rule and carry no (!!!)');
+  // round 8b: the models are the founder's 16 second-round reports, as he wrote them (commas kept), with no stats lines
+  const mods = C.SYSTEM.slice(C.SYSTEM.indexOf('Sixteen Australian Open second-round reports'));
+  yes(C.SYSTEM.includes('Sixteen Australian Open second-round reports') && mods.includes('Cerundolo got better with every set against Dzumhur') && mods.includes('Tiafoe beat Comesana') && !/: W: \d+ \/ UE:|\[box score\]/.test(mods), 'the 16 models, no stats lines');
 });
 
 
 
 
+await ok('coaching round 8b (2026-12-07, his 16 second-round models): an opinion of his own, the form verdict on two clean wins, the head to head from the winner, the next opponent\'s same-round result, his earlier rounds set against this one, momentum', async () => {
+  const C = await import('./news-ticker/compose.mjs');
+  const G = GOOD.replace('For me, it was a very convincing win in straight sets.', 'It was a very convincing win in straight sets.');
+  refuses(G, /no opinion of your own/);
+  eq(check(G.replace('Fritz won it with his serve.', 'What made the difference was his serve.')).failures, [], 'an opinion need not say "I"');
+  refuses(GOOD.replace('All in all, a very dominant performance from Fritz.', 'Fritz looks in really good shape and will be difficult to beat this week.'), /form verdict without two clean wins/);
+  eq(checkComposed(GOOD.replace('All in all, a very dominant performance from Fritz.', 'Fritz looks in really good shape and will be difficult to beat this week.'), { ...SHEET, formOk: true }, { surnames: SUR }).failures, []);
+  refuses(GOOD.replace('who has dropped 1 set this week', 'who has lost all 4 of their meetings'), /can be misread/);
+  refuses(GOOD.replace('The first set was decided by one break.', 'The first set was decided by one break, and the difference between the two players was clear.'), /filler/);
+  refuses(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Up next: Tirante.'), /next opponent with no view/);
+  refuses(GOOD.replace('Next is Tirante in the final, who has dropped 1 set this week.', 'Tirante is next.'), /next opponent with no view/);
+  // B1: no start times (a Grand Slam's past cards): the next opponent's same-day second-round win is in his week, up to his NEXT match
+  const cd = (id, date, a, b, ka, kb, sets, st) => ({ id, date, time: null, p1: a, p2: b, p1Key: ka, p2Key: kb, tour: 'ATP Australian Open', finalScore: sets ? { winner: 'p1', sets } : null, matchStats: st || null });
+  const box = (rw, sw, bpT, bpW, fin, fw) => ({ 'Points:Return Points Won': rw, 'Points:Service Points Won': sw, 'Service:1st serve percentage': fin, 'Service:1st serve points won': fw, raw: { 'Service:Break Points Saved': { won: bpW, total: bpT } } });
+  const s3 = [{ p1: 6, p2: 3 }, { p1: 6, p2: 4 }, { p1: 6, p2: 2 }], s4 = [{ p1: 6, p2: 3 }, { p1: 4, p2: 6 }, { p1: 6, p2: 3 }, { p1: 6, p2: 4 }];
+  const all = [cd('past-1', '2026-01-18', 'F. Marozsan', 'A. Rinderknech', 1, 9, s3, { p1: box(45, 75, 0, 0, 70, 80) }), cd('past-2', '2026-01-18', 'D. Medvedev', 'J. De Jong', 2, 8, s4, { p1: box(40, 66, 5, 3, 60, 70) }),
+    cd('past-3', '2026-01-21', 'F. Marozsan', 'K. Majchrzak', 1, 7, s3, { p1: box(38, 70, 12, 8, 71, 63) }), cd('past-4', '2026-01-21', 'D. Medvedev', 'Q. Halys', 2, 6, s4, { p1: box(42, 64, 13, 11, 62, 72) }),
+    cd('upcoming-5', '2026-01-23', 'D. Medvedev', 'F. Marozsan', 2, 1, null)];
+  const pl = pathLines(all[2], 'p1', all, (c) => (c.id.endsWith('1') || c.id.endsWith('2') ? 'R1' : 'R2'), false);
+  yes(pl.some((x) => /The week of Medvedev so far, in round order: beat De Jong in 4 sets .*then beat Halys in 4 sets /.test(x)), pl.join('\n'));
+  yes(pl.some((x) => /^Medvedev in his latest match \(R2\): beat Halys in four sets \(lost one\), dominance ratio 1\.17, faced 13 break points and saved 11/.test(x)), pl.join('\n'));
+  // A2: his earlier round set against this one (no break point faced in R1, 12 here) and no form verdict after a 1.27
+  yes(pl.some((x) => x === 'Marozsan in R1 this week: beat Rinderknech in straight sets, dominance ratio 1.80, faced no break point, 70% of first serves in, 80% of first-serve points won.'), pl.join('\n'));
+  yes(pl.some((x) => /HIS WEEK, a contrast or a link .*first-serve points won: 80% in R1, 63% here; break points faced: 0 in R1, 12 here/.test(x)), pl.join('\n'));
+  yes(!pl.some((x) => /^FORM VERDICT ALLOWED/.test(x)), 'no form verdict after a 1.27 dominance ratio');
+  const all2 = all.map((c) => (c.id === 'past-3' ? { ...c, matchStats: { p1: box(48, 78, 1, 1, 70, 80) } } : c));
+  yes(pathLines(all2[2], 'p1', all2, () => 'R2', false).some((x) => /^FORM VERDICT ALLOWED: Marozsan/.test(x)), 'two clean wins in a row: the verdict is allowed');
+  // B9 momentum: a title earlier this season, from his own rows; nothing for a quiet start
+  const AO = { ...M, tour: 'ATP Australian Open', date: '2026-01-20' }, r = (d, rd, won, tn = 'Brisbane') => ({ level: 'atp', tournament: tn, won, date: d, round: rd });
+  eq(C.momentumLine(AO, 'Fritz', [r('2026-01-11', 'Final', true), r('2026-01-10', 'Semi-finals', true), r('2025-11-01', '1/16-finals', false, 'Paris')]), 'MOMENTUM (our records): before this event Fritz won the title in Brisbane and reached the semi-finals in Brisbane (2–0 this season). Say it when it explains his form.');
+  eq(C.momentumLine(AO, 'Fritz', [r('2026-01-11', '1/16-finals', false)]), null);
+});
 console.log(`\n${pass} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
