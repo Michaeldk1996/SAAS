@@ -471,6 +471,17 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <a class="btn" id="upgradeBtn" href="funnel.html">Upgrade to Pro</a>
   </section>
 
+  <!-- MTO ALERTS (Sharp+ only, founder 2026-12-07): a personal invite to the Telegram channel; functions/telegramAccess.js -->
+  <section class="card hoverable" id="mtoCard" style="display:none">
+    <div class="row">
+      <div class="row-l">
+        <div class="rl">MTO alerts on Telegram</div>
+        <div class="rs">Every ATP medical timeout, posted live. Included in Sharp+.</div>
+      </div>
+      <div class="row-r"><button class="btn" id="mtoJoin">Join the channel</button></div>
+    </div>
+  </section>
+
   <!-- PREFERENCES -->
   <section class="card hoverable">
     <div class="card-h">Preferences</div>
@@ -680,10 +691,23 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('planName').textContent = pm.label;
     var until = user.plan === 'pro' && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
+    $('mtoCard').style.display = user.tier === 'pro' ? '' : 'none';
     var up = $('upgradeBtn');
     if (user.plan === 'pro'){ up.style.display='none'; }
     else { up.style.display=''; up.textContent = 'Upgrade to Pro'; }
   }
+
+  /* ---------- MTO Telegram channel (Sharp+) ---------- */
+  $('mtoJoin').addEventListener('click', function(){
+    var btn = this, tab = window.open('', '_blank');   // opened in the click itself, or the browser blocks it
+    btn.disabled = true;
+    firebase.auth().currentUser.getIdToken()
+      .then(function(t){ return fetch('https://us-central1-tennis-edge-75cd9.cloudfunctions.net/mtoInvite', { method:'POST', headers:{ Authorization:'Bearer ' + t } }); })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.url) throw new Error(d.error || 'Could not get the invite.'); return d.url; }); })
+      .then(function(url){ if (tab) tab.location = url; else location.href = url; })
+      .catch(function(err){ if (tab) tab.close(); toast(err.message || 'Could not get the invite.'); })
+      .then(function(){ btn.disabled = false; });
+  });
 
   /* ---------- odds format (segmented) ---------- */
   function renderOdds(){
