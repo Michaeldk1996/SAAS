@@ -77,3 +77,11 @@ invite (functions/telegramAccess.js, removed the same day): one alerts bot, each
   `mto_rec.config.post_max_age` ago, whose `tour` (NULL = ATP) he ticked. Text = `mto.render`, the channel's own post,
   HTML. One message per timeout per member (`sharp_bot.mto_deliveries`, append-only); nothing while `config.live` is
   false. pg_cron `sharp-bot-mto` every 10 s. **Tests:** `test-sharp-mto-sql.py` (+ `--mutants`).
+
+## Member sync trigger (owner 2026-12-09) — `tools/sharp-sync-pinger.sql`
+GitHub's `schedule:` on `sharp-drops.yml` (`*/10`) fired about every 12 hours, so a member's `/start SFY-…` waited
+hours for "Linked." (Chama's test account, 2026-12-08). pg_cron `sharp-bot-sync` (`*/5 * * * *`) calls
+`sharp_bot.dispatch_sync()`, which dispatches `sharp-drops.yml` with `mode=sync` using the Vault secret
+`gh_postmatch_dispatch_pat` (the odds post-match pinger's token; that pinger's alarm reports a dead token). No token =
+logged `skipped`, nothing sent. The GitHub schedule stays as a fallback. Read-back: `sync_dispatches` (GitHub's answers,
+204 = accepted). Five `sharp-bo%` jobs active after install. **Tests:** `test-sharp-sync-pinger-sql.py`.

@@ -39,7 +39,7 @@ jobs:
         with: { node-version: '24' }
       - name: SQL test (throwaway Postgres)
         if: env.MODE == 'install'
-        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-mto-sql.py
+        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-mto-sql.py && python3 tools/test-sharp-sync-pinger-sql.py
       - name: Apply / switch / roll back
         if: env.MODE != 'report' && env.MODE != 'sync'
         run: |
@@ -55,7 +55,7 @@ jobs:
               except urllib.error.HTTPError as e: return e.code, e.read()[:600].decode('utf8', 'replace')
           mode = os.environ['MODE']
           if mode == 'rollback':
-              st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops', 'sharp-bot-mto')")
+              st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops', 'sharp-bot-mto', 'sharp-bot-sync')")
               print('rollback HTTP', st, r if st >= 400 else ''); sys.exit(1 if st >= 400 else 0)
           if mode in ('open', 'close'):
               st, r = sql(f"update sharp_bot.config set beta_only = {'false' if mode == 'open' else 'true'} where id; select beta_only from sharp_bot.config")
@@ -73,6 +73,11 @@ jobs:
           st, r = sql(open('tools/sharp-mto.sql').read()); print('apply MTO alerts HTTP', st)
           if st >= 400: print(r); sys.exit(1)
           st, r = sql("select cron.schedule('sharp-bot-mto', '10 seconds', 'select sharp_bot.deliver_mto()')"); print('schedule MTO alerts HTTP', st, r)
+          if st >= 400: sys.exit(1)
+          # member sync trigger (owner 2026-12-09): GitHub's own schedule fired ~every 12 h, so pg_cron dispatches the sync
+          st, r = sql(open('tools/sharp-sync-pinger.sql').read()); print('apply sync trigger HTTP', st)
+          if st >= 400: print(r); sys.exit(1)
+          st, r = sql("select cron.schedule('sharp-bot-sync', '*/5 * * * *', 'select sharp_bot.dispatch_sync()')"); print('schedule sync trigger HTTP', st, r)
           if st >= 400: sys.exit(1)
           st, r = sql("select cron.schedule('sharp-bot-tick', '20 seconds', 'select sharp_bot.tick()') a, "
                       "cron.schedule('sharp-bot-grade', '*/15 * * * *', 'select sharp_bot.grade()') b"); print('schedule HTTP', st, r)
@@ -97,7 +102,7 @@ jobs:
           python3 - <<'PY'
           import json, os, re, sys, urllib.request, urllib.error
           ref = re.sub(r'^https://([^.]+)\..*$', r'\1', os.environ['SUPABASE_URL'].strip())
-          q = ("select sharp_bot.report(24) r, sharp_bot.book_report(24) book_drops, sharp_bot.mto_report(24) mto_alerts, (select coalesce(json_agg(json_build_object('job', jobname, 'active', active)), '[]') "
+          q = ("select sharp_bot.report(24) r, sharp_bot.book_report(24) book_drops, sharp_bot.mto_report(24) mto_alerts, sharp_bot.sync_dispatch_report() sync_dispatches, (select coalesce(json_agg(json_build_object('job', jobname, 'active', active)), '[]') "
                "from cron.job where jobname like 'sharp-bo%') cron")
           req = urllib.request.Request(f'https://api.supabase.com/v1/projects/{ref}/database/query',
               data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'],
@@ -106,6 +111,6 @@ jobs:
               with urllib.request.urlopen(req, timeout=120) as r: row = json.loads(r.read())[0]
           except urllib.error.HTTPError as e: print('read-back HTTP', e.code, e.read()[:400].decode('utf8', 'replace')); sys.exit(1)
           print(json.dumps(row, indent=1))
-          if os.environ['MODE'] == 'install' and len([j for j in (row.get('cron') or []) if j.get('active')]) != 4:
-              print('::error::sharp jobs not all four active'); sys.exit(1)
+          if os.environ['MODE'] == 'install' and len([j for j in (row.get('cron') or []) if j.get('active')]) != 5:
+              print('::error::sharp jobs not all five active'); sys.exit(1)
           PY
