@@ -106,6 +106,9 @@ const CASES = [
   ['a member cannot read the admin ledger', 'DENY', req(MEMBER, 'get', 'admin/log', null, { payload: 0 })],
   ['a member reads an intel note', 'ALLOW', req(MEMBER, 'get', 'intel_notes/n1', null, { text: 'x' })],
   ['a member cannot write an intel note', 'DENY', req(MEMBER, 'create', 'intel_notes/n2', { text: 'x' })],
+  ['a member reads a News edit', 'ALLOW', req(MEMBER, 'get', 'news_edits/e1', null, { itemId: 't1', title: 'x' })],
+  ['a member cannot write a News edit', 'DENY', req(MEMBER, 'create', 'news_edits/e2', { itemId: 't1', title: 'x' })],
+  ['the admin writes a News edit', 'ALLOW', req(ADMIN, 'create', 'news_edits/e3', { itemId: 't1', title: 'x' })],
   ['a member creates an affiliate click with their uid', 'ALLOW', req(MEMBER, 'create', 'affiliate_clicks/c1', { uid: MEMBER })],
 ];
 

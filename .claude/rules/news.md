@@ -75,6 +75,14 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   capital ("After beating F. Cobolli: …", "In the press"), because the name column beside it already says who; the item's
   `title` itself (search, Reading) still carries the name. **Test:** "A quotes card says where he spoke".
 - **The Post intel button is outlined** (founder 2026-11-26): a 34% white edge, white while the composer is open.
+- **The founder can edit every item on the page** (founder 2026-12-08: "every article, match report or any message on the
+  news I can still edit"): feed articles, match reports, quote cards, withdrawals, medical timeouts. Admin only
+  (`isStennisfyAdmin`; `firestore.rules` `news_edits`: members read, the admin writes). Each item carries Edit → headline,
+  text (a quote card: one "Topic: words" per paragraph), "Hide from members", Save / Cancel / Restore original. The edit
+  is stored in Firestore `news_edits` (one doc per item id) and laid over the item on every render, so it survives every
+  pipeline rebuild; Restore original deletes the doc. A hidden item leaves members' page; the admin still sees it, marked
+  "Hidden from members". **Test:** `test-ten409-news.mjs` "Edits" (mutants: the edit not applied, a hidden item shown to a
+  member, Edit offered to a member).
 - **Post intel** (v2 §6): founder only (`isBspAdmin`, re-enforced by `firestore.rules`); notes live in Firestore
   `intel_notes` (`text`, `player`, `playerKey`, `cat`, `tour`). **A player picked from the player search is required**
   (`intelPlayerHits`: this week's standings + every player on the page, up to 8 hits, with his tournament = his newest

@@ -54,6 +54,7 @@ function load(opts = {}) {
       set ticker(v) { _newsTicker = v; }, set hours(v) { _newsRangeHours = v; }, set q(v) { _newsSearch = v; }, set view(v) { _newsView = v; },
       renderNews, newsToggleCat, newsSetView, newsWiden, newsToggleRow, newsWireItems, newsPageIntelItems, newsTickerItems, newsResetFilters, newsToggleMore,
       newsMenuToggle, newsMenuPick, intelPick, intelOnText, intelSetCat, intelStartEdit, intelCanPublish, intelPlayerHits, newsToggleComposer,
+      set edits(v) { _newsEdits = new Map(v.map(e => [e.itemId, e])); }, newsEditStart, newsEditCancel, get editId() { return _newsEditId; },
       set composerOpen(v) { _composerOpen = v; }, get hoursNow() { return _newsRangeHours; }, get cats() { return _newsCats; } };
   `);
   const api = f(doc, ls, () => Promise.reject(new Error('offline')), opts, TP);
@@ -345,4 +346,27 @@ test('Tournament: exactly one event named in the title (in play), else in the fi
   const w = FEED(); w.articles[0].title = 'Sinner confirmed for One Point Slam in Melbourne'; w.articles[0].content = 'One.\n\nTwo.';
   assert.ok(!/Australian Open/.test(card(page({ feed: w }).get('newsList'), 'w1')), 'Melbourne in October = no tag');
   assert.ok(!/Shanghai Masters|China Open/.test(page({ tp: {} }).get('newsList')), 'no event dates on record: no tournament');
+});
+
+// The founder edits any News item (founder 2026-12-08). Mutations: drop newsApplyEdits from renderNews (the edit never
+// shows), let members see a hidden item, or give the Edit button to a member.
+test('Edits: the founder\'s text replaces any item for everyone; hidden leaves members\' page; only the admin gets Edit', () => {
+  const edits = [{ itemId: 'w2', title: 'Sinner withdraws from Beijing (edited)', body: 'My own first line.\n\nMy second line.' },
+    { itemId: 'w1', hidden: true, body: '' },
+    { itemId: 'tq0', body: 'Serve: I served very well.\n\nCrowd: They carried me.' }];
+  const M = page({}, { ticker: QCARD(3), edits }), m = text(M.get('newsList'));
+  assert.ok(m.includes('Sinner withdraws from Beijing (edited)') && m.includes('My own first line.') && m.includes('My second line.'), 'the edit shows to a member');
+  assert.ok(!m.includes('He was due to play his opener'), 'the original text is gone');
+  assert.ok(!m.includes('Alcaraz eases through'), 'a hidden item is not on a member\'s page');
+  assert.ok(m.includes('I served very well.') && m.includes('They carried me.'), 'a quotes card takes its edited topics');
+  assert.ok(!/newsEditStart/.test(M.get('newsList')), 'no Edit for a member');
+  const A = page({ admin: true }, { ticker: QCARD(3), edits }), a = A.get('newsList');
+  assert.ok(text(a).includes('Alcaraz eases through') && /Hidden from members/.test(a), 'the admin still sees a hidden item, marked');
+  assert.ok((a.match(/newsEditStart\(this\.dataset\.id\)/g) || []).length >= 4, 'every item has Edit for the admin (feed articles, quotes card)');
+  A.api.newsEditStart('w2'); A.api.renderNews();
+  const ed = A.get('newsList');
+  assert.match(ed, /<input class="nx-ta" type="text" value="Sinner withdraws from Beijing \(edited\)"/);
+  assert.match(ed, /<textarea class="nx-ta" rows="10"[^>]*>My own first line\.\n\nMy second line\.<\/textarea>/);
+  assert.match(ed, /Restore original/); assert.match(ed, /Hide from members/);
+  A.api.newsEditCancel(); assert.equal(A.api.editId, null);
 });

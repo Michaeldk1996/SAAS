@@ -5909,6 +5909,7 @@ async function loadNews(){
   try { const v = localStorage.getItem('stennisfy.newsView'); if (v === 'compact' || v === 'reading') _newsView = v; } catch (e) {}
   renderNews();      // controls, header dashes and the loading line before the feed lands
   loadIntel();       // the founder's Post intel notes fold into the feed; they load independently
+  loadNewsEdits();   // the founder's edits of News items (news_edits) lay over the feed items
   try {
     const res = await fetch('./news-feed.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -6329,7 +6330,7 @@ function newsEmptyState(all){
 }
 // Widen to the first wider window that has results (so the click always changes the list).
 function newsWiden(){
-  const all = (_newsState === 'ok' ? newsWireItems() : []).concat(newsTickerItems(), newsPageIntelItems());
+  const all = newsApplyEdits((_newsState === 'ok' ? newsWireItems() : []).concat(newsTickerItems()), isStennisfyAdmin()).concat(newsPageIntelItems());
   const o = { tour: _newsTourKey, cats: _newsCats, q: _newsSearch.trim().toLowerCase() };
   const ws = NEWS_WINDOWS.map(w => w[0]).filter(h => h > _newsRangeHours);
   _newsRangeHours = ws.find(h => all.some(x => newsPasses(x, Object.assign({ hours: h }, o)))) || ws[ws.length - 1] || _newsRangeHours;
@@ -6347,7 +6348,7 @@ function renderNews(){
   newsRenderStale();
   newsTip.hide();   // a re-render never leaves a stale title tip
   const clr = document.getElementById('newsClear'); if (clr) clr.hidden = !_newsSearch;
-  const all = (_newsState === 'ok' ? newsWireItems() : []).concat(newsTickerItems(), newsPageIntelItems());
+  const all = newsApplyEdits((_newsState === 'ok' ? newsWireItems() : []).concat(newsTickerItems()), isStennisfyAdmin()).concat(newsPageIntelItems());
   newsAwaitEventDates();
   const inWin = all.filter(x => newsPasses(x, { hours: _newsRangeHours }));
   newsRenderTourDd(inWin, all);
@@ -6408,6 +6409,74 @@ function newsIntelActsHtml(it){
     + `<button type="button" class="nx-act nx-seg" onclick="event.stopPropagation();intelDelete('${s}')">Delete</button>`;
 }
 
+// The founder edits any News item (founder 2026-12-08: "every article, match report or any message on the news I can still
+// edit"): Firestore news_edits, one doc per edited item ({ itemId, title, body, hidden, editedAtMs }), read by every
+// member, written by the admin only (firestore.rules). The page lays the edit over the item it builds from the feeds, so
+// an edit survives every pipeline rebuild; "Restore original" deletes the doc. A hidden item leaves the page for members.
+const NEWS_EDITS = 'news_edits';
+let _newsEdits = new Map(), _newsEditId = null, _newsEditDraft = null;
+const newsEditDocId = id => { let h = 2166136261; for (const c of String(id)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return 'e' + h.toString(16) + '-' + String(id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60); };
+async function loadNewsEdits(){
+  try {
+    if (window.Stennisfy && Stennisfy.ready) await Stennisfy.ready();
+    const db = intelDb(); if (!db) return;
+    const snap = await db.collection(NEWS_EDITS).get();
+    _newsEdits = new Map(snap.docs.map(d => d.data()).filter(e => e && e.itemId).map(e => [String(e.itemId), e]));
+  } catch (err) { console.warn('news edits: load failed:', err && err.message); }   // never break the page over it
+  renderNews();
+}
+// item -> the item as the founder edited it (title, paragraphs; a quotes card's "Topic: words" lines back into topics)
+function newsApplyEdit(it){
+  const e = _newsEdits.get(String(it.id));
+  if (!e) return it;
+  const o = Object.assign({}, it, { edited: true, hidden: !!e.hidden });
+  if (typeof e.title === 'string' && e.title.trim()) o.title = e.title.trim();
+  if (typeof e.body === 'string') {
+    o.bodyParas = newsSplitParas(e.body);
+    if (it.quotes) o.quotes = o.bodyParas.map(p => { const m = /^([^:\n]{1,80}):\s+([\s\S]+)$/.exec(p); return m ? { topic: m[1].trim(), text: m[2].trim() } : { topic: '', text: p }; });
+  }
+  return o;
+}
+function newsApplyEdits(list, admin){ return list.map(newsApplyEdit).filter(x => admin || !x.hidden); }
+function newsEditActsHtml(it){
+  const id = newsAttr(it.id);
+  return `<button type="button" class="nx-act nx-seg" data-id="${id}" onclick="event.stopPropagation();newsEditStart(this.dataset.id)">Edit</button>`
+    + (it.hidden ? '<span class="nx-act nx-act-note">Hidden from members</span>' : '') + (it.edited ? '<span class="nx-act nx-act-note">Edited</span>' : '');
+}
+function newsEditStart(id){
+  const it = newsApplyEdits((_newsState === 'ok' ? newsWireItems() : []).concat(newsTickerItems()), true).find(x => x.id === id); if (!it) return;
+  _newsEditId = id; _newsEditDraft = { title: it.title, body: (it.bodyParas || []).join('\n\n'), hidden: !!it.hidden, msg: '' };
+  if (_newsView === 'compact') _newsOpenId = id;
+  renderNews();
+}
+function newsEditCancel(){ _newsEditId = null; _newsEditDraft = null; renderNews(); }
+function newsEditOn(k, v){ if (_newsEditDraft) _newsEditDraft[k] = v; }
+function newsEditorHtml(it){
+  const d = _newsEditDraft || {}, has = _newsEdits.has(String(it.id));
+  return `<div class="nx-edit" onclick="event.stopPropagation()">`
+    + `<label class="nx-upd"><span class="nx-cap">Headline</span><input class="nx-ta" type="text" value="${newsAttr(d.title || '')}" oninput="newsEditOn('title', this.value)"></label>`
+    + `<label class="nx-upd"><span class="nx-cap">Text${it.quotes ? ' · one topic per paragraph, "Topic: words"' : ''}</span><textarea class="nx-ta" rows="10" oninput="newsEditOn('body', this.value)">${newsEscape(d.body || '')}</textarea></label>`
+    + `<label class="nx-act nx-edit-hide"><input type="checkbox" ${d.hidden ? 'checked' : ''} onchange="newsEditOn('hidden', this.checked)"> Hide from members</label>`
+    + `<div class="nx-cmpf"><span class="nx-arrive">${newsEscape(d.msg || 'Your text replaces this item for every member and stays through every update of the feed.')}</span>`
+    + `<span class="nx-cmpb">${has ? '<button type="button" class="nx-cancel nx-seg" onclick="newsEditRestore()">Restore original</button>' : ''}<button type="button" class="nx-cancel nx-seg" onclick="newsEditCancel()">Cancel</button>`
+    + '<button type="button" class="nx-pub nx-seg ready" onclick="newsEditSave()">Save</button></span></div></div>';
+}
+async function newsEditSave(){
+  if (!isStennisfyAdmin() || !_newsEditId || !_newsEditDraft) return;
+  const db = intelDb(); if (!db){ _newsEditDraft.msg = 'Firestore unavailable — try again once signed in.'; renderNews(); return; }
+  const d = _newsEditDraft, u = Stennisfy.currentUser();
+  const doc = { itemId: _newsEditId, title: String(d.title || '').trim(), body: String(d.body || '').trim(), hidden: !!d.hidden, editedAtMs: Date.now(), editedBy: u ? u.uid : null };
+  try { await db.collection(NEWS_EDITS).doc(newsEditDocId(_newsEditId)).set(doc); _newsEdits.set(_newsEditId, doc); _newsEditId = null; _newsEditDraft = null; renderNews(); }
+  catch (err) { d.msg = 'Save failed: ' + (err && err.message ? err.message : 'unknown error'); renderNews(); }
+}
+async function newsEditRestore(){
+  if (!isStennisfyAdmin() || !_newsEditId) return;
+  if (!window.confirm('Restore the original text of this item for all members?')) return;
+  const db = intelDb(); if (!db) return;
+  try { await db.collection(NEWS_EDITS).doc(newsEditDocId(_newsEditId)).delete(); _newsEdits.delete(_newsEditId); _newsEditId = null; _newsEditDraft = null; renderNews(); }
+  catch (err) { if (_newsEditDraft) { _newsEditDraft.msg = 'Restore failed: ' + (err && err.message ? err.message : 'unknown error'); renderNews(); } }
+}
+
 // Initials = first letter of the first word + first letter of the last word ("F. Tiafoe" → "FT"); the player's photo
 // sits over them where we hold one (player-photos.md: one resolver on every avatar).
 function newsIni(name){ const w = String(name || '').replace(/[^\p{L}\s.'-]/gu, '').trim().split(/\s+/).filter(Boolean); return w.length ? ((w[0][0] || '') + (w.length > 1 ? (w[w.length - 1][0] || '') : '')).toUpperCase() : ''; }
@@ -6462,13 +6531,16 @@ const newsMeta = it => it.quotes ? it.quotes.length + (it.quotes.length === 1 ? 
 // Reading: one card per article, one head line for every kind (avatars · names · time · category · score · tournament).
 function newsReadingCard(it, admin){
   const idA = newsAttr(it.id), hp = newsHeadPlayers(it), names = newsEscape(hp.map(p => p.name).join(' · '));
+  if (admin && it.kind !== 'intel' && _newsEditId === it.id)
+    return `<article class="nx-card nx-art" data-id="${idA}"><div class="nx-ahead">${newsAvsHtml(hp)}<div class="nx-names"><span class="nx-nl">${names}</span><span class="nx-sl">Editing</span></div></div><div class="nx-body">${newsEditorHtml(it)}</div></article>`;
+  const edActs = admin && it.kind !== 'intel' ? `<div class="nx-links">${newsEditActsHtml(it)}</div>` : '';
   if (it.quotes){
     const s = newsQuotesShown(it), sub = [newsTimeOf(it), it.where, newsMeta(it), it.tour].filter(Boolean).join(' · ');
     return `<article class="nx-card nx-art" data-id="${idA}"><div class="nx-ahead q">${newsAvsHtml(hp)}<div class="nx-names"><span class="nx-nl"${newsTipAttr(it)}>${names}</span><span class="nx-sl">${newsEscape(sub)}</span></div></div>`
-      + `<div class="nx-qs">${newsQuotesHtml(s.quotes)}${s.has ? newsMoreBtn(it, s.more) : ''}</div></article>`;
+      + `<div class="nx-qs">${newsQuotesHtml(s.quotes)}${s.has ? newsMoreBtn(it, s.more) : ''}${edActs}</div></article>`;
   }
   const s = newsParasShown(it), sub = [newsTimeOf(it), it.cat, it.score, it.tour].filter(Boolean).join(' · ');
-  const links = (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : '') + (it.kind === 'intel' && admin ? newsIntelActsHtml(it) : '');
+  const links = (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : '') + (it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : '');
   return `<article class="nx-card nx-art" data-id="${idA}"><div class="nx-ahead">${newsAvsHtml(hp)}<div class="nx-names"><span class="nx-nl">${names}</span><span class="nx-sl">${newsEscape(sub)}</span></div></div>`
     + `<div class="nx-body"><div class="nx-col${it.ms ? ' ms' : ''}"><div class="nx-title"${newsTipAttr(it)}>${newsEscape(it.title)}</div>`
     + s.paras.map(p => `<div class="nx-p">${newsEscape(p)}</div>`).join('')
@@ -6490,7 +6562,8 @@ function newsCompactRow(it, admin){
   let inner = '';
   if (it.quotes){ const s = newsQuotesShown(it); inner = `<div class="nx-qs">${newsQuotesHtml(s.quotes)}</div>` + (s.has ? newsMoreBtn(it, s.more) : ''); }
   else { const s = newsParasShown(it); inner = s.paras.map(x => `<div class="nx-p">${newsEscape(x)}</div>`).join('') + (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : ''); }
-  const foot = `<div class="nx-wfoot">${it.cat ? `<span class="nx-pill">${newsEscape(it.cat)}</span>` : ''}<span class="nx-wsub">${newsEscape(it.tour || '')}</span>${it.kind === 'intel' && admin ? newsIntelActsHtml(it) : ''}</div>`;
+  const foot = `<div class="nx-wfoot">${it.cat ? `<span class="nx-pill">${newsEscape(it.cat)}</span>` : ''}<span class="nx-wsub">${newsEscape(it.tour || '')}</span>${it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : ''}</div>`;
+  if (admin && it.kind !== 'intel' && _newsEditId === it.id) inner = newsEditorHtml(it);
   return `<div class="nx-wr open" role="button" tabindex="0" aria-expanded="true" ${attrs} onkeydown="if(event.key==='Enter'&&event.target===this)newsToggleRow(this.dataset.id)">`
     + `<div class="nx-wo">${who}<span class="nx-wh">${newsEscape(head)}</span><span class="nx-car" aria-hidden="true">›</span></div>`
     + `<div class="nx-wline${ms ? ' ms' : ''}"></div><div class="nx-wbody${ms ? ' ms' : ''}"><div class="nx-wcol">${inner}${foot}</div>${ms ? newsMsBoxHtml(it, true) : ''}</div></div>`;

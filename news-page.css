@@ -225,3 +225,9 @@
 .news-tip { position: fixed; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 120ms ease; background: var(--news-card);
   border: 1px solid color-mix(in srgb, var(--news-white) 10%, transparent); border-radius: 10px; padding: 6px 10px;
   font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; color: var(--news-text); box-shadow: var(--news-shadow); white-space: nowrap; }
+/* the founder's editor of a News item (news_edits, founder 2026-12-08): the composer's fields, inside the card */
+.nx-edit { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+.nx-edit .nx-ta { width: 100%; box-sizing: border-box; }
+.nx-edit-hide { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.nx-act-note { cursor: default; }
+.nx-act-note:hover { color: var(--news-grey); }

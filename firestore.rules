@@ -181,6 +181,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // the founder's edits of News items (founder 2026-12-08: "every article, match report or any message on the news I can
+    // still edit"): one doc per edited item; members read them so the page shows the edited text, only the admin writes
+    match /news_edits/{id} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
     // ---- Default deny -------------------------------------------------------
     // Any path not matched above is fully locked.
     match /{document=**} {
