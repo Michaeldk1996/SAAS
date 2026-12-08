@@ -897,7 +897,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
     var tg = dropTg || {};
     var state = tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. Send /stop to the bot to pause.')
-                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes up to 10 minutes.';
+                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes about a minute.';
     $('dropBody').innerHTML =
         dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                                     + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
@@ -949,7 +949,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var st = mtoSet(), tg = dropTg || {};
     $('mtoBody').innerHTML =
         dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. The same bot as Dropping odds alerts.')
-                                      : 'Tap Open in Telegram, then Start. One link for both alert cards; it takes up to 10 minutes.', tg.linked ? '' : tgOpen(dropCode()))
+                                      : 'Tap Open in Telegram, then Start. One link for both alert cards; it takes about a minute.', tg.linked ? '' : tgOpen(dropCode()))
       + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');

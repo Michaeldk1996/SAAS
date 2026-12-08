@@ -97,11 +97,11 @@ check('Sharp drops: a Sharp+ member is on, Sharp and free are off, an admin is o
 
 // MTO alerts (owner 2026-12-07)
 const mo = Core.normalizeMtoAlerts({});
-check('MTO alerts start off, ATP only', mo.enabled === false && mo.tours.join() === 'ATP', JSON.stringify(mo));
+check('MTO alerts start on, ATP only (owner 2026-12-09: they paid for it)', mo.enabled === true && mo.tours.join() === 'ATP', JSON.stringify(mo));
 check('MTO: an unknown tour (ITF, WTA) is dropped; none left = ATP', Core.normalizeMtoAlerts({ tours: ['ITF', 'WTA'] }).tours.join() === 'ATP'
   && Core.normalizeMtoAlerts({ tours: ['Challenger', 'Challenger', 'ITF'] }).tours.join() === 'Challenger');
-check('MTO: on only when enabled is exactly true; garbage never throws', Core.normalizeMtoAlerts({ enabled: 'yes' }).enabled === false
-  && Core.normalizeMtoAlerts({ enabled: true }).enabled === true && (() => { try { Core.normalizeMtoAlerts('x'); Core.normalizeMtoAlerts(null); return true; } catch { return false; } })());
+check('MTO: off only when switched off (enabled false); garbage never throws', Core.normalizeMtoAlerts({ enabled: false }).enabled === false
+  && Core.normalizeMtoAlerts({ enabled: 'yes' }).enabled === true && Core.normalizeMtoAlerts({ enabled: true }).enabled === true && (() => { try { Core.normalizeMtoAlerts('x'); Core.normalizeMtoAlerts(null); return true; } catch { return false; } })());
 const mt = (extra, ma) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', mtoAlerts: ma } });
 const mSP = rowFor('someone', mt({ plan: 'pro' }, { enabled: true, tours: ['Challenger'] }), admins, false, NOW_MS);
 check('Sharp+ with MTO alerts on is written with his tours', mSP.mtoEnabled === true && mSP.mtoTours.join() === 'Challenger', JSON.stringify(mSP));

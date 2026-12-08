@@ -71,7 +71,7 @@ Each medical timeout the MTO bot files (`mto.md`), sent to the member's own Tele
 invite (functions/telegramAccess.js, removed the same day): one alerts bot, each member picks what he gets.
 - **Who:** Sharp+ and admins, decided by the member sync (`mtoEnabled`); `config.beta_only` = admins only.
 - **Where he sets it:** Account settings → "MTO alerts" (`users/{uid}.sharpDrops.mtoAlerts`, cleaned by
-  `SharpDropsCore.normalizeMtoAlerts`): on/off (starts off) and tours **ATP** / **Challenger** (starts ATP). Men's
+  `SharpDropsCore.normalizeMtoAlerts`): on/off (starts **on**, owner 2026-12-09: "they paid for it"; off only when the member switches it off) and tours **ATP** / **Challenger** (starts ATP). Men's
   singles only: no ITF, no women (owner: "atp and challenger, only for men").
 - **What is sent:** every `mto.archive` row with scope `post`, not a duplicate, called less than
   `mto_rec.config.post_max_age` ago, whose `tour` (NULL = ATP) he ticked. Text = `mto.render`, the channel's own post,
@@ -84,4 +84,6 @@ hours for "Linked." (Chama's test account, 2026-12-08). pg_cron `sharp-bot-sync`
 `sharp_bot.dispatch_sync()`, which dispatches `sharp-drops.yml` with `mode=sync` using the Vault secret
 `gh_postmatch_dispatch_pat` (the odds post-match pinger's token; that pinger's alarm reports a dead token). No token =
 logged `skipped`, nothing sent. The GitHub schedule stays as a fallback. Read-back: `sync_dispatches` (GitHub's answers,
-204 = accepted). Five `sharp-bo%` jobs active after install. **Tests:** `test-sharp-sync-pinger-sql.py`.
+204 = accepted). **At once on /start** (owner 2026-12-09): a code the sync has not copied yet gets "Got it. Linking your
+Stennisfy account now; … about a minute" and `sharp_bot.dispatch_sync_soon()` (skipped if a dispatch went out in the
+last 20 s); "Linked." then says which MTO levels are on and where to add Challenger. Five `sharp-bo%` jobs active after install. **Tests:** `test-sharp-sync-pinger-sql.py`.

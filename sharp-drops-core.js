@@ -92,7 +92,7 @@
   function normalizeMtoAlerts(doc) {
     var d = doc && typeof doc === 'object' ? doc : {};
     var tours = uniq(d.tours, MTO_TOURS);
-    return { enabled: d.enabled === true, tours: tours.length ? tours : ['ATP'] };
+    return { enabled: d.enabled !== false, tours: tours.length ? tours : ['ATP'] };
   }
   return { LEVELS: LEVELS, BOOKS: BOOKS, DEFAULTS: DEFAULTS, DROP_BANDS: DROP_BANDS, PRICE_BANDS: PRICE_BANDS, WINDOWS: WINDOWS,
            normalize: normalize, passes: passes, newCode: newCode,

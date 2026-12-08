@@ -396,11 +396,19 @@ end $$;
 -- link one private chat to one member: a chat belongs to one member, a member has one chat
 create or replace function sharp_bot.link_chat(p_chat bigint, p_uid text) returns void
 language plpgsql as $$
+declare m sharp_bot.members;
 begin
   update sharp_bot.members set chat_id = null where chat_id = p_chat and uid <> p_uid;
   update sharp_bot.members set chat_id = p_chat, linked_at = now(), tg_paused = false where uid = p_uid;
   delete from sharp_bot.pending_links where chat_id = p_chat;
-  perform sharp_bot.tg_send(p_chat, 'Linked. You will get the Stennisfy alerts you switched on in Account settings. Send /stop to pause.');
+  select * into m from sharp_bot.members where uid = p_uid;
+  -- owner 2026-12-09: say what is on (MTO alerts start on, ATP only) and where to add Challenger
+  perform sharp_bot.tg_send(p_chat, case
+    when m.mto_enabled and not ('Challenger' = any(m.mto_tours)) then
+      'Linked. MTO alerts are on for ATP. You can also get them for Challenger: open Account settings on app.stennisfy.com, MTO alerts, Levels. Send /stop to pause.'
+    when m.mto_enabled then
+      'Linked. MTO alerts are on for ' || array_to_string(m.mto_tours, ' and ') || '. Change the levels in Account settings on app.stennisfy.com. Send /stop to pause.'
+    else 'Linked. You will get the Stennisfy alerts you switched on in Account settings. Send /stop to pause.' end);
   insert into sharp_bot.events (kind, detail) values ('linked', jsonb_build_object('uid', p_uid));
 end $$;
 
@@ -422,11 +430,11 @@ begin
         continue when chat is null or (u -> 'message' -> 'chat' ->> 'type') is distinct from 'private';
         if txt ~* '^/stop' then
           update sharp_bot.members set tg_paused = true where chat_id = chat;
-          perform sharp_bot.tg_send(chat, 'Sharp drop alerts paused. Send /start to resume.');
+          perform sharp_bot.tg_send(chat, 'Stennisfy alerts paused. Send /start to resume.');
         elsif txt ~* '^/start\s*$' then
           update sharp_bot.members set tg_paused = false where chat_id = chat;
-          perform sharp_bot.tg_send(chat, case when found then 'Sharp drop alerts resumed.'
-            else 'To link this chat, copy the code from the Sharp drops page on Stennisfy and send: /start YOUR-CODE' end);
+          perform sharp_bot.tg_send(chat, case when found then 'Stennisfy alerts resumed.'
+            else 'To link this chat, open Account settings on app.stennisfy.com and tap Open in Telegram.' end);
         else
           code := upper(btrim(regexp_replace(txt, '^/start\s+', '', 'i')));
           select * into m from sharp_bot.members where link_code = code;
@@ -437,9 +445,11 @@ begin
             -- a code made in the last minutes: the member sync has not copied it yet; linked when it arrives
             delete from sharp_bot.pending_links where chat_id = chat;   -- the latest code wins (no upsert: archive guard)
             insert into sharp_bot.pending_links (chat_id, code) values (chat, code);
-            perform sharp_bot.tg_send(chat, 'Got it. Linking takes up to 10 minutes; you will get a message here when it is done.');
+            perform sharp_bot.tg_send(chat, 'Got it. Linking your Stennisfy account now; you will get a message here in about a minute.');
+            -- owner 2026-12-09: fetch the new code now instead of at the next 5-minute sync (tools/sharp-sync-pinger.sql)
+            if to_regprocedure('sharp_bot.dispatch_sync_soon()') is not null then execute 'select sharp_bot.dispatch_sync_soon()'; end if;
           elsif txt ~* '^/start' then
-            perform sharp_bot.tg_send(chat, 'That code is not known. Copy it again from the Sharp drops page on Stennisfy.');
+            perform sharp_bot.tg_send(chat, 'That code is not known. Open Account settings on app.stennisfy.com and tap Open in Telegram again.');
           end if;
         end if;
       end loop;

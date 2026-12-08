@@ -95,7 +95,7 @@
       + (tg.linked ? '' : '<p class="sd-note">Open ' + bot + ' in Telegram and send this message once:</p>'
          + '<div class="sd-code"><code id="sdCode">' + (c ? '/start ' + esc(c) : 'Creating your code…') + '</code>'
          + (c ? '<button type="button" class="sd-btn sd-btn--quiet" data-act="copy">Copy</button>' : '') + '</div>'
-         + '<p class="sd-note">Linking takes up to 10 minutes. Send /stop to the bot to pause alerts.</p>')
+         + '<p class="sd-note">Linking takes about a minute. Send /stop to the bot to pause alerts.</p>')
       + '</section>';
   }
   function settingsCard() {

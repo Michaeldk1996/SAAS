@@ -36,6 +36,18 @@ begin
 end $$;
 revoke all on function sharp_bot.dispatch_sync() from public;
 
+-- /start with a code the sync has not copied yet (sharp_bot.tg_poll): fetch it now. Skipped when a dispatch went out in
+-- the last 20 s: that run reads Firestore after the member's code was saved, and GitHub queues one more run behind it.
+create or replace function sharp_bot.dispatch_sync_soon() returns text
+language plpgsql security definer set search_path = sharp_bot, pg_temp as $$
+begin
+  if exists (select 1 from sharp_bot.sync_dispatch_log where request_id is not null and sent_at > now() - interval '20 seconds') then
+    return 'skipped: dispatched in the last 20 s';
+  end if;
+  return sharp_bot.dispatch_sync();
+end $$;
+revoke all on function sharp_bot.dispatch_sync_soon() from public;
+
 -- read-back: the last 24 h of dispatches by GitHub's answer (204 = accepted)
 create or replace function sharp_bot.sync_dispatch_report() returns jsonb
 language sql stable as $$

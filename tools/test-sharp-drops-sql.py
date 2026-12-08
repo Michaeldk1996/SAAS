@@ -169,7 +169,7 @@ try:
     rc, out = q("select sharp_bot.tg_poll()"); check('a code not known yet links nobody now', out == '0', out)
     rc, out = q("select string_agg(chat_id || '=' || code, ',') from sharp_bot.pending_links"); check('…it waits (a word that is no code does not)', out == '555=SFY-NEW234', out)
     rc, out = q("select body->>'text' from net.sent where body->>'chat_id' = '555' order by id desc limit 1")
-    check('…and the member is told it links within 10 minutes', out.startswith('Got it. Linking takes up to 10 minutes'), out)
+    check('…and the member is told at once it links in about a minute', out.startswith('Got it. Linking your Stennisfy account now'), out)
     q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': 'late', 'name': 'L', 'admin': False, 'linkCode': 'SFY-NEW234'}]) + "$j$::jsonb)", 'service_role')
     rc, out = q("select sharp_bot.tg_poll()"); check('the code arrives: the waiting chat is linked on the next poll, no second tap', out == '1', out)
     rc, out = q("select chat_id || ':' || (select count(*) from sharp_bot.pending_links) from sharp_bot.members where uid = 'late'"); check('…chat 555, nothing left waiting', out == '555:0', out)
