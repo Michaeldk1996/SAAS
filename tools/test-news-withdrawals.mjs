@@ -1,7 +1,7 @@
 // Tournament withdrawals (founder 2026-12-07): the draw sheet's reasons + @EntryLists' fast posts -> one item per
 // player per event. Rules: .claude/rules/news-ticker.md "Withdrawals".
 import assert from 'node:assert/strict';
-import { parseEntryListsPost, parseSheetWithdrawal, withdrawalItems, resolveName } from './news-ticker/withdrawals.mjs';
+import { parseEntryListsPost, parseSheetWithdrawal, withdrawalItems, resolveName, reasonOfSentence, reasonsFromParagraphs, pressReasonFor, mergeReasons } from './news-ticker/withdrawals.mjs';
 import { mergePosts } from './news-ticker/entry-lists-x.mjs';
 
 let n = 0; const ok = (name, f) => { f(); n++; console.log('  ok  ' + name); };
@@ -74,6 +74,52 @@ ok('stored posts: new ones added once, newest first', () => {
 // MUTANT control: without the draw sheet the same players carry no reason (the reason really comes from the sheet)
 ok('control: posts alone never invent a reason', () => {
   assert.ok(withdrawalItems({ sheets: [], posts, players, season: '2026' }).every((x) => x.reason === null && /No reason given/.test(x.text)));
+});
+
+// ── reasons from ATP articles and the press (founder 2026-12-08) ──
+const fp = [{ key: '1001', surname: 'bublik' }, { key: '1004', surname: 'majchrzak' }, { key: '1906', surname: 'tsitsipas' }, { key: '2001', surname: 'auger aliassime' }, { key: '2002', surname: 'fonseca' }];
+const rr = (t) => reasonsFromParagraphs({ pars: [t], players: fp, url: 'https://x/a', sourceName: 'Outlet', published: '2026-10-18T12:00:00Z' }).map((r) => r.playerKey + ':' + r.reason);
+ok('an article sentence gives a player\'s withdrawal reason, word for word', () => {
+  assert.deepEqual(rr('Felix Auger-Aliassime withdrew from the Swiss Indoors on Monday with a left knee injury.'), ['2001:left knee injury']);
+  assert.deepEqual(rr('Majchrzak has pulled out of Brussels due to illness.'), ['1004:illness']);
+  assert.deepEqual(rr('Fonseca withdrew citing an abdominal strain.'), ['2002:abdominal strain']);
+});
+ok('no reason without a withdrawal and a reason in ONE sentence, one player named', () => {
+  assert.deepEqual(rr('Bublik withdrew from the doubles due to a knee injury.'), []);          // doubles
+  assert.deepEqual(rr('Majchrzak withdrew from Brussels. He has had a knee injury all year.'), []);   // reason in another sentence
+  assert.deepEqual(rr('Majchrzak beat Bublik with a knee injury bothering him.'), []);          // no withdrawal
+  assert.deepEqual(rr('Majchrzak withdrew from Brussels, a week after Bublik retired with a knee injury.'), []);   // two players
+  assert.deepEqual(rr('Tsitsipas could withdraw due to a back problem.'), []);                   // not a withdrawal yet
+  assert.equal(reasonOfSentence('withdrew from Basel on Monday.'), null);
+});
+ok('real article shapes (8 Dec 2026 sample): subject before the verb, opponent after "against", "forced him to withdraw"', () => {
+  const pl = [{ key: 'r', surname: 'rune' }, { key: 'f', surname: 'fritz' }, { key: 'd', surname: 'draper' }, { key: 'a', surname: 'auger aliassime' }, { key: 't', surname: 'tsitsipas' }];
+  const g = (t) => reasonsFromParagraphs({ pars: [t], players: pl, url: 'u' }).map((r) => r.playerKey + ':' + r.reason);
+  assert.deepEqual(g('Holger Rune withdrew minutes before his Stockholm Open quarter-final against Taylor Fritz on Thursday, citing a minor hamstring injury picked up the day before.'), ['r:minor hamstring injury']);
+  assert.deepEqual(g('Jack Draper has withdrawn from Wimbledon before his first-round match against Taylor Fritz, citing a recurrence of the arm injury that has plagued his season.'), ['d:arm injury']);
+  assert.deepEqual(g('Félix Auger-Aliassime will finish the 2026 season outside the ATP top 10 after a knee injury forced him to withdraw from the tournaments in Brussels and Basel.'), ['a:knee injury']);
+  assert.deepEqual(g('The 13th seed pulled out with a back problem, and Tsitsipas with a right shoulder injury.'), []);   // never the 13th seed's reason for Tsitsipas
+});
+ok('the press reason fills a "No reason given" item; the sheet\'s own reason always wins', () => {
+  const reasons = [{ id: 'a', playerKey: '1004', reason: 'illness', sourceName: 'Outlet', sourceUrl: 'https://x/a', published: '2026-10-18T12:00:00Z', mentions: [] },
+    { id: 'b', playerKey: '1001', reason: 'back injury', sourceName: 'Outlet', sourceUrl: 'https://x/b', published: '2026-10-25T12:00:00Z', mentions: [] }];
+  const it = withdrawalItems({ sheets: [sheet], posts, players, season: '2026', reasons });
+  const m = it.find((x) => /^Majchrzak/.test(x.text)), b = it.find((x) => /^Bublik/.test(x.text));
+  assert.equal(m.text, 'Majchrzak withdrew from Brussels. Reason reported: illness.'); assert.equal(m.reasonBasis, 'reported in the press'); assert.equal(m.reason, 'illness');
+  assert.ok(/Reason given: knee\./.test(b.text) && b.reasonBasis === 'official ATP draw sheet');   // the sheet wins over the press
+});
+ok('a press reason is joined by player and time; two events in the window need the event named', () => {
+  const r = [{ id: 'x', playerKey: '7', reason: 'flu', published: '2026-11-01T00:00:00Z', mentions: ['paris'] }];
+  const a = { id: 'a', playerId: '7', tournament: 'Rolex Paris Masters', city: 'Paris', timestamp: '2026-11-02T00:00:00Z' };
+  const b = { id: 'b', playerId: '7', tournament: 'Swiss Indoors', city: 'Basel', timestamp: '2026-10-27T00:00:00Z' };
+  assert.equal(pressReasonFor(a, r, [a, b]).reason, 'flu'); assert.equal(pressReasonFor(b, r, [a, b]), null);
+  assert.equal(pressReasonFor({ ...a, timestamp: '2026-12-01T00:00:00Z' }, r, [a]), null);   // too far apart
+  assert.equal(pressReasonFor({ ...a, playerId: '8' }, r, [a]), null);                        // another player
+});
+ok('stored reasons: added once, old ones dropped', () => {
+  const m1 = mergeReasons(null, [{ id: 'x', published: '2026-11-01T00:00:00Z' }], '2026-12-08T00:00:00Z');
+  const m2 = mergeReasons(m1, [{ id: 'x', published: '2026-11-01T00:00:00Z', reason: 'changed' }, { id: 'old', published: '2024-01-01T00:00:00Z' }], '2026-12-08T00:00:00Z');
+  assert.deepEqual(m2.rows.map((r) => r.id), ['x']); assert.equal(m2.rows[0].reason, undefined);
 });
 console.log(`news withdrawals: ${n} checks passed`);
 

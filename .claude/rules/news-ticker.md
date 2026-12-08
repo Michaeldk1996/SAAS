@@ -316,6 +316,17 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
      7 Dec 2026: 60 posts from 22 Apr to 9 Nov 2026 (about $0.05 a month at $0.005 a post). Raw posts are kept in
      `news-quotes/entrylists.json` (400 days).
 - **The reason only from a source that gives it**; none = "No reason given." **Test:** posts alone never carry a reason.
+- **Reasons from ATP articles and the press** (founder 2026-12-08). The readers that already open every relevant article
+  (`atp-reader.mjs`, atptour.com in a real Chrome; `collect-quotes.mjs`, the allowed outlets; both through `readOutlet`)
+  keep a reason only when ONE sentence says one of our players withdrew / pulled out AND names a medical or personal
+  reason after the verb ("withdrew … with a left knee injury", "due to illness", "citing an abdominal strain", "for
+  personal reasons"), with exactly one of our players in that sentence; doubles, "could / may withdraw", "considering"
+  and a reason in another sentence are never read. Stored: the reason phrase as the article words it, the player key,
+  the URL and the publication time (`news-quotes/withdrawal-reasons.json`, 400 days), never article text. Joined to a
+  withdrawal item by player key and time (within 10 days); when he has two withdrawals in that window, only an article
+  naming the event counts. **The draw sheet's own reason always wins**; the press fills "No reason given" only, worded
+  "Reason reported: illness." (`reasonBasis` "reported in the press"; no outlet is named on the page). A withdrawal no
+  sheet or post holds is not created from an article. **Test:** `tools/test-news-withdrawals.mjs` (reasons).
 - **Time = the first sighting** (the post, else the sheet version that first listed him); a stored earlier time is kept.
 - **A replacement** ("Kovacevic takes his place as a lucky loser") only when one post pairs exactly one player out with
   exactly one named player in.
@@ -331,8 +342,7 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   the set at the call, from his side, nothing else (founder 2026-12-07: "much more simple"): "Medical timeouts on 11 Nov:
   Gojo, 2–5 in set 1; Ruud, 5–6 in set 1; Ruud, 0–0 in set 2." Names from the board / draw-store card when it is held,
   else the archive's full name (last word, with its particle). A call nobody was named for is not told. The MTO source is never named.
-- **Test:** `tools/test-news-withdrawals.mjs` (withdrawals, the Overview card, the MTO day).
-- **Test:** `tools/test-news-withdrawals.mjs`.
+- **Test:** `tools/test-news-withdrawals.mjs` (withdrawals, press reasons, the Overview card, the MTO day).
 
 ## Alerts — pipeline Telegram chat
 - A day with finished ATP matches and 0 reports (one message per day).

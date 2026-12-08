@@ -333,7 +333,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     for (const season of seasons) {
       const file = fileOf('withdrawals', season), existing = readJson(file);
       const prev = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
-      const fresh = withdrawalItems({ sheets: sheets.filter((t) => String(t.startDate || '').startsWith(season)), posts, players: (index && index.players) || [], season, existing: prev }).filter((x) => !hidden(x));
+      const fresh = withdrawalItems({ sheets: sheets.filter((t) => String(t.startDate || '').startsWith(season)), posts, players: (index && index.players) || [], season, existing: prev, reasons: ((readJson('news-quotes/withdrawal-reasons.json') || {}).rows) || [] }).filter((x) => !hidden(x));
       const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
       if (!fresh.length && !kept.length) continue;
       const merged = mergeItems(kept, fresh, nowIso);
