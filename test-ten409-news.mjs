@@ -51,7 +51,7 @@ function load(opts = {}) {
     if (!opts.defaults) { NEWS_DEFAULT_CATS.length = 0; _newsCats = []; }   // the older checks read the page with every category on
     _intelNotes = opts.intel || [];
     return { set data(v) { _newsData = v; }, set state(v) { _newsState = v; }, set cats(v) { _newsCats = v; }, set tour(v) { _newsTourKey = v; },
-      set ticker(v) { _newsTicker = v; }, set hours(v) { _newsRangeHours = v; }, set q(v) { _newsSearch = v; }, set view(v) { _newsView = v; },
+      set ticker(v) { _newsTicker = v; }, set live(v) { _newsLive = v; }, newsLiveItems, set hours(v) { _newsRangeHours = v; }, set q(v) { _newsSearch = v; }, set view(v) { _newsView = v; },
       renderNews, newsToggleCat, newsSetView, newsWiden, newsToggleRow, newsWireItems, newsPageIntelItems, newsTickerItems, newsResetFilters, newsToggleMore,
       newsMenuToggle, newsMenuPick, intelPick, intelOnText, intelSetCat, intelStartEdit, intelCanPublish, intelPlayerHits, newsToggleComposer,
       set edits(v) { _newsEdits = new Map(v.map(e => [e.itemId, e])); }, newsEditStart, newsEditCancel, get editId() { return _newsEditId; },
@@ -374,6 +374,35 @@ test('Edits: the founder\'s text replaces any item for everyone; hidden leaves m
 // founder 2026-12-09: the tournament week from our box scores. A Conditions item is about the event (no player): it shows
 // with the event as its head and files under Tour News; a fact of the week shows its player. Mutation: the old
 // "player required" filter drops the Conditions item.
+// founder 2026-12-09: medical timeouts and retirements within a minute, from the database, same ids as the data run's items
+test('Live injury signs: the timeouts of the day read as the data run writes them; a retirement; the data run wins once it lands', async () => {
+  const { mtoDayItems } = await import('./tools/news-ticker/mto-day.mjs');
+  const ex = JSON.parse(readFileSync(join(HERE, 'tools/fixtures/mto/export-sample.json'), 'utf8')).export;
+  const rows = Object.entries(ex).flatMap(([ek, rs]) => rs.map((r) => ({ ek, ...r })));
+  const P = load(), players = [{ key: '7', name: 'Borna Gojo' }, { key: '8', name: 'Casper Ruud' }, { key: '9', name: 'Ugo Humbert' }];
+  const live = P.api.newsLiveItems({ mto: rows, retired: [] }, () => null, players);
+  const file = mtoDayItems({ mto: { matches: ex }, players });
+  assert.deepEqual(live.map((x) => [x.id, x.text, x.players.map((p) => p.key)]), file.map((x) => [x.id, x.text, x.players.map((p) => p.key)]),
+    'mutation: the page words a timeout differently from the data run');
+  // a retirement from the provider's final summary (winner named), scores from the winner's side
+  const now = new Date().toISOString();
+  const ret = P.api.newsLiveItems({ mto: [], retired: [{ ek: '555', endedAt: now, final: { event_status: 'Retired', event_winner: 'Second Player',
+    event_first_player: 'Jannik Sinner', first_player_key: 100, event_second_player: 'Carlos Alcaraz', second_player_key: 200,
+    tournament_name: 'ATP Paris', tournament_round: 'ATP Paris - 1/8-finals', scores: [{ score_first: '4', score_second: '6' }, { score_first: '1', score_second: '2' }] } }] }, () => null, []);
+  assert.equal(ret[0].id, 'status-ret-555');
+  assert.equal(ret[0].text, 'Sinner retired against Alcaraz at 6-4, 2-1 in the main draw round of 16.');
+  assert.equal(ret[0].playerId, '100');
+  assert.deepEqual(P.api.newsLiveItems({ mto: [], retired: [{ ek: '556', endedAt: now, final: { event_status: 'Retired' } }] }, () => null, []), [], 'no winner named: nothing told');
+  // on the page: the live retirement shows; the data run's item of the same id wins once it lands
+  const Q = page({}, { ticker: [], live: ret, cats: [] });
+  assert.match(card(Q.get('newsList'), 'tstatus-ret-555'), /Sinner retired against Alcaraz/);
+  const R = page({}, { ticker: [{ ...ret[0], text: 'Sinner retired against Alcaraz at 6-4, 2-1 in the main draw round of 16 (data run).', live: undefined }], live: ret, cats: [] });
+  assert.match(card(R.get('newsList'), 'tstatus-ret-555'), /\(data run\)/, 'mutation: a live item over the data run\'s own');
+  // today's timeouts: the live item wins while it names more calls
+  const day = { ...live[0], timestamp: now }, fewer = { ...day, text: day.text.replace(/;.*\./, '.'), live: undefined };
+  assert.ok(day.calls > 1); assert.match(card(page({}, { ticker: [fewer], live: [day], cats: [] }).get('newsList'), 't' + day.id), new RegExp(day.text.split(';')[1].trim().slice(0, 8)));
+});
+
 test('Week items: a Conditions item shows without a player (event as its head); a fact shows its player; both Tour News', () => {
   const now = new Date(Date.now() - H).toISOString();
   const T = [{ id: 'conditions-1681-2026-11-12', type: 'conditions', category: 'Conditions', tournament: 'Stockholm', timestamp: now,

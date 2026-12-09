@@ -307,6 +307,17 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
 ## On the News page (founder 2026-11-12: "it needs to be there in news")
 - Every ticker item shows on the News page with the articles: rules in `news.md` "Ticker items".
 
+## Live injury signs (founder 2026-12-09: "medical timeouts and retirements on News within about a minute")
+- While News is open the page calls `public.news_live_injuries()` (`tools/news-live.sql`, publishable key, read-only)
+  every 60 s (`NEWS_LIVE_MS`): the named medical timeouts of the last 36 h (the MTO archive rows `mto_export()` publishes,
+  no source column) and the ATP singles matches that ended "Retired" in the last 6 h (live_pbp's final summary). They
+  become items with the data run's own ids and words: `mto-day-<day>` ("Medical timeouts on 9 Dec: Gojo, 2–5 in set 1;
+  …") and `status-ret-<match>` ("Sinner retired against Alcaraz at 6-4, 2-1 in the main draw round of 16."); a
+  retirement with no named winner is not told. The data run's own item wins once it lands, except today's timeouts,
+  where the live item wins while it names more calls. The injury watch still follows the data run. Installed by
+  `entrylists.yml` mode `install`. **Test:** `test-ten409-news.mjs` "Live injury signs" (the page's words = `mtoDayItems`
+  on the real 11 Nov sample; mutations: other words, a live item over the data run's).
+
 ## Withdrawals (founder 2026-12-07: "we need fast info about the withdrawals")
 - **@EntryLists is read every 15 minutes by the database scheduler** (founder 2026-12-09): GitHub's own schedule ran
   `entrylists.yml` twice on 8 Dec, so a withdrawal reached News 6–11 h late. pg_cron job `news-entrylists`

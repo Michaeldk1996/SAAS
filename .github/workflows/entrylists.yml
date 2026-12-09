@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'posts (default) | install = put the 15-min database trigger in place | report | rollback'
+        description: 'posts (default) | install = the 15-min database trigger + the live injury-sign read for News | report | rollback'
         type: choice
         options: [posts, install, report, rollback]
         default: posts
@@ -53,11 +53,13 @@ jobs:
           if mode == 'install':
               st, r = sql(open('tools/news-entrylists-pinger.sql').read()); print('apply HTTP', st)
               if st >= 400: print(r); sys.exit(1)
+              st, r = sql(open('tools/news-live.sql').read()); print('apply live injury signs HTTP', st)
+              if st >= 400: print(r); sys.exit(1)
               st, r = sql("select cron.schedule('news-entrylists', '3-59/15 * * * *', 'select news_bot.dispatch_entrylists()')"); print('schedule HTTP', st, r)
               if st >= 400: sys.exit(1)
               st, r = sql("select news_bot.dispatch_entrylists()"); print('first dispatch', st, r)
               time.sleep(20)
-          st, r = sql("select news_bot.dispatch_report() dispatches, (select coalesce(json_agg(json_build_object('job', jobname, 'schedule', schedule, 'active', active)), '[]') from cron.job where jobname = 'news-entrylists') cron")
+          st, r = sql("select news_bot.dispatch_report() dispatches, jsonb_array_length(public.news_live_injuries()->'mto') live_mto_36h, jsonb_array_length(public.news_live_injuries()->'retired') live_retired_6h, (select coalesce(json_agg(json_build_object('job', jobname, 'schedule', schedule, 'active', active)), '[]') from cron.job where jobname = 'news-entrylists') cron")
           print('report HTTP', st, json.dumps(r, indent=1)); sys.exit(1 if st >= 400 else 0)
           PY
   posts:

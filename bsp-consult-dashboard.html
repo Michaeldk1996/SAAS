@@ -5910,6 +5910,7 @@ async function loadNews(){
   renderNews();      // controls, header dashes and the loading line before the feed lands
   loadIntel();       // the founder's Post intel notes fold into the feed; they load independently
   loadNewsEdits();   // the founder's edits of News items (news_edits) lay over the feed items
+  newsLiveStart();   // medical timeouts and retirements within a minute (founder 2026-12-09)
   try {
     const res = await fetch('./news-feed.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -5939,6 +5940,101 @@ async function loadNewsTicker(all){
     _newsTicker = got.filter(Boolean).flatMap(d => Array.isArray(d.items) ? d.items : []);
   } catch (err) { console.warn('news-ticker.json fetch failed:', err.message); }
   renderNews();
+}
+
+// Live injury signs (founder 2026-12-09: "medical timeouts and retirements on News within about a minute"): read from the
+// database the Live page reads (public.news_live_injuries(), tools/news-live.sql) every 60 s while News is open, instead
+// of waiting ~40 min for the data run. The same ids as the data run's items (mto-day-<day>, status-ret-<match>): the data
+// run's own item wins once it lands, except today's timeouts, where the live item wins while it names more calls.
+// Rules: .claude/rules/news-ticker.md "Live injury signs".
+let _newsLive = [], _newsLiveTimer = null;
+const NEWS_LIVE_MS = 60000;
+const NEWS_LIVE_ROUND = { '1/64-finals': 'round of 128', '1/32-finals': 'round of 64', '1/16-finals': 'round of 32', '1/8-finals': 'round of 16', '1/4-finals': 'quarter-final', '1/2-finals': 'semi-final', 'final': 'final' };
+const newsFold = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[.'’-]/g, ' ').split(/\s+/).filter(Boolean);
+// "A. Davidovich Fokina" -> "Davidovich Fokina"; "Borna Gojo" -> "Gojo"; "Botic van de Zandschulp" -> "van de Zandschulp"
+function newsSurname(name){
+  const w = String(name || '').trim().split(/\s+/);
+  if (w.length > 1 && /\.$/.test(w[0])) return w.filter(x => !/^[A-Z]\.?$|^[A-Z]\.[A-Z]\.?$|^[A-Z]{2}\.$/.test(x.replace(/-/g, ''))).join(' ');
+  let i = w.length - 1; while (i > 1 && /^(van|von|de|del|della|da|di|du|le|la|dos|das)$/i.test(w[i - 1])) i--;
+  return w.slice(i).join(' ');
+}
+// a full name -> the ONE player-index key whose name holds all its words, else its surname + first initial; never a guess
+function newsKeyOfName(full, players){
+  const w = newsFold(full); if (!w.length) return null;
+  const has = p => { const n = newsFold(p.name); return w.every(x => n.includes(x)); };
+  let c = (players || []).filter(has);
+  if (c.length !== 1){ const sur = newsFold(newsSurname(full)), ini = w[0][0];
+    c = (players || []).filter(p => { const n = newsFold(p.name); return sur.every(x => n.includes(x)) && n.some(x => !sur.includes(x) && x[0] === ini); }); }
+  return c.length === 1 ? String(c[0].key) : null;
+}
+// data = news_live_injuries(); cardOf(ek) -> the board card or null; players = player-index players -> ticker-shaped items
+function newsLiveItems(data, cardOf, players){
+  const out = [], days = new Map();
+  for (const r of (data && data.mto) || []){
+    if (!r || !r.player || !r.calledAt || !r.ek) continue;
+    const p1 = r.player === r.p1; if (!p1 && r.player !== r.p2) continue;
+    const card = cardOf(r.ek), full = r.player;
+    const side = card ? ['p1', 'p2'].find(k => newsSurname(card[k]).split(' ').pop().toLowerCase() === String(full).trim().split(/\s+/).pop().toLowerCase()) : null;
+    const g = r.games || [], a = g[0] || [], b = g[1] || [];
+    const sets = a.map((x, i) => [x, b[i]]).filter(([x, y]) => isFinite(+x) && isFinite(+y) && x !== null && y !== null);
+    const last = sets[sets.length - 1], score = last ? `${p1 ? last[0] + '–' + last[1] : last[1] + '–' + last[0]} in set ${sets.length}` : '';
+    const call = { at: r.calledAt, player: side ? newsSurname(card[side]) : newsSurname(full),
+      key: side && card[side + 'Key'] != null ? String(card[side + 'Key']) : newsKeyOfName(full, players), score };
+    const day = String(r.calledAt).slice(0, 10); if (!days.has(day)) days.set(day, []); days.get(day).push(call);
+  }
+  for (const [day, calls] of days){
+    calls.sort((x, y) => String(x.at).localeCompare(String(y.at)));
+    const keyed = []; for (const c of calls) if (c.key && !keyed.some(k => k.key === c.key)) keyed.push({ key: c.key, name: c.player });
+    const date = new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    out.push({ id: `mto-day-${day}`, type: 'status', category: 'Injuries', timestamp: calls[calls.length - 1].at, calls: calls.length, live: true,
+      player: keyed[0] ? keyed[0].name : calls[0].player, playerId: keyed[0] ? keyed[0].key : null, players: keyed,
+      text: `Medical timeouts on ${date}: ${calls.map(c => c.player + (c.score ? ', ' + c.score : '')).join('; ')}.` });
+  }
+  for (const r of (data && data.retired) || []){
+    const f = (r && r.final) || {}, wf = f.event_winner === 'First Player' ? 1 : f.event_winner === 'Second Player' ? 2 : 0;
+    if (!r.ek || !wf) continue;                                        // no named winner: who retired is not told
+    const card = cardOf(r.ek), P = n => ({ name: n === 1 ? f.event_first_player : f.event_second_player, key: n === 1 ? f.first_player_key : f.second_player_key });
+    const W = P(wf), L = P(3 - wf), nm = (p, k) => card && card[k + 'Key'] != null && String(card[k + 'Key']) === String(p.key) ? newsSurname(card[k]) : newsSurname(p.name);
+    const lName = nm(L, String(card && card.p1Key) === String(L.key) ? 'p1' : 'p2'), wName = nm(W, String(card && card.p1Key) === String(W.key) ? 'p1' : 'p2');
+    const sets = (f.scores || []).map(s => [parseInt(s.score_first, 10), parseInt(s.score_second, 10)]).filter(([x, y]) => isFinite(x) && isFinite(y));
+    const sc = sets.map(([x, y]) => wf === 1 ? `${x}-${y}` : `${y}-${x}`).join(', ');
+    const rw = NEWS_LIVE_ROUND[String(f.tournament_round || '').split(' - ').pop().trim().toLowerCase()] || '';
+    const stage = /qualif/i.test(String(f.tournament_round || '')) ? 'qualifying' : 'main draw';
+    out.push({ id: `status-ret-${r.ek}`, type: 'status', category: 'Withdrawals', timestamp: r.endedAt, live: true, tournament: f.tournament_name || '',
+      playerId: L.key != null ? String(L.key) : null, player: lName, opponentId: W.key != null ? String(W.key) : null, opponent: wName,
+      text: `${lName} retired against ${wName}${sc ? ' at ' + sc : ''} in the ${stage}${rw ? ' ' + rw : ''}.` });
+  }
+  return out;
+}
+// the data run's items with the live ones laid in (see above)
+function newsMergeLive(file, live){
+  const out = (file || []).slice(), at = new Map(out.map((x, i) => [x && x.id, i]));
+  const calls = x => (String(x.text || '').split(':').slice(1).join(':').match(/;/g) || []).length + 1;
+  for (const x of live || []){
+    if (!at.has(x.id)) out.push(x);
+    else if (/^mto-day-/.test(x.id) && x.calls > calls(out[at.get(x.id)])) out[at.get(x.id)] = x;
+  }
+  return out;
+}
+async function loadNewsLive(){
+  const url = (window.SUPABASE_URL || '').replace(/\/$/, ''), key = window.SUPABASE_ANON_KEY || '';
+  if (!url || !key) return;
+  try {
+    const res = await fetch(url + '/rest/v1/rpc/news_live_injuries', { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json(), byEk = new Map((matches || []).map(m => [String(eventKeyOfMatch(m)), m]));
+    const next = newsLiveItems(data, ek => byEk.get(String(ek)) || null, playerIndex);
+    if (JSON.stringify(next) !== JSON.stringify(_newsLive)){ _newsLive = next; renderNews(); }
+  } catch (err) { console.warn('news live injury signs failed:', err.message); }   // the data run's items still show
+}
+function newsLiveStart(){
+  if (_newsLiveTimer) return;
+  loadNewsLive();
+  _newsLiveTimer = setInterval(() => {
+    const pg = document.querySelector('.tabpage[data-page="news"]');
+    if (!pg || !pg.classList.contains('active')){ clearInterval(_newsLiveTimer); _newsLiveTimer = null; return; }
+    if (!document.hidden) loadNewsLive();
+  }, NEWS_LIVE_MS);
 }
 
 // Event key for the tournament filter: the printed (canonical) name, slugged.
@@ -6141,7 +6237,7 @@ function newsWireItems(){
 function newsLangName(code){ try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(String(code)) || ''; } catch (e) { return ''; } }
 function newsTickerItems(){
   // a Conditions item (founder 2026-12-09) is about the tournament, not a player: it keeps no player and shows the event
-  return (_newsTicker || []).filter(x => x && x.id && x.text && (x.player || x.type === 'conditions')).map(x => {
+  return newsMergeLive(_newsTicker, _newsLive).filter(x => x && x.id && x.text && (x.player || x.type === 'conditions')).map(x => {
     const P = (k, n) => (k != null && n) ? { key: String(k), name: newsPlayerName(String(k), n) } : null;
     // an item about several players (the medical timeouts of the day) lists them all; else the player and his opponent
     const both = (Array.isArray(x.players) && x.players.length ? x.players.map(p => P(p.key, p.name)) : [P(x.playerId, x.player), P(x.opponentId, x.opponent)]).filter(p => p && p.name);
