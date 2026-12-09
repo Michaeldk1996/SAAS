@@ -13,7 +13,7 @@ sharp-book-drops.sql twice (idempotent), and checks, with Superbet / Napoleon th
   nothing is written with mode 'live' (the Dropping Odds page and the shared chat never see these rows);
   the message names the book, the players, both prices and the drop, and carries no advice;
   Bet105 / Polymarket / Kalshi are dispatched with each bot's real scan signature (stub bots + a text check on the real files);
-  the member upsert writes the four settings. CONTROL: with the size filter removed the 8% member gets the 6% drop.
+  the member upsert writes the four settings; each member's prices follow his odds format (fractional, American, decimal). CONTROL: with the size filter removed the 8% member gets the 6% drop.
 No Postgres binaries on this machine -> SKIP out loud (never a pass); CI runners carry them."""
 import os, sys, re, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -72,9 +72,10 @@ create function kalshi_bot.scan(p_from timestamptz, p_to timestamptz, p_threshol
     values (p_mode, p_run, 'Kalshi', p_threshold, 1, 'ATP', 'Kk', 'Ll', 'Kk', p_to, 3.00, 2.70, 10); return 1; end $$;
 """
 
-def member(uid, books, size=5, tiers=('ATP', 'Challenger', 'ITF'), on=True, admin=True, chat=None, paused=False):
+def member(uid, books, size=5, tiers=('ATP', 'Challenger', 'ITF'), on=True, admin=True, chat=None, paused=False, fmt=None):
     row = {'uid': uid, 'name': uid, 'admin': admin, 'enabled': False, 'linkCode': 'SFY-' + (uid.upper() + 'AAAAAA')[:6],
            'dropEnabled': on, 'dropBooks': list(books), 'bookDropMin': size, 'dropTiers': list(tiers)}
+    if fmt: row['oddsFormat'] = fmt
     q("select public.sharp_members_upsert($j$" + json.dumps([row]) + "$j$::jsonb)", 'service_role')
     if chat: q(f"update sharp_bot.members set chat_id = {chat}, tg_paused = {str(paused).lower()} where uid = '{uid}'")
 def event(eid, home, away, tier='ATP'):
@@ -185,6 +186,23 @@ try:
                     ('kalshi-drop-bot.sql', 'kalshi_bot.scan(p_from timestamptz, p_to timestamptz, p_threshold numeric, p_mode text, p_run text,')):
         t = src(f); a = t.index('create or replace function ' + name); head = re.sub(r'\s+', ' ', t[a:t.index(')', t.index('p_min_depth', a))])
         check(f'the real {name.split("(")[0]} still ends window, cooldown, depth', bool(re.search(r"p_mode text, p_run text, p_window interval[^,]*, p_cooldown interval[^,]*, p_min_depth numeric", head)), head)
+
+    # Odds format (owner 2026-12-09): each member reads the prices in his own Account format, like his dashboard.
+    q("update sharp_bot.config set live = true, beta_only = false")
+    member('frac', ['Superbet'], 5, chat=120, fmt='fractional'); member('amer', ['Superbet'], 5, chat=121, fmt='american')
+    member('bogus', ['Superbet'], 5, chat=122, fmt='hex')
+    rc, out = q("select string_agg(uid || '=' || odds_format, ',' order by uid) from sharp_bot.members where uid in ('frac', 'amer', 'bogus', 'five')")
+    check('the member upsert stores his odds format; anything else is decimal', out == 'amer=american,bogus=decimal,five=decimal,frac=fractional', out)
+    event(91, 'Medvedev, Daniil', 'Rune, Holger'); drop(91, 'Superbet', 2.50, 2.35); tick()
+    def msg_of(uid):
+        rc, m = q(f"select d.message from sharp_bot.book_deliveries d join ten287_bot.alerts a on a.id = d.alert_id and a.book = d.book "
+                  f"where d.uid = '{uid}' and a.event_id = 91"); return m
+    check('fractional member: 6/4 → 27/20', '6/4 → 27/20 (−6.0% in 10 min)' in msg_of('frac'), msg_of('frac'))
+    check('American member: +150 → +135', '+150 → +135 (−6.0% in 10 min)' in msg_of('amer'), msg_of('amer'))
+    check('decimal member (and an unknown format): 2.50 → 2.35, unchanged',
+          '2.50 → 2.35 (−6.0% in 10 min)' in msg_of('five') and '2.50 → 2.35' in msg_of('bogus'), (msg_of('five'), msg_of('bogus')))
+    rc, out = q("select sharp_bot.render_book_drop('Superbet', 'ATP', 'A', 'B', 'A', 1.70, 1.60, 5.9, now(), now())")
+    check('render_book_drop without a format is decimal (one function, no ambiguous call)', '1.70 → 1.60' in out, out)
 finally:
     pg.close()
 print(f'\n{passed} passed, {failed} failed')

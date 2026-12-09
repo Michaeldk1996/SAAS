@@ -34,6 +34,7 @@ export function rowFor(uid, data, admins, beta, now = Date.now()) {
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
            dropEnabled: da.enabled && (admin || sharpPlus(data, now)), dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,
            mtoEnabled: ma.enabled && (admin || sharpPlus(data, now)), mtoTours: ma.tours,
+           oddsFormat: ['fractional', 'american'].includes(data.oddsFormat) ? data.oddsFormat : 'decimal',   // owner 2026-12-09: the Telegram prices follow it
            quietFrom: s.quietFrom, quietTo: s.quietTo, tz: typeof sd.tz === 'string' ? sd.tz.slice(0, 64) : 'Europe/Brussels' };
 }
 

@@ -107,13 +107,15 @@ begin
 end $$;
 
 -- The message: what moved and by how much. No close, no "bet at", no advice; a figure we do not have is left out.
+-- p_fmt (owner 2026-12-09): the member's odds format; the old 10-argument version is dropped so a call is never ambiguous.
+drop function if exists sharp_bot.render_book_drop(text, text, text, text, text, numeric, numeric, numeric, timestamptz, timestamptz);
 create or replace function sharp_bot.render_book_drop(p_book text, p_tier text, p_a text, p_b text, p_side text,
-    p_ref numeric, p_cur numeric, p_pct numeric, p_start timestamptz, p_now timestamptz) returns text
+    p_ref numeric, p_cur numeric, p_pct numeric, p_start timestamptz, p_now timestamptz, p_fmt text default 'decimal') returns text
 language sql stable as $$
   select concat_ws(chr(10),
     '📉 ' || upper(p_book) || ' DROP',
     concat_ws(' · ', nullif(concat_ws(' vs ', p_a, p_b), ''), sharp_bot.book_tier(p_tier)),
-    coalesce(p_side, 'Match winner') || ' ' || sharp_bot.px(p_ref) || ' → ' || sharp_bot.px(p_cur)
+    coalesce(p_side, 'Match winner') || ' ' || sharp_bot.px(p_ref, p_fmt) || ' → ' || sharp_bot.px(p_cur, p_fmt)
       || ' (−' || to_char(p_pct, 'FM990.0') || '% in 10 min)',
     case when p_start > p_now then 'Starts in ' ||
       case when p_start - p_now >= interval '1 hour'
@@ -148,7 +150,7 @@ begin
       continue when exists (select 1 from sharp_bot.book_deliveries d
                              where d.book = a.book and d.alert_id = a.alert_id and d.uid = m.uid);
       msg := sharp_bot.render_book_drop(a.book, a.tier, a.player_a, a.player_b, a.side_player, a.ref_price, a.cur_price,
-                                        a.pct, a.start_at, p_now);
+                                        a.pct, a.start_at, p_now, m.odds_format);
       rid := case when cfg.live then sharp_bot.tg_send(m.chat_id, msg) end;
       insert into sharp_bot.book_deliveries (book, alert_id, uid, chat_id, status, message, net_request_id)
       values (a.book, a.alert_id, m.uid, m.chat_id,

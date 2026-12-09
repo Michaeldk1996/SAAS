@@ -49,6 +49,11 @@ const doc = { displayName: 'X', sharpDrops: { v: 1, linkCode: 'SFY-ABC234', sett
 check('beta: a non-admin is never written', rowFor('someone', doc, admins, true) === null);
 check('beta: the admin is written, settings normalized', rowFor(admins[0], doc, admins, true)?.levels?.join() === 'ATP');
 check('beta off: a member is written', rowFor('someone', doc, admins, false)?.uid === 'someone');
+// owner 2026-12-09: the member's Account odds format reaches the Telegram prices; anything else is decimal
+check('sync: the Account odds format is written', rowFor(admins[0], { ...doc, oddsFormat: 'fractional' }, admins, true)?.oddsFormat === 'fractional'
+  && rowFor(admins[0], { ...doc, oddsFormat: 'american' }, admins, true)?.oddsFormat === 'american');
+check('sync: no or an unknown odds format is decimal', rowFor(admins[0], doc, admins, true)?.oddsFormat === 'decimal'
+  && rowFor(admins[0], { ...doc, oddsFormat: 'hex' }, admins, true)?.oddsFormat === 'decimal');
 check('a malformed link code is not sent', rowFor(admins[0], { sharpDrops: { v: 1, linkCode: 'hello' } }, admins, true).linkCode === null);
 check('no sharpDrops → nothing', rowFor(admins[0], { displayName: 'X' }, admins, true) === null);
 // CONTROL: the beta rule is what keeps the non-admin out

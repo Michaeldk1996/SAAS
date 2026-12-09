@@ -47,6 +47,11 @@ and the Sharp drops page. Research behind every number: `vigshift-backtest-*-rep
   member sends `/start <code>` (the code from his page); `/stop` pauses, `/start` again resumes. Updates are read with
   `getUpdates` through pg_net — nothing else may consume that bot's updates (no webhook).
 
+- **Odds format (owner 2026-12-09):** every price in a Telegram message (Sharp drops and Book drops) is in the member's
+  Account odds format (`users/{uid}.oddsFormat` → `sharp_bot.members.odds_format` via the sync; anything else = decimal).
+  `sharp_bot.px(price, format)` prints exactly what auth.js `formatOdds` prints on his dashboard. **Tests:**
+  `test-sharp-odds-format-sql.py` (every price, against auth.js), `test-sharp-book-drops-sql.py` (fractional / American member).
+
 ## Book drops (owner 2026-12-07) — `tools/sharp-book-drops.sql`, card in `account.html`
 A member's own bookmakers and drop size, sent to the same Telegram link. Separate from the Sharp drops above: no
 "bet at", no grading, no record page.

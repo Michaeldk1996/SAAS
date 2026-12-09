@@ -39,7 +39,7 @@ jobs:
         with: { node-version: '24' }
       - name: SQL test (throwaway Postgres)
         if: env.MODE == 'install'
-        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-mto-sql.py && python3 tools/test-sharp-sync-pinger-sql.py
+        run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-odds-format-sql.py && python3 tools/test-sharp-mto-sql.py && python3 tools/test-sharp-sync-pinger-sql.py
       - name: Apply / switch / roll back
         if: env.MODE != 'report' && env.MODE != 'sync'
         run: |

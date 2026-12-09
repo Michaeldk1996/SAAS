@@ -69,6 +69,8 @@ alter table sharp_bot.members add column if not exists drop_tiers    text[]  not
 -- MTO alerts (owner 2026-12-07; tools/sharp-mto.sql): mto_enabled = switched on AND Sharp+ or admin (the member sync).
 alter table sharp_bot.members add column if not exists mto_enabled   boolean not null default false;
 alter table sharp_bot.members add column if not exists mto_tours     text[]  not null default '{ATP}';
+-- Odds format (owner 2026-12-09): the member's Account choice (users/{uid}.oddsFormat), so the Telegram prices match his dashboard.
+alter table sharp_bot.members add column if not exists odds_format   text    not null default 'decimal';
 
 create table if not exists sharp_bot.alerts (
     id             bigserial primary key,
@@ -167,6 +169,36 @@ create trigger sharp_deliv_append before delete on sharp_bot.deliveries for each
 -- ── helpers ───────────────────────────────────────────────────────────────────
 create or replace function sharp_bot.r2(p numeric) returns numeric language sql immutable as $$ select round(p, 2) $$;
 create or replace function sharp_bot.px(p numeric) returns text language sql immutable as $$ select to_char(round(p, 2), 'FM990.00') $$;
+-- A price in the member's odds format: auth.js formatOdds, the same rule as his dashboard (tools/test-sharp-odds-format-sql.py
+-- compares the two on every price). The price as printed (2 dp; 3 below 1.10); fractional = the standard bookmaker
+-- price within half a cent, else the exact fraction on the usual denominators; American with a true minus.
+create or replace function sharp_bot.px(p numeric, p_fmt text) returns text language plpgsql immutable as $$
+declare x numeric; b float8; f text; hit text; herr numeric := 1e9; err numeric; den int; n int; g int; bn int := 1; bd int := 1;
+begin
+  if p is null or p <= 1 or coalesce(p_fmt, 'decimal') not in ('fractional', 'american') then return sharp_bot.px(p); end if;
+  x := (case when p < 1.10 then round(p, 3) else round(p, 2) end) - 1;
+  if x <= 0 then return sharp_bot.px(p); end if;
+  if p_fmt = 'american' then
+    -- in float8 and half up: the dashboard's own arithmetic (JS Math.round), so 1.064 prints −1562 on both
+    b := (x + 1)::float8 - 1;
+    return case when b >= 1 then '+' || floor(b * 100 + 0.5)::bigint::text else '−' || floor(100 / b + 0.5)::bigint::text end;
+  end if;
+  foreach f in array string_to_array('1/100,1/50,1/33,1/25,1/20,1/16,1/14,1/12,1/10,1/9,1/8,2/15,1/7,2/13,1/6,2/11,1/5,2/9,1/4,2/7,3/10,1/3,4/11,2/5,4/9,1/2,8/15,4/7,8/13,4/6,7/10,8/11,4/5,5/6,10/11,1/1,21/20,11/10,6/5,5/4,11/8,6/4,13/8,7/4,15/8,2/1,9/4,5/2,11/4,3/1,10/3,7/2,4/1,9/2,5/1,11/2,6/1,13/2,7/1,15/2,8/1,17/2,9/1,10/1,11/1,12/1,14/1,16/1,18/1,20/1,25/1,33/1,40/1,50/1,66/1,80/1,100/1,150/1,200/1,250/1,500/1', ',') loop
+    err := abs(x - split_part(f, '/', 1)::numeric / split_part(f, '/', 2)::numeric);
+    if err < herr then herr := err; hit := f; end if;
+  end loop;
+  if herr <= least(0.0051, x * 0.1) then return case when hit = '1/1' then 'Evs' else hit end; end if;
+  foreach den in array array[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,20,25,40,50,100,200,1000] loop
+    n := round(x * den);
+    if n > 0 and abs(x - n::numeric / den) < 1e-9 then g := gcd(n, den); return (n / g) || '/' || (den / g); end if;
+  end loop;
+  herr := 1e9;
+  for den in 1..100 loop
+    n := round(x * den);
+    if n > 0 and abs(x - n::numeric / den) < herr - 1e-9 then herr := abs(x - n::numeric / den); bn := n; bd := den; end if;
+  end loop;
+  g := gcd(bn, bd); return (bn / g) || '/' || (bd / g);
+end $$;
 create or replace function sharp_bot.skey(p_name text) returns text language sql immutable as $$
   select regexp_replace(lower(regexp_replace(coalesce(p_name, ''), '^.*\s', '')), '[^a-z]', '', 'g') $$;
 create or replace function sharp_bot.level_of(p_type text, p_qual text) returns text language sql immutable as $$
@@ -326,12 +358,12 @@ language sql stable as $$
     a.player || ' to beat ' || a.opponent,
     coalesce(a.tournament, '') || ' · starts in ' || a.mins_to_start || ' min',
     '',
-    'Bet105 ' || sharp_bot.px(a.price_before) || ' → ' || sharp_bot.px(a.price) || ' (−' || to_char(a.drop_pct, 'FM990.0') || '% in 5 min)',
-    'Bet at ' || sharp_bot.px(a.bet_at) || ' or better',
+    'Bet105 ' || sharp_bot.px(a.price_before, m.odds_format) || ' → ' || sharp_bot.px(a.price, m.odds_format) || ' (−' || to_char(a.drop_pct, 'FM990.0') || '% in 5 min)',
+    'Bet at ' || sharp_bot.px(a.bet_at, m.odds_format) || ' or better',
     nullif(concat_ws(' · ',
-      case when 'Bet105' = any(m.books) then 'Bet105 ' || sharp_bot.px(a.price) end,
+      case when 'Bet105' = any(m.books) then 'Bet105 ' || sharp_bot.px(a.price, m.odds_format) end,
       case when 'Kalshi' = any(m.books) and a.kalshi_odds is not null
-           then 'Kalshi ' || sharp_bot.px(a.kalshi_odds) || ' after fee' ||
+           then 'Kalshi ' || sharp_bot.px(a.kalshi_odds, m.odds_format) || ' after fee' ||
                 coalesce(' (' || to_char(a.kalshi_size, 'FM999999') || ' contracts)', '') end), ''),
     'Graded on the Pinnacle close after the match.')
 $$;
@@ -556,12 +588,13 @@ begin
         book_drop_min = least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
         drop_tiers = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'),
         mto_enabled = coalesce((r ->> 'mtoEnabled')::boolean, false),
-        mto_tours = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}')
+        mto_tours = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}'),
+        odds_format = case when r ->> 'oddsFormat' in ('fractional', 'american') then r ->> 'oddsFormat' else 'decimal' end
      where uid = r ->> 'uid';
     if not found then
       insert into sharp_bot.members (uid, name, admin, enabled, link_code, levels, drop_min, drop_max, price_min, price_max,
           window_min, steps_only, books, daily_cap, quiet_from, quiet_to, tz, updated_at,
-          drop_enabled, drop_books, book_drop_min, drop_tiers, mto_enabled, mto_tours)
+          drop_enabled, drop_books, book_drop_min, drop_tiers, mto_enabled, mto_tours, odds_format)
       values (r ->> 'uid', r ->> 'name', coalesce((r ->> 'admin')::boolean, false), coalesce((r ->> 'enabled')::boolean, true),
           upper(nullif(r ->> 'linkCode', '')),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'levels') x), '{ATP,ATP Q,CH,CH Q}'),
@@ -576,7 +609,8 @@ begin
           least(50, greatest(1, coalesce((r ->> 'bookDropMin')::numeric, 5))),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'dropTiers') x), '{ATP,Challenger,ITF}'),
           coalesce((r ->> 'mtoEnabled')::boolean, false),
-          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}'));
+          coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'mtoTours') x), '{ATP}'),
+          case when r ->> 'oddsFormat' in ('fractional', 'american') then r ->> 'oddsFormat' else 'decimal' end);
     end if;
     n := n + 1;
   end loop;

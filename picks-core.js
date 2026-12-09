@@ -92,7 +92,7 @@
   }
 
   // ── formats (SPEC §11) ───────────────────────────────────────────────────────────────────────────────────────────
-  function f2(x) { var n = num(x); return n == null ? DASH : n.toFixed(2); }
+  function f2(x) { var n = num(x); return n == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(n, n.toFixed(2)) : n.toFixed(2)); }   // a price: the member's odds format on the dashboard
   function sign(v) { return v > 0 ? '+' : v < 0 ? MINUS : ''; }
   // a ratio as a signed one-decimal percent: 0.0122 → "+1.2%"
   function pct(x) {
