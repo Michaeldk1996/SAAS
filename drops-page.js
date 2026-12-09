@@ -1207,7 +1207,7 @@
       .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
       .map(function (x) {
         var a = x[0], b = bk[x[3]], fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
-        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], label: f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
+        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], label: 'Opening ' + f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
           tf: edge ? 'translate(8px, calc(-100% - 6px))' : 'translate(calc(-100% - 10px), -50%)' };
       })
       .sort(function (x, y) { return x.top - y.top; });
