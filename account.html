@@ -491,6 +491,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           <span class="seg" data-fmt="fractional"><span class="sl">Fractional</span><span class="se">7/10</span></span>
           <span class="seg" data-fmt="american"><span class="sl">American</span><span class="se">&#8722;143</span></span>
         </div>
+        <button class="btn neutral" id="oddsSave" disabled>Save</button>
       </div>
     </div>
     <div class="row">
@@ -707,15 +708,21 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   }
 
   /* ---------- odds format (segmented) ---------- */
+  // owner 2026-12-09: a click only picks the format; Save applies it (account, this device, the dashboard)
+  var oddsPick=null, ODDS_NAME={ decimal:'Decimal', fractional:'Fractional', american:'American' };
   function renderOdds(){
+    var saved=user.oddsFormat||'decimal', shown=oddsPick||saved;
     document.querySelectorAll('#segwrap .seg').forEach(function(s){
-      s.classList.toggle('active', s.getAttribute('data-fmt') === (user.oddsFormat||'decimal'));
+      s.classList.toggle('active', s.getAttribute('data-fmt') === shown);
     });
+    $('oddsSave').disabled = shown === saved;
   }
-  function setOdds(fmt){
-    var prev=user.oddsFormat; user.oddsFormat=fmt; renderOdds();
-    Stennisfy.setOddsFormat(fmt).then(function(u){ user=u; renderOdds(); toast('Odds format updated'); })
-      .catch(function(err){ user.oddsFormat=prev; renderOdds(); toast(err.message||'Could not save.'); });
+  function pickOdds(fmt){ oddsPick=fmt; renderOdds(); }
+  function saveOdds(){
+    var fmt=oddsPick; if(!fmt || fmt===(user.oddsFormat||'decimal')) return;
+    var b=$('oddsSave'); b.disabled=true; b.textContent='Saving…';
+    Stennisfy.setOddsFormat(fmt).then(function(u){ user=u; oddsPick=null; b.textContent='Save'; renderOdds(); toast('Saved. Prices now show in '+ODDS_NAME[fmt]+'.'); })
+      .catch(function(err){ b.textContent='Save'; renderOdds(); toast(err.message||'Could not save.'); });
   }
 
   /* ---------- favourite bookmakers ---------- */
@@ -846,7 +853,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('editBtn').onclick = function(){ openEdit(!$('editFields').classList.contains('open')); };
   $('cancelBtn').onclick = function(){ renderProfile(); openEdit(false); };
   $('saveBtn').onclick = saveProfile;
-  document.querySelectorAll('#segwrap .seg').forEach(function(s){ s.onclick=function(){ setOdds(s.getAttribute('data-fmt')); }; });
+  document.querySelectorAll('#segwrap .seg').forEach(function(s){ s.onclick=function(){ pickOdds(s.getAttribute('data-fmt')); }; });
+  $('oddsSave').onclick=saveOdds;
   $('tzSearch').oninput = function(){ renderList(this.value); };
   $('tzSearch').onfocus = function(){ renderList(this.value); };
   $('tzSearch').onblur  = function(){ setTimeout(function(){ closeList(); }, 120); };

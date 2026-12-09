@@ -74,10 +74,11 @@
   // Signed in: keep the device copy equal to the account. When the account says another format than the page
   // was printed in, 'stennisfy:oddsformat' tells the page (the dashboard reloads once). Only after a successful
   // save, so a browser that blocks storage can never loop.
+  // Signed out (owner 2026-12-09: "always default on decimal"): the device copy is cleared, so a signed-out visitor
+  // or the next account on this device never inherits the last member's format.
   function syncOddsFormat() {
-    if (!_cachedUser) return;
-    var f = activeOddsFormat();
-    try { global.localStorage.setItem(ODDS_KEY, f); } catch (e) { return; }
+    var f = _cachedUser ? activeOddsFormat() : 'decimal';
+    try { if (_cachedUser) global.localStorage.setItem(ODDS_KEY, f); else global.localStorage.removeItem(ODDS_KEY); } catch (e) { return; }
     if (f !== _paintedOdds && typeof global.CustomEvent === 'function' && global.dispatchEvent) {
       try { global.dispatchEvent(new global.CustomEvent('stennisfy:oddsformat', { detail: f })); } catch (e) {}
     }

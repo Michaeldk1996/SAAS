@@ -40,4 +40,28 @@ for (let d = 1.01; d < 30; d += 0.01) {
   const shown = d < 1.10 ? Math.round(d * 1000) / 1000 : Math.round(d * 100) / 100;
   assert.ok(Math.abs(1 + n / m - shown) < 0.0052, `${d.toFixed(2)} -> ${f(d)}`);
 }
-console.log('test-odds-format: ok');
+// Signed out (owner 2026-12-09: "always default on decimal"): the device copy is cleared and a page printed in another
+// format is told to reprint (decimal); signed in, the device copy follows the account. Firebase is a stub here.
+function authRun(stored, fbUser, profile) {
+  const store = stored ? { 'stennisfy.oddsFormat': stored } : {}, events = [];
+  const win = { localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } },
+    document: { createElement: () => ({}), head: { appendChild: s => setTimeout(() => s.onload && s.onload()) } },
+    CustomEvent: function (type, o) { this.type = type; this.detail = o && o.detail; }, dispatchEvent: e => events.push(e.type + ':' + e.detail) };
+  const auth = { setPersistence: () => Promise.resolve(), onAuthStateChanged: cb => setTimeout(() => cb(fbUser)) };
+  const fb = { initializeApp: () => ({}), auth: Object.assign(() => auth, { Auth: { Persistence: { LOCAL: 'local' } } }),
+    firestore: () => ({ collection: () => ({ doc: () => ({ get: () => Promise.resolve({ exists: true, data: () => profile || {} }) }) }) }) };
+  win.window = win; win.firebase = fb;
+  try { vm.runInNewContext(src, Object.assign(win, { Intl, Promise, setTimeout, console })); } catch (e) {}
+  return win.Stennisfy.whenAuthReady().then(() => new Promise(r => setTimeout(r, 20))).then(() => ({ stored: store['stennisfy.oddsFormat'] ?? null, events }));
+}
+(async () => {
+  let r = await authRun('fractional', null);
+  assert.deepStrictEqual(r, { stored: null, events: ['stennisfy:oddsformat:decimal'] }, 'signed out: device copy cleared, page reprints decimal');
+  r = await authRun(null, null);
+  assert.deepStrictEqual(r, { stored: null, events: [] }, 'signed out, nothing stored: decimal, no reprint');
+  r = await authRun('fractional', { uid: 'u1', email: 'a@b.c', emailVerified: true, providerData: [] }, { oddsFormat: 'american' });
+  assert.deepStrictEqual(r, { stored: 'american', events: ['stennisfy:oddsformat:american'] }, 'signed in: the account format wins');
+  r = await authRun(null, { uid: 'u2', email: 'a@b.c', emailVerified: true, providerData: [] }, {});
+  assert.deepStrictEqual(r, { stored: 'decimal', events: [] }, 'a new account with no format: decimal');
+  console.log('test-odds-format: ok');
+})().catch(e => { console.error(e); process.exit(1); });

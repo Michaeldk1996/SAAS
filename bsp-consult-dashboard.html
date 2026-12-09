@@ -8247,6 +8247,8 @@ function mxBookLabel(book){
 function sfOdds(v, decTxt, exact){ return window.Stennisfy && Stennisfy.oddsText ? Stennisfy.oddsText(v, decTxt, exact) : decTxt; }
 // The account says another format than this page was printed in (changed on another device): print the page again.
 window.addEventListener('stennisfy:oddsformat', () => location.reload());
+// saved on the Account page in another tab: this tab follows at once (the storage event fires only in other tabs)
+window.addEventListener('storage', e => { if (e.key === 'stennisfy.oddsFormat' && e.newValue !== e.oldValue) location.reload(); });
 // mxOddsTxt(v): what a member reads; mxOddsTxt(v, true): the decimal text, for edit boxes and comparisons.
 function mxOddsTxt(v, dec){
   if (!(typeof v === 'number' && isFinite(v) && v > 0)) return '';
