@@ -505,7 +505,10 @@ check('a W row always orients subject-high', () => {
       }
     }
   }
-  assert(n > 40000, 'expected >40k oriented rows, got ' + n);
+  // Per profiled player, not an absolute count: the eager roster is today's board. In the off-season (Next Gen Finals,
+  // 8 board players, 172 profiles) it read 30,239 and the old ">40k" froze every data publish from 7 Dec 2026.
+  const floorN = 100 * Object.keys(PLAYERS).length;
+  assert(floorN > 0 && n > floorN, 'expected >' + floorN + ' oriented rows (100 per profiled player), got ' + n);
   console.log('        oriented rows: ' + n);
 });
 
@@ -3772,9 +3775,12 @@ const STORES = [
       }
       return n;
     },
+    // Profiled players only (the careerSplits / marketEdge precedent): career-history/ holds every indexed player,
+    // resolve() walks only today's eager roster. 7 Dec 2026 (off-season, 172 profiles of 745) 30,022 of 199,143 = 15%
+    // tripped the floor and froze every data publish although nothing was unwired.
     universe: () => {
       let n = 0;
-      for (const k of Object.keys(CAREER_HIST)) n += (CAREER_HIST[k] || []).length;
+      for (const k of Object.keys(CAREER_HIST)) if (PLAYERS[k]) n += (CAREER_HIST[k] || []).length;
       return n;
     },
     floor: 0.2,
