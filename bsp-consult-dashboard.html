@@ -6140,12 +6140,13 @@ function newsWireItems(){
 // "Withdrawals & Injuries" (a walkover, withdrawal or retirement) or "Draws & Schedules" (qualifiers, lucky losers).
 function newsLangName(code){ try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(String(code)) || ''; } catch (e) { return ''; } }
 function newsTickerItems(){
-  return (_newsTicker || []).filter(x => x && x.id && x.text && x.player).map(x => {
+  // a Conditions item (founder 2026-12-09) is about the tournament, not a player: it keeps no player and shows the event
+  return (_newsTicker || []).filter(x => x && x.id && x.text && (x.player || x.type === 'conditions')).map(x => {
     const P = (k, n) => (k != null && n) ? { key: String(k), name: newsPlayerName(String(k), n) } : null;
     // an item about several players (the medical timeouts of the day) lists them all; else the player and his opponent
     const both = (Array.isArray(x.players) && x.players.length ? x.players.map(p => P(p.key, p.name)) : [P(x.playerId, x.player), P(x.opponentId, x.opponent)]).filter(p => p && p.name);
     const tour = x.tournament ? (typeof sfEventName === 'function' ? sfEventName(x.tournament) : String(x.tournament)) : '';
-    const base = { kind: 'ticker', id: 't' + x.id, ts: Date.parse(x.timestamp), tour, tourKey: '', tourFrom: '' };
+    const base = { kind: 'ticker', id: 't' + x.id, ts: Date.parse(x.timestamp), tour, tourKey: '', tourFrom: '', cond: x.type === 'conditions' };
     if (x.type === 'report'){
       const sc = x.fields && x.fields.score ? String(x.fields.score) : '';
       // News v2 §4: the stats box from the report's rows (both figures held); with it, the closing per-player lines leave
@@ -6158,9 +6159,11 @@ function newsTickerItems(){
         bodyParas: paras, score: sc.replace(/,\s*/g, ' '), ms, cat: 'Match Reports', source: 'Stennisfy' });
     }
     if (x.type === 'quote' || x.type === 'digest') return null;   // quotes are grouped below: one card per player per match
-    return Object.assign(base, { players: both, title: String(x.text), bodyParas: [], source: 'Stennisfy',
+    // an item with a head and lines (the injury tracker, founder 2026-12-09) reads as a headline over one line per sign
+    const lines = Array.isArray(x.lines) && x.head ? x.lines.map(String) : null;
+    return Object.assign(base, { players: both, title: lines ? String(x.head) : String(x.text), bodyParas: lines || [], source: 'Stennisfy',
       cat: /withdraw|injur|retire/i.test(String(x.category)) ? 'Withdrawals & Injuries' : 'Tour News' });
-  }).filter(x => x && x.players.length).concat(newsQuoteCards(_newsTicker || []));
+  }).filter(x => x && (x.players.length || x.cond)).concat(newsQuoteCards(_newsTicker || []));
 }
 // Quotes: ONE card per player per match (founder 2026-11-12: "list all what he said in one reading") — every quote
 // we hold from that player about that match, the fullest first, each followed by its outlet (linked) and, when
@@ -6530,7 +6533,7 @@ const newsMeta = it => it.quotes ? it.quotes.length + (it.quotes.length === 1 ? 
 
 // Reading: one card per article, one head line for every kind (avatars · names · time · category · score · tournament).
 function newsReadingCard(it, admin){
-  const idA = newsAttr(it.id), hp = newsHeadPlayers(it), names = newsEscape(hp.map(p => p.name).join(' · '));
+  const idA = newsAttr(it.id), hp = newsHeadPlayers(it), names = newsEscape(hp.length ? hp.map(p => p.name).join(' · ') : it.tour);
   if (admin && it.kind !== 'intel' && _newsEditId === it.id)
     return `<article class="nx-card nx-art" data-id="${idA}"><div class="nx-ahead">${newsAvsHtml(hp)}<div class="nx-names"><span class="nx-nl">${names}</span><span class="nx-sl">Editing</span></div></div><div class="nx-body">${newsEditorHtml(it)}</div></article>`;
   const edActs = admin && it.kind !== 'intel' ? `<div class="nx-links">${newsEditActsHtml(it)}</div>` : '';
@@ -6551,7 +6554,7 @@ function newsToggleMore(id){ _newsMore[id] = !_newsMore[id]; renderNews(); }
 // Compact: one card per day, one row per article; a click opens it in place (one open at a time) and closes it again.
 function newsCompactRow(it, admin){
   const open = _newsOpenId === it.id, p = it.players[0], idA = newsAttr(it.id);
-  const who = `<span class="nx-wn">${newsAvsHtml(newsHeadPlayers(it), 's')}<b>${p ? newsEscape(p.name) : ''}</b></span>`;
+  const who = `<span class="nx-wn">${newsAvsHtml(newsHeadPlayers(it), 's')}<b>${p ? newsEscape(p.name) : newsEscape(it.cond ? it.tour : '')}</b></span>`;
   const kind = [it.cat, newsMeta(it)].filter(Boolean).join(' · ');
   // owner 2026-12-01: the name column already says who, so a quotes row's title drops its leading name
   const head = it.quotes && p && it.title.indexOf(p.name + ' ') === 0 ? newsCap(it.title.slice(p.name.length + 1)) : it.title;

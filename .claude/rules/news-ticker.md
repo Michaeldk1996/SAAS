@@ -344,6 +344,29 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   else the archive's full name (last word, with its particle). A call nobody was named for is not told. The MTO source is never named.
 - **Test:** `tools/test-news-withdrawals.mjs` (withdrawals, press reasons, the Overview card, the MTO day).
 
+## The tournament week and the injury tracker (founder 2026-12-09, after the TennisForm comparison)
+Built in the ticker build (`tools/news-ticker/week-items.mjs`, `tools/news-ticker/injury-tracker.mjs`). Population for
+the week: the edition's finished ATP main-draw singles matches with the full api-tennis box score (the report rule), no
+retirement, no walkover — the board first, then the draw store's frozen copies. Every threshold below is ours, not ruled.
+- **Conditions, one item a day per edition** (`conditions-<key>-<day>`, from `CONDITIONS_MIN_MATCHES` 6 matches, over the
+  matches up to that day): service games held, first-serve points won, aces a match and sets to a tiebreak, each beside
+  the event's earlier editions and the ATP indoor / outdoor hard tour (`how-it-plays.json`); with no how-it-plays row
+  (a Slam, clay, grass) the earlier editions' hold rate comes from `event-hold.json`, and only when that archive ends
+  before this edition began. A verdict ("Holding serve has been easier than in earlier editions.") only at 3+ points on
+  the printed figures. No player: the page shows the event as its head. **Test:** `tools/test-news-week.mjs`.
+- **Facts of the week: a player against THIS field, never his own average** (founder: "more about players in the
+  tournament compared to them", the TennisForm way), from `FACTS_MIN_MATCHES` 8 matches: not yet broken (15+ service
+  games, "the only player in the field not yet broken" / "one of two"), the best returner (return games won 10+ points
+  above the field and 3+ clear of the next), the aces leader (20+, 1.4 times the next). One item per player per fact per
+  edition (`fact-<key>-<season>-<kind>-<player>`), revised as the week runs. **Test:** `tools/test-news-week.mjs`.
+- **Injury watch** (`injury-<player>-<first day>` in `news-ticker/injuries-<season>.json`, category Injuries): every sign
+  we hold for a player — a medical timeout (call and score, never a body part), a withdrawal (reason or "no reason
+  given"), a walkover given (dropped when the draw sheet lists the withdrawal), a retirement, an injury quote whose label
+  names a body word and no other player (several in one day = one sign) — in time order; signs no more than
+  `INJURY_GAP_DAYS` 45 days apart are one story, a story of 2+ signs is one item, dated by its latest sign. Shown as a
+  headline over one line per sign. Not yet on the Player Profile or the match card (no design drawn). **Test:**
+  `tools/test-news-week.mjs` (tracker), `test-ten409-news.mjs` "Week items".
+
 ## Alerts — pipeline Telegram chat
 - A day with finished ATP matches and 0 reports (one message per day).
 - The quote job failing; no new quote for 24 hours while a tournament is on (one message per 24 hours).

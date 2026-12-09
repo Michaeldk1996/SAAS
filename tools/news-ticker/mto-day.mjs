@@ -28,20 +28,28 @@ export function scoreFrom(games, callerIsP1) {
 // (the card gives the names as the site prints them, both keys and the event)
 export function mtoDayItems({ mto, players = [], cardOf = () => null }) {
   const days = new Map();
+  for (const c of mtoCalls({ mto, cardOf })) { const day = String(c.at).slice(0, 10); if (!days.has(day)) days.set(day, []); days.get(day).push(c); }
+  return dayItems(days, players);
+}
+// every named call, with the names as the site prints them (shared with the injury tracker)
+export function mtoCalls({ mto, cardOf = () => null }) {
+  const calls = [];
   for (const [ek, rows] of Object.entries((mto && mto.matches) || {})) {
     for (const r of rows || []) {
       if (!r || !r.player || !r.calledAt) continue;
       const p1 = r.player === r.p1, opp = p1 ? r.p2 : r.p1;
       if (!p1 && r.player !== r.p2) continue;
-      const day = String(r.calledAt).slice(0, 10), card = cardOf(ek);
+      const card = cardOf(ek);
       // the card's own side for each archive name (same last word); no card = the archive's full names
       const side = (full) => card ? ['p1', 'p2'].find((k) => surname(card[k]).split(' ').pop().toLowerCase() === String(full).trim().split(/\s+/).pop().toLowerCase()) : null;
       const ks = side(r.player), ko = side(opp);
-      if (!days.has(day)) days.set(day, []);
-      days.get(day).push({ ek, at: r.calledAt, player: ks ? surname(card[ks]) : surname(r.player), key: ks && card[ks + 'Key'] != null ? String(card[ks + 'Key']) : null, full: r.player,
+      calls.push({ ek, at: r.calledAt, player: ks ? surname(card[ks]) : surname(r.player), key: ks && card[ks + 'Key'] != null ? String(card[ks + 'Key']) : null, full: r.player,
         opp: ko ? surname(card[ko]) : surname(opp), score: scoreFrom(r.games, p1), dur: dur(r.durationSeconds), event: card && card.tour ? String(card.tour).replace(/^ATP\s+/i, '') : null });
     }
   }
+  return calls;
+}
+function dayItems(days, players) {
   const out = [];
   for (const [day, calls] of days) {
     calls.sort((a, b) => String(a.at).localeCompare(String(b.at)));

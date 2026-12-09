@@ -370,3 +370,29 @@ test('Edits: the founder\'s text replaces any item for everyone; hidden leaves m
   assert.match(ed, /Restore original/); assert.match(ed, /Hide from members/);
   A.api.newsEditCancel(); assert.equal(A.api.editId, null);
 });
+
+// founder 2026-12-09: the tournament week from our box scores. A Conditions item is about the event (no player): it shows
+// with the event as its head and files under Tour News; a fact of the week shows its player. Mutation: the old
+// "player required" filter drops the Conditions item.
+test('Week items: a Conditions item shows without a player (event as its head); a fact shows its player; both Tour News', () => {
+  const now = new Date(Date.now() - H).toISOString();
+  const T = [{ id: 'conditions-1681-2026-11-12', type: 'conditions', category: 'Conditions', tournament: 'Stockholm', timestamp: now,
+      text: 'Stockholm after 21 matches: service games held 83% (earlier editions 80%, ATP indoor hard 81%).' },
+    { id: 'fact-1681-2026-unbroken-366', type: 'fact', category: 'Facts of the week', tournament: 'Stockholm', timestamp: now, player: 'Tirante', playerId: '366',
+      players: [{ key: '366', name: 'Tirante' }], text: 'Tirante has held all 28 of his service games in Stockholm, the only player in the field not yet broken (the field holds 83%).' }];
+  const P = page({}, { ticker: T, cats: [] }), html = P.get('newsList');
+  const c = card(html, 'tconditions-1681-2026-11-12');
+  assert.ok(c, 'the Conditions item is on the page');
+  assert.match(c, /<span class="nx-nl">Stockholm<\/span>/, 'the event is its head');
+  assert.match(c, /Tour News/);
+  assert.match(card(html, 'tfact-1681-2026-unbroken-366'), /held all 28 of his service games/);
+  P.api.newsSetView('compact');
+  assert.match(P.get('newsList'), /<b>Stockholm<\/b>/, 'Compact names the event');
+  // the injury tracker: a headline over one line per sign, under Withdrawals & Injuries (mutation: the lines run on in the title)
+  const I = page({}, { ticker: [{ id: 'injury-100-2026-10-25', type: 'status', category: 'Injuries', player: 'Tsitsipas', playerId: '100', players: [{ key: '100', name: 'Tsitsipas' }],
+    timestamp: now, head: 'Injury watch, Tsitsipas: 2 signs in a week', lines: ['25 Oct, Basel: withdrew (right shoulder).', '3 Nov, Paris: withdrew (right shoulder).'],
+    text: 'Injury watch, Tsitsipas: 2 signs in a week. 25 Oct, Basel: withdrew (right shoulder). 3 Nov, Paris: withdrew (right shoulder).' }], cats: [] });
+  const ic = card(I.get('newsList'), 'tinjury-100-2026-10-25');
+  assert.match(ic, /<div class="nx-title"[^>]*>Injury watch, Tsitsipas: 2 signs in a week<\/div><div class="nx-p">25 Oct, Basel: withdrew \(right shoulder\)\.<\/div><div class="nx-p">3 Nov, Paris/);
+  assert.match(ic, /Withdrawals &amp; Injuries|Withdrawals & Injuries/);
+});

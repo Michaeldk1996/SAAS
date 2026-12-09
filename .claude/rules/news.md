@@ -115,7 +115,10 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   quote job's **digest** (`news-ticker.md` "The quotes section") where one exists — at most 6 subject blocks, injury quotes
   included (no second card for the same match) — else the quotes as collected (80% word overlap = one statement). A quote
   tied to no match groups by player and day. **Test:** "Quotes card".
-- An item with no text or no player is not shown. Names = the Player Profile name of the item's key; the event =
+- **The tournament week** (founder 2026-12-09; `news-ticker.md`): a Conditions item has no player and shows the event as its
+  head (Reading names line, Compact name column); a fact of the week shows its player; both file under Tour News. An
+  Injury watch item reads as its `head` over one paragraph per sign (`lines`), under Withdrawals & Injuries.
+- An item with no text or no player is not shown (a Conditions item excepted). Names = the Player Profile name of the item's key; the event =
   `sfEventName`; a tour-wide quote carries no event.
 - **Test:** `test-ten409-news.mjs` "Quotes card", "Match report", "Compact".
 
