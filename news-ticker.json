@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-09T16:43:37.458Z",
+ "generatedAt": "2026-12-09T17:05:48.075Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 1,
+   "items": 2,
    "byType": {
-    "report": 1
+    "report": 2
    },
-   "latestTimestamp": "2026-12-09T15:26:29.066Z",
-   "updatedAt": "2026-12-09T16:43:37.458Z"
+   "latestTimestamp": "2026-12-09T16:36:17.996Z",
+   "updatedAt": "2026-12-09T17:05:48.075Z"
   },
   {
    "key": "tour",
@@ -192,6 +192,164 @@
   }
  ],
  "latest": [
+  {
+   "id": "report-12185243",
+   "type": "report",
+   "playerId": "38839",
+   "opponentId": "37897",
+   "player": "J. Kumstat",
+   "opponent": "R. Sakamoto",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185243",
+   "timestamp": "2026-12-09T16:36:17.996Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T16:36:17.996Z"
+   },
+   "category": "Statistics",
+   "text": "Kumstat beat Sakamoto in their first meeting, 4-1, 4-1, 4-1.\n\nKumstat: W: 23 / UE: 14 | DR: 1.90\n\nSakamoto: W: 6 / UE: 20 | DR: 0.53",
+   "ms": {
+    "a": "J. Kumstat",
+    "b": "R. Sakamoto",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.9,
+      0.53,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      58,
+      60,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      88,
+      63,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      56,
+      38,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.64,
+      0.3,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.28,
+      0.07,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.17,
+      0.24,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Kumstat beat Sakamoto in their first meeting, 4-1, 4-1, 4-1.",
+   "rating": [
+    "Kumstat: W: 23 / UE: 14 | DR: 1.90",
+    "Sakamoto: W: 6 / UE: 20 | DR: 0.53"
+   ],
+   "fields": {
+    "score": "4-1, 4-1, 4-1",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p2",
+      "n": 5,
+      "set": 2,
+      "from": {
+       "me": 2,
+       "opp": 1
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "aces",
+      "value": 17
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 88,
+      "won": 22,
+      "total": 25
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 5,
+      "faced": 5
+     }
+    ],
+    "winner": {
+     "aces": 17,
+     "winners": 23,
+     "unforcedErrors": 14,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 3,
+     "winners": 6,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185243.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "8b37809714692989",
+   "publishedAt": "2026-12-09T17:05:48.075Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "report-12185242",
    "type": "report",
@@ -1615,38 +1773,6 @@
    "topic": "On accepting weaknesses and seeking psychological help",
    "setting": "at a sponsor's client event in Porto Feliz on 28 November",
    "sourceHash": "6cb8e37d7f220f14",
-   "publishedAt": "2026-12-05T15:55:24.290Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-e9f8564d2bc9e6",
-   "type": "quote",
-   "playerId": "40058",
-   "opponentId": null,
-   "player": "J. Fonseca",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-05T14:31:12.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "The pressure really kept growing this year … Before, I was just the underdog, I just played. This year I started thinking a bit more – which is normal. … but it affected me somehow",
-   "originalText": "Der Druck ist in diesem Jahr wirklich immer größer geworden … Früher war ich nur der Underdog, ich habe einfach gespielt. In diesem Jahr habe ich angefangen, etwas mehr nachzudenken – was normal ist. … aber es hat mich irgendwie beeinflusst",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennis MAGAZIN",
-   "sourceUrl": "https://www.tennismagazin.de/news/joao-fonseca-ich-brauchte-psychologische-unterstuetzung/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On growing pressure after no longer being the underdog",
-   "setting": "at his sponsor's client event in Porto Feliz on 28 November",
-   "sourceHash": "4eafcdcc896eedb6",
    "publishedAt": "2026-12-05T15:55:24.290Z",
    "file": "news-ticker/tour-2026.json"
   }
