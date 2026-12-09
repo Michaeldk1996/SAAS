@@ -96,5 +96,5 @@ test('handles: the ATP record wins over Wikidata; one handle is never two player
   assert.ok(rows.length >= 200, 'the table holds the checked players');
   assert.ok(rows.every((r) => /^[a-z0-9._]{1,30}$/.test(r.handle) && /^\d{4}-\d{2}-\d{2}$/.test(r.birth) && /^[A-Z]{3}$/.test(r.nat)), 'every row: a handle, a birth date and a nationality');
   assert.equal(new Set(rows.map((r) => r.handle)).size, rows.length, 'no handle on two players');
-  assert.ok(rows.every((r) => ['atptour.com player record', 'Wikidata P2003'].includes(r.source)));
+  assert.ok(rows.every((r) => ['atptour.com player record', 'Wikidata P2003'].includes(r.source) || /^founder-approved \(proof: .+\)$/.test(r.source)), 'every handle names its source (a founder-approved one its proof)');
 });

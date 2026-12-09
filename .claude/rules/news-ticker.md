@@ -319,7 +319,7 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   api-tennis age, else the ATP player search with the same checks — exactly one record, never a name alone. Each row
   keeps the record's birth date and nationality. Where the ATP lists no account, a Wikidata handle may stand
   (`source`). The two disagreed on 2 of 141 (Ymer, Svajda): the ATP's link is used. Measured 9 Dec: 209 players, 177 of
-  the top 200 (the other 23 have no account on either; any found later needs a proof and the founder's yes).
+  the top 200, then 5 more the founder approved on proof (Samuel, Dietrich, Sakellaridis, Gentzsch, Brunold; source "founder-approved (proof: …)"): 182 of the top 200. Any other found later needs a proof and the founder's yes.
   **Test:** `tools/test-news-instagram.mjs` "the ATP record wins".
 - **Reading = Meta's Instagram Graph API only** (Business Discovery through our own professional account; secrets
   `IG_ACCESS_TOKEN`, `IG_USER_ID`). No scraping, no other route. Without the secrets the reader says SKIP and writes
