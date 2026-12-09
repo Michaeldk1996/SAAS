@@ -74,7 +74,7 @@
   }
   // ── Book drops (owner 2026-12-07): a member's own bookmakers and drop size, sent to his Telegram ──
   // owner 2026-12-09: we sell sharp moves, so the sharp book is on by default and prediction markets can be added; no
-  // soft books. 'Bet105' is the stored value (the bot scans Bet105) and reads "Pinnacle" (the drops page's Bet105 / 0.9956).
+  // soft books. 'Bet105' is the stored value (the bot scans Bet105) and reads "Pinnacle" (the drops page's derived Pinnacle price).
   var DROP_BOOKS = ['Bet105', 'Polymarket', 'Kalshi'];
   var DROP_BOOK_LABEL = { Bet105: 'Pinnacle', Polymarket: 'Polymarket', Kalshi: 'Kalshi' };
   var DROP_TIERS = ['ATP', 'Challenger', 'ITF'];

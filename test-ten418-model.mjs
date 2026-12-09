@@ -336,7 +336,8 @@ test('Bet105 line: isolation — the derived price lives on the Model page, and 
   const files = execFileSync('git', ['ls-files'], { cwd: HERE, encoding: 'utf8' }).split('\n')
     .filter(f => /\.(js|mjs|py|html|sql|yml)$/.test(f) && !/^(test-|tools\/test-|tools\/fixtures\/|design|\.ten)/.test(f) && f !== 'bsp-consult-dashboard.html');
   const hits = files.filter(f => { try { return /EDGE_B105_K|bet105 \(margin removed\)|Pinnacle line \(from Bet105\)|0\.9956/.test(readFileSync(join(HERE, f), 'utf8')); } catch { return false; } });
-  assert.deepEqual(hits, ['drops-page.js', 'stennisfy-drops/archive.mjs', 'tournaments-draw.js'], 'no other page, pipeline file or builder carries the derived line (the Tournaments draw shows it as Pinnacle, owner 2026-12-07)');
+  // owner 2026-12-09: the member drop alert (Telegram) says Pinnacle at the same derived price
+  assert.deepEqual(hits, ['drops-page.js', 'stennisfy-drops/archive.mjs', 'tools/sharp-book-drops.sql', 'tournaments-draw.js'], 'no other page, pipeline file or builder carries the derived line (the Tournaments draw shows it as Pinnacle, owner 2026-12-07)');
   assert.doesNotMatch(html.replace(BLOCK, ''), /EDGE_B105_K|edgeB105/, 'the dashboard uses it inside the Model block only');
 });
 
