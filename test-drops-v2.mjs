@@ -239,6 +239,9 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.equal(d.ch.opens.length, 2, 'one opening box per line on the chart (owner 2026-12-09)');
   assert.ok(d.ch.opens.every((o) => /^Opening \d\.\d\d · \w{3} \d\d:\d\d$/.test(o.label)), 'the box reads Opening first price · when');
   assert.ok(d.ch.opens.some((o) => o.label.startsWith('Opening 2.10 ')), 'Superbet opened at 2.10');
+  const pinBox = d.ch.opens.find((o) => /^Opening 2\.12 /.test(o.label)), sbBox = d.ch.opens.find((o) => o !== pinBox);
+  assert.equal(pinBox.logo, 'assets/books/pinnacle.svg'); assert.equal(pinBox.edge, 'var(--do2-brand-pin)', 'the sharp line\'s box wears Pinnacle\'s brand');
+  assert.equal(sbBox.logo, '', 'a book without a logo on file gets none'); assert.equal(sbBox.ink, d.ch.selC);
   const q = boot({ lines: FIX.lines.concat([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: { side: [[iso(5), 1.9], [iso(1), 1.44]], other: [], lastSeen: iso(0.1) } } }]) }); await q.start();
   q.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
   assert.equal(q.st.lastDr.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|bet365', 'bet365 is the default soft line when it quotes (owner 2026-12-09), even below Superbet');

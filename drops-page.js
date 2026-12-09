@@ -880,7 +880,7 @@
             </svg>
             
             ${(v.dr.ch.dots||[]).map((d)=>`<span style="position:absolute; left:${E(d.left)}; top:${E(d.top)}; width:${E(d.s)}; height:${E(d.s)}; transform:translate(-50%,-50%); border-radius:50%; background:${E(d.c)}; box-shadow:0 0 0 2px var(--do2-inner);"></span>`).join('')}
-            ${(v.dr.ch.opens||[]).map((o)=>`<span data-doopen title="First price recorded at this book, and when" style="position:absolute; left:${E(o.left)}; top:${E(o.top)}; transform:${E(o.tf)}; z-index:2; pointer-events:none; padding:2px 6px; border-radius:6px; background:var(--do2-inner); border:1px solid var(--do2-edge-14); font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; line-height:1.4; white-space:nowrap; color:${E(o.c)};">${E(o.label)}</span>`).join('')}
+            ${(v.dr.ch.opens||[]).map((o)=>`<span data-doopen title="First price recorded at this book, and when" aria-label="${E(o.label)}" style="position:absolute; left:${E(o.left)}; top:${E(o.top)}; transform:${E(o.tf)}; z-index:2; pointer-events:none; display:flex; align-items:center; gap:6px; padding:3px 7px 3px 4px; border-radius:7px; background:var(--do2-inner); border:1px solid ${E(o.edge)}; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; line-height:1.4; white-space:nowrap; color:var(--do2-grey);">${o.logo?`<img src="${E(o.logo)}" alt="" style="width:${E(o.lw)}; height:16px; border-radius:4px; object-fit:cover; flex:none;">`:''}<span>Opening</span><b style="color:${E(o.ink)}; font-weight:700;">${E(o.px)}</b><span>${E(o.when)}</span></span>`).join('')}
             ${v.dr.ch.hov.on?`
               <span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:0; bottom:0; width:1px; background:var(--do2-edge-22); pointer-events:none;"></span>
               ${(v.dr.ch.hov.marks||[]).map((k)=>`<span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:${E(k.top)}; width:9px; height:9px; transform:translate(-50%,-50%); border-radius:50%; background:${E(k.c)}; box-shadow:0 0 0 2px var(--do2-inner); pointer-events:none;"></span>`).join('')}
@@ -1203,11 +1203,18 @@
     };
     // owner 2026-12-09: a small opening box at the start of each line: the book's first recorded price and when. A line
     // carried in from before the 24 h window gets it at the left edge; boxes that would sit on top of each other step apart.
+    var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box; other books keep their line colour
+      Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
+      bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
+      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' }
+    };
     var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName]]
       .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
       .map(function (x) {
         var a = x[0], b = bk[x[3]], fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
-        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], label: 'Opening ' + f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
+        var br = BRAND[x[3]] || { logo: '', lw: '0', edge: 'var(--do2-edge-14)', ink: x[2] };
+        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], logo: br.logo, lw: br.lw, edge: br.edge, ink: br.ink,
+          px: f2(b.series[0].v), when: '· ' + stamp(b.firstT, now), label: 'Opening ' + f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
           tf: edge ? 'translate(8px, calc(-100% - 6px))' : 'translate(calc(-100% - 10px), -50%)' };
       })
       .sort(function (x, y) { return x.top - y.top; });

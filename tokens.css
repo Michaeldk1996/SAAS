@@ -375,6 +375,12 @@
   --do2-red:       #E0616F;   /* drop figures */
   --do2-meter:     #E0616F;   /* the sharp meter, the banner dot and words */
   --do2-blue:      #5B9BFF;   /* the Pinnacle line only */
+  /* owner 2026-12-09: bookmaker brand colours, only on the chart's opening boxes (with the book's logo) */
+  --do2-brand-pin:       #FF5A00;   /* Pinnacle orange (assets/books/pinnacle.svg) */
+  --do2-brand-b365:      #027B5B;   /* bet365 green */
+  --do2-brand-b365-ink:  #F9DC1C;   /* bet365 yellow */
+  --do2-brand-poly:      #2E5CFF;   /* Polymarket blue */
+  --do2-brand-poly-ink:  #6F8CFF;   /* Polymarket blue, lifted to read on the dark card */
   --do2-hair:      rgba(255, 255, 255, 0.06);
   --do2-edge-8:    rgba(255, 255, 255, 0.08);
   --do2-edge-10:   rgba(255, 255, 255, 0.10);
