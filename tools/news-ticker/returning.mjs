@@ -11,6 +11,11 @@ export const RETURN_MIN_DAYS = 42;   // 6 weeks of the season
 // match was in Paris and who starts again in Brisbane is not "back after 9 weeks". Measured on Brisbane and Hong Kong
 // 2026: 48 of 58 matches flagged a player without it, 6 with it (Kyrgios, Paul, Tiafoe, Fucsovics, Shang, Wu).
 export const OFF_SEASON = '11-24';
+// a long time off the TOUR (founder 2026-12-09): no ATP main-draw match for TOUR_GAP_DAYS (about 6 months, calendar
+// days, off-season included), while he played lower down meanwhile
+export const TOUR_GAP_DAYS = 183;
+// "9 weeks" up to 25 weeks, then "7 months"
+export const span = (d) => (d < 182 ? `${Math.floor(d / 7)} weeks` : `${Math.floor(d / 30.44)} months`);
 export function seasonDays(a, b) {
   let n = days(a, b);
   for (let y = +String(a).slice(0, 4); y <= +String(b).slice(0, 4); y++) {
@@ -44,22 +49,43 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
       const pk = m[s + 'Key']; if (pk == null) continue;
       const hist = (history(pk) || []).filter(played).filter((r) => String(r.eventKey || '') !== String(ek(m)) && String(r.date) < String(m.date).slice(0, 10));
       if (!hist.length) continue;                              // no history = no claim about an absence
-      const last = hist.reduce((a, b) => (String(b.date) > String(a.date) ? b : a));
-      const gap = seasonDays(last.date, m.date); if (gap < RETURN_MIN_DAYS) continue;
-      const who = surname(m[s]), opp = surname(m[s === 'p1' ? 'p2' : 'p1']);
-      const away = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10));
-      const from = away.filter((x) => comebackFrom(x.reason)).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
-      const sign = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10))
-        .sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
-      const weeks = Math.floor(days(last.date, m.date) / 7), round = roundOf(m);
-      const id = `return-${pk}-${ek(m)}`;
-      out.push({ id, type: 'status', category: 'Returning', tournament: name, tournamentKey: String(key), season, eventKey: String(ek(m)),
+      const newest = (rows) => rows.reduce((x, y) => (String(y.date) > String(x.date) ? y : x));
+      const last = newest(hist), gap = seasonDays(last.date, m.date);
+      // his last TOUR match (an ATP main-draw match; qualifying, Challenger and ITF are not the tour) — founder
+      // 2026-12-09: "a very long time he didn't play an ATP match, like more than 6 months … just mention it"
+      const tourRows = hist.filter((r) => r.level === 'atp' && !/qualif/i.test(String(r.round || '')));
+      const lastTour = tourRows.length ? newest(tourRows) : null, tourDays = lastTour ? days(lastTour.date, m.date) : null;
+      const offTour = lastTour && tourDays >= TOUR_GAP_DAYS && String(lastTour.date) < String(last.date);   // he played lower down meanwhile
+      if (gap < RETURN_MIN_DAYS && !offTour) continue;
+      const who = surname(m[s]), opp = surname(m[s === 'p1' ? 'p2' : 'p1']), round = roundOf(m);
+      const yr = (d) => (String(d).slice(0, 4) !== String(m.date).slice(0, 4) ? ' ' + String(d).slice(0, 4) : '');
+      const since = (r) => `${cleanEvent(r.tournament) ? cleanEvent(r.tournament) + ' on ' : ''}${dmy(r.date)}${yr(r.date)}`;
+      const vs = `against ${opp}${round ? ' in the ' + round : ''} ${atEvent(name)}`;
+      const base = { type: 'status', category: 'Returning', tournament: name, tournamentKey: String(key), season, eventKey: String(ek(m)),
         player: who, playerId: String(pk), opponent: opp, opponentId: m[(s === 'p1' ? 'p2' : 'p1') + 'Key'] != null ? String(m[(s === 'p1' ? 'p2' : 'p1') + 'Key']) : null,
-        timestamp: prevTs(id) || nowIso, timestampKind: 'first seen on the board',
-        text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${weeks} weeks: ${who} plays his first match since ${cleanEvent(last.tournament) ? cleanEvent(last.tournament) + ' on ' : ''}${dmy(last.date)}, against ${opp}${round ? ' in the ' + round : ''} ${atEvent(name)}. `
-          + (sign ? `Last on file from his time away: ${dmy(sign.at)}${sign.event ? ', ' + sign.event : ''}, ${sign.text}.` : 'No injury on file from his time away.'),
-        lastMatch: { date: last.date, tournament: last.tournament || null, level: last.level || null }, absenceDays: days(last.date, m.date), seasonDaysAway: gap,
-        basis: 'career history (his last played match) and the injury watch signs', sourceName: 'Stennisfy', language: 'en', translated: false });
+        timestampKind: 'first seen on the board', sourceName: 'Stennisfy', language: 'en', translated: false };
+      if (gap >= RETURN_MIN_DAYS) {
+        const away = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10));
+        const from = away.filter((x) => comebackFrom(x.reason)).sort((a2, b2) => String(b2.at).localeCompare(String(a2.at)))[0];
+        const sign = [...away].sort((a2, b2) => String(b2.at).localeCompare(String(a2.at)))[0];
+        const tourToo = lastTour && tourDays >= TOUR_GAP_DAYS && lastTour !== last ? ` It is also his first tour-level match since ${since(lastTour)}.` : '';
+        const id = `return-${pk}-${ek(m)}`;
+        out.push({ ...base, id, timestamp: prevTs(id) || nowIso,
+          text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${span(days(last.date, m.date))}: ${who} plays his first match since ${since(last)}, ${vs}.${tourToo} `
+            + (sign ? `Last on file from his time away: ${dmy(sign.at)}${sign.event ? ', ' + sign.event : ''}, ${sign.text}.` : 'No injury on file from his time away.'),
+          lastMatch: { date: last.date, tournament: last.tournament || null, level: last.level || null }, absenceDays: days(last.date, m.date), seasonDaysAway: gap,
+          basis: 'career history (his last played match) and the injury watch signs' });
+      } else {
+        // he kept playing, but not on the tour: told with what he played meanwhile (career history, Challenger / ITF /
+        // qualifying), never as an injury
+        const lower = hist.filter((r) => String(r.date) > String(lastTour.date));
+        const w = lower.filter((r) => r.won === true).length, l = lower.filter((r) => r.won === false).length;
+        const id = `tourback-${pk}-${ek(m)}`;
+        out.push({ ...base, id, timestamp: prevTs(id) || nowIso,
+          text: `Back on the ATP Tour after ${span(tourDays)}: ${who} plays his first tour-level match since ${since(lastTour)}, ${vs}. Since then he has played ${lower.length} ${lower.length === 1 ? 'match' : 'matches'} at Challenger, ITF or qualifying level (${w}–${l}).`,
+          lastTourMatch: { date: lastTour.date, tournament: lastTour.tournament || null }, tourAbsenceDays: tourDays, lowerSince: { matches: lower.length, won: w, lost: l },
+          basis: 'career history (his last tour-level match and his matches since)' });
+      }
     }
   }
   return out;

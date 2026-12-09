@@ -166,7 +166,7 @@ test('Returning: the first match after 6+ weeks of the season away, with the las
   const out = RET({ date: '2027-01-04', hist: [{ date: '2026-03-21', tournament: 'Miami', won: false }, { date: '2026-03-01', tournament: 'Indian Wells' }],
     signs: [{ key: '11', at: '2026-04-02T10:00:00Z', event: 'Monte Carlo', reason: 'wrist', text: 'withdrew (wrist)' }] });
   assert.equal(out.length, 1);
-  assert.equal(out[0].text, 'Back from a wrist injury after 41 weeks: Kyrgios plays his first match since Miami on 21 Mar, against Kovacevic in the round of 32 in Brisbane. Last on file from his time away: 2 Apr, Monte Carlo, withdrew (wrist).');
+  assert.equal(out[0].text, 'Back from a wrist injury after 9 months: Kyrgios plays his first match since Miami on 21 Mar 2026, against Kovacevic in the round of 32 in Brisbane. Last on file from his time away: 2 Apr, Monte Carlo, withdrew (wrist).');
   assert.equal(out[0].id, 'return-11-55');
 });
 test('Returning: the off-season is not an absence; a walkover is not a played match; no history = no claim', () => {
@@ -189,4 +189,22 @@ test('Returning headline: from an injury only when a source named a body part or
   assert.equal(comebackFrom(null), null);
   const o = RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }], signs: [{ key: '11', at: '2026-05-01T10:00:00Z', event: 'Rome', reason: 'fatigue', text: 'withdrew (fatigue)' }] })[0];
   assert.match(o.text, /^Back after 8 weeks: .* Last on file from his time away: 1 May, Rome, withdrew \(fatigue\)\.$/);
+});
+
+import { TOUR_GAP_DAYS } from './news-ticker/returning.mjs';
+test('Returning: 6+ months off the ATP Tour while playing lower down is told as such, with what he played meanwhile', () => {
+  assert.equal(TOUR_GAP_DAYS, 183);
+  const hist = [{ date: '2026-12-10', tournament: 'Maia', level: 'chitf', won: true }, { date: '2026-12-11', tournament: 'Maia', level: 'chitf', won: false },
+    { date: '2026-09-20', tournament: 'Lisbon', level: 'chitf', won: true }, { date: '2026-05-01', tournament: 'Madrid', level: 'atp', round: 'ATP Madrid - Qualification', won: true },
+    { date: '2026-04-10', tournament: 'Monte Carlo', level: 'atp', won: false }];
+  const o = RET({ date: '2027-01-04', hist });
+  assert.equal(o.length, 1);
+  assert.equal(o[0].id, 'tourback-11-55');
+  assert.equal(o[0].text, 'Back on the ATP Tour after 8 months: Kyrgios plays his first tour-level match since Monte Carlo on 10 Apr 2026, against Kovacevic in the round of 32 in Brisbane. Since then he has played 4 matches at Challenger, ITF or qualifying level (3–1).');
+  assert.ok(!/injur/.test(o[0].text), 'mutation: a tour absence called an injury');
+  // under 6 months off the tour: nothing (mutation: the threshold dropped)
+  assert.deepEqual(RET({ date: '2026-09-01', hist: hist.filter((r) => r.date < '2026-09-01').concat([{ date: '2026-08-25', tournament: 'Como', level: 'chitf' }]) }), []);
+  // a long absence of every match that is ALSO a long time off the tour says both, once
+  const both = RET({ date: '2027-03-01', hist: [{ date: '2026-07-01', tournament: 'Braunschweig', level: 'chitf' }, { date: '2026-03-01', tournament: 'Indian Wells', level: 'atp' }] })[0];
+  assert.match(both.text, /^Back after \d+ months: Kyrgios plays his first match since Braunschweig on 1 Jul 2026, .* It is also his first tour-level match since Indian Wells on 1 Mar 2026\. No injury on file/);
 });

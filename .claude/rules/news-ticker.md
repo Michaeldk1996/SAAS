@@ -382,6 +382,14 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   low back injury after 11 weeks: …" only from a reason a source gave for HIM in his time away (a withdrawal or a
   walkover with a body part → "a … injury", an illness → "from illness"); fatigue, personal reasons or a doubles pair's
   note are never called his injury. **Test:** `tools/test-news-week.mjs` "Returning headline".
+- **Back on the ATP Tour** (`tourback-<player>-<match>`, founder 2026-12-09: "a very long time he didn't play an ATP
+  match, like more than 6 months … just mention it"): his first ATP main-draw match after `TOUR_GAP_DAYS` 183 calendar
+  days without one (qualifying, Challenger and ITF are not the tour) while he played lower down meanwhile, told with
+  those matches and their W–L ("Back on the ATP Tour after 9 months: Mmoh plays his first tour-level match since Houston
+  on 1 Apr 2025, … Since then he has played 19 matches at Challenger, ITF or qualifying level (10–9)."), never as an
+  injury. When he was also away from every match, the Returning item says both, once ("It is also his first tour-level
+  match since …"). Spans read in weeks up to 25, then months. Measured on the 2026 events: Sweeny, Mmoh, Vavassori,
+  Maestrelli, Gea, Kubler, Borg. **Test:** `tools/test-news-week.mjs` "6+ months off the ATP Tour".
 - **Returning** (`return-<player>-<match>`, category Returning, founder 2026-12-09): a player's first match after
   `RETURN_MIN_DAYS` 42 days of the season without a played match (career history, any level; a walkover or an
   unconfirmed row is not played), as soon as the match is on the board. The off-season (24 Nov – 31 Dec) is not counted
