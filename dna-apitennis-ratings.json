@@ -1,7 +1,7 @@
 {
  "_meta": {
   "task": "TEN-103 — api-tennis-native DNA ratings; TEN-319 — daily rebuild off the deployed roster, true percentiles",
-  "generatedAt": "2026-12-09T03:56:44.741Z",
+  "generatedAt": "2026-12-09T21:38:44.919Z",
   "source": "api-tennis box scores, ATP main-tour singles (event_type 265), 2024-03-06..2026-12-09 — NO Sackmann/TML",
   "scopes": {
    "last52": "matches within 364d of player's most-recent match (last52From..latestMatch)",
@@ -18,10 +18,10 @@
   "roster": {
    "source": "deployed",
    "from": "player-index.json hasProfile (names: player-profiles.json, else profiles/<key>.json)",
-   "fetchedAt": "2026-12-07T15:08:50.706Z",
-   "players": 745
+   "fetchedAt": "2026-12-09T20:52:08.891Z",
+   "players": 746
   },
-  "rosterSize": 745,
+  "rosterSize": 746,
   "ratedPlayers": 309,
   "eloResolved": 278,
   "underPressureSource": {
@@ -90,11 +90,11 @@
        253.3,
        253.4,
        253.5,
-       254.1,
        254.2,
        255,
        255.1,
        255.7,
+       256.5,
        256.6,
        256.7,
        257.3,
@@ -122,10 +122,10 @@
        262.1,
        262.4,
        262.7,
-       262.7,
        262.9,
        263.1,
        263.3,
+       263.5,
        264,
        264.2,
        264.3,
@@ -233,6 +233,7 @@
        288.4,
        288.6,
        288.8,
+       288.8,
        289,
        289.1,
        289.8,
@@ -241,7 +242,6 @@
        290.7,
        290.7,
        291,
-       291.1,
        294.6,
        295.2,
        295.4,
@@ -264,9 +264,9 @@
        98.8,
        105.7,
        106,
-       108.5,
        109.4,
        109.6,
+       110.2,
        111,
        111.8,
        114.6,
@@ -332,6 +332,7 @@
        128.9,
        129.5,
        129.6,
+       129.6,
        129.8,
        129.8,
        129.8,
@@ -339,18 +340,17 @@
        130.5,
        130.7,
        130.8,
+       131.4,
        131.5,
        131.6,
        131.7,
        131.8,
        132.1,
        132.1,
-       132.1,
        132.2,
        132.3,
        132.4,
        132.8,
-       132.9,
        132.9,
        133.1,
        133.1,
@@ -633,10 +633,10 @@
        0.84,
        0.84,
        0.84,
-       0.85,
        0.86,
        0.87,
        0.87,
+       0.87,
        0.88,
        0.88,
        0.89,
@@ -690,7 +690,7 @@
        0.95,
        0.95,
        0.95,
-       0.96,
+       0.95,
        0.96,
        0.96,
        0.96,
@@ -770,11 +770,11 @@
        1.06,
        1.07,
        1.07,
+       1.07,
        1.08,
        1.08,
        1.08,
        1.08,
-       1.09,
        1.09,
        1.09,
        1.1,
@@ -1347,7 +1347,6 @@
        249.7,
        250.2,
        250.9,
-       250.9,
        251,
        251,
        251.5,
@@ -1355,6 +1354,7 @@
        252.1,
        252.2,
        252.3,
+       252.6,
        253.3,
        253.3,
        253.5,
@@ -1387,7 +1387,6 @@
        257.9,
        257.9,
        258.4,
-       258.6,
        258.7,
        258.7,
        258.8,
@@ -1403,6 +1402,7 @@
        260.6,
        261.1,
        261.4,
+       261.7,
        261.8,
        261.8,
        261.8,
@@ -1442,8 +1442,8 @@
        266.3,
        266.4,
        266.5,
-       266.5,
        266.7,
+       266.8,
        266.8,
        266.9,
        267.4,
@@ -1554,13 +1554,13 @@
        285.9,
        286.2,
        286.6,
+       287.3,
        287.4,
        287.4,
        287.8,
        288.7,
        288.7,
        288.8,
-       288.9,
        289.2,
        290.5,
        290.7,
@@ -1607,7 +1607,7 @@
        117.2,
        118.2,
        118.2,
-       118.3,
+       118.6,
        118.6,
        118.7,
        119,
@@ -1618,8 +1618,8 @@
        120.6,
        121.4,
        121.6,
-       121.6,
        121.7,
+       122,
        122,
        122.1,
        122.5,
@@ -1664,6 +1664,7 @@
        128.6,
        128.6,
        128.7,
+       128.7,
        129.1,
        129.4,
        129.4,
@@ -1673,7 +1674,6 @@
        129.9,
        130,
        130.3,
-       130.5,
        130.6,
        130.6,
        130.9,
@@ -1723,6 +1723,7 @@
        136.4,
        136.8,
        136.9,
+       136.9,
        137,
        137,
        137,
@@ -1733,7 +1734,6 @@
        137.5,
        137.7,
        137.7,
-       137.8,
        137.8,
        137.9,
        138,
@@ -2094,7 +2094,6 @@
        0.88,
        0.88,
        0.88,
-       0.88,
        0.89,
        0.89,
        0.89,
@@ -2118,6 +2117,7 @@
        0.91,
        0.91,
        0.91,
+       0.91,
        0.92,
        0.92,
        0.92,
@@ -2223,7 +2223,7 @@
        1,
        1,
        1,
-       1.01,
+       1,
        1.01,
        1.01,
        1.01,
@@ -2276,7 +2276,7 @@
        1.06,
        1.06,
        1.06,
-       1.07,
+       1.06,
        1.07,
        1.07,
        1.07,
@@ -2359,7 +2359,6 @@
        252,
        252,
        252.4,
-       254.1,
        254.2,
        254.2,
        254.7,
@@ -2373,6 +2372,7 @@
        256.3,
        256.3,
        256.4,
+       256.5,
        257,
        257.2,
        257.2,
@@ -2423,13 +2423,13 @@
        263.1,
        263.2,
        263.2,
-       263.5,
        263.8,
        263.9,
        264,
        264.1,
        264.1,
        264.1,
+       264.2,
        264.4,
        264.6,
        264.6,
@@ -2473,7 +2473,6 @@
        269.6,
        269.8,
        270,
-       270,
        270.1,
        270.2,
        270.4,
@@ -2487,6 +2486,7 @@
        271.4,
        271.6,
        271.7,
+       271.9,
        271.9,
        272.2,
        272.2,
@@ -2554,11 +2554,11 @@
        282.4,
        282.7,
        282.9,
+       283,
        283.4,
        283.7,
        283.8,
        284,
-       284.3,
        284.4,
        284.7,
        285.5,
@@ -2593,15 +2593,15 @@
        105.6,
        106.6,
        107.9,
-       108.5,
        109.6,
+       110.2,
        110.8,
        112.5,
        113.7,
        114,
        115,
        115.1,
-       115.3,
+       115.5,
        116,
        117.9,
        118.8,
@@ -2684,10 +2684,12 @@
        131,
        131.3,
        131.3,
+       131.4,
        131.6,
        131.7,
        131.7,
        131.8,
+       131.9,
        131.9,
        132,
        132.1,
@@ -2699,8 +2701,6 @@
        132.6,
        132.7,
        132.9,
-       133,
-       133,
        133.1,
        133.1,
        133.4,
@@ -3069,9 +3069,9 @@
        0.79,
        0.79,
        0.81,
-       0.81,
        0.82,
        0.82,
+       0.83,
        0.83,
        0.83,
        0.84,
@@ -3080,9 +3080,9 @@
        0.85,
        0.85,
        0.85,
-       0.85,
        0.86,
        0.86,
+       0.87,
        0.87,
        0.87,
        0.88,
@@ -3253,6 +3253,7 @@
        1.04,
        1.04,
        1.04,
+       1.04,
        1.05,
        1.05,
        1.05,
@@ -3262,7 +3263,6 @@
        1.05,
        1.05,
        1.05,
-       1.06,
        1.06,
        1.06,
        1.06,
@@ -4637,7 +4637,6 @@
        247.4,
        249.1,
        249.2,
-       249.6,
        249.9,
        250.3,
        250.3,
@@ -4647,6 +4646,7 @@
        250.9,
        251,
        251.1,
+       251.2,
        251.3,
        251.3,
        251.5,
@@ -4761,7 +4761,6 @@
        264.2,
        264.3,
        264.3,
-       264.4,
        264.5,
        264.5,
        264.6,
@@ -4774,11 +4773,12 @@
        265.7,
        265.9,
        265.9,
+       265.9,
        266,
        266.3,
        266.3,
-       266.4,
        266.5,
+       266.7,
        266.7,
        266.8,
        266.8,
@@ -4901,8 +4901,8 @@
        282.5,
        283,
        283.1,
+       283.4,
        284.3,
-       284.4,
        286.2,
        286.8,
        287.7,
@@ -4955,12 +4955,12 @@
        120.6,
        120.8,
        120.9,
-       121.2,
-       121.4,
+       121.3,
        121.4,
        121.4,
        121.4,
        121.5,
+       121.6,
        121.9,
        122.2,
        123.2,
@@ -5009,6 +5009,7 @@
        129.7,
        129.8,
        129.8,
+       129.8,
        130,
        130,
        130.2,
@@ -5019,7 +5020,6 @@
        130.6,
        130.7,
        130.7,
-       131,
        131.1,
        131.2,
        131.2,
@@ -5072,6 +5072,7 @@
        135.2,
        135.3,
        135.3,
+       135.3,
        135.4,
        135.5,
        135.5,
@@ -5082,7 +5083,6 @@
        135.7,
        135.8,
        135.8,
-       136,
        136,
        136.2,
        136.3,
@@ -5522,7 +5522,6 @@
        0.87,
        0.87,
        0.87,
-       0.87,
        0.88,
        0.88,
        0.88,
@@ -5530,6 +5529,7 @@
        0.88,
        0.88,
        0.88,
+       0.89,
        0.89,
        0.89,
        0.89,
@@ -5667,7 +5667,7 @@
        0.98,
        0.98,
        0.98,
-       0.99,
+       0.98,
        0.99,
        0.99,
        0.99,
@@ -5754,7 +5754,7 @@
        1.04,
        1.04,
        1.04,
-       1.05,
+       1.04,
        1.05,
        1.05,
        1.05,
@@ -6968,11 +6968,11 @@
     "2026-12-02"
    ],
    "fixturesSeen": 12829,
-   "playerMatchesIngested": 21906,
+   "playerMatchesIngested": 21912,
    "playerMatchesWithoutSurface": 626,
    "distinctPlayersInCorpus": 744
   },
-  "wallClockMs": 33603
+  "wallClockMs": 47644
  },
  "players": [
   {
@@ -7937,7 +7937,7 @@
        "returnGamesWonPct": 17.4,
        "bpConvPct": 36.5,
        "rating": 130.6,
-       "pct": 29.4
+       "pct": 29.8
       },
       "underPressure": {
        "bpSavedPct": 64.5,
@@ -8041,7 +8041,7 @@
        "servicePtsWonPct": 64.9,
        "returnPtsWonPct": 37.9,
        "rating": 1.08,
-       "pct": 82
+       "pct": 82.5
       },
       "sample": {
        "matches": 44,
@@ -8065,7 +8065,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.22,
        "rating": 271.6,
-       "pct": 62.4
+       "pct": 62
       },
       "return": {
        "ret1stWonPct": 30.8,
@@ -9017,7 +9017,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.17,
        "rating": 290.7,
-       "pct": 92.9
+       "pct": 93.4
       },
       "return": {
        "ret1stWonPct": 34,
@@ -9354,7 +9354,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.18,
        "rating": 288.8,
-       "pct": 93.8
+       "pct": 94.2
       },
       "return": {
        "ret1stWonPct": 34.7,
@@ -9498,7 +9498,7 @@
        "returnGamesWonPct": 17.2,
        "bpConvPct": 39.3,
        "rating": 130.8,
-       "pct": 44
+       "pct": 44.5
       },
       "underPressure": {
        "bpSavedPct": 68.9,
@@ -10456,7 +10456,7 @@
        "servicePtsWonPct": 63.2,
        "returnPtsWonPct": 36.4,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 175,
@@ -10534,7 +10534,7 @@
        "servicePtsWonPct": 69.5,
        "returnPtsWonPct": 33.2,
        "rating": 1.09,
-       "pct": 83.9
+       "pct": 84.2
       },
       "sample": {
        "matches": 44,
@@ -12015,7 +12015,7 @@
        "acesPerSG": 0.87,
        "dfPerSG": 0.27,
        "rating": 291,
-       "pct": 93.7
+       "pct": 94.3
       },
       "return": {
        "ret1stWonPct": 30.1,
@@ -13092,7 +13092,7 @@
        "servicePtsWonPct": 64.6,
        "returnPtsWonPct": 37.5,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 111,
@@ -13402,7 +13402,7 @@
        "servicePtsWonPct": 65.2,
        "returnPtsWonPct": 37.3,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 57,
@@ -13512,7 +13512,7 @@
        "returnGamesWonPct": 18.9,
        "bpConvPct": 32.5,
        "rating": 130.5,
-       "pct": 42.9
+       "pct": 43.4
       },
       "underPressure": {
        "bpSavedPct": 64.8,
@@ -14008,7 +14008,7 @@
        "acesPerSG": 0.72,
        "dfPerSG": 0.19,
        "rating": 289.8,
-       "pct": 91
+       "pct": 91.5
       },
       "return": {
        "ret1stWonPct": 26.3,
@@ -14074,7 +14074,7 @@
        "returnGamesWonPct": 18.3,
        "bpConvPct": 39.4,
        "rating": 132.9,
-       "pct": 46.5
+       "pct": 47.4
       },
       "underPressure": {
        "bpSavedPct": 64.4,
@@ -14100,7 +14100,7 @@
        "servicePtsWonPct": 66.9,
        "returnPtsWonPct": 34.9,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 84,
@@ -15478,7 +15478,7 @@
        "servicePtsWonPct": 64.2,
        "returnPtsWonPct": 37.2,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 158,
@@ -15983,7 +15983,7 @@
        "servicePtsWonPct": 65.6,
        "returnPtsWonPct": 35.7,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 158,
@@ -17128,7 +17128,7 @@
        "servicePtsWonPct": 67.5,
        "returnPtsWonPct": 34.6,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 85,
@@ -17404,7 +17404,7 @@
        "acesPerSG": 0.61,
        "dfPerSG": 0.18,
        "rating": 287.4,
-       "pct": 92.1
+       "pct": 92.5
       },
       "return": {
        "ret1stWonPct": 25.6,
@@ -17917,7 +17917,7 @@
        "returnGamesWonPct": 20.2,
        "bpConvPct": 40.6,
        "rating": 137.7,
-       "pct": 59.9
+       "pct": 60.3
       },
       "underPressure": {
        "bpSavedPct": 66.8,
@@ -17943,7 +17943,7 @@
        "servicePtsWonPct": 66.4,
        "returnPtsWonPct": 35.8,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 58,
@@ -17975,7 +17975,7 @@
        "returnGamesWonPct": 20,
        "bpConvPct": 37.5,
        "rating": 135.7,
-       "pct": 49.8
+       "pct": 50.2
       },
       "underPressure": {
        "bpSavedPct": 61.5,
@@ -18103,7 +18103,7 @@
        "acesPerSG": 0.6,
        "dfPerSG": 0.26,
        "rating": 256.1,
-       "pct": 15.2
+       "pct": 14.8
       },
       "return": {
        "ret1stWonPct": 26,
@@ -18413,7 +18413,7 @@
        "acesPerSG": 0.49,
        "dfPerSG": 0.21,
        "rating": 260.5,
-       "pct": 30
+       "pct": 29.6
       },
       "return": {
        "ret1stWonPct": 29.7,
@@ -18505,7 +18505,7 @@
        "servicePtsWonPct": 62.9,
        "returnPtsWonPct": 36.9,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 152,
@@ -18583,7 +18583,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 33.8,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 22,
@@ -18615,7 +18615,7 @@
        "returnGamesWonPct": 17.8,
        "bpConvPct": 40.5,
        "rating": 132.5,
-       "pct": 44.7
+       "pct": 45.5
       },
       "underPressure": {
        "bpSavedPct": 61.4,
@@ -19010,7 +19010,7 @@
        "servicePtsWonPct": 65.6,
        "returnPtsWonPct": 35.7,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 151,
@@ -19112,7 +19112,7 @@
        "acesPerSG": 0.69,
        "dfPerSG": 0.18,
        "rating": 283.7,
-       "pct": 90.9
+       "pct": 91.3
       },
       "return": {
        "ret1stWonPct": 27.7,
@@ -19120,7 +19120,7 @@
        "returnGamesWonPct": 18.8,
        "bpConvPct": 38.4,
        "rating": 132.6,
-       "pct": 45.5
+       "pct": 46.3
       },
       "underPressure": {
        "bpSavedPct": 64.6,
@@ -19481,7 +19481,7 @@
        "acesPerSG": 0.69,
        "dfPerSG": 0.17,
        "rating": 284.3,
-       "pct": 94.3
+       "pct": 94.7
       },
       "return": {
        "ret1stWonPct": 28,
@@ -19961,7 +19961,7 @@
        "servicePtsWonPct": 62.2,
        "returnPtsWonPct": 33.9,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 44,
@@ -20097,7 +20097,7 @@
        "servicePtsWonPct": 66.9,
        "returnPtsWonPct": 31.4,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 20,
@@ -20524,7 +20524,7 @@
        "servicePtsWonPct": 66.8,
        "returnPtsWonPct": 32.8,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 149,
@@ -20568,7 +20568,7 @@
        "acesPerSG": 0.64,
        "dfPerSG": 0.16,
        "rating": 288.8,
-       "pct": 89.3
+       "pct": 89.6
       },
       "return": {
        "ret1stWonPct": 25.1,
@@ -20602,7 +20602,7 @@
        "servicePtsWonPct": 68.2,
        "returnPtsWonPct": 34.4,
        "rating": 1.08,
-       "pct": 82
+       "pct": 82.5
       },
       "sample": {
        "matches": 33,
@@ -20945,7 +20945,7 @@
        "returnGamesWonPct": 19.8,
        "bpConvPct": 40.3,
        "rating": 137.1,
-       "pct": 57.7
+       "pct": 58.1
       },
       "underPressure": {
        "bpSavedPct": 70.1,
@@ -21476,7 +21476,7 @@
        "servicePtsWonPct": 62.6,
        "returnPtsWonPct": 37.7,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 58,
@@ -22082,7 +22082,7 @@
        "acesPerSG": 1.02,
        "dfPerSG": 0.22,
        "rating": 289,
-       "pct": 89.9
+       "pct": 90.4
       },
       "return": {
        "ret1stWonPct": 26.8,
@@ -22116,7 +22116,7 @@
        "servicePtsWonPct": 68.2,
        "returnPtsWonPct": 33.9,
        "rating": 1.07,
-       "pct": 80.3
+       "pct": 80.6
       },
       "sample": {
        "matches": 42,
@@ -22987,7 +22987,7 @@
        "servicePtsWonPct": 67,
        "returnPtsWonPct": 29.8,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 54,
@@ -23089,7 +23089,7 @@
        "acesPerSG": 0.84,
        "dfPerSG": 0.22,
        "rating": 289.1,
-       "pct": 90.4
+       "pct": 91
       },
       "return": {
        "ret1stWonPct": 21.2,
@@ -23147,7 +23147,7 @@
        "acesPerSG": 0.75,
        "dfPerSG": 0.24,
        "rating": 283.4,
-       "pct": 90.4
+       "pct": 90.9
       },
       "return": {
        "ret1stWonPct": 22.6,
@@ -23523,7 +23523,7 @@
        "returnGamesWonPct": 14.5,
        "bpConvPct": 36.6,
        "rating": 121.4,
-       "pct": 10.7
+       "pct": 10.5
       },
       "underPressure": {
        "bpSavedPct": 64.6,
@@ -23601,7 +23601,7 @@
        "returnGamesWonPct": 18.8,
        "bpConvPct": 36.3,
        "rating": 132.1,
-       "pct": 47.3
+       "pct": 48.1
       },
       "underPressure": {
        "bpSavedPct": 53.9,
@@ -23651,7 +23651,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.19,
        "rating": 271.2,
-       "pct": 61.2
+       "pct": 60.8
       },
       "return": {
        "ret1stWonPct": 27.9,
@@ -24054,7 +24054,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 35.9,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 141,
@@ -24106,7 +24106,7 @@
        "returnGamesWonPct": 16.5,
        "bpConvPct": 36.8,
        "rating": 129.8,
-       "pct": 41.3
+       "pct": 41.8
       },
       "underPressure": {
        "bpSavedPct": 67.6,
@@ -24164,7 +24164,7 @@
        "returnGamesWonPct": 18.3,
        "bpConvPct": 38.9,
        "rating": 132.5,
-       "pct": 44.7
+       "pct": 45.5
       },
       "underPressure": {
        "bpSavedPct": 64.2,
@@ -24190,7 +24190,7 @@
        "servicePtsWonPct": 67.5,
        "returnPtsWonPct": 34.3,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 82,
@@ -24603,7 +24603,7 @@
        "acesPerSG": 0.93,
        "dfPerSG": 0.27,
        "rating": 290.7,
-       "pct": 92.9
+       "pct": 93.4
       },
       "return": {
        "ret1stWonPct": 26.7,
@@ -24972,7 +24972,7 @@
        "acesPerSG": 0.9,
        "dfPerSG": 0.27,
        "rating": 288.7,
-       "pct": 93.3
+       "pct": 93.7
       },
       "return": {
        "ret1stWonPct": 25.7,
@@ -25038,7 +25038,7 @@
        "returnGamesWonPct": 17.3,
        "bpConvPct": 38.5,
        "rating": 130,
-       "pct": 27.5
+       "pct": 27.8
       },
       "underPressure": {
        "bpSavedPct": 63.4,
@@ -25511,7 +25511,7 @@
        "servicePtsWonPct": 67,
        "returnPtsWonPct": 33.1,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 42,
@@ -25569,7 +25569,7 @@
        "servicePtsWonPct": 66.1,
        "returnPtsWonPct": 33.7,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 141,
@@ -25705,7 +25705,7 @@
        "servicePtsWonPct": 62.7,
        "returnPtsWonPct": 32.5,
        "rating": 0.87,
-       "pct": 8.1
+       "pct": 7.9
       },
       "sample": {
        "matches": 71,
@@ -25982,7 +25982,7 @@
        "acesPerSG": 0.59,
        "dfPerSG": 0.23,
        "rating": 266.5,
-       "pct": 47.2
+       "pct": 47
       },
       "return": {
        "ret1stWonPct": 25.7,
@@ -25990,7 +25990,7 @@
        "returnGamesWonPct": 14.3,
        "bpConvPct": 33.9,
        "rating": 121.6,
-       "pct": 14.7
+       "pct": 14.5
       },
       "underPressure": {
        "bpSavedPct": 60.7,
@@ -26016,7 +26016,7 @@
        "servicePtsWonPct": 63.1,
        "returnPtsWonPct": 33.2,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 52,
@@ -26126,7 +26126,7 @@
        "returnGamesWonPct": 17.9,
        "bpConvPct": 36.1,
        "rating": 129.8,
-       "pct": 41.3
+       "pct": 41.8
       },
       "underPressure": {
        "bpSavedPct": 63.5,
@@ -26623,7 +26623,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.13,
        "rating": 289.9,
-       "pct": 91.5
+       "pct": 92.1
       },
       "return": {
        "ret1stWonPct": 27.5,
@@ -26715,7 +26715,7 @@
        "servicePtsWonPct": 64.7,
        "returnPtsWonPct": 37.3,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 88,
@@ -27162,7 +27162,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 34.6,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 32,
@@ -27563,7 +27563,7 @@
        "returnGamesWonPct": 19.6,
        "bpConvPct": 38.2,
        "rating": 135.4,
-       "pct": 47.7
+       "pct": 48.1
       },
       "underPressure": {
        "bpSavedPct": 61.5,
@@ -27641,7 +27641,7 @@
        "returnGamesWonPct": 16.4,
        "bpConvPct": 41.4,
        "rating": 132.3,
-       "pct": 48.9
+       "pct": 49.5
       },
       "underPressure": {
        "bpSavedPct": 59.6,
@@ -28067,7 +28067,7 @@
        "returnGamesWonPct": 17.5,
        "bpConvPct": 37.3,
        "rating": 129.8,
-       "pct": 26.9
+       "pct": 27
       },
       "underPressure": {
        "bpSavedPct": 61.7,
@@ -28093,7 +28093,7 @@
        "servicePtsWonPct": 65.1,
        "returnPtsWonPct": 34.6,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 138,
@@ -28539,7 +28539,7 @@
        "servicePtsWonPct": 61.8,
        "returnPtsWonPct": 34.7,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 56,
@@ -28571,7 +28571,7 @@
        "returnGamesWonPct": 19.9,
        "bpConvPct": 38.9,
        "rating": 136,
-       "pct": 51.1
+       "pct": 51.3
       },
       "underPressure": {
        "bpSavedPct": 59.6,
@@ -29178,7 +29178,7 @@
        "servicePtsWonPct": 62.7,
        "returnPtsWonPct": 36,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 29,
@@ -29605,7 +29605,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 35.4,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 134,
@@ -29741,7 +29741,7 @@
        "servicePtsWonPct": 63.5,
        "returnPtsWonPct": 38.2,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 98,
@@ -30018,7 +30018,7 @@
        "acesPerSG": 0.43,
        "dfPerSG": 0.28,
        "rating": 266.7,
-       "pct": 47.8
+       "pct": 47.4
       },
       "return": {
        "ret1stWonPct": 31,
@@ -30052,7 +30052,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 38.4,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 65,
@@ -30557,7 +30557,7 @@
        "servicePtsWonPct": 63.3,
        "returnPtsWonPct": 36.8,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 63,
@@ -31196,7 +31196,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 37.9,
        "rating": 1.08,
-       "pct": 82
+       "pct": 82.5
       },
       "sample": {
        "matches": 30,
@@ -31699,7 +31699,7 @@
        "servicePtsWonPct": 61,
        "returnPtsWonPct": 37.3,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 29,
@@ -31723,7 +31723,7 @@
        "acesPerSG": 0.18,
        "dfPerSG": 0.17,
        "rating": 256,
-       "pct": 14.8
+       "pct": 14.4
       },
       "return": {
        "ret1stWonPct": 28.8,
@@ -32226,7 +32226,7 @@
        "acesPerSG": 0.26,
        "dfPerSG": 0.2,
        "rating": 255.7,
-       "pct": 13.6
+       "pct": 13.2
       },
       "return": {
        "ret1stWonPct": 32,
@@ -32536,7 +32536,7 @@
        "acesPerSG": 0.25,
        "dfPerSG": 0.2,
        "rating": 258.7,
-       "pct": 26.2
+       "pct": 25.8
       },
       "return": {
        "ret1stWonPct": 30.2,
@@ -33209,7 +33209,7 @@
        "servicePtsWonPct": 65.7,
        "returnPtsWonPct": 37.4,
        "rating": 1.09,
-       "pct": 83.9
+       "pct": 84.2
       },
       "sample": {
        "matches": 23,
@@ -33635,7 +33635,7 @@
        "servicePtsWonPct": 63.3,
        "returnPtsWonPct": 38.5,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 124,
@@ -33745,7 +33745,7 @@
        "returnGamesWonPct": 19,
        "bpConvPct": 36.3,
        "rating": 131.7,
-       "pct": 41.5
+       "pct": 41.9
       },
       "underPressure": {
        "bpSavedPct": 61.3,
@@ -34046,7 +34046,7 @@
        "acesPerSG": 0.4,
        "dfPerSG": 0.26,
        "rating": 252.2,
-       "pct": 12.1
+       "pct": 11.7
       },
       "return": {
        "ret1stWonPct": 29.1,
@@ -34112,7 +34112,7 @@
        "returnGamesWonPct": 20.3,
        "bpConvPct": 37.6,
        "rating": 135.3,
-       "pct": 47.2
+       "pct": 47.4
       },
       "underPressure": {
        "bpSavedPct": 63.4,
@@ -34527,7 +34527,7 @@
        "acesPerSG": 0.43,
        "dfPerSG": 0.2,
        "rating": 266.8,
-       "pct": 48.2
+       "pct": 48
       },
       "return": {
        "ret1stWonPct": 29.1,
@@ -35066,7 +35066,7 @@
        "servicePtsWonPct": 65.3,
        "returnPtsWonPct": 34.9,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 45,
@@ -35260,7 +35260,7 @@
        "servicePtsWonPct": 69.3,
        "returnPtsWonPct": 32.5,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 60,
@@ -35544,7 +35544,7 @@
        "returnGamesWonPct": 14.6,
        "bpConvPct": 32.1,
        "rating": 118.6,
-       "pct": 10.9
+       "pct": 10.7
       },
       "underPressure": {
        "bpSavedPct": 68.2,
@@ -36040,7 +36040,7 @@
        "returnGamesWonPct": 18.5,
        "bpConvPct": 36.2,
        "rating": 129.9,
-       "pct": 35.5
+       "pct": 35.9
       },
       "underPressure": {
        "bpSavedPct": 60.4,
@@ -36098,7 +36098,7 @@
        "returnGamesWonPct": 20,
        "bpConvPct": 38.3,
        "rating": 135.5,
-       "pct": 48.2
+       "pct": 48.5
       },
       "underPressure": {
        "bpSavedPct": 58.7,
@@ -37261,7 +37261,7 @@
        "servicePtsWonPct": 65.9,
        "returnPtsWonPct": 35.8,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 71,
@@ -37582,7 +37582,7 @@
        "servicePtsWonPct": 65.6,
        "returnPtsWonPct": 36.1,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 114,
@@ -38027,7 +38027,7 @@
        "servicePtsWonPct": 68.5,
        "returnPtsWonPct": 27.8,
        "rating": 0.88,
-       "pct": 9.1
+       "pct": 8.9
       },
       "sample": {
        "matches": 35,
@@ -38137,7 +38137,7 @@
        "returnGamesWonPct": 18.9,
        "bpConvPct": 34,
        "rating": 132.4,
-       "pct": 49.5
+       "pct": 50
       },
       "underPressure": {
        "bpSavedPct": 73.7,
@@ -39067,7 +39067,7 @@
        "returnGamesWonPct": 15.8,
        "bpConvPct": 33.5,
        "rating": 121.5,
-       "pct": 11.5
+       "pct": 11.2
       },
       "underPressure": {
        "bpSavedPct": 64.9,
@@ -39195,7 +39195,7 @@
        "acesPerSG": 0.66,
        "dfPerSG": 0.14,
        "rating": 271.9,
-       "pct": 63.2
+       "pct": 63
       },
       "return": {
        "ret1stWonPct": 28.3,
@@ -39539,7 +39539,7 @@
        "servicePtsWonPct": 64.1,
        "returnPtsWonPct": 36.2,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 39,
@@ -40657,7 +40657,7 @@
        "returnGamesWonPct": 13.2,
        "bpConvPct": 24.4,
        "rating": 109.6,
-       "pct": 4.6
+       "pct": 4.1
       },
       "underPressure": {
        "bpSavedPct": 53.4,
@@ -41051,7 +41051,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 34,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 29,
@@ -41075,7 +41075,7 @@
        "acesPerSG": 0.24,
        "dfPerSG": 0.17,
        "rating": 265.9,
-       "pct": 52.8
+       "pct": 52.6
       },
       "return": {
        "ret1stWonPct": 27.2,
@@ -41109,7 +41109,7 @@
        "servicePtsWonPct": 62.7,
        "returnPtsWonPct": 36.7,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 109,
@@ -41612,7 +41612,7 @@
        "servicePtsWonPct": 58.6,
        "returnPtsWonPct": 36.7,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 106,
@@ -42090,7 +42090,7 @@
        "returnGamesWonPct": 19,
        "bpConvPct": 35.9,
        "rating": 130.6,
-       "pct": 29.4
+       "pct": 29.8
       },
       "underPressure": {
        "bpSavedPct": 66.1,
@@ -42116,7 +42116,7 @@
        "servicePtsWonPct": 65.8,
        "returnPtsWonPct": 35.5,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 105,
@@ -42586,7 +42586,7 @@
        "acesPerSG": 0.11,
        "dfPerSG": 0.19,
        "rating": 250.3,
-       "pct": 9.7
+       "pct": 9.4
       },
       "return": {
        "ret1stWonPct": 33.2,
@@ -43065,7 +43065,7 @@
        "servicePtsWonPct": 66.9,
        "returnPtsWonPct": 35.1,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 58,
@@ -43123,7 +43123,7 @@
        "servicePtsWonPct": 66,
        "returnPtsWonPct": 35.4,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 102,
@@ -43729,7 +43729,7 @@
        "acesPerSG": 0.62,
        "dfPerSG": 0.22,
        "rating": 271.7,
-       "pct": 62.8
+       "pct": 62.4
       },
       "return": {
        "ret1stWonPct": 28.4,
@@ -43737,7 +43737,7 @@
        "returnGamesWonPct": 17.8,
        "bpConvPct": 39.5,
        "rating": 132.1,
-       "pct": 43.3
+       "pct": 44.1
       },
       "underPressure": {
        "bpSavedPct": 59.9,
@@ -44544,7 +44544,7 @@
        "acesPerSG": 0.58,
        "dfPerSG": 0.33,
        "rating": 258.7,
-       "pct": 26.2
+       "pct": 25.8
       },
       "return": {
        "ret1stWonPct": 28.2,
@@ -45082,7 +45082,7 @@
        "servicePtsWonPct": 65.1,
        "returnPtsWonPct": 36.8,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 55,
@@ -45192,7 +45192,7 @@
        "returnGamesWonPct": 17.1,
        "bpConvPct": 39.4,
        "rating": 130.7,
-       "pct": 43.4
+       "pct": 44
       },
       "underPressure": {
        "bpSavedPct": 57,
@@ -45559,7 +45559,7 @@
        "returnGamesWonPct": 19.7,
        "bpConvPct": 40.2,
        "rating": 137.5,
-       "pct": 59.1
+       "pct": 59.5
       },
       "underPressure": {
        "bpSavedPct": 59.6,
@@ -45721,7 +45721,7 @@
        "servicePtsWonPct": 65.5,
        "returnPtsWonPct": 33.2,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 14,
@@ -45753,7 +45753,7 @@
        "returnGamesWonPct": 19.7,
        "bpConvPct": 34.5,
        "rating": 132.7,
-       "pct": 46.1
+       "pct": 47
       },
       "underPressure": {
        "bpSavedPct": 63.6,
@@ -46089,7 +46089,7 @@
        "servicePtsWonPct": 65.5,
        "returnPtsWonPct": 34.6,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 28,
@@ -46249,7 +46249,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.27,
        "rating": 263.8,
-       "pct": 37.6
+       "pct": 37.2
       },
       "return": {
        "ret1stWonPct": 31,
@@ -46567,7 +46567,7 @@
        "returnGamesWonPct": 17.2,
        "bpConvPct": 37.5,
        "rating": 129.6,
-       "pct": 35.1
+       "pct": 35.5
       },
       "underPressure": {
        "bpSavedPct": 61.1,
@@ -46593,7 +46593,7 @@
        "servicePtsWonPct": 62,
        "returnPtsWonPct": 34.8,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 33,
@@ -46617,7 +46617,7 @@
        "acesPerSG": 0.36,
        "dfPerSG": 0.25,
        "rating": 264.5,
-       "pct": 49.5
+       "pct": 49.2
       },
       "return": {
        "ret1stWonPct": 29.9,
@@ -46651,7 +46651,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 37.6,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 97,
@@ -47209,7 +47209,7 @@
        "servicePtsWonPct": 59.4,
        "returnPtsWonPct": 35.5,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 21,
@@ -47241,7 +47241,7 @@
        "returnGamesWonPct": 19.2,
        "bpConvPct": 37,
        "rating": 132.6,
-       "pct": 45.5
+       "pct": 46.3
       },
       "underPressure": {
        "bpSavedPct": 56.6,
@@ -47267,7 +47267,7 @@
        "servicePtsWonPct": 58.2,
        "returnPtsWonPct": 35.4,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 35,
@@ -47601,7 +47601,7 @@
        "acesPerSG": 0.33,
        "dfPerSG": 0.32,
        "rating": 249.9,
-       "pct": 9.2
+       "pct": 8.9
       },
       "return": {
        "ret1stWonPct": 29.4,
@@ -47771,7 +47771,7 @@
        "servicePtsWonPct": 65.1,
        "returnPtsWonPct": 36.3,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 62,
@@ -48081,7 +48081,7 @@
        "servicePtsWonPct": 64.6,
        "returnPtsWonPct": 35.9,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 38,
@@ -48558,7 +48558,7 @@
        "returnGamesWonPct": 21.8,
        "bpConvPct": 36.6,
        "rating": 137.7,
-       "pct": 59.9
+       "pct": 60.3
       },
       "underPressure": {
        "bpSavedPct": 55.2,
@@ -48584,7 +48584,7 @@
        "servicePtsWonPct": 63.2,
        "returnPtsWonPct": 37,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 40,
@@ -48744,7 +48744,7 @@
        "acesPerSG": 0.54,
        "dfPerSG": 0.16,
        "rating": 284,
-       "pct": 91.7
+       "pct": 92.1
       },
       "return": {
        "ret1stWonPct": 28.2,
@@ -49089,7 +49089,7 @@
        "servicePtsWonPct": 66.1,
        "returnPtsWonPct": 36.3,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 40,
@@ -49249,7 +49249,7 @@
        "acesPerSG": 0.67,
        "dfPerSG": 0.31,
        "rating": 270.7,
-       "pct": 60.4
+       "pct": 60
       },
       "return": {
        "ret1stWonPct": 25.7,
@@ -49593,7 +49593,7 @@
        "servicePtsWonPct": 66.5,
        "returnPtsWonPct": 29.8,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.3
       },
       "sample": {
        "matches": 44,
@@ -50039,7 +50039,7 @@
        "acesPerSG": 0.33,
        "dfPerSG": 0.24,
        "rating": 251.9,
-       "pct": 11.3
+       "pct": 10.9
       },
       "return": {
        "ret1stWonPct": 27.7,
@@ -50073,7 +50073,7 @@
        "servicePtsWonPct": 60.3,
        "returnPtsWonPct": 34.9,
        "rating": 0.88,
-       "pct": 9.1
+       "pct": 8.9
       },
       "sample": {
        "matches": 40,
@@ -50097,7 +50097,7 @@
        "acesPerSG": 0.3,
        "dfPerSG": 0.24,
        "rating": 250.8,
-       "pct": 10.5
+       "pct": 10.2
       },
       "return": {
        "ret1stWonPct": 28.9,
@@ -50105,7 +50105,7 @@
        "returnGamesWonPct": 19.8,
        "bpConvPct": 39.3,
        "rating": 135.6,
-       "pct": 49
+       "pct": 49.4
       },
       "underPressure": {
        "bpSavedPct": 58.9,
@@ -50131,7 +50131,7 @@
        "servicePtsWonPct": 59.7,
        "returnPtsWonPct": 35.9,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 94,
@@ -50233,7 +50233,7 @@
        "acesPerSG": 0.62,
        "dfPerSG": 0.27,
        "rating": 270.2,
-       "pct": 58.3
+       "pct": 57.9
       },
       "return": {
        "ret1stWonPct": 29.6,
@@ -50267,7 +50267,7 @@
        "servicePtsWonPct": 64.4,
        "returnPtsWonPct": 37.5,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 54,
@@ -50544,7 +50544,7 @@
        "acesPerSG": 0.59,
        "dfPerSG": 0.2,
        "rating": 288.7,
-       "pct": 93.3
+       "pct": 93.7
       },
       "return": {
        "ret1stWonPct": 29.5,
@@ -50552,7 +50552,7 @@
        "returnGamesWonPct": 21,
        "bpConvPct": 37.2,
        "rating": 137.4,
-       "pct": 58.3
+       "pct": 58.7
       },
       "underPressure": {
        "bpSavedPct": 64.3,
@@ -50610,7 +50610,7 @@
        "returnGamesWonPct": 20.2,
        "bpConvPct": 36.8,
        "rating": 135.6,
-       "pct": 49
+       "pct": 49.4
       },
       "underPressure": {
        "bpSavedPct": 61.6,
@@ -50636,7 +50636,7 @@
        "servicePtsWonPct": 65.3,
        "returnPtsWonPct": 36.3,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 93,
@@ -50738,7 +50738,7 @@
        "acesPerSG": 0.58,
        "dfPerSG": 0.18,
        "rating": 270.5,
-       "pct": 59.3
+       "pct": 58.9
       },
       "return": {
        "ret1stWonPct": 28.8,
@@ -50772,7 +50772,7 @@
        "servicePtsWonPct": 64.4,
        "returnPtsWonPct": 37.3,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 65,
@@ -51082,7 +51082,7 @@
        "servicePtsWonPct": 64.5,
        "returnPtsWonPct": 35.5,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 44,
@@ -51218,7 +51218,7 @@
        "servicePtsWonPct": 60.7,
        "returnPtsWonPct": 34.4,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 16,
@@ -51586,7 +51586,7 @@
        "servicePtsWonPct": 60.9,
        "returnPtsWonPct": 35.7,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 24,
@@ -51610,7 +51610,7 @@
        "acesPerSG": 0.49,
        "dfPerSG": 0.18,
        "rating": 265.5,
-       "pct": 51.8
+       "pct": 51.5
       },
       "return": {
        "ret1stWonPct": 27.5,
@@ -52169,7 +52169,7 @@
        "acesPerSG": 0.56,
        "dfPerSG": 0.23,
        "rating": 255.7,
-       "pct": 13.9
+       "pct": 13.4
       },
       "return": {
        "ret1stWonPct": 25.7,
@@ -52594,7 +52594,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.28,
        "rating": 251.1,
-       "pct": 11.8
+       "pct": 11.5
       },
       "return": {
        "ret1stWonPct": 30.6,
@@ -52738,7 +52738,7 @@
        "returnGamesWonPct": 19.6,
        "bpConvPct": 35.9,
        "rating": 132,
-       "pct": 42.9
+       "pct": 43.7
       },
       "underPressure": {
        "bpSavedPct": 56.8,
@@ -53047,7 +53047,7 @@
        "returnGamesWonPct": 19,
        "bpConvPct": 35.5,
        "rating": 130,
-       "pct": 35.9
+       "pct": 36.3
       },
       "underPressure": {
        "bpSavedPct": 58.3,
@@ -53073,7 +53073,7 @@
        "servicePtsWonPct": 64.6,
        "returnPtsWonPct": 35.4,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 51,
@@ -53097,7 +53097,7 @@
        "acesPerSG": 0.56,
        "dfPerSG": 0.35,
        "rating": 265.4,
-       "pct": 51.3
+       "pct": 51
       },
       "return": {
        "ret1stWonPct": 27.9,
@@ -53131,7 +53131,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 35.8,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 91,
@@ -53209,7 +53209,7 @@
        "servicePtsWonPct": 63,
        "returnPtsWonPct": 35.3,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 18,
@@ -53634,7 +53634,7 @@
        "servicePtsWonPct": 63.6,
        "returnPtsWonPct": 35.6,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 90,
@@ -54068,7 +54068,7 @@
        "servicePtsWonPct": 66,
        "returnPtsWonPct": 34,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 21,
@@ -54126,7 +54126,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 34.4,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 88,
@@ -54258,7 +54258,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 37.3,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 54,
@@ -54568,7 +54568,7 @@
        "servicePtsWonPct": 64.4,
        "returnPtsWonPct": 35.9,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 47,
@@ -54626,7 +54626,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 37,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 87,
@@ -54728,7 +54728,7 @@
        "acesPerSG": 0.37,
        "dfPerSG": 0.13,
        "rating": 264,
-       "pct": 38.4
+       "pct": 38
       },
       "return": {
        "ret1stWonPct": 28.4,
@@ -55046,7 +55046,7 @@
        "returnGamesWonPct": 18.1,
        "bpConvPct": 31.3,
        "rating": 128.7,
-       "pct": 32.7
+       "pct": 32.9
       },
       "underPressure": {
        "bpSavedPct": 50.8,
@@ -55130,7 +55130,7 @@
        "servicePtsWonPct": 61.9,
        "returnPtsWonPct": 37.2,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 87,
@@ -55634,7 +55634,7 @@
        "servicePtsWonPct": 61.7,
        "returnPtsWonPct": 38,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 87,
@@ -57136,7 +57136,7 @@
        "acesPerSG": 0.27,
        "dfPerSG": 0.17,
        "rating": 263.1,
-       "pct": 30.3
+       "pct": 29.8
       },
       "return": {
        "ret1stWonPct": 24.4,
@@ -57170,7 +57170,7 @@
        "servicePtsWonPct": 62.1,
        "returnPtsWonPct": 36.3,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 26,
@@ -57596,7 +57596,7 @@
        "servicePtsWonPct": 62.7,
        "returnPtsWonPct": 36.6,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 85,
@@ -59024,7 +59024,7 @@
        "returnGamesWonPct": 20.1,
        "bpConvPct": 38,
        "rating": 137.4,
-       "pct": 58.3
+       "pct": 58.7
       },
       "underPressure": {
        "bpSavedPct": 55.4,
@@ -59108,7 +59108,7 @@
        "servicePtsWonPct": 61.8,
        "returnPtsWonPct": 37.7,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 81,
@@ -59244,7 +59244,7 @@
        "servicePtsWonPct": 65.5,
        "returnPtsWonPct": 36.4,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 51,
@@ -59562,7 +59562,7 @@
        "returnGamesWonPct": 20.7,
        "bpConvPct": 38.5,
        "rating": 135.8,
-       "pct": 50.5
+       "pct": 50.8
       },
       "underPressure": {
        "bpSavedPct": 62.7,
@@ -60144,7 +60144,7 @@
        "returnGamesWonPct": 18.8,
        "bpConvPct": 33.6,
        "rating": 129.8,
-       "pct": 41.3
+       "pct": 41.8
       },
       "underPressure": {
        "bpSavedPct": 63.4,
@@ -60228,7 +60228,7 @@
        "servicePtsWonPct": 66,
        "returnPtsWonPct": 35.9,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 65,
@@ -60593,7 +60593,7 @@
        "servicePtsWonPct": 64.9,
        "returnPtsWonPct": 34.9,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 80,
@@ -60671,7 +60671,7 @@
        "servicePtsWonPct": 64.5,
        "returnPtsWonPct": 33.7,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 10,
@@ -61098,7 +61098,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 35.5,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 80,
@@ -61517,7 +61517,7 @@
        "returnGamesWonPct": 15.1,
        "bpConvPct": 41.1,
        "rating": 129.4,
-       "pct": 34.1
+       "pct": 34.5
       },
       "underPressure": {
        "bpSavedPct": 59.3,
@@ -61601,7 +61601,7 @@
        "servicePtsWonPct": 64.2,
        "returnPtsWonPct": 35.1,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 80,
@@ -61737,7 +61737,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 38.2,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 50,
@@ -62148,7 +62148,7 @@
        "acesPerSG": 0.59,
        "dfPerSG": 0.33,
        "rating": 255.7,
-       "pct": 13.9
+       "pct": 13.4
       },
       "return": {
        "ret1stWonPct": 26,
@@ -62628,7 +62628,7 @@
        "acesPerSG": 0.63,
        "dfPerSG": 0.36,
        "rating": 254.2,
-       "pct": 12.3
+       "pct": 11.7
       },
       "return": {
        "ret1stWonPct": 25,
@@ -62996,7 +62996,7 @@
        "acesPerSG": 0.67,
        "dfPerSG": 0.25,
        "rating": 260.4,
-       "pct": 29.6
+       "pct": 29.2
       },
       "return": {
        "ret1stWonPct": 24,
@@ -63030,7 +63030,7 @@
        "servicePtsWonPct": 62.6,
        "returnPtsWonPct": 33.3,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.3
       },
       "sample": {
        "matches": 22,
@@ -63062,7 +63062,7 @@
        "returnGamesWonPct": 17.5,
        "bpConvPct": 38.6,
        "rating": 130.3,
-       "pct": 28.8
+       "pct": 29.1
       },
       "underPressure": {
        "bpSavedPct": 61.4,
@@ -63140,7 +63140,7 @@
        "returnGamesWonPct": 10.6,
        "bpConvPct": 32.4,
        "rating": 109.4,
-       "pct": 4.1
+       "pct": 3.6
       },
       "underPressure": {
        "bpSavedPct": 59.6,
@@ -63991,7 +63991,7 @@
        "servicePtsWonPct": 63.1,
        "returnPtsWonPct": 33.5,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 18,
@@ -64460,7 +64460,7 @@
        "acesPerSG": 0.37,
        "dfPerSG": 0.18,
        "rating": 258.8,
-       "pct": 26.8
+       "pct": 26.4
       },
       "return": {
        "ret1stWonPct": 31.4,
@@ -64494,7 +64494,7 @@
        "servicePtsWonPct": 62.2,
        "returnPtsWonPct": 38.3,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 55,
@@ -64604,7 +64604,7 @@
        "returnGamesWonPct": 19.4,
        "bpConvPct": 38.1,
        "rating": 132.2,
-       "pct": 48.4
+       "pct": 48.9
       },
       "underPressure": {
        "bpSavedPct": 60.2,
@@ -64973,7 +64973,7 @@
        "returnGamesWonPct": 21,
        "bpConvPct": 39.1,
        "rating": 137,
-       "pct": 56.9
+       "pct": 57.3
       },
       "underPressure": {
        "bpSavedPct": 61.8,
@@ -65109,7 +65109,7 @@
        "returnGamesWonPct": 18.1,
        "bpConvPct": 33.6,
        "rating": 129.6,
-       "pct": 40.2
+       "pct": 40.4
       },
       "underPressure": {
        "bpSavedPct": 60.8,
@@ -65537,7 +65537,7 @@
        "servicePtsWonPct": 63.5,
        "returnPtsWonPct": 36.2,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 71,
@@ -66085,7 +66085,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.13,
        "rating": 256.5,
-       "pct": 14.2
+       "pct": 13.9
       },
       "return": {
        "ret1stWonPct": 27.3,
@@ -66177,7 +66177,7 @@
        "servicePtsWonPct": 62.2,
        "returnPtsWonPct": 32.7,
        "rating": 0.86,
-       "pct": 7.3
+       "pct": 6.9
       },
       "sample": {
        "matches": 43,
@@ -66521,7 +66521,7 @@
        "servicePtsWonPct": 61.5,
        "returnPtsWonPct": 33.7,
        "rating": 0.87,
-       "pct": 6.5
+       "pct": 6.3
       },
       "sample": {
        "matches": 70,
@@ -66967,7 +66967,7 @@
        "servicePtsWonPct": 61,
        "returnPtsWonPct": 35.2,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 23,
@@ -67025,7 +67025,7 @@
        "servicePtsWonPct": 60.1,
        "returnPtsWonPct": 35,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 70,
@@ -67077,7 +67077,7 @@
        "returnGamesWonPct": 18.1,
        "bpConvPct": 38.9,
        "rating": 132.9,
-       "pct": 50.8
+       "pct": 51.1
       },
       "underPressure": {
        "bpSavedPct": 64.4,
@@ -67127,7 +67127,7 @@
        "acesPerSG": 0.7,
        "dfPerSG": 0.17,
        "rating": 270.5,
-       "pct": 59.3
+       "pct": 58.9
       },
       "return": {
        "ret1stWonPct": 28.5,
@@ -67490,7 +67490,7 @@
        "returnGamesWonPct": 18,
        "bpConvPct": 38.8,
        "rating": 130.2,
-       "pct": 28.2
+       "pct": 28.5
       },
       "underPressure": {
        "bpSavedPct": 65.2,
@@ -67516,7 +67516,7 @@
        "servicePtsWonPct": 64.6,
        "returnPtsWonPct": 34.5,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 69,
@@ -67647,7 +67647,7 @@
        "servicePtsWonPct": 66.9,
        "returnPtsWonPct": 34.3,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 29,
@@ -67991,7 +67991,7 @@
        "servicePtsWonPct": 64.4,
        "returnPtsWonPct": 35,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 69,
@@ -68069,7 +68069,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 32.4,
        "rating": 0.86,
-       "pct": 6.8
+       "pct": 6.3
       },
       "sample": {
        "matches": 8,
@@ -69444,7 +69444,7 @@
        "servicePtsWonPct": 66,
        "returnPtsWonPct": 34.4,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 24,
@@ -69468,7 +69468,7 @@
        "acesPerSG": 0.7,
        "dfPerSG": 0.5,
        "rating": 266.7,
-       "pct": 54.9
+       "pct": 54.7
       },
       "return": {
        "ret1stWonPct": 26.9,
@@ -69476,7 +69476,7 @@
        "returnGamesWonPct": 17.6,
        "bpConvPct": 38.7,
        "rating": 129.8,
-       "pct": 26.9
+       "pct": 27
       },
       "underPressure": {
        "bpSavedPct": 61.8,
@@ -69554,7 +69554,7 @@
        "returnGamesWonPct": 15.7,
        "bpConvPct": 39.8,
        "rating": 131.5,
-       "pct": 44.5
+       "pct": 45.6
       },
       "underPressure": {
        "bpSavedPct": 58.3,
@@ -70084,7 +70084,7 @@
        "servicePtsWonPct": 64.9,
        "returnPtsWonPct": 33.3,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 13,
@@ -70631,7 +70631,7 @@
        "servicePtsWonPct": 66.4,
        "returnPtsWonPct": 35.2,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 32,
@@ -71094,7 +71094,7 @@
        "acesPerSG": 0.76,
        "dfPerSG": 0.3,
        "rating": 270.6,
-       "pct": 60
+       "pct": 59.6
       },
       "return": {
        "ret1stWonPct": 25.3,
@@ -73524,7 +73524,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 38.2,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 8,
@@ -73857,7 +73857,7 @@
        "acesPerSG": 0.27,
        "dfPerSG": 0.28,
        "rating": 251.5,
-       "pct": 10.9
+       "pct": 10.5
       },
       "return": {
        "ret1stWonPct": 33.2,
@@ -73891,7 +73891,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 40,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 30,
@@ -73915,7 +73915,7 @@
        "acesPerSG": 0.24,
        "dfPerSG": 0.27,
        "rating": 250.9,
-       "pct": 11
+       "pct": 10.7
       },
       "return": {
        "ret1stWonPct": 34.3,
@@ -74395,7 +74395,7 @@
        "servicePtsWonPct": 65.9,
        "returnPtsWonPct": 34.6,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 38,
@@ -74453,7 +74453,7 @@
        "servicePtsWonPct": 64.2,
        "returnPtsWonPct": 35,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 62,
@@ -74554,7 +74554,7 @@
        "acesPerSG": 0.65,
        "dfPerSG": 0.16,
        "rating": 283.8,
-       "pct": 91.3
+       "pct": 91.7
       },
       "return": {
        "ret1stWonPct": 21.9,
@@ -74932,7 +74932,7 @@
        "servicePtsWonPct": 66.6,
        "returnPtsWonPct": 32.6,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 61,
@@ -75034,7 +75034,7 @@
        "acesPerSG": 0.33,
        "dfPerSG": 0.31,
        "rating": 255.6,
-       "pct": 13.2
+       "pct": 12.8
       },
       "return": {
        "ret1stWonPct": 24.4,
@@ -75351,7 +75351,7 @@
        "returnGamesWonPct": 17.6,
        "bpConvPct": 36.2,
        "rating": 130.3,
-       "pct": 36.3
+       "pct": 36.7
       },
       "underPressure": {
        "bpSavedPct": 54.5,
@@ -75906,7 +75906,7 @@
        "acesPerSG": 0.51,
        "dfPerSG": 0.27,
        "rating": 265.5,
-       "pct": 51.8
+       "pct": 51.5
       },
       "return": {
        "ret1stWonPct": 29.5,
@@ -75940,7 +75940,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 37.4,
        "rating": 1.04,
-       "pct": 80.7
+       "pct": 80.9
       },
       "sample": {
        "matches": 60,
@@ -76312,7 +76312,7 @@
        "returnGamesWonPct": 15.8,
        "bpConvPct": 38.7,
        "rating": 121.8,
-       "pct": 15.5
+       "pct": 15.1
       },
       "underPressure": {
        "bpSavedPct": 56.3,
@@ -76338,7 +76338,7 @@
        "servicePtsWonPct": 69.8,
        "returnPtsWonPct": 32.2,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 6,
@@ -76362,7 +76362,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.19,
        "rating": 264.6,
-       "pct": 50
+       "pct": 49.7
       },
       "return": {
        "ret1stWonPct": 27.2,
@@ -76943,7 +76943,7 @@
        "acesPerSG": 1.09,
        "dfPerSG": 0.3,
        "rating": 290.3,
-       "pct": 92.1
+       "pct": 92.6
       },
       "return": {
        "ret1stWonPct": 25.2,
@@ -77311,7 +77311,7 @@
        "acesPerSG": 1.03,
        "dfPerSG": 0.32,
        "rating": 287.8,
-       "pct": 92.7
+       "pct": 93.1
       },
       "return": {
        "ret1stWonPct": 24.7,
@@ -77345,7 +77345,7 @@
        "servicePtsWonPct": 67.7,
        "returnPtsWonPct": 32.3,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 46,
@@ -77447,7 +77447,7 @@
        "acesPerSG": 0.61,
        "dfPerSG": 0.2,
        "rating": 262.9,
-       "pct": 29.8
+       "pct": 29.2
       },
       "return": {
        "ret1stWonPct": 26.6,
@@ -77505,7 +77505,7 @@
        "acesPerSG": 0.51,
        "dfPerSG": 0.22,
        "rating": 256.3,
-       "pct": 15.9
+       "pct": 15.4
       },
       "return": {
        "ret1stWonPct": 26.7,
@@ -77951,7 +77951,7 @@
        "acesPerSG": 0.54,
        "dfPerSG": 0.33,
        "rating": 255.9,
-       "pct": 14.2
+       "pct": 13.7
       },
       "return": {
        "ret1stWonPct": 31.4,
@@ -78318,7 +78318,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.25,
        "rating": 251,
-       "pct": 10.3
+       "pct": 9.9
       },
       "return": {
        "ret1stWonPct": 31.3,
@@ -78488,7 +78488,7 @@
        "servicePtsWonPct": 64.3,
        "returnPtsWonPct": 38.4,
        "rating": 1.08,
-       "pct": 82
+       "pct": 82.5
       },
       "sample": {
        "matches": 12,
@@ -78856,7 +78856,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 37.7,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 27,
@@ -78966,7 +78966,7 @@
        "returnGamesWonPct": 18.8,
        "bpConvPct": 39.4,
        "rating": 131.7,
-       "pct": 45.6
+       "pct": 46.7
       },
       "underPressure": {
        "bpSavedPct": 54.5,
@@ -79016,7 +79016,7 @@
        "acesPerSG": 0.52,
        "dfPerSG": 0.25,
        "rating": 264.1,
-       "pct": 39.2
+       "pct": 38.8
       },
       "return": {
        "ret1stWonPct": 29.3,
@@ -79461,7 +79461,7 @@
        "acesPerSG": 0.43,
        "dfPerSG": 0.27,
        "rating": 262.7,
-       "pct": 29
+       "pct": 28.7
       },
       "return": {
        "ret1stWonPct": 31.1,
@@ -80542,7 +80542,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 38,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 23,
@@ -80886,7 +80886,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 36.8,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 53,
@@ -80988,7 +80988,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.18,
        "rating": 271.2,
-       "pct": 61.2
+       "pct": 60.8
       },
       "return": {
        "ret1stWonPct": 29.8,
@@ -81022,7 +81022,7 @@
        "servicePtsWonPct": 64.2,
        "returnPtsWonPct": 37.4,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 39,
@@ -81987,7 +81987,7 @@
        "returnGamesWonPct": 19,
        "bpConvPct": 37.8,
        "rating": 131.6,
-       "pct": 40.9
+       "pct": 41.3
       },
       "underPressure": {
        "bpSavedPct": 55,
@@ -82287,7 +82287,7 @@
        "acesPerSG": 0.4,
        "dfPerSG": 0.21,
        "rating": 259.4,
-       "pct": 27.8
+       "pct": 27.4
       },
       "return": {
        "ret1stWonPct": 29,
@@ -82489,7 +82489,7 @@
        "returnGamesWonPct": 12,
        "bpConvPct": 26.4,
        "rating": 109.6,
-       "pct": 4.3
+       "pct": 3.9
       },
       "underPressure": {
        "bpSavedPct": 52.5,
@@ -83258,7 +83258,7 @@
        "servicePtsWonPct": 64.3,
        "returnPtsWonPct": 38.1,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 15,
@@ -83316,7 +83316,7 @@
        "servicePtsWonPct": 63.9,
        "returnPtsWonPct": 35.6,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 50,
@@ -83417,7 +83417,7 @@
        "acesPerSG": 0.33,
        "dfPerSG": 0.22,
        "rating": 263.9,
-       "pct": 38
+       "pct": 37.6
       },
       "return": {
        "ret1stWonPct": 24.3,
@@ -83862,7 +83862,7 @@
        "acesPerSG": 0.45,
        "dfPerSG": 0.29,
        "rating": 254.2,
-       "pct": 12.3
+       "pct": 11.7
       },
       "return": {
        "ret1stWonPct": 24.1,
@@ -84272,7 +84272,7 @@
        "returnGamesWonPct": 18.5,
        "bpConvPct": 37.2,
        "rating": 130.7,
-       "pct": 30.1
+       "pct": 30.4
       },
       "underPressure": {
        "bpSavedPct": 55.9,
@@ -84768,7 +84768,7 @@
        "acesPerSG": 0.31,
        "dfPerSG": 0.14,
        "rating": 265,
-       "pct": 51
+       "pct": 50.6
       },
       "return": {
        "ret1stWonPct": 30.7,
@@ -84912,7 +84912,7 @@
        "returnGamesWonPct": 16.3,
        "bpConvPct": 43.9,
        "rating": 131.9,
-       "pct": 42.5
+       "pct": 43.1
       },
       "underPressure": {
        "bpSavedPct": 55.6,
@@ -85247,7 +85247,7 @@
        "servicePtsWonPct": 62.8,
        "returnPtsWonPct": 33.3,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 23,
@@ -85808,7 +85808,7 @@
        "servicePtsWonPct": 62.3,
        "returnPtsWonPct": 37,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 48,
@@ -86332,6 +86332,509 @@
    }
   },
   {
+   "playerKey": "37897",
+   "name": "R. Sakamoto",
+   "inRoster": true,
+   "matchesAll": {
+    "last52": 32,
+    "sinceBase": 48
+   },
+   "latestMatch": "2026-12-09",
+   "last52From": "2025-12-10",
+   "surfaces": {
+    "Hard": {
+     "last52": {
+      "serve": {
+       "firstInPct": 64.1,
+       "firstWonPct": 74.8,
+       "secondWonPct": 55.6,
+       "holdPct": 86.1,
+       "acesPerMatch": 10.1,
+       "dfPerMatch": 1.9,
+       "acesPerSG": 0.81,
+       "dfPerSG": 0.15,
+       "rating": 288.8,
+       "pct": 89.6
+      },
+      "return": {
+       "ret1stWonPct": 26.4,
+       "ret2ndWonPct": 47.6,
+       "returnGamesWonPct": 16.9,
+       "bpConvPct": 38.7,
+       "rating": 129.6,
+       "pct": 40.4
+      },
+      "underPressure": {
+       "bpSavedPct": 54.5,
+       "bpConvPct": 34.7,
+       "tbWinPct": 28.6,
+       "decWinPct": 28.6,
+       "rating": 146.4,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": false,
+       "srScope": "last52",
+       "pct": 11.2
+      },
+      "underPressureAtp": {
+       "bpConvPct": 38.7,
+       "bpSavedPct": 62.4,
+       "tbWinPct": 45.5,
+       "decWinPct": 62.5,
+       "rating": 209,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 67.8,
+       "returnPtsWonPct": 34.6,
+       "rating": 1.07,
+       "pct": 80.6
+      },
+      "sample": {
+       "matches": 23,
+       "mdMatches": 11,
+       "qualUnknown": 1,
+       "svpt": 1780,
+       "bpFaced": 93,
+       "bpChances": 124,
+       "tbPlayed": 11,
+       "decPlayed": 8
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 64.9,
+       "firstWonPct": 74.2,
+       "secondWonPct": 53.8,
+       "holdPct": 82.8,
+       "acesPerMatch": 9.3,
+       "dfPerMatch": 2.1,
+       "acesPerSG": 0.78,
+       "dfPerSG": 0.18,
+       "rating": 283,
+       "pct": 90.4
+      },
+      "return": {
+       "ret1stWonPct": 27.3,
+       "ret2ndWonPct": 48.9,
+       "returnGamesWonPct": 17.3,
+       "bpConvPct": 37.9,
+       "rating": 131.4,
+       "pct": 40.9
+      },
+      "underPressure": {
+       "bpSavedPct": 56.8,
+       "bpConvPct": 36.5,
+       "tbWinPct": 43.3,
+       "decWinPct": 54.1,
+       "rating": 190.7,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 43.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 37.9,
+       "bpSavedPct": 57.6,
+       "tbWinPct": 38.9,
+       "decWinPct": 58.3,
+       "rating": 192.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 66.4,
+       "returnPtsWonPct": 35.1,
+       "rating": 1.04,
+       "pct": 75.8
+      },
+      "sample": {
+       "matches": 38,
+       "mdMatches": 13,
+       "qualUnknown": 1,
+       "svpt": 2763,
+       "bpFaced": 165,
+       "bpChances": 198,
+       "tbPlayed": 18,
+       "decPlayed": 12
+      }
+     },
+     "elo": {
+      "rating": 1664,
+      "rank": 103,
+      "pct": 63.8
+     }
+    },
+    "Clay": {
+     "last52": {
+      "serve": {
+       "firstInPct": 62.1,
+       "firstWonPct": 72,
+       "secondWonPct": 53.7,
+       "holdPct": 82.8,
+       "acesPerMatch": 4.4,
+       "dfPerMatch": 1.8,
+       "acesPerSG": 0.38,
+       "dfPerSG": 0.16,
+       "rating": 273.2,
+       "pct": 68.4
+      },
+      "return": {
+       "ret1stWonPct": 31.2,
+       "ret2ndWonPct": 41.2,
+       "returnGamesWonPct": 19.3,
+       "bpConvPct": 28.6,
+       "rating": 120.2,
+       "pct": 8.7
+      },
+      "underPressure": {
+       "bpSavedPct": 48.2,
+       "bpConvPct": 37.3,
+       "tbWinPct": 38.6,
+       "decWinPct": 90,
+       "rating": 214.1,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "last52",
+       "pct": 61.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 28.6,
+       "bpSavedPct": 50,
+       "tbWinPct": 40,
+       "decWinPct": 0,
+       "rating": 118.6,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 65.2,
+       "returnPtsWonPct": 34.6,
+       "rating": 0.99,
+       "pct": 36.9
+      },
+      "sample": {
+       "matches": 5,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 391,
+       "bpFaced": 14,
+       "bpChances": 21,
+       "tbPlayed": 5,
+       "decPlayed": 1
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 62.1,
+       "firstWonPct": 72,
+       "secondWonPct": 53.7,
+       "holdPct": 82.8,
+       "acesPerMatch": 4.4,
+       "dfPerMatch": 1.8,
+       "acesPerSG": 0.38,
+       "dfPerSG": 0.16,
+       "rating": 273.2,
+       "pct": 84.6
+      },
+      "return": {
+       "ret1stWonPct": 31.2,
+       "ret2ndWonPct": 41.2,
+       "returnGamesWonPct": 19.3,
+       "bpConvPct": 28.6,
+       "rating": 120.2,
+       "pct": 4.4
+      },
+      "underPressure": {
+       "bpSavedPct": 51.6,
+       "bpConvPct": 30,
+       "tbWinPct": 54,
+       "decWinPct": 75,
+       "rating": 210.6,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 73.7
+      },
+      "underPressureAtp": {
+       "bpConvPct": 28.6,
+       "bpSavedPct": 50,
+       "tbWinPct": 40,
+       "decWinPct": 0,
+       "rating": 118.6,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 65.2,
+       "returnPtsWonPct": 34.6,
+       "rating": 0.99,
+       "pct": 41.7
+      },
+      "sample": {
+       "matches": 5,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 391,
+       "bpFaced": 14,
+       "bpChances": 21,
+       "tbPlayed": 5,
+       "decPlayed": 1
+      }
+     },
+     "elo": {
+      "rating": 1561,
+      "rank": 162,
+      "pct": 45.5
+     }
+    },
+    "Grass": {
+     "last52": {
+      "serve": {
+       "firstInPct": 62.7,
+       "firstWonPct": 75.9,
+       "secondWonPct": 57.4,
+       "holdPct": 91.1,
+       "acesPerMatch": 15.3,
+       "dfPerMatch": 4,
+       "acesPerSG": 1.02,
+       "dfPerSG": 0.27,
+       "rating": 298.5,
+       "pct": 69.2
+      },
+      "return": {
+       "ret1stWonPct": 19.2,
+       "ret2ndWonPct": 50.8,
+       "returnGamesWonPct": 10.9,
+       "bpConvPct": 35.7,
+       "rating": 116.6,
+       "pct": 7.7
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 35.7,
+       "bpSavedPct": 60,
+       "tbWinPct": 50,
+       "decWinPct": 100,
+       "rating": 245.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 69,
+       "returnPtsWonPct": 32.2,
+       "rating": 1.04,
+       "pct": 19.2
+      },
+      "sample": {
+       "matches": 3,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 271,
+       "bpFaced": 10,
+       "bpChances": 14,
+       "tbPlayed": 2,
+       "decPlayed": 1
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 62.7,
+       "firstWonPct": 75.9,
+       "secondWonPct": 57.4,
+       "holdPct": 91.1,
+       "acesPerMatch": 15.3,
+       "dfPerMatch": 4,
+       "acesPerSG": 1.02,
+       "dfPerSG": 0.27,
+       "rating": 298.5,
+       "pct": 90.2
+      },
+      "return": {
+       "ret1stWonPct": 19.2,
+       "ret2ndWonPct": 50.8,
+       "returnGamesWonPct": 10.9,
+       "bpConvPct": 35.7,
+       "rating": 116.6,
+       "pct": 15.2
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 35.7,
+       "bpSavedPct": 60,
+       "tbWinPct": 50,
+       "decWinPct": 100,
+       "rating": 245.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 69,
+       "returnPtsWonPct": 32.2,
+       "rating": 1.04,
+       "pct": 58.5
+      },
+      "sample": {
+       "matches": 3,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 271,
+       "bpFaced": 10,
+       "bpChances": 14,
+       "tbPlayed": 2,
+       "decPlayed": 1
+      }
+     },
+     "elo": {
+      "rating": 1551,
+      "rank": 138,
+      "pct": 51.8
+     }
+    },
+    "All": {
+     "last52": {
+      "serve": {
+       "firstInPct": 63.5,
+       "firstWonPct": 74.7,
+       "secondWonPct": 55.4,
+       "holdPct": 86.3,
+       "acesPerMatch": 9.6,
+       "dfPerMatch": 2.1,
+       "acesPerSG": 0.77,
+       "dfPerSG": 0.17,
+       "rating": 287.3,
+       "pct": 91.9
+      },
+      "return": {
+       "ret1stWonPct": 26.7,
+       "ret2ndWonPct": 47.3,
+       "returnGamesWonPct": 16.8,
+       "bpConvPct": 37.8,
+       "rating": 128.7,
+       "pct": 32.9
+      },
+      "underPressure": {
+       "bpSavedPct": 56.7,
+       "bpConvPct": 37,
+       "tbWinPct": 28.6,
+       "decWinPct": 28.6,
+       "rating": 150.8,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": false,
+       "srScope": "last52",
+       "pct": 9.6
+      },
+      "underPressureAtp": {
+       "bpConvPct": 37.8,
+       "bpSavedPct": 61.5,
+       "tbWinPct": 44.4,
+       "decWinPct": 60,
+       "rating": 203.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 67.5,
+       "returnPtsWonPct": 34.4,
+       "rating": 1.06,
+       "pct": 80.8
+      },
+      "sample": {
+       "matches": 32,
+       "mdMatches": 11,
+       "qualUnknown": 2,
+       "svpt": 2508,
+       "bpFaced": 122,
+       "bpChances": 164,
+       "tbPlayed": 18,
+       "decPlayed": 10
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 64.4,
+       "firstWonPct": 74.3,
+       "secondWonPct": 54,
+       "holdPct": 83.7,
+       "acesPerMatch": 9.2,
+       "dfPerMatch": 2.2,
+       "acesPerSG": 0.76,
+       "dfPerSG": 0.18,
+       "rating": 283.4,
+       "pct": 94.3
+      },
+      "return": {
+       "ret1stWonPct": 27.3,
+       "ret2ndWonPct": 48.4,
+       "returnGamesWonPct": 16.9,
+       "bpConvPct": 37.2,
+       "rating": 129.8,
+       "pct": 27
+      },
+      "underPressure": {
+       "bpSavedPct": 55.9,
+       "bpConvPct": 35.1,
+       "tbWinPct": 45.4,
+       "decWinPct": 56.8,
+       "rating": 193.1,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 48.8
+      },
+      "underPressureAtp": {
+       "bpConvPct": 37.2,
+       "bpSavedPct": 57.4,
+       "tbWinPct": 42.3,
+       "decWinPct": 53.3,
+       "rating": 190.3,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 66.5,
+       "returnPtsWonPct": 34.8,
+       "rating": 1.04,
+       "pct": 80.9
+      },
+      "sample": {
+       "matches": 48,
+       "mdMatches": 13,
+       "qualUnknown": 3,
+       "svpt": 3551,
+       "bpFaced": 195,
+       "bpChances": 239,
+       "tbPlayed": 26,
+       "decPlayed": 15
+      }
+     },
+     "elo": {
+      "rating": 1694,
+      "rank": 115,
+      "pct": 59.9
+     }
+    }
+   }
+  },
+  {
    "playerKey": "9217",
    "name": "D. Vallejo",
    "inRoster": true,
@@ -86708,7 +87211,7 @@
        "acesPerSG": 0.3,
        "dfPerSG": 0.21,
        "rating": 260.6,
-       "pct": 30.6
+       "pct": 30.2
       },
       "return": {
        "ret1stWonPct": 30,
@@ -86800,7 +87303,7 @@
        "servicePtsWonPct": 61.9,
        "returnPtsWonPct": 37.4,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 48,
@@ -86874,7 +87377,7 @@
        "servicePtsWonPct": 64.6,
        "returnPtsWonPct": 30.9,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 1,
@@ -86932,7 +87435,7 @@
        "servicePtsWonPct": 57.5,
        "returnPtsWonPct": 35.4,
        "rating": 0.83,
-       "pct": 3.7
+       "pct": 3.5
       },
       "sample": {
        "matches": 17,
@@ -87276,7 +87779,7 @@
        "servicePtsWonPct": 58,
        "returnPtsWonPct": 37.3,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 47,
@@ -87293,509 +87796,6 @@
       "rating": 1519,
       "rank": 249,
       "pct": 23.9
-     }
-    }
-   }
-  },
-  {
-   "playerKey": "37897",
-   "name": "R. Sakamoto",
-   "inRoster": true,
-   "matchesAll": {
-    "last52": 31,
-    "sinceBase": 47
-   },
-   "latestMatch": "2026-10-20",
-   "last52From": "2025-10-21",
-   "surfaces": {
-    "Hard": {
-     "last52": {
-      "serve": {
-       "firstInPct": 64.2,
-       "firstWonPct": 75.1,
-       "secondWonPct": 56.1,
-       "holdPct": 87.1,
-       "acesPerMatch": 10.5,
-       "dfPerMatch": 1.9,
-       "acesPerSG": 0.82,
-       "dfPerSG": 0.15,
-       "rating": 291.1,
-       "pct": 94.3
-      },
-      "return": {
-       "ret1stWonPct": 26.7,
-       "ret2ndWonPct": 47.7,
-       "returnGamesWonPct": 17.4,
-       "bpConvPct": 40.3,
-       "rating": 132.1,
-       "pct": 47.3
-      },
-      "underPressure": {
-       "bpSavedPct": 54.5,
-       "bpConvPct": 34.7,
-       "tbWinPct": 28.6,
-       "decWinPct": 28.6,
-       "rating": 146.4,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": false,
-       "srScope": "last52",
-       "pct": 11.2
-      },
-      "underPressureAtp": {
-       "bpConvPct": 40.3,
-       "bpSavedPct": 64,
-       "tbWinPct": 45.5,
-       "decWinPct": 62.5,
-       "rating": 212.2,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 68.2,
-       "returnPtsWonPct": 34.8,
-       "rating": 1.09,
-       "pct": 83.9
-      },
-      "sample": {
-       "matches": 22,
-       "mdMatches": 11,
-       "qualUnknown": 0,
-       "svpt": 1741,
-       "bpFaced": 86,
-       "bpChances": 119,
-       "tbPlayed": 11,
-       "decPlayed": 8
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 65,
-       "firstWonPct": 74.4,
-       "secondWonPct": 54.1,
-       "holdPct": 83.4,
-       "acesPerMatch": 9.5,
-       "dfPerMatch": 2.1,
-       "acesPerSG": 0.79,
-       "dfPerSG": 0.17,
-       "rating": 284.3,
-       "pct": 92.1
-      },
-      "return": {
-       "ret1stWonPct": 27.5,
-       "ret2ndWonPct": 49,
-       "returnGamesWonPct": 17.6,
-       "bpConvPct": 38.9,
-       "rating": 133,
-       "pct": 47.2
-      },
-      "underPressure": {
-       "bpSavedPct": 56.8,
-       "bpConvPct": 36.5,
-       "tbWinPct": 43.3,
-       "decWinPct": 54.1,
-       "rating": 190.7,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 43.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 38.9,
-       "bpSavedPct": 58.2,
-       "tbWinPct": 38.9,
-       "decWinPct": 58.3,
-       "rating": 194.3,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 66.6,
-       "returnPtsWonPct": 35.3,
-       "rating": 1.06,
-       "pct": 82.5
-      },
-      "sample": {
-       "matches": 37,
-       "mdMatches": 13,
-       "qualUnknown": 0,
-       "svpt": 2724,
-       "bpFaced": 158,
-       "bpChances": 193,
-       "tbPlayed": 18,
-       "decPlayed": 12
-      }
-     },
-     "elo": {
-      "rating": 1664,
-      "rank": 103,
-      "pct": 63.8
-     }
-    },
-    "Clay": {
-     "last52": {
-      "serve": {
-       "firstInPct": 62.1,
-       "firstWonPct": 72,
-       "secondWonPct": 53.7,
-       "holdPct": 82.8,
-       "acesPerMatch": 4.4,
-       "dfPerMatch": 1.8,
-       "acesPerSG": 0.38,
-       "dfPerSG": 0.16,
-       "rating": 273.2,
-       "pct": 68.4
-      },
-      "return": {
-       "ret1stWonPct": 31.2,
-       "ret2ndWonPct": 41.2,
-       "returnGamesWonPct": 19.3,
-       "bpConvPct": 28.6,
-       "rating": 120.2,
-       "pct": 8.7
-      },
-      "underPressure": {
-       "bpSavedPct": 48.2,
-       "bpConvPct": 37.3,
-       "tbWinPct": 38.6,
-       "decWinPct": 90,
-       "rating": 214.1,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "last52",
-       "pct": 61.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 28.6,
-       "bpSavedPct": 50,
-       "tbWinPct": 40,
-       "decWinPct": 0,
-       "rating": 118.6,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 65.2,
-       "returnPtsWonPct": 34.6,
-       "rating": 0.99,
-       "pct": 36.9
-      },
-      "sample": {
-       "matches": 5,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 391,
-       "bpFaced": 14,
-       "bpChances": 21,
-       "tbPlayed": 5,
-       "decPlayed": 1
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 62.1,
-       "firstWonPct": 72,
-       "secondWonPct": 53.7,
-       "holdPct": 82.8,
-       "acesPerMatch": 4.4,
-       "dfPerMatch": 1.8,
-       "acesPerSG": 0.38,
-       "dfPerSG": 0.16,
-       "rating": 273.2,
-       "pct": 84.6
-      },
-      "return": {
-       "ret1stWonPct": 31.2,
-       "ret2ndWonPct": 41.2,
-       "returnGamesWonPct": 19.3,
-       "bpConvPct": 28.6,
-       "rating": 120.2,
-       "pct": 4.4
-      },
-      "underPressure": {
-       "bpSavedPct": 51.6,
-       "bpConvPct": 30,
-       "tbWinPct": 54,
-       "decWinPct": 75,
-       "rating": 210.6,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 73.7
-      },
-      "underPressureAtp": {
-       "bpConvPct": 28.6,
-       "bpSavedPct": 50,
-       "tbWinPct": 40,
-       "decWinPct": 0,
-       "rating": 118.6,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 65.2,
-       "returnPtsWonPct": 34.6,
-       "rating": 0.99,
-       "pct": 41.7
-      },
-      "sample": {
-       "matches": 5,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 391,
-       "bpFaced": 14,
-       "bpChances": 21,
-       "tbPlayed": 5,
-       "decPlayed": 1
-      }
-     },
-     "elo": {
-      "rating": 1561,
-      "rank": 162,
-      "pct": 45.5
-     }
-    },
-    "Grass": {
-     "last52": {
-      "serve": {
-       "firstInPct": 62.7,
-       "firstWonPct": 75.9,
-       "secondWonPct": 57.4,
-       "holdPct": 91.1,
-       "acesPerMatch": 15.3,
-       "dfPerMatch": 4,
-       "acesPerSG": 1.02,
-       "dfPerSG": 0.27,
-       "rating": 298.5,
-       "pct": 69.2
-      },
-      "return": {
-       "ret1stWonPct": 19.2,
-       "ret2ndWonPct": 50.8,
-       "returnGamesWonPct": 10.9,
-       "bpConvPct": 35.7,
-       "rating": 116.6,
-       "pct": 7.7
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 35.7,
-       "bpSavedPct": 60,
-       "tbWinPct": 50,
-       "decWinPct": 100,
-       "rating": 245.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 69,
-       "returnPtsWonPct": 32.2,
-       "rating": 1.04,
-       "pct": 19.2
-      },
-      "sample": {
-       "matches": 3,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 271,
-       "bpFaced": 10,
-       "bpChances": 14,
-       "tbPlayed": 2,
-       "decPlayed": 1
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 62.7,
-       "firstWonPct": 75.9,
-       "secondWonPct": 57.4,
-       "holdPct": 91.1,
-       "acesPerMatch": 15.3,
-       "dfPerMatch": 4,
-       "acesPerSG": 1.02,
-       "dfPerSG": 0.27,
-       "rating": 298.5,
-       "pct": 90.2
-      },
-      "return": {
-       "ret1stWonPct": 19.2,
-       "ret2ndWonPct": 50.8,
-       "returnGamesWonPct": 10.9,
-       "bpConvPct": 35.7,
-       "rating": 116.6,
-       "pct": 15.2
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 35.7,
-       "bpSavedPct": 60,
-       "tbWinPct": 50,
-       "decWinPct": 100,
-       "rating": 245.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 69,
-       "returnPtsWonPct": 32.2,
-       "rating": 1.04,
-       "pct": 58.5
-      },
-      "sample": {
-       "matches": 3,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 271,
-       "bpFaced": 10,
-       "bpChances": 14,
-       "tbPlayed": 2,
-       "decPlayed": 1
-      }
-     },
-     "elo": {
-      "rating": 1551,
-      "rank": 138,
-      "pct": 51.8
-     }
-    },
-    "All": {
-     "last52": {
-      "serve": {
-       "firstInPct": 63.5,
-       "firstWonPct": 74.9,
-       "secondWonPct": 55.7,
-       "holdPct": 87.1,
-       "acesPerMatch": 9.8,
-       "dfPerMatch": 2.1,
-       "acesPerSG": 0.77,
-       "dfPerSG": 0.16,
-       "rating": 288.9,
-       "pct": 94.2
-      },
-      "return": {
-       "ret1stWonPct": 26.9,
-       "ret2ndWonPct": 47.4,
-       "returnGamesWonPct": 17.2,
-       "bpConvPct": 39,
-       "rating": 130.5,
-       "pct": 36.7
-      },
-      "underPressure": {
-       "bpSavedPct": 56.7,
-       "bpConvPct": 37,
-       "tbWinPct": 28.6,
-       "decWinPct": 28.6,
-       "rating": 150.8,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": false,
-       "srScope": "last52",
-       "pct": 9.6
-      },
-      "underPressureAtp": {
-       "bpConvPct": 39,
-       "bpSavedPct": 62.6,
-       "tbWinPct": 44.4,
-       "decWinPct": 60,
-       "rating": 206,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 67.8,
-       "returnPtsWonPct": 34.6,
-       "rating": 1.07,
-       "pct": 83.5
-      },
-      "sample": {
-       "matches": 31,
-       "mdMatches": 11,
-       "qualUnknown": 1,
-       "svpt": 2469,
-       "bpFaced": 115,
-       "bpChances": 159,
-       "tbPlayed": 18,
-       "decPlayed": 10
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 64.5,
-       "firstWonPct": 74.4,
-       "secondWonPct": 54.2,
-       "holdPct": 84.2,
-       "acesPerMatch": 9.3,
-       "dfPerMatch": 2.2,
-       "acesPerSG": 0.77,
-       "dfPerSG": 0.18,
-       "rating": 284.4,
-       "pct": 94.7
-      },
-      "return": {
-       "ret1stWonPct": 27.5,
-       "ret2ndWonPct": 48.4,
-       "returnGamesWonPct": 17.1,
-       "bpConvPct": 38,
-       "rating": 131,
-       "pct": 30.6
-      },
-      "underPressure": {
-       "bpSavedPct": 55.9,
-       "bpConvPct": 35.1,
-       "tbWinPct": 45.4,
-       "decWinPct": 56.8,
-       "rating": 193.1,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 48.8
-      },
-      "underPressureAtp": {
-       "bpConvPct": 38,
-       "bpSavedPct": 58,
-       "tbWinPct": 42.3,
-       "decWinPct": 53.3,
-       "rating": 191.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 66.7,
-       "returnPtsWonPct": 35,
-       "rating": 1.05,
-       "pct": 83.2
-      },
-      "sample": {
-       "matches": 47,
-       "mdMatches": 13,
-       "qualUnknown": 2,
-       "svpt": 3512,
-       "bpFaced": 188,
-       "bpChances": 234,
-       "tbPlayed": 26,
-       "decPlayed": 15
-      }
-     },
-     "elo": {
-      "rating": 1694,
-      "rank": 115,
-      "pct": 59.9
      }
     }
    }
@@ -87913,7 +87913,7 @@
        "servicePtsWonPct": 58.3,
        "returnPtsWonPct": 34.2,
        "rating": 0.82,
-       "pct": 2.8
+       "pct": 2.4
       },
       "sample": {
        "matches": 12,
@@ -88351,7 +88351,7 @@
        "servicePtsWonPct": 66.4,
        "returnPtsWonPct": 35.9,
        "rating": 1.07,
-       "pct": 80.3
+       "pct": 80.6
       },
       "sample": {
        "matches": 14,
@@ -89186,7 +89186,7 @@
        "acesPerSG": 0.32,
        "dfPerSG": 0.33,
        "rating": 261.1,
-       "pct": 31.2
+       "pct": 30.8
       },
       "return": {
        "ret1stWonPct": 31.1,
@@ -89220,7 +89220,7 @@
        "servicePtsWonPct": 62.8,
        "returnPtsWonPct": 37.4,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 20,
@@ -89278,7 +89278,7 @@
        "servicePtsWonPct": 62.7,
        "returnPtsWonPct": 37.1,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 46,
@@ -89356,7 +89356,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 36.3,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 7,
@@ -89388,7 +89388,7 @@
        "returnGamesWonPct": 18.7,
        "bpConvPct": 36.2,
        "rating": 131.7,
-       "pct": 41.5
+       "pct": 41.9
       },
       "underPressure": {
        "bpSavedPct": 55.2,
@@ -89697,7 +89697,7 @@
        "returnGamesWonPct": 22.1,
        "bpConvPct": 36.3,
        "rating": 137.5,
-       "pct": 59.1
+       "pct": 59.5
       },
       "underPressure": {
        "bpSavedPct": 63.5,
@@ -90251,7 +90251,7 @@
        "acesPerSG": 0.42,
        "dfPerSG": 0.21,
        "rating": 264.7,
-       "pct": 50.3
+       "pct": 50
       },
       "return": {
        "ret1stWonPct": 29.4,
@@ -91349,7 +91349,7 @@
        "servicePtsWonPct": 67.2,
        "returnPtsWonPct": 31.4,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 17,
@@ -91670,7 +91670,7 @@
        "acesPerSG": 0.71,
        "dfPerSG": 0.18,
        "rating": 287.4,
-       "pct": 92.1
+       "pct": 92.5
       },
       "return": {
        "ret1stWonPct": 24.8,
@@ -92671,7 +92671,7 @@
        "acesPerSG": 0.3,
        "dfPerSG": 0.19,
        "rating": 260.6,
-       "pct": 30.6
+       "pct": 30.2
       },
       "return": {
        "ret1stWonPct": 29.6,
@@ -92705,7 +92705,7 @@
        "servicePtsWonPct": 62.3,
        "returnPtsWonPct": 37.8,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 28,
@@ -92841,7 +92841,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 38,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 10,
@@ -92865,7 +92865,7 @@
        "acesPerSG": 0.66,
        "dfPerSG": 0.37,
        "rating": 256.3,
-       "pct": 15.9
+       "pct": 15.4
       },
       "return": {
        "ret1stWonPct": 30.9,
@@ -93401,7 +93401,7 @@
        "servicePtsWonPct": 58.2,
        "returnPtsWonPct": 34.4,
        "rating": 0.82,
-       "pct": 2.8
+       "pct": 2.4
       },
       "sample": {
        "matches": 13,
@@ -93855,7 +93855,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.16,
        "rating": 270.1,
-       "pct": 57.9
+       "pct": 57.5
       },
       "return": {
        "ret1stWonPct": 28.7,
@@ -94256,7 +94256,7 @@
        "servicePtsWonPct": 63.1,
        "returnPtsWonPct": 36.1,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 43,
@@ -95173,7 +95173,7 @@
        "servicePtsWonPct": 63.5,
        "returnPtsWonPct": 32.5,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.3
       },
       "sample": {
        "matches": 18,
@@ -95275,7 +95275,7 @@
        "acesPerSG": 0.42,
        "dfPerSG": 0.29,
        "rating": 255.1,
-       "pct": 13.4
+       "pct": 12.8
       },
       "return": {
        "ret1stWonPct": 23.9,
@@ -95642,7 +95642,7 @@
        "servicePtsWonPct": 63,
        "returnPtsWonPct": 33.3,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 21,
@@ -96115,7 +96115,7 @@
        "returnGamesWonPct": 15.8,
        "bpConvPct": 39,
        "rating": 129.4,
-       "pct": 34.1
+       "pct": 34.5
       },
       "underPressure": {
        "bpSavedPct": 61.6,
@@ -96251,7 +96251,7 @@
        "returnGamesWonPct": 16.7,
        "bpConvPct": 35.7,
        "rating": 129.9,
-       "pct": 42.3
+       "pct": 42.9
       },
       "underPressure": {
        "bpSavedPct": 53.8,
@@ -96668,7 +96668,7 @@
        "servicePtsWonPct": 63.1,
        "returnPtsWonPct": 36.3,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 41,
@@ -96716,7 +96716,7 @@
        "returnGamesWonPct": 21.9,
        "bpConvPct": 33.8,
        "rating": 132.5,
-       "pct": 49.7
+       "pct": 50.3
       },
       "underPressure": {
        "bpSavedPct": 44,
@@ -97540,7 +97540,7 @@
        "returnGamesWonPct": 19.4,
        "bpConvPct": 39.5,
        "rating": 137.8,
-       "pct": 60.7
+       "pct": 60.9
       },
       "underPressure": {
        "bpSavedPct": 55,
@@ -97566,7 +97566,7 @@
        "servicePtsWonPct": 63.8,
        "returnPtsWonPct": 36.5,
        "rating": 1.01,
-       "pct": 62.7
+       "pct": 62.9
       },
       "sample": {
        "matches": 18,
@@ -97725,7 +97725,7 @@
        "acesPerSG": 0.56,
        "dfPerSG": 0.39,
        "rating": 255.5,
-       "pct": 12.8
+       "pct": 12.4
       },
       "return": {
        "ret1stWonPct": 25.2,
@@ -98064,7 +98064,7 @@
        "servicePtsWonPct": 60.1,
        "returnPtsWonPct": 36.3,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 13,
@@ -98138,6 +98138,509 @@
       "rating": 1539,
       "rank": 229,
       "pct": 27.5
+     }
+    }
+   }
+  },
+  {
+   "playerKey": "38264",
+   "name": "F. Cina",
+   "inRoster": true,
+   "matchesAll": {
+    "last52": 32,
+    "sinceBase": 40
+   },
+   "latestMatch": "2026-12-09",
+   "last52From": "2025-12-10",
+   "surfaces": {
+    "Hard": {
+     "last52": {
+      "serve": {
+       "firstInPct": 63,
+       "firstWonPct": 69.1,
+       "secondWonPct": 50.7,
+       "holdPct": 77.7,
+       "acesPerMatch": 4.8,
+       "dfPerMatch": 1.8,
+       "acesPerSG": 0.4,
+       "dfPerSG": 0.15,
+       "rating": 263.5,
+       "pct": 30.9
+      },
+      "return": {
+       "ret1stWonPct": 25.9,
+       "ret2ndWonPct": 52.4,
+       "returnGamesWonPct": 19.4,
+       "bpConvPct": 33.6,
+       "rating": 131.4,
+       "pct": 45.1
+      },
+      "underPressure": {
+       "bpSavedPct": 58.6,
+       "bpConvPct": 35.4,
+       "tbWinPct": 36,
+       "decWinPct": 30,
+       "rating": 160,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "last52",
+       "pct": 17.5
+      },
+      "underPressureAtp": {
+       "bpConvPct": 33.6,
+       "bpSavedPct": 61.3,
+       "tbWinPct": 60,
+       "decWinPct": 75,
+       "rating": 229.9,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 62.4,
+       "returnPtsWonPct": 35.8,
+       "rating": 0.95,
+       "pct": 35.5
+      },
+      "sample": {
+       "matches": 16,
+       "mdMatches": 5,
+       "qualUnknown": 1,
+       "svpt": 1228,
+       "bpFaced": 111,
+       "bpChances": 113,
+       "tbPlayed": 5,
+       "decPlayed": 8
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 64.3,
+       "firstWonPct": 69.3,
+       "secondWonPct": 49.8,
+       "holdPct": 78.1,
+       "acesPerMatch": 4.6,
+       "dfPerMatch": 2,
+       "acesPerSG": 0.38,
+       "dfPerSG": 0.16,
+       "rating": 264.2,
+       "pct": 39.6
+      },
+      "return": {
+       "ret1stWonPct": 25,
+       "ret2ndWonPct": 52.2,
+       "returnGamesWonPct": 19.1,
+       "bpConvPct": 35.5,
+       "rating": 131.9,
+       "pct": 43.1
+      },
+      "underPressure": {
+       "bpSavedPct": 56.5,
+       "bpConvPct": 37.5,
+       "tbWinPct": 50.5,
+       "decWinPct": 45,
+       "rating": 189.5,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 41.7
+      },
+      "underPressureAtp": {
+       "bpConvPct": 35.5,
+       "bpSavedPct": 61.5,
+       "tbWinPct": 66.7,
+       "decWinPct": 60,
+       "rating": 223.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 62.4,
+       "returnPtsWonPct": 35.2,
+       "rating": 0.94,
+       "pct": 29.3
+      },
+      "sample": {
+       "matches": 21,
+       "mdMatches": 8,
+       "qualUnknown": 1,
+       "svpt": 1624,
+       "bpFaced": 143,
+       "bpChances": 138,
+       "tbPlayed": 9,
+       "decPlayed": 10
+      }
+     },
+     "elo": {
+      "rating": 1597,
+      "rank": 142,
+      "pct": 50.9
+     }
+    },
+    "Clay": {
+     "last52": {
+      "serve": {
+       "firstInPct": 61,
+       "firstWonPct": 73.1,
+       "secondWonPct": 54,
+       "holdPct": 80.6,
+       "acesPerMatch": 4.4,
+       "dfPerMatch": 3,
+       "acesPerSG": 0.35,
+       "dfPerSG": 0.24,
+       "rating": 270.1,
+       "pct": 64.6
+      },
+      "return": {
+       "ret1stWonPct": 27.1,
+       "ret2ndWonPct": 49.9,
+       "returnGamesWonPct": 22.9,
+       "bpConvPct": 41.5,
+       "rating": 141.3,
+       "pct": 45.1
+      },
+      "underPressure": {
+       "bpSavedPct": 60.8,
+       "bpConvPct": 42,
+       "tbWinPct": 15,
+       "decWinPct": 25.5,
+       "rating": 143.3,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "last52",
+       "pct": 5.7
+      },
+      "underPressureAtp": {
+       "bpConvPct": 41.5,
+       "bpSavedPct": 64.3,
+       "tbWinPct": 0,
+       "decWinPct": 50,
+       "rating": 155.8,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 65.1,
+       "returnPtsWonPct": 36.7,
+       "rating": 1.05,
+       "pct": 62.1
+      },
+      "sample": {
+       "matches": 14,
+       "mdMatches": 7,
+       "qualUnknown": 0,
+       "svpt": 1067,
+       "bpFaced": 70,
+       "bpChances": 94,
+       "tbPlayed": 3,
+       "decPlayed": 6
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 62.1,
+       "firstWonPct": 72.5,
+       "secondWonPct": 53.6,
+       "holdPct": 80.1,
+       "acesPerMatch": 3.8,
+       "dfPerMatch": 2.9,
+       "acesPerSG": 0.32,
+       "dfPerSG": 0.24,
+       "rating": 269.3,
+       "pct": 75.4
+      },
+      "return": {
+       "ret1stWonPct": 27.1,
+       "ret2ndWonPct": 49,
+       "returnGamesWonPct": 21.4,
+       "bpConvPct": 40.2,
+       "rating": 137.6,
+       "pct": 32.4
+      },
+      "underPressure": {
+       "bpSavedPct": 56.8,
+       "bpConvPct": 38.7,
+       "tbWinPct": 32.9,
+       "decWinPct": 32.4,
+       "rating": 160.8,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 7.1
+      },
+      "underPressureAtp": {
+       "bpConvPct": 40.2,
+       "bpSavedPct": 61,
+       "tbWinPct": 25,
+       "decWinPct": 42.9,
+       "rating": 169,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 64.9,
+       "returnPtsWonPct": 36.2,
+       "rating": 1.03,
+       "pct": 69.5
+      },
+      "sample": {
+       "matches": 17,
+       "mdMatches": 10,
+       "qualUnknown": 0,
+       "svpt": 1260,
+       "bpFaced": 82,
+       "bpChances": 107,
+       "tbPlayed": 4,
+       "decPlayed": 7
+      }
+     },
+     "elo": {
+      "rating": 1570,
+      "rank": 155,
+      "pct": 47.3
+     }
+    },
+    "Grass": {
+     "last52": {
+      "serve": {
+       "firstInPct": 60,
+       "firstWonPct": 66.7,
+       "secondWonPct": 65.9,
+       "holdPct": 80,
+       "acesPerMatch": 1,
+       "dfPerMatch": 2,
+       "acesPerSG": 0.1,
+       "dfPerSG": 0.2,
+       "rating": 271.6,
+       "pct": 7.7
+      },
+      "return": {
+       "ret1stWonPct": 29.1,
+       "ret2ndWonPct": 47.3,
+       "returnGamesWonPct": 26.3,
+       "bpConvPct": 62.5,
+       "rating": 165.2,
+       "pct": 92.3
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 62.5,
+       "bpSavedPct": 55.6,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 66.4,
+       "returnPtsWonPct": 38.2,
+       "rating": 1.14,
+       "pct": 38.5
+      },
+      "sample": {
+       "matches": 2,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 110,
+       "bpFaced": 9,
+       "bpChances": 8,
+       "tbPlayed": 0,
+       "decPlayed": 0
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 60,
+       "firstWonPct": 66.7,
+       "secondWonPct": 65.9,
+       "holdPct": 80,
+       "acesPerMatch": 1,
+       "dfPerMatch": 2,
+       "acesPerSG": 0.1,
+       "dfPerSG": 0.2,
+       "rating": 271.6,
+       "pct": 28.1
+      },
+      "return": {
+       "ret1stWonPct": 29.1,
+       "ret2ndWonPct": 47.3,
+       "returnGamesWonPct": 26.3,
+       "bpConvPct": 62.5,
+       "rating": 165.2,
+       "pct": 99.1
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 62.5,
+       "bpSavedPct": 55.6,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 66.4,
+       "returnPtsWonPct": 38.2,
+       "rating": 1.14,
+       "pct": 86.2
+      },
+      "sample": {
+       "matches": 2,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 110,
+       "bpFaced": 9,
+       "bpChances": 8,
+       "tbPlayed": 0,
+       "decPlayed": 0
+      }
+     },
+     "elo": {
+      "rating": 1513,
+      "rank": 176,
+      "pct": 40.8
+     }
+    },
+    "All": {
+     "last52": {
+      "serve": {
+       "firstInPct": 62,
+       "firstWonPct": 70.8,
+       "secondWonPct": 52.9,
+       "holdPct": 79.1,
+       "acesPerMatch": 4.4,
+       "dfPerMatch": 2.3,
+       "acesPerSG": 0.36,
+       "dfPerSG": 0.19,
+       "rating": 266.8,
+       "pct": 48
+      },
+      "return": {
+       "ret1stWonPct": 26.5,
+       "ret2ndWonPct": 51,
+       "returnGamesWonPct": 21.3,
+       "bpConvPct": 38.1,
+       "rating": 136.9,
+       "pct": 56.3
+      },
+      "underPressure": {
+       "bpSavedPct": 62.4,
+       "bpConvPct": 33.9,
+       "tbWinPct": 0,
+       "decWinPct": 14.3,
+       "rating": 110.5,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": false,
+       "srScope": "last52",
+       "pct": 0.7
+      },
+      "underPressureAtp": {
+       "bpConvPct": 38.1,
+       "bpSavedPct": 62.1,
+       "tbWinPct": 37.5,
+       "decWinPct": 64.3,
+       "rating": 202,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 63.8,
+       "returnPtsWonPct": 36.3,
+       "rating": 1,
+       "pct": 58.1
+      },
+      "sample": {
+       "matches": 32,
+       "mdMatches": 12,
+       "qualUnknown": 1,
+       "svpt": 2405,
+       "bpFaced": 190,
+       "bpChances": 215,
+       "tbPlayed": 8,
+       "decPlayed": 14
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 63.2,
+       "firstWonPct": 70.6,
+       "secondWonPct": 52.1,
+       "holdPct": 79,
+       "acesPerMatch": 4.1,
+       "dfPerMatch": 2.4,
+       "acesPerSG": 0.34,
+       "dfPerSG": 0.2,
+       "rating": 266.7,
+       "pct": 54.7
+      },
+      "return": {
+       "ret1stWonPct": 26,
+       "ret2ndWonPct": 50.6,
+       "returnGamesWonPct": 20.4,
+       "bpConvPct": 38.3,
+       "rating": 135.3,
+       "pct": 47.4
+      },
+      "underPressure": {
+       "bpSavedPct": 56.7,
+       "bpConvPct": 37.6,
+       "tbWinPct": 42.4,
+       "decWinPct": 36.9,
+       "rating": 173.6,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 13.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 38.3,
+       "bpSavedPct": 61.1,
+       "tbWinPct": 53.8,
+       "decWinPct": 52.9,
+       "rating": 206.2,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 63.6,
+       "returnPtsWonPct": 35.7,
+       "rating": 0.98,
+       "pct": 50.8
+      },
+      "sample": {
+       "matches": 40,
+       "mdMatches": 18,
+       "qualUnknown": 1,
+       "svpt": 2994,
+       "bpFaced": 234,
+       "bpChances": 253,
+       "tbPlayed": 13,
+       "decPlayed": 17
+      }
+     },
+     "elo": {
+      "rating": 1631,
+      "rank": 157,
+      "pct": 46.2
      }
     }
    }
@@ -99032,7 +99535,7 @@
        "acesPerSG": 0.5,
        "dfPerSG": 0.2,
        "rating": 260.3,
-       "pct": 29.2
+       "pct": 28.8
       },
       "return": {
        "ret1stWonPct": 33.4,
@@ -99065,7 +99568,7 @@
        "servicePtsWonPct": 60.9,
        "returnPtsWonPct": 39.3,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 24,
@@ -99232,7 +99735,7 @@
        "returnGamesWonPct": 18.9,
        "bpConvPct": 35.5,
        "rating": 131.8,
-       "pct": 42.1
+       "pct": 42.5
       },
       "underPressure": {
        "bpSavedPct": 57.9,
@@ -99258,7 +99761,7 @@
        "servicePtsWonPct": 65.8,
        "returnPtsWonPct": 36.1,
        "rating": 1.06,
-       "pct": 82.5
+       "pct": 82.7
       },
       "sample": {
        "matches": 17,
@@ -99555,7 +100058,7 @@
        "servicePtsWonPct": 65.5,
        "returnPtsWonPct": 36.9,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 27,
@@ -99627,509 +100130,6 @@
       }
      },
      "elo": null
-    }
-   }
-  },
-  {
-   "playerKey": "38264",
-   "name": "F. Cina",
-   "inRoster": true,
-   "matchesAll": {
-    "last52": 31,
-    "sinceBase": 39
-   },
-   "latestMatch": "2026-10-19",
-   "last52From": "2025-10-20",
-   "surfaces": {
-    "Hard": {
-     "last52": {
-      "serve": {
-       "firstInPct": 62.5,
-       "firstWonPct": 69.4,
-       "secondWonPct": 50.2,
-       "holdPct": 77.3,
-       "acesPerMatch": 5.1,
-       "dfPerMatch": 1.9,
-       "acesPerSG": 0.42,
-       "dfPerSG": 0.16,
-       "rating": 262.7,
-       "pct": 29
-      },
-      "return": {
-       "ret1stWonPct": 26.6,
-       "ret2ndWonPct": 52.2,
-       "returnGamesWonPct": 20.1,
-       "bpConvPct": 33.9,
-       "rating": 132.9,
-       "pct": 50.8
-      },
-      "underPressure": {
-       "bpSavedPct": 58.6,
-       "bpConvPct": 35.4,
-       "tbWinPct": 36,
-       "decWinPct": 30,
-       "rating": 160,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "last52",
-       "pct": 17.5
-      },
-      "underPressureAtp": {
-       "bpConvPct": 33.9,
-       "bpSavedPct": 60.6,
-       "tbWinPct": 60,
-       "decWinPct": 75,
-       "rating": 229.5,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 62.3,
-       "returnPtsWonPct": 36.2,
-       "rating": 0.96,
-       "pct": 39.3
-      },
-      "sample": {
-       "matches": 15,
-       "mdMatches": 5,
-       "qualUnknown": 0,
-       "svpt": 1152,
-       "bpFaced": 104,
-       "bpChances": 109,
-       "tbPlayed": 5,
-       "decPlayed": 8
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 64,
-       "firstWonPct": 69.6,
-       "secondWonPct": 49.5,
-       "holdPct": 77.8,
-       "acesPerMatch": 4.8,
-       "dfPerMatch": 2,
-       "acesPerSG": 0.4,
-       "dfPerSG": 0.17,
-       "rating": 263.5,
-       "pct": 37.2
-      },
-      "return": {
-       "ret1stWonPct": 25.5,
-       "ret2ndWonPct": 52.1,
-       "returnGamesWonPct": 19.7,
-       "bpConvPct": 35.8,
-       "rating": 133,
-       "pct": 47.2
-      },
-      "underPressure": {
-       "bpSavedPct": 56.5,
-       "bpConvPct": 37.5,
-       "tbWinPct": 50.5,
-       "decWinPct": 45,
-       "rating": 189.5,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 41.7
-      },
-      "underPressureAtp": {
-       "bpConvPct": 35.8,
-       "bpSavedPct": 61,
-       "tbWinPct": 66.7,
-       "decWinPct": 60,
-       "rating": 223.5,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 62.4,
-       "returnPtsWonPct": 35.4,
-       "rating": 0.94,
-       "pct": 29.3
-      },
-      "sample": {
-       "matches": 20,
-       "mdMatches": 8,
-       "qualUnknown": 0,
-       "svpt": 1548,
-       "bpFaced": 136,
-       "bpChances": 134,
-       "tbPlayed": 9,
-       "decPlayed": 10
-      }
-     },
-     "elo": {
-      "rating": 1597,
-      "rank": 142,
-      "pct": 50.9
-     }
-    },
-    "Clay": {
-     "last52": {
-      "serve": {
-       "firstInPct": 61,
-       "firstWonPct": 73.1,
-       "secondWonPct": 54,
-       "holdPct": 80.6,
-       "acesPerMatch": 4.4,
-       "dfPerMatch": 3,
-       "acesPerSG": 0.35,
-       "dfPerSG": 0.24,
-       "rating": 270.1,
-       "pct": 64.6
-      },
-      "return": {
-       "ret1stWonPct": 27.1,
-       "ret2ndWonPct": 49.9,
-       "returnGamesWonPct": 22.9,
-       "bpConvPct": 41.5,
-       "rating": 141.3,
-       "pct": 45.1
-      },
-      "underPressure": {
-       "bpSavedPct": 60.8,
-       "bpConvPct": 42,
-       "tbWinPct": 15,
-       "decWinPct": 25.5,
-       "rating": 143.3,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "last52",
-       "pct": 5.7
-      },
-      "underPressureAtp": {
-       "bpConvPct": 41.5,
-       "bpSavedPct": 64.3,
-       "tbWinPct": 0,
-       "decWinPct": 50,
-       "rating": 155.8,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 65.1,
-       "returnPtsWonPct": 36.7,
-       "rating": 1.05,
-       "pct": 62.1
-      },
-      "sample": {
-       "matches": 14,
-       "mdMatches": 7,
-       "qualUnknown": 0,
-       "svpt": 1067,
-       "bpFaced": 70,
-       "bpChances": 94,
-       "tbPlayed": 3,
-       "decPlayed": 6
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 62.1,
-       "firstWonPct": 72.5,
-       "secondWonPct": 53.6,
-       "holdPct": 80.1,
-       "acesPerMatch": 3.8,
-       "dfPerMatch": 2.9,
-       "acesPerSG": 0.32,
-       "dfPerSG": 0.24,
-       "rating": 269.3,
-       "pct": 75.4
-      },
-      "return": {
-       "ret1stWonPct": 27.1,
-       "ret2ndWonPct": 49,
-       "returnGamesWonPct": 21.4,
-       "bpConvPct": 40.2,
-       "rating": 137.6,
-       "pct": 32.4
-      },
-      "underPressure": {
-       "bpSavedPct": 56.8,
-       "bpConvPct": 38.7,
-       "tbWinPct": 32.9,
-       "decWinPct": 32.4,
-       "rating": 160.8,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 7.1
-      },
-      "underPressureAtp": {
-       "bpConvPct": 40.2,
-       "bpSavedPct": 61,
-       "tbWinPct": 25,
-       "decWinPct": 42.9,
-       "rating": 169,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 64.9,
-       "returnPtsWonPct": 36.2,
-       "rating": 1.03,
-       "pct": 69.5
-      },
-      "sample": {
-       "matches": 17,
-       "mdMatches": 10,
-       "qualUnknown": 0,
-       "svpt": 1260,
-       "bpFaced": 82,
-       "bpChances": 107,
-       "tbPlayed": 4,
-       "decPlayed": 7
-      }
-     },
-     "elo": {
-      "rating": 1570,
-      "rank": 155,
-      "pct": 47.3
-     }
-    },
-    "Grass": {
-     "last52": {
-      "serve": {
-       "firstInPct": 60,
-       "firstWonPct": 66.7,
-       "secondWonPct": 65.9,
-       "holdPct": 80,
-       "acesPerMatch": 1,
-       "dfPerMatch": 2,
-       "acesPerSG": 0.1,
-       "dfPerSG": 0.2,
-       "rating": 271.6,
-       "pct": 7.7
-      },
-      "return": {
-       "ret1stWonPct": 29.1,
-       "ret2ndWonPct": 47.3,
-       "returnGamesWonPct": 26.3,
-       "bpConvPct": 62.5,
-       "rating": 165.2,
-       "pct": 92.3
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 62.5,
-       "bpSavedPct": 55.6,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 66.4,
-       "returnPtsWonPct": 38.2,
-       "rating": 1.14,
-       "pct": 38.5
-      },
-      "sample": {
-       "matches": 2,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 110,
-       "bpFaced": 9,
-       "bpChances": 8,
-       "tbPlayed": 0,
-       "decPlayed": 0
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 60,
-       "firstWonPct": 66.7,
-       "secondWonPct": 65.9,
-       "holdPct": 80,
-       "acesPerMatch": 1,
-       "dfPerMatch": 2,
-       "acesPerSG": 0.1,
-       "dfPerSG": 0.2,
-       "rating": 271.6,
-       "pct": 28.1
-      },
-      "return": {
-       "ret1stWonPct": 29.1,
-       "ret2ndWonPct": 47.3,
-       "returnGamesWonPct": 26.3,
-       "bpConvPct": 62.5,
-       "rating": 165.2,
-       "pct": 99.1
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 62.5,
-       "bpSavedPct": 55.6,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 66.4,
-       "returnPtsWonPct": 38.2,
-       "rating": 1.14,
-       "pct": 86.2
-      },
-      "sample": {
-       "matches": 2,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 110,
-       "bpFaced": 9,
-       "bpChances": 8,
-       "tbPlayed": 0,
-       "decPlayed": 0
-      }
-     },
-     "elo": {
-      "rating": 1513,
-      "rank": 176,
-      "pct": 40.8
-     }
-    },
-    "All": {
-     "last52": {
-      "serve": {
-       "firstInPct": 61.7,
-       "firstWonPct": 71,
-       "secondWonPct": 52.8,
-       "holdPct": 79,
-       "acesPerMatch": 4.5,
-       "dfPerMatch": 2.4,
-       "acesPerSG": 0.37,
-       "dfPerSG": 0.2,
-       "rating": 266.5,
-       "pct": 47.2
-      },
-      "return": {
-       "ret1stWonPct": 26.9,
-       "ret2ndWonPct": 50.8,
-       "returnGamesWonPct": 21.7,
-       "bpConvPct": 38.4,
-       "rating": 137.8,
-       "pct": 60.7
-      },
-      "underPressure": {
-       "bpSavedPct": 62.4,
-       "bpConvPct": 33.9,
-       "tbWinPct": 0,
-       "decWinPct": 14.3,
-       "rating": 110.5,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": false,
-       "srScope": "last52",
-       "pct": 0.7
-      },
-      "underPressureAtp": {
-       "bpConvPct": 38.4,
-       "bpSavedPct": 61.7,
-       "tbWinPct": 37.5,
-       "decWinPct": 64.3,
-       "rating": 201.9,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 63.8,
-       "returnPtsWonPct": 36.5,
-       "rating": 1.01,
-       "pct": 62.7
-      },
-      "sample": {
-       "matches": 31,
-       "mdMatches": 12,
-       "qualUnknown": 0,
-       "svpt": 2329,
-       "bpFaced": 183,
-       "bpChances": 211,
-       "tbPlayed": 8,
-       "decPlayed": 14
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 63,
-       "firstWonPct": 70.7,
-       "secondWonPct": 52,
-       "holdPct": 78.9,
-       "acesPerMatch": 4.2,
-       "dfPerMatch": 2.4,
-       "acesPerSG": 0.35,
-       "dfPerSG": 0.2,
-       "rating": 266.4,
-       "pct": 54.2
-      },
-      "return": {
-       "ret1stWonPct": 26.3,
-       "ret2ndWonPct": 50.5,
-       "returnGamesWonPct": 20.7,
-       "bpConvPct": 38.6,
-       "rating": 136,
-       "pct": 51.1
-      },
-      "underPressure": {
-       "bpSavedPct": 56.7,
-       "bpConvPct": 37.6,
-       "tbWinPct": 42.4,
-       "decWinPct": 36.9,
-       "rating": 173.6,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 13.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 38.6,
-       "bpSavedPct": 60.8,
-       "tbWinPct": 53.8,
-       "decWinPct": 52.9,
-       "rating": 206.1,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 63.6,
-       "returnPtsWonPct": 35.9,
-       "rating": 0.99,
-       "pct": 57.1
-      },
-      "sample": {
-       "matches": 39,
-       "mdMatches": 18,
-       "qualUnknown": 0,
-       "svpt": 2918,
-       "bpFaced": 227,
-       "bpChances": 249,
-       "tbPlayed": 13,
-       "decPlayed": 17
-      }
-     },
-     "elo": {
-      "rating": 1631,
-      "rank": 157,
-      "pct": 46.2
-     }
     }
    }
   },
@@ -100615,7 +100615,7 @@
        "servicePtsWonPct": 66.5,
        "returnPtsWonPct": 35.2,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 38,
@@ -100692,7 +100692,7 @@
        "servicePtsWonPct": 63,
        "returnPtsWonPct": 31.7,
        "rating": 0.86,
-       "pct": 6.8
+       "pct": 6.3
       },
       "sample": {
        "matches": 10,
@@ -100750,7 +100750,7 @@
        "servicePtsWonPct": 63,
        "returnPtsWonPct": 31.7,
        "rating": 0.86,
-       "pct": 7.3
+       "pct": 6.9
       },
       "sample": {
        "matches": 10,
@@ -101014,7 +101014,7 @@
        "acesPerSG": 0.51,
        "dfPerSG": 0.22,
        "rating": 259.4,
-       "pct": 27.8
+       "pct": 27.4
       },
       "return": {
        "ret1stWonPct": 26.5,
@@ -101048,7 +101048,7 @@
        "servicePtsWonPct": 61.5,
        "returnPtsWonPct": 33.9,
        "rating": 0.88,
-       "pct": 9.1
+       "pct": 8.9
       },
       "sample": {
        "matches": 25,
@@ -101180,7 +101180,7 @@
        "servicePtsWonPct": 63.4,
        "returnPtsWonPct": 34.6,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 16,
@@ -101657,7 +101657,7 @@
        "returnGamesWonPct": 18,
        "bpConvPct": 34,
        "rating": 132.8,
-       "pct": 50
+       "pct": 50.5
       },
       "underPressure": {
        "bpSavedPct": 50.1,
@@ -102543,7 +102543,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 39.9,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 24,
@@ -102649,7 +102649,7 @@
        "returnGamesWonPct": 16.9,
        "bpConvPct": 35.5,
        "rating": 131.6,
-       "pct": 45.1
+       "pct": 46.2
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -103037,7 +103037,7 @@
        "servicePtsWonPct": 66.2,
        "returnPtsWonPct": 36,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 27,
@@ -103146,7 +103146,7 @@
        "returnGamesWonPct": 12.5,
        "bpConvPct": 22.2,
        "rating": 108.5,
-       "pct": 3.6
+       "pct": 3.3
       },
       "underPressure": {
        "bpSavedPct": 60.2,
@@ -103196,7 +103196,7 @@
        "acesPerSG": 0.48,
        "dfPerSG": 0.31,
        "rating": 255.8,
-       "pct": 14.2
+       "pct": 13.8
       },
       "return": {
        "ret1stWonPct": 30.8,
@@ -103516,7 +103516,7 @@
        "acesPerSG": 0.55,
        "dfPerSG": 0.26,
        "rating": 264.8,
-       "pct": 50.6
+       "pct": 50.3
       },
       "return": {
        "ret1stWonPct": 28.7,
@@ -103660,7 +103660,7 @@
        "returnGamesWonPct": 19,
        "bpConvPct": 38.1,
        "rating": 132.3,
-       "pct": 44.1
+       "pct": 44.9
       },
       "underPressure": {
        "bpSavedPct": 52.8,
@@ -104019,7 +104019,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.17,
        "rating": 250.5,
-       "pct": 10.2
+       "pct": 9.9
       },
       "return": {
        "ret1stWonPct": 30.1,
@@ -104599,7 +104599,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.25,
        "rating": 255.7,
-       "pct": 13.9
+       "pct": 13.4
       },
       "return": {
        "ret1stWonPct": 30.4,
@@ -104607,7 +104607,7 @@
        "returnGamesWonPct": 18.9,
        "bpConvPct": 36.7,
        "rating": 132.1,
-       "pct": 47.3
+       "pct": 48.1
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -104995,7 +104995,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 36.3,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 16,
@@ -105052,7 +105052,7 @@
        "servicePtsWonPct": 61.8,
        "returnPtsWonPct": 37.9,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 36,
@@ -105129,7 +105129,7 @@
        "servicePtsWonPct": 68.4,
        "returnPtsWonPct": 27.3,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 2,
@@ -105153,7 +105153,7 @@
        "acesPerSG": 0.35,
        "dfPerSG": 0.23,
        "rating": 270.1,
-       "pct": 57.9
+       "pct": 57.5
       },
       "return": {
        "ret1stWonPct": 21.7,
@@ -106016,7 +106016,7 @@
        "acesPerSG": 0.52,
        "dfPerSG": 0.26,
        "rating": 266.5,
-       "pct": 54.5
+       "pct": 54.2
       },
       "return": {
        "ret1stWonPct": 28.5,
@@ -106050,7 +106050,7 @@
        "servicePtsWonPct": 64,
        "returnPtsWonPct": 35.5,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 35,
@@ -106127,7 +106127,7 @@
        "servicePtsWonPct": 60.4,
        "returnPtsWonPct": 34.2,
        "rating": 0.86,
-       "pct": 6.8
+       "pct": 6.3
       },
       "sample": {
        "matches": 4,
@@ -106459,7 +106459,7 @@
        "acesPerSG": 0.4,
        "dfPerSG": 0.45,
        "rating": 251,
-       "pct": 10.3
+       "pct": 9.9
       },
       "return": {
        "ret1stWonPct": 25.8,
@@ -107167,7 +107167,7 @@
        "servicePtsWonPct": 59,
        "returnPtsWonPct": 35.1,
        "rating": 0.86,
-       "pct": 7.3
+       "pct": 6.9
       },
       "sample": {
        "matches": 5,
@@ -107427,7 +107427,7 @@
        "returnGamesWonPct": 22.5,
        "bpConvPct": 34.9,
        "rating": 137,
-       "pct": 56.9
+       "pct": 57.3
       },
       "underPressure": {
        "bpSavedPct": 61.1,
@@ -108149,7 +108149,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 39,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 25,
@@ -108457,7 +108457,7 @@
        "servicePtsWonPct": 63.1,
        "returnPtsWonPct": 39.1,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 32,
@@ -108995,7 +108995,7 @@
        "servicePtsWonPct": 62.9,
        "returnPtsWonPct": 36.6,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 34,
@@ -109472,7 +109472,7 @@
        "returnGamesWonPct": 15.1,
        "bpConvPct": 34.9,
        "rating": 121.4,
-       "pct": 10.7
+       "pct": 10.5
       },
       "underPressure": {
        "bpSavedPct": 65.5,
@@ -109908,7 +109908,7 @@
        "acesPerSG": 0.75,
        "dfPerSG": 0.35,
        "rating": 259.3,
-       "pct": 27.2
+       "pct": 26.8
       },
       "return": {
        "ret1stWonPct": 29.2,
@@ -109974,7 +109974,7 @@
        "returnGamesWonPct": 21,
        "bpConvPct": 36.2,
        "rating": 135.6,
-       "pct": 49
+       "pct": 49.4
       },
       "underPressure": {
        "bpSavedPct": 62.2,
@@ -110044,7 +110044,7 @@
        "acesPerSG": 0.33,
        "dfPerSG": 0.33,
        "rating": 263.1,
-       "pct": 30.3
+       "pct": 29.8
       },
       "return": {
        "ret1stWonPct": 12.5,
@@ -110440,7 +110440,7 @@
        "servicePtsWonPct": 66.5,
        "returnPtsWonPct": 33.4,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 6,
@@ -110631,7 +110631,7 @@
        "servicePtsWonPct": 61.4,
        "returnPtsWonPct": 32.7,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 18,
@@ -110994,7 +110994,7 @@
        "servicePtsWonPct": 62.8,
        "returnPtsWonPct": 33.2,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 33,
@@ -111038,7 +111038,7 @@
        "acesPerSG": 0.36,
        "dfPerSG": 0.16,
        "rating": 255,
-       "pct": 12.8
+       "pct": 12.3
       },
       "return": {
        "ret1stWonPct": 26.2,
@@ -111046,7 +111046,7 @@
        "returnGamesWonPct": 19.2,
        "bpConvPct": 39.5,
        "rating": 131.8,
-       "pct": 46.2
+       "pct": 47.3
       },
       "underPressure": {
        "bpSavedPct": 55.3,
@@ -111096,7 +111096,7 @@
        "acesPerSG": 0.35,
        "dfPerSG": 0.17,
        "rating": 256.4,
-       "pct": 16.5
+       "pct": 16.1
       },
       "return": {
        "ret1stWonPct": 27.7,
@@ -111406,7 +111406,7 @@
        "acesPerSG": 0.36,
        "dfPerSG": 0.15,
        "rating": 261.4,
-       "pct": 31.5
+       "pct": 31.2
       },
       "return": {
        "ret1stWonPct": 28.3,
@@ -111542,7 +111542,7 @@
        "acesPerSG": 0.68,
        "dfPerSG": 0.35,
        "rating": 263.3,
-       "pct": 30.9
+       "pct": 30.3
       },
       "return": {
        "ret1stWonPct": 28.5,
@@ -111634,7 +111634,7 @@
        "servicePtsWonPct": 63.4,
        "returnPtsWonPct": 38,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 16,
@@ -111943,7 +111943,7 @@
        "servicePtsWonPct": 65.2,
        "returnPtsWonPct": 36.8,
        "rating": 1.06,
-       "pct": 80.6
+       "pct": 80.8
       },
       "sample": {
        "matches": 22,
@@ -112053,7 +112053,7 @@
        "returnGamesWonPct": 16.9,
        "bpConvPct": 41.7,
        "rating": 132,
-       "pct": 46.4
+       "pct": 47.5
       },
       "underPressure": {
        "bpSavedPct": 49.6,
@@ -112548,7 +112548,7 @@
        "acesPerSG": 0.34,
        "dfPerSG": 0.31,
        "rating": 254.2,
-       "pct": 12.3
+       "pct": 11.7
       },
       "return": {
        "ret1stWonPct": 31.2,
@@ -112606,7 +112606,7 @@
        "acesPerSG": 0.34,
        "dfPerSG": 0.31,
        "rating": 254.2,
-       "pct": 11.8
+       "pct": 11.4
       },
       "return": {
        "ret1stWonPct": 31.2,
@@ -113044,7 +113044,7 @@
        "returnGamesWonPct": 17,
        "bpConvPct": 39.5,
        "rating": 130.1,
-       "pct": 42.6
+       "pct": 43.2
       },
       "underPressure": {
        "bpSavedPct": 61.1,
@@ -113412,7 +113412,7 @@
        "returnGamesWonPct": 14.2,
        "bpConvPct": 37.8,
        "rating": 122,
-       "pct": 15.7
+       "pct": 15.5
       },
       "underPressure": {
        "bpSavedPct": 59.5,
@@ -113952,7 +113952,7 @@
        "servicePtsWonPct": 66.2,
        "returnPtsWonPct": 30,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 30,
@@ -114850,7 +114850,7 @@
        "servicePtsWonPct": 64.5,
        "returnPtsWonPct": 31.9,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 11,
@@ -114908,7 +114908,7 @@
        "servicePtsWonPct": 64.8,
        "returnPtsWonPct": 34.4,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 29,
@@ -115348,7 +115348,7 @@
        "servicePtsWonPct": 59.6,
        "returnPtsWonPct": 36.4,
        "rating": 0.9,
-       "pct": 13.3
+       "pct": 12.9
       },
       "sample": {
        "matches": 17,
@@ -116310,7 +116310,7 @@
        "returnGamesWonPct": 15.6,
        "bpConvPct": 27.8,
        "rating": 121.9,
-       "pct": 15.5
+       "pct": 15.1
       },
       "underPressure": {
        "bpSavedPct": 60.1,
@@ -116360,7 +116360,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.15,
        "rating": 265.9,
-       "pct": 52.8
+       "pct": 52.6
       },
       "return": {
        "ret1stWonPct": 28.4,
@@ -116368,7 +116368,7 @@
        "returnGamesWonPct": 18.8,
        "bpConvPct": 34.6,
        "rating": 130.3,
-       "pct": 28.8
+       "pct": 29.1
       },
       "underPressure": {
        "bpSavedPct": 58.6,
@@ -116530,7 +116530,7 @@
        "servicePtsWonPct": 62.6,
        "returnPtsWonPct": 31.8,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 16,
@@ -116973,7 +116973,7 @@
        "servicePtsWonPct": 59.5,
        "returnPtsWonPct": 34.7,
        "rating": 0.86,
-       "pct": 6.8
+       "pct": 6.3
       },
       "sample": {
        "matches": 8,
@@ -117031,7 +117031,7 @@
        "servicePtsWonPct": 59.5,
        "returnPtsWonPct": 34.7,
        "rating": 0.86,
-       "pct": 7.3
+       "pct": 6.9
       },
       "sample": {
        "matches": 8,
@@ -117360,7 +117360,7 @@
        "returnGamesWonPct": 19.3,
        "bpConvPct": 35.9,
        "rating": 130.2,
-       "pct": 28.2
+       "pct": 28.5
       },
       "underPressure": {
        "bpSavedPct": 59.8,
@@ -117483,7 +117483,7 @@
        "acesPerSG": 0.68,
        "dfPerSG": 0.28,
        "rating": 271.2,
-       "pct": 61.2
+       "pct": 60.8
       },
       "return": {
        "ret1stWonPct": 25.7,
@@ -117797,7 +117797,7 @@
        "returnGamesWonPct": 16.3,
        "bpConvPct": 37,
        "rating": 129.4,
-       "pct": 34.1
+       "pct": 34.5
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -117879,7 +117879,7 @@
        "servicePtsWonPct": 61,
        "returnPtsWonPct": 34.9,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 27,
@@ -118290,7 +118290,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.27,
        "rating": 252.3,
-       "pct": 12.5
+       "pct": 12.1
       },
       "return": {
        "ret1stWonPct": 26.4,
@@ -118516,7 +118516,7 @@
        "servicePtsWonPct": 57.7,
        "returnPtsWonPct": 34.4,
        "rating": 0.81,
-       "pct": 2
+       "pct": 1.8
       },
       "sample": {
        "matches": 12,
@@ -119987,7 +119987,7 @@
        "acesPerSG": 0.62,
        "dfPerSG": 0.25,
        "rating": 270.4,
-       "pct": 58.7
+       "pct": 58.3
       },
       "return": {
        "ret1stWonPct": 27.6,
@@ -120836,7 +120836,7 @@
        "acesPerSG": 0.65,
        "dfPerSG": 0.23,
        "rating": 264.5,
-       "pct": 49.5
+       "pct": 49.2
       },
       "return": {
        "ret1stWonPct": 25.1,
@@ -121300,7 +121300,7 @@
        "servicePtsWonPct": 57.5,
        "returnPtsWonPct": 38.5,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 16,
@@ -121490,7 +121490,7 @@
        "servicePtsWonPct": 55.7,
        "returnPtsWonPct": 36.7,
        "rating": 0.83,
-       "pct": 3.7
+       "pct": 3.5
       },
       "sample": {
        "matches": 6,
@@ -121774,7 +121774,7 @@
        "servicePtsWonPct": 59.2,
        "returnPtsWonPct": 37.1,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 13,
@@ -122191,7 +122191,7 @@
        "returnGamesWonPct": 22.7,
        "bpConvPct": 35.9,
        "rating": 137.2,
-       "pct": 57.9
+       "pct": 58.3
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -122216,7 +122216,7 @@
        "servicePtsWonPct": 58.9,
        "returnPtsWonPct": 37.5,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 5,
@@ -122375,7 +122375,7 @@
        "acesPerSG": 0.21,
        "dfPerSG": 0.22,
        "rating": 254.2,
-       "pct": 11.8
+       "pct": 11.4
       },
       "return": {
        "ret1stWonPct": 26.5,
@@ -122658,7 +122658,7 @@
        "acesPerSG": 0.17,
        "dfPerSG": 0.29,
        "rating": 250.9,
-       "pct": 9.5
+       "pct": 9.3
       },
       "return": {
        "ret1stWonPct": 26.7,
@@ -122792,7 +122792,7 @@
        "acesPerSG": 0.45,
        "dfPerSG": 0.23,
        "rating": 262.9,
-       "pct": 29.8
+       "pct": 29.2
       },
       "return": {
        "ret1stWonPct": 23.3,
@@ -123167,7 +123167,7 @@
        "returnGamesWonPct": 16,
        "bpConvPct": 41.6,
        "rating": 129.4,
-       "pct": 34.1
+       "pct": 34.5
       },
       "underPressure": {
        "bpSavedPct": 50.4,
@@ -123268,6 +123268,503 @@
       "rating": 1452,
       "rank": 329,
       "pct": 9.5
+     }
+    }
+   }
+  },
+  {
+   "playerKey": "17463",
+   "name": "Dar. Blanch",
+   "inRoster": true,
+   "matchesAll": {
+    "last52": 14,
+    "sinceBase": 24
+   },
+   "latestMatch": "2026-12-09",
+   "last52From": "2025-12-10",
+   "surfaces": {
+    "Hard": {
+     "last52": {
+      "serve": {
+       "firstInPct": 57.1,
+       "firstWonPct": 73.6,
+       "secondWonPct": 46.6,
+       "holdPct": 76.3,
+       "acesPerMatch": 5.7,
+       "dfPerMatch": 2.9,
+       "acesPerSG": 0.53,
+       "dfPerSG": 0.26,
+       "rating": 256.5,
+       "pct": 13.9
+      },
+      "return": {
+       "ret1stWonPct": 21.8,
+       "ret2ndWonPct": 42.7,
+       "returnGamesWonPct": 9,
+       "bpConvPct": 21.1,
+       "rating": 94.4,
+       "pct": 0
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 21.1,
+       "bpSavedPct": 61.8,
+       "tbWinPct": 0,
+       "decWinPct": 100,
+       "rating": 182.8,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 62.3,
+       "returnPtsWonPct": 28.2,
+       "rating": 0.75,
+       "pct": 0.3
+      },
+      "sample": {
+       "matches": 7,
+       "mdMatches": 5,
+       "qualUnknown": 1,
+       "svpt": 478,
+       "bpFaced": 34,
+       "bpChances": 19,
+       "tbPlayed": 2,
+       "decPlayed": 1
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 61.8,
+       "firstWonPct": 73,
+       "secondWonPct": 51.5,
+       "holdPct": 81.6,
+       "acesPerMatch": 6.8,
+       "dfPerMatch": 2.8,
+       "acesPerSG": 0.57,
+       "dfPerSG": 0.23,
+       "rating": 271.9,
+       "pct": 63
+      },
+      "return": {
+       "ret1stWonPct": 22.7,
+       "ret2ndWonPct": 44.5,
+       "returnGamesWonPct": 13.3,
+       "bpConvPct": 35,
+       "rating": 115.5,
+       "pct": 7.1
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 35,
+       "bpSavedPct": 65.9,
+       "tbWinPct": 42.9,
+       "decWinPct": 60,
+       "rating": 203.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 64.5,
+       "returnPtsWonPct": 29.6,
+       "rating": 0.83,
+       "pct": 3.5
+      },
+      "sample": {
+       "matches": 15,
+       "mdMatches": 9,
+       "qualUnknown": 1,
+       "svpt": 1109,
+       "bpFaced": 82,
+       "bpChances": 60,
+       "tbPlayed": 7,
+       "decPlayed": 5
+      }
+     },
+     "elo": {
+      "rating": 1307,
+      "rank": 447,
+      "pct": 1.3
+     }
+    },
+    "Clay": {
+     "last52": {
+      "serve": {
+       "firstInPct": 61.7,
+       "firstWonPct": 70.8,
+       "secondWonPct": 49.7,
+       "holdPct": 77.8,
+       "acesPerMatch": 3.7,
+       "dfPerMatch": 1.7,
+       "acesPerSG": 0.35,
+       "dfPerSG": 0.16,
+       "rating": 262,
+       "pct": 40.8
+      },
+      "return": {
+       "ret1stWonPct": 33.9,
+       "ret2ndWonPct": 45.8,
+       "returnGamesWonPct": 27,
+       "bpConvPct": 47.1,
+       "rating": 153.8,
+       "pct": 75.7
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 47.1,
+       "bpSavedPct": 33.3,
+       "tbWinPct": 33.3,
+       "decWinPct": 100,
+       "rating": 213.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 62.7,
+       "returnPtsWonPct": 38.1,
+       "rating": 1.02,
+       "pct": 49
+      },
+      "sample": {
+       "matches": 6,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 389,
+       "bpFaced": 9,
+       "bpChances": 17,
+       "tbPlayed": 3,
+       "decPlayed": 1
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 62.1,
+       "firstWonPct": 67.9,
+       "secondWonPct": 46.2,
+       "holdPct": 70.1,
+       "acesPerMatch": 3.3,
+       "dfPerMatch": 1.9,
+       "acesPerSG": 0.34,
+       "dfPerSG": 0.19,
+       "rating": 247.7,
+       "pct": 8.8
+      },
+      "return": {
+       "ret1stWonPct": 32.3,
+       "ret2ndWonPct": 43.9,
+       "returnGamesWonPct": 22.8,
+       "bpConvPct": 42.9,
+       "rating": 141.8,
+       "pct": 49.8
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 42.9,
+       "bpSavedPct": 46.4,
+       "tbWinPct": 33.3,
+       "decWinPct": 100,
+       "rating": 222.6,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 59.7,
+       "returnPtsWonPct": 36.4,
+       "rating": 0.9,
+       "pct": 12.7
+      },
+      "sample": {
+       "matches": 8,
+       "mdMatches": 1,
+       "qualUnknown": 0,
+       "svpt": 486,
+       "bpFaced": 28,
+       "bpChances": 21,
+       "tbPlayed": 3,
+       "decPlayed": 1
+      }
+     },
+     "elo": {
+      "rating": 1415,
+      "rank": 307,
+      "pct": 14.6
+     }
+    },
+    "Grass": {
+     "last52": {
+      "serve": {
+       "firstInPct": 56.1,
+       "firstWonPct": 78.4,
+       "secondWonPct": 69,
+       "holdPct": 90.9,
+       "acesPerMatch": 7,
+       "dfPerMatch": 4,
+       "acesPerSG": 0.64,
+       "dfPerSG": 0.36,
+       "rating": 297.3,
+       "pct": 69.2
+      },
+      "return": {
+       "ret1stWonPct": 33.3,
+       "ret2ndWonPct": 51.9,
+       "returnGamesWonPct": 18.2,
+       "bpConvPct": 15.4,
+       "rating": 118.8,
+       "pct": 7.7
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 15.4,
+       "bpSavedPct": 66.7,
+       "tbWinPct": 100,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 74.2,
+       "returnPtsWonPct": 38.9,
+       "rating": 1.51,
+       "pct": 100
+      },
+      "sample": {
+       "matches": 1,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 66,
+       "bpFaced": 3,
+       "bpChances": 13,
+       "tbPlayed": 1,
+       "decPlayed": 0
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 56.1,
+       "firstWonPct": 78.4,
+       "secondWonPct": 69,
+       "holdPct": 90.9,
+       "acesPerMatch": 7,
+       "dfPerMatch": 4,
+       "acesPerSG": 0.64,
+       "dfPerSG": 0.36,
+       "rating": 297.3,
+       "pct": 89.3
+      },
+      "return": {
+       "ret1stWonPct": 33.3,
+       "ret2ndWonPct": 51.9,
+       "returnGamesWonPct": 18.2,
+       "bpConvPct": 15.4,
+       "rating": 118.8,
+       "pct": 19.6
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 15.4,
+       "bpSavedPct": 66.7,
+       "tbWinPct": 100,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 74.2,
+       "returnPtsWonPct": 38.9,
+       "rating": 1.51,
+       "pct": 100
+      },
+      "sample": {
+       "matches": 1,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 66,
+       "bpFaced": 3,
+       "bpChances": 13,
+       "tbPlayed": 1,
+       "decPlayed": 0
+      }
+     },
+     "elo": {
+      "rating": 1417,
+      "rank": 336,
+      "pct": 12.4
+     }
+    },
+    "All": {
+     "last52": {
+      "serve": {
+       "firstInPct": 58.9,
+       "firstWonPct": 72.7,
+       "secondWonPct": 49.5,
+       "holdPct": 78,
+       "acesPerMatch": 4.9,
+       "dfPerMatch": 2.4,
+       "acesPerSG": 0.46,
+       "dfPerSG": 0.23,
+       "rating": 261.7,
+       "pct": 31.5
+      },
+      "return": {
+       "ret1stWonPct": 28,
+       "ret2ndWonPct": 44.9,
+       "returnGamesWonPct": 17.1,
+       "bpConvPct": 28.6,
+       "rating": 118.6,
+       "pct": 10.7
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 28.6,
+       "bpSavedPct": 56.5,
+       "tbWinPct": 33.3,
+       "decWinPct": 100,
+       "rating": 218.4,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 63.3,
+       "returnPtsWonPct": 33.5,
+       "rating": 0.91,
+       "pct": 16.9
+      },
+      "sample": {
+       "matches": 14,
+       "mdMatches": 5,
+       "qualUnknown": 1,
+       "svpt": 933,
+       "bpFaced": 46,
+       "bpChances": 49,
+       "tbPlayed": 6,
+       "decPlayed": 2
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 61.6,
+       "firstWonPct": 71.7,
+       "secondWonPct": 50.8,
+       "holdPct": 78.7,
+       "acesPerMatch": 5.6,
+       "dfPerMatch": 2.5,
+       "acesPerSG": 0.51,
+       "dfPerSG": 0.23,
+       "rating": 265.9,
+       "pct": 52.6
+      },
+      "return": {
+       "ret1stWonPct": 26.3,
+       "ret2ndWonPct": 44.7,
+       "returnGamesWonPct": 16.3,
+       "bpConvPct": 34,
+       "rating": 121.3,
+       "pct": 9.9
+      },
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 34,
+       "bpSavedPct": 61.1,
+       "tbWinPct": 45.5,
+       "decWinPct": 66.7,
+       "rating": 207.2,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 63.5,
+       "returnPtsWonPct": 32.3,
+       "rating": 0.88,
+       "pct": 7.9
+      },
+      "sample": {
+       "matches": 24,
+       "mdMatches": 10,
+       "qualUnknown": 1,
+       "svpt": 1661,
+       "bpFaced": 113,
+       "bpChances": 94,
+       "tbPlayed": 11,
+       "decPlayed": 6
+      }
+     },
+     "elo": {
+      "rating": 1433,
+      "rank": 353,
+      "pct": 7.4
      }
     }
    }
@@ -123385,7 +123882,7 @@
        "servicePtsWonPct": 59.7,
        "returnPtsWonPct": 34.3,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 6,
@@ -123850,7 +124347,7 @@
        "acesPerSG": 0.65,
        "dfPerSG": 0.34,
        "rating": 270,
-       "pct": 57.3
+       "pct": 57.1
       },
       "return": {
        "ret1stWonPct": 31.2,
@@ -123884,7 +124381,7 @@
        "servicePtsWonPct": 64.3,
        "returnPtsWonPct": 37.5,
        "rating": 1.05,
-       "pct": 78.7
+       "pct": 79.1
       },
       "sample": {
        "matches": 18,
@@ -124228,7 +124725,7 @@
        "servicePtsWonPct": 63.6,
        "returnPtsWonPct": 38.2,
        "rating": 1.05,
-       "pct": 83.2
+       "pct": 83.3
       },
       "sample": {
        "matches": 24,
@@ -124245,503 +124742,6 @@
       "rating": 1578,
       "rank": 190,
       "pct": 36.5
-     }
-    }
-   }
-  },
-  {
-   "playerKey": "17463",
-   "name": "Dar. Blanch",
-   "inRoster": true,
-   "matchesAll": {
-    "last52": 13,
-    "sinceBase": 23
-   },
-   "latestMatch": "2026-09-01",
-   "last52From": "2025-09-02",
-   "surfaces": {
-    "Hard": {
-     "last52": {
-      "serve": {
-       "firstInPct": 55.8,
-       "firstWonPct": 71.4,
-       "secondWonPct": 47,
-       "holdPct": 73.4,
-       "acesPerMatch": 4.5,
-       "dfPerMatch": 3,
-       "acesPerSG": 0.42,
-       "dfPerSG": 0.28,
-       "rating": 249.1,
-       "pct": 6.6
-      },
-      "return": {
-       "ret1stWonPct": 18.9,
-       "ret2ndWonPct": 43,
-       "returnGamesWonPct": 7.6,
-       "bpConvPct": 16.7,
-       "rating": 86.1,
-       "pct": 0
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 16.7,
-       "bpSavedPct": 60,
-       "tbWinPct": 0,
-       "decWinPct": 100,
-       "rating": 176.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 60.9,
-       "returnPtsWonPct": 26.4,
-       "rating": 0.68,
-       "pct": 0
-      },
-      "sample": {
-       "matches": 6,
-       "mdMatches": 5,
-       "qualUnknown": 0,
-       "svpt": 407,
-       "bpFaced": 30,
-       "bpChances": 12,
-       "tbPlayed": 2,
-       "decPlayed": 1
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 61.6,
-       "firstWonPct": 72.1,
-       "secondWonPct": 52,
-       "holdPct": 80.8,
-       "acesPerMatch": 6.4,
-       "dfPerMatch": 2.9,
-       "acesPerSG": 0.53,
-       "dfPerSG": 0.24,
-       "rating": 270,
-       "pct": 57.3
-      },
-      "return": {
-       "ret1stWonPct": 21.6,
-       "ret2ndWonPct": 44.7,
-       "returnGamesWonPct": 13.1,
-       "bpConvPct": 35.8,
-       "rating": 115.3,
-       "pct": 7.1
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 35.8,
-       "bpSavedPct": 65.4,
-       "tbWinPct": 42.9,
-       "decWinPct": 60,
-       "rating": 204.1,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 64.1,
-       "returnPtsWonPct": 29.1,
-       "rating": 0.81,
-       "pct": 2
-      },
-      "sample": {
-       "matches": 14,
-       "mdMatches": 9,
-       "qualUnknown": 0,
-       "svpt": 1038,
-       "bpFaced": 78,
-       "bpChances": 53,
-       "tbPlayed": 7,
-       "decPlayed": 5
-      }
-     },
-     "elo": {
-      "rating": 1307,
-      "rank": 447,
-      "pct": 1.3
-     }
-    },
-    "Clay": {
-     "last52": {
-      "serve": {
-       "firstInPct": 61.7,
-       "firstWonPct": 70.8,
-       "secondWonPct": 49.7,
-       "holdPct": 77.8,
-       "acesPerMatch": 3.7,
-       "dfPerMatch": 1.7,
-       "acesPerSG": 0.35,
-       "dfPerSG": 0.16,
-       "rating": 262,
-       "pct": 40.8
-      },
-      "return": {
-       "ret1stWonPct": 33.9,
-       "ret2ndWonPct": 45.8,
-       "returnGamesWonPct": 27,
-       "bpConvPct": 47.1,
-       "rating": 153.8,
-       "pct": 75.7
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 47.1,
-       "bpSavedPct": 33.3,
-       "tbWinPct": 33.3,
-       "decWinPct": 100,
-       "rating": 213.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 62.7,
-       "returnPtsWonPct": 38.1,
-       "rating": 1.02,
-       "pct": 49
-      },
-      "sample": {
-       "matches": 6,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 389,
-       "bpFaced": 9,
-       "bpChances": 17,
-       "tbPlayed": 3,
-       "decPlayed": 1
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 62.1,
-       "firstWonPct": 67.9,
-       "secondWonPct": 46.2,
-       "holdPct": 70.1,
-       "acesPerMatch": 3.3,
-       "dfPerMatch": 1.9,
-       "acesPerSG": 0.34,
-       "dfPerSG": 0.19,
-       "rating": 247.7,
-       "pct": 8.8
-      },
-      "return": {
-       "ret1stWonPct": 32.3,
-       "ret2ndWonPct": 43.9,
-       "returnGamesWonPct": 22.8,
-       "bpConvPct": 42.9,
-       "rating": 141.8,
-       "pct": 49.8
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 42.9,
-       "bpSavedPct": 46.4,
-       "tbWinPct": 33.3,
-       "decWinPct": 100,
-       "rating": 222.6,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 59.7,
-       "returnPtsWonPct": 36.4,
-       "rating": 0.9,
-       "pct": 12.7
-      },
-      "sample": {
-       "matches": 8,
-       "mdMatches": 1,
-       "qualUnknown": 0,
-       "svpt": 486,
-       "bpFaced": 28,
-       "bpChances": 21,
-       "tbPlayed": 3,
-       "decPlayed": 1
-      }
-     },
-     "elo": {
-      "rating": 1415,
-      "rank": 307,
-      "pct": 14.6
-     }
-    },
-    "Grass": {
-     "last52": {
-      "serve": {
-       "firstInPct": 56.1,
-       "firstWonPct": 78.4,
-       "secondWonPct": 69,
-       "holdPct": 90.9,
-       "acesPerMatch": 7,
-       "dfPerMatch": 4,
-       "acesPerSG": 0.64,
-       "dfPerSG": 0.36,
-       "rating": 297.3,
-       "pct": 69.2
-      },
-      "return": {
-       "ret1stWonPct": 33.3,
-       "ret2ndWonPct": 51.9,
-       "returnGamesWonPct": 18.2,
-       "bpConvPct": 15.4,
-       "rating": 118.8,
-       "pct": 7.7
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 15.4,
-       "bpSavedPct": 66.7,
-       "tbWinPct": 100,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 74.2,
-       "returnPtsWonPct": 38.9,
-       "rating": 1.51,
-       "pct": 100
-      },
-      "sample": {
-       "matches": 1,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 66,
-       "bpFaced": 3,
-       "bpChances": 13,
-       "tbPlayed": 1,
-       "decPlayed": 0
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 56.1,
-       "firstWonPct": 78.4,
-       "secondWonPct": 69,
-       "holdPct": 90.9,
-       "acesPerMatch": 7,
-       "dfPerMatch": 4,
-       "acesPerSG": 0.64,
-       "dfPerSG": 0.36,
-       "rating": 297.3,
-       "pct": 89.3
-      },
-      "return": {
-       "ret1stWonPct": 33.3,
-       "ret2ndWonPct": 51.9,
-       "returnGamesWonPct": 18.2,
-       "bpConvPct": 15.4,
-       "rating": 118.8,
-       "pct": 19.6
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 15.4,
-       "bpSavedPct": 66.7,
-       "tbWinPct": 100,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 74.2,
-       "returnPtsWonPct": 38.9,
-       "rating": 1.51,
-       "pct": 100
-      },
-      "sample": {
-       "matches": 1,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 66,
-       "bpFaced": 3,
-       "bpChances": 13,
-       "tbPlayed": 1,
-       "decPlayed": 0
-      }
-     },
-     "elo": {
-      "rating": 1417,
-      "rank": 336,
-      "pct": 12.4
-     }
-    },
-    "All": {
-     "last52": {
-      "serve": {
-       "firstInPct": 58.5,
-       "firstWonPct": 71.6,
-       "secondWonPct": 49.9,
-       "holdPct": 76.8,
-       "acesPerMatch": 4.3,
-       "dfPerMatch": 2.5,
-       "acesPerSG": 0.41,
-       "dfPerSG": 0.23,
-       "rating": 258.6,
-       "pct": 25.6
-      },
-      "return": {
-       "ret1stWonPct": 27.4,
-       "ret2ndWonPct": 45.2,
-       "returnGamesWonPct": 17.1,
-       "bpConvPct": 28.6,
-       "rating": 118.3,
-       "pct": 10.5
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 28.6,
-       "bpSavedPct": 54.8,
-       "tbWinPct": 33.3,
-       "decWinPct": 100,
-       "rating": 216.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 62.8,
-       "returnPtsWonPct": 33.2,
-       "rating": 0.89,
-       "pct": 10.7
-      },
-      "sample": {
-       "matches": 13,
-       "mdMatches": 5,
-       "qualUnknown": 0,
-       "svpt": 862,
-       "bpFaced": 42,
-       "bpChances": 42,
-       "tbPlayed": 6,
-       "decPlayed": 2
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 61.5,
-       "firstWonPct": 71.1,
-       "secondWonPct": 51.1,
-       "holdPct": 78,
-       "acesPerMatch": 5.3,
-       "dfPerMatch": 2.6,
-       "acesPerSG": 0.48,
-       "dfPerSG": 0.23,
-       "rating": 264.4,
-       "pct": 49
-      },
-      "return": {
-       "ret1stWonPct": 25.8,
-       "ret2ndWonPct": 44.8,
-       "returnGamesWonPct": 16.3,
-       "bpConvPct": 34.5,
-       "rating": 121.4,
-       "pct": 10.7
-      },
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 34.5,
-       "bpSavedPct": 60.6,
-       "tbWinPct": 45.5,
-       "decWinPct": 66.7,
-       "rating": 207.2,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 63.1,
-       "returnPtsWonPct": 32.1,
-       "rating": 0.87,
-       "pct": 6.5
-      },
-      "sample": {
-       "matches": 23,
-       "mdMatches": 10,
-       "qualUnknown": 0,
-       "svpt": 1590,
-       "bpFaced": 109,
-       "bpChances": 87,
-       "tbPlayed": 11,
-       "decPlayed": 6
-      }
-     },
-     "elo": {
-      "rating": 1433,
-      "rank": 353,
-      "pct": 7.4
      }
     }
    }
@@ -124769,7 +124769,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.27,
        "rating": 263.5,
-       "pct": 31.1
+       "pct": 30.9
       },
       "return": {
        "ret1stWonPct": 24.2,
@@ -124777,7 +124777,7 @@
        "returnGamesWonPct": 18.2,
        "bpConvPct": 37.8,
        "rating": 131.7,
-       "pct": 45.6
+       "pct": 46.7
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -124802,7 +124802,7 @@
        "servicePtsWonPct": 61.8,
        "returnPtsWonPct": 36.3,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 6,
@@ -125123,7 +125123,7 @@
        "acesPerSG": 0.41,
        "dfPerSG": 0.22,
        "rating": 260.1,
-       "pct": 28.4
+       "pct": 28
       },
       "return": {
        "ret1stWonPct": 27.9,
@@ -125255,7 +125255,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.39,
        "rating": 254.8,
-       "pct": 12.6
+       "pct": 12
       },
       "return": {
        "ret1stWonPct": 30.1,
@@ -125743,7 +125743,7 @@
        "returnGamesWonPct": 19.5,
        "bpConvPct": 37.3,
        "rating": 132.8,
-       "pct": 50
+       "pct": 50.5
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -125825,7 +125825,7 @@
        "servicePtsWonPct": 65.6,
        "returnPtsWonPct": 35.7,
        "rating": 1.04,
-       "pct": 75.6
+       "pct": 75.8
       },
       "sample": {
        "matches": 12,
@@ -126677,7 +126677,7 @@
        "servicePtsWonPct": 63.8,
        "returnPtsWonPct": 35.9,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 22,
@@ -126775,7 +126775,7 @@
        "acesPerSG": 0.54,
        "dfPerSG": 0.24,
        "rating": 255.8,
-       "pct": 14.2
+       "pct": 13.8
       },
       "return": {
        "ret1stWonPct": 30.4,
@@ -127643,7 +127643,7 @@
        "servicePtsWonPct": 64.5,
        "returnPtsWonPct": 34.9,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 21,
@@ -128088,7 +128088,7 @@
        "servicePtsWonPct": 63.5,
        "returnPtsWonPct": 39.1,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 21,
@@ -128223,7 +128223,7 @@
        "servicePtsWonPct": 63.3,
        "returnPtsWonPct": 31.9,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 9,
@@ -128247,7 +128247,7 @@
        "acesPerSG": 0.95,
        "dfPerSG": 0.3,
        "rating": 264.1,
-       "pct": 39.2
+       "pct": 38.8
       },
       "return": {
        "ret1stWonPct": 23.2,
@@ -128280,7 +128280,7 @@
        "servicePtsWonPct": 62.4,
        "returnPtsWonPct": 32.1,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 10,
@@ -128586,7 +128586,7 @@
        "servicePtsWonPct": 64.1,
        "returnPtsWonPct": 32.7,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 15,
@@ -130068,7 +130068,7 @@
        "returnGamesWonPct": 17.2,
        "bpConvPct": 38.8,
        "rating": 129.1,
-       "pct": 33.1
+       "pct": 33.5
       },
       "underPressure": {
        "bpSavedPct": 53.4,
@@ -130204,7 +130204,7 @@
        "returnGamesWonPct": 13.6,
        "bpConvPct": 47.4,
        "rating": 130.6,
-       "pct": 43.2
+       "pct": 43.7
       },
       "underPressure": {
        "bpSavedPct": 53.4,
@@ -131122,7 +131122,7 @@
        "servicePtsWonPct": 59.4,
        "returnPtsWonPct": 39.9,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 20,
@@ -131136,6 +131136,462 @@
       }
      },
      "elo": null
+    }
+   }
+  },
+  {
+   "playerKey": "68751",
+   "name": "M. Kouame",
+   "inRoster": true,
+   "matchesAll": {
+    "last52": 18,
+    "sinceBase": 20
+   },
+   "latestMatch": "2026-12-09",
+   "last52From": "2025-12-10",
+   "surfaces": {
+    "Hard": {
+     "last52": {
+      "serve": {
+       "firstInPct": 59.1,
+       "firstWonPct": 69.9,
+       "secondWonPct": 50,
+       "holdPct": 76.9,
+       "acesPerMatch": 6.6,
+       "dfPerMatch": 5.9,
+       "acesPerSG": 0.54,
+       "dfPerSG": 0.48,
+       "rating": 256.5,
+       "pct": 13.9
+      },
+      "return": {
+       "ret1stWonPct": 26.1,
+       "ret2ndWonPct": 46.1,
+       "returnGamesWonPct": 12.2,
+       "bpConvPct": 25.9,
+       "rating": 110.2,
+       "pct": 4.6
+      },
+      "underPressure": {
+       "bpSavedPct": 61.8,
+       "bpConvPct": 35.7,
+       "tbWinPct": 54.3,
+       "decWinPct": 66.7,
+       "rating": 218.5,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "last52",
+       "pct": 82
+      },
+      "underPressureAtp": {
+       "bpConvPct": 25.9,
+       "bpSavedPct": 65.9,
+       "tbWinPct": 50,
+       "decWinPct": 66.7,
+       "rating": 208.4,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 61.7,
+       "returnPtsWonPct": 33.4,
+       "rating": 0.87,
+       "pct": 7.4
+      },
+      "sample": {
+       "matches": 12,
+       "mdMatches": 8,
+       "qualUnknown": 1,
+       "svpt": 995,
+       "bpFaced": 85,
+       "bpChances": 58,
+       "tbPlayed": 4,
+       "decPlayed": 6
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 59.1,
+       "firstWonPct": 69.9,
+       "secondWonPct": 50,
+       "holdPct": 76.9,
+       "acesPerMatch": 6.6,
+       "dfPerMatch": 5.9,
+       "acesPerSG": 0.54,
+       "dfPerSG": 0.48,
+       "rating": 256.5,
+       "pct": 16.5
+      },
+      "return": {
+       "ret1stWonPct": 26.1,
+       "ret2ndWonPct": 46.1,
+       "returnGamesWonPct": 12.2,
+       "bpConvPct": 25.9,
+       "rating": 110.2,
+       "pct": 4.3
+      },
+      "underPressure": {
+       "bpSavedPct": 57.3,
+       "bpConvPct": 35.4,
+       "tbWinPct": 54.3,
+       "decWinPct": 47.5,
+       "rating": 194.6,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 52.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 25.9,
+       "bpSavedPct": 65.9,
+       "tbWinPct": 50,
+       "decWinPct": 66.7,
+       "rating": 208.4,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 61.7,
+       "returnPtsWonPct": 33.4,
+       "rating": 0.87,
+       "pct": 7.9
+      },
+      "sample": {
+       "matches": 12,
+       "mdMatches": 8,
+       "qualUnknown": 1,
+       "svpt": 995,
+       "bpFaced": 85,
+       "bpChances": 58,
+       "tbPlayed": 4,
+       "decPlayed": 6
+      }
+     },
+     "elo": {
+      "rating": 1571,
+      "rank": 159,
+      "pct": 45
+     }
+    },
+    "Clay": {
+     "last52": {
+      "serve": {
+       "firstInPct": 59.7,
+       "firstWonPct": 66.1,
+       "secondWonPct": 49,
+       "holdPct": 70.9,
+       "acesPerMatch": 5.8,
+       "dfPerMatch": 5.5,
+       "acesPerSG": 0.41,
+       "dfPerSG": 0.38,
+       "rating": 246.1,
+       "pct": 4.9
+      },
+      "return": {
+       "ret1stWonPct": 30.2,
+       "ret2ndWonPct": 48,
+       "returnGamesWonPct": 20.7,
+       "bpConvPct": 42.9,
+       "rating": 141.8,
+       "pct": 49.5
+      },
+      "underPressure": {
+       "bpSavedPct": 64.6,
+       "bpConvPct": 30.4,
+       "tbWinPct": 50,
+       "decWinPct": 66.7,
+       "rating": 211.7,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "last52",
+       "pct": 59.8
+      },
+      "underPressureAtp": {
+       "bpConvPct": 42.9,
+       "bpSavedPct": 64.3,
+       "tbWinPct": 66.7,
+       "decWinPct": 100,
+       "rating": 273.8,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 59.2,
+       "returnPtsWonPct": 37.4,
+       "rating": 0.92,
+       "pct": 10.7
+      },
+      "sample": {
+       "matches": 6,
+       "mdMatches": 5,
+       "qualUnknown": 0,
+       "svpt": 608,
+       "bpFaced": 56,
+       "bpChances": 35,
+       "tbPlayed": 3,
+       "decPlayed": 1
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 57.9,
+       "firstWonPct": 66.8,
+       "secondWonPct": 48.4,
+       "holdPct": 71,
+       "acesPerMatch": 5.3,
+       "dfPerMatch": 5.4,
+       "acesPerSG": 0.39,
+       "dfPerSG": 0.4,
+       "rating": 244,
+       "pct": 7.1
+      },
+      "return": {
+       "ret1stWonPct": 30.6,
+       "ret2ndWonPct": 47.6,
+       "returnGamesWonPct": 19.1,
+       "bpConvPct": 39.1,
+       "rating": 136.4,
+       "pct": 29.8
+      },
+      "underPressure": {
+       "bpSavedPct": 60.9,
+       "bpConvPct": 29,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 2,
+       "inclChallenger": true,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": 39.1,
+       "bpSavedPct": 62.3,
+       "tbWinPct": 66.7,
+       "decWinPct": 50,
+       "rating": 218.1,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 59.1,
+       "returnPtsWonPct": 37.3,
+       "rating": 0.91,
+       "pct": 14.9
+      },
+      "sample": {
+       "matches": 8,
+       "mdMatches": 5,
+       "qualUnknown": 0,
+       "svpt": 745,
+       "bpFaced": 69,
+       "bpChances": 46,
+       "tbPlayed": 3,
+       "decPlayed": 2
+      }
+     },
+     "elo": {
+      "rating": 1422,
+      "rank": 298,
+      "pct": 15.3
+     }
+    },
+    "Grass": {
+     "last52": {
+      "serve": null,
+      "return": null,
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "last52"
+      },
+      "underPressureAtp": {
+       "bpConvPct": null,
+       "bpSavedPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": null,
+      "sample": {
+       "matches": 0,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 0,
+       "bpFaced": 0,
+       "bpChances": 0,
+       "tbPlayed": 0,
+       "decPlayed": 0
+      }
+     },
+     "sinceBase": {
+      "serve": null,
+      "return": null,
+      "underPressure": {
+       "bpSavedPct": null,
+       "bpConvPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "estimated": false,
+       "components": 0,
+       "inclChallenger": false,
+       "srScope": "career"
+      },
+      "underPressureAtp": {
+       "bpConvPct": null,
+       "bpSavedPct": null,
+       "tbWinPct": null,
+       "decWinPct": null,
+       "rating": null,
+       "rule": "atp"
+      },
+      "dominanceRatio": null,
+      "sample": {
+       "matches": 0,
+       "mdMatches": 0,
+       "qualUnknown": 0,
+       "svpt": 0,
+       "bpFaced": 0,
+       "bpChances": 0,
+       "tbPlayed": 0,
+       "decPlayed": 0
+      }
+     },
+     "elo": {
+      "rating": 1502,
+      "rank": 189,
+      "pct": 36.7
+     }
+    },
+    "All": {
+     "last52": {
+      "serve": {
+       "firstInPct": 59.3,
+       "firstWonPct": 68.5,
+       "secondWonPct": 49.6,
+       "holdPct": 74.7,
+       "acesPerMatch": 6.3,
+       "dfPerMatch": 5.8,
+       "acesPerSG": 0.49,
+       "dfPerSG": 0.45,
+       "rating": 252.6,
+       "pct": 12.5
+      },
+      "return": {
+       "ret1stWonPct": 27.6,
+       "ret2ndWonPct": 46.9,
+       "returnGamesWonPct": 15.3,
+       "bpConvPct": 32.3,
+       "rating": 122,
+       "pct": 15.5
+      },
+      "underPressure": {
+       "bpSavedPct": 64.7,
+       "bpConvPct": 34,
+       "tbWinPct": 80,
+       "decWinPct": 80,
+       "rating": 258.7,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": false,
+       "srScope": "last52",
+       "pct": 98.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 32.3,
+       "bpSavedPct": 65.2,
+       "tbWinPct": 57.1,
+       "decWinPct": 71.4,
+       "rating": 226.1,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 60.8,
+       "returnPtsWonPct": 34.9,
+       "rating": 0.89,
+       "pct": 10.3
+      },
+      "sample": {
+       "matches": 18,
+       "mdMatches": 13,
+       "qualUnknown": 1,
+       "svpt": 1603,
+       "bpFaced": 141,
+       "bpChances": 93,
+       "tbPlayed": 7,
+       "decPlayed": 7
+      }
+     },
+     "sinceBase": {
+      "serve": {
+       "firstInPct": 58.6,
+       "firstWonPct": 68.6,
+       "secondWonPct": 49.3,
+       "holdPct": 74.4,
+       "acesPerMatch": 6,
+       "dfPerMatch": 5.7,
+       "acesPerSG": 0.48,
+       "dfPerSG": 0.45,
+       "rating": 251.2,
+       "pct": 11.8
+      },
+      "return": {
+       "ret1stWonPct": 28,
+       "ret2ndWonPct": 46.8,
+       "returnGamesWonPct": 15.1,
+       "bpConvPct": 31.7,
+       "rating": 121.6,
+       "pct": 11.5
+      },
+      "underPressure": {
+       "bpSavedPct": 57.8,
+       "bpConvPct": 34.8,
+       "tbWinPct": 52.7,
+       "decWinPct": 41.4,
+       "rating": 186.7,
+       "estimated": false,
+       "components": 4,
+       "inclChallenger": true,
+       "srScope": "career",
+       "pct": 32.9
+      },
+      "underPressureAtp": {
+       "bpConvPct": 31.7,
+       "bpSavedPct": 64.3,
+       "tbWinPct": 57.1,
+       "decWinPct": 62.5,
+       "rating": 215.7,
+       "rule": "atp"
+      },
+      "dominanceRatio": {
+       "servicePtsWonPct": 60.6,
+       "returnPtsWonPct": 35.1,
+       "rating": 0.89,
+       "pct": 10.5
+      },
+      "sample": {
+       "matches": 20,
+       "mdMatches": 13,
+       "qualUnknown": 1,
+       "svpt": 1740,
+       "bpFaced": 154,
+       "bpChances": 104,
+       "tbPlayed": 7,
+       "decPlayed": 8
+      }
+     },
+     "elo": {
+      "rating": 1604,
+      "rank": 169,
+      "pct": 42.6
+     }
     }
    }
   },
@@ -132494,7 +132950,7 @@
        "servicePtsWonPct": 60.6,
        "returnPtsWonPct": 35.7,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 11,
@@ -132518,7 +132974,7 @@
        "acesPerSG": 0.17,
        "dfPerSG": 0.17,
        "rating": 251,
-       "pct": 11.5
+       "pct": 11.2
       },
       "return": {
        "ret1stWonPct": 28.2,
@@ -132551,7 +133007,7 @@
        "servicePtsWonPct": 59,
        "returnPtsWonPct": 36.1,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 19,
@@ -132657,7 +133113,7 @@
        "returnGamesWonPct": 10.6,
        "bpConvPct": 36.8,
        "rating": 109.2,
-       "pct": 4.1
+       "pct": 3.7
       },
       "underPressure": {
        "bpSavedPct": 51.7,
@@ -133021,462 +133477,6 @@
       "rating": 1527,
       "rank": 242,
       "pct": 25.2
-     }
-    }
-   }
-  },
-  {
-   "playerKey": "68751",
-   "name": "M. Kouame",
-   "inRoster": true,
-   "matchesAll": {
-    "last52": 17,
-    "sinceBase": 19
-   },
-   "latestMatch": "2026-11-03",
-   "last52From": "2025-11-04",
-   "surfaces": {
-    "Hard": {
-     "last52": {
-      "serve": {
-       "firstInPct": 58.6,
-       "firstWonPct": 68.6,
-       "secondWonPct": 50,
-       "holdPct": 76.5,
-       "acesPerMatch": 6.2,
-       "dfPerMatch": 5.8,
-       "acesPerSG": 0.52,
-       "dfPerSG": 0.48,
-       "rating": 254.1,
-       "pct": 11.7
-      },
-      "return": {
-       "ret1stWonPct": 25.7,
-       "ret2ndWonPct": 46.8,
-       "returnGamesWonPct": 11.9,
-       "bpConvPct": 24.1,
-       "rating": 108.5,
-       "pct": 3.6
-      },
-      "underPressure": {
-       "bpSavedPct": 61.8,
-       "bpConvPct": 35.7,
-       "tbWinPct": 54.3,
-       "decWinPct": 66.7,
-       "rating": 218.5,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "last52",
-       "pct": 82
-      },
-      "underPressureAtp": {
-       "bpConvPct": 24.1,
-       "bpSavedPct": 66.2,
-       "tbWinPct": 50,
-       "decWinPct": 60,
-       "rating": 200.3,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 60.9,
-       "returnPtsWonPct": 33.4,
-       "rating": 0.85,
-       "pct": 6.3
-      },
-      "sample": {
-       "matches": 11,
-       "mdMatches": 8,
-       "qualUnknown": 0,
-       "svpt": 902,
-       "bpFaced": 77,
-       "bpChances": 54,
-       "tbPlayed": 4,
-       "decPlayed": 5
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 58.6,
-       "firstWonPct": 68.6,
-       "secondWonPct": 50,
-       "holdPct": 76.5,
-       "acesPerMatch": 6.2,
-       "dfPerMatch": 5.8,
-       "acesPerSG": 0.52,
-       "dfPerSG": 0.48,
-       "rating": 254.1,
-       "pct": 11.2
-      },
-      "return": {
-       "ret1stWonPct": 25.7,
-       "ret2ndWonPct": 46.8,
-       "returnGamesWonPct": 11.9,
-       "bpConvPct": 24.1,
-       "rating": 108.5,
-       "pct": 3.9
-      },
-      "underPressure": {
-       "bpSavedPct": 57.3,
-       "bpConvPct": 35.4,
-       "tbWinPct": 54.3,
-       "decWinPct": 47.5,
-       "rating": 194.6,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 52.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 24.1,
-       "bpSavedPct": 66.2,
-       "tbWinPct": 50,
-       "decWinPct": 60,
-       "rating": 200.3,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 60.9,
-       "returnPtsWonPct": 33.4,
-       "rating": 0.85,
-       "pct": 5.9
-      },
-      "sample": {
-       "matches": 11,
-       "mdMatches": 8,
-       "qualUnknown": 0,
-       "svpt": 902,
-       "bpFaced": 77,
-       "bpChances": 54,
-       "tbPlayed": 4,
-       "decPlayed": 5
-      }
-     },
-     "elo": {
-      "rating": 1571,
-      "rank": 159,
-      "pct": 45
-     }
-    },
-    "Clay": {
-     "last52": {
-      "serve": {
-       "firstInPct": 59.7,
-       "firstWonPct": 66.1,
-       "secondWonPct": 49,
-       "holdPct": 70.9,
-       "acesPerMatch": 5.8,
-       "dfPerMatch": 5.5,
-       "acesPerSG": 0.41,
-       "dfPerSG": 0.38,
-       "rating": 246.1,
-       "pct": 4.9
-      },
-      "return": {
-       "ret1stWonPct": 30.2,
-       "ret2ndWonPct": 48,
-       "returnGamesWonPct": 20.7,
-       "bpConvPct": 42.9,
-       "rating": 141.8,
-       "pct": 49.5
-      },
-      "underPressure": {
-       "bpSavedPct": 64.6,
-       "bpConvPct": 30.4,
-       "tbWinPct": 50,
-       "decWinPct": 66.7,
-       "rating": 211.7,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "last52",
-       "pct": 59.8
-      },
-      "underPressureAtp": {
-       "bpConvPct": 42.9,
-       "bpSavedPct": 64.3,
-       "tbWinPct": 66.7,
-       "decWinPct": 100,
-       "rating": 273.8,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 59.2,
-       "returnPtsWonPct": 37.4,
-       "rating": 0.92,
-       "pct": 10.7
-      },
-      "sample": {
-       "matches": 6,
-       "mdMatches": 5,
-       "qualUnknown": 0,
-       "svpt": 608,
-       "bpFaced": 56,
-       "bpChances": 35,
-       "tbPlayed": 3,
-       "decPlayed": 1
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 57.9,
-       "firstWonPct": 66.8,
-       "secondWonPct": 48.4,
-       "holdPct": 71,
-       "acesPerMatch": 5.3,
-       "dfPerMatch": 5.4,
-       "acesPerSG": 0.39,
-       "dfPerSG": 0.4,
-       "rating": 244,
-       "pct": 7.1
-      },
-      "return": {
-       "ret1stWonPct": 30.6,
-       "ret2ndWonPct": 47.6,
-       "returnGamesWonPct": 19.1,
-       "bpConvPct": 39.1,
-       "rating": 136.4,
-       "pct": 29.8
-      },
-      "underPressure": {
-       "bpSavedPct": 60.9,
-       "bpConvPct": 29,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 2,
-       "inclChallenger": true,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": 39.1,
-       "bpSavedPct": 62.3,
-       "tbWinPct": 66.7,
-       "decWinPct": 50,
-       "rating": 218.1,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 59.1,
-       "returnPtsWonPct": 37.3,
-       "rating": 0.91,
-       "pct": 14.9
-      },
-      "sample": {
-       "matches": 8,
-       "mdMatches": 5,
-       "qualUnknown": 0,
-       "svpt": 745,
-       "bpFaced": 69,
-       "bpChances": 46,
-       "tbPlayed": 3,
-       "decPlayed": 2
-      }
-     },
-     "elo": {
-      "rating": 1422,
-      "rank": 298,
-      "pct": 15.3
-     }
-    },
-    "Grass": {
-     "last52": {
-      "serve": null,
-      "return": null,
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "last52"
-      },
-      "underPressureAtp": {
-       "bpConvPct": null,
-       "bpSavedPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": null,
-      "sample": {
-       "matches": 0,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 0,
-       "bpFaced": 0,
-       "bpChances": 0,
-       "tbPlayed": 0,
-       "decPlayed": 0
-      }
-     },
-     "sinceBase": {
-      "serve": null,
-      "return": null,
-      "underPressure": {
-       "bpSavedPct": null,
-       "bpConvPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "estimated": false,
-       "components": 0,
-       "inclChallenger": false,
-       "srScope": "career"
-      },
-      "underPressureAtp": {
-       "bpConvPct": null,
-       "bpSavedPct": null,
-       "tbWinPct": null,
-       "decWinPct": null,
-       "rating": null,
-       "rule": "atp"
-      },
-      "dominanceRatio": null,
-      "sample": {
-       "matches": 0,
-       "mdMatches": 0,
-       "qualUnknown": 0,
-       "svpt": 0,
-       "bpFaced": 0,
-       "bpChances": 0,
-       "tbPlayed": 0,
-       "decPlayed": 0
-      }
-     },
-     "elo": {
-      "rating": 1502,
-      "rank": 189,
-      "pct": 36.7
-     }
-    },
-    "All": {
-     "last52": {
-      "serve": {
-       "firstInPct": 59.1,
-       "firstWonPct": 67.6,
-       "secondWonPct": 49.6,
-       "holdPct": 74.3,
-       "acesPerMatch": 6.1,
-       "dfPerMatch": 5.7,
-       "acesPerSG": 0.47,
-       "dfPerSG": 0.44,
-       "rating": 250.9,
-       "pct": 9.5
-      },
-      "return": {
-       "ret1stWonPct": 27.4,
-       "ret2ndWonPct": 47.3,
-       "returnGamesWonPct": 15.4,
-       "bpConvPct": 31.5,
-       "rating": 121.6,
-       "pct": 14.7
-      },
-      "underPressure": {
-       "bpSavedPct": 64.7,
-       "bpConvPct": 34,
-       "tbWinPct": 80,
-       "decWinPct": 80,
-       "rating": 258.7,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": false,
-       "srScope": "last52",
-       "pct": 98.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 31.5,
-       "bpSavedPct": 65.4,
-       "tbWinPct": 57.1,
-       "decWinPct": 66.7,
-       "rating": 220.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 60.2,
-       "returnPtsWonPct": 35,
-       "rating": 0.88,
-       "pct": 9.1
-      },
-      "sample": {
-       "matches": 17,
-       "mdMatches": 13,
-       "qualUnknown": 0,
-       "svpt": 1510,
-       "bpFaced": 133,
-       "bpChances": 89,
-       "tbPlayed": 7,
-       "decPlayed": 6
-      }
-     },
-     "sinceBase": {
-      "serve": {
-       "firstInPct": 58.3,
-       "firstWonPct": 67.8,
-       "secondWonPct": 49.3,
-       "holdPct": 74.1,
-       "acesPerMatch": 5.8,
-       "dfPerMatch": 5.6,
-       "acesPerSG": 0.46,
-       "dfPerSG": 0.45,
-       "rating": 249.6,
-       "pct": 8.9
-      },
-      "return": {
-       "ret1stWonPct": 27.9,
-       "ret2ndWonPct": 47.2,
-       "returnGamesWonPct": 15.2,
-       "bpConvPct": 31,
-       "rating": 121.2,
-       "pct": 9.9
-      },
-      "underPressure": {
-       "bpSavedPct": 57.8,
-       "bpConvPct": 34.8,
-       "tbWinPct": 52.7,
-       "decWinPct": 41.4,
-       "rating": 186.7,
-       "estimated": false,
-       "components": 4,
-       "inclChallenger": true,
-       "srScope": "career",
-       "pct": 32.9
-      },
-      "underPressureAtp": {
-       "bpConvPct": 31,
-       "bpSavedPct": 64.4,
-       "tbWinPct": 57.1,
-       "decWinPct": 57.1,
-       "rating": 209.7,
-       "rule": "atp"
-      },
-      "dominanceRatio": {
-       "servicePtsWonPct": 60,
-       "returnPtsWonPct": 35.2,
-       "rating": 0.88,
-       "pct": 8.3
-      },
-      "sample": {
-       "matches": 19,
-       "mdMatches": 13,
-       "qualUnknown": 0,
-       "svpt": 1647,
-       "bpFaced": 146,
-       "bpChances": 100,
-       "tbPlayed": 7,
-       "decPlayed": 7
-      }
-     },
-     "elo": {
-      "rating": 1604,
-      "rank": 169,
-      "pct": 42.6
      }
     }
    }
@@ -133900,7 +133900,7 @@
        "servicePtsWonPct": 61.8,
        "returnPtsWonPct": 40.9,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 11,
@@ -134398,7 +134398,7 @@
        "servicePtsWonPct": 60.7,
        "returnPtsWonPct": 34.5,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 19,
@@ -135506,7 +135506,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 31.6,
        "rating": 0.87,
-       "pct": 8.1
+       "pct": 7.9
       },
       "sample": {
        "matches": 13,
@@ -135777,7 +135777,7 @@
        "returnGamesWonPct": 15.4,
        "bpConvPct": 32.8,
        "rating": 121.7,
-       "pct": 15.3
+       "pct": 14.9
       },
       "underPressure": {
        "bpSavedPct": 58.3,
@@ -135861,7 +135861,7 @@
        "servicePtsWonPct": 62.3,
        "returnPtsWonPct": 33.1,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 18,
@@ -136334,7 +136334,7 @@
        "returnGamesWonPct": 19.3,
        "bpConvPct": 38.9,
        "rating": 135.3,
-       "pct": 47.2
+       "pct": 47.4
       },
       "underPressure": {
        "bpSavedPct": 56.7,
@@ -136462,7 +136462,7 @@
        "acesPerSG": 0.67,
        "dfPerSG": 0.12,
        "rating": 271.4,
-       "pct": 62
+       "pct": 61.6
       },
       "return": {
        "ret1stWonPct": 25.2,
@@ -137419,7 +137419,7 @@
        "servicePtsWonPct": 63,
        "returnPtsWonPct": 35.5,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 12,
@@ -137802,7 +137802,7 @@
        "returnGamesWonPct": 21.5,
        "bpConvPct": 36.2,
        "rating": 135.7,
-       "pct": 49.8
+       "pct": 50.2
       },
       "underPressure": {
        "bpSavedPct": 66.4,
@@ -137960,7 +137960,7 @@
        "servicePtsWonPct": 65.9,
        "returnPtsWonPct": 29.4,
        "rating": 0.86,
-       "pct": 7.3
+       "pct": 6.9
       },
       "sample": {
        "matches": 6,
@@ -138211,7 +138211,7 @@
        "servicePtsWonPct": 66.5,
        "returnPtsWonPct": 29.5,
        "rating": 0.88,
-       "pct": 9.1
+       "pct": 8.9
       },
       "sample": {
        "matches": 4,
@@ -138401,7 +138401,7 @@
        "servicePtsWonPct": 57.8,
        "returnPtsWonPct": 36.8,
        "rating": 0.87,
-       "pct": 8.1
+       "pct": 7.9
       },
       "sample": {
        "matches": 8,
@@ -138645,7 +138645,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.32,
        "rating": 260.6,
-       "pct": 30.6
+       "pct": 30.2
       },
       "return": {
        "ret1stWonPct": 30.5,
@@ -138737,7 +138737,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 35.5,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 17,
@@ -139108,7 +139108,7 @@
        "servicePtsWonPct": 61.1,
        "returnPtsWonPct": 35.3,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 3,
@@ -139582,7 +139582,7 @@
        "returnGamesWonPct": 20.9,
        "bpConvPct": 38.4,
        "rating": 136.9,
-       "pct": 56.2
+       "pct": 56.3
       },
       "underPressure": {
        "bpSavedPct": 54.7,
@@ -139801,7 +139801,7 @@
        "servicePtsWonPct": 61.7,
        "returnPtsWonPct": 31.2,
        "rating": 0.81,
-       "pct": 2
+       "pct": 1.8
       },
       "sample": {
        "matches": 9,
@@ -140196,7 +140196,7 @@
        "acesPerSG": 0.49,
        "dfPerSG": 0.23,
        "rating": 256.3,
-       "pct": 14.2
+       "pct": 13.7
       },
       "return": {
        "ret1stWonPct": 27.6,
@@ -140229,7 +140229,7 @@
        "servicePtsWonPct": 62.2,
        "returnPtsWonPct": 35.8,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 4,
@@ -140261,7 +140261,7 @@
        "returnGamesWonPct": 13,
        "bpConvPct": 25.7,
        "rating": 110.1,
-       "pct": 4.5
+       "pct": 4.1
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -140286,7 +140286,7 @@
        "servicePtsWonPct": 59.9,
        "returnPtsWonPct": 33.1,
        "rating": 0.82,
-       "pct": 2.8
+       "pct": 2.4
       },
       "sample": {
        "matches": 6,
@@ -140559,7 +140559,7 @@
        "acesPerSG": 0.4,
        "dfPerSG": 0.22,
        "rating": 260.2,
-       "pct": 28.8
+       "pct": 28.4
       },
       "return": {
        "ret1stWonPct": 26.1,
@@ -140783,7 +140783,7 @@
        "servicePtsWonPct": 58.2,
        "returnPtsWonPct": 34.5,
        "rating": 0.83,
-       "pct": 3.7
+       "pct": 3.5
       },
       "sample": {
        "matches": 3,
@@ -141056,7 +141056,7 @@
        "acesPerSG": 0.14,
        "dfPerSG": 0.27,
        "rating": 252.1,
-       "pct": 11.7
+       "pct": 11.3
       },
       "return": {
        "ret1stWonPct": 30.3,
@@ -141121,7 +141121,7 @@
        "returnGamesWonPct": 21.3,
        "bpConvPct": 35.8,
        "rating": 135.8,
-       "pct": 50.5
+       "pct": 50.8
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -141620,7 +141620,7 @@
        "servicePtsWonPct": 62.9,
        "returnPtsWonPct": 32.2,
        "rating": 0.87,
-       "pct": 6.5
+       "pct": 6.3
       },
       "sample": {
        "matches": 15,
@@ -141697,7 +141697,7 @@
        "servicePtsWonPct": 58.8,
        "returnPtsWonPct": 35.6,
        "rating": 0.86,
-       "pct": 6.8
+       "pct": 6.3
       },
       "sample": {
        "matches": 1,
@@ -142572,7 +142572,7 @@
        "returnGamesWonPct": 13.2,
        "bpConvPct": 26.3,
        "rating": 108.5,
-       "pct": 3.6
+       "pct": 3.3
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -142629,7 +142629,7 @@
        "returnGamesWonPct": 13.2,
        "bpConvPct": 26.3,
        "rating": 108.5,
-       "pct": 3.9
+       "pct": 3.7
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -142654,7 +142654,7 @@
        "servicePtsWonPct": 61.4,
        "returnPtsWonPct": 32,
        "rating": 0.83,
-       "pct": 3.7
+       "pct": 3.5
       },
       "sample": {
        "matches": 4,
@@ -144962,7 +144962,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.42,
        "rating": 263.5,
-       "pct": 31.1
+       "pct": 30.9
       },
       "return": {
        "ret1stWonPct": 23.1,
@@ -145019,7 +145019,7 @@
        "acesPerSG": 0.46,
        "dfPerSG": 0.42,
        "rating": 263.5,
-       "pct": 37.2
+       "pct": 37
       },
       "return": {
        "ret1stWonPct": 23.1,
@@ -145941,7 +145941,7 @@
        "returnGamesWonPct": 21.2,
        "bpConvPct": 28.6,
        "rating": 131.8,
-       "pct": 46.2
+       "pct": 47.3
       },
       "underPressure": {
        "bpSavedPct": 48.7,
@@ -146249,7 +146249,7 @@
        "returnGamesWonPct": 23.6,
        "bpConvPct": 30.9,
        "rating": 137,
-       "pct": 56.9
+       "pct": 57.3
       },
       "underPressure": {
        "bpSavedPct": 48.8,
@@ -146307,7 +146307,7 @@
        "returnGamesWonPct": 20.5,
        "bpConvPct": 30.7,
        "rating": 130,
-       "pct": 27.5
+       "pct": 27.8
       },
       "underPressure": {
        "bpSavedPct": 57.5,
@@ -146763,7 +146763,7 @@
        "acesPerSG": 0.15,
        "dfPerSG": 0.12,
        "rating": 250.3,
-       "pct": 9.7
+       "pct": 9.4
       },
       "return": {
        "ret1stWonPct": 32.8,
@@ -146796,7 +146796,7 @@
        "servicePtsWonPct": 57.4,
        "returnPtsWonPct": 37.6,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 13,
@@ -146873,7 +146873,7 @@
        "servicePtsWonPct": 61.7,
        "returnPtsWonPct": 41,
        "rating": 1.07,
-       "pct": 80.3
+       "pct": 80.6
       },
       "sample": {
        "matches": 3,
@@ -147190,7 +147190,7 @@
        "servicePtsWonPct": 61.7,
        "returnPtsWonPct": 41,
        "rating": 1.07,
-       "pct": 83.5
+       "pct": 83.7
       },
       "sample": {
        "matches": 3,
@@ -147299,7 +147299,7 @@
        "returnGamesWonPct": 12.5,
        "bpConvPct": 50,
        "rating": 129.8,
-       "pct": 41.3
+       "pct": 41.8
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -148272,7 +148272,7 @@
        "servicePtsWonPct": 69.8,
        "returnPtsWonPct": 28.8,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 1,
@@ -148669,7 +148669,7 @@
        "servicePtsWonPct": 58.6,
        "returnPtsWonPct": 40.5,
        "rating": 0.98,
-       "pct": 50.6
+       "pct": 50.8
       },
       "sample": {
        "matches": 13,
@@ -148803,7 +148803,7 @@
        "servicePtsWonPct": 55.9,
        "returnPtsWonPct": 36.1,
        "rating": 0.82,
-       "pct": 2.8
+       "pct": 2.4
       },
       "sample": {
        "matches": 3,
@@ -149166,7 +149166,7 @@
        "servicePtsWonPct": 63.7,
        "returnPtsWonPct": 36,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 13,
@@ -149244,7 +149244,7 @@
        "servicePtsWonPct": 57.8,
        "returnPtsWonPct": 40.6,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 7,
@@ -149532,7 +149532,7 @@
        "returnGamesWonPct": 24.4,
        "bpConvPct": 28.8,
        "rating": 137.3,
-       "pct": 57.9
+       "pct": 58.3
       },
       "underPressure": {
        "bpSavedPct": 49.1,
@@ -149616,7 +149616,7 @@
        "servicePtsWonPct": 56.2,
        "returnPtsWonPct": 38.3,
        "rating": 0.87,
-       "pct": 6.5
+       "pct": 6.3
       },
       "sample": {
        "matches": 12,
@@ -150474,7 +150474,7 @@
        "acesPerSG": 0.2,
        "dfPerSG": 0.14,
        "rating": 261.6,
-       "pct": 31.7
+       "pct": 31.3
       },
       "return": {
        "ret1stWonPct": 29.9,
@@ -150539,7 +150539,7 @@
        "returnGamesWonPct": 17.3,
        "bpConvPct": 35.9,
        "rating": 130.7,
-       "pct": 30.1
+       "pct": 30.4
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -150616,7 +150616,7 @@
        "returnGamesWonPct": 14.7,
        "bpConvPct": 22.7,
        "rating": 108.5,
-       "pct": 3.6
+       "pct": 3.3
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -150673,7 +150673,7 @@
        "returnGamesWonPct": 14.7,
        "bpConvPct": 22.7,
        "rating": 108.5,
-       "pct": 3.9
+       "pct": 3.7
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -150979,7 +150979,7 @@
        "returnGamesWonPct": 20,
        "bpConvPct": 34.9,
        "rating": 129,
-       "pct": 32.9
+       "pct": 33.3
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -151036,7 +151036,7 @@
        "returnGamesWonPct": 16.5,
        "bpConvPct": 34.7,
        "rating": 121.4,
-       "pct": 10.7
+       "pct": 10.5
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -151976,7 +151976,7 @@
        "acesPerSG": 0.6,
        "dfPerSG": 0.2,
        "rating": 265.7,
-       "pct": 52.3
+       "pct": 51.9
       },
       "return": {
        "ret1stWonPct": 21.8,
@@ -152053,7 +152053,7 @@
        "acesPerSG": 0.36,
        "dfPerSG": 0.26,
        "rating": 255.8,
-       "pct": 14.2
+       "pct": 13.7
       },
       "return": {
        "ret1stWonPct": 29.4,
@@ -152086,7 +152086,7 @@
        "servicePtsWonPct": 61.3,
        "returnPtsWonPct": 41.7,
        "rating": 1.08,
-       "pct": 82
+       "pct": 82.5
       },
       "sample": {
        "matches": 8,
@@ -152370,7 +152370,7 @@
        "acesPerSG": 0.34,
        "dfPerSG": 0.26,
        "rating": 252.6,
-       "pct": 12.7
+       "pct": 12.5
       },
       "return": {
        "ret1stWonPct": 28.8,
@@ -152537,7 +152537,7 @@
        "servicePtsWonPct": 59.2,
        "returnPtsWonPct": 39.3,
        "rating": 0.96,
-       "pct": 39.3
+       "pct": 39.6
       },
       "sample": {
        "matches": 5,
@@ -152900,7 +152900,7 @@
        "servicePtsWonPct": 61.6,
        "returnPtsWonPct": 38.4,
        "rating": 1,
-       "pct": 57.9
+       "pct": 58.1
       },
       "sample": {
        "matches": 12,
@@ -153351,7 +153351,7 @@
        "returnGamesWonPct": 17.5,
        "bpConvPct": 45.7,
        "rating": 135.5,
-       "pct": 48.2
+       "pct": 48.5
       },
       "underPressure": {
        "bpSavedPct": 51.1,
@@ -153474,7 +153474,7 @@
        "acesPerSG": 0.39,
        "dfPerSG": 0.16,
        "rating": 254.7,
-       "pct": 12.4
+       "pct": 12
       },
       "return": {
        "ret1stWonPct": 28.2,
@@ -153507,7 +153507,7 @@
        "servicePtsWonPct": 60.6,
        "returnPtsWonPct": 32.8,
        "rating": 0.83,
-       "pct": 3.7
+       "pct": 3.5
       },
       "sample": {
        "matches": 10,
@@ -154375,7 +154375,7 @@
        "servicePtsWonPct": 62.5,
        "returnPtsWonPct": 35.5,
        "rating": 0.95,
-       "pct": 35.2
+       "pct": 35.5
       },
       "sample": {
        "matches": 4,
@@ -154407,7 +154407,7 @@
        "returnGamesWonPct": 19.8,
        "bpConvPct": 33.9,
        "rating": 132.2,
-       "pct": 43.7
+       "pct": 44.5
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -155288,7 +155288,7 @@
        "servicePtsWonPct": 58,
        "returnPtsWonPct": 35.5,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 4,
@@ -155628,7 +155628,7 @@
        "servicePtsWonPct": 60.2,
        "returnPtsWonPct": 35.1,
        "rating": 0.88,
-       "pct": 8.3
+       "pct": 7.9
       },
       "sample": {
        "matches": 11,
@@ -155705,7 +155705,7 @@
        "servicePtsWonPct": 61.1,
        "returnPtsWonPct": 33.9,
        "rating": 0.87,
-       "pct": 7.7
+       "pct": 7.4
       },
       "sample": {
        "matches": 4,
@@ -156043,7 +156043,7 @@
        "returnGamesWonPct": 17.5,
        "bpConvPct": 37.8,
        "rating": 128.7,
-       "pct": 32.7
+       "pct": 32.9
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -156068,7 +156068,7 @@
        "servicePtsWonPct": 61.6,
        "returnPtsWonPct": 34.9,
        "rating": 0.91,
-       "pct": 17.1
+       "pct": 16.9
       },
       "sample": {
        "matches": 8,
@@ -156125,7 +156125,7 @@
        "servicePtsWonPct": 60.9,
        "returnPtsWonPct": 34.7,
        "rating": 0.89,
-       "pct": 10.7
+       "pct": 10.5
       },
       "sample": {
        "matches": 11,
@@ -157167,7 +157167,7 @@
        "servicePtsWonPct": 66.7,
        "returnPtsWonPct": 28.4,
        "rating": 0.85,
-       "pct": 5.9
+       "pct": 5.7
       },
       "sample": {
        "matches": 4,
@@ -157448,7 +157448,7 @@
        "returnGamesWonPct": 20.8,
        "bpConvPct": 38.1,
        "rating": 137,
-       "pct": 56.9
+       "pct": 57.3
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -157530,7 +157530,7 @@
        "servicePtsWonPct": 60.7,
        "returnPtsWonPct": 38.8,
        "rating": 0.99,
-       "pct": 57.1
+       "pct": 57.3
       },
       "sample": {
        "matches": 11,
@@ -157582,7 +157582,7 @@
        "returnGamesWonPct": 19.4,
        "bpConvPct": 33.9,
        "rating": 132.2,
-       "pct": 48.4
+       "pct": 48.9
       },
       "underPressure": {
        "bpSavedPct": null,
@@ -157845,7 +157845,7 @@
        "acesPerSG": 0.3,
        "dfPerSG": 0.2,
        "rating": 259.1,
-       "pct": 27
+       "pct": 26.6
       },
       "return": {
        "ret1stWonPct": 28.2,
@@ -157902,7 +157902,7 @@
        "acesPerSG": 0.26,
        "dfPerSG": 0.2,
        "rating": 250.9,
-       "pct": 11
+       "pct": 10.7
       },
       "return": {
        "ret1stWonPct": 27.5,
@@ -158036,7 +158036,7 @@
        "acesPerSG": 0.67,
        "dfPerSG": 0.26,
        "rating": 264.1,
-       "pct": 39.2
+       "pct": 38.8
       },
       "return": {
        "ret1stWonPct": 21,
@@ -158384,7 +158384,7 @@
        "acesPerSG": 0.37,
        "dfPerSG": 0.37,
        "rating": 255.8,
-       "pct": 14.2
+       "pct": 13.7
       },
       "return": {
        "ret1stWonPct": 32.4,
@@ -158417,7 +158417,7 @@
        "servicePtsWonPct": 61.6,
        "returnPtsWonPct": 41.1,
        "rating": 1.07,
-       "pct": 80.3
+       "pct": 80.6
       },
       "sample": {
        "matches": 7,
@@ -158441,7 +158441,7 @@
        "acesPerSG": 0.37,
        "dfPerSG": 0.37,
        "rating": 255.8,
-       "pct": 14.2
+       "pct": 13.8
       },
       "return": {
        "ret1stWonPct": 32.4,
