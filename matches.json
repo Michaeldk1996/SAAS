@@ -1567,11 +1567,22 @@
         }
       ]
     },
-    "live": false,
-    "liveStatus": null,
-    "liveScore": null,
-    "liveGameScore": null,
-    "liveServer": null,
+    "live": true,
+    "liveStatus": "Set 2",
+    "liveScore": [
+      {
+        "set": 1,
+        "p1": 2,
+        "p2": 4
+      },
+      {
+        "set": 2,
+        "p1": 1,
+        "p2": 0
+      }
+    ],
+    "liveGameScore": "0 - 30",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/68751_m-kouame.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/69812_p-basile.jpg",
     "tournamentKey": "2793",
@@ -2349,7 +2360,10 @@
       "edgeVsPinnacleP1": 0.0064,
       "edgeVsPinnacleP2": -0.0064,
       "ts": "2026-12-09T08:46:19.334Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12185243",
