@@ -191,9 +191,9 @@ test('Returning headline: from an injury only when a source named a body part or
   assert.match(o.text, /^Back after 8 weeks: .* Last on file from his time away: 1 May, Rome, withdrew \(fatigue\)\.$/);
 });
 
-import { TOUR_GAP_DAYS } from './news-ticker/returning.mjs';
+import { TOUR_GAP_DAYS, TOUR_GAP_DAYS_PLAYING, LITTLE_MATCHES } from './news-ticker/returning.mjs';
 test('Returning: 6+ months off the ATP Tour while playing lower down is told as such, with what he played meanwhile', () => {
-  assert.equal(TOUR_GAP_DAYS, 183);
+  assert.equal(TOUR_GAP_DAYS, 183); assert.equal(TOUR_GAP_DAYS_PLAYING, 274); assert.equal(LITTLE_MATCHES, 5);
   const hist = [{ date: '2026-12-10', tournament: 'Maia', level: 'chitf', won: true }, { date: '2026-12-11', tournament: 'Maia', level: 'chitf', won: false },
     { date: '2026-09-20', tournament: 'Lisbon', level: 'chitf', won: true }, { date: '2026-05-01', tournament: 'Madrid', level: 'atp', round: 'ATP Madrid - Qualification', won: true },
     { date: '2026-04-10', tournament: 'Monte Carlo', level: 'atp', won: false }];
@@ -207,4 +207,15 @@ test('Returning: 6+ months off the ATP Tour while playing lower down is told as 
   // a long absence of every match that is ALSO a long time off the tour says both, once
   const both = RET({ date: '2027-03-01', hist: [{ date: '2026-07-01', tournament: 'Braunschweig', level: 'chitf' }, { date: '2026-03-01', tournament: 'Indian Wells', level: 'atp' }] })[0];
   assert.match(both.text, /^Back after \d+ months: Kyrgios plays his first match since Braunschweig on 1 Jul 2026, .* It is also his first tour-level match since Indian Wells on 1 Mar 2026\. No injury on file/);
+});
+
+test('off the tour: 9 months when he kept playing lower down, 6 months when he played very little', () => {
+  const many = Array.from({ length: 6 }, (_, i) => ({ date: `2026-1${i % 2}-0${i + 1}`, tournament: 'Ch', level: 'chitf', won: true }));
+  const tour = { date: '2026-04-10', tournament: 'Monte Carlo', level: 'atp' };
+  // 7 months, 6 lower matches: not yet (mutation: 6 months for a player who kept playing)
+  assert.deepEqual(RET({ date: '2026-11-15', hist: [...many, tour] }).filter((x) => x.id.startsWith('tourback')), []);
+  // 9 months, 6 lower matches: told
+  assert.equal(RET({ date: '2027-01-12', hist: [...many, tour] }).filter((x) => x.id.startsWith('tourback')).length, 1);
+  // 7 months, 2 lower matches (very little): told at 6 months
+  assert.equal(RET({ date: '2026-11-15', hist: [many[0], many[1], tour] }).filter((x) => x.id.startsWith('tourback')).length, 1);
 });

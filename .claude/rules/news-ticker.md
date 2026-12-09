@@ -383,8 +383,10 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   walkover with a body part → "a … injury", an illness → "from illness"); fatigue, personal reasons or a doubles pair's
   note are never called his injury. **Test:** `tools/test-news-week.mjs` "Returning headline".
 - **Back on the ATP Tour** (`tourback-<player>-<match>`, founder 2026-12-09: "a very long time he didn't play an ATP
-  match, like more than 6 months … just mention it"): his first ATP main-draw match after `TOUR_GAP_DAYS` 183 calendar
-  days without one (qualifying, Challenger and ITF are not the tour) while he played lower down meanwhile, told with
+  match, like more than 6 months … just mention it"; "do 9 months if they played Challenger etc, 6 months for players
+  who didn't play at all or very little"): his first ATP main-draw match after `TOUR_GAP_DAYS_PLAYING` 274 calendar days
+  without one when he played more than `LITTLE_MATCHES` 5 lower-level matches meanwhile, after `TOUR_GAP_DAYS` 183 when he
+  played 5 or fewer (qualifying, Challenger and ITF are not the tour), told with
   those matches and their W–L ("Back on the ATP Tour after 9 months: Mmoh plays his first tour-level match since Houston
   on 1 Apr 2025, … Since then he has played 19 matches at Challenger, ITF or qualifying level (10–9)."), never as an
   injury. When he was also away from every match, the Returning item says both, once ("It is also his first tour-level

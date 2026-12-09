@@ -11,9 +11,13 @@ export const RETURN_MIN_DAYS = 42;   // 6 weeks of the season
 // match was in Paris and who starts again in Brisbane is not "back after 9 weeks". Measured on Brisbane and Hong Kong
 // 2026: 48 of 58 matches flagged a player without it, 6 with it (Kyrgios, Paul, Tiafoe, Fucsovics, Shang, Wu).
 export const OFF_SEASON = '11-24';
-// a long time off the TOUR (founder 2026-12-09): no ATP main-draw match for TOUR_GAP_DAYS (about 6 months, calendar
-// days, off-season included), while he played lower down meanwhile
-export const TOUR_GAP_DAYS = 183;
+// a long time off the TOUR (founder 2026-12-09): no ATP main-draw match for about 9 months when he kept playing lower
+// down (Challenger, ITF, qualifying), about 6 months when he played very little (LITTLE_MATCHES or fewer) or not at all
+// (calendar days, off-season included)
+export const TOUR_GAP_DAYS = 183;            // played very little meanwhile
+export const TOUR_GAP_DAYS_PLAYING = 274;    // kept playing lower down
+export const LITTLE_MATCHES = 5;
+export const tourGapFor = (lowerMatches) => (lowerMatches <= LITTLE_MATCHES ? TOUR_GAP_DAYS : TOUR_GAP_DAYS_PLAYING);
 // "9 weeks" up to 25 weeks, then "7 months"
 export const span = (d) => (d < 182 ? `${Math.floor(d / 7)} weeks` : `${Math.floor(d / 30.44)} months`);
 export function seasonDays(a, b) {
@@ -55,7 +59,9 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
       // 2026-12-09: "a very long time he didn't play an ATP match, like more than 6 months … just mention it"
       const tourRows = hist.filter((r) => r.level === 'atp' && !/qualif/i.test(String(r.round || '')));
       const lastTour = tourRows.length ? newest(tourRows) : null, tourDays = lastTour ? days(lastTour.date, m.date) : null;
-      const offTour = lastTour && tourDays >= TOUR_GAP_DAYS && String(lastTour.date) < String(last.date);   // he played lower down meanwhile
+      const lowerN = lastTour ? hist.filter((r) => String(r.date) > String(lastTour.date)).length : 0;
+      const longOffTour = lastTour && tourDays >= tourGapFor(lowerN);
+      const offTour = longOffTour && String(lastTour.date) < String(last.date);   // he played lower down meanwhile
       if (gap < RETURN_MIN_DAYS && !offTour) continue;
       const who = surname(m[s]), opp = surname(m[s === 'p1' ? 'p2' : 'p1']), round = roundOf(m);
       const yr = (d) => (String(d).slice(0, 4) !== String(m.date).slice(0, 4) ? ' ' + String(d).slice(0, 4) : '');
@@ -68,7 +74,7 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
         const away = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10));
         const from = away.filter((x) => comebackFrom(x.reason)).sort((a2, b2) => String(b2.at).localeCompare(String(a2.at)))[0];
         const sign = [...away].sort((a2, b2) => String(b2.at).localeCompare(String(a2.at)))[0];
-        const tourToo = lastTour && tourDays >= TOUR_GAP_DAYS && lastTour !== last ? ` It is also his first tour-level match since ${since(lastTour)}.` : '';
+        const tourToo = longOffTour && lastTour !== last ? ` It is also his first tour-level match since ${since(lastTour)}.` : '';
         const id = `return-${pk}-${ek(m)}`;
         out.push({ ...base, id, timestamp: prevTs(id) || nowIso,
           text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${span(days(last.date, m.date))}: ${who} plays his first match since ${since(last)}, ${vs}.${tourToo} `
