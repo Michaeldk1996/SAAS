@@ -1,30 +1,30 @@
 {
- "generatedAt": "2026-12-09T16:07:45.764Z",
+ "generatedAt": "2026-12-09T19:07:02.223Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
   "commit": "3304f40ba4fd8b803379da608ed60766c92fad95",
   "at": "2026-12-09T13:39:57Z"
  },
- "commitsScanned": 7274,
+ "commitsScanned": 7275,
  "lastRun": {
-  "from": "2026-12-09T12:30:11Z",
-  "snapshots": 3,
+  "from": "2026-12-09T13:39:57Z",
+  "snapshots": 2,
   "added": 1,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
   "series": 4,
-  "kept": 2,
+  "kept": 3,
   "bySource": {
-   "bet105-switch": 1,
+   "bet105-switch": 2,
    "first-point": 1
   },
   "byBook": {
-   "Pinnacle +30s": 2
+   "Pinnacle +30s": 3
   },
   "dropped": {
-   "noStart": 2
+   "noStart": 1
   }
  },
  "stats": {
@@ -16796,6 +16796,28 @@
    "o1": 1.534,
    "o2": 2.62,
    "oAt": "2026-12-08T22:05:00.946Z",
+   "winner": null,
+   "seenAt": "2026-12-09T09:30:07.000Z"
+  },
+  {
+   "eventKey": 12185244,
+   "date": "2026-12-09",
+   "p1Key": 38264,
+   "p2Key": 17463,
+   "p1Name": "F. Cina",
+   "p2Name": "Dar. Blanch",
+   "p1": 1.961,
+   "p2": 1.909,
+   "at": "2026-12-09T08:32:29.175Z",
+   "trueStart": "2026-12-09T18:38:30.000Z",
+   "startSource": "bet105-switch",
+   "book": "Pinnacle +30s",
+   "round": "",
+   "qualifying": false,
+   "event": "ATP Next Gen Finals - Jeddah",
+   "o1": 1.97,
+   "o2": 1.9,
+   "oAt": "2026-12-08T22:05:33.005Z",
    "winner": null,
    "seenAt": "2026-12-09T09:30:07.000Z"
   }
