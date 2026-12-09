@@ -281,7 +281,7 @@ function boardPrice(ev, A, Bs) {
   const flip = String(m.p1Key) !== ka;
   return { a: flip ? p.p2 : p.p1, b: flip ? p.p1 : p.p2, book: p.book || '' };
 }
-const odd = v => (typeof v === 'number' && isFinite(v) && v >= 1.01 ? v.toFixed(2) : DASH);
+const odd = v => (typeof v === 'number' && isFinite(v) && v >= 1.01 ? (typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2)) : DASH);
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // CHANCES (founder 2026-11-20, replacing ruling 3): Stennisfy probabilities followed exactly through the bracket.
@@ -403,7 +403,7 @@ function chancesFor(ev, M, F, pairP) {
 // the design's percentage (pctS): under 10% one decimal, else whole; 0 and 100 exact
 const pctS = v => (v == null || !isFinite(v) ? DASH : v >= 1 ? '100%' : v <= 0 ? '0%' : (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%');
 // fair odds = 1 / chance, two decimals; no fair price at 0 or 100%
-const fairS = v => (v != null && v > 0 && v < 1 ? (1 / v).toFixed(2) : DASH);
+const fairS = v => (v != null && v > 0 && v < 1 ? (typeof sfOdds === 'function' ? sfOdds(1 / v, (1 / v).toFixed(2)) : (1 / v).toFixed(2)) : DASH);
 const pairBasis = (a, b) => (CH && CH.src.get(a < b ? a + '|' + b : b + '|' + a) === 'model' ? 'Stennisfy Model price for this match (Today’s Matches)' : 'Stennisfy: the model’s Elo base (overall + surface)');
 const NO_CH = 'No chance: a player in this part of the draw has no Elo rating in our weekly Elo list';
 // the Bookmakers figure: shown only when at least one pairing used a bookmaker price, else a dash
@@ -1186,10 +1186,10 @@ function playedCard(ev, c, P, o, f, nm) {
   const sets = (c.score || '').split(/\s+/).filter(Boolean).map(x => x.split('-').map(Number)), sw = sets.filter(g => g[0] > g[1]).length;
   let mv = DASH, mvT = pf.src === 'loading' ? 'Loading Pinnacle prices' : pf.src === 'pinnacle' ? "No Pinnacle opening price on record for this match (the open on file is another book's)" : 'Needs the opening and the closing price of the same book';
   if (pf.cp != null && pf.op != null) { const a = r2(pf.op), b = r2(pf.cp), d = b - a;
-    mv = Math.abs(d) < 0.005 ? 'No move' : `Opened ${a.toFixed(2)} · ${d > 0 ? 'drifted +' : 'shortened ' + MINUS}${(Math.abs(d) / a * 100).toFixed(1)}%`;
+    mv = Math.abs(d) < 0.005 ? 'No move' : `Opened ${(typeof sfOdds === 'function' ? sfOdds(a, a.toFixed(2)) : a.toFixed(2))} · ${d > 0 ? 'drifted +' : 'shortened ' + MINUS}${(Math.abs(d) / a * 100).toFixed(1)}%`;
     mvT = (pf.src === 'bet105' ? "Pinnacle: his first recorded price to his last pre-match price" : 'Move from his opening price to his closing price') + ', as a share of the opening price, on the prices shown'; }
   const h2h = f.h2h ? `${f.h2h.a}${NDASH}${f.h2h.b}` : DASH;
-  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${pf.cp.toFixed(2)} · Opp ${pf.co.toFixed(2)}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Pinnacle's last pre-match price, both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Pinnacle prices' : 'No closing price on record for this match')],
+  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${(typeof sfOdds === 'function' ? sfOdds(pf.cp, pf.cp.toFixed(2)) : pf.cp.toFixed(2))} · Opp ${(typeof sfOdds === 'function' ? sfOdds(pf.co, pf.co.toFixed(2)) : pf.co.toFixed(2))}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Pinnacle's last pre-match price, both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Pinnacle prices' : 'No closing price on record for this match')],
     ['Price move', mv, mvT],
     ['Dominance ratio', pf.dr != null ? pf.dr.toFixed(2) : DASH, pf.dr != null ? `His return points won % ÷ his opponent's (our box score, n = ${pf.drN} return points)` : 'No box score with point counts for this match'],
     ['Head to head now', h2h, f.h2h ? `${f.h2h.n} meetings, this match included (ATP head-to-head population)` : 'Loading the head to head']];
@@ -1215,7 +1215,7 @@ function oppReport(ev, M, F, P, r) {
     const bp = !done ? boardPrice(ev, P.me, o) : null;
     let opRow = null; if (bp) { const bm = ev.board.find(x => [String(x.p1Key), String(x.p2Key)].sort().join('|') === [String(P.key), ok0].sort().join('|'));
       if (bm) { const me1 = String(bm.p1Key) === String(P.key); try { opRow = [_openAnchorOf(bm, me1 ? 'p1' : 'p2'), _openAnchorOf(bm, me1 ? 'p2' : 'p1')]; } catch (e) { opRow = null; } } }
-    const opV = opRow && opRow[0] >= 1.01 && opRow[1] >= 1.01 ? `${opRow[0].toFixed(2)} · Opp ${opRow[1].toFixed(2)}` : DASH;
+    const opV = opRow && opRow[0] >= 1.01 && opRow[1] >= 1.01 ? `${(typeof sfOdds === 'function' ? sfOdds(opRow[0], opRow[0].toFixed(2)) : opRow[0].toFixed(2))} · Opp ${(typeof sfOdds === 'function' ? sfOdds(opRow[1], opRow[1].toFixed(2)) : opRow[1].toFixed(2))}` : DASH;
     const opT = opV !== DASH ? `The match card's first recorded price${bp && bp.book ? ' (' + bp.book + ')' : ''}` : 'Not on Today\'s Matches yet: no price recorded';
     const ct = f.court, rate = x => (x.n >= 5 ? Math.round(100 * x.w / x.n) + '%' : x.w + NDASH + (x.n - x.w));
     const ocV = ct && (ct.me.n || ct.opp.n) ? `${rate(ct.opp)} · his ${rate(ct.me)}` : DASH;
@@ -1436,9 +1436,9 @@ function matchBox(ev, M, st) {
   const gapT = tt => ({ label: 'Against the tour', fig: tt.gapN === DASH ? DASH : tt.gapN + ' pts', sub: tt.tour != null ? 'tour ' + st.fm(tt, tt.tour) : 'no tour figure on file', title: tt.tourTitle, color: tt.dN == null ? C.white : sgnC(tt.dN) });
   const none = lab => ({ label: lab, fig: DASH, sub: 'no upset yet' });
   const TL = {
-    fav: [{ label: 'Favourites won', fig: of(N - ups.length, N), sub: t.fig + ' of matches' }, { label: 'Upsets', fig: String(ups.length), sub: 'underdog winners' }, big ? { label: 'Biggest upset', fig: big.dogP.toFixed(2), sub: big.dog + ' beat ' + big.fav } : none('Biggest upset'), gapT(st.mkt[0])],
-    favY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(fy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(fy) : C.white }, { label: 'Favourites won', fig: of(N - ups.length, N), sub: st.mkt[0].fig + ' of matches' }, shortBeat ? { label: 'Shortest price beaten', fig: shortBeat.favP.toFixed(2), sub: shortBeat.fav + ' lost to ' + shortBeat.dog } : none('Shortest price beaten')],
-    dogY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(dy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(dy) : C.white }, { label: 'Underdogs won', fig: of(ups.length, N), sub: 'upsets' }, big ? { label: 'Best winner', fig: '+' + big.dr.toFixed(2), sub: big.dog + ' at ' + big.dogP.toFixed(2), color: C.green } : none('Best winner')],
+    fav: [{ label: 'Favourites won', fig: of(N - ups.length, N), sub: t.fig + ' of matches' }, { label: 'Upsets', fig: String(ups.length), sub: 'underdog winners' }, big ? { label: 'Biggest upset', fig: (typeof sfOdds === 'function' ? sfOdds(big.dogP, big.dogP.toFixed(2)) : big.dogP.toFixed(2)), sub: big.dog + ' beat ' + big.fav } : none('Biggest upset'), gapT(st.mkt[0])],
+    favY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(fy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(fy) : C.white }, { label: 'Favourites won', fig: of(N - ups.length, N), sub: st.mkt[0].fig + ' of matches' }, shortBeat ? { label: 'Shortest price beaten', fig: (typeof sfOdds === 'function' ? sfOdds(shortBeat.favP, shortBeat.favP.toFixed(2)) : shortBeat.favP.toFixed(2)), sub: shortBeat.fav + ' lost to ' + shortBeat.dog } : none('Shortest price beaten')],
+    dogY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(dy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(dy) : C.white }, { label: 'Underdogs won', fig: of(ups.length, N), sub: 'upsets' }, big ? { label: 'Best winner', fig: '+' + big.dr.toFixed(2), sub: big.dog + ' at ' + (typeof sfOdds === 'function' ? sfOdds(big.dogP, big.dogP.toFixed(2)) : big.dogP.toFixed(2)), color: C.green } : none('Best winner')],
     dec: [{ label: 'Went to a decider', fig: of(st.sets.dec, st.sets.n), sub: t.fig + ' of matches' }, { label: 'Favourite took it', fig: of(nf(decs), decs.length), sub: 'of the priced deciders' }, { label: 'Underdog took it', fig: of(decs.length - nf(decs), decs.length), sub: 'of the priced deciders' }, gapT(t)],
     cb: [{ label: 'Won from a set down', fig: of(st.sets.cb, st.sets.n), sub: t.fig + ' of matches' }, { label: 'Favourites', fig: of(nf(downs), downs.length), sub: 'of the priced comebacks' }, { label: 'Underdogs', fig: of(downs.length - nf(downs), downs.length), sub: 'of the priced comebacks' }, gapT(t)],
   };

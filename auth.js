@@ -60,6 +60,28 @@
   var TZ_KEY = 'stennisfy.tz';
   var TZ_MODE_KEY = 'stennisfy.tz.mode';
   var TZ_MANUAL_KEY = 'stennisfy.tz.manual';
+  // Device copy of the account's odds format, so pages print the right format before the account loads.
+  var ODDS_KEY = 'stennisfy.oddsFormat';
+  function isOddsFmt(f) { return f === 'decimal' || f === 'fractional' || f === 'american'; }
+  function activeOddsFormat() {
+    if (_cachedUser && isOddsFmt(_cachedUser.oddsFormat)) return _cachedUser.oddsFormat;
+    try { var f = global.localStorage.getItem(ODDS_KEY); if (isOddsFmt(f)) return f; } catch (e) {}
+    return 'decimal';
+  }
+  // One format per page view: the page prints in the format it loaded with (the device copy), so a screen never
+  // mixes formats. Read once, at load.
+  var _paintedOdds = activeOddsFormat();
+  // Signed in: keep the device copy equal to the account. When the account says another format than the page
+  // was printed in, 'stennisfy:oddsformat' tells the page (the dashboard reloads once). Only after a successful
+  // save, so a browser that blocks storage can never loop.
+  function syncOddsFormat() {
+    if (!_cachedUser) return;
+    var f = activeOddsFormat();
+    try { global.localStorage.setItem(ODDS_KEY, f); } catch (e) { return; }
+    if (f !== _paintedOdds && typeof global.CustomEvent === 'function' && global.dispatchEvent) {
+      try { global.dispatchEvent(new global.CustomEvent('stennisfy:oddsformat', { detail: f })); } catch (e) {}
+    }
+  }
 
   function defaultNotif() {
     return { favouritePlayers: false, valuePicks: false, openingOdds: false, sharpMoney: false };
@@ -175,6 +197,7 @@
             _cachedUser = u;
             _authResolved = true;
             syncActiveTimezone(); // apply a signed-in manual override (or device default)
+            syncOddsFormat();
             _firstAuthResolve(u);
             notifyAuth(u);
           };
@@ -584,7 +607,7 @@
           if (Object.keys(updates).length === 0) return _cachedUser;
           return _db.collection('users').doc(user.uid).set(updates, { merge: true }).then(function () {
             return loadProfile(user);
-          }).then(function (u) { _cachedUser = u; return u; });
+          }).then(function (u) { _cachedUser = u; syncOddsFormat(); return u; });
         });
       }).catch(function (err) { throw mapAuthError(err); });
     },
@@ -630,6 +653,15 @@
       if (!u) return { oddsFormat: 'decimal', timezone: '', timezoneMode: 'auto', notifications: defaultNotif() };
       return { oddsFormat: u.oddsFormat, timezone: u.timezone, timezoneMode: u.timezoneMode, notifications: u.notifications };
     },
+    oddsFormat: function () { return activeOddsFormat(); },
+    // oddsText(price, decimalText) -> what a member reads. Decimal: decimalText unchanged (each surface keeps its
+    // own rounding). Fractional / American: converted. Display only; never parse the result back into a number.
+    // exact: never round to a bookmaker price (a band edge must mean exactly its decimal: 1.36 -> 9/25, not 4/11).
+    oddsText: function (price, decimalText, exact) {
+      var d = Number(price);
+      if (_paintedOdds === 'decimal' || !isFinite(d) || d <= 1) return decimalText;
+      return Stennisfy.formatOdds(d, _paintedOdds, exact);
+    },
     setOddsFormat: function (fmt) { return Stennisfy.updateProfile({ oddsFormat: fmt }); },
     // Manual override: pin the member to an IANA zone; detection stops applying.
     setTimezone: function (tz) {
@@ -652,13 +684,13 @@
     setNotifications: function (notifications) { return Stennisfy.updateProfile({ notifications: notifications }); },
 
     /* --- odds formatting --- */
-    formatOdds: function (decimalPrice, format) {
+    formatOdds: function (decimalPrice, format, exact) {
       var d = Number(decimalPrice);
       if (!isFinite(d) || d <= 1) {
         return isFinite(d) ? d.toFixed(2) : String(decimalPrice);
       }
-      var fmt = format || (_cachedUser ? _cachedUser.oddsFormat : 'decimal');
-      if (fmt === 'fractional') return decimalToFraction(d);
+      var fmt = format || activeOddsFormat();
+      if (fmt === 'fractional') return decimalToFraction(d, exact);
       if (fmt === 'american') return decimalToAmerican(d);
       return d.toFixed(2);
     }
@@ -666,12 +698,32 @@
 
   /* ---------- odds conversion internals ---------- */
   function decimalToAmerican(d) {
-    var b = d - 1;
+    var b = (d < 1.10 ? Math.round(d * 1000) / 1000 : Math.round(d * 100) / 100) - 1;   // the price as printed
     if (b >= 1) return '+' + Math.round(b * 100);
-    return '-' + Math.round(100 / b);
+    return '\u2212' + Math.round(100 / b); // true minus, as the design shows (−143)
   }
-  function decimalToFraction(d) {
-    var best = approximateFraction(d - 1, 50);
+  // The standard prices bookmakers print in fractional.
+  var FRACTION_LADDER = ['1/100','1/50','1/33','1/25','1/20','1/16','1/14','1/12','1/10','1/9','1/8','2/15','1/7','2/13','1/6',
+    '2/11','1/5','2/9','1/4','2/7','3/10','1/3','4/11','2/5','4/9','1/2','8/15','4/7','8/13','4/6','7/10','8/11','4/5',
+    '5/6','10/11','1/1','21/20','11/10','6/5','5/4','11/8','6/4','13/8','7/4','15/8','2/1','9/4','5/2','11/4','3/1',
+    '10/3','7/2','4/1','9/2','5/1','11/2','6/1','13/2','7/1','15/2','8/1','17/2','9/1','10/1','11/1','12/1','14/1',
+    '16/1','18/1','20/1','25/1','33/1','40/1','50/1','66/1','80/1','100/1','150/1','200/1','250/1','500/1'];
+  // Converts the price as printed (2 dp; 3 below 1.10). A standard bookmaker price when one matches within half a
+  // cent (2.37 -> 11/8, 1.44 -> 4/9); else the exact fraction on the usual denominators (1.35 -> 7/20, 1.21 -> 21/100).
+  var FRACTION_DENS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 40, 50, 100, 200, 1000];
+  function decimalToFraction(d, exact) {
+    var x = (d < 1.10 ? Math.round(d * 1000) / 1000 : Math.round(d * 100) / 100) - 1;
+    var hit = null, hitErr = Infinity, tol = Math.min(0.0051, x * 0.1);
+    for (var i = 0; i < FRACTION_LADDER.length; i++) {
+      var q = FRACTION_LADDER[i].split('/'), err = Math.abs(x - q[0] / q[1]);
+      if (err < hitErr) { hitErr = err; hit = FRACTION_LADDER[i]; }
+    }
+    if (hitErr <= (exact ? 1e-9 : tol)) return hit === '1/1' ? 'Evs' : hit;
+    for (var j = 0; j < FRACTION_DENS.length; j++) {
+      var den = FRACTION_DENS[j], num = Math.round(x * den);
+      if (num > 0 && Math.abs(x - num / den) < 1e-9) { var g = gcd(num, den); return (num / g) + '/' + (den / g); }
+    }
+    var best = approximateFraction(x, 100);
     return best.num + '/' + best.den;
   }
   function approximateFraction(x, maxDen) {

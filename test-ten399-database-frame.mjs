@@ -201,10 +201,10 @@ CHECKS.bands = (src) => {
   if (t.fav.rows.find(r => r.all).cells[1] !== '1.01') return 'Favourites All From is not 1.01 on the published archive';
   return null;
 };
-const MUTANTS_BANDS3 = s => s.replace("    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : fmtP(a.hi)));",
+const MUTANTS_BANDS3 = s => s.replace("    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : (a.hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.hi, a.hi.toFixed(2)) : a.hi.toFixed(2)))));",
   "    arow.appendChild(el('div','db-gft',bandTo(sideKey, a.lo, a.hi)));");   // the pre-r1 lowest-price "+"
-MUTANTS.bands = s => s.replace("    arow.appendChild(el('div','db-gft',fmtP(a.lo)));", "    arow.appendChild(el('div','db-gft',''));");
-const MUTANTS_BANDS2 = s => s.replace("  function bandTo(sideKey, lo, hi){ return (DB_DOG_OPEN_TOP && sideKey==='dog') ? fmtP(lo)+'+' : fmtP(hi); }",
+MUTANTS.bands = s => s.replace("    arow.appendChild(el('div','db-gft',(a.lo==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.lo, a.lo.toFixed(2)) : a.lo.toFixed(2)))));", "    arow.appendChild(el('div','db-gft',''));");
+const MUTANTS_BANDS2 = s => s.replace("  function bandTo(sideKey, lo, hi){ return (DB_DOG_OPEN_TOP && sideKey==='dog') ? (lo==null?'—':(typeof sfOdds === 'function' ? sfOdds(lo, lo.toFixed(2)) : lo.toFixed(2)))+'+' : (hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(hi, hi.toFixed(2)) : hi.toFixed(2))); }",
   "  function bandTo(sideKey, lo, hi){ return fmtP(hi); }");
 
 // ---- the profit chart, executed --------------------------------------------

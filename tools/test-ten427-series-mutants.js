@@ -30,7 +30,7 @@ const MUTANTS = [
   ['js', 'v2 ruling 1: a row priced only with BOTH prices', "      var ok = !!(px && typeof px.price === 'number' && isFinite(px.price) && px.price > 1);", "      var ok = !!(px && typeof px.price === 'number' && isFinite(px.price) && px.price > 1 && typeof px.oppPrice === 'number');"],
   ['js', 'v2 ruling 1: Favourite N over every row', "      if (r.price == null || r.oppPrice == null) continue;\n      of++;", "      of++;\n      if (r.price == null || r.oppPrice == null) continue;"],
   ['js', 'v2: Favourite counts the longer price', '      if (r.price < r.oppPrice) n++;', '      if (r.price > r.oppPrice) n++;'],
-  ['js', 'v2 ruling 2: the "(n/N)" suffix dropped', "return esc(ap.value) + (ap.n < ap.of ?", "return esc(ap.value) + (false ?"],
+  ['js', 'v2 ruling 2: the "(n/N)" suffix dropped', "return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value)) + (ap.n < ap.of ?", "return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value)) + (false ?"],
   ['js', 'v2: the sheet AVG PRICE off another builder (every row in the mean)', "    var ap = avgPriceOf(st), fv = favOf(st);", "    var ap = avgPriceOf(st), fv = favOf(st); if (ap) ap = { value: (Number(ap.value) * ap.n / ap.of).toFixed(2), n: ap.of, of: ap.of };"],
   ['js', 'v2 rule 1: the page opens on All levels', "var DEFAULTS = { level: 'tour',", "var DEFAULTS = { level: 'all',"],
   ['js', 'v2: the page opens on 6+', "type: 'all', minLen: 3, sort:", "type: 'all', minLen: 6, sort:"],

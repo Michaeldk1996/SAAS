@@ -25,7 +25,7 @@ const MUTANTS = [
   ['profit chart: guides solid', "' + W(12) + '\" stroke-dasharray=\"2 6\"", "' + W(12) + '\"", 'v2'],
   ['profit chart: the break-even rule dropped', "+ '<line x1=\"0\" y1=\"' + C.zeroY.toFixed(1) + '\" x2=\"1000\"", "+ '<line x1=\"0\" y1=\"' + (C.zeroY + 1).toFixed(1) + '\" stroke-dasharray=\"2 6\" x2=\"1000\"", 'v2'],
   ['price sensitivity: the Bet365 share dropped', "(nB ? ' · ' + nB.toLocaleString('en-US') + ' of '", "(false ? ' · ' + nB.toLocaleString('en-US') + ' of '", 'v2'],
-  ['price sensitivity: Today not the header price', "'Today', M.today == null ? DASH : M.today.toFixed(2), 20,", "'Today', DASH, 20,", 'v2'],
+  ['price sensitivity: Today not the header price', "'Today', M.today == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(M.today, M.today.toFixed(2)) : M.today.toFixed(2)), 20,", "'Today', DASH, 20,", 'v2'],
   ['price sensitivity: Edge read as Won alone', "const bar = maGateBar(b.w, n, 'var(--ma2-text)'), edge = b.won == null || b.needs == null ? null : (b.won - b.needs) * 100;", "const bar = maGateBar(b.w, n, 'var(--ma2-text)'), edge = b.won == null || b.needs == null ? null : b.won * 100;", 'v2'],
   ['price sensitivity: the tick off Needs', "meBar(bar.w, n && b.needs != null ? b.needs * 100 : null, bar.color)", "meBar(bar.w, null, bar.color)", 'v2'],
   ['profit chart: the legend counts the scope-less rows', "const nTxt = M.state === 'ready' ? M.priced.length.toLocaleString('en-US') + ' priced'", "const nTxt = M.state === 'ready' ? M.rows.length.toLocaleString('en-US') + ' priced'", 'v2'],

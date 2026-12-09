@@ -429,7 +429,7 @@ test('wiring: Market edge is the third tab, right after Odds (TEN-380 README §1
   assert.ok(rail.includes('<path d="M4 16l4-5 3 3 5-7 4 5M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Market edge</div>'));
   assert.equal((HTML.match(/data-atab="marketedge"/g) || []).length, 1, 'one entry');
   // the header pills and the tab read one function
-  assert.ok(/const ho = aHeaderOdds\(m\);\s*p1Pill\.textContent = ho\.p1;\s*p2Pill\.textContent = ho\.p2;/.test(HTML));
+  assert.ok(/const ho = aHeaderOdds\(m\);\s*p1Pill\.textContent = \(typeof sfOdds === 'function' \? sfOdds\(ho\.p1, ho\.p1\) : ho\.p1\);\s*p2Pill\.textContent = \(typeof sfOdds === 'function' \? sfOdds\(ho\.p2, ho\.p2\) : ho\.p2\);/.test(HTML));
   const ui = buildUI();
   // TEN-380 review item 4 (one book per fixture): the header = the match card's pair (_mcNowPair), never bestOdds
   assert.deepEqual(ui.aHeaderOdds(Object.assign({}, M, { cardNow: { p1: 1.54, p2: 2.62, book: 'bet105' }, bestOdds: { p1: { price: 1.49 }, p2: { price: 2.80 } } })), { p1: '1.54', p2: '2.62' });

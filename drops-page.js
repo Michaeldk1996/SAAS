@@ -52,7 +52,7 @@
   // half away from zero on the decimal value (4.075 -> 4.08, never the float's 4.0749… -> 4.07)
   function r1(x) { return Math.sign(x) * Math.round(Math.abs(x) * 10 + 1e-9) / 10; }
   function r2(x) { return Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-9) / 100; }
-  function f2(x) { return x.toFixed(2); }
+  function f2(x) { return (typeof sfOdds === 'function' ? sfOdds(x, x.toFixed(2)) : x.toFixed(2)); }   // every f2 here prints a price
   // a reading from a first recorded price o (null = one price recorded) and a price now n (null = no line), on the
   // 2 dp prices the page prints, so every figure follows from what the reader sees
   function rd(o, n) {

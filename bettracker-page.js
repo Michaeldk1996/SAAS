@@ -256,7 +256,7 @@
   function onCurveLeave(e) { if (e.target && e.target.id === 'btCurveHit') { var el = document.getElementById('btHov'); if (el) el.innerHTML = ''; } }
   function closeCell(b) {
     var editable = M.isSettled(b) && !M.isLocked(b);
-    if (!editable) return b.close ? '<span class="bt-close">' + b.close.toFixed(2) + '</span>' : '';   // no close: nothing printed, never a dash
+    if (!editable) return b.close ? '<span class="bt-close">' + (typeof sfOdds === 'function' ? sfOdds(b.close, b.close.toFixed(2)) : b.close.toFixed(2)) + '</span>' : '';   // no close: nothing printed, never a dash
     return '<input class="bt-closein" data-f="close" data-id="' + b.id + '" inputmode="decimal" value="' + (b.close ? b.close.toFixed(2) : '') + '" aria-label="Closing price">';
   }
   function lane(b) {
@@ -297,7 +297,7 @@
       var meta = [b.market ? b.market + (b.line ? ' ' + b.line : '') : '', b.book, M.betMeta(b)].filter(Boolean).join(' \u00b7 ');
       return day + '<div class="bt-grid bt-tr' + (r ? '' : ' is-pending') + '" data-bet="' + b.id + '">'
         + '<span class="bt-c-bet"><span class="bt-avs">' + avs(b.text) + '</span><span class="bt-betcol"><span class="bt-bettext">' + esc(b.text) + '</span><span class="bt-betmeta">' + esc(meta) + '</span></span></span>'
-        + '<span class="bt-price"><span class="bt-oddsc">' + b.odds.toFixed(2) + '</span><span class="bt-arrow">' + (cc ? '\u2192' : '') + '</span>' + (cc || '<span></span>')
+        + '<span class="bt-price"><span class="bt-oddsc">' + (typeof sfOdds === 'function' ? sfOdds(b.odds, b.odds.toFixed(2)) : b.odds.toFixed(2)) + '</span><span class="bt-arrow">' + (cc ? '\u2192' : '') + '</span>' + (cc || '<span></span>')
         + '<span class="bt-clv bt-' + M.kind(c) + '">' + (c === null ? '' : esc(M.sgn(c * 100))) + '</span></span>'
         + '<span class="bt-stake">' + b.stake.toFixed(1) + '%</span>' + lane(b)
         + '<span class="bt-pl bt-' + (r ? M.kind(p) : 'lab') + '">' + (r ? esc(M.sgn(p)) : DASH) + '</span>'
@@ -368,7 +368,7 @@
         + P.rows.map(function (r) {
           return '<div class="bt-mpop-rw"><div class="bt-mpgrid bt-mpop-row"><span class="bt-mp-date">' + esc(r.date) + '</span><span class="bt-mp-sq bt-bg-' + r.resKind + '"></span>'
             + '<span class="bt-mp-bet"><span class="bt-mp-text">' + esc(r.text) + '</span><span class="bt-mp-meta">' + esc(r.meta) + '</span></span><span class="bt-mp-market">' + esc(r.market) + '</span>'
-            + '<span class="bt-mp-odds">' + r.odds + '</span><span class="bt-mp-close">' + r.close + '</span><span class="bt-mp-clv bt-' + r.clvKind + '">' + esc(r.clv) + '</span><span class="bt-mp-stake">' + r.stake + '</span>'
+            + '<span class="bt-mp-odds">' + (typeof sfOdds === 'function' ? sfOdds(+r.odds, r.odds) : r.odds) + '</span><span class="bt-mp-close">' + (typeof sfOdds === 'function' ? sfOdds(+r.close, r.close) : r.close) + '</span><span class="bt-mp-clv bt-' + r.clvKind + '">' + esc(r.clv) + '</span><span class="bt-mp-stake">' + r.stake + '</span>'
             + '<span class="bt-mp-res bt-' + r.resKind + '">' + r.res + '</span><span class="bt-mp-pl bt-' + r.plKind + '">' + esc(r.pl) + '</span></div></div>';
         }).join('') + '</div><div class="bt-mpop-foot">Settled bets only · P/L and stake in % of bankroll · CLV = your price ÷ closing price − 1 · click outside to close</div></div></div>';
     }

@@ -125,7 +125,7 @@
     if (p == null || !isFinite(p)) return '—';
     // odds.md: 3 decimals below 1.10 only where the third is non-zero, else 2
     var s3 = (+p).toFixed(3);
-    return p < 1.10 && s3.charAt(s3.length - 1) !== '0' ? s3 : (+p).toFixed(2);
+    return (typeof sfOdds === 'function' ? sfOdds(+p, p < 1.10 && s3.charAt(s3.length - 1) !== '0' ? s3 : (+p).toFixed(2)) : p < 1.10 && s3.charAt(s3.length - 1) !== '0' ? s3 : (+p).toFixed(2));
   }
   function fmtLine(l) { return l == null ? '' : (l > 0 ? '+' : l < 0 ? '−' : '') + Math.abs(l); }
   function hm(iso) {

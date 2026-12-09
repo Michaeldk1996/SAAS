@@ -8231,8 +8231,15 @@ function mxBookLabel(book){
 // ⚠️ SCOPE: book prices on the matches board. Model-derived numbers
 // (edgeOdds, the implied-probability inverses, court speed) are not quotes and
 // are not printed through here.
-function mxOddsTxt(v){
+// Odds format (Account setting, founder 2026-12-09): the price text a member reads. Decimal prints each surface's own
+// text unchanged; Fractional / American convert (auth.js oddsText). Display only: never parse the result into a number.
+function sfOdds(v, decTxt, exact){ return window.Stennisfy && Stennisfy.oddsText ? Stennisfy.oddsText(v, decTxt, exact) : decTxt; }
+// The account says another format than this page was printed in (changed on another device): print the page again.
+window.addEventListener('stennisfy:oddsformat', () => location.reload());
+// mxOddsTxt(v): what a member reads; mxOddsTxt(v, true): the decimal text, for edit boxes and comparisons.
+function mxOddsTxt(v, dec){
   if (!(typeof v === 'number' && isFinite(v) && v > 0)) return '';
+  if (!dec && typeof sfOdds === 'function') return sfOdds(v, v.toFixed(2));   // dec: the decimal text (edit boxes, comparisons)
   return v.toFixed(2);
 }
 function mcPriceTitle(pair, px){
@@ -9979,7 +9986,7 @@ function mcSigEloStaleText(st){
 // Founder 2026-10-27: P(A) = 1 / (1 + 10^((R_B − R_A) / 400)), P(B) = 1 − P(A); no margin.
 function mcSigEloP(ra, rb){ return 1 / (1 + Math.pow(10, (rb - ra) / 400)); }
 // Fair odds 1/P, always two decimals (the Elo and model rows).
-function mcSigFair(pPct){ return (100 / pPct).toFixed(2); }
+function mcSigFair(pPct){ return (typeof sfOdds === 'function' ? sfOdds(100 / pPct, (100 / pPct).toFixed(2)) : (100 / pPct).toFixed(2)); }
 function mcSigEloTitle(slot, surfCap){
   const asOf = eloRatings && eloRatings.taLastUpdate ? ` · as of ${eloRatings.taLastUpdate}` : '';
   return `Tennis Abstract weekly scrape · ${slot === 'all' ? 'Elo (all surfaces)' : ({ Hard: 'hElo', Clay: 'cElo', Grass: 'gElo' }[surfCap] || 'surface Elo')}${asOf} · win % → fair odds`;
@@ -10119,7 +10126,7 @@ function mcSigPredRows(m, done){
       return dash(r.started_at && !r.outcomes ? 'no price read before the start' : 'no price for both players');
     const a = o1[0], b = o2[0], pa = 100 * a.mid / (a.mid + b.mid);
     const ba = o => (o.bid != null ? o.bid : '—') + ' / ' + (o.ask != null ? o.ask : '—');
-    const row = { label, pred: true, dash: false, pa, oA: (100 / pa).toFixed(2), oB: (100 / (100 - pa)).toFixed(2) };
+    const row = { label, pred: true, dash: false, pa, oA: (typeof sfOdds === 'function' ? sfOdds(100 / pa, (100 / pa).toFixed(2)) : (100 / pa).toFixed(2)), oB: (typeof sfOdds === 'function' ? sfOdds(100 / (100 - pa), (100 / (100 - pa)).toFixed(2)) : (100 / (100 - pa)).toFixed(2)) };
     const f = r.flow, fa = f && f.byName ? Object.entries(f.byName).filter(([n]) => mcSigSurKey(n) === k1) : [], fb = f && f.byName ? Object.entries(f.byName).filter(([n]) => mcSigSurKey(n) === k2) : [];
     let flowTxt = '';
     if (fa.length === 1 && fb.length === 1 && Number(f.trades) >= 0) {
@@ -12352,7 +12359,7 @@ function edgeMarketHtml(m, e, names, keys, noModel, notes){
       + `<span class="sm-bk"><span class="sm-bk-l">${edgeEsc(r.l)}</span><span class="sm-bk-s">${smNb(r.sub)}</span></span>`
       + `<span class="sm-mk-px">${b.v}</span><span class="sm-ep ${b.d.c}">${b.d.t}</span><span></span></div>`;
   }).join('');
-  const odd = s => base[s] > 0 ? (1 / base[s]).toFixed(2) : '—', p = s => base[s] != null ? (base[s] * 100).toFixed(1) + '%' : '—';
+  const odd = s => base[s] > 0 ? (typeof sfOdds === 'function' ? sfOdds(1 / base[s], (1 / base[s]).toFixed(2)) : (1 / base[s]).toFixed(2)) : '—', p = s => base[s] != null ? (base[s] * 100).toFixed(1) + '%' : '—';
   const head = s => {
     const big = noModel ? '—' : (pct ? p(s) : odd(s));
     return `<div class="sm-ich-s ${s === 'p1' ? 'a' : 'b'}"><div class="sm-ich-w">${smAv(names[s], keys[s], 38, s === 'p1', 'f13')}${smName(names[s], keys[s], 'sm-ich-nm')}</div><span class="sm-ich-big">${big}</span></div>`;
@@ -12520,13 +12527,13 @@ function edgeFairHtml(m, e, names, keys){
   edgeB105Ctx = { id: m && m.id, fair: { p1: prob('p1'), p2: prob('p2') } };
   const vd = edgeVerdicts(e, m);
   const head = s => `<div class="sm-ich-s ${s === 'p1' ? 'a' : 'b'}"><div class="sm-ich-w">${smAv(names[s], keys[s], 38, s === 'p1')}<span class="sm-fp-who">${smName(names[s], keys[s])}<span class="sm-vd ${vd[s].c}">${edgeEsc(vd[s].t)}</span></span></div>`
-    + `<span class="sm-ich-big" title="Adjusted fair odd: the model base price after the value layers. No margin.">${fair[s] && fair[s].odds != null ? Number(fair[s].odds).toFixed(2) : '—'}</span></div>`;
+    + `<span class="sm-ich-big" title="Adjusted fair odd: the model base price after the value layers. No margin.">${fair[s] && fair[s].odds != null ? (typeof sfOdds === 'function' ? sfOdds(fair[s].odds, Number(fair[s].odds).toFixed(2)) : Number(fair[s].odds).toFixed(2)) : '—'}</span></div>`;
   const field = (kind, s, def) => {
-    const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def) : '');
+    const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def, true) : '');
     return `<input type="text" inputmode="decimal" class="sm-odd" title="Edit to check another price" aria-label="${kind === 'soft' ? 'Best soft' : kind === 'pred' ? 'Prediction market' : (sharp ? sharp.name : 'Pinnacle')} odd for ${edgeEsc(names[s])}" value="${edgeEsc(raw)}" oninput="edgeOddInput(this,'${edgeJs(edgeCurrentId)}','${kind}','${s}')">`;
   };
   const gap = (kind, s, def) => {
-    const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def) : '');
+    const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def, true) : '');
     const g = smPP(edgeGapOf(prob(s), edgeParseOdd(raw)));
     return `<span class="sm-ep ${g.c}" id="emGap-${kind}-${s}">${g.t}</span>`;
   };
@@ -12605,7 +12612,7 @@ function edgeB105PopHtml(name, rows, now, state){
   const fmtWhen = t => typeof PH.fmtWhen === 'function' ? PH.fmtWhen(t) : '—';
   const fmtD = d => typeof PH.fmtDelta === 'function' ? PH.fmtDelta(d) : '';
   const open = rows.length ? rows[0] : null;
-  const listed = rows.slice(1).filter((r, i) => mxOddsTxt(r.price) !== mxOddsTxt(rows[i].price));
+  const listed = rows.slice(1).filter((r, i) => mxOddsTxt(r.price, true) !== mxOddsTxt(rows[i].price, true));
   const items = listed.map((r, i) => ({ at: r.at, price: r.price, d: Math.round((r.price - (i ? listed[i - 1].price : open.price)) * 1000) / 1000 })).reverse();
   const pct = open && now != null && typeof mxMovePct === 'function' ? mxMovePct(open.price, now) : null;
   let list;
@@ -15068,7 +15075,7 @@ function fhSurfName(s){
 function fhHexA(c, a){ return `color-mix(in srgb, ${c} ${+(a * 100).toFixed(2)}%, transparent)`; }
 function fhMedian(arr){ const s = arr.slice().sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; }
 // Two-decimal odd, rounded half-up on the decimal value (1.585 → 1.59, 1.305 → 1.31).
-function fhOdd(v){ return (Math.round(v * 100 + 1e-7) / 100).toFixed(2); }
+function fhOdd(v){ return (typeof sfOdds === 'function' ? sfOdds(v, (Math.round(v * 100 + 1e-7) / 100).toFixed(2)) : (Math.round(v * 100 + 1e-7) / 100).toFixed(2)); }
 function fhSigned(v, dp, unit){ const r = Number(v.toFixed(dp)); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(dp) + (unit || ''); }
 function fhDayNum(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : null; }
 function fhDDMM(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? `${m[3]}.${m[2]}` : FH_DASHC; }
@@ -15964,7 +15971,7 @@ function fhPriceCell(v, align, strong, r, mark){
   const bm = mark && !dash ? fhPxMark(r) : '';   // 'B' (Bet365) or 'E' (early cut, founder 2026-10-25): the same marker
   const bMark = bm
     ? `<span class="fh-bmark" aria-hidden="true" style="position:absolute; top:-3px; right:-8px; font-size:7px; font-weight:700; letter-spacing:0; color:var(--text-label);">${bm}</span>` : '';
-  return `<span title="${fhEsc(fhSrcTitle(r))}" style="position:relative; ${FH_MONO} font-size:12px;${strong ? ' font-weight:700;' : ''} text-align:${align}; color:${dash ? FH_DASH : (strong ? 'var(--text)' : 'var(--text-label)')};">${dash ? FH_DASHC : v.toFixed(2)}${bMark}</span>`;
+  return `<span title="${fhEsc(fhSrcTitle(r))}" style="position:relative; ${FH_MONO} font-size:12px;${strong ? ' font-weight:700;' : ''} text-align:${align}; color:${dash ? FH_DASH : (strong ? 'var(--text)' : 'var(--text-label)')};">${dash ? FH_DASHC : (typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2))}${bMark}</span>`;
 }
 // TEN-330 · Form tab rebuilt on the design file (DF template L914–1150, `formFor` L4512–4915). Colours are the
 // token file's, mapped by role (README §3 / phase1-token-mappings): captions → --label, secondary text → --text-sub,
@@ -16286,7 +16293,7 @@ function fhSheetHeadHtml(e, r, opts){
   // Head to Head rebuild (DF L440 / L453): the page's sheet puts its price chips on the page tone with a 16% ring and its
   // result line in Hanken caps on the raised tone. Every other host is unchanged.
   const h2hx = !o.inline && typeof _fh !== 'undefined' && _fh && _fh.m && _fh.m.h2hPage;
-  const badge = (v, c) => `<span class="fh-price" style="position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); ${FH_MONO} font-size:10.5px; font-weight:700; color:${v == null ? FH_DASH : c}; background:${h2hx ? 'var(--h2h-layer)' : 'var(--card)'}; border:1px solid ${h2hx ? 'color-mix(in srgb, var(--h2h-white) 16%, transparent)' : 'var(--line)'}; border-radius:999px; padding:1px 7px; white-space:nowrap;">${v == null ? FH_DASHC : v.toFixed(2)}</span>`;
+  const badge = (v, c) => `<span class="fh-price" style="position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); ${FH_MONO} font-size:10.5px; font-weight:700; color:${v == null ? FH_DASH : c}; background:${h2hx ? 'var(--h2h-layer)' : 'var(--card)'}; border:1px solid ${h2hx ? 'color-mix(in srgb, var(--h2h-white) 16%, transparent)' : 'var(--line)'}; border-radius:999px; padding:1px 7px; white-space:nowrap;">${v == null ? FH_DASHC : (typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2))}</span>`;
   const av = (name, key) => `<span class="fh-av">${aAvatarHtml(name, key)}</span>`;
   // date = the design's sheet meta exactly (DF mkSheet L4856 prints its source's date): a Form row DD.MM (P1 "… · 18.07",
   // DF L4671); Tournament / Overview / Market edge / H2H / Progression / Playing style DD.MM.YY (DF L2609, L3140,
@@ -16333,7 +16340,7 @@ function fhSheetHeadMa2(e, r, o){
   const dateTxt = !r.date ? null : o.inline ? longDate(r.date) : e.noYear ? fhDDMM(r.date) : fhDDMM(r.date) + (yy ? '.' + yy : '');
   const meta = [r.tourn && (typeof sfEventName === 'function' ? sfEventName(r.tourn) : r.tourn), r.surface || FH_DASHC, r.round || FH_DASHC, dateTxt].filter(x => x != null && x !== '').join(' \u00b7 ');
   const E14 = 'color-mix(in srgb, var(--ma2-white) 14%, transparent)';
-  const pill = v => `<span data-msprice="" class="fh-price" style="position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:${v == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)'}; background:var(--ma2-track); border:1px solid ${E14}; border-radius:999px; padding:1px 7px; white-space:nowrap;">${v == null ? FH_DASHC : (+v).toFixed(2)}</span>`;
+  const pill = v => `<span data-msprice="" class="fh-price" style="position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:${v == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)'}; background:var(--ma2-track); border:1px solid ${E14}; border-radius:999px; padding:1px 7px; white-space:nowrap;">${v == null ? FH_DASHC : (typeof sfOdds === 'function' ? sfOdds(+v, (+v).toFixed(2)) : (+v).toFixed(2))}</span>`;
   const av = (name, key) => `<div data-msava="" class="ma2-msava">${aAvatarHtml(name, key)}</div>`;
   const close = o.inline ? '' : `<span class="seg ma2-close" onclick="fhCloseSheet()" title="Close" style="flex:none; width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--ma2-grey); background:var(--ma2-lifted); border:1px solid ${E14}; cursor:pointer;">\u2715</span>`;
   return `<div style="display:flex; flex-direction:column; gap:18px;">
@@ -19588,14 +19595,14 @@ function openAnalysisModal(matchId, tab){
   } else if (m.finalScore) {
     // TEN-380 review item 5 (founder 2026-10-04; replaces 2026-09-28 "nothing in the header centre"): a completed match
     // keeps the matchup strip, its pills the card book's close (_mcCardCloseOf — the same one book as the card).
-    const cl = who => { const v = _mcCardCloseOf(m, who); return v != null && Number.isFinite(+v) && +v >= 1.01 ? (+v).toFixed(2) : '—'; };
+    const cl = who => { const v = _mcCardCloseOf(m, who); return v != null && Number.isFinite(+v) && +v >= 1.01 ? (typeof sfOdds === 'function' ? sfOdds(+v, (+v).toFixed(2)) : (+v).toFixed(2)) : '—'; };
     p1Pill.textContent = cl('p1');
     p2Pill.textContent = cl('p2');
   } else {
     // Upcoming — the header prices. aHeaderOdds is also the Market edge tab's "today's price" (TEN-310).
     const ho = aHeaderOdds(m);
-    p1Pill.textContent = ho.p1;
-    p2Pill.textContent = ho.p2;
+    p1Pill.textContent = (typeof sfOdds === 'function' ? sfOdds(ho.p1, ho.p1) : ho.p1);
+    p2Pill.textContent = (typeof sfOdds === 'function' ? sfOdds(ho.p2, ho.p2) : ho.p2);
   }
   document.getElementById('aP1Avatar').innerHTML = aAvatarHtml(m.p1, m.p1Key);
   document.getElementById('aP2Avatar').innerHTML = aAvatarHtml(m.p2, m.p2Key);
@@ -20252,7 +20259,7 @@ function renderPlayers(filter){
     // Pre-match price only; a player who is out, in play or without a priced
     // next match reads "—" (absent, never a stale or invented price).
     const priced = !!(odds && odds.price);
-    const price = priced ? Number(odds.price).toFixed(2) : '—';
+    const price = priced ? (typeof sfOdds === 'function' ? sfOdds(odds.price, Number(odds.price).toFixed(2)) : Number(odds.price).toFixed(2)) : '—';
     // founder 2026-11-26: the price badge shows only when there is a price — no "— no price" pill.
     // TEN-384: the book name in the house style (mxBookLabel), never the feed's key ("Pncl", "WilliamHill").
     const book = priced && odds.bookmaker ? `<span class="pc-book">${pesc(mxBookLabel(odds.bookmaker))}</span>` : '';
@@ -22527,7 +22534,7 @@ window.pp2NextMatchFor = function(key){
       if (!pr || !ok(pr.p1) || !ok(pr.p2)) return null;
       const own = best.side === 1 ? pr.p1 : pr.p2, opp = best.side === 1 ? pr.p2 : pr.p1;
       const bk = pr.book ? (MC_BOOK_NAMES[String(pr.book).toLowerCase()] || mxBookLabel(pr.book)) : null;
-      return { own: Number(own).toFixed(2), other: Number(opp).toFixed(2), book: bk || null };
+      return { own: (typeof sfOdds === 'function' ? sfOdds(own, Number(own).toFixed(2)) : Number(own).toFixed(2)), other: (typeof sfOdds === 'function' ? sfOdds(opp, Number(opp).toFixed(2)) : Number(opp).toFixed(2)), book: bk || null };
     })() };
 };
 // TEN-384 · the header's "Elo N": the Players card's own source (pgEloFor over elo-ratings.json). The lookup
@@ -26776,6 +26783,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     // price (the engine's base, no layer) to the full model price, low – high. No base → the model price alone.
     const rng = (x, y) => { if (y == null || x === y) return x; if (x === '—' || y === '—') return '— – ' + (x === '—' ? y : x); const lo = Math.min(+x, +y), hi = Math.max(+x, +y); return lo === hi ? x : lo.toFixed(2) + ' – ' + hi.toFixed(2); };
     out.aRange = rng(out.aPrice, out.aBase); out.bRange = rng(out.bPrice, out.bBase);
+    // odds format: the text only, after the range maths on the decimal prices
+    const oTxt = t => t == null ? t : String(t).split(' – ').map(x => x === '—' ? x : (typeof sfOdds === 'function' ? sfOdds(+x, x) : x)).join(' – ');
+    ['aPrice', 'bPrice', 'aBase', 'bBase', 'aRange', 'bRange'].forEach(k => { out[k] = oTxt(out[k]); });
     const pct = x => String(Math.round(x * 100));
     out.foot = { aShort: a.short, bShort: b.short, aPct: pct(pA), bPct: pct(pB), surface: surface === 'All' ? 'all surfaces' : surface, bestOf,
       basePct: pct(cell[1] / 1e4), layers: String(cell[2]), of: String(H2H_PAIR_LAYERS),
@@ -31630,7 +31640,7 @@ window.DatabaseTab = (function(){
     ['fav','dog'].forEach(function(sd){
       c1.appendChild(group(sd==='fav'?'Price band · favourites':'Price band · underdogs', DB2_BANDS[sd].map(function(B,i){
         var id=sd+'|'+i, on=state.lnBand===id;
-        return { label:B[0], meta:B[1]+(B[2]==='+'?' +':' – '+B[2]), on:on, pick:function(){ if(on) state.lnBand=null; else { state.lnBand=id; state.lnSide=sd; } } }; })));
+        return { label:B[0], meta:(typeof sfOdds === 'function' ? sfOdds(+B[1], B[1], true) : B[1])+(B[2]==='+'?' +':' – '+(typeof sfOdds === 'function' ? sfOdds(+B[2], B[2], true) : B[2])), on:on, pick:function(){ if(on) state.lnBand=null; else { state.lnBand=id; state.lnSide=sd; } } }; })));
     });
     var c2=el('div','db2-fpcol');
     c2.appendChild(group('Opponent archetype', DB2_LN_ARCH.map(function(a){ var on=state.lnArch===a; return { label:a, on:on, pick:function(){ state.lnArch = on ? null : a; } }; })));
@@ -31646,7 +31656,7 @@ window.DatabaseTab = (function(){
   }
   function db2LnSub(nLines){
     var bd=db2LnBandDef();
-    var ftxt=[bd ? bd.B[0].toLowerCase()+' '+bd.B[1]+(bd.B[2]==='+'?' +':' – '+bd.B[2]) : '', state.lnArch ? 'against '+state.lnArch : '', state.lnLevel||''].filter(Boolean).map(function(x){ return ' · '+x; }).join('');
+    var ftxt=[bd ? bd.B[0].toLowerCase()+' '+(typeof sfOdds === 'function' ? sfOdds(+bd.B[1], bd.B[1], true) : bd.B[1])+(bd.B[2]==='+'?' +':' – '+(typeof sfOdds === 'function' ? sfOdds(+bd.B[2], bd.B[2], true) : bd.B[2])) : '', state.lnArch ? 'against '+state.lnArch : '', state.lnLevel||''].filter(Boolean).map(function(x){ return ' · '+x; }).join('');
     return nLines+' lines · '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' · '+(state.lnSurf==='All'?'all surfaces':state.lnSurf.toLowerCase())+' · '+
       (state.lnScope==='l52'?'last 52 weeks':'career')+' · '+(state.lnSide==='all'?'all matches':state.lnSide==='fav'?'as favourite':'as underdog')+ftxt;
   }
@@ -32279,7 +32289,7 @@ window.DatabaseTab = (function(){
   // favourite To (1.01 / 1.97). Every cut follows the active filter (the bands are recomputed terciles).
   // Flip to false to print the Super Dog band's real highest price again (TEN-196's 86.00).
   var DB_DOG_OPEN_TOP=true;
-  function bandTo(sideKey, lo, hi){ return (DB_DOG_OPEN_TOP && sideKey==='dog') ? fmtP(lo)+'+' : fmtP(hi); }
+  function bandTo(sideKey, lo, hi){ return (DB_DOG_OPEN_TOP && sideKey==='dog') ? (lo==null?'—':(typeof sfOdds === 'function' ? sfOdds(lo, lo.toFixed(2)) : lo.toFixed(2)))+'+' : (hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(hi, hi.toFixed(2)) : hi.toFixed(2))); }
   function bandPanel(title, res, names, sideKey, isTourn, seam){
     var panel=el('div','db-bandpanel');
     // TEN-399 item 4: the title only - "Back the shorter / longer price" is removed from every box.
@@ -32310,13 +32320,13 @@ window.DatabaseTab = (function(){
       var nm = (!res.single && names[i]) ? names[i] : 'Band';
       var row=el('div','db-gr');
       row.appendChild(el('div',null,esc(nm)));
-      row.appendChild(el('div','db-gft',fmtP(b.lo)));
+      row.appendChild(el('div','db-gft',(b.lo==null?'—':(typeof sfOdds === 'function' ? sfOdds(b.lo, b.lo.toFixed(2)) : b.lo.toFixed(2)))));
       // TEN-399 D1 supersedes TEN-196's "real upper bound" on the TOP UNDERDOG band only: the
       // ticket draws Super Dog To as "3.75+". Every other band prints its real upper cut.
-      var toTxt = (i===last && !res.single) ? bandTo(sideKey, b.lo, b.hi) : fmtP(b.hi);
+      var toTxt = (i===last && !res.single) ? bandTo(sideKey, b.lo, b.hi) : (b.hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(b.hi, b.hi.toFixed(2)) : b.hi.toFixed(2)));
       if(i===last) topTo = toTxt;
       row.appendChild(el('div','db-gft', toTxt));
-      row.appendChild(el('div','db-gmed',fmtP(b.median)));
+      row.appendChild(el('div','db-gmed',(b.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(b.median, b.median.toFixed(2)) : b.median.toFixed(2)))));
       row.appendChild(el('div',null,fmtInt(b.n)));
       row.appendChild(el('div',null,yieldCell(b)));
       if(isTourn){
@@ -32334,9 +32344,9 @@ window.DatabaseTab = (function(){
     // Narrow favourite "1.95" on Favourites (Wimbledon). Before: Underdogs All To read its lowest price + "+" (1.95+).
     var a=res.all, arow=el('div','db-ga');
     arow.appendChild(el('div',null,'All'));
-    arow.appendChild(el('div','db-gft',fmtP(a.lo)));
-    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : fmtP(a.hi)));
-    arow.appendChild(el('div','db-gmed',fmtP(a.median)));
+    arow.appendChild(el('div','db-gft',(a.lo==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.lo, a.lo.toFixed(2)) : a.lo.toFixed(2)))));
+    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : (a.hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.hi, a.hi.toFixed(2)) : a.hi.toFixed(2)))));
+    arow.appendChild(el('div','db-gmed',(a.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.median, a.median.toFixed(2)) : a.median.toFixed(2)))));
     arow.appendChild(el('div',null,fmtInt(a.n)));
     arow.appendChild(el('div',null,yieldCell(a, true)));
     if(isTourn){
@@ -32363,7 +32373,7 @@ window.DatabaseTab = (function(){
   // chip on the centre, Matches bold, the Tour column when a baseline is shown; no Median column. Every row opens the band
   // box (§3). A shown yield is green / red at every sample size; under HARD_GATE (30) the chip is a grey dash.
   // mode: 'tour' | 'tourn' | 'player'. opts: { fade, baseKnown, baseAll, baseFor, player, evName }
-  function db3OddsHtml(B){ return '<span>'+B[1]+'</span>'+(B[2]==='+' ? '<i>+</i>' : '<i>\u2013</i><span>'+B[2]+'</span>'); }
+  function db3OddsHtml(B){ return '<span>'+(typeof sfOdds === 'function' ? sfOdds(+B[1], B[1], true) : B[1])+'</span>'+(B[2]==='+' ? '<i>+</i>' : '<i>\u2013</i><span>'+(typeof sfOdds === 'function' ? sfOdds(+B[2], B[2], true) : B[2])+'</span>'); }
   function db3YieldLine(g, scale, dp){
     var hard=!g || !g.n, y=hard?0:g.yield*100, w=hard||Math.abs(y)<0.005 ? 0 : 14+Math.min(Math.abs(y)/(scale||30),1)*32;
     var c=hard ? 'var(--db2-muted)' : y>0 ? 'var(--db2-green)' : y<0 ? 'var(--db2-red)' : 'var(--db2-muted)';
@@ -32390,7 +32400,7 @@ window.DatabaseTab = (function(){
     var tourAll = withBase ? (baseKnown ? (opts.baseAll!==undefined ? opts.baseAll : (function(){ var b=baseAll(sideKey); return b?fmtPct(b.yield):'\u2014'; })()) : '\u2014') : null;
     var inRows=res.bands.reduce(function(t,b){ return t+(b.agg?b.agg.n:0); },0), outRows=a?a.n-inRows:0;
     card.innerHTML='<div class="db3-bhead"><span class="t"><b>'+esc(title)+'</b><span>'+esc(hint)+'</span></span>'+
-      '<span class="a"'+(outRows>0?' title="'+fmtInt(outRows)+' '+dbMatchWord(outRows)+' on this side priced '+(sideKey==='fav'?DB2_BANDS.dog[0][1]+' or longer':'under '+DB2_BANDS.dog[0][1])+' (near-even) count in this total and in no band"':'')+'><b style="color:'+allCol+'">'+allTxt+'</b><span>'+(a?fmtInt(a.n):'0')+' matches'+(a && a.w!=null?' \u00b7 '+a.w+'\u2013'+(a.n-a.w):'')+' \u00b7 median price '+(a?fmtP(a.median):'\u2014')+(tourAll!=null?' \u00b7 tour '+tourAll:'')+'</span></span></div>';
+      '<span class="a"'+(outRows>0?' title="'+fmtInt(outRows)+' '+dbMatchWord(outRows)+' on this side priced '+(sideKey==='fav'?(typeof sfOdds === 'function' ? sfOdds(+DB2_BANDS.dog[0][1], DB2_BANDS.dog[0][1], true) : DB2_BANDS.dog[0][1])+' or longer':'under '+(typeof sfOdds === 'function' ? sfOdds(+DB2_BANDS.dog[0][1], DB2_BANDS.dog[0][1], true) : DB2_BANDS.dog[0][1]))+' (near-even) count in this total and in no band"':'')+'><b style="color:'+allCol+'">'+allTxt+'</b><span>'+(a?fmtInt(a.n):'0')+' matches'+(a && a.w!=null?' \u00b7 '+a.w+'\u2013'+(a.n-a.w):'')+' \u00b7 median price '+(a?(a.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.median, a.median.toFixed(2)) : a.median.toFixed(2))):'\u2014')+(tourAll!=null?' \u00b7 tour '+tourAll:'')+'</span></span></div>';
     var hd=el('div','db3-bcols'); hd.style.gridTemplateColumns=cols;
     hd.innerHTML='<span>Odds</span><span style="text-align:center">'+(isPl?'Player':mode==='tourn'?'Event':'Yield')+'</span><span style="text-align:right">Matches</span>'+(withBase?'<span style="text-align:right">Tour</span>':'')+'<span></span>';
     card.appendChild(hd);
@@ -32545,12 +32555,12 @@ window.DatabaseTab = (function(){
     function sg(v,d,u){ return (v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(d)+u; }
     db3OpenBox({
       head:'<div class="db3-boxh"><span class="t"><span><span class="o">'+db3OddsHtml(B)+'</span><span class="nm">'+esc(B[0])+'</span></span>'+
-        '<span class="sc">'+esc((ctx.evName?ctx.evName+' \u00b7 ':'')+ctx.title+' \u00b7 '+ctx.hint.toLowerCase()+' \u00b7 '+fmtInt(n)+' matches \u00b7 median price '+(g?fmtP(g.median):'\u2014'))+'</span></span>'+
+        '<span class="sc">'+esc((ctx.evName?ctx.evName+' \u00b7 ':'')+ctx.title+' \u00b7 '+ctx.hint.toLowerCase()+' \u00b7 '+fmtInt(n)+' matches \u00b7 median price '+(g?(g.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(g.median, g.median.toFixed(2)) : g.median.toFixed(2))):'\u2014'))+'</span></span>'+
         '<button type="button" class="db3-close" title="Close"></button></div>',
       tiles:[
         ['Yield', ok?fmtPct(g.yield):'\u2014', ok?(g.yield>0?'var(--db2-green)':g.yield<0?'var(--db2-red)':'var(--db2-ink)'):'var(--db2-muted)', ok?(small?'Small sample: '+fmtInt(n)+' '+dbMatchWord(n):'Flat 1% stake on every match'):'No matches in this band'],
         ['Win rate', ok?(wr*100).toFixed(1)+'%':'\u2014', ok?'var(--db2-ink)':'var(--db2-muted)', ok?fmtInt(wins)+' won \u00b7 '+fmtInt(n-wins)+' lost':fmtInt(n)+' matches'],
-        ['Market expected', imp!=null?(imp*100).toFixed(1)+'%':'\u2014', 'var(--db2-ink)', ok&&imp!=null?'Won '+sg((wr-imp)*100,1,' pts')+' against the price':'From the median price '+(g?fmtP(g.median):'\u2014')],
+        ['Market expected', imp!=null?(imp*100).toFixed(1)+'%':'\u2014', 'var(--db2-ink)', ok&&imp!=null?'Won '+sg((wr-imp)*100,1,' pts')+' against the price':'From the median price '+(g?(g.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(g.median, g.median.toFixed(2)) : g.median.toFixed(2))):'\u2014')],
         ['Rank', rk?rk+' of '+ranked.length:'\u2014', 'var(--db2-ink)', !rk?'No matches in this band':rk===1?'Best '+low+' band':rk===ranked.length?'Worst '+low+' band':'By yield, among '+low+' bands']],
       listTitle:'Matches in this band', n:n, ms:ms }, from, 0);
   }
@@ -34435,7 +34445,7 @@ window.DatabaseTab = (function(){
   const MONO = "font-family:'IBM Plex Mono',monospace;";
   const D = '—', EN = '–', DOT = '·';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const px = v => v == null || !isFinite(v) ? D : Number(v).toFixed(2);
+  const px = v => v == null || !isFinite(v) ? D : (typeof sfOdds === 'function' ? sfOdds(v, Number(v).toFixed(2)) : Number(v).toFixed(2));
   const pc = (n, d) => Math.round(n / d * 100);
   const sur = n => String(n || '').split(' ').pop();
   // the prototype's initials: the last two words' first letters ("J. M. Cerundolo" → MC)

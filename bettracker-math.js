@@ -188,7 +188,7 @@
     var r = hb ? hb.res : null, p = hb ? pl(hb) : 0;
     return { i: i, left: pct.toFixed(2) + '%', top: C.Y(C.pts[i]).toFixed(1) + 'px', flip: pct > 58,
       date: hb ? fmtDY(hb.date, today) : 'Season start', idx: i + ' of ' + C.settled.length, cum: sgn(C.pts[i]), cumKind: kind(C.pts[i]),
-      bet: hb ? { text: hb.text, meta: [hb.tour, LEVEL[hb.level] || hb.level].filter(present).concat('@ ' + hb.odds.toFixed(2)).join(' · '),
+      bet: hb ? { text: hb.text, meta: [hb.tour, LEVEL[hb.level] || hb.level].filter(present).concat('@ ' + (typeof sfOdds === 'function' ? sfOdds(hb.odds, hb.odds.toFixed(2)) : hb.odds.toFixed(2))).join(' · '),
         stake: 'stake ' + hb.stake.toFixed(1) + '% · ' + (r === 'won' ? 'WON' : r === 'lost' ? 'LOST' : 'VOID'), pl: sgn(p), plKind: kind(p),
         resKind: r === 'won' ? 'pos' : r === 'lost' ? 'neg' : 'lab' } : null };
   }
@@ -342,7 +342,7 @@
     var sortL = function (a, b) { if (isMW) return lineNum(a) - lineNum(b); var ao = /^Over/.test(a), bo = /^Over/.test(b); if (ao !== bo) return ao ? -1 : 1; return lineNum(a) - lineNum(b); };
     var lines = Object.keys(lm).sort(sortL).map(function (k) {
       var ls = stats(lm[k]), avgO = lm[k].reduce(function (x, b) { return x + b.odds; }, 0) / lm[k].length;
-      return { name: k, sub: 'avg @ ' + avgO.toFixed(2), n: ls.n, wl: ls.w + EN + ls.l, roi: sgn(ls.roi === null ? null : ls.roi * 100), roiKind: ls.roi === null ? 'lab' : kind(ls.roi),
+      return { name: k, sub: 'avg @ ' + (typeof sfOdds === 'function' ? sfOdds(avgO, avgO.toFixed(2)) : avgO.toFixed(2)), n: ls.n, wl: ls.w + EN + ls.l, roi: sgn(ls.roi === null ? null : ls.roi * 100), roiKind: ls.roi === null ? 'lab' : kind(ls.roi),
         clv: ls.clv === null ? DASH : sgn(ls.clv * 100), clvKind: kind(ls.clv), pl: sgn(ls.profit), plKind: kind(ls.profit), profit: ls.profit, bar: roiBar(ls.roi) };
     });
     // ranked on the printed P/L (1 dp), so a tie goes to the line listed first — the reference's own order
@@ -356,7 +356,7 @@
       : (function () { var fv = bs.filter(function (b) { return b.odds < 2; }), dg = bs.filter(function (b) { return b.odds >= 2; }); return { l: 'Favourites v dogs', v: fv.length + ' · ' + dg.length, k: 'ink', sub: 'favs ' + pf(fv) + ' · dogs ' + pf(dg) }; })();
     var stats6 = [
       { l: 'Win rate', v: wr === null ? DASH : wr + '%', k: 'ink', sub: s.w + ' of ' + (s.w + s.l) },
-      { l: 'Avg odds', v: avgOdds ? avgOdds.toFixed(2) : DASH, k: 'ink', sub: 'break-even ' + (avgOdds ? Math.round(100 / avgOdds) + '%' : DASH) },
+      { l: 'Avg odds', v: avgOdds ? (typeof sfOdds === 'function' ? sfOdds(avgOdds, avgOdds.toFixed(2)) : avgOdds.toFixed(2)) : DASH, k: 'ink', sub: 'break-even ' + (avgOdds ? Math.round(100 / avgOdds) + '%' : DASH) },
       { l: 'Avg CLV', v: s.clv === null ? DASH : sgn(s.clv * 100), k: kind(s.clv), sub: 'beat the close ' + s.beat + ' of ' + s.clvN },
       { l: 'Avg stake', v: avgStake ? avgStake.toFixed(2) + '%' : DASH, k: 'ink', sub: s.staked.toFixed(1) + '% staked in total' },
       side,

@@ -14,7 +14,7 @@ const MUTANTS = [
   ['src', 'a walkover counts in the W\u2013L', "      if (r.sc.wo) return;\n      s.n++; if (r.won) s.w++;", "      s.n++; if (r.won) s.w++;"],
   ['src', 'a loss keeps the winner\'s score', "p = won ? x : y, o = won ? y : x;", "p = x, o = y;"],
   ['src', 'oldest first', "return String(b.m.d).localeCompare(String(a.m.d)) || a.i - b.i;", "return String(a.m.d).localeCompare(String(b.m.d)) || a.i - b.i;"],
-  ['src', 'pending prices print a dash', "{ html: r.price != null ? Number(r.price).toFixed(2) : pend ? '' : DASH,", "{ html: r.price != null ? Number(r.price).toFixed(2) : DASH,"],
+  ['src', 'pending prices print a dash', "{ html: r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : pend ? '' : DASH,", "{ html: r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : DASH,"],
   ['src', 'pending prices print a figure', "S.join === 'pending' ? { label: 'On the price'", "false ? { label: 'On the price'"],
   ['src', 'the P&L total without its priced count', "' flat 1u on ' + priced.length + ' of ' + counted.length + ' priced'", "' flat 1u'"],
   ['src', 'Esc closes the whole modal from the box', "    if (state.fb) { state.fb = null; repaint(); return; }", ""],

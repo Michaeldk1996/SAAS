@@ -124,7 +124,7 @@
         + '<div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px;">'
         + tile('Opening odd', bk ? fmt(bk[x + 'Open']) : DASH, firstT ? aOddsStamp(firstT) : '')
         + tile('Move', mv.t, 'Since opening', { color: mv.c })
-        + tile('Average', nows.length ? avg(nows).toFixed(2) : DASH, nows.length ? 'All ' + nows.length + (nows.length === 1 ? ' book' : ' books') : '')
+        + tile('Average', nows.length ? (typeof sfOdds === 'function' ? sfOdds(avg(nows), avg(nows).toFixed(2)) : avg(nows).toFixed(2)) : DASH, nows.length ? 'All ' + nows.length + (nows.length === 1 ? ' book' : ' books') : '')
         + '</div></div>';
     }).join('');
     const nb = live.length;
@@ -155,7 +155,7 @@
     const avgBox = !rows.length ? '' : (() => {
       const ms = rows.map(margin).filter(v => v != null);
       const side = x => { const ops = live.map(r => r[x + 'Open']).filter(v => v != null).map(v => +aOddsFmt(v)), nws = live.map(r => r[x + 'Now']).filter(v => v != null).map(v => +aOddsFmt(v));
-        const o = avg(ops), n = avg(nws); return priceBox(n == null ? DASH : n.toFixed(2), oddsMove(o, n), 'Opening odd', o == null ? DASH : o.toFixed(2), { noEdge: true }); };
+        const o = avg(ops), n = avg(nws); return priceBox(n == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(n, n.toFixed(2)) : n.toFixed(2)), oddsMove(o, n), 'Opening odd', o == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(o, o.toFixed(2)) : o.toFixed(2)), { noEdge: true }); };
       return '<div class="ma2-avg" style="display:grid; ' + GRID + ' align-items:center; padding:10px 18px; border-radius:12px; background:var(--ma2-inner); border:1px solid ' + W(6) + ';">'
         + '<span style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-size:12.5px; font-weight:700; color:var(--ma2-text);">Average</span><span style="font-size:11.5px; color:var(--ma2-grey);">' + (novig ? 'Margin removed' : ms.length ? 'Margin ' + avg(ms).toFixed(1) + '%' : 'Margin ' + DASH) + '</span></span>' + side('a') + side('b') + '</div>';
     })();
@@ -170,8 +170,8 @@
     const mkts = (typeof AODDS_MARKET_TILES !== 'undefined' ? AODDS_MARKET_TILES : []).filter(t => t.recorded).map(t => {
       const mw = t.name === 'Match Winner';
       const sd = (typeof AODDS_SIDES !== 'undefined' ? AODDS_SIDES : {})[t.name] || [typeof fhSurname === 'function' ? fhSurname(m.p1) : m.p1, typeof fhSurname === 'function' ? fhSurname(m.p2) : m.p2];
-      const px = i => mw && cardT && cardT.now[i] != null ? cardT.now[i].toFixed(2) : DASH;
-      const op = i => mw && cardT && cardT.open[i] != null ? cardT.open[i].toFixed(2) : DASH;
+      const px = i => mw && cardT && cardT.now[i] != null ? (typeof sfOdds === 'function' ? sfOdds(cardT.now[i], cardT.now[i].toFixed(2)) : cardT.now[i].toFixed(2)) : DASH;
+      const op = i => mw && cardT && cardT.open[i] != null ? (typeof sfOdds === 'function' ? sfOdds(cardT.open[i], cardT.open[i].toFixed(2)) : cardT.open[i].toFixed(2)) : DASH;
       const mv = i => mw && cardT && !cardT.closed ? oddsMove(cardT.open[i], cardT.now[i]) : { t: DASH, c: 'var(--ma2-quiet)' };
       const quoted = mw ? (cardT ? (typeof mxBookLabel === 'function' ? mxBookLabel(cardT.book) : cardT.book) : 'Not offered') : 'Not offered';
       return '<div class="seg ma2-row" data-market="' + esc(t.name) + '" style="display:grid; ' + GRID + ' align-items:center; margin:0 8px; padding:4px 10px; border-radius:10px; cursor:default; background:transparent;">'
@@ -281,7 +281,7 @@
         + '<span class="me-units" style="' + MONO + ' font-size:12px; font-weight:700; text-align:center; white-space:nowrap;">' + (maRate(b.w, n, {}).mode === 'small' ? '<span data-ma-gate="small" title="small sample · n=' + n + '" style="color:' + meUc(b.units, 1) + ';">' + meSg(b.units, 1, '%') + '</span>' : RATE(b.w, n, { text: n ? meSg(b.units, 1, '%') : null, nopct: DASH, note: 'title', color: n ? meUc(b.units, 1) : meGrey })) + '</span></div>';
     }).join('')).join('');
     const nP = M.state === 'ready' && M.priced ? M.priced.length : null, nB = nP ? M.priced.filter(r => r.book === 'B').length : 0;   // founder 2026-10-30: "12 of 174 on Bet365"
-    return mePlayerBox(E, i, nP == null ? (M.state === 'loading' ? 'Loading…' : DASH) : nP.toLocaleString('en-US') + ' priced matches' + (nB ? ' · ' + nB.toLocaleString('en-US') + ' of ' + nP.toLocaleString('en-US') + ' on Bet365' : ''), 'Today', M.today == null ? DASH : M.today.toFixed(2), 20,
+    return mePlayerBox(E, i, nP == null ? (M.state === 'loading' ? 'Loading…' : DASH) : nP.toLocaleString('en-US') + ' priced matches' + (nB ? ' · ' + nB.toLocaleString('en-US') + ' of ' + nP.toLocaleString('en-US') + ' on Bet365' : ''), 'Today', M.today == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(M.today, M.today.toFixed(2)) : M.today.toFixed(2)), 20,
       colHead(BCOLS, ['Price band', 'Won against needed', 'Won', 'Edge', '1% stake'], 2, true) + body);
   }
   function meBookSplit(MM) {
@@ -940,22 +940,22 @@
     const sides = [0, 1].map(i => {
       const isA = !i, name = isA ? m.p1 : m.p2, key = isA ? m.p1Key : m.p2Key, get = r => isA ? r.price : r.oppPrice, tv = today ? (isA ? today.price : today.oppPrice) : null;
       const headL = '<div style="display:flex; align-items:center; gap:12px; min-width:0;">' + av(name, key, 40, null, 12) + '<div style="min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; color:var(--ma2-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(name) + '</span>';
-      const todayR = '<div style="flex:none; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:1px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span' + (tv == null ? ' title="' + esc(FH_TODAY_NONE) + '"' : '') + ' style="' + MONO + ' font-size:26px; font-weight:700; line-height:1.1; color:' + (tv == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)') + '; white-space:nowrap;">' + (tv == null ? DASH : tv.toFixed(2)) + '</span></div></div>';
+      const todayR = '<div style="flex:none; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:1px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span' + (tv == null ? ' title="' + esc(FH_TODAY_NONE) + '"' : '') + ' style="' + MONO + ' font-size:26px; font-weight:700; line-height:1.1; color:' + (tv == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)') + '; white-space:nowrap;">' + (tv == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(tv, tv.toFixed(2)) : tv.toFixed(2))) + '</span></div></div>';
       if (!nP) return pbox2(headL + '<span style="font-size:12.5px; color:var(--ma2-grey);">No priced meeting yet</span></div>' + todayR);
       const so = PR.slice().sort((x, y) => get(x) - get(y)), lo = so[0], hi = so[so.length - 1], avgV = fhPriceAvg(PR, isA);
       if (nP === 1) return pbox2(headL + '<span style="font-size:12.5px; color:var(--ma2-grey);">' + (tv == null ? 'No price today' : '') + '</span></div>' + todayR
-        + '<div class="seg" onclick="fhOpenSheet(\'' + esc(lo.mid) + '\')" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; cursor:pointer;"><span style="' + MONO + ' font-size:24px; font-weight:700; line-height:1; color:var(--ma2-text);">' + get(lo).toFixed(2) + '</span>'
+        + '<div class="seg" onclick="fhOpenSheet(\'' + esc(lo.mid) + '\')" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; cursor:pointer;"><span style="' + MONO + ' font-size:24px; font-weight:700; line-height:1; color:var(--ma2-text);">' + (typeof sfOdds === 'function' ? sfOdds(get(lo), get(lo).toFixed(2)) : get(lo).toFixed(2)) + '</span>'
         + '<span style="font-size:12.5px; color:var(--ma2-grey);">' + esc(evLbl(lo)) + '</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); background:var(--ma2-lifted); border:1px solid ' + W(14) + '; border-radius:6px; padding:2px 8px; white-space:nowrap;">1 priced meeting</span></div>');
       const d = tv == null ? null : tv - avgV;
       const note = d == null ? 'No price today' : Math.abs(d) < 0.005 ? 'Level with his average' : Math.abs(d).toFixed(2) + (d < 0 ? ' below' : ' above') + ' his average';
       const span = (get(hi) - get(lo)) || 1, pc = v => Math.max(0, Math.min(100, (v - get(lo)) / span * 100)).toFixed(1) + '%';
       const bar = '<div style="position:relative; height:14px; margin:0 7px;"><span style="position:absolute; left:-7px; right:-7px; top:4px; height:6px; border-radius:3px; background:' + W(7) + ';"></span>'
-        + '<span title="Average ' + avgV.toFixed(2) + ' (' + esc(FH_PRICE_AVG_LABEL) + ')" style="position:absolute; left:' + pc(avgV) + '; top:0; width:1px; height:14px; background:var(--ma2-grey);"></span>'
-        + (tv == null ? '' : '<span title="Today ' + tv.toFixed(2) + '" style="position:absolute; left:' + pc(tv) + '; top:0; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--ma2-text); box-shadow:0 0 0 3px var(--ma2-inner);"></span>') + '</div>';
+        + '<span title="Average ' + (typeof sfOdds === 'function' ? sfOdds(avgV, avgV.toFixed(2)) : avgV.toFixed(2)) + ' (' + esc(FH_PRICE_AVG_LABEL) + ')" style="position:absolute; left:' + pc(avgV) + '; top:0; width:1px; height:14px; background:var(--ma2-grey);"></span>'
+        + (tv == null ? '' : '<span title="Today ' + (typeof sfOdds === 'function' ? sfOdds(tv, tv.toFixed(2)) : tv.toFixed(2)) + '" style="position:absolute; left:' + pc(tv) + '; top:0; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--ma2-text); box-shadow:0 0 0 3px var(--ma2-inner);"></span>') + '</div>';
       const list = PR.slice().reverse().map(r => { const ext = r.mid === lo.mid || r.mid === hi.mid;
         return '<div style="display:grid; grid-template-columns:minmax(0,1fr) auto 48px; gap:10px; align-items:baseline; padding:5px 0; border-top:1px solid ' + W(6) + ';"><span style="display:flex; align-items:baseline; gap:6px; min-width:0;"><span style="font-size:12px; color:var(--ma2-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(r.tourn + ' ' + String(r.date).slice(0, 4) + ' · ' + r.round) + '</span>' + fhB365Tag(r, true) + '</span>'
           + '<span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">' + (r.mid === lo.mid ? 'Lowest' : r.mid === hi.mid ? 'Highest' : '') + '</span>'
-          + '<span style="' + MONO + ' font-size:12.5px; font-weight:' + (ext ? 700 : 400) + '; color:' + (ext ? 'var(--ma2-text)' : 'var(--ma2-soft)') + '; text-align:right;">' + get(r).toFixed(2) + '</span></div>'; }).join('');
+          + '<span style="' + MONO + ' font-size:12.5px; font-weight:' + (ext ? 700 : 400) + '; color:' + (ext ? 'var(--ma2-text)' : 'var(--ma2-soft)') + '; text-align:right;">' + (typeof sfOdds === 'function' ? sfOdds(get(r), get(r).toFixed(2)) : get(r).toFixed(2)) + '</span></div>'; }).join('');
       const pop = '<div class="ma2-ftip" style="position:absolute; top:calc(100% + 8px); left:-8px; right:-8px; z-index:30; background:var(--ma2-card); border:1px solid ' + W(10) + '; border-radius:10px; box-shadow:var(--ma2-shadow-pop); padding:12px 14px 10px; flex-direction:column;">'
         + '<span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); padding-bottom:7px;">' + esc(name) + ' · every priced close</span>' + list
         + '<div style="display:flex; justify-content:space-between; padding-top:7px; border-top:1px solid ' + W(6) + '; font-size:11.5px; color:var(--ma2-grey);"><span>Average, margin removed</span><span style="' + MONO + ' font-weight:700; color:var(--ma2-text);">' + avgV.toFixed(2) + '</span></div></div>';
@@ -965,7 +965,7 @@
       const thin = nP < FH_PRICE_THIN ? ' <span title="Range built from ' + nP + ' priced meetings" style="font-size:11.5px; font-weight:600; color:var(--ma2-grey); background:var(--ma2-lifted); border:1px solid ' + W(14) + '; border-radius:6px; padding:2px 8px; white-space:nowrap;">n=' + nP + '</span>' : '';
       return pbox2(headL + '<span style="font-size:12.5px; color:var(--ma2-grey);">' + esc(note) + thin + '</span></div>' + todayR
         + '<div style="display:flex; flex-direction:column; gap:10px;">' + bar + '<div class="ma2-fbar" style="position:relative; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; align-items:start;">' + pop
-        + fig(get(lo).toFixed(2), 'Lowest · ' + evLbl(lo), 'flex-start', lo.mid) + fig(avgV.toFixed(2), 'Average', 'center', null) + fig(get(hi).toFixed(2), 'Highest · ' + evLbl(hi), 'flex-end', hi.mid) + '</div></div>');
+        + fig((typeof sfOdds === 'function' ? sfOdds(get(lo), get(lo).toFixed(2)) : get(lo).toFixed(2)), 'Lowest · ' + evLbl(lo), 'flex-start', lo.mid) + fig((typeof sfOdds === 'function' ? sfOdds(avgV, avgV.toFixed(2)) : avgV.toFixed(2)), 'Average', 'center', null) + fig((typeof sfOdds === 'function' ? sfOdds(get(hi), get(hi).toFixed(2)) : get(hi).toFixed(2)), 'Highest · ' + evLbl(hi), 'flex-end', hi.mid) + '</div></div>');
     });
     return fcard('<div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px;"><span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; color:var(--ma2-text); white-space:nowrap;">Price range</span>'
       + '<span' + (nP && ret ? ' title="' + esc(ret) + '"' : '') + ' style="font-size:12.5px; color:var(--ma2-grey);">Closing odds' + (nP ? ' · ' + esc(fhPriceRangeSource(PR, nP > 1 ? today : null)) : '') + '</span>'
@@ -1309,10 +1309,10 @@
     return '<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; padding-bottom:8px; display:flex; flex-direction:column; min-width:0;">'
       + '<div style="display:flex; align-items:center; gap:12px; min-width:0; padding:18px 18px 16px;">' + av(p.name, p.key, 40, null, 12)
       + '<div style="min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; color:var(--ma2-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(p.name) + '</span><span style="font-size:12.5px; color:var(--ma2-grey);">' + esc(p.rec) + '</span></div>'
-      + '<div style="flex:none; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:1px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span style="' + MONO + ' font-size:20px; font-weight:700; line-height:1.1; color:' + (today == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)') + ';">' + (today == null ? DASH : today.toFixed(2)) + '</span></div></div>'
+      + '<div style="flex:none; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:1px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span style="' + MONO + ' font-size:20px; font-weight:700; line-height:1.1; color:' + (today == null ? 'var(--ma2-quiet)' : 'var(--ma2-text)') + ';">' + (today == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(today, today.toFixed(2)) : today.toFixed(2))) + '</span></div></div>'
       + '<div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0 18px 16px;">'
       + tl('Sets dropped', real.length ? String(sl) : DASH, 'of ' + (sw + sl) + ' played') + tl('Average DR', dr.v == null ? DASH : dr.v.toFixed(2), dr.n + (dr.n === 1 ? ' match' : ' matches'))
-      + tl('Average price', avgP == null ? DASH : avgP.toFixed(2), priced.length < real.length ? priced.length + ' of ' + real.length + ' priced' : 'Closing price') + '</div>'
+      + tl('Average price', avgP == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(avgP, avgP.toFixed(2)) : avgP.toFixed(2)), priced.length < real.length ? priced.length + ' of ' + real.length + ' priced' : 'Closing price') + '</div>'
       + '<div style="' + PG_RG + ' padding:9px 18px; border-top:1px solid ' + W(6) + '; border-bottom:1px solid ' + W(6) + '; margin-bottom:6px; font-size:11.5px; font-weight:600; color:var(--ma2-grey);"><span>Rd</span><span>Opponent</span><span>Score</span><span style="">Price</span><span style="">Opp.</span><span style="" title="Dominance ratio">DR</span></div>'
       + rows + now + '</div>';
   }
@@ -1773,7 +1773,7 @@
     const tiles = '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:8px;">'
       + tile('Record', n ? w + '–' + (n - w) : DASH, n + (n === 1 ? ' match' : ' matches'), { left: true, bg: 'var(--ma2-inner)' })
       + tile('Win rate', n && g !== 'nopct' ? (w / n * 100).toFixed(1) + '%' : DASH, g === 'small' ? 'small sample · n=' + n : 'Of ' + n, { left: true, bg: 'var(--ma2-inner)', color: g === 'small' ? 'var(--ma2-grey)' : null })
-      + tile('Average price', avg == null ? DASH : avg.toFixed(2), np + ' of ' + n + ' priced', { left: true, bg: 'var(--ma2-inner)' })
+      + tile('Average price', avg == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(avg, avg.toFixed(2)) : avg.toFixed(2)), np + ' of ' + n + ' priced', { left: true, bg: 'var(--ma2-inner)' })
       + '<span title="' + esc('Flat 1% stake at the closing price on ' + np + ' priced of ' + n + ' matches.' + (np ? ' Prices: ' + fhSourceNote(priced) + '.' : '') + ' ' + (C4 ? C4.RET_SETTLE_NOTE : '')) + '" style="display:flex;">'
       + tile('At flat 1% stake', np && gp !== 'nopct' ? signed(pl, 1) + '%' : DASH, gp === 'small' ? 'Total return · small sample · n=' + np : 'Total return', { left: true, bg: 'var(--ma2-inner)', color: !np || gp === 'nopct' ? null : pl > 0 ? 'var(--ma2-green)' : pl < 0 ? 'var(--ma2-red)' : null }).replace('<div style="', '<div style="flex:1; ') + '</span></div>';
     const listed = (M.listed || []).map(d => ({ wo: !!d.wo, unconf: !!d.unconf, date: d.date, opp: d.opp, tourn: d.event, round: d.round, surface: d.surface }));
@@ -1972,7 +1972,7 @@
         + '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap;"><span style="display:flex; align-items:center; gap:12px; min-width:0;">' + kfAv(m, i, 40, 12.5)
         + '<span style="display:flex; flex-direction:column; gap:4px; min-width:0; align-items:flex-start;"><span style="font-size:15px; font-weight:800; color:var(--ma2-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">' + esc(i ? m.p2 : m.p1) + '</span>'
         + (vd ? '<span style="font-size:12px; font-weight:700; color:' + fc + '; background:var(--ma2-lifted); border:1px solid ' + W(14) + '; border-radius:8px; padding:3px 9px; white-space:nowrap;">' + esc(vd[s].t) + '</span>' : '') + '</span></span>'
-        + '<span style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Adjusted fair odd' + (prob != null ? ' · ' + (prob * 100).toFixed(1) + '%' : '') + '</span><span style="' + MONO + ' font-size:26px; font-weight:700; line-height:1.1; color:' + (f.odds != null ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + ';">' + (f.odds != null ? Number(f.odds).toFixed(2) : DASH) + '</span></span></div>'
+        + '<span style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Adjusted fair odd' + (prob != null ? ' · ' + (prob * 100).toFixed(1) + '%' : '') + '</span><span style="' + MONO + ' font-size:26px; font-weight:700; line-height:1.1; color:' + (f.odds != null ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + ';">' + (f.odds != null ? (typeof sfOdds === 'function' ? sfOdds(f.odds, Number(f.odds).toFixed(2)) : Number(f.odds).toFixed(2)) : DASH) + '</span></span></div>'
         + '<div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px;">'
         + tileP('Best soft book', sg, soft ? mxOddsTxt(soft.price) : DASH, soft ? 'At ' + esc(soft.name) : DASH)
         + tileP(sharp ? sharp.name : 'Pinnacle', pg, pinNow != null ? mxOddsTxt(pinNow) : DASH, pinOpen != null ? 'Open ' + mxOddsTxt(pinOpen) + (pinNow != null ? ' · <span style="color:' + mv.c + '; font-weight:700;">' + mv.t + '</span>' : '') : DASH)
@@ -2062,7 +2062,7 @@
       return '<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:16px; min-width:0;">'
         + '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap;"><span style="display:flex; align-items:center; gap:12px; min-width:0;">' + kfAv(m, i, 40, 12.5)
         + '<span style="display:flex; flex-direction:column; gap:4px; min-width:0; align-items:flex-start;"><span style="font-size:15px; font-weight:800; color:var(--ma2-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">' + esc(i ? m.p2 : m.p1) + '</span><span style="font-size:12.5px; color:var(--ma2-grey);">Price band ' + esc(band) + '</span></span></span>'
-        + '<span style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span style="' + MONO + ' font-size:20px; font-weight:700; line-height:1.1; color:' + (M.today != null ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + ';">' + (M.today != null ? M.today.toFixed(2) : DASH) + '</span></span></div>'
+        + '<span style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Today</span><span style="' + MONO + ' font-size:20px; font-weight:700; line-height:1.1; color:' + (M.today != null ? 'var(--ma2-text)' : 'var(--ma2-quiet)') + ';">' + (M.today != null ? (typeof sfOdds === 'function' ? sfOdds(M.today, M.today.toFixed(2)) : M.today.toFixed(2)) : DASH) + '</span></span></div>'
         + tiles + lines + '</div>';
     };
     return kfBox({ tab: 'marketedge', order: 4, size: 'f', title: 'Market edge',

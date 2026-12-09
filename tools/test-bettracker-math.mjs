@@ -454,7 +454,7 @@ const MUTANTS = [
   ['T9: gap read in viewBox units', 'CURVE_PX = 1286 / 1292,', 'CURVE_PX = 1,'],
   ['T9: tick cap 9', 'CURVE_MAX_TICKS = 8,', 'CURVE_MAX_TICKS = 9,'],
   ['T9: no step-up past 10', 'if (curveTickCount(a, b, step) <= CURVE_MAX_TICKS) return step;', 'return step;'],
-  ['F5: hover meta leading separator', ".filter(present).concat('@ ' + hb.odds.toFixed(2)).join(' · '),", ".filter(present).join(' · ') + ' · @ ' + hb.odds.toFixed(2),"],
+  ['F5: hover meta leading separator', ".filter(present).concat('@ ' + (typeof sfOdds === 'function' ? sfOdds(hb.odds, hb.odds.toFixed(2)) : hb.odds.toFixed(2))).join(' · '),", ".filter(present).join(' · ') + ' · @ ' + (typeof sfOdds === 'function' ? sfOdds(hb.odds, hb.odds.toFixed(2)) : hb.odds.toFixed(2)),"],
   ['day W–L reads a void as a loss', "' · ' + v2.w + EN + v2.l :", "' · ' + v2.w + EN + (v2.n - v2.w) :"],
   ['tint: the 1.2 step inclusive', 'alpha: a < 1.2 ? 0.3 : a < 2.8 ? 0.55 : 0.9', 'alpha: a <= 1.2 ? 0.3 : a < 2.8 ? 0.55 : 0.9'],
   ['tint: the 2.8 step moved', 'alpha: a < 1.2 ? 0.3 : a < 2.8 ? 0.55 : 0.9', 'alpha: a < 1.2 ? 0.3 : a < 3 ? 0.55 : 0.9'],

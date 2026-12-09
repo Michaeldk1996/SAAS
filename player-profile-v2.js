@@ -1587,7 +1587,7 @@
   }
 
   function oddsText(v) {
-    return v == null ? DASH : Number(v).toFixed(2);
+    return v == null ? DASH : (typeof sfOdds === 'function' ? sfOdds(v, Number(v).toFixed(2)) : Number(v).toFixed(2));
   }
   /** Founder ruling 2026-10-16 (round 3, item 1): a Record per tournament price hovers its ONE source, as the Match
    *  analysis Tournament tab does (the host's fhSrcTitle on the row's book: "Pinnacle close · from Pinnacle history",
@@ -7768,8 +7768,8 @@
     if (view === 'results') {
       var pl = r.cents != null ? r.cents / 100 : null, pend = join === 'pending';   // prices loading: blank, never a dash
       return base.concat([
-        { html: r.price != null ? Number(r.price).toFixed(2) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
-        { html: r.oppPrice != null ? Number(r.oppPrice).toFixed(2) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
+        { html: r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
+        { html: r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, Number(r.oppPrice).toFixed(2)) : Number(r.oppPrice).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
         { html: pl == null ? (pend ? '' : r.settle === 'void' ? 'void' : DASH) : signed(pl, 2, 'u'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }]);
     }
     var sets = (r.sc.setsW || 0) + '–' + (r.sc.setsL || 0), gw = 0, gl = 0, tw = 0, tl = 0;
@@ -11596,8 +11596,8 @@
             '<span style="' + M_ + 'font-size:11px;color:var(--text-label);">' + esc(r.round || DASH) + '</span>' +
             '<span style="' + M_ + 'font-size:11.5px;color:var(--pp-x-text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (r.wo ? '' : esc(scoreWithStatus(r, r.setScores))) + '</span>' +
             (sets ? '<span data-pp2-calsets="1" style="justify-self:center;' + M_ + 'font-size:11.5px;font-weight:700;color:' + (r.won ? 'var(--pos)' : 'var(--neg)') + ';background:var(--wash-5);border-radius:999px;padding:2px 9px;white-space:nowrap;">' + sets + '</span>' : '<span></span>') +
-            '<span style="' + M_ + 'font-size:11.5px;color:var(--text);text-align:right;">' + (r.wo ? '' : r.price != null ? Number(r.price).toFixed(2) : pend ? '' : DASH) + '</span>' +
-            '<span style="' + M_ + 'font-size:11.5px;color:var(--text-label);text-align:right;">' + (r.wo ? '' : r.oppPrice != null ? Number(r.oppPrice).toFixed(2) : pend ? '' : DASH) + '</span>' +
+            '<span style="' + M_ + 'font-size:11.5px;color:var(--text);text-align:right;">' + (r.wo ? '' : r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : pend ? '' : DASH) + '</span>' +
+            '<span style="' + M_ + 'font-size:11.5px;color:var(--text-label);text-align:right;">' + (r.wo ? '' : r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, Number(r.oppPrice).toFixed(2)) : Number(r.oppPrice).toFixed(2)) : pend ? '' : DASH) + '</span>' +
             '<span style="' + M_ + 'font-size:11.5px;text-align:right;color:' + plc.c + ';">' + plc.t + '</span></div>';
         }).join('') + '</div>';
     }).join('');

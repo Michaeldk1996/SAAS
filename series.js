@@ -874,7 +874,7 @@
   // Home = this player's pre-match price (bold), Away = the opponent's. No P&L, no total line, no foot note.
   function avgPriceText(ap, cls) {
     if (!ap) return null;
-    return esc(ap.value) + (ap.n < ap.of ? ' <span class="' + cls + '">(' + esc(String(ap.n)) + '/' + esc(String(ap.of)) + ')</span>' : '');
+    return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value)) + (ap.n < ap.of ? ' <span class="' + cls + '">(' + esc(String(ap.n)) + '/' + esc(String(ap.of)) + ')</span>' : '');
   }
   function statCell(v, label, title) {
     return '<span class="sr-ov-stat"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="sr-ov-stat-v">' + v + '</span>' +
@@ -916,7 +916,7 @@
   }
   function pxCell(cls, v, title) {
     if (_pxState === 'idle' || _pxState === 'loading') return '<span class="' + cls + '"></span>';
-    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + (v == null ? DASH : esc(v.toFixed(2))) + '</span>';
+    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + (v == null ? DASH : esc((typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2)))) + '</span>';
   }
   // Hover on Home / Away: "{player} 1.64 · {opp} 2.28 · <source>". The source keeps the join's own words, so a snapshot
   // still reads "not a confirmed close" (odds.md) — never the design's blanket "pre-match close".
@@ -933,7 +933,7 @@
         (r.won == null ? '' : ' title="' + (r.won ? 'Won' : 'Lost') + '"') + '></span>';
       var src = srcTitleOf(r);
       var title = r.price != null
-        ? (playerName || 'Player') + ' ' + r.price.toFixed(2) + ' · ' + (r.opponent || 'Opponent') + ' ' + (r.oppPrice != null ? r.oppPrice.toFixed(2) : '—') + (src ? ' · ' + src : '')
+        ? (playerName || 'Player') + ' ' + (typeof sfOdds === 'function' ? sfOdds(r.price, r.price.toFixed(2)) : r.price.toFixed(2)) + ' · ' + (r.opponent || 'Opponent') + ' ' + (r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, r.oppPrice.toFixed(2)) : r.oppPrice.toFixed(2)) : '—') + (src ? ' · ' + src : '')
         : src;
       var tail = '';
       if (spec) {

@@ -20,7 +20,7 @@
   function user() { return window.Stennisfy && Stennisfy.currentUser ? Stennisfy.currentUser() : null; }
   function isAdmin() { return S.fixture ? true : (typeof window.isStennisfyAdmin === 'function' && window.isStennisfyAdmin()); }
   function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
-  function px(v) { return v == null || !isFinite(v) ? DASH : Number(v).toFixed(2); }
+  function px(v) { return v == null || !isFinite(v) ? DASH : (typeof sfOdds === 'function' ? sfOdds(v, Number(v).toFixed(2)) : Number(v).toFixed(2)); }
   function sgn(v, d, u) { if (v == null || !isFinite(v)) return DASH; var n = Number(v); return (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(d) + (u || ''); }
   function when(iso) {
     var d = new Date(iso); if (isNaN(d)) return DASH;
