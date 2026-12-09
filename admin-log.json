@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-07T15:33:52.120Z",
+ "updated": "2026-12-09T05:33:23.048Z",
  "runs": [
-  {
-   "ts": "2026-10-31T13:00:06.095Z",
-   "run": "41201367886",
-   "priced": 50,
-   "logged": 1464,
-   "flagged": 27,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-10-31T13:21:24.261Z",
    "run": "41203549893",
@@ -18001,6 +17992,15 @@
    "flagged": 0,
    "newlyLogged": 0,
    "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-09T05:33:23.048Z",
+   "run": "48233916148",
+   "priced": 9,
+   "logged": 1597,
+   "flagged": 3,
+   "newlyLogged": 9,
+   "newlyFrozen": 3
   }
  ],
  "flags": {
@@ -41202,6 +41202,159 @@
    "finalScore": "2-6, 6-7(4)",
    "modelFairLast": 0.15,
    "lastSeen": "2026-12-03T00:01:32.610Z"
+  },
+  "12185242": {
+   "key": "12185242",
+   "date": "2026-12-09",
+   "p1": "M. Kouame",
+   "p2": "P. Basile",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.7692,
+   "valueSnapshot": {
+    "fairP1": 0.7692,
+    "fairP2": 0.2308,
+    "edgeVsPinnacleP1": 0.0066,
+    "edgeVsPinnacleP2": -0.0066,
+    "ts": "2026-12-09T05:16:03.147Z"
+   },
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.7692,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185243": {
+   "key": "12185243",
+   "date": "2026-12-09",
+   "p1": "R. Sakamoto",
+   "p2": "J. Kumstat",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.5848,
+   "valueSnapshot": {
+    "fairP1": 0.5848,
+    "fairP2": 0.4152,
+    "edgeVsPinnacleP1": -0.0432,
+    "edgeVsPinnacleP2": 0.0432,
+    "ts": "2026-12-09T05:16:03.147Z"
+   },
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.5848,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185245": {
+   "key": "12185245",
+   "date": "2026-12-09",
+   "p1": "M. Landaluce",
+   "p2": "J. J. Schwaerzler",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.6587,
+   "valueSnapshot": {
+    "fairP1": 0.6587,
+    "fairP2": 0.3413,
+    "edgeVsPinnacleP1": 0.0316,
+    "edgeVsPinnacleP2": -0.0316,
+    "ts": "2026-12-09T05:16:03.147Z"
+   },
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.6587,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185247": {
+   "key": "12185247",
+   "date": "2026-12-10",
+   "p1": "F. Cina",
+   "p2": "J. J. Schwaerzler",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.7065,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.7065,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185248": {
+   "key": "12185248",
+   "date": "2026-12-10",
+   "p1": "M. Kouame",
+   "p2": "R. Sakamoto",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.3459,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.3459,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185249": {
+   "key": "12185249",
+   "date": "2026-12-10",
+   "p1": "M. Kouame",
+   "p2": "J. Kumstat",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.4411,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.4411,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185250": {
+   "key": "12185250",
+   "date": "2026-12-10",
+   "p1": "J. Kumstat",
+   "p2": "P. Basile",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.8554,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.8554,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185251": {
+   "key": "12185251",
+   "date": "2026-12-10",
+   "p1": "M. Landaluce",
+   "p2": "F. Cina",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.5253,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.5253,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
+  },
+  "12185253": {
+   "key": "12185253",
+   "date": "2026-12-10",
+   "p1": "R. Sakamoto",
+   "p2": "P. Basile",
+   "surface": "hard",
+   "tour": "ATP Next Gen Finals - Jeddah",
+   "modelFairEntry": 0.8587,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-09T05:33:23.048Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.8587,
+   "lastSeen": "2026-12-09T05:33:23.048Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
