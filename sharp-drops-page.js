@@ -214,7 +214,8 @@
     var el = root(); if (!el || el._sdWired) return; el._sdWired = true;
     el.addEventListener('click', onClick); el.addEventListener('change', onChange);
   }
-  if (window.Stennisfy && Stennisfy.onAuthChange) Stennisfy.onAuthChange(function () { S.draft = null; if (S.active) render(); });
+  // an injected fixture stands in for the account: a sign-in event that resolves late (the test's, 2026-12-09) leaves it alone
+  if (window.Stennisfy && Stennisfy.onAuthChange) Stennisfy.onAuthChange(function () { if (S.fixture) return; S.draft = null; if (S.active) render(); });
   // tests inject a fixture: { user: {settings, linkCode, telegram}, feed: {generatedAt, alerts} }
   function inject(fx) { S.fixture = fx; S.draft = null; S.feed = fx.feed; if (S.timer) { clearInterval(S.timer); S.timer = null; } wire(); render(); }
   window.SharpDropsPage = { setActive: setActive, render: render, _inject: inject, _state: S };
