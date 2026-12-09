@@ -137,6 +137,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
   } catch (e) { return []; } })();
   // the venue (indoor flag + court-conditions altitude) and the day's weather (our Open-Meteo files) for the Conditions item
   const wIndex = (readJson('weather-index.json') || {}).tours || {};
+  const equipment = (() => { try { return JSON.parse(fs.readFileSync(new URL('./event-equipment.json', import.meta.url), 'utf8')); } catch (e) { return null; } })();
   const placeOf = (cards) => { const m = (cards || []).find((c) => c && (c.venue || c.courtSpeed)); if (!m) return null; const w = wIndex[m.tour];
     return { indoor: m.venue && typeof m.venue.indoor === 'boolean' ? m.venue.indoor : w ? !!w.indoor : null, altitude: m.courtSpeed && m.courtSpeed.altitude != null ? m.courtSpeed.altitude : null }; };
   const weatherDay = (cards, day) => { const m = (cards || []).find((c) => c && wIndex[c.tour]); const w = m && wIndex[m.tour]; if (!w || w.indoor) return null;
@@ -323,7 +324,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     // scores (the board first, then the draw store's frozen copies of finished main-draw matches)
     { const seen = new Set(), wk = [];
       for (const m of [...g.cards, ...(g.offBoard || []), ...(weekStore.get(`${g.key}|${g.season}`) || [])]) { if (!m || seen.has(ek(m))) continue; seen.add(ek(m)); wk.push(m); }
-      for (const x of [...conditionsItems({ key: g.key, season: g.season, name: g.name, matches: wk, howItPlays, eventHold, place: placeOf(g.cards), weatherOf: (d) => weatherDay(g.cards, d) }), ...factItems({ key: g.key, season: g.season, name: g.name, matches: wk })]) { fresh.push(x); summary.weekItems = (summary.weekItems || 0) + 1; } }
+      for (const x of [...conditionsItems({ key: g.key, season: g.season, name: g.name, matches: wk, howItPlays, eventHold, place: placeOf(g.cards), weatherOf: (d) => weatherDay(g.cards, d), equipment }), ...factItems({ key: g.key, season: g.season, name: g.name, matches: wk })]) { fresh.push(x); summary.weekItems = (summary.weekItems || 0) + 1; } }
     // Returning (founder 2026-12-09): a player's first match after 6+ weeks away, as soon as it is on the board
     for (const x of returningItems({ cards: g.cards, name: g.name, key: g.key, season: g.season, history: (k) => ((shard(k) || {}).matches) || [], signs: retSigns,
       roundOf: (m) => roundWords(m.tournamentRound) || '', ek, prevTs: (id) => (old.get(id) || {}).timestamp || null, nowIso })) { fresh.push(x); summary.returning = (summary.returning || 0) + 1; }

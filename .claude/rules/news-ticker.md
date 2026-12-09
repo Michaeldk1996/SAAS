@@ -395,6 +395,12 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   outdoors (`venue.indoor`, else `weather-index.json`) and the court-conditions altitude (`courtSpeed.altitude`) — and,
   outdoors, that day's high and strongest wind from our own Open-Meteo files (`weather/<venue>.json`, else its archive),
   marked "(forecast)". Unknown = left out, never filled. Ball brand and court supplier: not built (no sourced table yet).
+- **Ball and court on Conditions** (founder 2026-12-09): `tools/news-ticker/event-equipment.json`, one row per event with
+  the match ball and the court brand, each with its source URL and the edition year an official source confirms (the
+  tournament, Tennis Australia, the ATP / WTA notes or the maker). Printed after the place line only for that year (" Dunlop
+  Australian Open balls, GreenSet courts."); an older year is never carried forward (Brisbane / Adelaide court: confirmed
+  for 2020 only, so not told for 2026); an event with no source (Hong Kong) prints nothing. **Test:**
+  `tools/test-news-week.mjs` "ball and court".
 - **Returning names what he comes back from** (founder 2026-12-09: "like coming back from a back injury"): "Back from a
   low back injury after 11 weeks: …" only from a reason a source gave for HIM in his time away (a withdrawal or a
   walkover with a body part → "a … injury", an illness → "from illness"); fatigue, personal reasons or a doubles pair's

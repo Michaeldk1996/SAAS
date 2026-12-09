@@ -106,7 +106,18 @@ export function placeText(place, w) {
   return base ? ` ${base.charAt(0).toUpperCase() + base.slice(1)}${wx}.` : '';
 }
 
-export function conditionsItems({ key, season, name, matches, howItPlays, eventHold, place = null, weatherOf = () => null }) {
+// the match ball and the court (founder 2026-12-09), from tools/news-ticker/event-equipment.json: printed only for the
+// edition year an official source confirms (a 2020 court supplier is never told for 2026) -> " Dunlop Australian Open balls,
+// GreenSet courts." / " Dunlop balls." / ''
+export function equipmentText(name, season, table) {
+  const n = String(name || '').toLowerCase(), ev = Object.entries((table && table.events) || {}).find(([k]) => n.includes(k.toLowerCase()));
+  if (!ev) return '';
+  const ok = (x) => x && String(x.year) === String(season), b = ok(ev[1].ball) ? ev[1].ball : null, c = ok(ev[1].court) ? ev[1].court : null;
+  const parts = [b ? `${b.brand}${b.model ? ' ' + b.model : ''} balls` : null, c ? `${c.brand} courts` : null].filter(Boolean);
+  return parts.length ? ` ${parts.join(', ')}.` : '';
+}
+
+export function conditionsItems({ key, season, name, matches, howItPlays, eventHold, place = null, weatherOf = () => null, equipment = null }) {
   const ms = weekMatches(matches).sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
   if (!ms.length) return [];
   const cmp = comparisonFor(String(key), dayOf(ms[0]), howItPlays, eventHold);
@@ -116,7 +127,7 @@ export function conditionsItems({ key, season, name, matches, howItPlays, eventH
     if (upTo.length < CONDITIONS_MIN_MATCHES) continue;
     const last = upTo.filter((m) => dayOf(m) === day).map((m) => m.finishedAt).filter(Boolean).sort().pop() || `${day}T23:00:00Z`;
     out.push({ id: `conditions-${key}-${day}`, type: 'conditions', category: 'Conditions', tournament: name, tournamentKey: String(key), season,
-      timestamp: last, timestampKind: 'observed (last match of the day)', text: conditionsText(eventWord(name), poolOf(upTo), cmp) + placeText(place, place && place.indoor === false ? weatherOf(day) : null),
+      timestamp: last, timestampKind: 'observed (last match of the day)', text: conditionsText(eventWord(name), poolOf(upTo), cmp) + placeText(place, place && place.indoor === false ? weatherOf(day) : null) + equipmentText(name, season, equipment),
       basis: 'our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour', sourceName: 'Stennisfy', language: 'en', translated: false });
   }
   return out;

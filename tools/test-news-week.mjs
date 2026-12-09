@@ -2,6 +2,7 @@
 // Each check names the mutation it catches.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { weekMatches, poolOf, comparisonFor, conditionsText, conditionsItems, factItems, atEvent, eventWord,
   CONDITIONS_MIN_MATCHES, FACTS_MIN_MATCHES } from './news-ticker/week-items.mjs';
 
@@ -218,4 +219,15 @@ test('off the tour: 9 months when he kept playing lower down, 6 months when he p
   assert.equal(RET({ date: '2027-01-12', hist: [...many, tour] }).filter((x) => x.id.startsWith('tourback')).length, 1);
   // 7 months, 2 lower matches (very little): told at 6 months
   assert.equal(RET({ date: '2026-11-15', hist: [many[0], many[1], tour] }).filter((x) => x.id.startsWith('tourback')).length, 1);
+});
+
+import { equipmentText } from './news-ticker/week-items.mjs';
+test('Conditions: ball and court only for the edition year an official source confirms', () => {
+  const T = JSON.parse(readFileSync(new URL('./news-ticker/event-equipment.json', import.meta.url), 'utf8'));
+  assert.equal(equipmentText('Auckland', '2026', T), ' Dunlop Australian Open balls, GreenSet courts.');
+  assert.equal(equipmentText('Brisbane', '2026', T), ' Dunlop Australian Open balls.', 'mutation: the 2020 court supplier told for 2026');
+  assert.equal(equipmentText('Australian Open', '2026', T), ' Dunlop balls, GreenSet courts.');
+  assert.equal(equipmentText('Hong Kong', '2026', T), '');
+  assert.equal(equipmentText('Auckland', '2027', T), '', 'mutation: a 2026 fact carried to 2027');
+  for (const r of Object.values(T.events)) for (const x of [r.ball, r.court].filter(Boolean)) assert.match(x.url, /^https:\/\//, 'every fact names its source');
 });
