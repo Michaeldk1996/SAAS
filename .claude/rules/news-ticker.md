@@ -357,11 +357,15 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   (a Slam, clay, grass) the earlier editions' hold rate comes from `event-hold.json`, and only when that archive ends
   before this edition began. A verdict ("Holding serve has been easier than in earlier editions.") only at 3+ points on
   the printed figures. No player: the page shows the event as its head. **Test:** `tools/test-news-week.mjs`.
-- **Facts of the week: a player against THIS field, never his own average** (founder: "more about players in the
-  tournament compared to them", the TennisForm way), from `FACTS_MIN_MATCHES` 8 matches: not yet broken (15+ service
-  games, "the only player in the field not yet broken" / "one of two"), the best returner (return games won 10+ points
-  above the field and 3+ clear of the next), the aces leader (20+, 1.4 times the next). One item per player per fact per
-  edition (`fact-<key>-<season>-<kind>-<player>`), revised as the week runs. **Test:** `tools/test-news-week.mjs`.
+- **Facts of the week: about holding serve, a player against THIS field, never his own average** (founder 2026-12-09:
+  "more about players in the tournament compared to them" and "more about holding and not really returning", the
+  TennisForm way), from `FACTS_MIN_MATCHES` 8 matches: not yet broken (15+ service games, "the only player in the field
+  not yet broken" / "one of two"), the aces leader (20+, 1.4 times the next), and **the holds table** (`holds-<key>-<day>`):
+  every player still in the draw with his service games held / played, best first, beside the field's rate — from 8
+  players left down to 2; at a round-robin Finals the whole field during the groups, then the knockout players still in.
+  No table when one of those players has a match whose box score we lack (a short count is never shown as a full one).
+  No returning fact. Other facts: one item per player per fact per edition (`fact-<key>-<season>-<kind>-<player>`),
+  revised as the week runs. **Test:** `tools/test-news-week.mjs`.
 - **Injury watch** (`injury-<player>-<first day>` in `news-ticker/injuries-<season>.json`, category Injuries): every sign
   we hold for a player — a medical timeout (call and score, never a body part), a withdrawal (reason or "no reason
   given"), a walkover given (dropped when the draw sheet lists the withdrawal), a retirement, an injury quote whose label

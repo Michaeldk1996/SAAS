@@ -2,7 +2,7 @@
 //   1. CONDITIONS: one item a day per ATP edition, how the court is playing so far this week against the event's earlier
 //      editions and the tour (how-it-plays.json, else event-hold.json for the hold rate only).
 //   2. FACTS OF THE WEEK: short items comparing a player with the rest of THIS field ("held all 31 of his service games,
-//      the only player not yet broken"): not broken, the best returner, the aces leader — never against his own season average (founder: "more about players in the
+//      the only player not yet broken"): not yet broken, the service holds of the players still in, the aces leader — never against his own season average (founder: "more about players in the
 //      tournament compared to them").
 // Population: the edition's finished ATP main-draw singles matches with the full api-tennis box score (the report rule,
 // statsCoverage >= REPORT_STATS_MIN), no retirement, no walkover. Every figure is a count we hold; nothing is estimated.
@@ -13,9 +13,6 @@ import { surname } from './mto-day.mjs';
 export const CONDITIONS_MIN_MATCHES = 6;   // a running read needs at least this many complete box scores
 export const FACTS_MIN_MATCHES = 8;        // the field is too small for "the best in the field" below this
 export const FACT_MIN_SERVICE_GAMES = 15;  // "held all N" / "saved all N" only from this much serving
-export const FACT_MIN_RETURN_GAMES = 15;
-export const FACT_RETURN_OVER_FIELD = 10;  // points above the field's average return-games-won %
-export const FACT_RETURN_OVER_NEXT = 3;    // and clear of the second best
 export const FACT_ACES_MIN = 20;
 export const FACT_ACES_RATIO = 1.4;        // the leader has 1.4 times the aces of the next player
 export const VERDICT_PTS = 3;              // "holding serve has been easier / harder than in earlier years"
@@ -131,6 +128,31 @@ export function playerWeek(ms) {
   return [...P.values()];
 }
 
+// The holds table: every player still in the draw (no loss yet; at a round-robin Finals, every player of the field with
+// 2+ matches), his service games held / played this week, best first, beside the field's rate. Posted from
+// HOLDS_MAX_PLAYERS (8) left down to 2, one item a day. Skipped when one of them has a match whose box score we lack
+// (a retirement, a thin box score): his count would be short, and a short count is never shown as a full one.
+export const HOLDS_MAX_PLAYERS = 8;
+export function holdsItem({ key, season, name, all, ms, pl, t }) {
+  const done = (all || []).filter((m) => m && m.finalScore && m.finalScore.winner && m.qualifying !== true && !/qualif/i.test(String(m.tournamentRound || '')));
+  const rr = /finals/i.test(String(name));
+  const lost = new Set(done.map((m) => String(m[(m.finalScore.winner === 'p1' ? 'p2' : 'p1') + 'Key'])));
+  // a round-robin Finals: the whole field during the groups; from the semi-finals, the players of the knockout still in
+  const ko = rr ? done.filter((m) => /semi|final$/i.test(String(m.tournamentRound || '').trim()) && !/^atp finals$/i.test(String(m.tournamentRound || '').trim())) : [];
+  const koIn = new Set(ko.flatMap((m) => [String(m.p1Key), String(m.p2Key)]));
+  const inIt = pl.filter((p) => (rr && !ko.length ? p.matches >= 2 : (!rr || koIn.has(p.key)) && !lost.has(p.key)));
+  if (inIt.length < 2 || inIt.length > HOLDS_MAX_PLAYERS) return null;
+  const counted = new Set(ms.map((m) => m.id));
+  if (done.some((m) => !m.walkover && !counted.has(m.id) && inIt.some((p) => [String(m.p1Key), String(m.p2Key)].includes(p.key)))) return null;
+  const rows = [...inIt].sort((a, b) => b.held / b.sg - a.held / a.sg || b.sg - a.sg);
+  const day = ms.map(dayOf).sort().pop();
+  const at = ms.map((m) => m.finishedAt).filter(Boolean).sort().pop() || `${day}T23:00:00Z`;
+  return { id: `holds-${key}-${day}`, type: 'fact', category: 'Facts of the week', tournament: name, tournamentKey: String(key), season,
+    timestamp: at, timestampKind: 'observed (last match of the day)', player: rows[0].name, playerId: rows[0].key, players: rows.map((p) => ({ key: p.key, name: p.name })),
+    text: `Service holds ${atEvent(name)} so far, ${rr ? 'the field' : 'the players still in'}: ${rows.map((p) => `${p.name} ${p.held}/${p.sg}`).join(', ')} (the field ${pct(t.held, t.games)}%).`,
+    basis: 'our box scores this week', sourceName: 'Stennisfy', language: 'en', translated: false };
+}
+
 // the facts: each a comparison with the rest of this field
 export function factItems({ key, season, name, matches }) {
   const ms = weekMatches(matches);
@@ -148,13 +170,9 @@ export function factItems({ key, season, name, matches }) {
     const who = others === 0 ? "the only player in the field not yet broken" : `one of ${NUM[unbroken.length] || unbroken.length} players not yet broken`;
     out.push(item('unbroken', p, `${p.name} has held all ${p.sg} of his service games ${atEvent(name)}, ${who} (the field holds ${fieldHold}%).`));
   }
-  // 2. the best returner, clearly
-  const ret = pl.filter((p) => p.rg >= FACT_MIN_RETURN_GAMES).sort((a, b) => b.rw / b.rg - a.rw / a.rg);
-  if (ret.length >= 2) {
-    const [a, b] = ret, fa = 100 * (t.games - t.held) / t.games, ra = 100 * a.rw / a.rg, rb = 100 * b.rw / b.rg;
-    if (ra - fa >= FACT_RETURN_OVER_FIELD && ra - rb >= FACT_RETURN_OVER_NEXT)
-      out.push(item('return', a, `${a.name} has broken in ${Math.round(ra)}% of his return games ${atEvent(name)} (${a.rw} of ${a.rg}), the best in the field (average ${Math.round(fa)}%, next ${b.name} ${Math.round(rb)}%).`));
-  }
+  // 2. the service holds of the players still in (founder 2026-12-09: "more about holding … as TennisForm does")
+  const h = holdsItem({ key, season, name, all: matches, ms, pl, t });
+  if (h) out.push(h);
   // 3. the aces leader, clearly
   const ac = [...pl].sort((a, b) => b.aces - a.aces);
   if (ac.length >= 2 && ac[0].aces >= FACT_ACES_MIN && ac[0].aces >= FACT_ACES_RATIO * ac[1].aces)

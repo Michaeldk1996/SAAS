@@ -61,13 +61,13 @@ test('Conditions items: one a day, from the minimum number of matches, cumulativ
   assert.equal(items[0].type, 'conditions'); assert.equal(items[0].player, undefined, 'about the event, no player');
 });
 
-test('Facts: not yet broken, the best returner, the aces leader — each against THIS field, never his own average', () => {
+test('Facts: not yet broken, the aces leader — each against THIS field, never his own average', () => {
   const ms = [];
   for (let i = 0; i < FACTS_MIN_MATCHES; i++) ms.push(M({ p2: 'B. Rival', k2: 7000, a: { sg: [10, 10], aces: 15, rg: [4, 10] }, b: { sg: [7, 10], aces: 3, rg: [0, 10] } }));
   const f = factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: ms });
   const t = (k) => (f.find((x) => x.id.includes(`-${k}-1980`)) || {}).text;
   assert.equal(t('unbroken'), 'Zverev has held all 80 of his service games in Stockholm, the only player in the field not yet broken (the field holds 85%).');
-  assert.match(t('return'), /^Zverev has broken in 40% of his return games in Stockholm \(32 of 80\), the best in the field \(average 15%, next Rival 0%\)\.$/);
+  assert.ok(!f.some((x) => /-return-/.test(x.id)), 'founder 2026-12-09: no returning fact (facts are about holding serve)');
   assert.match(t('aces'), /^Zverev leads the field in Stockholm with 120 aces in 8 matches; next is Rival with 24\.$/);
   assert.ok(f.every((x) => !/average this season|52 weeks|his own/.test(x.text)), 'mutation: a comparison with his own season');
   assert.deepEqual(factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: ms.slice(0, FACTS_MIN_MATCHES - 1) }), [], 'mutation: facts from a field too small');
@@ -124,4 +124,23 @@ test('injury tracker: an injury quote about someone else is no sign; quotes of o
   assert.equal(a, 'Injury watch, Alcaraz: 2 signs in a week. 18 Nov, Turin: 2 quotes, first about the taping on his right knee. 22 Nov, Turin: spoke about his recovery from the hamstring problem.');
   assert.ok(!/Sinner|rival|No\. 1/.test(a), 'mutation: a quote about another player, or with no body word, kept');
   assert.ok(!/walkover/.test(r) && /withdrew \(hamstring\)/.test(r), 'mutation: the walkover told beside the withdrawal');
+});
+
+import { holdsItem, HOLDS_MAX_PLAYERS } from './news-ticker/week-items.mjs';
+test('holds table: the players still in, their service games held / played, best first, beside the field', () => {
+  // 8 first-round matches, then 4 quarter-finals: 4 players left
+  const ms = [];
+  for (let i = 0; i < 8; i++) ms.push(M({ p1: `A. Win${i}`, k1: 100 + i, p2: `B. Out${i}`, k2: 200 + i, date: '2026-11-10', a: { sg: [10, 10 + (i % 3)] }, b: { sg: [6, 10] } }));
+  for (let i = 0; i < 4; i++) ms.push(M({ p1: `A. Win${2 * i}`, k1: 100 + 2 * i, p2: `A. Win${2 * i + 1}`, k2: 101 + 2 * i, date: '2026-11-11', a: { sg: [9, 9] }, b: { sg: [7, 9] } }));
+  const f = factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: ms }), h = f.find((x) => x.id.startsWith('holds-'));
+  assert.equal(h.id, 'holds-1681-2026-11-11');
+  assert.equal(h.text, 'Service holds in Stockholm so far, the players still in: Win0 19/19, Win6 19/19, Win4 19/20, Win2 19/21 (the field 80%).');
+  assert.equal(h.players.length, 4);
+  assert.equal(HOLDS_MAX_PLAYERS, 8);
+  // more than 8 left: no table (mutation: the cap removed)
+  const nine = [...ms.slice(0, 8), M({ p1: 'A. Win8', k1: 108, p2: 'B. Out8', k2: 208, date: '2026-11-10' })];
+  assert.ok(!factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: nine }).some((x) => x.id.startsWith('holds-')));
+  // a player still in whose match has no full box score: no table (mutation: a short count shown as a full one)
+  const thin = M({ p1: 'A. Win0', k1: 100, p2: 'C. X', k2: 999, date: '2026-11-11', ret: true });
+  assert.ok(!factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: [...ms, thin] }).some((x) => x.id.startsWith('holds-')));
 });
