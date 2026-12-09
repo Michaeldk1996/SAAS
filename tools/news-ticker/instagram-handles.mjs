@@ -24,12 +24,26 @@ export function joinHandles(aliases, bindings) {
   return { players: Object.fromEntries(rows.filter((r) => count.get(r.handle) === 1).map((r) => [r.key, r])), dropped };
 }
 
+// the ATP's own player record wins (founder 2026-12-09: "get the ATP IDs for the missing top 200"): news-quotes/
+// instagram-atp.json, read in a real browser from atptour.com (it refuses scripts), every key joined by its ATP id and
+// checked on birth year and nationality. A Wikidata handle stays only for a player the ATP table does not hold.
+export const ATP_FILE = 'news-quotes/instagram-atp.json';
+export function withAtp(wd, atp) {
+  const players = { ...((wd && wd.players) || {}) };
+  for (const [k, r] of Object.entries((atp && atp.players) || {})) if (r && /^[a-z0-9._]{1,30}$/.test(r.handle)) players[k] = { key: k, atp: r.atp, handle: r.handle, source: r.source };
+  // one handle, one player, after the merge too
+  const n = new Map(); Object.values(players).forEach((r) => n.set(r.handle, (n.get(r.handle) || 0) + 1));
+  const dropped = [...((wd && wd.dropped) || [])];
+  for (const [k, r] of Object.entries(players)) if (n.get(r.handle) > 1) { dropped.push({ key: k, atp: r.atp, reason: 'handle shared by two players' }); delete players[k]; }
+  return { players, dropped };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const aliases = JSON.parse(fs.readFileSync('player-atp-aliases.json', 'utf8'));
   const q = 'SELECT ?item ?atp ?ig WHERE { ?item wdt:P536 ?atp . ?item wdt:P2003 ?ig . }';
   const res = await fetch('https://query.wikidata.org/sparql?query=' + encodeURIComponent(q), { headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'stennisfy-instagram-handles/1.0' } });
   if (!res.ok) { console.error('wikidata HTTP', res.status); process.exit(1); }
-  const out = joinHandles(aliases, (await res.json()).results.bindings);
+  const out = withAtp(joinHandles(aliases, (await res.json()).results.bindings), fs.existsSync(ATP_FILE) ? JSON.parse(fs.readFileSync(ATP_FILE, 'utf8')) : null);
   const file = 'news-quotes/instagram-handles.json', tmp = file + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify({ source: 'Wikidata P2003 on the ATP id (P536), joined by player-atp-aliases.json', builtAt: new Date().toISOString(), ...out }, null, 1));
   fs.renameSync(tmp, file);

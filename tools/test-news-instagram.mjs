@@ -83,3 +83,18 @@ test('token reminder: on Telegram from 14 days before the end, once a day; an in
   assert.match(tokenWarning({ valid: false }, now, null), /invalid or expired/);
   assert.equal(tokenWarning({ valid: true, expiresAt: null }, now, null), null, 'a token that never expires');
 });
+
+import { withAtp } from './news-ticker/instagram-handles.mjs';
+import { readFileSync as rf } from 'node:fs';
+test('handles: the ATP record wins over Wikidata; one handle is never two players; the committed table is checked', () => {
+  const wd = { players: { 1: { key: '1', atp: 'Y268', handle: 'mikaelymer' }, 2: { key: '2', atp: 'X1', handle: 'onlywiki' } }, dropped: [] };
+  const o = withAtp(wd, { players: { 1: { atp: 'Y268', handle: 'ymerjr', source: 'atptour.com player record' }, 3: { atp: 'Z1', handle: 'onlywiki', source: 'atptour.com player record' } } });
+  assert.equal(o.players[1].handle, 'ymerjr', 'mutation: Wikidata over the ATP record');
+  assert.ok(!o.players[2] && !o.players[3], 'mutation: a handle kept on two players');
+  const t = JSON.parse(rf(new URL('../news-quotes/instagram-atp.json', import.meta.url), 'utf8'));
+  const rows = Object.values(t.players);
+  assert.ok(rows.length >= 200, 'the table holds the checked players');
+  assert.ok(rows.every((r) => /^[a-z0-9._]{1,30}$/.test(r.handle) && /^\d{4}-\d{2}-\d{2}$/.test(r.birth) && /^[A-Z]{3}$/.test(r.nat)), 'every row: a handle, a birth date and a nationality');
+  assert.equal(new Set(rows.map((r) => r.handle)).size, rows.length, 'no handle on two players');
+  assert.ok(rows.every((r) => ['atptour.com player record', 'Wikidata P2003'].includes(r.source)));
+});

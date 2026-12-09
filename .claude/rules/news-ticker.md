@@ -312,6 +312,15 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   `news-quotes.yml`): Wikidata's Instagram username (P2003) on the item with the player's ATP id (P536), joined to our key
   through `player-atp-aliases.json`, never by name. Two handles on one player, or one handle on two players → dropped.
   Measured 9 Dec: 146 of 182 players with an ATP id.
+- **The ATP's own player record wins** (founder 2026-12-09: "get the ATP IDs for the missing top 200"):
+  `news-quotes/instagram-atp.json`, read in a real browser from atptour.com's player record (`SocialLinks` IG; the site
+  refuses scripts; refresh with `tools/news-ticker/atp-instagram.browser.js`). A key meets its ATP id through
+  `player-atp-aliases.json`, else a Wikidata item with the same surname, country and a birth year that fits the
+  api-tennis age, else the ATP player search with the same checks — exactly one record, never a name alone. Each row
+  keeps the record's birth date and nationality. Where the ATP lists no account, a Wikidata handle may stand
+  (`source`). The two disagreed on 2 of 141 (Ymer, Svajda): the ATP's link is used. Measured 9 Dec: 209 players, 177 of
+  the top 200 (the other 23 have no account on either; any found later needs a proof and the founder's yes).
+  **Test:** `tools/test-news-instagram.mjs` "the ATP record wins".
 - **Reading = Meta's Instagram Graph API only** (Business Discovery through our own professional account; secrets
   `IG_ACCESS_TOKEN`, `IG_USER_ID`). No scraping, no other route. Without the secrets the reader says SKIP and writes
   nothing. At most 60 accounts a run (Meta: ~200 calls an hour), longest-unread first; a personal account the API cannot
