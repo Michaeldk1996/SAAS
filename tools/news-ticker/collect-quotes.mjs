@@ -31,6 +31,7 @@ import { mergeItems, dedupeQuotes, sameQuote, tourKeep } from './ticker-core.mjs
 import { buildDigests, decodeEntities } from './quote-digest.mjs';
 import { sendTelegram } from '../price-alert-send.mjs';
 import { mergeReasons, REASONS_FILE } from './withdrawals.mjs';
+import { FACTS_FILE } from './article-facts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -260,7 +261,7 @@ async function main() {
   });
   const everyone = mk([...tour.map((p) => [p.key, p.name]), ...active.flatMap((t) => t.cards.flatMap((m) => [[String(m.p1Key), m.p1], [String(m.p2Key), m.p2]]))]);
   const outlets = (registry.outlets || []).filter((o) => o.status === 'allowed' && o.enabled !== false);
-  const tourCandidates = [], outletStats = [], wdReasons = [];
+  const tourCandidates = [], outletStats = [], wdReasons = [], artFacts = [];
   let oi = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (oi < outlets.length) {
@@ -272,11 +273,14 @@ async function main() {
         if (hit) { addContext(c, hit.main); hit.extra.push(c); } else if (to === TOUR_KEY) tourCandidates.push(c);
       }
       for (const w of r.withdrawals || []) wdReasons.push(w);
+      for (const x of r.facts || []) artFacts.push(x);
       outletStats.push(r.stats);
     }
   }));
   // withdrawal reasons the press states (withdrawals.mjs): one file, read by the ticker build
   if (wdReasons.length) wr(REASONS_FILE, mergeReasons(rd(REASONS_FILE), wdReasons, nowIso));
+  // surgery / coach / schedule facts the press states (article-facts.mjs, founder 2026-12-09): same merge, own file
+  if (artFacts.length) wr(FACTS_FILE, mergeReasons(rd(FACTS_FILE), artFacts, nowIso));
   // Two inboxes of quotes that were checked where they were read: the ATP reader's (tools/news-ticker/atp-reader.mjs, on
   // the Mac: atptour.com only opens in a real browser) and the interviews worker's (interviews-worker/, Tennis TV's
   // on-court interviews: the player's answers as transcribed from the clip's audio, one row per answer with its topic).

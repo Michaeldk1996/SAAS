@@ -307,6 +307,17 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
 ## On the News page (founder 2026-11-12: "it needs to be there in news")
 - Every ticker item shows on the News page with the articles: rules in `news.md` "Ticker items".
 
+## Facts from articles (founder 2026-12-09: "a surgery, a coach change, a schedule change, written as one checked line")
+- The article readers that already find withdrawal reasons (`outlet-reader.mjs`: the allowed outlets and atptour.com) also
+  run `factsFromParagraphs` (`tools/news-ticker/article-facts.mjs`) → `news-quotes/article-facts.json` → items
+  `artfact-<player>-<fact>` in `news-ticker/article-facts-<season>.json`. A row needs ONE sentence that states the fact
+  plainly about ONE of our players named before the verb: "had / will have surgery on his right knee", "split with his
+  coach X", "has a new coach, X", "will start his season at X", "will miss X". Never kept: a quote, speculation (could,
+  might, reportedly, plans to, set to, not …), history (a year other than the article's, "last year", "ago"), two
+  subjects, a subject we cannot name. The item is our own line ("Ruud had surgery on his right knee."), dated by the
+  first article that stated it, with that article as its source; surgery → Withdrawals & Injuries, the rest → Tour News.
+  **Test:** `tools/test-news-article-facts.mjs`.
+
 ## Live injury signs (founder 2026-12-09: "medical timeouts and retirements on News within about a minute")
 - While News is open the page calls `public.news_live_injuries()` (`tools/news-live.sql`, publishable key, read-only)
   every 60 s (`NEWS_LIVE_MS`): the named medical timeouts of the last 36 h (the MTO archive rows `mto_export()` publishes,

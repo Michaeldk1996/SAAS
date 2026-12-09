@@ -21,6 +21,7 @@ import { activeTournaments, tourPlayers } from './collect-quotes.mjs';
 import { slamPass } from './atp-slam-pass.mjs';
 import { notesFromCommentary } from './ttv-interviews.mjs';
 import { mergeReasons, REASONS_FILE } from './withdrawals.mjs';
+import { FACTS_FILE } from './article-facts.mjs';
 
 export const ATP = { outlet: 'ATP Tour', country: 'INT', language: 'en', status: 'allowed', enabled: true, sectionUrl: 'https://www.atptour.com/en/news' };
 export const INBOX_DAYS = 14;
@@ -112,6 +113,7 @@ async function main() {
   const r = await readOutlet({ outlet: ATP, players, tournamentNames: active.map((t) => t.name), cache, nowIso, since: Date.parse(nowIso) - 21 * 86400000, fetchFn });
   for (const c of r.candidates) c.sourceName = 'ATP Tour';
   if (r.withdrawals && r.withdrawals.length) { for (const w of r.withdrawals) w.sourceName = 'ATP Tour'; wr(REASONS_FILE, mergeReasons(rd(REASONS_FILE), r.withdrawals, nowIso)); }
+  if (r.facts && r.facts.length) { for (const x of r.facts) x.sourceName = 'ATP Tour'; wr(FACTS_FILE, mergeReasons(rd(FACTS_FILE), r.facts, nowIso)); }
   // Grand Slams: ATP's match articles -> notes (commentary.json) + quotes; no article text kept (atp-slam-pass.mjs)
   const commentary = rd('news-quotes/commentary.json') || { byMatch: {} };
   const sp = await slamPass({ active, players, cache, commentary, fetchFn, notesFn: notesFromCommentary, nowIso });

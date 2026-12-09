@@ -26,7 +26,8 @@ import { shotSentences } from './match-cards.mjs';
 import { pbpFacts, scoreFacts } from './pbp-facts.mjs';
 import { mergeItems, buildIndex, fileOf, observedTimes, tourKeep } from './ticker-core.mjs';
 import { withdrawalItems } from './withdrawals.mjs';
-import { mtoDayItems } from './mto-day.mjs';
+import { mtoDayItems, surname } from './mto-day.mjs';
+import { articleFactItems, FACTS_FILE } from './article-facts.mjs';
 import { conditionsItems, factItems } from './week-items.mjs';
 import { injurySigns, injuryItems } from './injury-tracker.mjs';
 import { returningItems } from './returning.mjs';
@@ -359,6 +360,19 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     if (merged.added || merged.revised || dropped || !existing) { writeAtomic(file, { tournament: 'ATP Tour', tournamentKey: 'tour', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
   }
 
+  // facts from articles (founder 2026-12-09): a surgery, a coach change, a schedule change -> news-ticker/article-facts-<season>.json
+  { const rows = ((readJson(FACTS_FILE) || {}).rows) || [];
+    const nameOf = (k) => { const p = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return p ? surname(p.name) : null; };
+    for (const season of new Set(rows.map((r) => String(r.published || r.readAt || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))) {
+      const file = fileOf('article-facts', season), existing = readJson(file);
+      const fresh = articleFactItems({ rows, nameOf, season }).filter((x) => !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      if (!fresh.length && !kept.length) continue;
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.articleFacts = (summary.articleFacts || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'article-facts', season, name: 'Facts from articles', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Facts from articles', tournamentKey: 'article-facts', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
   // tournament withdrawals (founder 2026-12-07): the official draw sheets (with the reason) + @EntryLists (fast, no
   // reason) -> news-ticker/withdrawals-<season>.json, one item per player per event, same merge, same off switch
   { const posts = ((readJson('news-quotes/entrylists.json') || {}).posts) || [];
