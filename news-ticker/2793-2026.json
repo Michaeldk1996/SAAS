@@ -2,6 +2,155 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-07T15:48:00.297Z",
- "items": []
+ "updatedAt": "2026-12-09T15:56:00.858Z",
+ "items": [
+  {
+   "id": "report-12185242",
+   "type": "report",
+   "playerId": "68751",
+   "opponentId": "69812",
+   "player": "M. Kouame",
+   "opponent": "P. Basile",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185242",
+   "timestamp": "2026-12-09T15:26:29.066Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T15:26:29.066Z"
+   },
+   "category": "Statistics",
+   "text": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.\n\nKouame: W: 34 / UE: 43 | DR: 1.10\n\nBasile: W: 26 / UE: 27 | DR: 0.91",
+   "ms": {
+    "a": "M. Kouame",
+    "b": "P. Basile",
+    "sets": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.1,
+      0.91,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      63,
+      67,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      81,
+      68,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      50,
+      61,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.79,
+      0.96,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.15,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.",
+   "rating": [
+    "Kouame: W: 34 / UE: 43 | DR: 1.10",
+    "Basile: W: 26 / UE: 27 | DR: 0.91"
+   ],
+   "fields": {
+    "score": "2-4, 2-4, 4-1, 4-3, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "breakPoints",
+      "saved": 5,
+      "faced": 8
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 34,
+      "unforcedErrors": 43
+     }
+    ],
+    "winner": {
+     "aces": 11,
+     "winners": 34,
+     "unforcedErrors": 43,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 26,
+     "unforcedErrors": 27,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185242.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "259cf0c41cc23dff",
+   "publishedAt": "2026-12-09T15:56:00.858Z"
+  }
+ ]
 }

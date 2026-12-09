@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-09T09:00:51.862Z",
+ "generatedAt": "2026-12-09T15:56:00.858Z",
  "tournaments": [
+  {
+   "key": "2793",
+   "season": "2026",
+   "name": "Next Gen Finals - Jeddah",
+   "file": "news-ticker/2793-2026.json",
+   "items": 1,
+   "byType": {
+    "report": 1
+   },
+   "latestTimestamp": "2026-12-09T15:26:29.066Z",
+   "updatedAt": "2026-12-09T15:56:00.858Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -177,19 +189,158 @@
    },
    "latestTimestamp": "2026-01-11T07:40:00.000Z",
    "updatedAt": "2026-12-06T00:18:30.478Z"
-  },
-  {
-   "key": "2793",
-   "season": "2026",
-   "name": "Next Gen Finals - Jeddah",
-   "file": "news-ticker/2793-2026.json",
-   "items": 0,
-   "byType": {},
-   "latestTimestamp": null,
-   "updatedAt": null
   }
  ],
  "latest": [
+  {
+   "id": "report-12185242",
+   "type": "report",
+   "playerId": "68751",
+   "opponentId": "69812",
+   "player": "M. Kouame",
+   "opponent": "P. Basile",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185242",
+   "timestamp": "2026-12-09T15:26:29.066Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T15:26:29.066Z"
+   },
+   "category": "Statistics",
+   "text": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.\n\nKouame: W: 34 / UE: 43 | DR: 1.10\n\nBasile: W: 26 / UE: 27 | DR: 0.91",
+   "ms": {
+    "a": "M. Kouame",
+    "b": "P. Basile",
+    "sets": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.1,
+      0.91,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      63,
+      67,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      81,
+      68,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      50,
+      61,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.79,
+      0.96,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.14,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.15,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.",
+   "rating": [
+    "Kouame: W: 34 / UE: 43 | DR: 1.10",
+    "Basile: W: 26 / UE: 27 | DR: 0.91"
+   ],
+   "fields": {
+    "score": "2-4, 2-4, 4-1, 4-3, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": null,
+      "metric": "breakPoints",
+      "saved": 5,
+      "faced": 8
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 34,
+      "unforcedErrors": 43
+     }
+    ],
+    "winner": {
+     "aces": 11,
+     "winners": 34,
+     "unforcedErrors": 43,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 26,
+     "unforcedErrors": 27,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185242.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "259cf0c41cc23dff",
+   "publishedAt": "2026-12-09T15:56:00.858Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "quote-ec16b19e10ff24",
    "type": "quote",
@@ -1495,48 +1646,6 @@
    "setting": "at his sponsor's client event in Porto Feliz on 28 November",
    "sourceHash": "4eafcdcc896eedb6",
    "publishedAt": "2026-12-05T15:55:24.290Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-fd51b04e17ecd4",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1104",
-   "player": "F. Cerundolo",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-05T14:15:00.000Z",
-   "members": [
-    "quote-aca64c437e57c9",
-    "quote-dbaab4421729a0"
-   ],
-   "memberHash": "e424f5843df93a38",
-   "digestedAt": "2026-12-05T14:27:59.935Z",
-   "blocks": [
-    {
-     "label": "on training for five days with Novak Djokovic",
-     "text": "Novak Djokovic invited me to train with him for five days this year. I know his manager. He sent me a message after a tournament to ask me what I was doing. I had no idea. We were in Europe and I didn't really have any plans. He asked me if I wanted to come train near where he lives. I said to my coach: He's inviting me to train with him this week, isn't he? Four or five days? … Not that much, because in the end, I'm a rival on the tour today. I wouldn't call myself a direct rival, because I can't compare myself to him, but I can face him any week if the draw brings us together. We did drills, played points, practiced, worked in the gym, everything. He says things. He doesn't necessarily give you direct advice, but he talks to you and says: What do you think? How do you see things?",
-     "from": [
-      "quote-aca64c437e57c9"
-     ]
-    },
-    {
-     "label": "on his first match against Rafael Nadal",
-     "text": "He was deliberately jumping and running so that I would see him… I was walking ahead and he was right behind me, breathing down my neck.",
-     "from": [
-      "quote-dbaab4421729a0"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "db6344a245af2337",
-   "publishedAt": "2026-12-05T15:07:46.661Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
