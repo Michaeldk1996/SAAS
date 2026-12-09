@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-09T21:57:33.481Z",
+ "updated": "2026-12-09T22:15:58.500Z",
  "runs": [
-  {
-   "ts": "2026-11-01T15:53:42.138Z",
-   "run": "41320685247",
-   "priced": 62,
-   "logged": 1487,
-   "flagged": 54,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-01T16:17:20.035Z",
    "run": "41323210583",
@@ -17996,6 +17987,15 @@
   {
    "ts": "2026-12-09T21:57:33.481Z",
    "run": "48409807196",
+   "priced": 9,
+   "logged": 1597,
+   "flagged": 3,
+   "newlyLogged": 0,
+   "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-09T22:15:58.500Z",
+   "run": "48413539668",
    "priced": 9,
    "logged": 1597,
    "flagged": 3,
@@ -41222,7 +41222,7 @@
    "status": "finished",
    "finalScore": "2-4, 2-4, 4-1, 4-3(9), 4-3(7)",
    "modelFairLast": 0.7694,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185243": {
    "key": "12185243",
@@ -41243,7 +41243,7 @@
    "status": "finished",
    "finalScore": "1-4, 1-4, 1-4",
    "modelFairLast": 0.5836,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185245": {
    "key": "12185245",
@@ -41261,10 +41261,10 @@
     "ts": "2026-12-09T05:16:03.147Z"
    },
    "firstSeen": "2026-12-09T05:33:23.048Z",
-   "status": "live",
-   "finalScore": null,
+   "status": "finished",
+   "finalScore": "4-1, 4-2, 4-2",
    "modelFairLast": 0.6562,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185247": {
    "key": "12185247",
@@ -41278,8 +41278,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.7008,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "modelFairLast": 0.7295,
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185248": {
    "key": "12185248",
@@ -41294,7 +41294,7 @@
    "status": "upcoming",
    "finalScore": null,
    "modelFairLast": 0.3681,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185249": {
    "key": "12185249",
@@ -41308,8 +41308,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.436,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "modelFairLast": 0.4353,
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185250": {
    "key": "12185250",
@@ -41323,8 +41323,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.8993,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "modelFairLast": 0.9013,
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185251": {
    "key": "12185251",
@@ -41338,8 +41338,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.5317,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "modelFairLast": 0.5341,
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "12185253": {
    "key": "12185253",
@@ -41353,8 +41353,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.8777,
-   "lastSeen": "2026-12-09T21:57:33.481Z"
+   "modelFairLast": 0.8759,
+   "lastSeen": "2026-12-09T22:15:58.500Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
