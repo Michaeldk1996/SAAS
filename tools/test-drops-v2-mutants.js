@@ -14,6 +14,7 @@ const MUTANTS = [
   ['js', 'started matches listed', "    if (s.liveAt || s.cutAt || s.status === 'in_play' || s.status === 'finished') return false;", ""],
   ['js', 'Bet105 shown at its own price, not / 0.9956', "  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';", "  var PIN_LIVE = 1, PIN_LIVE_FEED = 'Bet105';"],
   ['js', 'bet365 not the default soft line', "    if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';", "    if (false) defBook = 'bet365';"],
+  ['js', 'the opening box shows the latest price, not the first', "label: f2(b.series[0].v) + ' · '", "label: f2(b.now) + ' · '"],
   ['js', 'the Bet105 feed not read as Pinnacle', "var FEED_NAME = { Bet105: 'Pinnacle', Bet365: 'bet365' };", "var FEED_NAME = { Bet365: 'bet365' };"],
   // the soft sort (founder 2026-11-27) and its filter
   ['js', 'the pre-fix soft sort: no soft line ranks above a soft rise', "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity;", "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -1;"],

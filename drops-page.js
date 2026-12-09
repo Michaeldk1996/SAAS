@@ -880,6 +880,7 @@
             </svg>
             
             ${(v.dr.ch.dots||[]).map((d)=>`<span style="position:absolute; left:${E(d.left)}; top:${E(d.top)}; width:${E(d.s)}; height:${E(d.s)}; transform:translate(-50%,-50%); border-radius:50%; background:${E(d.c)}; box-shadow:0 0 0 2px var(--do2-inner);"></span>`).join('')}
+            ${(v.dr.ch.opens||[]).map((o)=>`<span data-doopen title="First price recorded at this book, and when" style="position:absolute; left:${E(o.left)}; top:${E(o.top)}; transform:${E(o.tf)}; z-index:2; pointer-events:none; padding:2px 6px; border-radius:6px; background:var(--do2-inner); border:1px solid var(--do2-edge-14); font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; line-height:1.4; white-space:nowrap; color:${E(o.c)};">${E(o.label)}</span>`).join('')}
             ${v.dr.ch.hov.on?`
               <span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:0; bottom:0; width:1px; background:var(--do2-edge-22); pointer-events:none;"></span>
               ${(v.dr.ch.hov.marks||[]).map((k)=>`<span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:${E(k.top)}; width:9px; height:9px; transform:translate(-50%,-50%); border-radius:50%; background:${E(k.c)}; box-shadow:0 0 0 2px var(--do2-inner); pointer-events:none;"></span>`).join('')}
@@ -1200,6 +1201,18 @@
       out.push({ left: (z.fr * 100).toFixed(2) + '%', top: (pY(z.v) * 100).toFixed(2) + '%', c: col, s: '9px' });
       return out;
     };
+    // owner 2026-12-09: a small opening box at the start of each line: the book's first recorded price and when. A line
+    // carried in from before the 24 h window gets it at the left edge; boxes that would sit on top of each other step apart.
+    var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName]]
+      .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
+      .map(function (x) {
+        var a = x[0], b = bk[x[3]], fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
+        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], label: f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
+          tf: edge ? 'translate(8px, calc(-100% - 6px))' : 'translate(calc(-100% - 10px), -50%)' };
+      })
+      .sort(function (x, y) { return x.top - y.top; });
+    opens.forEach(function (o, i) { var p = opens[i - 1]; if (p && Math.abs(o.fr - p.fr) < 0.25 && o.top - p.top < 9) o.top = p.top + 9; });
+    opens.forEach(function (o) { o.left = (o.fr * 100).toFixed(2) + '%'; o.top = o.top.toFixed(2) + '%'; });
     var db = dayBands(t0, now);
     var labelOf = function (nm) { return nm === sk ? sharpName : nm; };
     var ch = {
@@ -1208,6 +1221,7 @@
       hasDaySplit: db.splits.length > 0, dayX: db.splits.length ? db.splits[0] : '0',
       dayBands: db.bands.map(function (b) { return { w: b.w, label: parseFloat(b.w) < 14 ? '' : b.label }; }),
       points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), selC: selC,
+      opens: opens,
       dots: dotsOf(vPrd, pR.carried, AMB).concat(dotsOf(vPin, pP.carried, BLUE), dotsOf(vPts, pS.carried, selC)),
       ends: (function () {
         var e = [[vPin, BLUE], [vPts, selC], [vPrd, AMB]].filter(function (x) { return x[0].length; })
