@@ -1157,27 +1157,6 @@
   // runs on flat from the last recorded price to now. A price recorded before the window enters at the left edge at the
   // value the straight line between it and the next recorded price has there. Two dots per line: the first recorded
   // price (when it is inside the window) and now.
-  // owner 2026-12-09: one soft-average line on the drawer chart. At every recorded change of any soft book, the mean of
-  // each book's price then (the table's soft reading: calc's mean of 2 dp prices), from the moment every book has one;
-  // change-only, so it steps like the book lines. Fewer than two soft books quoting: no average line.
-  var SOFT_AVG = 'Soft average';
-  function softAvgOf(list) {
-    if (list.length < 2) return null;
-    var ts = [];
-    list.forEach(function (o) { o.series.forEach(function (p) { ts.push(p.t); }); });
-    ts.sort(function (a, b) { return a - b; });
-    var out = [];
-    ts.forEach(function (t, i) {
-      if (i && t === ts[i - 1]) return;
-      var vs = list.map(function (o) { var v = null; o.series.forEach(function (p) { if (p.t <= t) v = p.v; }); return v; });
-      if (vs.some(function (v) { return v == null; })) return;
-      var a = r2(vs.reduce(function (x, v) { return x + r2(v); }, 0) / vs.length);
-      if (!out.length || out[out.length - 1].v !== a) out.push({ t: t, v: a });
-    });
-    var o = bookOf(out);
-    if (o) o.books = list.length;
-    return o;
-  }
   function shapeSeries(series, t0, now) {
     var pts = [], before = null;
     (series || []).forEach(function (p) { if (p.t < t0) before = p; else if (p.t <= now) pts.push({ t: p.t, v: r2(p.v) }); });
@@ -1191,14 +1170,12 @@
   }
 
   function drawerVals(s, S, now, set, mobile) {
-    var v = rowVals3(s, now, set), bk0 = s.bk, c = calc(bk0), sk = sharpKey(bk0), sharpBook = sk || null;
-    var sAvg = softAvgOf(SOFT_NAMES.filter(function (b) { return bk0[b]; }).map(function (b) { return bk0[b]; })), bk = bk0;
-    if (sAvg) { bk = {}; Object.keys(bk0).forEach(function (k) { bk[k] = bk0[k]; }); bk[SOFT_AVG] = sAvg; }
+    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk || null;
     var sharpName = sk || 'Pinnacle';
     var quotedN = ALL3.filter(function (b) { return bk[b]; });
     var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLS3[b] !== 'pred'; });
     var defBook = nonPin[0]; nonPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
-    if (sAvg) defBook = SOFT_AVG;   // the soft average is the default comparison line
+    if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';   // owner 2026-12-09: bet365 is the soft reference line on the chart (follows the sharp money most)
     var selName = S.drBook && bk[S.drBook] && CLS3[S.drBook] !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
     var pinOn = !!sk, t0 = now - CHART_MS;
     var predNames = quotedN.filter(function (b) { return CLS3[b] === 'pred'; });
@@ -1313,7 +1290,6 @@
       selName: selName || '—', pickOpen: !!S.drPick, pickToggle: function () { set({ drPick: !S.drPick, drPredOpen: false }, true); },
       pickGroups: [['Sharp books', 'sharp'], ['Soft books', 'soft']].map(function (g) {
         var opts = books.filter(function (b) { return b.cls === g[1] && b.quoted && b.book !== sharpBook; });
-        if (g[1] === 'soft' && sAvg) opts = [{ book: SOFT_AVG, now: f2(sAvg.now) }].concat(opts);
         return { head: g[0], opts: opts.map(function (b) {
           var on = b.book === selName; return { label: b.book, now: b.now, c: on ? T.text : T.text2, bg: on ? T.hover : 'transparent', onClick: function () { set({ drBook: b.book, drPick: false }, true); } }; }) };
       }).filter(function (g) { return g.opts.length; }),
@@ -1606,7 +1582,7 @@
     render();
   }
 
-  var PURE = { softAvgOf: softAvgOf, SOFT_AVG: SOFT_AVG, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
+  var PURE = { BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
     movedAtOf: movedAtOf, isUpcoming: isUpcoming, defaults: defaults, passes: passes, view: view, rankOf: rankOf,
     cell: cell, sharpCell: sharpCell, softCell: softCell, softCount: softCount, meterH: meterH,
     isMean: isMean, bigStep: bigStep, shapeSeries: shapeSeries, rowVals3: rowVals3, drawerVals: drawerVals, pageVals: pageVals,

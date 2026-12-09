@@ -84,13 +84,7 @@ test('soft reading: the average of soft books with two prices, "n of m soft book
   assert.equal(JSON.stringify(M.PRED_BOOKS.map((b) => b[0])), '["Polymarket","Kalshi"]');
 });
 
-test('soft average: the mean of every soft book from the moment all have a price, change-only; one soft book = no line', () => {
-  const S = (pts) => ({ series: pts.map(([t, v]) => ({ t, v })) });
-  const a = M.softAvgOf([S([[0, 2.0], [10, 1.9], [30, 1.8]]), S([[5, 2.1], [20, 2.1], [40, 1.9]])]);
-  assert.equal(JSON.stringify(a.series.map((p) => [p.t, p.v])), '[[5,2.05],[10,2],[30,1.95],[40,1.85]]', 'starts when both quote, steps at each change, skips a repeat');
-  assert.equal(a.first, 2.05); assert.equal(a.now, 1.85); assert.equal(a.books, 2);
-  assert.equal(M.softAvgOf([S([[0, 2.0]])]), null, 'one soft book: no average');
-  assert.equal(M.SOFT_AVG, 'Soft average');
+test('feed names: the endpoint\'s Bet365 is read as bet365', () => {
   const sel = M.buildSelections([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: ATP_LINE.books.Bet105 } }], [ATP_ROW], NOW);
   assert.ok(sel.some((x) => x.bk.bet365), 'the feed\'s Bet365 is read as bet365');
 });
@@ -242,6 +236,9 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.equal(d.summary, 'Down at 2 of 2 quoting this line (1 of 1 sharp, 1 of 1 soft, no prediction market quoting).');
   assert.equal(d.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|Superbet', 'default compared = highest price outside Pinnacle');
   assert.equal(d.predNote, 'No prediction market quotes this selection, so the chart has no prediction market line.');
+  const q = boot({ lines: FIX.lines.concat([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: { side: [[iso(5), 1.9], [iso(1), 1.44]], other: [], lastSeen: iso(0.1) } } }]) }); await q.start();
+  q.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
+  assert.equal(q.st.lastDr.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|bet365', 'bet365 is the default soft line when it quotes (owner 2026-12-09), even below Superbet');
   assert.ok(d.ch.pinPoints && d.ch.points);
   d.ch.legend[0].onClick(); assert.equal(p.st.lastDr.ch.pinPoints, '', 'a legend pill hides its line');
   assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale');
