@@ -95,7 +95,8 @@ function checkPages(dash, js, css) {
   if (!/<h1 style="margin:0; font-size:22px; font-weight:800; letter-spacing:-0\.015em; line-height:1\.1;">\$\{E\(v\.tabName\)\}<\/h1>/.test(js.drops)) return 'drops: header is not the final design head';
   for (const [k, re] of Object.entries(jsHeads)) if (!re.test(js[k])) return `${k}: header is not the 35b .sfh card`;
   // no caps label line above any title (the old headers' "ATP TOUR · …" eyebrows)
-  if (/pgh-eyebrow|tourx-headcap|db-headcap|ATP tour · this week's draws|ATP tour · Season calendar|ATP tour · closing-line archive/.test(dash))
+  // (founder 2026-12-09: Players carries "· ATP tour · this week's draws" as the grey tail of its one line — allowed there only)
+  if (/pgh-eyebrow|tourx-headcap|db-headcap|(?<!<span class="sfh__tail">· )ATP tour · this week's draws|ATP tour · Season calendar|ATP tour · closing-line archive/.test(dash))
     return 'a caps line above a header title came back';
   // no page-owned rule restyling the header (the 29px / 22x26 / 13.5px copies are gone)
   const OLD = [/\[data-page="matches"\] \.mx-titlerow\{[^}]*padding/, /\[data-page="matches"\] \.mx-h1\{[^}]*font-size/, /\.pgh-card\{/, /\.pgh-title\{/,

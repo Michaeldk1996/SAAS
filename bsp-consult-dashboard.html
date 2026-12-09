@@ -1318,7 +1318,7 @@ window.sfEarlyFetch = function (u, init) {
   .playercard .pc-rank{ margin-top:2px; font-family:var(--font-nums); font-size:11px; font-weight:400; color:var(--text-label); line-height:normal; }
   .playercard .pc-arch{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .playercard .pc-arch-l{ display:flex; align-items:center; gap:7px; min-width:0; }
-  .playercard .pc-arch-dot{ width:6px; height:6px; border-radius:50%; background:var(--text); flex:none; }
+  .playercard .pc-arch-dot{ width:6px; height:6px; border-radius:50%; background:var(--text-label); flex:none; }
   .playercard .pc-arch-label{ font-size:11.5px; color:var(--text-label); font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .playercard .pc-elo{ display:flex; align-items:baseline; gap:6px; flex:none; }
   .playercard .pc-elo-lab{ font-family:var(--font-words); font-size:10.5px; color:var(--text-label); letter-spacing:0.10em; text-transform:uppercase; font-weight:700; }
@@ -1336,6 +1336,8 @@ window.sfEarlyFetch = function (u, init) {
   /* Founder ruling 2026-11-28 (replaces TEN-384 "no hover"): a card that opens turns one step lighter under the mouse.
      A colour step only: still no lift, no edge, no motion. */
   .playercard[data-clickable="1"]:hover{ background:var(--tile-hover); }
+  /* founder 2026-12-09 (the export): "View profile" turns white while its card is under the mouse. */
+  .playercard[data-clickable="1"]:hover .pc-view{ color:var(--text); }
   .playercard:focus-visible{ outline:2px solid var(--edge-16); outline-offset:2px; }   /* keyboard only: the card opens on Enter */
   /* No built profile: nothing to open, so not a link. */
   .playercard[data-clickable="0"] .pc-view{ color:var(--text-label); }
@@ -2958,7 +2960,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       <div class="sfh pgh-card">
         <div class="sfh__text">
           <h1 class="sfh__title">Players</h1>
-          <p class="sfh__sub">Full profiles, ratings and form: the context behind every price.</p>
+          <p class="sfh__sub">Full profiles, ratings and form: the context behind every price. <span class="sfh__tail">· ATP tour · this week's draws</span></p>
         </div>
         <div class="sfh__stats" id="pgHeaderStats" aria-label="Players summary"></div>
       </div>
@@ -20314,7 +20316,7 @@ function renderPlayers(filter){
       </div>
       <div class="playergrid">${g.players.map(cardHtml).join('')}</div>
     </div>`;
-  }).join('') || `<div style="color:var(--text-label);font-size:13px;margin-top:24px;">No players found.</div>`;
+  }).join('') || `<div style="color:var(--text-label);font-size:13px;text-align:center;padding:20px 0;">${field.length ? 'No players found.' : "No players on this week's board. Search any ATP player above."}</div>`;   // founder 2026-12-09: an empty board says so
 }
 
 /* ---------- PLAYER SEARCH (full pool, dropdown autocomplete) ----------

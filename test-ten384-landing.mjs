@@ -76,9 +76,10 @@ const M = (p1, k1, r1, p2, k2, r2, tour, category, extra = {}) => Object.assign(
 // TEN-403: the header card is the shared 35b page header (.sfh; values locked in test-ten403-header.mjs). The caps
 // eyebrow is dropped (founder shell refresh: "no caps label line above the title").
 test('header card: 35b header — title, colon sub, the three stats; no caps line, no helper line', () => {
-  assert.ok(!/pgh-eyebrow|ATP tour · this week's draws/.test(html), 'the caps line is gone (markup and CSS)');
+  assert.ok(!/pgh-eyebrow/.test(html), 'the caps line is gone (markup and CSS)');
   assert.match(html, /<div class="sfh pgh-card">\s*<div class="sfh__text">\s*<h1 class="sfh__title">Players<\/h1>/);
-  assert.match(html, /<p class="sfh__sub">Full profiles, ratings and form: the context behind every price\.<\/p>/);
+  // founder 2026-12-09 (the final export): the sentence ends in the grey tail, not a caps line above the title
+  assert.match(html, /<p class="sfh__sub">Full profiles, ratings and form: the context behind every price\. <span class="sfh__tail">· ATP tour · this week's draws<\/span><\/p>/);
   assert.ok(!/pgsearch-helper/.test(html), 'the search helper line is gone (markup and CSS)');
   assert.match(html, /<div class="sfh__stats" id="pgHeaderStats"/);
   const { pgHeaderStats } = runLanding([
@@ -120,12 +121,14 @@ test('card surfaces: no outline, no hover lift, avatar + odds tile --selected (r
   assert.match(cssRule('.playercard'), /background:var\(--card\); border:1px solid transparent; box-shadow:var\(--top-light\)/);
   // founder 2026-11-28: a card that opens turns one step lighter under the mouse; a colour step only (no lift, no edge, no motion)
   assert.match(cssRule('.playercard[data-clickable="1"]:hover'), /^[^;]*background:var\(--tile-hover\);\s*$/, 'the hover is the tile-hover colour and nothing else');
-  assert.ok(!/\.playercard(?!\[data-clickable="1"\]:hover\{)[^{]*:hover\{/.test(html), 'no other hover rule on the player card');
+  // founder 2026-12-09 (the export): the one other hover rule is "View profile" turning white with its card
+  assert.match(cssRule('.playercard[data-clickable="1"]:hover .pc-view'), /^[^;]*color:var\(--text\);\s*$/);
+  assert.ok(!/\.playercard(?!\[data-clickable="1"\]:hover(?: \.pc-view)?\{)[^{]*:hover[^{]*\{/.test(html), 'no other hover rule on the player card');
   assert.ok(!/translateY\(-2px\)/.test(cssRule('.playercard[data-clickable="1"]') || ''));
   assert.match(cssRule('.playercard .pc-odds'), /border:1px solid var\(--line\); border-radius:9px; background:var\(--selected\)/);
   assert.match(cssRule('.playercard .pc-avatar-init'), /background:var\(--selected\); border:1px solid var\(--line\)/);
   assert.match(cssRule('.playercard .pc-view'), /color:var\(--link\)/);
-  assert.match(cssRule('.playercard .pc-arch-dot'), /background:var\(--text\)/);
+  assert.match(cssRule('.playercard .pc-arch-dot'), /background:var\(--text-label\)/);   // founder 2026-12-09: grey, as the export
   assert.ok(!/border-bottom:1px dotted/.test(cssRule('.playercard .pc-elo-lab')), 'ELO has no dotted underline');
 });
 
