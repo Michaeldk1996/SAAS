@@ -156,4 +156,27 @@ ok('Overview: this event\'s latest edition, reason or "No reason given", the rep
   assert.match(OV.wdCardHtml({ name: 'Wimbledon' }), /data-tt-wd="0"/);
   OV.state.wd = null; assert.match(OV.wdCardHtml({ name: 'Basel' }), /data-tt-wd="pending"/);   // loading: no dash, no claim
 });
+// founder 2026-12-09: the doubles sheet's notes (never the api-tennis feed), the reason "for one of the two"
+import { injurySigns } from './news-ticker/injury-tracker.mjs';
+import { returningItems } from './news-ticker/returning.mjs';
+ok('doubles: the official sheet\'s pairs with the reason for one of the two; no reason is said so; both players get a sign', () => {
+  const ps = [...players, { key: '2001', name: 'Marcelo Melo', rank: 900 }, { key: '1980', name: 'Alexander Zverev', rank: 3 }, { key: '2002', name: 'Tomas Martin Etcheverry', rank: 40 }];
+  const dsheet = { article: '2026 Rolex Paris Masters', city: 'Paris', contentChangedAt: '2026-10-31T09:00:00Z',
+    doubles: { status: 'posted', withdrawals: [{ a: 'Melo', b: 'Zverev', reason: 'Neck' }, { a: 'Bublik', b: 'Shelton', reason: null }], retirementsWO: [{ a: 'Cerundolo', b: 'Etcheverry', reason: 'Low back' }] } };
+  const it = withdrawalItems({ sheets: [dsheet], posts: [], players: ps, season: '2026' });
+  const t = (re) => (it.find((x) => re.test(x.text)) || {}).text;
+  assert.equal(t(/^Melo/), 'Melo and Zverev withdrew from the Rolex Paris Masters doubles. Reason given: neck (for one of the two).');
+  assert.equal(t(/^Bublik/), 'Bublik and Shelton withdrew from the Rolex Paris Masters doubles. No reason given.');
+  assert.match(t(/Etcheverry/), /retired or gave a walkover in the Rolex Paris Masters doubles\. Reason given: low back \(for one of the two\)\./);
+  const melo = it.find((x) => /^Melo/.test(x.text));
+  assert.deepEqual(melo.players.map((p) => p.key), ['2001', '1980']);
+  const signs = injurySigns({ items: it });
+  const z = signs.filter((x) => x.key === '1980');
+  assert.equal(z.length, 1); assert.equal(z[0].text, 'withdrew from the doubles with Melo (neck, for one of the two)');
+  assert.equal(z[0].reason, undefined, 'mutation: a pair\'s reason used as HIS injury');
+  // the Returning headline never claims his injury from a pair's note
+  const r = returningItems({ cards: [{ id: 'past-1', date: '2027-03-01', p1: 'A. Zverev', p2: 'X. Y', p1Key: 1980, p2Key: 9 }], name: 'Doha', key: '1', season: '2027',
+    history: (k) => (String(k) === '1980' ? [{ date: '2026-10-28', tournament: 'Paris' }] : []), signs, roundOf: () => '', ek: (m) => m.id.slice(5), nowIso: 'x' })[0];
+  assert.match(r.text, /^Back after \d+ weeks:/);
+});
 console.log(`news withdrawals + MTO day: ${n} checks passed`);

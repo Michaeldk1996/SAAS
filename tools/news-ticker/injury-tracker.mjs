@@ -28,6 +28,15 @@ export function injurySigns({ items = [], mto = null, cardOf = () => null, playe
   for (const x of items) {
     if (!x || x.playerId == null) continue;
     const key = String(x.playerId), name = x.player;
+    if (x.type === 'status' && /^wd-d-/.test(String(x.id))) {
+      // a doubles note: a sign for each of the two, the reason "for one of the two" (never used as HIS injury)
+      for (const [k, n, partner] of [[x.playerId, x.player, x.partner], [x.partnerId, x.partner, x.player]]) {
+        if (k == null) continue;
+        out.push({ key: String(k), name: n, at: x.timestamp, kind: 'doubles', event: cleanEvent(x.city || x.tournament),
+          text: `${x.kind === 'retired-or-wo' ? 'retired or gave a walkover in the doubles' : 'withdrew from the doubles'} with ${partner}${x.reason ? ` (${x.reason}, for one of the two)` : ''}`, ref: `${x.id}-${k}` });
+      }
+      continue;
+    }
     if (x.type === 'status' && /^wd-/.test(String(x.id))) {
       out.push({ key, name, at: x.timestamp, kind: 'withdrawal', reason: x.reason ? String(x.reason).toLowerCase() : null, event: cleanEvent(x.city || x.tournament), text: `withdrew${x.reason ? ` (${String(x.reason).toLowerCase()}${x.reasonBasis === 'reported in the press' ? ', reported' : ''})` : ' (no reason given)'}`, ref: x.id });
     } else if (x.type === 'status' && /^status-wo-/.test(String(x.id))) {

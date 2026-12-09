@@ -280,5 +280,15 @@ check("cadence clock: three skipped runs after a fetch → the FETCH's start tim
 check("cadence clock: the current run is excluded", LFR.last_fetch([{"id": 1, "run_started_at": "T0"}], jobs, exclude=1) == "")
 check("cadence clock: no fetching run on record → '' (the gate then goes)", LFR.last_fetch(runs[:3], jobs) == "")
 
+# the doubles sheet's notes (founder 2026-12-09): pairs with the sheet's reason, from the official sheet only
+import draw_parser as _dp
+_txt = "Withdrawals\nErler / Medvedev (Illness)\nMelo / Zverev (Neck)\nArends / Bergs ()\nRetirements/W.O.\nCerundolo / Etcheverry (Low back)\nH. Heliovaara\nH. Patten\n"
+check("doubles notes: Withdrawals pairs with their reason; an empty () is no reason",
+      _dp._pairs_after(_txt, "Withdrawals") == [{"a": "Erler", "b": "Medvedev", "reason": "Illness"}, {"a": "Melo", "b": "Zverev", "reason": "Neck"}, {"a": "Arends", "b": "Bergs", "reason": None}])
+check("doubles notes: Retirements/W.O. pairs; the draw's player lines end the block",
+      _dp._pairs_after(_txt, "Retirements/W.O.") == [{"a": "Cerundolo", "b": "Etcheverry", "reason": "Low back"}])
+check("doubles notes: an empty block (Basel: Withdrawals followed straight by Retirements/W.O.) is no pair",
+      _dp._pairs_after("Withdrawals\nRetirements/W.O.\nK. Krawietz\n", "Withdrawals") == [])
+
 print(f"\n{P} passed, {F} failed")
 sys.exit(1 if F else 0)

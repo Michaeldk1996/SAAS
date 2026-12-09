@@ -330,6 +330,14 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   naming the event counts. **The draw sheet's own reason always wins**; the press fills "No reason given" only, worded
   "Reason reported: illness." (`reasonBasis` "reported in the press"; no outlet is named on the page). A withdrawal no
   sheet or post holds is not created from an article. **Test:** `tools/test-news-withdrawals.mjs` (reasons).
+- **Doubles, from the official doubles sheet only** (founder 2026-12-09: "it shouldn't come from the api-tennis feed"):
+  the draw job also reads each event's `mdd.pdf` (best-effort, never failing the singles run) and keeps its two notes
+  blocks — Withdrawals and Retirements/W.O. — as pairs with the sheet's reason (`draws.json` `doubles`). News: "Melo and
+  Zverev withdrew from the Rolex Paris Masters doubles. Reason given: neck (for one of the two)."; "()" = "No reason
+  given." The sheet does not say which of the two the reason belongs to, so neither player's injury watch or Returning
+  headline treats it as HIS injury (his sign reads "withdrew from the doubles with Melo (neck, for one of the two)").
+  Measured on the 2026 sheets: Paris 6 withdrawals + 3 retirements / walkovers, Basel and Vienna none. **Test:**
+  `tools/test-draws.py` (the parser), `tools/test-news-withdrawals.mjs` "doubles".
 - **Time = the first sighting** (the post, else the sheet version that first listed him); a stored earlier time is kept.
 - **A replacement** ("Kovacevic takes his place as a lucky loser") only when one post pairs exactly one player out with
   exactly one named player in.
@@ -370,6 +378,10 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   outdoors (`venue.indoor`, else `weather-index.json`) and the court-conditions altitude (`courtSpeed.altitude`) — and,
   outdoors, that day's high and strongest wind from our own Open-Meteo files (`weather/<venue>.json`, else its archive),
   marked "(forecast)". Unknown = left out, never filled. Ball brand and court supplier: not built (no sourced table yet).
+- **Returning names what he comes back from** (founder 2026-12-09: "like coming back from a back injury"): "Back from a
+  low back injury after 11 weeks: …" only from a reason a source gave for HIM in his time away (a withdrawal or a
+  walkover with a body part → "a … injury", an illness → "from illness"); fatigue, personal reasons or a doubles pair's
+  note are never called his injury. **Test:** `tools/test-news-week.mjs` "Returning headline".
 - **Returning** (`return-<player>-<match>`, category Returning, founder 2026-12-09): a player's first match after
   `RETURN_MIN_DAYS` 42 days of the season without a played match (career history, any level; a walkover or an
   unconfirmed row is not played), as soon as the match is on the board. The off-season (24 Nov – 31 Dec) is not counted

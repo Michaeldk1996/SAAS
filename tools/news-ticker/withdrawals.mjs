@@ -112,6 +112,26 @@ export function withdrawalItems({ sheets = [], posts = [], players = [], season,
       basis: r.sheet ? 'official ATP draw sheet' : 'reported (unofficial account, not yet on the official draw sheet)', official: r.sheet,
       sourceName: r.sheet ? 'ATP draw sheet' : 'X @EntryLists', sourceUrl: r.post || 'draws.json', language: 'en', translated: false });
   }
+  // the doubles (founder 2026-12-09): the official doubles sheet's Withdrawals and Retirements/W.O. notes, a pair with
+  // the sheet's reason; the sheet does not say which of the two it belongs to, so the text says so. Never the feed.
+  for (const t of sheets) {
+    const d = t.doubles || {}, ev = sheetEventName(t), at = t.contentChangedAt || null;
+    for (const [list, verb] of [[d.withdrawals || [], 'withdrew from'], [d.retirementsWO || [], 'retired or gave a walkover in']]) {
+      for (const pr of list) {
+        if (!pr || !pr.a || !pr.b) continue;
+        const A = who(pr.a), B = who(pr.b), id = `wd-d-${season}-${slug(ev)}-${A.key || slug(pr.a)}-${B.key || slug(pr.b)}`;
+        const old = existing.get(id), ts = (old && old.timestamp && (!at || old.timestamp < at)) ? old.timestamp : at;
+        if (!ts) continue;
+        const reason = pr.reason ? String(pr.reason).toLowerCase() : null;
+        out.push({ id, type: 'status', doubles: true, playerId: A.key, player: A.name, partnerId: B.key, partner: B.name,
+          players: [{ key: A.key, name: A.name }, { key: B.key, name: B.name }].filter((x) => x.key), tournament: ev, city: t.city || null,
+          timestamp: ts, timestampKind: 'observed (first sighting on the sheet)', category: 'Withdrawals',
+          text: `${A.name} and ${B.name} ${verb} the ${ev} doubles. ${reason ? `Reason given: ${reason} (for one of the two).` : 'No reason given.'}`,
+          reason, reasonBasis: reason ? 'official ATP doubles draw sheet' : null, kind: verb.startsWith('retired') ? 'retired-or-wo' : 'withdrawal',
+          basis: 'official ATP doubles draw sheet', official: true, sourceName: 'ATP draw sheet', sourceUrl: 'draws.json', language: 'en', translated: false });
+      }
+    }
+  }
   return out.filter((x) => x.timestamp).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
 }
 

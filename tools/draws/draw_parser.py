@@ -232,3 +232,34 @@ def header_fields(text):
                 out["name"], out["city"] = lines[i - 2], lines[i - 1].split(",")[0].strip()
             break
     return out
+
+
+# Doubles sheet (mdd.pdf) — founder 2026-12-09: the reason an ATP player left the doubles, from the official sheet,
+# never from the api-tennis feed. Only the two notes blocks are read: "Withdrawals" and "Retirements/W.O.", each line a
+# pair with the reason the sheet gives ("Melo / Zverev (Neck)", "Krawietz / Puetz ()" = no reason). The sheet does not say
+# which of the two the reason belongs to. Anything that is not a pair line ends the block.
+PAIR_LINE = re.compile(r"^(?P<a>[^/()]+?)\s*/\s*(?P<b>[^/()]+?)\s*\((?P<r>[^)]*)\)\s*$")
+
+
+def _pairs_after(text, head):
+    i = text.find(head)
+    if i < 0:
+        return []
+    out = []
+    for ln in text[i + len(head):].split("\n"):
+        s = ln.strip()
+        if not s:
+            continue
+        m = PAIR_LINE.match(s)
+        if not m:
+            break
+        r = m.group("r").strip()
+        out.append({"a": m.group("a").strip(), "b": m.group("b").strip(), "reason": r or None})
+    return out
+
+
+def parse_doubles_notes(pdf_bytes):
+    import fitz  # pymupdf
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    text = "\n".join(p.get_text() for p in doc)
+    return {"withdrawals": _pairs_after(text, "Withdrawals"), "retirementsWO": _pairs_after(text, "Retirements/W.O.")}
