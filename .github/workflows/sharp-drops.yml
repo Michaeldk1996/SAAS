@@ -42,6 +42,8 @@ jobs:
         run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-odds-format-sql.py && python3 tools/test-sharp-mto-sql.py && python3 tools/test-sharp-sync-pinger-sql.py
       - name: Apply / switch / roll back
         if: env.MODE != 'report' && env.MODE != 'sync'
+        env:
+          SHARP_MTO_BOT_TOKEN: ${{ secrets.SHARP_MTO_BOT_TOKEN }}   # @StennisfyMTOBot (owner 2026-12-09)
         run: |
           python3 - <<'PY'
           import json, os, re, sys, urllib.request, urllib.error
@@ -72,7 +74,19 @@ jobs:
           # MTO alerts (owner 2026-12-07): needs the MTO bot's archive (tools/mto-bot.sql, installed by mto-bot.yml)
           st, r = sql(open('tools/sharp-mto.sql').read()); print('apply MTO alerts HTTP', st)
           if st >= 400: print(r); sys.exit(1)
-          st, r = sql("select cron.schedule('sharp-bot-mto', '10 seconds', 'select sharp_bot.deliver_mto()')"); print('schedule MTO alerts HTTP', st, r)
+          # MTO alerts come from their own bot (owner 2026-12-09); without its key nothing is sent, never through the drop bot
+          tok = (os.environ.get('SHARP_MTO_BOT_TOKEN') or '').strip()
+          if tok:
+              lit = "'" + tok.replace("'", "''") + "'"
+              st, r = sql(f"delete from vault.secrets where name = 'sharp_mto_bot_token'; select vault.create_secret({lit}, 'sharp_mto_bot_token', 'MTO alerts bot (@StennisfyMTOBot)');")
+              print('vault sharp_mto_bot_token store -> HTTP', st)
+              if st >= 400: sys.exit(1)
+              try:
+                  with urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/getMe', timeout=20) as g: me = json.loads(g.read())['result']
+                  print('MTO bot:', '@' + me.get('username', '?'))
+              except Exception as e: print('::warning::getMe on the MTO bot failed:', type(e).__name__)
+          else: print('::warning::SHARP_MTO_BOT_TOKEN is not set: MTO alerts are not sent')
+          st, r = sql("select cron.schedule('sharp-bot-mto', '10 seconds', 'select sharp_bot.mto_tick()')"); print('schedule MTO alerts HTTP', st, r)
           if st >= 400: sys.exit(1)
           # member sync trigger (owner 2026-12-09): GitHub's own schedule fired ~every 12 h, so pg_cron dispatches the sync
           st, r = sql(open('tools/sharp-sync-pinger.sql').read()); print('apply sync trigger HTTP', st)

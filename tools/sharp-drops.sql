@@ -68,6 +68,10 @@ alter table sharp_bot.members add column if not exists book_drop_min numeric not
 alter table sharp_bot.members add column if not exists drop_tiers    text[]  not null default '{ATP,Challenger,ITF}';
 -- MTO alerts (owner 2026-12-07; tools/sharp-mto.sql): mto_enabled = switched on AND Sharp+ or admin (the member sync).
 alter table sharp_bot.members add column if not exists mto_enabled   boolean not null default false;
+-- MTO alerts have their own bot, @StennisfyMTOBot (owner 2026-12-09): its chat and pause, written only by that bot
+alter table sharp_bot.members add column if not exists mto_chat_id   bigint;
+alter table sharp_bot.members add column if not exists mto_linked_at timestamptz;
+alter table sharp_bot.members add column if not exists mto_paused    boolean not null default false;
 alter table sharp_bot.members add column if not exists mto_tours     text[]  not null default '{ATP}';
 -- Odds format (owner 2026-12-09): the member's Account choice (users/{uid}.oddsFormat), so the Telegram prices match his dashboard.
 alter table sharp_bot.members add column if not exists odds_format   text    not null default 'decimal';
@@ -428,19 +432,12 @@ end $$;
 -- link one private chat to one member: a chat belongs to one member, a member has one chat
 create or replace function sharp_bot.link_chat(p_chat bigint, p_uid text) returns void
 language plpgsql as $$
-declare m sharp_bot.members;
 begin
   update sharp_bot.members set chat_id = null where chat_id = p_chat and uid <> p_uid;
   update sharp_bot.members set chat_id = p_chat, linked_at = now(), tg_paused = false where uid = p_uid;
   delete from sharp_bot.pending_links where chat_id = p_chat;
-  select * into m from sharp_bot.members where uid = p_uid;
-  -- owner 2026-12-09: say what is on (MTO alerts start on, ATP only) and where to add Challenger
-  perform sharp_bot.tg_send(p_chat, case
-    when m.mto_enabled and not ('Challenger' = any(m.mto_tours)) then
-      'Linked. MTO alerts are on for ATP. You can also get them for Challenger: open Account settings on app.stennisfy.com, MTO alerts, Levels. Send /stop to pause.'
-    when m.mto_enabled then
-      'Linked. MTO alerts are on for ' || array_to_string(m.mto_tours, ' and ') || '. Change the levels in Account settings on app.stennisfy.com. Send /stop to pause.'
-    else 'Linked. You will get the Stennisfy alerts you switched on in Account settings. Send /stop to pause.' end);
+  -- this bot is the Dropping odds bot (@StennisfyBot): MTO alerts come from @StennisfyMTOBot (tools/sharp-mto.sql)
+  perform sharp_bot.tg_send(p_chat, 'Linked. You will get the Dropping odds alerts and Sharp drops you switched on in Account settings on app.stennisfy.com. Send /stop to pause.');
   insert into sharp_bot.events (kind, detail) values ('linked', jsonb_build_object('uid', p_uid));
 end $$;
 
@@ -466,7 +463,7 @@ begin
         elsif txt ~* '^/start\s*$' then
           update sharp_bot.members set tg_paused = false where chat_id = chat;
           perform sharp_bot.tg_send(chat, case when found then 'Stennisfy alerts resumed.'
-            else 'To link this chat, open Account settings on app.stennisfy.com and tap Open in Telegram.' end);
+            else 'To link this chat, open Account settings on app.stennisfy.com and tap Open in Telegram on the Dropping odds alerts card.' end);
         else
           code := upper(btrim(regexp_replace(txt, '^/start\s+', '', 'i')));
           select * into m from sharp_bot.members where link_code = code;
@@ -615,7 +612,9 @@ begin
     n := n + 1;
   end loop;
   select coalesce(jsonb_agg(jsonb_build_object('uid', uid, 'linked', chat_id is not null, 'paused', tg_paused,
-                                               'linkedAt', linked_at)), '[]'::jsonb) into out from sharp_bot.members;
+                                               'linkedAt', linked_at, 'mtoLinked', mto_chat_id is not null,
+                                               'mtoPaused', mto_paused, 'mtoLinkedAt', mto_linked_at)), '[]'::jsonb)
+    into out from sharp_bot.members;
   return jsonb_build_object('upserted', n, 'members', out);
 end $$;
 revoke all on function public.sharp_members_upsert(jsonb) from public;

@@ -69,17 +69,11 @@ try:
     poll(2, 702, '/start SFY-TWO234')
     check('a second unknown code within 20 s does not dispatch again', int(one(f"select count(*) from net.sent where {DISPATCH}")) == before + 1)
 
-    # the Linked message says what is on (MTO alerts start on, ATP only) and where to add Challenger
-    def linked(uid, chat, tours, on=True):
-        q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': uid, 'name': uid, 'admin': False, 'mtoEnabled': on, 'mtoTours': tours}]) + "$j$::jsonb)", 'service_role')
-        q(f"select sharp_bot.link_chat({chat}, '{uid}')")
-        return one(f"select body->>'text' from net.sent where body->>'chat_id' = '{chat}' order by id desc limit 1")
-    t = linked('atp', 801, ['ATP'])
-    check('Linked, ATP only: says ATP is on and how to add Challenger', t.startswith('Linked. MTO alerts are on for ATP.') and 'Challenger' in t and 'Account settings' in t, t)
-    t = linked('both', 802, ['ATP', 'Challenger'])
-    check('Linked, both: says ATP and Challenger', t.startswith('Linked. MTO alerts are on for ATP and Challenger.'), t)
-    t = linked('off', 803, ['ATP'], on=False)
-    check('Linked, MTO off: the general message', t.startswith('Linked. You will get the Stennisfy alerts you switched on'), t)
+    # the Dropping odds bot's Linked message names its own alerts only (MTO alerts have their own bot, owner 2026-12-09)
+    q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': 'atp', 'name': 'atp', 'admin': False, 'mtoEnabled': True}]) + "$j$::jsonb)", 'service_role')
+    q("select sharp_bot.link_chat(801, 'atp')")
+    t = one("select body->>'text' from net.sent where body->>'chat_id' = '801' order by id desc limit 1")
+    check('Linked on the Dropping odds bot: Dropping odds alerts and Sharp drops, no MTO', t.startswith('Linked. You will get the Dropping odds alerts and Sharp drops') and 'MTO' not in t, t)
 finally:
     pg.close()
 print(f'\ntest-sharp-sync-pinger-sql: {passed} passed, {failed} failed')

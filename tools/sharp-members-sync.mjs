@@ -61,6 +61,12 @@ async function main() {
     if (cur.linked !== next.linked || cur.paused !== next.paused || (cur.linkedAt || null) !== next.linkedAt) {
       await ref.set({ sharpDrops: { telegram: next } }, { merge: true }); back++;
     }
+    // MTO alerts have their own bot (@StennisfyMTOBot, owner 2026-12-09): its link state goes to sharpDrops.telegramMto
+    const curM = (snap.docs.find((d) => d.id === m.uid)?.data()?.sharpDrops?.telegramMto) || {};
+    const nextM = { linked: !!m.mtoLinked, paused: !!m.mtoPaused, linkedAt: m.mtoLinkedAt || null };
+    if (curM.linked !== nextM.linked || curM.paused !== nextM.paused || (curM.linkedAt || null) !== nextM.linkedAt) {
+      await ref.set({ sharpDrops: { telegramMto: nextM } }, { merge: true }); back++;
+    }
   }
   console.log(`sharp-members-sync: ${snap.size} with settings, ${rows.length} written (beta ${beta ? 'on: admins only' : 'off'}), ${back} link states written back`);
   return 0;

@@ -92,3 +92,14 @@ logged `skipped`, nothing sent. The GitHub schedule stays as a fallback. Read-ba
 204 = accepted). **At once on /start** (owner 2026-12-09): a code the sync has not copied yet gets "Got it. Linking your
 Stennisfy account now; … about a minute" and `sharp_bot.dispatch_sync_soon()` (skipped if a dispatch went out in the
 last 20 s); "Linked." then says which MTO levels are on and where to add Challenger. Five `sharp-bo%` jobs active after install. **Tests:** `test-sharp-sync-pinger-sql.py`.
+
+## Two bots (owner 2026-12-09: "mto's come in mto's, and dropping odds in drop odds")
+- **@StennisfyBot** ("Stennisfy Dropping Odds"): Dropping odds alerts and Sharp drops. `sharp_bot.tg_poll`, `link_chat`,
+  `members.chat_id` / `tg_paused`, token Vault `sharp_telegram_bot_token` → `ten287_telegram_bot_token`.
+- **@StennisfyMTOBot** ("Stennisfy MTO"): MTO alerts only (`tools/sharp-mto.sql`). Token Vault `sharp_mto_bot_token`
+  (repo secret `SHARP_MTO_BOT_TOKEN`, stored by the install), **no fallback**: no key = `not sent: no bot token`.
+  Its own getUpdates (`mto_tg_poll`, `config.mto_tg_offset`), one-tap links (`mto_pending_links`), `/stop` `/start`
+  (`members.mto_chat_id` / `mto_paused` / `mto_linked_at`). pg_cron `sharp-bot-mto` runs `sharp_bot.mto_tick()`
+  (deliver, then poll) every 10 s. One link code per member for both bots. Link state back to Firestore
+  `sharpDrops.telegramMto` (the sync); the Account MTO card opens `t.me/StennisfyMTOBot?start=<code>`.
+  **Tests:** `test-sharp-mto-sql.py` (+ `--mutants`).

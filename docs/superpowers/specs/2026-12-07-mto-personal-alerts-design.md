@@ -3,7 +3,7 @@
 ## What a member notices
 - Account page, Sharp+ only: an **MTO alerts** card under Dropping odds alerts. It has an on/off switch and a
   **Levels** menu with **ATP** and **Challenger**. It starts on (owner 2026-12-09), with ATP ticked.
-- When it is on, the Stennisfy alerts bot (the same bot and `/start SFY-…` link as Dropping odds alerts) sends the
+- When it is on, their own bot, @StennisfyMTOBot (owner 2026-12-09; same `/start SFY-…` code as Dropping odds alerts, linked separately) sends the
   member each medical timeout for the levels they ticked. The layout is the same as the MTO channel post.
 - The "Join the channel" row is gone. The channel access bot (mtoInvite / mtoTelegramHook / mtoAccessSync) is removed.
 - The MTO channel stays the owner's own feed and now also gets men's Challenger singles.

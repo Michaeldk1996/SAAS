@@ -862,7 +862,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   /* ---------- dropping odds alerts (owner 2026-12-07) ----------
      Sharp+ and admins: Telegram link code, on/off, bookmakers, drop size, levels. Every change saves at once, cleaned by
      the one core (sharp-drops-core.js); the bot follows within 10 minutes (the member sync). */
-  var DC = window.SharpDropsCore, dropTg = null;
+  var DC = window.SharpDropsCore, dropTg = null, mtoTg = null;
   function dropAllowed(){
     var cfg = window.ADMIN_CONFIG || {};
     return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
@@ -883,8 +883,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         }).join('') + '</div></div>';
   }
   // one tap: Telegram opens the bot with "/start <code>" ready, the member taps Start (the bot reads it as the code)
-  var ALERTS_BOT = 'StennisfyBot';
-  function tgOpen(c){ return c ? '<a class="btn" href="https://t.me/'+ALERTS_BOT+'?start='+encodeURIComponent(c)+'" target="_blank" rel="noopener">Open in Telegram</a>' : ''; }
+  // two bots (owner 2026-12-09): Dropping odds alerts + Sharp drops from @StennisfyBot, MTO alerts from @StennisfyMTOBot
+  var ALERTS_BOT = 'StennisfyBot', MTO_BOT = 'StennisfyMTOBot';
+  function tgOpen(c, bot){ return c ? '<a class="btn" href="https://t.me/'+(bot || ALERTS_BOT)+'?start='+encodeURIComponent(c)+'" target="_blank" rel="noopener">Open in Telegram</a>' : ''; }
   function dropRow(l, sub, r){ return '<div class="row"><div class="row-l"><div class="rl">'+l+'</div><div class="rs">'+sub+'</div></div><div class="row-r">'+r+'</div></div>'; }
   function renderDrop(open){
     if(!DC){ $('dropCard').style.display='none'; return; }
@@ -931,12 +932,12 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
   /* ---------- MTO alerts (owner 2026-12-07) ----------
      Sharp+ and admins: on/off and the tours (ATP, Challenger; men's singles), saved through the one core like the card
-     above. Same Telegram link and bot; the bot follows within 10 minutes (the member sync). */
+     above. Their own bot, @StennisfyMTOBot (owner 2026-12-09), with the same link code; the bot follows within 5 minutes. */
   function mtoSet(){ return DC.normalizeMtoAlerts(user.sharpDrops && user.sharpDrops.mtoAlerts); }
   function mtoSave(next, open){
     setMsg('mtoMsg', 'Saving…', true);
     return Stennisfy.updateProfile({ sharpDrops: { mtoAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
-      .then(function(u){ user = u; renderMto(open); setMsg('mtoMsg', 'Saved. The bot follows within 10 minutes.', true); })
+      .then(function(u){ user = u; renderMto(open); setMsg('mtoMsg', 'Saved. The bot follows within 5 minutes.', true); })
       .catch(function(err){ renderMto(open); setMsg('mtoMsg', (err && err.message) || 'Could not save.', false); });
   }
   function renderMto(open){
@@ -946,10 +947,12 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         '<a class="btn" href="funnel.html">See plans</a>');
       return;
     }
-    var st = mtoSet(), tg = dropTg || {};
+    if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
+    var st = mtoSet(), tg = mtoTg || {};
     $('mtoBody').innerHTML =
-        dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. The same bot as Dropping odds alerts.')
-                                      : 'Tap Open in Telegram, then Start. One link for both alert cards; it takes about a minute.', tg.linked ? '' : tgOpen(dropCode()))
+        dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to @'+MTO_BOT+' to resume.' : 'Linked to @'+MTO_BOT+'. Send /stop to the bot to pause.')
+                                      : 'Tap Open in Telegram, then Start. MTO alerts come from their own bot, @'+MTO_BOT+'; linking takes about a minute.',
+                tg.linked ? '' : tgOpen(dropCode(), MTO_BOT))
       + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');
