@@ -267,8 +267,11 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
     article text; the collector takes those rows as checked, from atptour.com only. **Test:** "ATP reader"). Every other
     blocked outlet stays out. No login is ever entered,
     and a quote is word for word or not published (a transcription route needs the founder's ruling first).
-    tennisformterminal.com stays out: nothing is fetched or copied from it; examples the founder pastes are read for
-    format only.
+    tennisformterminal.com stays out of every job: nothing is fetched by code or copied from it, and examples the founder
+    pastes are read for format only. **Exception (founder 2026-12-09):** a one-off look in his own signed-in account, by
+    hand, to compare products (ATP only); findings are written in our own words in his "How News works on Stennisfy"
+    doc and no TennisForm text is stored anywhere. **Test:** no file in the repo, the feed or a writer prompt holds
+    TennisForm text, and no job requests the site.
   - `tools/news-ticker/probe-outlets.mjs --write` re-reads every section and sets `allowed` / `blocked` (technical).
 - Read for a tournament: its tournament site, the host country's outlets, the home countries' of the players in the
   draw, and the international group.
