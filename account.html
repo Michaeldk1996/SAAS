@@ -883,7 +883,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var nm = function(x){ return (names && names[x]) || x; };
     return '<div class="dd"><div class="dd-btn" data-drop-open="'+id+'"><span>'+(sel.length ? esc(sel.map(nm).join(', ')) : '—')+'</span><span class="dd-caret">▾</span></div>'
       + '<div class="dd-menu" id="'+id+'" aria-label="'+esc(label)+'">' + all.map(function(x){
-          var logo = names && DROP_LOGO[x] ? '<img class="dd-logo" src="'+DROP_LOGO[x]+'" alt="">' : '';
+          var logo = !names ? '' : DROP_LOGO[x] ? '<img class="dd-logo" src="'+DROP_LOGO[x]+'" alt="">' : '<span class="dd-logo"></span>';   // no logo: same space, names line up
           return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+logo+esc(nm(x))+'</div>';
         }).join('') + '</div></div>';
   }
