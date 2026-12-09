@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-09T15:56:00.858Z",
+ "updatedAt": "2026-12-09T16:43:37.458Z",
  "items": [
   {
    "id": "report-12185242",
@@ -23,7 +23,7 @@
     "endedAt": "2026-12-09T15:26:29.066Z"
    },
    "category": "Statistics",
-   "text": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.\n\nKouame: W: 34 / UE: 43 | DR: 1.10\n\nBasile: W: 26 / UE: 27 | DR: 0.91",
+   "text": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.\n\nKouame: W: 34 / UE: 36 | DR: 1.10\n\nBasile: W: 20 / UE: 27 | DR: 0.91",
    "ms": {
     "a": "M. Kouame",
     "b": "P. Basile",
@@ -59,13 +59,13 @@
      [
       "1st serve in",
       63,
-      67,
+      66,
       "%"
      ],
      [
       "1st serve points won",
       81,
-      68,
+      70,
       "%"
      ],
      [
@@ -76,19 +76,19 @@
      ],
      [
       "Ratio W/UE",
-      0.79,
-      0.96,
+      0.94,
+      0.74,
       "2"
      ],
      [
       "Winners / point",
       0.18,
-      0.14,
+      0.11,
       "2"
      ],
      [
       "Unforced / point",
-      0.23,
+      0.2,
       0.15,
       "2",
       1
@@ -97,8 +97,8 @@
    },
    "baseText": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.",
    "rating": [
-    "Kouame: W: 34 / UE: 43 | DR: 1.10",
-    "Basile: W: 26 / UE: 27 | DR: 0.91"
+    "Kouame: W: 34 / UE: 36 | DR: 1.10",
+    "Basile: W: 20 / UE: 27 | DR: 0.91"
    ],
    "fields": {
     "score": "2-4, 2-4, 4-1, 4-3, 4-3",
@@ -125,20 +125,20 @@
       "tone": "bad",
       "metric": "winnersErrors",
       "winners": 34,
-      "unforcedErrors": 43
+      "unforcedErrors": 36
      }
     ],
     "winner": {
      "aces": 11,
      "winners": 34,
-     "unforcedErrors": 43,
+     "unforcedErrors": 36,
      "breakPointsSaved": 5,
      "breakPointsFaced": 8,
      "breakPointsSource": "box score"
     },
     "loser": {
      "aces": 7,
-     "winners": 26,
+     "winners": 20,
      "unforcedErrors": 27,
      "breakPointsSaved": 2,
      "breakPointsFaced": 4,
@@ -149,8 +149,10 @@
    "sourceUrl": "pbp/12185242.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "259cf0c41cc23dff",
-   "publishedAt": "2026-12-09T15:56:00.858Z"
+   "sourceHash": "36bd67305bd9faae",
+   "publishedAt": "2026-12-09T15:56:00.858Z",
+   "revisedAt": "2026-12-09T16:43:37.458Z",
+   "revision": 1
   }
  ]
 }
