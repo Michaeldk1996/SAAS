@@ -16,6 +16,7 @@ const MUTANTS = [
   ['js', 'bet365 not the default soft line', "    if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';", "    if (false) defBook = 'bet365';"],
   ['js', 'the opening box shows the latest price, not the first', "label: 'Opening ' + f2(b.series[0].v) + ' · '", "label: 'Opening ' + f2(b.now) + ' · '"],
   ['js', 'the opening box loses its brand colour', "edge: br.edge, ink: br.ink,", "edge: 'var(--do2-edge-14)', ink: x[2],"],
+  ['js', 'the Pinnacle line loses its brand colour', "BLUE = brandC(sk, T.blue)", "BLUE = T.blue"],
   ['js', 'the Bet105 feed not read as Pinnacle', "var FEED_NAME = { Bet105: 'Pinnacle', Bet365: 'bet365' };", "var FEED_NAME = { Bet365: 'bet365' };"],
   // the soft sort (founder 2026-11-27) and its filter
   ['js', 'the pre-fix soft sort: no soft line ranks above a soft rise', "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity;", "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -1;"],

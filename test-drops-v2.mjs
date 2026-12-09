@@ -242,6 +242,7 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   const pinBox = d.ch.opens.find((o) => /^Opening 2\.12 /.test(o.label)), sbBox = d.ch.opens.find((o) => o !== pinBox);
   assert.equal(pinBox.logo, 'assets/books/pinnacle.svg'); assert.equal(pinBox.edge, 'var(--do2-brand-pin)', 'the sharp line\'s box wears Pinnacle\'s brand');
   assert.equal(sbBox.logo, '', 'a book without a logo on file gets none'); assert.equal(sbBox.ink, d.ch.selC);
+  assert.equal(d.ch.pinC, 'var(--do2-brand-pin)', 'the Pinnacle line wears Pinnacle orange (owner 2026-12-09)'); assert.equal(d.ch.selC, 'var(--do2-text)', 'a book without a brand keeps the default line colour');
   const q = boot({ lines: FIX.lines.concat([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: { side: [[iso(5), 1.9], [iso(1), 1.44]], other: [], lastSeen: iso(0.1) } } }]) }); await q.start();
   q.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
   assert.equal(q.st.lastDr.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|bet365', 'bet365 is the default soft line when it quotes (owner 2026-12-09), even below Superbet');

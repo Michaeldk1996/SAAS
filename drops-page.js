@@ -874,8 +874,8 @@
               ${v.dr.ch.hasDaySplit?`
                 <line x1="${E(v.dr.ch.dayX)}" y1="0" x2="${E(v.dr.ch.dayX)}" y2="300" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" style="stroke:var(--do2-edge-10)"></line>
               `:''}
-              <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:var(--do3-amber)"></polyline>
-              <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:var(--do2-blue)"></polyline>
+              <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.prdC)}"></polyline>
+              <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.pinC)}"></polyline>
               <polyline points="${E(v.dr.ch.points)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.selC)}"></polyline>
             </svg>
             
@@ -1183,7 +1183,13 @@
     var prName = S.drPred === 'off' ? null : (S.drPred && predNames.indexOf(S.drPred) >= 0 ? S.drPred : predNames[0]) || null;
     var sh = function (name) { return name ? shapeSeries(bk[name].series, t0, now) : { pts: [], carried: false }; };
     var pS = sh(selName), pP = pinOn ? shapeSeries(bk[sk].series, t0, now) : { pts: [], carried: false }, pR = sh(prName);
-    var selC = T.text, BLUE = T.blue, AMB = T.amber;
+    var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box and its line; other books keep the default colours
+      Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
+      bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
+      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' }
+    };
+    var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };
+    var selC = brandC(selName, T.text), BLUE = brandC(sk, T.blue), AMB = brandC(prName, T.amber);
     var lgOff = S.drOff || {};
     var vPts = lgOff.sel ? [] : pS.pts, vPin = lgOff.pin ? [] : pP.pts, vPrd = lgOff.prd ? [] : pR.pts;
     var vs = pS.pts.concat(pP.pts, pR.pts).map(function (p) { return p.v; });   // the scale does not rescale when a line is hidden
@@ -1203,11 +1209,6 @@
     };
     // owner 2026-12-09: a small opening box at the start of each line: the book's first recorded price and when. A line
     // carried in from before the 24 h window gets it at the left edge; boxes that would sit on top of each other step apart.
-    var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box; other books keep their line colour
-      Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
-      bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
-      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' }
-    };
     var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName]]
       .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
       .map(function (x) {
@@ -1227,7 +1228,7 @@
       ticks: [0, 0.25, 0.5, 0.75, 1].map(function (f) { return { label: hm(t0 + f * CHART_MS), x: (f * 1000).toFixed(1), left: (f * 100) + '%', tf: f === 0 ? 'none' : f === 1 ? 'translateX(-100%)' : 'translateX(-50%)' }; }),
       hasDaySplit: db.splits.length > 0, dayX: db.splits.length ? db.splits[0] : '0',
       dayBands: db.bands.map(function (b) { return { w: b.w, label: parseFloat(b.w) < 14 ? '' : b.label }; }),
-      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), selC: selC,
+      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), selC: selC, pinC: BLUE, prdC: AMB,
       opens: opens,
       dots: dotsOf(vPrd, pR.carried, AMB).concat(dotsOf(vPin, pP.carried, BLUE), dotsOf(vPts, pS.carried, selC)),
       ends: (function () {
@@ -1258,7 +1259,7 @@
         var r = rd(bk[nm].first, bk[nm].now), lk = nm === prName ? 'prd' : nm === sk && pinOn ? 'pin' : 'sel', isOff = !!lgOff[lk], lbl = labelOf(nm);
         return { onClick: function () { var o = {}; Object.keys(S.drOff || {}).forEach(function (k) { o[k] = S.drOff[k]; }); o[lk] = !o[lk]; set({ drOff: o }, true); },
           bg: isOff ? 'transparent' : T.lift, bd: isOff ? T.e8 : T.e14, op: isOff ? 0.5 : 1, tip: (isOff ? 'Show ' : 'Hide ') + lbl + ' on the chart',
-          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : T.text,
+          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : selC,
           d: r.kind === 'drop' ? r.d.toFixed(1) + '%' : r.kind === 'flat' ? 'No move' : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) + '%' : '',
           dc: r.kind === 'drop' ? T.red : T.grey };
       }),
