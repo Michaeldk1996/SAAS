@@ -2,8 +2,145 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-09T17:29:29.426Z",
+ "updatedAt": "2026-12-09T20:41:03.466Z",
  "items": [
+  {
+   "id": "report-12185244",
+   "type": "report",
+   "playerId": "17463",
+   "opponentId": "38264",
+   "player": "Dar. Blanch",
+   "opponent": "F. Cina",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185244",
+   "timestamp": "2026-12-09T20:20:16.883Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T20:20:16.883Z"
+   },
+   "category": "Statistics",
+   "text": "Blanch beat Cina in their first meeting, 2-4, 4-2, 4-2, 4-3.\n\nBlanch: W: 34 / UE: 18 | DR: 1.24\n\nCina: W: 15 / UE: 21 | DR: 0.80",
+   "ms": {
+    "a": "Dar. Blanch",
+    "b": "F. Cina",
+    "sets": [
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.24,
+      0.8,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      65,
+      71,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      85,
+      67,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      44,
+      59,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.89,
+      0.71,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.23,
+      0.1,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.14,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Blanch beat Cina in their first meeting, 2-4, 4-2, 4-2, 4-3.",
+   "rating": [
+    "Blanch: W: 34 / UE: 18 | DR: 1.24",
+    "Cina: W: 15 / UE: 21 | DR: 0.80"
+   ],
+   "fields": {
+    "score": "2-4, 4-2, 4-2, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "winnersErrors",
+      "winners": 34,
+      "unforcedErrors": 18
+     }
+    ],
+    "winner": {
+     "aces": 13,
+     "winners": 34,
+     "unforcedErrors": 18,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 15,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 5,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185244.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "f34721c9044884a4",
+   "publishedAt": "2026-12-09T20:41:03.466Z"
+  },
   {
    "id": "report-12185243",
    "type": "report",
@@ -182,7 +319,7 @@
     "endedAt": "2026-12-09T15:26:29.066Z"
    },
    "category": "Statistics",
-   "text": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.\n\nKouame: W: 34 / UE: 36 | DR: 1.10\n\nBasile: W: 20 / UE: 27 | DR: 0.91",
+   "text": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.\n\nKouame: W: 34 / UE: 36 | DR: 1.10\n\nBasile: W: 20 / UE: 27 | DR: 0.91",
    "ms": {
     "a": "M. Kouame",
     "b": "P. Basile",
@@ -254,11 +391,31 @@
      ]
     ]
    },
-   "baseText": "Kouame beat Basile in their first meeting, 2-4, 2-4, 4-1, 4-3, 4-3.",
+   "baseText": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.",
    "rating": [
     "Kouame: W: 34 / UE: 36 | DR: 1.10",
     "Basile: W: 20 / UE: 27 | DR: 0.91"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-09T13:10:00.000Z",
+    "sheetHash": "9f5b1666d299db43",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37591,
+     "output": 4185,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-3\" is not on the sheet",
+     "\"never broken\" without the serving performance it belongs to"
+    ],
+    "body": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match."
+   },
    "fields": {
     "score": "2-4, 2-4, 4-1, 4-3, 4-3",
     "round": null,
@@ -308,10 +465,10 @@
    "sourceUrl": "pbp/12185242.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "36bd67305bd9faae",
+   "sourceHash": "26cc68772818c36e",
    "publishedAt": "2026-12-09T15:56:00.858Z",
-   "revisedAt": "2026-12-09T16:43:37.458Z",
-   "revision": 1
+   "revisedAt": "2026-12-09T20:41:03.466Z",
+   "revision": 2
   }
  ]
 }
