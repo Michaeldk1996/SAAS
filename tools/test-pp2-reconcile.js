@@ -143,6 +143,32 @@ console.log(`  ····  profile store: ${STORE_WORD.toUpperCase()}${BUILT ? ` (
   + `(committed copy: ${STORE.drift.committedFetchedAt}, ${STORE.drift.committedPlayers} players; `
   + `+${STORE.drift.onlyDeployed} live-only / −${STORE.drift.onlyCommitted} dropped).`);
 
+// The roster-wide checks (orientation count, careerHistory coverage) walk the WIDE roster: every player in
+// tournament-history-index.json, read from profiles/<key>.json when he is not in the eager file. The eager file is
+// today's board + opponents (all built profiles only off-season), so walking it alone made their floors track the
+// board: 7 Dec 2026 the season restarted with 172 eager players and both floors failed on unchanged data.
+// Fail-closed like the hydrate above: a player that will not load aborts, never a shorter walk.
+const WIDE = (() => {
+  const index = DEPLOYED.tournamentHistoryIndex() || {};
+  const extra = {}, bad = [];
+  const res = DEPLOYED.fetchShards('profiles', Object.keys(index).filter(k => !PLAYERS[k]));
+  bad.push(...res.failed);
+  for (const [k, t] of res.ok) {
+    let j = null; try { j = JSON.parse(t); } catch (e) { /* counted as bad */ }
+    if (j && j.profile && String(j.profile.key) === k) extra[k] = j.profile; else bad.push(k);
+  }
+  const th = Object.keys(extra).length ? DEPLOYED.hydrateTournamentHistory(extra) : { attached: 0, indexed: 0 };
+  if (bad.length || th.error || th.attached < th.indexed) {
+    console.error(`\n  ✗ WIDE ROSTER DID NOT LOAD FROM THE ${STORE_WORD.toUpperCase()} STORE — ABORTING.`);
+    console.error(`    profiles/ shards unreadable: ${bad.length} (${bad.slice(0, 12).join(', ')}); `
+      + `tournament-history ${th.error || `${th.attached}/${th.indexed} attached`}.\n`);
+    process.exit(1);
+  }
+  console.log(`  ····  wide roster: ${Object.keys(PLAYERS).length} eager + ${Object.keys(extra).length} from profiles/ shards `
+    + `(${Object.keys(index).length} in tournament-history-index.json).`);
+  return Object.assign({}, PLAYERS, extra);
+})();
+
 // career-splits/ feeds the Splits modal; the market-edge shards feed Market
 // edge. Both are loaded from the REAL committed artefacts — a fixture would let
 // the page and the pipeline drift apart, which is the bug class §4 exists for.
@@ -492,7 +518,7 @@ console.log('1 · Orientation (ruling 1: H = subject)');
 
 check('a W row always orients subject-high', () => {
   let n = 0;
-  for (const p of Object.values(PLAYERS)) {
+  for (const p of Object.values(WIDE)) {
     for (const th of p.tournamentHistory || []) {
       for (const ed of th.editions || []) {
         for (const m of ed.matches || []) {
@@ -505,10 +531,7 @@ check('a W row always orients subject-high', () => {
       }
     }
   }
-  // Per profiled player, not an absolute count: the eager roster is today's board. In the off-season (Next Gen Finals,
-  // 8 board players, 172 profiles) it read 30,239 and the old ">40k" froze every data publish from 7 Dec 2026.
-  const floorN = Math.min(40000, 100 * Object.keys(PLAYERS).length);   // the full store (745 profiles, 63,711 rows) keeps the old 40k
-  assert(floorN > 0 && n > floorN, 'expected >' + floorN + ' oriented rows (100 per profiled player, at most 40k), got ' + n);
+  assert(n > 40000, 'expected >40k oriented rows, got ' + n);   // WIDE roster (see WIDE above), so the floor no longer tracks the board
   console.log('        oriented rows: ' + n);
 });
 
@@ -3663,8 +3686,8 @@ const STORES = [
     // block from 2024, so most of a long career is legitimately absent.
     resolve: () => {
       let n = 0;
-      for (const k of Object.keys(PLAYERS)) {
-        for (const m of I.ledgerMatches(PLAYERS[k])) if (I.statsFor(m.eventKey)) { n++; }
+      for (const k of Object.keys(WIDE)) {
+        for (const m of I.ledgerMatches(WIDE[k])) if (I.statsFor(m.eventKey)) { n++; }
       }
       return n;
     },
@@ -3765,7 +3788,7 @@ const STORES = [
     resolve: () => {
       let n = 0;
       for (const k of Object.keys(CAREER_HIST)) {
-        const p = PLAYERS[k];
+        const p = WIDE[k];
         if (!p) continue;
         global.window.careerHistory = CAREER_HIST;
         global.window.marketEdge = MARKET;
@@ -3775,12 +3798,9 @@ const STORES = [
       }
       return n;
     },
-    // Profiled players only (the careerSplits / marketEdge precedent): career-history/ holds every indexed player,
-    // resolve() walks only today's eager roster. 7 Dec 2026 (off-season, 172 profiles of 745) 30,022 of 199,143 = 15%
-    // tripped the floor and froze every data publish although nothing was unwired.
     universe: () => {
       let n = 0;
-      for (const k of Object.keys(CAREER_HIST)) if (PLAYERS[k]) n += (CAREER_HIST[k] || []).length;
+      for (const k of Object.keys(CAREER_HIST)) n += (CAREER_HIST[k] || []).length;
       return n;
     },
     floor: 0.2,
@@ -7054,7 +7074,7 @@ check('Q1 · one baseline — box == column == every insight card, roster-wide',
 // over the population was flat or negative.
 check('Q1 · every "best split" is positive against the population win rate', () => {
   let picked = 0;
-  for (const p of Object.values(PLAYERS)) {
+  for (const p of Object.values(WIDE)) {
     const bs = I.bestSplit(p);
     if (!bs) continue;
     picked++;
