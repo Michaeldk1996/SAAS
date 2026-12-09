@@ -403,6 +403,20 @@ test('Live injury signs: the timeouts of the day read as the data run writes the
   assert.ok(day.calls > 1); assert.match(card(page({}, { ticker: [fewer], live: [day], cats: [] }).get('newsList'), 't' + day.id), new RegExp(day.text.split(';')[1].trim().slice(0, 8)));
 });
 
+test('Instagram: "<name> on Instagram", his words, a link to the post (only an instagram.com link), injury posts under Withdrawals & Injuries', () => {
+  const now = new Date(Date.now() - H).toISOString();
+  const T = [{ id: 'ig-1', type: 'instagram', category: 'Injuries', topic: 'injury', playerId: '100', player: 'Fucsovics', timestamp: now,
+      text: 'My season turned out shorter than I planned: I am working to come back.', sourceName: 'Instagram', sourceUrl: 'https://www.instagram.com/p/DgdSSJRCDux/' },
+    { id: 'ig-2', type: 'instagram', category: 'Tour News', topic: 'reaction', playerId: '101', player: 'Alcaraz', timestamp: now, text: 'This defeat hurts a lot.', sourceUrl: 'https://evil.example/x' }];
+  const html = page({}, { ticker: T, cats: [] }).get('newsList');
+  const c = card(html, 'tig-1');
+  assert.match(c, />Fucsovics on Instagram</);
+  assert.match(c, /My season turned out shorter/);
+  assert.match(c, /href="https:\/\/www\.instagram\.com\/p\/DgdSSJRCDux\/"[^>]*>View the post on Instagram</);
+  assert.match(c, /Withdrawals &amp; Injuries|Withdrawals & Injuries/);
+  assert.ok(!/evil\.example/.test(card(html, 'tig-2')), 'mutation: a link that is not instagram.com');
+});
+
 test('Week items: a Conditions item shows without a player (event as its head); a fact shows its player; both Tour News', () => {
   const now = new Date(Date.now() - H).toISOString();
   const T = [{ id: 'conditions-1681-2026-11-12', type: 'conditions', category: 'Conditions', tournament: 'Stockholm', timestamp: now,

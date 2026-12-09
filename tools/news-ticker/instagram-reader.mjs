@@ -7,13 +7,32 @@
 // be read by the API: it is marked and asked again after a week. Posts kept POST_KEEP_DAYS. Writes news-quotes/instagram.json.
 // Rules: .claude/rules/news-ticker.md "Instagram".
 import fs from 'node:fs';
+import { wordFilter, classifyPost } from './instagram-items.mjs';
 
-export const PER_RUN = 60, MEDIA_PER_ACCOUNT = 8, POST_KEEP_DAYS = 30, NOT_READABLE_RETRY_DAYS = 7, GRAPH = 'https://graph.facebook.com/v21.0';
+export const MODEL_PER_RUN = 40, PER_RUN = 60, MEDIA_PER_ACCOUNT = 8, POST_KEEP_DAYS = 30, NOT_READABLE_RETRY_DAYS = 7, GRAPH = 'https://graph.facebook.com/v21.0';
 // which handles to read now: never read, then read longest ago; a not-readable one only after its retry delay
 export function dueHandles(players, state, nowMs, n = PER_RUN) {
   return Object.values(players || {}).filter((p) => { const s = (state || {})[p.handle]; return !(s && s.notReadable && nowMs - Date.parse(s.at) < NOT_READABLE_RETRY_DAYS * 864e5); })
     .sort((a, b) => String(((state || {})[a.handle] || {}).at || '').localeCompare(String(((state || {})[b.handle] || {}).at || '')) || a.handle.localeCompare(b.handle)).slice(0, n);
 }
+// sort every post that has no verdict yet (instagram-items.mjs): the word filter, then at most MODEL_PER_RUN model calls a
+// run; a failed call leaves the post unsorted, so the next run asks again. Returns counts.
+export async function sortPosts(posts, classify = classifyPost, max = MODEL_PER_RUN) {
+  const c = { filtered: 0, asked: 0, kept: 0, failed: 0 };
+  for (const p of Object.values(posts || {}).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))) {
+    if (p.verdict) continue;
+    const w = wordFilter(p.caption);
+    if (w.drop) { p.verdict = { keep: false, reason: w.drop }; c.filtered++; continue; }
+    if (c.asked >= max) continue;
+    c.asked++;
+    const v = await classify(p.caption);
+    if (v.error) { c.failed++; continue; }
+    p.verdict = { keep: v.keep, topic: v.topic, english: v.keep ? v.english : '', model: v.model };
+    if (v.keep) c.kept++;
+  }
+  return c;
+}
+
 // one Graph answer -> { posts, notReadable, error }
 export function postsFromAnswer(player, body, status) {
   const err = body && body.error;
@@ -52,6 +71,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (got.error) { got.notReadable ? notReadable++ : failed++; } else { read++; fresh.push(...got.posts); }
   }
   const posts = mergePosts(old.posts, fresh, now), tmp = file + '.tmp';
+  const sorted = await sortPosts(posts);
   fs.writeFileSync(tmp, JSON.stringify({ updatedAt: new Date(now).toISOString(), posts, state }, null, 1)); fs.renameSync(tmp, file);
-  console.log(`instagram: ${read} accounts read, ${notReadable} not readable by the API, ${failed} failed${limited ? ', rate limited' : ''}; ${Object.keys(posts).length} posts held`);
+  console.log(`instagram: ${read} accounts read, ${notReadable} not readable by the API, ${failed} failed${limited ? ', rate limited' : ''}; ${Object.keys(posts).length} posts held; sorted: ${sorted.filtered} by the word filter, ${sorted.asked} by the model (${sorted.kept} for News, ${sorted.failed} failed, asked again next run)`);
 }

@@ -316,8 +316,18 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   `IG_ACCESS_TOKEN`, `IG_USER_ID`). No scraping, no other route. Without the secrets the reader says SKIP and writes
   nothing. At most 60 accounts a run (Meta: ~200 calls an hour), longest-unread first; a personal account the API cannot
   read is asked again after a week; an expired token fails the step with "renew IG_ACCESS_TOKEN". Posts (caption,
-  time, permalink) kept 30 days in `news-quotes/instagram.json`. Not on the News page yet: the display is decided once
-  real posts are in. **Test:** `tools/test-news-instagram.mjs`.
+  time, permalink) kept 30 days in `news-quotes/instagram.json`. Measured 9 Dec: 58 of 60 accounts read, 104 posts in
+  25 days, about 1 in 6 about his tennis.
+- **What goes on News** (founder 2026-12-09, `tools/news-ticker/instagram-items.mjs`): only a post where he says something
+  about his tennis — an injury or his health, his schedule, a comeback or a break, a coach / team / racquet change, a real
+  reaction to a result or his season, a ranking milestone. Never: holidays, travel, food, family, fashion, sponsor posts,
+  exhibitions (World Team Tennis …), no words, a bare result ("We did it! 🏆"). A paid tag (#ad, #reklám …) does NOT
+  block a post that states an injury or a schedule (Fucsovics, 2 Dec). A word filter drops the obvious no's; one model
+  call per remaining new post (at most 40 a run, a failed call asked again) decides and gives the English; unclear = off;
+  a rendering with a number the caption lacks, or out of proportion, is not shown. On News: "<name> on Instagram", his
+  words, "View the post on Instagram" (an instagram.com link only; never the photo or video); an injury post is under
+  Withdrawals & Injuries and is a sign in his injury watch ("wrote on Instagram: …"), the rest Tour News.
+  **Test:** `tools/test-news-instagram.mjs`, `test-ten409-news.mjs` "Instagram".
 
 ## Facts from articles (founder 2026-12-09: "a surgery, a coach change, a schedule change, written as one checked line")
 - The article readers that already find withdrawal reasons (`outlet-reader.mjs`: the allowed outlets and atptour.com) also

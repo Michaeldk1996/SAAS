@@ -28,6 +28,7 @@ import { mergeItems, buildIndex, fileOf, observedTimes, tourKeep } from './ticke
 import { withdrawalItems } from './withdrawals.mjs';
 import { mtoDayItems, surname } from './mto-day.mjs';
 import { articleFactItems, FACTS_FILE } from './article-facts.mjs';
+import { instagramItems } from './instagram-items.mjs';
 import { conditionsItems, factItems } from './week-items.mjs';
 import { injurySigns, injuryItems } from './injury-tracker.mjs';
 import { returningItems } from './returning.mjs';
@@ -360,6 +361,19 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     if (merged.added || merged.revised || dropped || !existing) { writeAtomic(file, { tournament: 'ATP Tour', tournamentKey: 'tour', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
   }
 
+  // players' own Instagram posts (founder 2026-12-09): the ones sorted for News -> news-ticker/instagram-<season>.json
+  { const posts = ((readJson('news-quotes/instagram.json') || {}).posts) || {};
+    const nameOf = (k) => { const p = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return p ? surname(p.name) : null; };
+    const all = instagramItems({ posts, nameOf });
+    for (const season of new Set(all.map((x) => String(x.timestamp).slice(0, 4)))) {
+      const file = fileOf('instagram', season), existing = readJson(file);
+      const fresh = all.filter((x) => String(x.timestamp).startsWith(season) && !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.instagram = (summary.instagram || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'instagram', season, name: 'Instagram', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Instagram', tournamentKey: 'instagram', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
   // facts from articles (founder 2026-12-09): a surgery, a coach change, a schedule change -> news-ticker/article-facts-<season>.json
   { const rows = ((readJson(FACTS_FILE) || {}).rows) || [];
     const nameOf = (k) => { const p = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return p ? surname(p.name) : null; };

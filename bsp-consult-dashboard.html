@@ -6254,6 +6254,13 @@ function newsTickerItems(){
       return Object.assign(base, { players: both, title: both.length === 2 ? `${both[0].name} beat ${both[1].name}${sc ? ', ' + sc : ''}` : paras[0] || '',
         bodyParas: paras, score: sc.replace(/,\s*/g, ' '), ms, cat: 'Match Reports', source: 'Stennisfy' });
     }
+    // his own Instagram post (founder 2026-12-09): his words (in English), titled "<name> on Instagram", with the link to the post
+    if (x.type === 'instagram'){
+      const p = P(x.playerId, x.player);
+      return Object.assign(base, { players: p ? [p] : [], title: (p ? p.name : String(x.player)) + ' on Instagram', bodyParas: newsSplitParas(newsDecode(x.text)),
+        postUrl: /^https:\/\/www\.instagram\.com\//.test(String(x.sourceUrl || '')) ? String(x.sourceUrl) : '', source: 'Instagram',
+        cat: /injur/i.test(String(x.category)) ? 'Withdrawals & Injuries' : 'Tour News' });
+    }
     if (x.type === 'quote' || x.type === 'digest') return null;   // quotes are grouped below: one card per player per match
     // an item with a head and lines (the injury tracker, founder 2026-12-09) reads as a headline over one line per sign
     const lines = Array.isArray(x.lines) && x.head ? x.lines.map(String) : null;
@@ -6639,12 +6646,14 @@ function newsReadingCard(it, admin){
       + `<div class="nx-qs">${newsQuotesHtml(s.quotes)}${s.has ? newsMoreBtn(it, s.more) : ''}${edActs}</div></article>`;
   }
   const s = newsParasShown(it), sub = [newsTimeOf(it), it.cat, it.score, it.tour].filter(Boolean).join(' · ');
-  const links = (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : '') + (it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : '');
+  const links = (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : '') + newsPostLink(it) + (it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : '');
   return `<article class="nx-card nx-art" data-id="${idA}"><div class="nx-ahead">${newsAvsHtml(hp)}<div class="nx-names"><span class="nx-nl">${names}</span><span class="nx-sl">${newsEscape(sub)}</span></div></div>`
     + `<div class="nx-body"><div class="nx-col${it.ms ? ' ms' : ''}"><div class="nx-title"${newsTipAttr(it)}>${newsEscape(it.title)}</div>`
     + s.paras.map(p => `<div class="nx-p">${newsEscape(p)}</div>`).join('')
     + `<div class="nx-links">${links}</div></div>${it.ms ? newsMsBoxHtml(it, false) : ''}</div></article>`;   // the links line is always there, empty or not (the reference: one more 12px gap under the text)
 }
+// the link to a player's Instagram post (never the photo or video itself)
+function newsPostLink(it){ return it && it.postUrl ? `<a class="nx-link" href="${newsAttr(it.postUrl)}" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()">View the post on Instagram</a>` : ''; }
 function newsToggleMore(id){ _newsMore[id] = !_newsMore[id]; renderNews(); }
 
 // Compact: one card per day, one row per article; a click opens it in place (one open at a time) and closes it again.
@@ -6661,7 +6670,7 @@ function newsCompactRow(it, admin){
   let inner = '';
   if (it.quotes){ const s = newsQuotesShown(it); inner = `<div class="nx-qs">${newsQuotesHtml(s.quotes)}</div>` + (s.has ? newsMoreBtn(it, s.more) : ''); }
   else { const s = newsParasShown(it); inner = s.paras.map(x => `<div class="nx-p">${newsEscape(x)}</div>`).join('') + (s.has ? newsMoreBtn(it, s.open ? 'Show less' : 'Read more') : ''); }
-  const foot = `<div class="nx-wfoot">${it.cat ? `<span class="nx-pill">${newsEscape(it.cat)}</span>` : ''}<span class="nx-wsub">${newsEscape(it.tour || '')}</span>${it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : ''}</div>`;
+  const foot = `<div class="nx-wfoot">${it.cat ? `<span class="nx-pill">${newsEscape(it.cat)}</span>` : ''}<span class="nx-wsub">${newsEscape(it.tour || '')}</span>${newsPostLink(it)}${it.kind === 'intel' && admin ? newsIntelActsHtml(it) : admin ? newsEditActsHtml(it) : ''}</div>`;
   if (admin && it.kind !== 'intel' && _newsEditId === it.id) inner = newsEditorHtml(it);
   return `<div class="nx-wr open" role="button" tabindex="0" aria-expanded="true" ${attrs} onkeydown="if(event.key==='Enter'&&event.target===this)newsToggleRow(this.dataset.id)">`
     + `<div class="nx-wo">${who}<span class="nx-wh">${newsEscape(head)}</span><span class="nx-car" aria-hidden="true">›</span></div>`

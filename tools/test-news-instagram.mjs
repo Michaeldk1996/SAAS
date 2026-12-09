@@ -30,3 +30,42 @@ test('reader: posts from the answer; a personal account or another account is no
   const m = mergePosts({ old: { id: 'old', timestamp: '2026-10-01T00:00:00Z' } }, ok.posts, now);
   assert.deepEqual(Object.keys(m), ['9']);
 });
+
+// founder 2026-12-09 ("Perfect! Build it!"): what goes on News — checks on real captions of the 9 Dec test read
+import { wordFilter, shown, instagramItems, TOPICS } from './news-ticker/instagram-items.mjs';
+import { sortPosts } from './news-ticker/instagram-reader.mjs';
+test('word filter: the obvious no\'s; a paid tag never blocks an injury or schedule post', () => {
+  assert.deepEqual(wordFilter('🔇'), { drop: 'no words' });
+  assert.deepEqual(wordFilter('1+1=4'), { drop: 'no words' });
+  assert.deepEqual(wordFilter('Vacation mode: 🔛 🐬🏝️☀️ conrad_maldives'), { drop: 'holiday' });
+  assert.deepEqual(wordFilter('#AD Every breath counts👃 Optimizing my breathing and increasing nasal airflow with my_alary as I prepare'), { drop: 'paid post' });
+  assert.deepEqual(wordFilter('Excited to be joining the Florida Flamingos this December! Grab your tickets at wtt.com/tickets'), { drop: 'exhibition' });
+  // Fucsovics, 2 Dec: tagged #reklám but about his injury -> the model decides (mutation: a paid tag drops it)
+  assert.deepEqual(wordFilter('#reklám | Az idei szezonom rövidebbre sikeredett: azon dolgozom, hogy visszatérjek, és magam mögött hagyjam a sérülésemet.'), { ask: true });
+  assert.deepEqual(wordFilter('Pre-season in Mallorca 🇪🇸 Great to be back! rafanadalacademy'), { ask: true });
+});
+test('sorting: the filter first, the model for the rest, at most N calls a run, a failed call asked again', async () => {
+  const posts = { a: { id: 'a', timestamp: '2026-12-08', caption: '🔇' }, b: { id: 'b', timestamp: '2026-12-07', caption: 'Back on tour really soon, can not wait' },
+    c: { id: 'c', timestamp: '2026-12-06', caption: 'This defeat hurts a lot, but we will come back stronger' }, d: { id: 'd', timestamp: '2026-12-05', caption: 'Thanks to everyone for the support this week' } };
+  let calls = 0;
+  const fake = async (cap) => { calls++; if (/support/.test(cap)) return { error: 'HTTP 529' }; return { keep: true, topic: /tour/.test(cap) ? 'comeback' : 'reaction', english: cap, model: 'm' }; };
+  const c = await sortPosts(posts, fake, 2);
+  assert.equal(calls, 2, 'mutation: more model calls than the cap');
+  assert.equal(posts.a.verdict.reason, 'no words');
+  assert.equal(posts.b.verdict.topic, 'comeback'); assert.equal(posts.d.verdict, undefined, 'mutation: a failed call stored as a verdict');
+  assert.deepEqual(c, { filtered: 1, asked: 2, kept: 2, failed: 0 });
+  await sortPosts(posts, fake, 5); assert.equal(posts.d.verdict, undefined); assert.equal(posts.b.verdict.topic, 'comeback', 'a sorted post is never asked again');
+});
+test('items: a kept post on News in his words, translated; a number not in the caption or a wild length is never shown', () => {
+  const alcaraz = { id: '1', key: '2382', timestamp: '2026-11-30T19:11:00+0000', permalink: 'https://www.instagram.com/p/DgYICDBiAUR/', caption: 'Esta derrota duele mucho, pero volveremos con más fuerza a representar los colores y la bandera de España! 🇪🇸  📸 Getty',
+    verdict: { keep: true, topic: 'reaction', english: 'This defeat hurts a lot, but we will come back stronger to represent the colours and the flag of Spain!' } };
+  const fucs = { id: '2', key: '1', timestamp: '2026-12-02T19:17:00+0000', permalink: 'https://www.instagram.com/p/DgdSSJRCDux/', caption: '#reklám | Az idei szezonom rövidebbre sikeredett, mint ahogyan azt terveztem: azon dolgozom, hogy visszatérjek.',
+    verdict: { keep: true, topic: 'injury', english: 'My season turned out shorter than I planned: I am working to come back.' } };
+  const it = instagramItems({ posts: { 1: alcaraz, 2: fucs }, nameOf: (k) => ({ 2382: 'Alcaraz', 1: 'Fucsovics' })[k] });
+  assert.deepEqual(it.map((x) => [x.id, x.category, x.translated, x.sourceName]), [['ig-2', 'Injuries', true, 'Instagram'], ['ig-1', 'Tour News', true, 'Instagram']]);
+  assert.equal(it[1].text, alcaraz.verdict.english); assert.equal(it[1].sourceUrl, alcaraz.permalink);
+  assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, english: 'This defeat at 2026 hurts.' } }), 'mutation: a number the caption never had');
+  assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, keep: false } }));
+  assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, topic: 'holiday' } }));
+  assert.ok(TOPICS.every((t) => !/holiday|sponsor|exhibition/.test(t)));
+});

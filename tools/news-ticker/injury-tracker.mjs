@@ -44,6 +44,10 @@ export function injurySigns({ items = [], mto = null, cardOf = () => null, playe
     } else if (x.type === 'status' && /^status-ret-/.test(String(x.id))) {
       const sc = /\bat ([0-9–\- ,()]+?)\s+in the/.exec(String(x.text));
       out.push({ key, name, at: x.timestamp, kind: 'retirement', event: cleanEvent(x.tournament), text: `retired against ${x.opponent ? String(x.opponent).split(' ').pop() : 'his opponent'}${sc ? ' at ' + sc[1].trim() : ''}`, ref: x.id });
+    } else if (x.type === 'instagram' && x.topic === 'injury') {
+      // his own Instagram post about an injury (founder 2026-12-09): the first sentence of it, in English
+      const first = String(x.text || '').split(/(?<=[.!?])\s/)[0].slice(0, 140).replace(/[.!?]+$/, '');
+      out.push({ key, name, at: x.timestamp, kind: 'instagram', event: null, text: `wrote on Instagram: "${first}"`, ref: x.id });
     } else if (x.type === 'quote' && /injur/i.test(String(x.category)) && x.topic && BODY.test(x.topic) && !OTHER.test(x.topic)) {
       out.push({ key, name, at: x.timestamp, kind: 'quote', event: cleanEvent(x.tournament), topic: String(x.topic).replace(/^On /, 'on '), ref: x.id });
     }

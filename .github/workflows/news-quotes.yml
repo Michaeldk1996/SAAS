@@ -78,6 +78,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           # a checkout resets file times: the age is the file's own builtAt
           if node -e "const f=require('fs');try{const b=JSON.parse(f.readFileSync('news-quotes/instagram-handles.json','utf8')).builtAt;process.exit(Date.now()-Date.parse(b)>7*864e5?0:1)}catch(e){process.exit(0)}"; then node tools/news-ticker/instagram-handles.mjs || echo "::warning::instagram handles not rebuilt"; fi
