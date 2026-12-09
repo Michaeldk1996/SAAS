@@ -68,6 +68,8 @@ begin
     if exists (select 1 from vault.decrypted_secrets where name = 'pipeline_telegram_chat_id' and length(trim(decrypted_secret)) > 0) then
       select trim(decrypted_secret) into chat from vault.decrypted_secrets where name = 'pipeline_telegram_chat_id' limit 1;
       ch := 'pipeline-chat';
+      -- Pipeline bot (owner 2026-12-09): its own key when stored, else the drop-bot key above.
+      tok := coalesce((select nullif(trim(decrypted_secret), '') from vault.decrypted_secrets where name = 'pipeline_telegram_bot_token' limit 1), tok);
     end if;
     if coalesce(length(trim(tok)), 0) = 0 or coalesce(length(trim(chat)), 0) = 0 then
       insert into public.ten216_watch_log (condition, kind, channel, message, delivered)
