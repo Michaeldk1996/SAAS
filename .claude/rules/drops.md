@@ -194,7 +194,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   line's `other`. Match meta (tier, start, status) = the match's newest alert row. **Test:** one card per selection; both
   sides of a match; nothing at or after the live start; upcoming only (the r2 rule above).
 - **The roster = books the page has a source for**: Sharp Pinnacle (Oddspapi `pinnacle+30`, from a board-matched card's
-  TEN-295 chart shard — ATP only; never spliced) and Bet105 (Kibl); Soft Superbet and Napoleon Sports BE (odds-api.io);
+  TEN-295 chart shard — ATP only; never spliced) and Bet105 (Kibl); Soft Superbet and bet365 (odds-api.io; owner 2026-12-09:
+  bet365 took Napoleon Sports BE's slot, the feed's "Bet365" reads as bet365);
   Prediction markets Polymarket and Kalshi (founder 2026-11-28: "link it" — our own recorders; a market the endpoint does
   not carry for a selection reads "No line"). More books join as sources arrive (founder 2026-11-28). A book not seen for
   24 h is not quoting. **Test:** the roster is exactly those six; the design's other books never ship.
@@ -251,8 +252,18 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   (first recorded — only when inside the window — and now); legend pills hide / show a line without rescaling; the hover
   readout (desktop) flips left past 60%; the axis never under 1.00. Escape closes an open menu first, then the box;
   "Match analysis" opens the board card's Match analysis and is absent without one (and on the phone).
+  **Owner 2026-12-09:** the compared line defaults to **bet365** whenever it quotes (it follows the sharp money most;
+  Superbet stays pickable); every line starts with an **opening box** ("Opening <first recorded price> · <day time>",
+  at the line's first dot, or at the left edge for a line carried in from before the window; boxes step apart). A
+  **prediction market's line is drawn through a 5-minute time-weighted median** centred on each reading (its price is
+  1 / best ask every 15 s, which flickers in thin markets); its opening box reads the smoothed first price; the legend,
+  tables and recorder keep every real price. **Test:** `test-drops-v2.mjs` "box", "prediction market line".
 - **Colour:** the file's colours through tokens; red only on drop figures, the meter and the struck first price; blue
-  only on the sharp line and links; amber only on the prediction market line.
+  only on links and a sharp line without a brand; amber only on a prediction market line without a brand. **Brand
+  colours (owner 2026-12-09):** a book with a logo on file draws its line, end dot, legend dot, table dot and opening box
+  (logo + border + price) in its own brand tokens: Pinnacle `--do2-brand-pin` (orange), bet365 `--do2-brand-b365` green
+  with `--do2-brand-b365-ink` yellow price, Polymarket `--do2-brand-poly` blue with `--do2-brand-poly-ink`; logos in
+  `assets/books/`. Other books keep the defaults (white compared line, amber prediction market).
 - **Feed disconnected** (> 5 min since `generatedAt`, or unreachable): the file's banner — red dot, "Feed disconnected",
   "Showing prices as of HH:MM. New moves appear once the feed reconnects.", Reconnect (the CLAUDE.md exception).
 - **Retired:** the Drops / Arbitrage view (founder 2026-11-23).
