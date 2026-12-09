@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-09T21:49:59.270Z",
+ "generatedAt": "2026-12-09T22:11:07.418Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 3,
+   "items": 4,
    "byType": {
-    "report": 3
+    "report": 4
    },
-   "latestTimestamp": "2026-12-09T20:20:16.883Z",
-   "updatedAt": "2026-12-09T21:49:59.270Z"
+   "latestTimestamp": "2026-12-09T21:48:47.315Z",
+   "updatedAt": "2026-12-09T22:11:07.418Z"
   },
   {
    "key": "tour",
@@ -192,6 +192,172 @@
   }
  ],
  "latest": [
+  {
+   "id": "report-12185245",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "32558",
+   "player": "M. Landaluce",
+   "opponent": "J. J. Schwaerzler",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185245",
+   "timestamp": "2026-12-09T21:48:47.315Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T21:48:47.315Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.\n\nLandaluce: W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: W: 7 / UE: 19 | DR: 0.65",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "J. J. Schwaerzler",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.54,
+      0.65,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      79,
+      45,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      65,
+      68,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      80,
+      37,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.67,
+      0.37,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.13,
+      0.07,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.19,
+      0.2,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.",
+   "rating": [
+    "Landaluce: W: 12 / UE: 18 | DR: 1.54",
+    "Schwaerzler: W: 7 / UE: 19 | DR: 0.65"
+   ],
+   "fields": {
+    "score": "4-1, 4-2, 4-2",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 79,
+      "baseline": 61,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 65,
+      "won": 24,
+      "total": 37
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 32,
+      "won": 7,
+      "total": 22,
+      "baseline": 24,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 63,
+      "won": 17,
+      "total": 27,
+      "baseline": 50,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     }
+    ],
+    "winner": {
+     "aces": 2,
+     "winners": 12,
+     "unforcedErrors": 18,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 7,
+     "unforcedErrors": 19,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 10,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185245.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "7e407e03776801d2",
+   "publishedAt": "2026-12-09T22:11:07.418Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "report-12185244",
    "type": "report",
@@ -1878,48 +2044,6 @@
    "sourceHash": "92605d0661e097f4",
    "publishedAt": "2026-12-06T07:56:22.334Z",
    "topic": "On nearly falling into depression and recovering",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-3b1446a2bbf6e7",
-   "type": "digest",
-   "version": 1,
-   "playerId": "40058",
-   "player": "J. Fonseca",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-05T14:31:12.000Z",
-   "members": [
-    "quote-92def0b5b9603c",
-    "quote-e9f8564d2bc9e6"
-   ],
-   "memberHash": "9124534dd2140084",
-   "digestedAt": "2026-12-05T15:28:49.353Z",
-   "blocks": [
-    {
-     "label": "on growing pressure after no longer being the underdog",
-     "text": "The pressure really kept growing this year. Before, I was just the underdog, I just played. This year I started thinking a bit more, which is normal, but it affected me somehow.",
-     "from": [
-      "quote-e9f8564d2bc9e6"
-     ]
-    },
-    {
-     "label": "on accepting weaknesses and taking time to think",
-     "text": "I think everyone has weaknesses. I needed time to think, and that was an important moment for me.",
-     "from": [
-      "quote-92def0b5b9603c"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "3859909f5f2d9c6c",
-   "publishedAt": "2026-12-05T15:55:24.290Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]

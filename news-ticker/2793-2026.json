@@ -2,8 +2,173 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-09T21:49:59.270Z",
+ "updatedAt": "2026-12-09T22:11:07.418Z",
  "items": [
+  {
+   "id": "report-12185245",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "32558",
+   "player": "M. Landaluce",
+   "opponent": "J. J. Schwaerzler",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185245",
+   "timestamp": "2026-12-09T21:48:47.315Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-09T21:48:47.315Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.\n\nLandaluce: W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: W: 7 / UE: 19 | DR: 0.65",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "J. J. Schwaerzler",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.54,
+      0.65,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      79,
+      45,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      65,
+      68,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      80,
+      37,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.67,
+      0.37,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.13,
+      0.07,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.19,
+      0.2,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.",
+   "rating": [
+    "Landaluce: W: 12 / UE: 18 | DR: 1.54",
+    "Schwaerzler: W: 7 / UE: 19 | DR: 0.65"
+   ],
+   "fields": {
+    "score": "4-1, 4-2, 4-2",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 79,
+      "baseline": 61,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 65,
+      "won": 24,
+      "total": 37
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 32,
+      "won": 7,
+      "total": 22,
+      "baseline": 24,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 63,
+      "won": 17,
+      "total": 27,
+      "baseline": 50,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 18
+     }
+    ],
+    "winner": {
+     "aces": 2,
+     "winners": 12,
+     "unforcedErrors": 18,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 7,
+     "unforcedErrors": 19,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 10,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185245.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "7e407e03776801d2",
+   "publishedAt": "2026-12-09T22:11:07.418Z"
+  },
   {
    "id": "report-12185244",
    "type": "report",
