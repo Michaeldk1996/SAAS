@@ -320,6 +320,8 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   keeps the record's birth date and nationality. Where the ATP lists no account, a Wikidata handle may stand
   (`source`). The two disagreed on 2 of 141 (Ymer, Svajda): the ATP's link is used. Measured 9 Dec: 209 players, 177 of
   the top 200, then 5 more the founder approved on proof (Samuel, Dietrich, Sakellaridis, Gentzsch, Brunold; source "founder-approved (proof: …)"): 182 of the top 200. Any other found later needs a proof and the founder's yes.
+  **Removed by the founder** (`removed` in the same file, never followed whatever source names them): Monfils, Bautista
+  Agut, Lestienne, Schwartzman, Kukushkin, Gombos, Goffin, Eubanks, Evans, Huesler — retired (2026-12-09). 204 followed.
   **Test:** `tools/test-news-instagram.mjs` "the ATP record wins".
 - **Reading = Meta's Instagram Graph API only** (Business Discovery through our own professional account; secrets
   `IG_ACCESS_TOKEN`, `IG_USER_ID`). No scraping, no other route. Without the secrets the reader says SKIP and writes

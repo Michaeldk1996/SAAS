@@ -31,6 +31,8 @@ export const ATP_FILE = 'news-quotes/instagram-atp.json';
 export function withAtp(wd, atp) {
   const players = { ...((wd && wd.players) || {}) };
   for (const [k, r] of Object.entries((atp && atp.players) || {})) if (r && /^[a-z0-9._]{1,30}$/.test(r.handle)) players[k] = { key: k, atp: r.atp, handle: r.handle, source: r.source };
+  // the founder's removals (retired players and the like): never followed, whatever source names them
+  for (const k of Object.keys((atp && atp.removed) || {})) delete players[k];
   // one handle, one player, after the merge too
   const n = new Map(); Object.values(players).forEach((r) => n.set(r.handle, (n.get(r.handle) || 0) + 1));
   const dropped = [...((wd && wd.dropped) || [])];

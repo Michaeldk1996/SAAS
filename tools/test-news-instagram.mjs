@@ -91,9 +91,14 @@ test('handles: the ATP record wins over Wikidata; one handle is never two player
   const o = withAtp(wd, { players: { 1: { atp: 'Y268', handle: 'ymerjr', source: 'atptour.com player record' }, 3: { atp: 'Z1', handle: 'onlywiki', source: 'atptour.com player record' } } });
   assert.equal(o.players[1].handle, 'ymerjr', 'mutation: Wikidata over the ATP record');
   assert.ok(!o.players[2] && !o.players[3], 'mutation: a handle kept on two players');
+  assert.ok(!withAtp(wd, { players: {}, removed: { 1: { reason: 'retired' } } }).players[1], 'mutation: a removed player still followed');
   const t = JSON.parse(rf(new URL('../news-quotes/instagram-atp.json', import.meta.url), 'utf8'));
   const rows = Object.values(t.players);
   assert.ok(rows.length >= 200, 'the table holds the checked players');
+  // founder 2026-12-09: ten retired players removed (Monfils, Bautista Agut, Lestienne, Schwartzman, Kukushkin, Gombos, Goffin, Eubanks, Evans, Huesler)
+  assert.equal(Object.keys(t.removed || {}).length, 10);
+  const built = JSON.parse(rf(new URL('../news-quotes/instagram-handles.json', import.meta.url), 'utf8')).players;
+  assert.ok(Object.keys(t.removed).every((k) => !built[k]), 'mutation: a removed player in the built handle list');
   assert.ok(rows.every((r) => /^[a-z0-9._]{1,30}$/.test(r.handle) && /^\d{4}-\d{2}-\d{2}$/.test(r.birth) && /^[A-Z]{3}$/.test(r.nat)), 'every row: a handle, a birth date and a nationality');
   assert.equal(new Set(rows.map((r) => r.handle)).size, rows.length, 'no handle on two players');
   assert.ok(rows.every((r) => ['atptour.com player record', 'Wikidata P2003'].includes(r.source) || /^founder-approved \(proof: .+\)$/.test(r.source)), 'every handle names its source (a founder-approved one its proof)');
