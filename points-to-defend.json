@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-08T05:47:16.227Z",
- "asOf": "2026-12-08",
+ "generatedAt": "2026-12-09T02:53:13.382Z",
+ "asOf": "2026-12-09",
  "sources": {
   "fixtures": "api-tennis get_fixtures (event_type_key 265), per prior edition",
   "playerIndex": {
@@ -9,7 +9,7 @@
    "source": "api-tennis get_standings (ATP)"
   },
   "draws": {
-   "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying)"
+   "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying, mdd = doubles notes)"
   },
   "entryLists": {
    "snapshots": 1,
