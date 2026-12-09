@@ -897,7 +897,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var st = dropSet(), c = dropCode();
     if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
     var tg = dropTg || {};
-    var state = tg.linked ? (tg.paused ? 'Paused: send /start to the bot to resume.' : 'Linked. Send /stop to the bot to pause.')
+    var state = tg.linked ? (tg.paused ? 'Paused: send /start to @'+ALERTS_BOT+' to resume.' : 'Linked to @'+ALERTS_BOT+'. Send /stop to the bot to pause.')
                           : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes about a minute.';
     $('dropBody').innerHTML =
         dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
@@ -948,15 +948,18 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       return;
     }
     if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
-    var st = mtoSet(), tg = mtoTg || {};
+    var st = mtoSet(), tg = mtoTg || {}, c = dropCode();
+    // the same layout as the Dropping odds card (owner: uniform cards), its own bot
     $('mtoBody').innerHTML =
         dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to @'+MTO_BOT+' to resume.' : 'Linked to @'+MTO_BOT+'. Send /stop to the bot to pause.')
-                                      : 'Tap Open in Telegram, then Start. MTO alerts come from their own bot, @'+MTO_BOT+'; linking takes about a minute.',
-                tg.linked ? '' : tgOpen(dropCode(), MTO_BOT))
+                                      : 'Tap Open in Telegram, then Start. Or send this message to @'+MTO_BOT+'. Linking takes about a minute.',
+                tg.linked ? '' : '<code class="drop-code">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+                                 + (c ? '<button type="button" class="btn" id="mtoCopy">Copy</button>' : '') + tgOpen(c, MTO_BOT))
       + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');
     $('mtoTog').onclick = function(){ var n = mtoSet(); n.enabled = !n.enabled; mtoSave(n); };
+    if($('mtoCopy')) $('mtoCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('mtoMsg','Copied.',true); }); };
     $('mtoBody').querySelector('[data-drop-open]').onclick = function(e){ e.stopPropagation(); $('mtoTours').classList.toggle('open'); };
     $('mtoTours').querySelectorAll('.dd-opt').forEach(function(o){
       o.onclick = function(e){ e.stopPropagation();
