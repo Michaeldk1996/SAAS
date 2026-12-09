@@ -84,6 +84,16 @@ test('soft reading: the average of soft books with two prices, "n of m soft book
   assert.equal(JSON.stringify(M.PRED_BOOKS.map((b) => b[0])), '["Polymarket","Kalshi"]');
 });
 
+test('prediction market line: a 5-minute time-weighted median drops best-ask flicker and a stray first offer', () => {
+  const S = (pts) => pts.map(([t, v]) => ({ t: t * 1000, v }));
+  const open = M.smoothMed(S([[0, 1.042], [15, 2.564], [735, 2.041], [1500, 2.04]]), 1800000);
+  assert.equal(open[0].v, 2.564, 'a stray first offer held 15 s is not the opening');
+  const flick = []; for (let i = 0; i < 40; i++) flick.push([i * 15, i % 4 === 3 ? 2.632 : 2.439]);
+  assert.equal(M.smoothMed(S(flick), 600000).length, 1, 'a price that flickers back every minute draws as one level');
+  const move = M.smoothMed(S([[0, 2.5], [600, 2.0]]), 1200000);
+  assert.equal(JSON.stringify(move.map((p) => p.v)), '[2.5,2]', 'a real move held for minutes still shows');
+});
+
 test('feed names: the endpoint\'s Bet365 is read as bet365', () => {
   const sel = M.buildSelections([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: ATP_LINE.books.Bet105 } }], [ATP_ROW], NOW);
   assert.ok(sel.some((x) => x.bk.bet365), 'the feed\'s Bet365 is read as bet365');

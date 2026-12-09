@@ -1170,6 +1170,26 @@
     return { pts: pts.map(function (p) { return { fr: Math.max(0, Math.min(1, (p.t - t0) / CHART_MS)), v: p.v }; }), carried: carried };
   }
 
+  // owner 2026-12-09: a prediction market's line is drawn through a 5-minute median, time-weighted and centred on each
+  // reading: its recorded price is 1 / best ask every 15 s, which in a thin market flickers a few cents as small orders
+  // come and go. The chart only; the legend, the tables and the recorder keep every real price.
+  var SMOOTH_MS = 5 * 60 * 1000;
+  function smoothMed(series, end) {
+    var n = series.length, out = [];
+    series.forEach(function (p) {
+      var a = p.t - SMOOTH_MS / 2, b = p.t + SMOOTH_MS / 2, w = [], tot = 0;
+      for (var j = 0; j < n; j++) {
+        var s0 = Math.max(series[j].t, a), s1 = Math.min(j + 1 < n ? series[j + 1].t : Math.max(end, series[j].t + 1), b);
+        if (s1 > s0) { w.push([series[j].v, s1 - s0]); tot += s1 - s0; }
+      }
+      w.sort(function (x, y) { return x[0] - y[0]; });
+      var acc = 0, v = p.v;
+      for (var k = 0; k < w.length; k++) { acc += w[k][1]; if (acc >= tot / 2) { v = w[k][0]; break; } }
+      if (!out.length || out[out.length - 1].v !== v) out.push({ t: p.t, v: v });
+    });
+    return out;
+  }
+
   function drawerVals(s, S, now, set, mobile) {
     var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk || null;
     var sharpName = sk || 'Pinnacle';
@@ -1182,7 +1202,8 @@
     var predNames = quotedN.filter(function (b) { return CLS3[b] === 'pred'; });
     var prName = S.drPred === 'off' ? null : (S.drPred && predNames.indexOf(S.drPred) >= 0 ? S.drPred : predNames[0]) || null;
     var sh = function (name) { return name ? shapeSeries(bk[name].series, t0, now) : { pts: [], carried: false }; };
-    var pS = sh(selName), pP = pinOn ? shapeSeries(bk[sk].series, t0, now) : { pts: [], carried: false }, pR = sh(prName);
+    var prSer = prName ? smoothMed(bk[prName].series, now) : null;
+    var pS = sh(selName), pP = pinOn ? shapeSeries(bk[sk].series, t0, now) : { pts: [], carried: false }, pR = prSer ? shapeSeries(prSer, t0, now) : sh(null);
     var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box and its line; other books keep the default colours
       Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
       bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
@@ -1209,13 +1230,13 @@
     };
     // owner 2026-12-09: a small opening box at the start of each line: the book's first recorded price and when. A line
     // carried in from before the 24 h window gets it at the left edge; boxes that would sit on top of each other step apart.
-    var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName]]
+    var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName, prSer]]
       .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
       .map(function (x) {
-        var a = x[0], b = bk[x[3]], fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
+        var a = x[0], b = bk[x[3]], o0 = (x[4] || b.series)[0].v, fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
         var br = BRAND[x[3]] || { logo: '', lw: '0', edge: 'var(--do2-edge-14)', ink: x[2] };
         return { fr: fr, top: pY(a[0].v) * 100, c: x[2], logo: br.logo, lw: br.lw, edge: br.edge, ink: br.ink,
-          px: f2(b.series[0].v), when: '· ' + stamp(b.firstT, now), label: 'Opening ' + f2(b.series[0].v) + ' · ' + stamp(b.firstT, now),
+          px: f2(o0), when: '· ' + stamp(b.firstT, now), label: 'Opening ' + f2(o0) + ' · ' + stamp(b.firstT, now),
           tf: edge ? 'translate(8px, calc(-100% - 6px))' : 'translate(calc(-100% - 10px), -50%)' };
       })
       .sort(function (x, y) { return x.top - y.top; });
@@ -1604,7 +1625,7 @@
     render();
   }
 
-  var PURE = { BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
+  var PURE = { smoothMed: smoothMed, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
     movedAtOf: movedAtOf, isUpcoming: isUpcoming, defaults: defaults, passes: passes, view: view, rankOf: rankOf,
     cell: cell, sharpCell: sharpCell, softCell: softCell, softCount: softCount, meterH: meterH,
     isMean: isMean, bigStep: bigStep, shapeSeries: shapeSeries, rowVals3: rowVals3, drawerVals: drawerVals, pageVals: pageVals,
