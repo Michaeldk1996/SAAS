@@ -186,7 +186,10 @@ export function factItems({ key, season, name, matches }) {
     text, basis: 'our box scores this week, compared with the field', sourceName: 'Stennisfy', language: 'en', translated: false });
   const out = [], fieldHold = pct(t.held, t.games);
   // 1. not yet broken
-  const unbroken = pl.filter((p) => p.sg >= FACT_MIN_SERVICE_GAMES && p.held === p.sg);
+  // only a player still in the draw: one who lost without being broken is no longer "not yet broken" (replay 9 Dec: Paul,
+  // out in Brisbane, read "one of four players not yet broken" for three more days)
+  const out0 = new Set((matches || []).filter((m) => m && m.finalScore && m.finalScore.winner && !m.walkover).map((m) => String(m[(m.finalScore.winner === 'p1' ? 'p2' : 'p1') + 'Key'])));
+  const unbroken = pl.filter((p) => p.sg >= FACT_MIN_SERVICE_GAMES && p.held === p.sg && !out0.has(p.key));
   for (const p of unbroken) {
     const others = unbroken.length - 1;
     const who = others === 0 ? "the only player in the field not yet broken" : `one of ${NUM[unbroken.length] || unbroken.length} players not yet broken`;

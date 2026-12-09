@@ -10,6 +10,7 @@
 import { mtoCalls, surname } from './mto-day.mjs';
 import { resolveName } from './withdrawals.mjs';
 
+export const QUOTE_WEEK_DAYS = 7;
 export const INJURY_GAP_DAYS = 45;    // two signs further apart than this are two stories
 export const INJURY_MIN_SIGNS = 2;    // one sign is already its own News item
 
@@ -52,16 +53,30 @@ export function injurySigns({ items = [], mto = null, cardOf = () => null, playe
       out.push({ key, name, at: x.timestamp, kind: 'quote', event: cleanEvent(x.tournament), topic: String(x.topic).replace(/^On /, 'on '), ref: x.id });
     }
   }
+  // his timeouts in ONE match are one sign (review 9 Dec: Ruud's two against Shevchenko read as two signs)
+  const byMatch = new Map();
   for (const c of mtoCalls({ mto, cardOf })) {
     const key = c.key || (resolveName(c.full, players) || {}).key; if (!key) continue;
-    out.push({ key: String(key), name: c.player, at: c.at, kind: 'mto', event: c.event, text: `medical timeout${c.score ? ' at ' + c.score : ''}${c.opp ? ' against ' + c.opp : ''}`, ref: `mto-${c.ek}-${c.at}` });
+    const k = String(key) + '|' + c.ek; if (!byMatch.has(k)) byMatch.set(k, { key: String(key), c, calls: [] }); byMatch.get(k).calls.push(c);
+  }
+  for (const { key, c, calls } of byMatch.values()) {
+    calls.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    const at = calls.map((x) => x.score).filter(Boolean);
+    out.push({ key, name: c.player, at: calls[0].at, kind: 'mto', event: c.event,
+      text: calls.length === 1 ? `medical timeout${c.score ? ' at ' + c.score : ''}${c.opp ? ' against ' + c.opp : ''}`
+        : `${calls.length === 2 ? 'two' : calls.length} medical timeouts${c.opp ? ' against ' + c.opp : ''}${at.length ? ' (' + at.join(', ') + ')' : ''}`, ref: calls.map((x) => `mto-${x.ek}-${x.at}`).join('+') });
   }
   // several injury quotes of one player on one day are one sign ("spoke about it in 3 quotes, first on …")
-  const q = new Map();
+  // …and so are his injury quotes of the next QUOTE_WEEK_DAYS days (review 9 Dec: Shapovalov's one Davis Cup withdrawal,
+  // talked about on 12, 13 and 17 Nov, read as three signs): "spoke about it on 3 days (12–17 Nov), first about …"
+  const q = [];
   for (const s of out.filter((x) => x.kind === 'quote').sort((a, b) => String(a.at).localeCompare(String(b.at)))) {
-    const k = s.key + '|' + day(s.at); if (!q.has(k)) q.set(k, []); q.get(k).push(s);
+    const g = q.find((l) => l[0].key === s.key && Date.parse(s.at) - Date.parse(l[0].at) <= QUOTE_WEEK_DAYS * 864e5);
+    if (g) g.push(s); else q.push([s]);
   }
-  const quoteSigns = [...q.values()].map((l) => ({ ...l[0], text: l.length === 1 ? `spoke ${l[0].topic.replace(/^on /, 'about ')}` : `${l.length} quotes, first ${l[0].topic.replace(/^on /, 'about ')}`, ref: l.map((x) => x.ref).join('+') }));
+  const span = (l) => { const a = dmy(l[0].at), b = dmy(l[l.length - 1].at); return a === b ? a : a.split(' ')[1] === b.split(' ')[1] ? `${a.split(' ')[0]}–${b}` : `${a} – ${b}`; };
+  const quoteSigns = q.map((l) => { const days = new Set(l.map((x) => day(x.at))).size, first = l[0].topic.replace(/^on /, 'about ');
+    return { ...l[0], text: l.length === 1 ? `spoke ${first}` : days === 1 ? `${l.length} quotes, first ${first}` : `spoke about it on ${days} days (${span(l)}), first ${first}`, ref: l.map((x) => x.ref).join('+') }; });
   const rest = out.filter((x) => x.kind !== 'quote').concat(quoteSigns);
   // a walkover the draw sheet also lists as a withdrawal is one sign: the withdrawal (it carries the reason)
   return rest.filter((s) => !(s.kind === 'walkover' && rest.some((w) => w.kind === 'withdrawal' && w.key === s.key && daysBetween(w.at, s.at) <= 2)))

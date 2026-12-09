@@ -428,6 +428,15 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   outdoors (`venue.indoor`, else `weather-index.json`) and the court-conditions altitude (`courtSpeed.altitude`) — and,
   outdoors, that day's high and strongest wind from our own Open-Meteo files (`weather/<venue>.json`, else its archive),
   marked "(forecast)". Unknown = left out, never filled. Ball brand and court supplier: not built (no sourced table yet).
+- **Review of 9 Dec (local replay of Stockholm, the ATP Finals, Brisbane and the real injury watch):** "not yet broken"
+  is told only of a player still in the draw (one who lost unbroken is out); an injury watch counts his injury quotes of
+  one week (`QUOTE_WEEK_DAYS` 7) as one sign ("spoke about it on 3 days (12–17 Nov), first about …") and his timeouts in
+  one match as one sign ("two medical timeouts against Shevchenko (5–6 in set 1, 0–0 in set 2)"); talk alone within a
+  week never makes an injury watch. Brisbane and Adelaide courts are confirmed GreenSet for 2026 (Tennis Australia orders
+  of play). **Test:** `tools/test-news-week.mjs`.
+- **Instagram token reminder:** each reader run checks the token (`debug_token`); from 14 days before its end, or when it
+  is invalid, one Telegram a day to the pipeline chat ("expires on … renew IG_ACCESS_TOKEN"), also a `::warning::`.
+  **Test:** `tools/test-news-instagram.mjs` "token reminder".
 - **Ball and court on Conditions** (founder 2026-12-09): `tools/news-ticker/event-equipment.json`, one row per event with
   the match ball and the court brand, each with its source URL and the edition year an official source confirms (the
   tournament, Tennis Australia, the ATP / WTA notes or the maker). Printed after the place line only for that year (" Dunlop

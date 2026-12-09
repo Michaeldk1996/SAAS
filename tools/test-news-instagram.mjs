@@ -72,3 +72,14 @@ test('items: a kept post on News in his words, translated; a number not in the c
   assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, topic: 'holiday' } }));
   assert.ok(TOPICS.every((t) => !/holiday|sponsor|exhibition/.test(t)));
 });
+
+import { tokenWarning, TOKEN_WARN_DAYS } from './news-ticker/instagram-reader.mjs';
+test('token reminder: on Telegram from 14 days before the end, once a day; an invalid token at once', () => {
+  const now = Date.parse('2027-01-20T08:00:00Z');
+  assert.equal(TOKEN_WARN_DAYS, 14);
+  assert.equal(tokenWarning({ valid: true, expiresAt: '2027-02-07T10:00:00.000Z' }, Date.parse('2027-01-20T08:00:00Z'), null), null, '18 days ahead: quiet');
+  assert.match(tokenWarning({ valid: true, expiresAt: '2027-02-07T10:00:00.000Z' }, Date.parse('2027-01-25T08:00:00Z'), null), /expires on 2027-02-07 \(in 13 days\)/);
+  assert.equal(tokenWarning({ valid: true, expiresAt: '2027-02-07T10:00:00.000Z' }, Date.parse('2027-01-25T20:00:00Z'), '2027-01-25'), null, 'mutation: warned twice a day');
+  assert.match(tokenWarning({ valid: false }, now, null), /invalid or expired/);
+  assert.equal(tokenWarning({ valid: true, expiresAt: null }, now, null), null, 'a token that never expires');
+});

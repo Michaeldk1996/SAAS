@@ -75,6 +75,11 @@ test('Facts: not yet broken, the aces leader — each against THIS field, never 
   // two players not broken: "one of two"
   ms.push(M({ p1: 'C. Alcaraz', k1: 2382, a: { sg: [16, 16] } }), M({ p1: 'C. Alcaraz', k1: 2382, a: { sg: [16, 16] } }));
   assert.match(factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: ms }).find((x) => x.id.includes('unbroken-2382')).text, /one of two players not yet broken/);
+  // he then loses without being broken: out of the draw, no longer "not yet broken" (mutation: an eliminated player kept)
+  ms.push(M({ p2: 'C. Alcaraz', k2: 2382, a: { sg: [10, 10] }, b: { sg: [16, 16] } }));
+  const g = factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: ms });
+  assert.ok(!g.some((x) => x.id.includes('unbroken-2382')));
+  assert.match(g.find((x) => x.id.includes('unbroken-1980')).text, /the only player in the field not yet broken/);
 });
 
 test('Facts: a close race is no fact (the leader must stand out)', () => {
@@ -114,15 +119,18 @@ test('injury tracker: one sign is no story; signs far apart are two stories; no 
   assert.match(far[0].text, /withdrew \(no reason given\)/);
 });
 
-test('injury tracker: an injury quote about someone else is no sign; quotes of one day are one sign; a walkover the sheet lists is the withdrawal', () => {
+test('injury tracker: an injury quote about someone else is no sign; quotes of one week are one sign; a walkover the sheet lists is the withdrawal', () => {
   const items = [Q('5', 'C. Alcaraz', '2026-11-18T10:00:00Z', 'On the taping on his right knee', 'q1'), Q('5', 'C. Alcaraz', '2026-11-18T12:00:00Z', 'On his hamstring problem', 'q2'),
     Q('5', 'C. Alcaraz', '2026-11-19T12:00:00Z', "On Sinner's decision to have knee surgery", 'q3'), Q('5', 'C. Alcaraz', '2026-11-20T12:00:00Z', 'On a rival\'s injury', 'q4'),
     Q('5', 'C. Alcaraz', '2026-11-21T12:00:00Z', 'On ending the season as world No. 1', 'q5'), Q('5', 'C. Alcaraz', '2026-11-22T12:00:00Z', 'On his recovery from the hamstring problem', 'q6'),
     WD('7', 'Rune', '2026-11-12T08:00:00Z', 'hamstring', 'Stockholm'), { id: 'status-wo-3', type: 'status', category: 'Withdrawals', playerId: '7', player: 'H. Rune', tournament: 'Stockholm', timestamp: '2026-11-12T10:00:00Z', text: 'x' },
     WD('7', 'Rune', '2026-11-20T08:00:00Z', null, 'Turin')];
   const out = injuryItems(injurySigns({ items }));
-  const a = out.find((x) => x.playerId === '5').text, r = out.find((x) => x.playerId === '7').text;
-  assert.equal(a, 'Injury watch, Alcaraz: 2 signs in a week. 18 Nov, Turin: 2 quotes, first about the taping on his right knee. 22 Nov, Turin: spoke about his recovery from the hamstring problem.');
+  // a week of injury quotes is ONE sign (review 9 Dec): talk alone in one week never makes an injury watch
+  assert.ok(!out.some((x) => x.playerId === '5'), 'mutation: quotes of one week counted as several signs');
+  const r = out.find((x) => x.playerId === '7').text;
+  const a = injuryItems(injurySigns({ items: [...items, Q('5', 'C. Alcaraz', '2026-12-05T12:00:00Z', 'On his knee', 'q7')] })).find((x) => x.playerId === '5').text;
+  assert.equal(a, 'Injury watch, Alcaraz: 2 signs in 2 weeks. 18 Nov, Turin: spoke about it on 2 days (18–22 Nov), first about the taping on his right knee. 5 Dec, Turin: spoke about his knee.');
   assert.ok(!/Sinner|rival|No\. 1/.test(a), 'mutation: a quote about another player, or with no body word, kept');
   assert.ok(!/walkover/.test(r) && /withdrew \(hamstring\)/.test(r), 'mutation: the walkover told beside the withdrawal');
 });
@@ -225,9 +233,18 @@ import { equipmentText } from './news-ticker/week-items.mjs';
 test('Conditions: ball and court only for the edition year an official source confirms', () => {
   const T = JSON.parse(readFileSync(new URL('./news-ticker/event-equipment.json', import.meta.url), 'utf8'));
   assert.equal(equipmentText('Auckland', '2026', T), ' Dunlop Australian Open balls, GreenSet courts.');
-  assert.equal(equipmentText('Brisbane', '2026', T), ' Dunlop Australian Open balls.', 'mutation: the 2020 court supplier told for 2026');
+  assert.equal(equipmentText('Brisbane', '2026', T), ' Dunlop Australian Open balls, GreenSet courts.');
+  assert.equal(equipmentText('Brisbane', '2025', T), '', 'mutation: a 2026 fact told for 2025');
   assert.equal(equipmentText('Australian Open', '2026', T), ' Dunlop balls, GreenSet courts.');
   assert.equal(equipmentText('Hong Kong', '2026', T), '');
   assert.equal(equipmentText('Auckland', '2027', T), '', 'mutation: a 2026 fact carried to 2027');
   for (const r of Object.values(T.events)) for (const x of [r.ball, r.court].filter(Boolean)) assert.match(x.url, /^https:\/\//, 'every fact names its source');
+});
+
+test('injury tracker: two timeouts in one match are one sign', () => {
+  const mto = { matches: { 77: [{ calledAt: '2026-11-11T10:00:00Z', player: 'Casper Ruud', p1: 'Casper Ruud', p2: 'Alexander Shevchenko', games: [[5], [6]] },
+    { calledAt: '2026-11-11T10:40:00Z', player: 'Casper Ruud', p1: 'Casper Ruud', p2: 'Alexander Shevchenko', games: [[7, 0], [6, 0]] }] } };
+  const s = injurySigns({ items: [], mto, players: [{ key: '9', name: 'Casper Ruud' }] });
+  assert.equal(s.length, 1, 'mutation: one sign per timeout');
+  assert.equal(s[0].text, 'two medical timeouts against Shevchenko (5–6 in set 1, 0–0 in set 2)');
 });

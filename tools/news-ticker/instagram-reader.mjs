@@ -33,6 +33,18 @@ export async function sortPosts(posts, classify = classifyPost, max = MODEL_PER_
   return c;
 }
 
+// the token's end (founder 2026-12-09: "a check that warns on Telegram 14 days before"): -> the message to send, or null.
+// Once a day at most (`warnedDay`); an expired or invalid token is told the same way.
+export const TOKEN_WARN_DAYS = 14;
+export function tokenWarning(info, nowMs, warnedDay) {
+  const today = new Date(nowMs).toISOString().slice(0, 10);
+  if (warnedDay === today) return null;
+  if (!info || info.valid === false) return 'Stennisfy Instagram reader: the Meta access token is invalid or expired. No player posts are read until IG_ACCESS_TOKEN is renewed (Graph API Explorer, then Extend Access Token).';
+  if (!info.expiresAt) return null;                               // a token that never expires
+  const days = Math.floor((Date.parse(info.expiresAt) - nowMs) / 864e5);
+  return days <= TOKEN_WARN_DAYS ? `Stennisfy Instagram reader: the Meta access token expires on ${info.expiresAt.slice(0, 10)} (in ${Math.max(0, days)} days). Renew IG_ACCESS_TOKEN before then (Graph API Explorer, then Extend Access Token).` : null;
+}
+
 // one Graph answer -> { posts, notReadable, error }
 export function postsFromAnswer(player, body, status) {
   const err = body && body.error;
@@ -53,11 +65,24 @@ export function mergePosts(prev, fresh, nowMs) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const token = process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID;
+  const token_ = process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, token = token_;
   if (!token || !me) { console.log('instagram: SKIP — IG_ACCESS_TOKEN / IG_USER_ID not set (the founder\'s Meta app is not connected yet). Nothing read, NOT a pass.'); process.exit(0); }
   const players = (JSON.parse(fs.readFileSync('news-quotes/instagram-handles.json', 'utf8')).players) || {};
   const file = 'news-quotes/instagram.json', old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { posts: {}, state: {} };
   const now = Date.now(), state = { ...(old.state || {}) }, fresh = [];
+  // the token check first: it warns 14 days ahead even on a day the reads all work
+  let tk = old.token || {};
+  try {
+    const d = await (await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token_)}&access_token=${encodeURIComponent(token_)}`)).json();
+    if (d && d.data) tk = { ...tk, valid: d.data.is_valid === true, expiresAt: d.data.expires_at ? new Date(d.data.expires_at * 1000).toISOString() : null, checkedAt: new Date(now).toISOString() };
+  } catch (e) { /* unreadable: no claim either way */ }
+  const warn = tokenWarning(tk, now, tk.warnedDay);
+  if (warn) {
+    console.log('::warning::' + warn);
+    const bot = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+    if (bot && chat) { const r = await fetch(`https://api.telegram.org/bot${bot}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: warn }) }).catch(() => null);
+      if (r && r.ok) tk.warnedDay = new Date(now).toISOString().slice(0, 10); else console.log('::error::instagram: the token warning was not delivered to Telegram'); }
+  }
   let read = 0, failed = 0, notReadable = 0, limited = false;
   for (const p of dueHandles(players, state, now)) {
     const url = `${GRAPH}/${me}?fields=${encodeURIComponent(`business_discovery.username(${p.handle}){username,media.limit(${MEDIA_PER_ACCOUNT}){id,caption,timestamp,permalink,media_type}}`)}&access_token=${encodeURIComponent(token)}`;
@@ -72,6 +97,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const posts = mergePosts(old.posts, fresh, now), tmp = file + '.tmp';
   const sorted = await sortPosts(posts);
-  fs.writeFileSync(tmp, JSON.stringify({ updatedAt: new Date(now).toISOString(), posts, state }, null, 1)); fs.renameSync(tmp, file);
+  fs.writeFileSync(tmp, JSON.stringify({ updatedAt: new Date(now).toISOString(), token: { valid: tk.valid, expiresAt: tk.expiresAt, checkedAt: tk.checkedAt, warnedDay: tk.warnedDay }, posts, state }, null, 1)); fs.renameSync(tmp, file);
   console.log(`instagram: ${read} accounts read, ${notReadable} not readable by the API, ${failed} failed${limited ? ', rate limited' : ''}; ${Object.keys(posts).length} posts held; sorted: ${sorted.filtered} by the word filter, ${sorted.asked} by the model (${sorted.kept} for News, ${sorted.failed} failed, asked again next run)`);
 }
