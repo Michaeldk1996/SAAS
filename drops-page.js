@@ -7,7 +7,7 @@
  * Today's Matches card, Pinnacle from that card's TEN-295 chart shard. Rules: .claude/rules/drops.md.
  *
  * One row per SELECTION (a player to win a match). Its books come from the endpoint's `lines` (one per match side, each
- * book's change-only series for that side and the opponent) — Bet105 (Kibl), Superbet and Napoleon Sports BE
+ * book's change-only series for that side and the opponent) — Bet105 (Kibl), Superbet and bet365
  * (odds-api.io) — plus Pinnacle (Oddspapi) from the board shard. A book's first price is the first one Stennisfy
  * recorded; its price now is the last one. Every %, implied and pts figure is computed at render from the two prices
  * printed beside it (README `rd` / `calc`), never stored.
@@ -26,9 +26,11 @@
   var H = 3600e3;
 
   // The roster: only books this page has a source for (README books are placeholders). Sharp = Pinnacle, Bet105
-  // (Betfair has no source since 8 Nov); Soft = Superbet, Napoleon Sports BE. Prediction markets: none in the feed, so
+  // (Betfair has no source since 8 Nov); Soft = Superbet, bet365 (owner 2026-12-09: bet365 took Napoleon Sports BE's
+  // odds-api.io slot; Napoleon moved with Superbet to the second). Prediction markets: none in the feed, so
   // every prediction-market element stays hidden (no group, no menu, no amber line, no count).
-  var BOOKS = [['Pinnacle', 'sharp'], ['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];
+  var BOOKS = [['Pinnacle', 'sharp'], ['Superbet', 'soft'], ['bet365', 'soft']];
+  var FEED_NAME = { Bet105: 'Pinnacle', Bet365: 'bet365' };   // the endpoint's book name -> the name members read
   // Prediction markets (founder 2026-11-28: "link it"): Polymarket and Kalshi, from our own recorders through the
   // endpoint's lines when it carries them; never a sharp or soft reading, only their own line, row and the best price.
   var PRED_BOOKS = [['Polymarket', 'pred'], ['Kalshi', 'pred']];
@@ -333,7 +335,7 @@
         if (out[key] && w[0] === 'other') return;           // the side's own line wins
         var bk = {};
         Object.keys(l.books || {}).forEach(function (feedName) {
-          var name = feedName === PIN_LIVE_FEED ? 'Pinnacle' : feedName;
+          var name = FEED_NAME[feedName] || feedName;
           if (!BOOK_CLS[name]) return;
           var B = l.books[feedName] || {};
           if (feedName === PIN_LIVE_FEED) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
@@ -1155,6 +1157,27 @@
   // runs on flat from the last recorded price to now. A price recorded before the window enters at the left edge at the
   // value the straight line between it and the next recorded price has there. Two dots per line: the first recorded
   // price (when it is inside the window) and now.
+  // owner 2026-12-09: one soft-average line on the drawer chart. At every recorded change of any soft book, the mean of
+  // each book's price then (the table's soft reading: calc's mean of 2 dp prices), from the moment every book has one;
+  // change-only, so it steps like the book lines. Fewer than two soft books quoting: no average line.
+  var SOFT_AVG = 'Soft average';
+  function softAvgOf(list) {
+    if (list.length < 2) return null;
+    var ts = [];
+    list.forEach(function (o) { o.series.forEach(function (p) { ts.push(p.t); }); });
+    ts.sort(function (a, b) { return a - b; });
+    var out = [];
+    ts.forEach(function (t, i) {
+      if (i && t === ts[i - 1]) return;
+      var vs = list.map(function (o) { var v = null; o.series.forEach(function (p) { if (p.t <= t) v = p.v; }); return v; });
+      if (vs.some(function (v) { return v == null; })) return;
+      var a = r2(vs.reduce(function (x, v) { return x + r2(v); }, 0) / vs.length);
+      if (!out.length || out[out.length - 1].v !== a) out.push({ t: t, v: a });
+    });
+    var o = bookOf(out);
+    if (o) o.books = list.length;
+    return o;
+  }
   function shapeSeries(series, t0, now) {
     var pts = [], before = null;
     (series || []).forEach(function (p) { if (p.t < t0) before = p; else if (p.t <= now) pts.push({ t: p.t, v: r2(p.v) }); });
@@ -1168,11 +1191,14 @@
   }
 
   function drawerVals(s, S, now, set, mobile) {
-    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk || null;
+    var v = rowVals3(s, now, set), bk0 = s.bk, c = calc(bk0), sk = sharpKey(bk0), sharpBook = sk || null;
+    var sAvg = softAvgOf(SOFT_NAMES.filter(function (b) { return bk0[b]; }).map(function (b) { return bk0[b]; })), bk = bk0;
+    if (sAvg) { bk = {}; Object.keys(bk0).forEach(function (k) { bk[k] = bk0[k]; }); bk[SOFT_AVG] = sAvg; }
     var sharpName = sk || 'Pinnacle';
     var quotedN = ALL3.filter(function (b) { return bk[b]; });
     var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLS3[b] !== 'pred'; });
     var defBook = nonPin[0]; nonPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
+    if (sAvg) defBook = SOFT_AVG;   // the soft average is the default comparison line
     var selName = S.drBook && bk[S.drBook] && CLS3[S.drBook] !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
     var pinOn = !!sk, t0 = now - CHART_MS;
     var predNames = quotedN.filter(function (b) { return CLS3[b] === 'pred'; });
@@ -1267,7 +1293,7 @@
     var card = s.card && s.card.id != null ? s.card : null;
     var dr = v;
     var extra = {
-      ch: ch, shLbl: v.shLbl.replace('Sharp · ', 'Sharp · '),
+      ch: ch, shLbl: v.shLbl,   // a RAW label when the page has the Pinnacle logo (bookLogoHtml): never .replace on it
       chartNote: selSingle ? 'One price recorded at ' + selName + ' so far. Its line appears once a second snapshot arrives.' : '',
       pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.' : '',
       summary: cnt(function (b) { return b.r.kind !== 'one'; }) === 0 ? 'Quoted at ' + qd.length + ' of ' + ALL3.length + ' books and markets, with one recorded price so far, so no drop yet.'
@@ -1286,7 +1312,9 @@
         .map(function (o) { return { label: o.label, now: o.now, c: o.on ? T.text : T.text2, bg: o.on ? T.hover : 'transparent', onClick: function () { set({ drPred: o.v, drPredOpen: false }, true); } }; }),
       selName: selName || '—', pickOpen: !!S.drPick, pickToggle: function () { set({ drPick: !S.drPick, drPredOpen: false }, true); },
       pickGroups: [['Sharp books', 'sharp'], ['Soft books', 'soft']].map(function (g) {
-        return { head: g[0], opts: books.filter(function (b) { return b.cls === g[1] && b.quoted && b.book !== sharpBook; }).map(function (b) {
+        var opts = books.filter(function (b) { return b.cls === g[1] && b.quoted && b.book !== sharpBook; });
+        if (g[1] === 'soft' && sAvg) opts = [{ book: SOFT_AVG, now: f2(sAvg.now) }].concat(opts);
+        return { head: g[0], opts: opts.map(function (b) {
           var on = b.book === selName; return { label: b.book, now: b.now, c: on ? T.text : T.text2, bg: on ? T.hover : 'transparent', onClick: function () { set({ drBook: b.book, drPick: false }, true); } }; }) };
       }).filter(function (g) { return g.opts.length; }),
       quoting: quotedN.length + ' of ' + ALL3.length, lineLbl: nonPin.length < 2 ? '' : bk.Pinnacle ? 'Compare with Pinnacle' : 'Bookmaker', lineD: nonPin.length < 2 ? 'none' : 'flex',
@@ -1578,7 +1606,7 @@
     render();
   }
 
-  var PURE = { BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
+  var PURE = { softAvgOf: softAvgOf, SOFT_AVG: SOFT_AVG, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
     movedAtOf: movedAtOf, isUpcoming: isUpcoming, defaults: defaults, passes: passes, view: view, rankOf: rankOf,
     cell: cell, sharpCell: sharpCell, softCell: softCell, softCount: softCount, meterH: meterH,
     isMean: isMean, bigStep: bigStep, shapeSeries: shapeSeries, rowVals3: rowVals3, drawerVals: drawerVals, pageVals: pageVals,

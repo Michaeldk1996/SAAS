@@ -13,7 +13,8 @@ const MUTANTS = [
   ['js', 'prices after the live start kept', "      .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01 && !(cut != null && p.t >= cut); })", "      .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01; })"],
   ['js', 'started matches listed', "    if (s.liveAt || s.cutAt || s.status === 'in_play' || s.status === 'finished') return false;", ""],
   ['js', 'Bet105 shown at its own price, not / 0.9956', "  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';", "  var PIN_LIVE = 1, PIN_LIVE_FEED = 'Bet105';"],
-  ['js', 'the Bet105 feed not read as Pinnacle', "          var name = feedName === PIN_LIVE_FEED ? 'Pinnacle' : feedName;", "          var name = feedName;"],
+  ['js', 'the Bet105 feed not read as Pinnacle', "var FEED_NAME = { Bet105: 'Pinnacle', Bet365: 'bet365' };", "var FEED_NAME = { Bet365: 'bet365' };"],
+  ['js', 'the soft average started before every soft book quotes', "      if (vs.some(function (v) { return v == null; })) return;", "      vs = vs.filter(function (v) { return v != null; });"],
   // the soft sort (founder 2026-11-27) and its filter
   ['js', 'the pre-fix soft sort: no soft line ranks above a soft rise', "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity;", "var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -1;"],
   ['js', 'Biggest soft drop ranks the sharp reading', "if (btype === 'soft') return vOf(c.soft.r);", "if (btype === 'soft') return vOf(c.sharp);"],
@@ -41,7 +42,7 @@ const MUTANTS = [
   // runtime
   ['js', 'Escape closes the box with the menu open', "{ id: 'drops-box-menu', z: 77,", "{ id: 'drops-box-menu', z: 75,"],
   ['js', 'polling continues off the page', "    if (!st.active) return;\n    st.timer", "    st.timer"],
-  ['js', 'a placeholder book on the roster', "['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];", "['Superbet', 'soft'], ['Napoleon Sports BE', 'soft'], ['Unibet', 'soft']];"],
+  ['js', 'a placeholder book on the roster', "['Superbet', 'soft'], ['bet365', 'soft']];", "['Superbet', 'soft'], ['bet365', 'soft'], ['Unibet', 'soft']];"],
   ['js', 'no phone layout', "  function isMobile() { try { return window.innerWidth <= MOBILE_MAX; } catch (e) { return false; } }", "  function isMobile() { return false; }"],
   ['js', 'phone card claims "opened"', 'white-space:nowrap;">first recorded <span', 'white-space:nowrap;">opened <span'],
   ['js', 'phone sheet without prediction markets', "bookGroup('PREDICTION MARKETS', 'pred'), ", ''],

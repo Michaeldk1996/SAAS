@@ -77,11 +77,22 @@ test('readings: every %, implied and pts figure from the two prices shown (READM
 });
 
 test('soft reading: the average of soft books with two prices, "n of m soft books down"; prediction markets are never soft', () => {
-  const c = M.calc({ Superbet: { first: 4.05, now: 2.92 }, 'Napoleon Sports BE': { first: 4.10, now: 2.90 }, Bet105: { first: 4.0, now: 3.1 }, Polymarket: { first: 4.2, now: 3.3 } });
+  const c = M.calc({ Superbet: { first: 4.05, now: 2.92 }, bet365: { first: 4.10, now: 2.90 }, Bet105: { first: 4.0, now: 3.1 }, Polymarket: { first: 4.2, now: 3.3 } });
   assert.equal(c.soft.lead, 'avg'); assert.equal(c.soft.r.o, 4.08); assert.equal(c.soft.r.n, 2.91); assert.equal(c.soft.quotes, 2);
   assert.equal(M.softCount(c), '2 of 2 soft books down'); assert.equal(c.sharp.kind, 'none', 'never the soft figure in the sharp slot');
   assert.equal(c.best.book, 'Polymarket', 'best now across every quoting book and market (the file\'s allNames)');
   assert.equal(JSON.stringify(M.PRED_BOOKS.map((b) => b[0])), '["Polymarket","Kalshi"]');
+});
+
+test('soft average: the mean of every soft book from the moment all have a price, change-only; one soft book = no line', () => {
+  const S = (pts) => ({ series: pts.map(([t, v]) => ({ t, v })) });
+  const a = M.softAvgOf([S([[0, 2.0], [10, 1.9], [30, 1.8]]), S([[5, 2.1], [20, 2.1], [40, 1.9]])]);
+  assert.equal(JSON.stringify(a.series.map((p) => [p.t, p.v])), '[[5,2.05],[10,2],[30,1.95],[40,1.85]]', 'starts when both quote, steps at each change, skips a repeat');
+  assert.equal(a.first, 2.05); assert.equal(a.now, 1.85); assert.equal(a.books, 2);
+  assert.equal(M.softAvgOf([S([[0, 2.0]])]), null, 'one soft book: no average');
+  assert.equal(M.SOFT_AVG, 'Soft average');
+  const sel = M.buildSelections([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: ATP_LINE.books.Bet105 } }], [ATP_ROW], NOW);
+  assert.ok(sel.some((x) => x.bk.bet365), 'the feed\'s Bet365 is read as bet365');
 });
 
 test('selections: one per match side from the endpoint lines; the side\'s own line wins; roster books only; 24 h quoting; nothing at or after the cut', () => {
@@ -295,7 +306,7 @@ test('safety: feed strings escaped; polling stops when the page is left; no samp
   assert.ok(!h.includes('<img src=x'), 'raw markup reached the page'); assert.match(h, /&lt;img/);
   const p = boot(); p.D.setActive(true); const n = p.timers.length; p.D.setActive(false); await p.flush();
   assert.equal(p.timers.slice(n).filter((ms) => ms === 30000).length, 0);
-  for (const bad of ['Unibet', 'Betsson', 'bet365', 'randomuser', '09:19', 'Villanueva', 'Gorzny', 'ILLUSTRATIVE']) assert.ok(!SRC.includes(bad), bad);
+  for (const bad of ['Unibet', 'Betsson', 'randomuser', '09:19', 'Villanueva', 'Gorzny', 'ILLUSTRATIVE']) assert.ok(!SRC.includes(bad), bad);
 });
 
 test('colour: the design\'s colours read through tokens only; red only on drop figures', () => {
