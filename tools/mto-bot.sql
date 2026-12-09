@@ -449,7 +449,14 @@ end $$;
 create or replace function mto.send(p_text text, p_chat_secret text) returns bigint language plpgsql as $$
 declare tok text; chat text;
 begin
-  select decrypted_secret into tok  from vault.decrypted_secrets where name = 'ten287_telegram_bot_token' limit 1;
+  -- each chat has its own bot (owner 2026-12-09): MTO chat = @StennisfyMTOBot, pipeline chat = the Pipeline bot;
+  -- a bot key not stored yet = the old Dropping odds bot, so nothing is lost before the keys exist
+  select decrypted_secret into tok from vault.decrypted_secrets
+   where name = case p_chat_secret when 'mto_telegram_chat_id' then 'sharp_mto_bot_token'
+                                   when 'pipeline_telegram_chat_id' then 'pipeline_telegram_bot_token' end limit 1;
+  if tok is null or btrim(tok) = '' then
+    select decrypted_secret into tok from vault.decrypted_secrets where name = 'ten287_telegram_bot_token' limit 1;
+  end if;
   select decrypted_secret into chat from vault.decrypted_secrets where name = p_chat_secret limit 1;
   if tok is null or chat is null or btrim(chat) = '' then return null; end if;
   return net.http_post(

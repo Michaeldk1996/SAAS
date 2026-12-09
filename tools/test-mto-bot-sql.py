@@ -304,6 +304,14 @@ try:
     check('nothing is ever posted to the drops chat', one("select count(*) from net.calls where method = 'POST' and body->>'chat_id' = 'DROPSCHAT'") == '0')
     check('queued, with its delay', one("select delivery || '/' || (delay_s is not null) from mto.archive where source_event_id = 1759248") == 'queued/true')
     q(f"insert into net._http_response (id, status_code, content) values ({p['id']}, 200, '{{}}')"); tick()
+    # each chat its own bot (owner 2026-12-09): MTO bot key stored -> the MTO chat is sent by it; pipeline chat by the Pipeline bot
+    q("insert into vault.decrypted_secrets values ('sharp_mto_bot_token', 'MTOTOK'), ('pipeline_telegram_bot_token', 'PIPETOK'), ('pipeline_telegram_chat_id', 'PIPE')")
+    def sent_url(c): rid = one("select mto.send('x', '" + c + "')"); return one('select url from net.calls where id = ' + rid)
+    u = [sent_url(c) for c in ('mto_telegram_chat_id', 'pipeline_telegram_chat_id', 'ten287_telegram_chat_id')]
+    check('MTO chat -> MTO bot, pipeline chat -> Pipeline bot, any other chat -> the old bot',
+          [x.split('/bot')[1].split('/')[0] for x in u] == ['MTOTOK', 'PIPETOK', 'TOK'], u)
+    q("delete from vault.decrypted_secrets where name in ('sharp_mto_bot_token', 'pipeline_telegram_bot_token', 'pipeline_telegram_chat_id')")
+    q("delete from net.calls where body->>'text' = 'x'")   # the three probe sends above, so later counts stay exact
     check('Telegram said yes: sent', one("select delivery from mto.archive where source_event_id = 1759248") == 'sent')
 
     # a send Telegram never answered is tried again (11 Nov 2026: Ruud's 17:53Z MTO was archived and never posted)

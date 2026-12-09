@@ -30,6 +30,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      ARB_TELEGRAM_BOT_TOKEN: ${{ secrets.ARB_TELEGRAM_BOT_TOKEN }}
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
@@ -78,6 +79,18 @@ jobs:
               if st >= 400: print(r); sys.exit(1)
               st, r = sql(open('tools/arb-engine.sql').read()); print('apply HTTP', st)
               if st >= 400: print(r); sys.exit(1)
+              tok = (os.environ.get('ARB_TELEGRAM_BOT_TOKEN') or '').strip()   # the Arbitrage bot (owner 2026-12-09)
+              if tok:
+                  st, r = sql("delete from vault.secrets where name = 'arb_telegram_bot_token'; select vault.create_secret('"
+                              + tok.replace("'", "''") + "', 'arb_telegram_bot_token', 'Arbitrage alerts bot')")
+                  print('vault arb_telegram_bot_token store -> HTTP', st)
+                  if st >= 400: sys.exit(1)
+                  try:
+                      with urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/getMe', timeout=20) as g:
+                          print('arbitrage bot: @' + json.loads(g.read())['result']['username'])
+                  except Exception as e: print('::warning::arbitrage bot getMe failed:', type(e).__name__)
+              else:
+                  print('::warning::ARB_TELEGRAM_BOT_TOKEN is not set: arbitrage alerts stay on the Dropping odds bot')
               st, r = sql("select cron.schedule('arb-engine', '30 seconds', 'select arb.tick()') as jobid"); print('schedule HTTP', st, r)
               if st >= 400: sys.exit(1)
               time.sleep(70)
