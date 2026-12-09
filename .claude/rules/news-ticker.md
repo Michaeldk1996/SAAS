@@ -307,6 +307,18 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
 ## On the News page (founder 2026-11-12: "it needs to be there in news")
 - Every ticker item shows on the News page with the articles: rules in `news.md` "Ticker items".
 
+## Instagram (founder 2026-12-09: "Instagram only through Meta's official API")
+- **Handles by identity:** `news-quotes/instagram-handles.json` (`tools/news-ticker/instagram-handles.mjs`, weekly in
+  `news-quotes.yml`): Wikidata's Instagram username (P2003) on the item with the player's ATP id (P536), joined to our key
+  through `player-atp-aliases.json`, never by name. Two handles on one player, or one handle on two players → dropped.
+  Measured 9 Dec: 146 of 182 players with an ATP id.
+- **Reading = Meta's Instagram Graph API only** (Business Discovery through our own professional account; secrets
+  `IG_ACCESS_TOKEN`, `IG_USER_ID`). No scraping, no other route. Without the secrets the reader says SKIP and writes
+  nothing. At most 60 accounts a run (Meta: ~200 calls an hour), longest-unread first; a personal account the API cannot
+  read is asked again after a week; an expired token fails the step with "renew IG_ACCESS_TOKEN". Posts (caption,
+  time, permalink) kept 30 days in `news-quotes/instagram.json`. Not on the News page yet: the display is decided once
+  real posts are in. **Test:** `tools/test-news-instagram.mjs`.
+
 ## Facts from articles (founder 2026-12-09: "a surgery, a coach change, a schedule change, written as one checked line")
 - The article readers that already find withdrawal reasons (`outlet-reader.mjs`: the allowed outlets and atptour.com) also
   run `factsFromParagraphs` (`tools/news-ticker/article-facts.mjs`) → `news-quotes/article-facts.json` → items
