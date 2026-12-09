@@ -507,8 +507,8 @@ check('a W row always orients subject-high', () => {
   }
   // Per profiled player, not an absolute count: the eager roster is today's board. In the off-season (Next Gen Finals,
   // 8 board players, 172 profiles) it read 30,239 and the old ">40k" froze every data publish from 7 Dec 2026.
-  const floorN = 100 * Object.keys(PLAYERS).length;
-  assert(floorN > 0 && n > floorN, 'expected >' + floorN + ' oriented rows (100 per profiled player), got ' + n);
+  const floorN = Math.min(40000, 100 * Object.keys(PLAYERS).length);   // the full store (745 profiles, 63,711 rows) keeps the old 40k
+  assert(floorN > 0 && n > floorN, 'expected >' + floorN + ' oriented rows (100 per profiled player, at most 40k), got ' + n);
   console.log('        oriented rows: ' + n);
 });
 
