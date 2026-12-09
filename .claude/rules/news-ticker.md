@@ -308,6 +308,12 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
 - Every ticker item shows on the News page with the articles: rules in `news.md` "Ticker items".
 
 ## Withdrawals (founder 2026-12-07: "we need fast info about the withdrawals")
+- **@EntryLists is read every 15 minutes by the database scheduler** (founder 2026-12-09): GitHub's own schedule ran
+  `entrylists.yml` twice on 8 Dec, so a withdrawal reached News 6–11 h late. pg_cron job `news-entrylists`
+  (`3-59/15 * * * *`) calls `news_bot.dispatch_entrylists()` (`tools/news-entrylists-pinger.sql`, the Vault token
+  `gh_postmatch_dispatch_pat`), which dispatches the workflow; installed by `entrylists.yml` mode `install`, read back by
+  mode `report`, removed by `rollback`. The GitHub schedule stays as a fallback. **Test:**
+  `tools/test-news-entrylists-pinger-sql.py` (one POST per call, no token = nothing sent, the file schedules nothing).
 - **Dropping off an entry list is not a withdrawal** (founder 2026-12-07) and is never read as one.
 - **Two sources, one item per player per event** (`tools/news-ticker/withdrawals.mjs`, run in the ticker build →
   `news-ticker/withdrawals-<season>.json`, category Withdrawals → "Withdrawals & Injuries" on the News page):
