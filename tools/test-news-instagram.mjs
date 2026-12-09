@@ -66,6 +66,9 @@ test('items: a kept post on News in his words, translated; a number not in the c
   assert.equal(it[1].text, alcaraz.verdict.english); assert.equal(it[1].sourceUrl, alcaraz.permalink);
   assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, english: 'This defeat at 2026 hurts.' } }), 'mutation: a number the caption never had');
   assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, keep: false } }));
+  // Cazaux, 6 Dec: a short English under a caption full of sponsor names is shown (mutation: a minimum length)
+  assert.ok(shown({ caption: 'Back on tour really soon atptour ⏳⚒️ lacoste babolat extia_conseil supersparrow_official', verdict: { keep: true, topic: 'comeback', english: 'Back on tour really soon.' } }));
+  assert.ok(!shown({ caption: 'Back soon', verdict: { keep: true, topic: 'comeback', english: 'I will be back on tour at the Australian Open after my long knee rehabilitation, my coach said today.' } }), 'mutation: an English far longer than the caption');
   assert.ok(!shown({ ...alcaraz, verdict: { ...alcaraz.verdict, topic: 'holiday' } }));
   assert.ok(TOPICS.every((t) => !/holiday|sponsor|exhibition/.test(t)));
 });

@@ -31,7 +31,8 @@ const SYSTEM = `You sort a professional tennis player's Instagram caption for a 
 {"keep": true|false, "topic": "injury"|"schedule"|"comeback"|"team"|"reaction"|"season"|"ranking"|"none", "english": "..."}
 keep = true only when the caption itself says something about his tennis career that a tennis bettor or fan would want as news:
 - injury: an injury, illness, surgery, rehab, his fitness or a forced stop
-- schedule: where or when he plays or prepares next, an event he skips
+- schedule: a named event or place where he plays or prepares next, or an event he skips ("Pre-season in Mallorca",
+  "Brussels, Paris and Stockholm to finish the season"); NOT "see you Saturday" / "next match Thursday" during an event
 - comeback: returning to the tour or taking a break
 - team: a coach, team, racquet or equipment change
 - reaction: his real reaction to a result, with more than the result itself (how he feels, what went wrong, what next)
@@ -41,7 +42,7 @@ keep = false for: holidays, travel, food, family, friends, fashion, events, spon
 a bare result or celebration ("We did it!", "Match 1 ✔️", "Let's go!", "Vamos!"), a caption that only thanks people, motivational quotes,
 anything unclear. A paid or sponsor tag does not make it false when the caption also states an injury or his schedule; then judge the rest.
 english = the caption in English, translated sentence by sentence (the same caption when already English), with every name and number kept,
-hashtags, @handles and emojis removed; "" when keep is false.`;
+hashtags, @handles, sponsor or brand names, photo credits ("Photo: Getty", "📸 ATP") and emojis removed; "" when keep is false.`;
 
 const strip = (c) => String(c || '').replace(/[#@][\p{L}\p{N}_.]+/gu, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\s+/g, ' ').trim();
 
@@ -66,8 +67,8 @@ export function shown(post) {
   // without full stops and name countries in their own language, so translate.mjs's sentence and name checks do not fit)
   const plain = strip(post.caption), en = String(v.english), nums = (x) => (String(x).match(/\d+(?:[.,]\d+)*/g) || []);
   if (nums(en).some((n) => !nums(plain).includes(n))) return false;
-  const r = en.length / Math.max(1, plain.length);
-  return r >= 0.4 && r <= 2.5;
+  // never longer than the caption allows (tags and sponsor names drop out, so a much shorter English is normal)
+  return en.length <= 2.5 * Math.max(1, plain.length);
 }
 
 // posts (news-quotes/instagram.json) -> News items, one per kept post; names = key -> surname as the site prints it
