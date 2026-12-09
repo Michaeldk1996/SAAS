@@ -29,6 +29,7 @@ import { withdrawalItems } from './withdrawals.mjs';
 import { mtoDayItems } from './mto-day.mjs';
 import { conditionsItems, factItems } from './week-items.mjs';
 import { injurySigns, injuryItems } from './injury-tracker.mjs';
+import { returningItems } from './returning.mjs';
 import { factSheet, composeReport, assemble, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, occasionLines, recordLines, COMPOSE_VERSION, MAX_COMPOSE_RUNS, COMPOSE_FRESH_HOURS, COMPOSE_WAIT_MIN, COMPOSE_WAIT_MAX_MIN, COMPOSE_WAIT_QUOTE_MIN, COMPOSE_UPGRADE_HOURS, COMPOSE_LATE_HOURS } from './compose.mjs';
 
 const require = createRequire(import.meta.url);
@@ -125,6 +126,22 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
   const cardsByMatch = ((readJson('news-quotes/match-cards.json') || {}).byMatch) || {};   // the broadcast's shot-level numbers (match-cards.mjs)
   const mtoByMatch = ((readJson('mto-matches.json') || {}).matches) || {};   // absent file = no timeout sentence (never a guess)
   const howItPlays = readJson('how-it-plays.json'), eventHold = readJson('event-hold.json');
+  // the injury signs on file (last run's items + the MTO archive), for the Returning items' "last on file" line
+  const signCards = new Map();
+  for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) { const m = (r && (r.card || r.match || r)) || null; if (m && m.id) signCards.set(ek(m), m); }
+  for (const m of Object.values(board)) if (m && m.id) signCards.set(ek(m), m);
+  const retSigns = (() => { try {
+    const d = path.join(DIR, 'news-ticker'), items = [];
+    if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter((x) => /^[A-Za-z0-9_-]+-\d{4}\.json$/.test(x) && !/^injuries-/.test(x))) { const j = readJson(`news-ticker/${f}`); if (j && Array.isArray(j.items)) items.push(...j.items); }
+    return injurySigns({ items, mto: readJson('mto-matches.json'), cardOf: (k) => signCards.get(String(k)) || null, players: (index && index.players) || [] });
+  } catch (e) { return []; } })();
+  // the venue (indoor flag + court-conditions altitude) and the day's weather (our Open-Meteo files) for the Conditions item
+  const wIndex = (readJson('weather-index.json') || {}).tours || {};
+  const placeOf = (cards) => { const m = (cards || []).find((c) => c && (c.venue || c.courtSpeed)); if (!m) return null; const w = wIndex[m.tour];
+    return { indoor: m.venue && typeof m.venue.indoor === 'boolean' ? m.venue.indoor : w ? !!w.indoor : null, altitude: m.courtSpeed && m.courtSpeed.altitude != null ? m.courtSpeed.altitude : null }; };
+  const weatherDay = (cards, day) => { const m = (cards || []).find((c) => c && wIndex[c.tour]); const w = m && wIndex[m.tour]; if (!w || w.indoor) return null;
+    const d = ((readJson(w.file || '') || {}).days || {})[day] || ((readJson(w.archive || '') || {}).days || {})[day]; if (!d || !d.hourly) return null;
+    const wind = Math.max(...(d.hourly.wind || []).map(Number).filter(Number.isFinite)); return Number.isFinite(wind) && Number.isFinite(+d.hi) ? { hi: +d.hi, wind } : null; };
   const weekStore = new Map();
   for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) {
     const m = r && r.match; if (!m || m.tourBadge !== 'ATP' || m.tournamentKey == null) continue;
@@ -306,7 +323,10 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     // scores (the board first, then the draw store's frozen copies of finished main-draw matches)
     { const seen = new Set(), wk = [];
       for (const m of [...g.cards, ...(g.offBoard || []), ...(weekStore.get(`${g.key}|${g.season}`) || [])]) { if (!m || seen.has(ek(m))) continue; seen.add(ek(m)); wk.push(m); }
-      for (const x of [...conditionsItems({ key: g.key, season: g.season, name: g.name, matches: wk, howItPlays, eventHold }), ...factItems({ key: g.key, season: g.season, name: g.name, matches: wk })]) { fresh.push(x); summary.weekItems = (summary.weekItems || 0) + 1; } }
+      for (const x of [...conditionsItems({ key: g.key, season: g.season, name: g.name, matches: wk, howItPlays, eventHold, place: placeOf(g.cards), weatherOf: (d) => weatherDay(g.cards, d) }), ...factItems({ key: g.key, season: g.season, name: g.name, matches: wk })]) { fresh.push(x); summary.weekItems = (summary.weekItems || 0) + 1; } }
+    // Returning (founder 2026-12-09): a player's first match after 6+ weeks away, as soon as it is on the board
+    for (const x of returningItems({ cards: g.cards, name: g.name, key: g.key, season: g.season, history: (k) => ((shard(k) || {}).matches) || [], signs: retSigns,
+      roundOf: (m) => roundWords(m.tournamentRound) || '', ek, prevTs: (id) => (old.get(id) || {}).timestamp || null, nowIso })) { fresh.push(x); summary.returning = (summary.returning || 0) + 1; }
     const kept = ((existing && existing.items) || []).filter((x) => !hidden(x) && !(x.type === 'report' && (x.stage === 'qualifying' || thin.has(x.id)))), dropped = ((existing && existing.items) || []).length - kept.length;
     summary.hiddenByOffSwitch += dropped;
     const merged = mergeItems(kept, fresh, nowIso);

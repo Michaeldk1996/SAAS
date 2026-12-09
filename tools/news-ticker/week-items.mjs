@@ -95,7 +95,18 @@ export function conditionsText(name, t, cmp) {
 }
 
 // one Conditions item per day of the edition that had a match, each over the matches up to that day
-export function conditionsItems({ key, season, name, matches, howItPlays, eventHold }) {
+// "Indoors, 240 m above sea level." / "Outdoors, 15 m above sea level; 31°C at the hottest and wind up to 24 km/h that day
+// (forecast)." — the venue from the card (court-conditions altitude, venue indoor flag), the day from our Open-Meteo files.
+export function placeText(place, w) {
+  if (!place || (place.indoor == null && place.altitude == null)) return '';
+  const alt = Number.isFinite(+place.altitude) && place.altitude !== null ? `${Math.round(+place.altitude)} m above sea level` : null;
+  if (place.indoor === true) return ` Indoors${alt ? ', ' + alt : ''}.`;
+  const base = `${place.indoor === false ? 'Outdoors' : ''}${place.indoor === false && alt ? ', ' : ''}${alt || ''}`;
+  const wx = w && Number.isFinite(w.hi) && Number.isFinite(w.wind) ? `; ${Math.round(w.hi)}°C at the hottest and wind up to ${Math.round(w.wind)} km/h that day (forecast)` : '';
+  return base ? ` ${base.charAt(0).toUpperCase() + base.slice(1)}${wx}.` : '';
+}
+
+export function conditionsItems({ key, season, name, matches, howItPlays, eventHold, place = null, weatherOf = () => null }) {
   const ms = weekMatches(matches).sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
   if (!ms.length) return [];
   const cmp = comparisonFor(String(key), dayOf(ms[0]), howItPlays, eventHold);
@@ -105,7 +116,7 @@ export function conditionsItems({ key, season, name, matches, howItPlays, eventH
     if (upTo.length < CONDITIONS_MIN_MATCHES) continue;
     const last = upTo.filter((m) => dayOf(m) === day).map((m) => m.finishedAt).filter(Boolean).sort().pop() || `${day}T23:00:00Z`;
     out.push({ id: `conditions-${key}-${day}`, type: 'conditions', category: 'Conditions', tournament: name, tournamentKey: String(key), season,
-      timestamp: last, timestampKind: 'observed (last match of the day)', text: conditionsText(eventWord(name), poolOf(upTo), cmp),
+      timestamp: last, timestampKind: 'observed (last match of the day)', text: conditionsText(eventWord(name), poolOf(upTo), cmp) + placeText(place, place && place.indoor === false ? weatherOf(day) : null),
       basis: 'our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour', sourceName: 'Stennisfy', language: 'en', translated: false });
   }
   return out;

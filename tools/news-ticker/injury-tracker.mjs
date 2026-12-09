@@ -17,7 +17,7 @@ const day = (iso) => String(iso || '').slice(0, 10);
 const dmy = (iso) => new Date(day(iso) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const daysBetween = (a, b) => Math.abs(Date.parse(day(a)) - Date.parse(day(b))) / 864e5;
 // "Finals - Turin" -> "Turin", "Davis Cup - World Group" -> "Davis Cup", the tour-wide file ("Tour") -> no event
-const clean = (t) => { const n = String(t || '').replace(/^ATP\s+/i, '').trim(); if (/^(tour|atp tour)$/i.test(n)) return ''; const m = /^(.+?)\s+-\s+(.+)$/.exec(n); return m ? (/^finals$/i.test(m[1]) ? m[2] : m[1]) : n; };
+export const cleanEvent = (t) => { const n = String(t || '').replace(/^ATP\s+/i, '').trim(); if (/^(tour|atp tour)$/i.test(n)) return ''; const m = /^(.+?)\s+-\s+(.+)$/.exec(n); return m ? (/^finals$/i.test(m[1]) ? m[2] : m[1]) : n; };
 // an injury quote counts only when its label is about HIS body: a body word, and no other player, rival or fellow
 export const BODY = /\b(injur|knee|ankle|hamstring|wrist|back|shoulder|thigh|calf|hip|elbow|abdominal|adductor|groin|foot|leg|arm|neck|surgery|pain|illness|sick|cramp|physio|treatment|recover|fitness|body|blister|strain|tear|muscle|tendon)/i;
 export const OTHER = /\b(rival|fellow|another|other player|opponent's|his friend|teammate)\b|\b[A-Z][a-z]+'s\b/;
@@ -29,14 +29,14 @@ export function injurySigns({ items = [], mto = null, cardOf = () => null, playe
     if (!x || x.playerId == null) continue;
     const key = String(x.playerId), name = x.player;
     if (x.type === 'status' && /^wd-/.test(String(x.id))) {
-      out.push({ key, name, at: x.timestamp, kind: 'withdrawal', event: clean(x.city || x.tournament), text: `withdrew${x.reason ? ` (${String(x.reason).toLowerCase()}${x.reasonBasis === 'reported in the press' ? ', reported' : ''})` : ' (no reason given)'}`, ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'withdrawal', event: cleanEvent(x.city || x.tournament), text: `withdrew${x.reason ? ` (${String(x.reason).toLowerCase()}${x.reasonBasis === 'reported in the press' ? ', reported' : ''})` : ' (no reason given)'}`, ref: x.id });
     } else if (x.type === 'status' && /^status-wo-/.test(String(x.id))) {
-      out.push({ key, name, at: x.timestamp, kind: 'walkover', event: clean(x.tournament), text: `gave a walkover${x.reason ? ` (${String(x.reason).toLowerCase()})` : ''}`, ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'walkover', event: cleanEvent(x.tournament), text: `gave a walkover${x.reason ? ` (${String(x.reason).toLowerCase()})` : ''}`, ref: x.id });
     } else if (x.type === 'status' && /^status-ret-/.test(String(x.id))) {
       const sc = /\bat ([0-9–\- ,()]+?)\s+in the/.exec(String(x.text));
-      out.push({ key, name, at: x.timestamp, kind: 'retirement', event: clean(x.tournament), text: `retired against ${x.opponent ? String(x.opponent).split(' ').pop() : 'his opponent'}${sc ? ' at ' + sc[1].trim() : ''}`, ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'retirement', event: cleanEvent(x.tournament), text: `retired against ${x.opponent ? String(x.opponent).split(' ').pop() : 'his opponent'}${sc ? ' at ' + sc[1].trim() : ''}`, ref: x.id });
     } else if (x.type === 'quote' && /injur/i.test(String(x.category)) && x.topic && BODY.test(x.topic) && !OTHER.test(x.topic)) {
-      out.push({ key, name, at: x.timestamp, kind: 'quote', event: clean(x.tournament), topic: String(x.topic).replace(/^On /, 'on '), ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'quote', event: cleanEvent(x.tournament), topic: String(x.topic).replace(/^On /, 'on '), ref: x.id });
     }
   }
   for (const c of mtoCalls({ mto, cardOf })) {

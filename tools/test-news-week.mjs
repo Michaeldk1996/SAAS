@@ -144,3 +144,36 @@ test('holds table: the players still in, their service games held / played, best
   const thin = M({ p1: 'A. Win0', k1: 100, p2: 'C. X', k2: 999, date: '2026-11-11', ret: true });
   assert.ok(!factItems({ key: '1681', season: '2026', name: 'Stockholm', matches: [...ms, thin] }).some((x) => x.id.startsWith('holds-')));
 });
+
+// ---- Conditions: the venue and the day's weather ----
+import { placeText } from './news-ticker/week-items.mjs';
+test('Conditions place line: indoors + altitude; outdoors + the day\'s forecast; nothing invented when unknown', () => {
+  assert.equal(placeText({ indoor: true, altitude: 240 }), ' Indoors, 240 m above sea level.');
+  assert.equal(placeText({ indoor: false, altitude: 15 }, { hi: 31.4, wind: 23.6 }), ' Outdoors, 15 m above sea level; 31°C at the hottest and wind up to 24 km/h that day (forecast).');
+  assert.equal(placeText({ indoor: false, altitude: null }, null), ' Outdoors.');
+  assert.equal(placeText(null), '', 'mutation: a venue line with no venue data');
+  const items = conditionsItems({ key: '1681', season: '2026', name: 'Stockholm', matches: Array.from({ length: 6 }, () => M()), howItPlays: HP, eventHold: null, place: { indoor: true, altitude: 20 } });
+  assert.match(items[0].text, /Indoors, 20 m above sea level\.$/);
+});
+
+// ---- Returning ----
+import { returningItems, seasonDays, RETURN_MIN_DAYS } from './news-ticker/returning.mjs';
+const H = (rows) => () => rows;
+const card = (o) => ({ id: 'past-55', date: o.date, p1: o.p1 || 'N. Kyrgios', p2: 'M. Kovacevic', p1Key: 11, p2Key: 22, tournamentRound: 'ATP Brisbane - 1/16-finals' });
+const RET = (o) => returningItems({ cards: [card(o)], name: 'Brisbane', key: '1', season: '2027', history: (k) => (String(k) === '11' ? o.hist : []), signs: o.signs || [],
+  roundOf: () => 'round of 32', ek: (m) => m.id.slice(5), nowIso: '2027-01-02T00:00:00Z' });
+test('Returning: the first match after 6+ weeks of the season away, with the last injury sign we hold', () => {
+  const out = RET({ date: '2027-01-04', hist: [{ date: '2026-03-21', tournament: 'Miami', won: false }, { date: '2026-03-01', tournament: 'Indian Wells' }],
+    signs: [{ key: '11', at: '2026-04-02T10:00:00Z', event: 'Monte Carlo', text: 'withdrew (wrist)' }] });
+  assert.equal(out.length, 1);
+  assert.equal(out[0].text, 'Back after 41 weeks: Kyrgios plays his first match since Miami on 21 Mar, against Kovacevic in the round of 32 in Brisbane. Last on file from his time away: 2 Apr, Monte Carlo, withdrew (wrist).');
+  assert.equal(out[0].id, 'return-11-55');
+});
+test('Returning: the off-season is not an absence; a walkover is not a played match; no history = no claim', () => {
+  assert.equal(RETURN_MIN_DAYS, 42);
+  assert.equal(seasonDays('2026-11-03', '2027-01-04'), 24, 'Paris to Brisbane: 3 weeks of season, the rest is off-season');
+  assert.deepEqual(RET({ date: '2027-01-04', hist: [{ date: '2026-11-03', tournament: 'Metz' }] }), [], 'mutation: the off-season counted as time away');
+  assert.equal(RET({ date: '2026-06-20', hist: [{ date: '2026-06-10', tournament: 'Stuttgart', walkover: true }, { date: '2026-04-20', tournament: 'Madrid' }] }).length, 1, 'mutation: a walkover counted as a match');
+  assert.deepEqual(RET({ date: '2027-01-04', hist: [] }), [], 'mutation: a debut called a comeback');
+  assert.match(RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }] })[0].text, /No injury on file from his time away\.$/);
+});

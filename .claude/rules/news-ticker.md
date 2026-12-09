@@ -366,6 +366,15 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   No table when one of those players has a match whose box score we lack (a short count is never shown as a full one).
   No returning fact. Other facts: one item per player per fact per edition (`fact-<key>-<season>-<kind>-<player>`),
   revised as the week runs. **Test:** `tools/test-news-week.mjs`.
+- **The Conditions place line** (founder 2026-12-09, "Conditions extras: yes"): the venue from the card — indoors /
+  outdoors (`venue.indoor`, else `weather-index.json`) and the court-conditions altitude (`courtSpeed.altitude`) — and,
+  outdoors, that day's high and strongest wind from our own Open-Meteo files (`weather/<venue>.json`, else its archive),
+  marked "(forecast)". Unknown = left out, never filled. Ball brand and court supplier: not built (no sourced table yet).
+- **Returning** (`return-<player>-<match>`, category Returning, founder 2026-12-09): a player's first match after
+  `RETURN_MIN_DAYS` 42 days of the season without a played match (career history, any level; a walkover or an
+  unconfirmed row is not played), as soon as the match is on the board. The off-season (24 Nov – 31 Dec) is not counted
+  as time away (without it 48 of 58 Brisbane / Hong Kong 2026 matches flagged a player; with it 6). It ends with the last
+  injury sign we hold from his time away, or "No injury on file from his time away." **Test:** `tools/test-news-week.mjs`.
 - **Injury watch** (`injury-<player>-<first day>` in `news-ticker/injuries-<season>.json`, category Injuries): every sign
   we hold for a player — a medical timeout (call and score, never a body part), a withdrawal (reason or "no reason
   given"), a walkover given (dropped when the draw sheet lists the withdrawal), a retirement, an injury quote whose label

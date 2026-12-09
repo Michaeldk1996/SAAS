@@ -10,7 +10,7 @@ import { resolveName } from './withdrawals.mjs';
 const PARTICLE = /^(van|von|de|del|della|da|di|du|le|la|dos|das)$/i;
 export function surname(name) {
   const w = String(name || '').trim().split(/\s+/);
-  if (w.length > 1 && /\.$/.test(w[0])) return w.filter((x) => !/^[A-Z]\.?$|^[A-Z]\.[A-Z]\.?$/.test(x.replace(/-/g, ''))).join(' ');
+  if (w.length > 1 && /\.$/.test(w[0])) return w.filter((x) => !/^[A-Z]\.?$|^[A-Z]\.[A-Z]\.?$|^[A-Z]{2}\.$/.test(x.replace(/-/g, ''))).join(' ');
   let i = w.length - 1; while (i > 1 && PARTICLE.test(w[i - 1])) i--;
   return w.slice(i).join(' ');
 }
