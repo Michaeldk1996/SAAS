@@ -21,6 +21,17 @@ export function seasonDays(a, b) {
 }
 const dmy = (d) => new Date(String(d).slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 function days(a, b) { return  Math.round((Date.parse(String(b).slice(0, 10)) - Date.parse(String(a).slice(0, 10))) / 864e5); }
+// the headline names what he comes back from (founder 2026-12-09: "like coming back from a back injury"), only from a
+// reason a source gave: a body part -> "from a right shoulder injury", an illness -> "from illness"; anything else
+// (fatigue, personal reasons) is not called an injury and stays in the closing line only
+export const BODY_PART = /^(left |right |low |lower |upper )*(knee|ankle|back|shoulder|wrist|elbow|hip|foot|neck|calf|thigh|hamstring|abdominal|adductor|groin|leg|arm|hand|finger|toe|heel|achilles|quad|quadriceps|oblique|rib|chest|forearm|lower back)$/i;
+export function comebackFrom(reason) {
+  const r = String(reason || '').trim().toLowerCase().replace(/\s+injury$/, '');
+  if (!r) return null;
+  if (BODY_PART.test(r)) return `from a ${r} injury`;
+  if (/^(illness|sickness|virus|flu|covid|stomach (bug|virus|illness))$/.test(r)) return 'from illness';
+  return null;
+}
 const played = (r) => r && r.date && !r.walkover && !r.unconfirmed;
 
 // -> items for every board card side whose previous played match is RETURN_MIN_DAYS or more before it
@@ -36,6 +47,8 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
       const last = hist.reduce((a, b) => (String(b.date) > String(a.date) ? b : a));
       const gap = seasonDays(last.date, m.date); if (gap < RETURN_MIN_DAYS) continue;
       const who = surname(m[s]), opp = surname(m[s === 'p1' ? 'p2' : 'p1']);
+      const away = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10));
+      const from = away.filter((x) => comebackFrom(x.reason)).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
       const sign = signs.filter((x) => String(x.key) === String(pk) && String(x.at).slice(0, 10) >= String(last.date) && String(x.at).slice(0, 10) <= String(m.date).slice(0, 10))
         .sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
       const weeks = Math.floor(days(last.date, m.date) / 7), round = roundOf(m);
@@ -43,7 +56,7 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
       out.push({ id, type: 'status', category: 'Returning', tournament: name, tournamentKey: String(key), season, eventKey: String(ek(m)),
         player: who, playerId: String(pk), opponent: opp, opponentId: m[(s === 'p1' ? 'p2' : 'p1') + 'Key'] != null ? String(m[(s === 'p1' ? 'p2' : 'p1') + 'Key']) : null,
         timestamp: prevTs(id) || nowIso, timestampKind: 'first seen on the board',
-        text: `Back after ${weeks} weeks: ${who} plays his first match since ${cleanEvent(last.tournament) ? cleanEvent(last.tournament) + ' on ' : ''}${dmy(last.date)}, against ${opp}${round ? ' in the ' + round : ''} ${atEvent(name)}. `
+        text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${weeks} weeks: ${who} plays his first match since ${cleanEvent(last.tournament) ? cleanEvent(last.tournament) + ' on ' : ''}${dmy(last.date)}, against ${opp}${round ? ' in the ' + round : ''} ${atEvent(name)}. `
           + (sign ? `Last on file from his time away: ${dmy(sign.at)}${sign.event ? ', ' + sign.event : ''}, ${sign.text}.` : 'No injury on file from his time away.'),
         lastMatch: { date: last.date, tournament: last.tournament || null, level: last.level || null }, absenceDays: days(last.date, m.date), seasonDaysAway: gap,
         basis: 'career history (his last played match) and the injury watch signs', sourceName: 'Stennisfy', language: 'en', translated: false });

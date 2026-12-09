@@ -164,9 +164,9 @@ const RET = (o) => returningItems({ cards: [card(o)], name: 'Brisbane', key: '1'
   roundOf: () => 'round of 32', ek: (m) => m.id.slice(5), nowIso: '2027-01-02T00:00:00Z' });
 test('Returning: the first match after 6+ weeks of the season away, with the last injury sign we hold', () => {
   const out = RET({ date: '2027-01-04', hist: [{ date: '2026-03-21', tournament: 'Miami', won: false }, { date: '2026-03-01', tournament: 'Indian Wells' }],
-    signs: [{ key: '11', at: '2026-04-02T10:00:00Z', event: 'Monte Carlo', text: 'withdrew (wrist)' }] });
+    signs: [{ key: '11', at: '2026-04-02T10:00:00Z', event: 'Monte Carlo', reason: 'wrist', text: 'withdrew (wrist)' }] });
   assert.equal(out.length, 1);
-  assert.equal(out[0].text, 'Back after 41 weeks: Kyrgios plays his first match since Miami on 21 Mar, against Kovacevic in the round of 32 in Brisbane. Last on file from his time away: 2 Apr, Monte Carlo, withdrew (wrist).');
+  assert.equal(out[0].text, 'Back from a wrist injury after 41 weeks: Kyrgios plays his first match since Miami on 21 Mar, against Kovacevic in the round of 32 in Brisbane. Last on file from his time away: 2 Apr, Monte Carlo, withdrew (wrist).');
   assert.equal(out[0].id, 'return-11-55');
 });
 test('Returning: the off-season is not an absence; a walkover is not a played match; no history = no claim', () => {
@@ -176,4 +176,17 @@ test('Returning: the off-season is not an absence; a walkover is not a played ma
   assert.equal(RET({ date: '2026-06-20', hist: [{ date: '2026-06-10', tournament: 'Stuttgart', walkover: true }, { date: '2026-04-20', tournament: 'Madrid' }] }).length, 1, 'mutation: a walkover counted as a match');
   assert.deepEqual(RET({ date: '2027-01-04', hist: [] }), [], 'mutation: a debut called a comeback');
   assert.match(RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }] })[0].text, /No injury on file from his time away\.$/);
+});
+
+import { comebackFrom } from './news-ticker/returning.mjs';
+test('Returning headline: from an injury only when a source named a body part or an illness', () => {
+  assert.equal(comebackFrom('Low back'), 'from a low back injury');
+  assert.equal(comebackFrom('right shoulder'), 'from a right shoulder injury');
+  assert.equal(comebackFrom('knee injury'), 'from a knee injury');
+  assert.equal(comebackFrom('Illness'), 'from illness');
+  assert.equal(comebackFrom('fatigue'), null, 'mutation: fatigue called an injury');
+  assert.equal(comebackFrom('personal reasons'), null);
+  assert.equal(comebackFrom(null), null);
+  const o = RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }], signs: [{ key: '11', at: '2026-05-01T10:00:00Z', event: 'Rome', reason: 'fatigue', text: 'withdrew (fatigue)' }] })[0];
+  assert.match(o.text, /^Back after 8 weeks: .* Last on file from his time away: 1 May, Rome, withdrew \(fatigue\)\.$/);
 });

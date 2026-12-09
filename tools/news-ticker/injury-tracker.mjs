@@ -29,9 +29,9 @@ export function injurySigns({ items = [], mto = null, cardOf = () => null, playe
     if (!x || x.playerId == null) continue;
     const key = String(x.playerId), name = x.player;
     if (x.type === 'status' && /^wd-/.test(String(x.id))) {
-      out.push({ key, name, at: x.timestamp, kind: 'withdrawal', event: cleanEvent(x.city || x.tournament), text: `withdrew${x.reason ? ` (${String(x.reason).toLowerCase()}${x.reasonBasis === 'reported in the press' ? ', reported' : ''})` : ' (no reason given)'}`, ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'withdrawal', reason: x.reason ? String(x.reason).toLowerCase() : null, event: cleanEvent(x.city || x.tournament), text: `withdrew${x.reason ? ` (${String(x.reason).toLowerCase()}${x.reasonBasis === 'reported in the press' ? ', reported' : ''})` : ' (no reason given)'}`, ref: x.id });
     } else if (x.type === 'status' && /^status-wo-/.test(String(x.id))) {
-      out.push({ key, name, at: x.timestamp, kind: 'walkover', event: cleanEvent(x.tournament), text: `gave a walkover${x.reason ? ` (${String(x.reason).toLowerCase()})` : ''}`, ref: x.id });
+      out.push({ key, name, at: x.timestamp, kind: 'walkover', reason: x.reason ? String(x.reason).toLowerCase() : null, event: cleanEvent(x.tournament), text: `gave a walkover${x.reason ? ` (${String(x.reason).toLowerCase()})` : ''}`, ref: x.id });
     } else if (x.type === 'status' && /^status-ret-/.test(String(x.id))) {
       const sc = /\bat ([0-9–\- ,()]+?)\s+in the/.exec(String(x.text));
       out.push({ key, name, at: x.timestamp, kind: 'retirement', event: cleanEvent(x.tournament), text: `retired against ${x.opponent ? String(x.opponent).split(' ').pop() : 'his opponent'}${sc ? ' at ' + sc[1].trim() : ''}`, ref: x.id });
