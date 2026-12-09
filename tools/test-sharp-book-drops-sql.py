@@ -59,7 +59,9 @@ create table poly_bot.alerts (id bigserial primary key, mode text, run_id text, 
   player_a text, player_b text, side_player text, eval_at timestamptz, ref_price numeric, cur_price numeric, pct_10m numeric);
 create table kalshi_bot.alerts (like poly_bot.alerts including all);
 create function poly_bot.load_ticks(p_book text, p_from timestamptz, p_to timestamptz) returns integer
-  language plpgsql as $$ begin insert into public.calls values ('loadpoly', p_book); return 0; end $$;
+  language plpgsql as $$ begin insert into public.calls values ('loadpoly', p_book);
+    drop table if exists pg_temp.tpoly; create temp table tpoly (event_id bigint, side text, price numeric, depth numeric, at timestamptz, known_at timestamptz);
+    return 0; end $$;
 create function poly_bot.scan(p_book text, p_from timestamptz, p_to timestamptz, p_threshold numeric, p_mode text, p_run text,
   p_window interval, p_cooldown interval, p_min_depth numeric) returns integer language plpgsql as $$ begin
     insert into public.calls values ('scanpoly', concat_ws('|', p_threshold, p_mode, p_run, p_window, p_cooldown, p_min_depth)); return 0; end $$;
@@ -128,6 +130,9 @@ try:
     check('the message: book, players, both prices, the drop, the start; no advice',
           msg.startswith('📉 SUPERBET DROP') and 'Halys, Quentin vs Fery, Arthur · ATP' in msg and '2.50 → 2.35 (−6.0% in 10 min)' in msg
           and 'Starts in 2 h 5' in msg and not re.search(r'bet at|close|profit|value', msg, re.I), msg)
+    rc, msg = q("select sharp_bot.render_book_drop('Bet105', 'ATP', 'A', 'B', null, 2.00, 1.80, 10.0, now(), now())")
+    check('a Bet105 drop reads as Pinnacle at the drops page price (Bet105 / 0.9956), same %',
+          msg.startswith('📉 PINNACLE DROP') and '2.01 → 1.81 (−10.0% in 10 min)' in msg and 'BET105' not in msg, msg)
     rc, out = q("select count(*) from ten287_bot.alerts where mode = 'live'")
     check("nothing is written as a live alert (the page and the shared chat never see it)", out == '0', out)
     rc, out = q("select count(*) from public.calls where fn like '%280' or fn like '%poly' or fn like '%kalshi'")
@@ -173,6 +178,14 @@ try:
     check('Bet105, Polymarket and Kalshi are scanned at his size with their own floor / depth',
           out == 'load280=00:10:00;loadkalshi=;loadpoly=Polymarket;scan280=7.5|backtest|members|00:10:00|1.2;'
                  'scankalshi=7.5|backtest|members|00:10:00|00:30:00|100;scanpoly=7.5|backtest|members|00:10:00|00:30:00|50', out)
+    # Polymarket hold (owner 2026-12-09): a flicker never stands 5 minutes, a real drop does
+    rc, out = q("""select poly_bot.load_ticks('Polymarket', now(), now());
+      insert into pg_temp.tpoly (event_id, side, price, at, known_at) select 9, 'home', p, now() - m * interval '1 minute', now() - m * interval '1 minute'
+        from (values (2.44, 60), (1.04, 59.75), (2.44, 59.5), (2.70, 9), (2.44, 8.75), (2.70, 8.5), (2.44, 8.25), (2.20, 8), (2.05, 2)) v(p, m);
+      select sharp_bot.poly_hold(now());
+      select string_agg(price::text, ',' order by at) from pg_temp.tpoly""")
+    check('Polymarket: the stray 1.04 and the 15-second flickers are taken out, the 2.20 that stood stays, the 2.05 two minutes old waits',
+          out.splitlines()[2] == '2.44,2.20', out)
     rc, out = q("select coalesce(string_agg(book || ':' || status, ',' order by book), '') from sharp_bot.book_deliveries where uid = 'multi'")
     check('their drops reach him (Bet105 ITF Men counts as his ITF level)', out == 'Bet105:queued,Kalshi:queued', out)
     q("update ten280_bot.tick_cache_state set seeded = false; delete from public.calls"); tick()

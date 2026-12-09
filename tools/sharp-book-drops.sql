@@ -34,6 +34,20 @@ create or replace function sharp_bot.book_tier(p text) returns text language sql
 $$;
 
 -- One book, every drop size asked for it, through the book's own bot. A book whose bot is not installed scans nothing.
+-- owner 2026-12-09: a prediction-market price counts only once it has stood 5 minutes. The best ask flickers every 15 s
+-- in thin markets (a stray offer reads as a 10% "drop"); a price replaced within 5 minutes, or younger than 5 minutes
+-- now, is taken out of the loaded ticks, so a member's alert comes 5–10 minutes after a drop that holds, never on a flicker.
+create or replace function sharp_bot.poly_hold(p_now timestamptz) returns integer
+language plpgsql as $$
+declare n integer;
+begin
+  delete from pg_temp.tpoly t using (
+    select ctid, at, lead(at) over (partition by event_id, side order by at, known_at) as next_at from pg_temp.tpoly) x
+  where t.ctid = x.ctid and coalesce(x.next_at, p_now) < x.at + interval '5 minutes';
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
 create or replace function sharp_bot.book_scan(p_book text, p_sizes numeric[], p_now timestamptz default now()) returns integer
 language plpgsql as $$
 declare t numeric; n integer := 0; fl numeric; md numeric;
@@ -60,6 +74,7 @@ begin
     if to_regnamespace('poly_bot') is null then return 0; end if;
     select min_depth into md from poly_bot.config;
     perform poly_bot.load_ticks(p_book, p_now - interval '14 days', p_now);
+    perform sharp_bot.poly_hold(p_now);
     foreach t in array p_sizes loop
       n := n + poly_bot.scan(p_book, p_now, p_now, t, 'backtest', 'members', interval '10 minutes', interval '30 minutes', md);
     end loop;
@@ -112,10 +127,13 @@ drop function if exists sharp_bot.render_book_drop(text, text, text, text, text,
 create or replace function sharp_bot.render_book_drop(p_book text, p_tier text, p_a text, p_b text, p_side text,
     p_ref numeric, p_cur numeric, p_pct numeric, p_start timestamptz, p_now timestamptz, p_fmt text default 'decimal') returns text
 language sql stable as $$
+  -- owner 2026-12-09: a Bet105 drop is sold as the Pinnacle move, at the drops page's price (Bet105 / 0.9956; the % is the same)
   select concat_ws(chr(10),
-    '📉 ' || upper(p_book) || ' DROP',
+    '📉 ' || case when p_book = 'Bet105' then 'PINNACLE' else upper(p_book) end || ' DROP',
     concat_ws(' · ', nullif(concat_ws(' vs ', p_a, p_b), ''), sharp_bot.book_tier(p_tier)),
-    coalesce(p_side, 'Match winner') || ' ' || sharp_bot.px(p_ref, p_fmt) || ' → ' || sharp_bot.px(p_cur, p_fmt)
+    coalesce(p_side, 'Match winner') || ' '
+      || sharp_bot.px(case when p_book = 'Bet105' then p_ref / 0.9956 else p_ref end, p_fmt) || ' → '
+      || sharp_bot.px(case when p_book = 'Bet105' then p_cur / 0.9956 else p_cur end, p_fmt)
       || ' (−' || to_char(p_pct, 'FM990.0') || '% in 10 min)',
     case when p_start > p_now then 'Starts in ' ||
       case when p_start - p_now >= interval '1 hour'

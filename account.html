@@ -241,6 +241,7 @@
   .dd-check{ width:16px; height:16px; border-radius:4px; border:1px solid var(--edge-6); flex:none; display:grid; place-items:center; color:var(--text); }
   .dd-check svg{ width:11px; height:11px; stroke:currentColor; stroke-width:2.4; fill:none; opacity:0; }
   .dd-opt.sel .dd-check{ background:var(--bar); border-color:var(--edge-16); }
+  .dd-logo{ width:16px; height:16px; border-radius:4px; flex:none; margin-right:-3px; }
   .dd-opt.sel .dd-check svg{ opacity:1; }
   select.dd-btn{ -webkit-appearance:none; appearance:none; padding-right:34px; background-image:none; }
   .tz-wrap{ position:relative; }
@@ -876,10 +877,14 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       .then(function(u){ user = u; renderDrop(open); setMsg('dropMsg', 'Saved. The bot follows within 10 minutes.', true); })
       .catch(function(err){ renderDrop(open); setMsg('dropMsg', (err && err.message) || 'Could not save.', false); });
   }
-  function dropMenu(id, label, all, sel){
-    return '<div class="dd"><div class="dd-btn" data-drop-open="'+id+'"><span>'+(sel.length ? sel.length+' selected' : '—')+'</span><span class="dd-caret">▾</span></div>'
+  // the books' logos, as on the drops chart (owner 2026-12-09); a book without one shows its name only
+  var DROP_LOGO = { Bet105: 'assets/books/pinnacle.svg', Polymarket: 'assets/books/polymarket.png' };
+  function dropMenu(id, label, all, sel, names){
+    var nm = function(x){ return (names && names[x]) || x; };
+    return '<div class="dd"><div class="dd-btn" data-drop-open="'+id+'"><span>'+(sel.length ? esc(sel.map(nm).join(', ')) : '—')+'</span><span class="dd-caret">▾</span></div>'
       + '<div class="dd-menu" id="'+id+'" aria-label="'+esc(label)+'">' + all.map(function(x){
-          return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+esc(x)+'</div>';
+          var logo = names && DROP_LOGO[x] ? '<img class="dd-logo" src="'+DROP_LOGO[x]+'" alt="">' : '';
+          return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+logo+esc(nm(x))+'</div>';
         }).join('') + '</div></div>';
   }
   // one tap: Telegram opens the bot with "/start <code>" ready, the member taps Start (the bot reads it as the code)
@@ -903,7 +908,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                                     + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
       + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" id="dropTog"><span class="knob"></span></span>')
-      + dropRow('Bookmakers', 'Only drops at the bookmakers you tick are sent.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books))
+      + dropRow('Bookmakers', 'Pinnacle is on by default. Add prediction markets to get their drops too.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books, DC.DROP_BOOK_LABEL))
       + dropRow('Drop size', 'How far the price must fall within 10 minutes.',
                 '<input class="dd-btn drop-size" id="dropSize" type="number" min="1" max="50" step="0.5" value="'+st.minDrop+'" aria-label="Drop size in percent"><span class="drop-unit">% or more</span>')
       + dropRow('Levels', 'Tournament levels you want alerts for.', dropMenu('dropTiers', 'Levels', DC.DROP_TIERS, st.tiers));

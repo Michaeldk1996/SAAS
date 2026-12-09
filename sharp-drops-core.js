@@ -73,16 +73,19 @@
     return c;
   }
   // ── Book drops (owner 2026-12-07): a member's own bookmakers and drop size, sent to his Telegram ──
-  // books with a price history the bot can read; Pinnacle is left out (its history arrives up to 15 min late)
-  var DROP_BOOKS = ['Bet105', 'Superbet', 'Napoleon Sports BE', 'Polymarket', 'Kalshi'];
+  // owner 2026-12-09: we sell sharp moves, so the sharp book is on by default and prediction markets can be added; no
+  // soft books. 'Bet105' is the stored value (the bot scans Bet105) and reads "Pinnacle" (the drops page's Bet105 / 0.9956).
+  var DROP_BOOKS = ['Bet105', 'Polymarket', 'Kalshi'];
+  var DROP_BOOK_LABEL = { Bet105: 'Pinnacle', Polymarket: 'Polymarket', Kalshi: 'Kalshi' };
   var DROP_TIERS = ['ATP', 'Challenger', 'ITF'];
-  var DROP_DEFAULTS = { enabled: false, books: [], minDrop: 5, tiers: DROP_TIERS.slice() };
-  // cleaned settings: size 1–50% in steps of 0.5 (default 5), known books and levels only; never throws
+  var DROP_DEFAULTS = { enabled: false, books: ['Bet105'], minDrop: 5, tiers: DROP_TIERS.slice() };
+  // cleaned settings: size 1–50% in steps of 0.5 (default 5), known books and levels only, none ticked = Pinnacle; never throws
   function normalizeDropAlerts(doc) {
     var d = doc && typeof doc === 'object' ? doc : {};
     var tiers = uniq(d.tiers, DROP_TIERS);
     var size = d.minDrop == null || d.minDrop === '' ? NaN : Number(d.minDrop);
-    return { enabled: d.enabled === true, books: uniq(d.books, DROP_BOOKS),
+    var books = uniq(d.books, DROP_BOOKS);
+    return { enabled: d.enabled === true, books: books.length ? books : DROP_DEFAULTS.books.slice(),
              minDrop: isFinite(size) ? Math.min(50, Math.max(1, Math.round(size * 2) / 2)) : DROP_DEFAULTS.minDrop,
              tiers: tiers.length ? tiers : DROP_TIERS.slice() };
   }
@@ -96,6 +99,6 @@
   }
   return { LEVELS: LEVELS, BOOKS: BOOKS, DEFAULTS: DEFAULTS, DROP_BANDS: DROP_BANDS, PRICE_BANDS: PRICE_BANDS, WINDOWS: WINDOWS,
            normalize: normalize, passes: passes, newCode: newCode,
-           DROP_BOOKS: DROP_BOOKS, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts,
+           DROP_BOOKS: DROP_BOOKS, DROP_BOOK_LABEL: DROP_BOOK_LABEL, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts,
            MTO_TOURS: MTO_TOURS, normalizeMtoAlerts: normalizeMtoAlerts };
 });
