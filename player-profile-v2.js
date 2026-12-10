@@ -9083,7 +9083,7 @@
   function lcOpts(o) {
     o = o || {};
     var tier = o.lcTier || state.lcTier || 'all';
-    return { win: lcWindowOf(state.lcWin), tier: tier === 'ATP' ? 'atp' : tier === 'Challenger' ? 'ch' : tier === 'ITF' ? 'itf' : lcTierOf(tier),
+    return { win: lcWindowOf(o.lcWin || state.lcWin), tier: tier === 'ATP' ? 'atp' : tier === 'Challenger' ? 'ch' : tier === 'ITF' ? 'itf' : lcTierOf(tier),
       surf: lcSurfOf(o.lcSurf || state.lcSurf), speed: lcSpeedOf(o.lcSpeed || state.lcSpeed),
       band: o.lcBandF || state.lcBandF || 'all', arch: o.lcArch || state.lcArch || 'all' };
   }
@@ -9366,6 +9366,7 @@
     }; };
     var styleOpts = [['all', 'All styles']].concat(STYLE_AXIS.map(function (a) { return [a.label, a.label.replace('Big Server + First Strike', 'Big Server + FS').replace('Big Server + Complete Baseliner', 'Big Server + CB')]; }));
     var tierCur = F.lcTier || state.lcTier, fGroups = [
+      { key: 'lcWin', title: 'Window', cur: O.win === 'career' ? 'all' : O.win, options: [['all', 'Career'], ['l24', 'Last 24 months'], ['l52', 'Last 52 weeks']], count: lineN('lcWin') },
       { key: 'lcSurf', title: 'Surface', cur: O.surf, options: [['all', 'All surfaces'], ['hard', 'Hard'], ['clay', 'Clay'], ['grass', 'Grass'], ['indoors', 'Indoors']], count: lineN('lcSurf') },
       { key: 'lcSpeed', title: 'Court speed', cur: O.speed, options: [['all', 'All speeds']].concat(SPEED_BANDS.map(function (b) { return [b.id, b.label]; })), count: lineN('lcSpeed') },
       { key: 'lcTier', title: 'Level', cur: tierCur === 'ATP' || tierCur === 'Challenger' || tierCur === 'ITF' ? tierCur : 'all', options: [['all', 'All levels'], ['ATP', 'ATP'], ['Challenger', 'Challenger'], ['ITF', 'ITF']], count: lineN('lcTier') },
@@ -9823,7 +9824,7 @@
     return true;
   }
   function mkBase(mk, o) {
-    var cut = mkCut(state.mkWin || 'career'), surf = (o && o.mkSurf) || state.mkSurf || 'all';
+    var cut = mkCut((o && o.mkWin) || state.mkWin || 'career'), surf = (o && o.mkSurf) || state.mkSurf || 'all';
     return (mk.matches || []).filter(function (m) {
       if (!m.inBasis || m.price == null) return false;
       if (cut && String(m.date) < cut) return false;
@@ -9836,13 +9837,14 @@
     var ex = ms.reduce(function (a, m) { return a + (m.price ? 1 / m.price : 0); }, 0);
     return { n: n, w: w, l: n - w, u: u, y: n ? 100 * u / n : null, win: n ? 100 * w / n : null, exp: n ? 100 * ex / n : null };
   }
-  function mkScopeTxt() {
-    var win = state.mkWin || 'career', surf = state.mkSurf || 'all';
+  function mkScopeTxt(o) {   // o = a pop-up's own filters (state.fb.f), read over the page's
+    var g = function (k) { return (o && o[k]) || state[k] || 'all'; };
+    var win = g('mkWin'), surf = g('mkSurf');
     var bits = [win === 'l52' ? 'last 52 weeks' : win === 'l24' ? 'last 24 months' : 'career'];
     if (surf !== 'all') bits.push(surf.toLowerCase());
-    if ((state.mkFmt || 'all') !== 'all') bits.push('best of ' + (state.mkFmt === 'bo5' ? 5 : 3));
-    if ((state.mkSpeed || 'all') !== 'all') bits.push(state.mkSpeed + ' courts');
-    if ((state.mkArch || 'all') !== 'all') bits.push('vs ' + state.mkArch);
+    if (g('mkFmt') !== 'all') bits.push('best of ' + (g('mkFmt') === 'bo5' ? 5 : 3));
+    if (g('mkSpeed') !== 'all') bits.push(g('mkSpeed') + ' courts');
+    if (g('mkArch') !== 'all') bits.push('vs ' + g('mkArch'));
     return bits.join(' ' + MIDDOT + ' ');
   }
 
@@ -10126,7 +10128,9 @@
     var poolOf = function (o) { return mkBase(mk, o).filter(function (m) { return mkFilterOk(m, o) && (filt === 'all' || mkRoleOf(m) === filt); }); };
     var bandN = function (key) { return function (v) { var o = Object.assign({}, F); o[key] = v; return poolOf(o).filter(function (m) { return mkBandIdx(m.price) === i; }).length; }; };
     var cur = function (k) { return F[k] || state[k] || 'all'; };
+    var winCur = cur('mkWin') === 'l52' || cur('mkWin') === 'l24' ? cur('mkWin') : 'all';
     var bGroups = [
+      { key: 'mkWin', title: 'Window', cur: winCur, options: [['all', 'Career'], ['l24', 'Last 24 months'], ['l52', 'Last 52 weeks']], count: bandN('mkWin') },
       { key: 'mkSurf', title: 'Surface', cur: cur('mkSurf'), options: [['all', 'All surfaces'], ['Hard', 'Hard'], ['Clay', 'Clay'], ['Grass', 'Grass'], ['Indoors', 'Indoors']], count: bandN('mkSurf') },
       { key: 'mkFmt', title: 'Format', cur: cur('mkFmt'), options: [['all', 'All formats'], ['bo3', 'Best of 3'], ['bo5', 'Best of 5']], count: bandN('mkFmt') },
       { key: 'mkSpeed', title: 'Court speed', cur: cur('mkSpeed'), options: [['all', 'All speeds'], ['fast', 'Fast'], ['medium', 'Medium'], ['slow', 'Slow']], count: bandN('mkSpeed') },
@@ -10182,8 +10186,7 @@
       ] };
     });
     return { name: B[2], code: B[1] + ' ' + MIDDOT + ' closing price',
-      meta: recordText(b.w, b.l) + (thin ? '' : ' ' + MIDDOT + ' ' + b.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + b.n + ' matches ' + MIDDOT + ' ' + esc(mkScopeTxt()) +
-        bGroups.filter(function (g) { return F[g.key] && F[g.key] !== 'all'; }).map(function (g) { var o = g.options.filter(function (x) { return x[0] === g.cur; })[0]; return ' ' + MIDDOT + ' ' + esc(String(o ? o[1] : g.cur).toLowerCase()); }).join(''),
+      meta: recordText(b.w, b.l) + (thin ? '' : ' ' + MIDDOT + ' ' + b.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + b.n + ' matches ' + MIDDOT + ' ' + esc(mkScopeTxt(F)),
       filterHtml: fHtml, tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: rows,
       // the tour figure is the whole tour's (tour-baselines.json: every priced ATP main-draw match since 2010 at a closing
       // price in this band), not this drawer's window or surface — the line says so, never the export's "same window"

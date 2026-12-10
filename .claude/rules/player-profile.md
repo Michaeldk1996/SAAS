@@ -849,8 +849,9 @@ An archetype he has not faced in the window is left out of the table (founder 20
     rate on each line". (4) Line box tiles: **Cover rate · Expected cover rate ·
     Last 20 · Reliability** — the first two are a pair: his rate ("459–253 · +10.7pp vs expected") and the field's rate
     on the same line ("the field on this line"). No "Among his lines" tile (founder: "it's noise"). (5) The line box and the odds-band box carry a **Filters button**: the page's groups
-    (line: Surface · Court speed · Level · His price · Opponent style, no Format; band: Surface · Format · Court speed ·
-    Opponent style · Opponent level), pre-set to the page's filters, changing ONLY the box (`state.fb.f`); the count
+    (line: Window · Surface · Court speed · Level · His price · Opponent style, no Format; band: Window · Surface ·
+    Format · Court speed · Opponent style · Opponent level; Window = Career · Last 24 months · Last 52 weeks, founder
+    2026-12-10: "add last 52 weeks, last 24 months and career there too"), pre-set to the page's filters, changing ONLY the box (`state.fb.f`); the count
     beside a choice is this line's / band's matches; a filter that leaves none says "No match in this band with these
     filters"; Reset returns to all. **Test:** pick a filter in the box, close it: the page's tiles and filters are as
     before. `tools/test-pp6.js` (the tile, the button), `tools/test-pp7.js` (the meta line).
