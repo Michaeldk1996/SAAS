@@ -1,18 +1,19 @@
 {
- "generatedAt": "2026-12-10T22:00:59.631Z",
+ "generatedAt": "2026-12-10T22:24:07.673Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 8,
+   "items": 11,
    "byType": {
     "conditions": 1,
-    "report": 7
+    "fact": 2,
+    "report": 8
    },
-   "latestTimestamp": "2026-12-10T21:48:55.868Z",
-   "updatedAt": "2026-12-10T22:00:59.631Z"
+   "latestTimestamp": "2026-12-10T22:12:47.524Z",
+   "updatedAt": "2026-12-10T22:24:07.673Z"
   },
   {
    "key": "mto",
@@ -200,17 +201,220 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-10T21:48:55.868Z",
+   "timestamp": "2026-12-10T22:12:47.524Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals - Jeddah after 7 matches: service games held 79% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.9 aces a match, 0 of 25 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 8 matches: service games held 80% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.8 aces a match, 0 of 28 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "2679b0fa7ebba5b7",
+   "sourceHash": "2a6b28dfc0c3a663",
    "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-10T22:00:59.631Z",
-   "revision": 11,
+   "revisedAt": "2026-12-10T22:24:07.673Z",
+   "revision": 12,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "holds-2793-2026-12-10",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-10T22:12:47.524Z",
+   "timestampKind": "observed (last match of the day)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    },
+    {
+     "key": "39864",
+     "name": "Landaluce"
+    },
+    {
+     "key": "17463",
+     "name": "Dar. Blanch"
+    },
+    {
+     "key": "38264",
+     "name": "Cina"
+    },
+    {
+     "key": "69812",
+     "name": "Basile"
+    },
+    {
+     "key": "37897",
+     "name": "Sakamoto"
+    },
+    {
+     "key": "32558",
+     "name": "Schwaerzler"
+    },
+    {
+     "key": "68751",
+     "name": "Kouame"
+    }
+   ],
+   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 16/16, Landaluce 17/18, Dar. Blanch 17/20, Cina 19/24, Basile 17/22, Sakamoto 11/16, Schwaerzler 13/19, Kouame 15/22 (the field 80%).",
+   "basis": "our box scores this week",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "0d655c104f7f4c60",
+   "publishedAt": "2026-12-10T22:24:07.673Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "report-12185252",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "17463",
+   "player": "M. Landaluce",
+   "opponent": "Dar. Blanch",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185252",
+   "timestamp": "2026-12-10T21:55:58.316Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-10T21:55:58.316Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Blanch in their first meeting, 4-1, 4-2, 4-3.\n\nLandaluce: W: 18 / UE: 12 | DR: 1.23\n\nBlanch: W: 19 / UE: 15 | DR: 0.81",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "Dar. Blanch",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.23,
+      0.81,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      78,
+      81,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      78,
+      72,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      46,
+      33,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.5,
+      1.27,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.17,
+      0.18,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.11,
+      0.14,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Blanch in their first meeting, 4-1, 4-2, 4-3.",
+   "rating": [
+    "Landaluce: W: 18 / UE: 12 | DR: 1.23",
+    "Blanch: W: 19 / UE: 15 | DR: 0.81"
+   ],
+   "fields": {
+    "score": "4-1, 4-2, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 78,
+      "baseline": 62,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 19
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 78,
+      "won": 36,
+      "total": 46
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 18,
+     "unforcedErrors": 12,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 5,
+     "winners": 19,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185252.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "4000523d30c96d25",
+   "publishedAt": "2026-12-10T22:24:07.673Z",
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -348,6 +552,32 @@
    "publishedAt": "2026-12-10T20:40:32.887Z",
    "revisedAt": "2026-12-10T21:03:09.447Z",
    "revision": 1,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "fact-2793-2026-unbroken-38839",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-10T17:14:20.878Z",
+   "timestampKind": "observed (his last match)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    }
+   ],
+   "text": "Kumstat has held all 16 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 80%).",
+   "basis": "our box scores this week, compared with the field",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e80155afe84eca43",
+   "publishedAt": "2026-12-10T22:24:07.673Z",
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -2762,106 +2992,6 @@
    "topic": "On Nadal's intimidating pre-match routine",
    "setting": "in a podcast interview",
    "sourceHash": "3e265f2dfabf192c",
-   "publishedAt": "2026-12-08T12:28:44.539Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-8d5cdf197d6cab",
-   "type": "digest",
-   "version": 1,
-   "playerId": "39864",
-   "player": "M. Landaluce",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-08T08:52:00.000Z",
-   "members": [
-    "quote-1a92cda7985088",
-    "quote-5d8f77b06ffa8f"
-   ],
-   "memberHash": "990e62dc60958d22",
-   "digestedAt": "2026-12-08T11:50:27.140Z",
-   "blocks": [
-    {
-     "label": "on being top seed at the Next Gen Finals",
-     "text": "Being the top seed feels like a responsibility, and I like to feel that way. This year, in almost all the tournaments I've played, I was the underdog. So it's good to start feeling some type of responsibility.",
-     "from": [
-      "quote-1a92cda7985088",
-      "quote-5d8f77b06ffa8f"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "9189f2d7f7e8a817",
-   "publishedAt": "2026-12-08T12:28:44.539Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-1a92cda7985088",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-08T08:52:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Being the top seed feels like a responsibility, and I like to feel that way,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals-2026-groups-landaluce-leads-the-red-group-kouame-heads-the-blue-group-868157.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On being top seed at the Next Gen Finals",
-   "setting": "after the Next Gen ATP Finals draw in Reggio Calabria",
-   "sourceHash": "29c8c8e2c80e3064",
-   "publishedAt": "2026-12-08T12:28:44.539Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-5d8f77b06ffa8f",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-08T08:52:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "This year, in almost all the tournaments I’ve played, I was the underdog, … So it’s good to start feeling some type of responsibility.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals-2026-groups-landaluce-leads-the-red-group-kouame-heads-the-blue-group-868157.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On being top seed at the Next Gen Finals",
-   "setting": "after the Next Gen ATP Finals draw in Reggio Calabria",
-   "sourceHash": "e7909a1d5b8e8d9c",
    "publishedAt": "2026-12-08T12:28:44.539Z",
    "file": "news-ticker/tour-2026.json"
   }
