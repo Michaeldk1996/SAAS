@@ -793,6 +793,12 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     Deciding sets filter the list (`fb-role`, `data-v` fav / dog / dec, held on `state.fb.role`, gone when the box
     closes); an empty set is a dash, not clickable. **Test:** `tools/test-pp4-styles.js` (five labels, no tile has a
     tail), `tools/test-pp2-reconcile.js`; with a tile on, the list length equals that tile's W + L.
+  - **Match-up record → Record tab polish (founder 2026-12-10).** A dot at the top of the chart carries its label
+    UNDER it (above, "1–0" on a 100% dot ran into the card's title); in every Window × Surface combination no chart
+    label touches another label, a dot or the title, and nothing is cut off. With a filter tile on, the archetype box
+    prints the note line of every other filter box ("7 matches as underdog · click the tile again for all matches").
+    The title band stays the title only (final 2026-11-26). **Test:** `tools/test-pp4-styles.js` (note line); by eye /
+    script: the ten Last 52 weeks · Career × surface states have no overlapping chart text.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the

@@ -140,6 +140,14 @@ H.check('box · Backing him tile (units), card-ring tiles, retirements marked "r
   const labels = fb.tiles.map(t => t.label);
   assert.deepStrictEqual(labels, ['Win rate', 'Backing him', 'As favourite', 'As underdog', 'Deciding sets'], labels.join(' | '));
   assert(fb.tiles.every(t => !t.tail), 'a tile carries a second line under its figure (founder 2026-12-10: one line)');
+  // founder 2026-12-10: a role tile that is on filters the list and says so in one note line
+  const roleTile = fb.tiles.find(t => t.role);
+  if (roleTile) {
+    E.I.state.key = E.p.key; E.I.state.fb = { box: 'styles', v: name, role: roleTile.role };
+    const f2 = E.I.FB_BUILD.styles(E.p, name);
+    E.I.state.fb = null; E.I.state.key = null;
+    assert(f2.rows.length <= fb.rows.length && /click the tile again for all matches$/.test(f2.foot), 'no note line under a filter tile: ' + f2.foot);
+  }
   const html = E.I.floatBoxHtml(fb);
   assert(/border:1\.25px solid var\(--edge-6\);border-radius:12px/.test(html), 'tile ring');
   assert(FX.careerHistory.some(r => r.retired), 'vacuous: the fixture holds no retirement');

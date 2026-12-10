@@ -13990,7 +13990,10 @@
     var marks = '', codes = '';
     pts.forEach(function (d, i) {
       var size = Math.round(14 + d.n / maxN * 20), mk = MK[d.name], on = sel === d.name, x = xOf(i).toFixed(1) + '%', y = top(d.pct);
-      var under = AVG != null && d.pct < AVG && (d.pct - LO) / (HI - LO) * H > size / 2 + 34, sg = under ? '' : '-';
+      var under = AVG != null && d.pct < AVG && (d.pct - LO) / (HI - LO) * H > size / 2 + 34;
+      // founder 2026-12-10 polish: a dot at the top of the chart carries its label UNDER it — above, it ran into the card's title
+      if (frac(d.pct) * H < size / 2 + (MK[d.name] ? 34 : 22)) under = true;
+      var sg = under ? '' : '-';
       var tip = d.thin ? recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches' : d.name + ' ' + MIDDOT + ' ' + recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches';
       var lit = on || mk;
       if (AVG != null) {
@@ -14365,7 +14368,8 @@
     };
     return { name: d.name, code: d.code, tileRing: true, lineNormal: true,
       meta: recordText(d.w, d.l) + (d.thin ? '' : ' ' + MIDDOT + ' ' + Math.round(d.pct) + '%') + ' ' + MIDDOT + ' ' + nm(d.n) + ' ' + MIDDOT + ' ' + esc(scope),
-      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: (pick ? sets[pick] : all).map(rowOf) };
+      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: (pick ? sets[pick] : all).map(rowOf),
+      foot: !pick ? '' : pick === 'dec' ? nm(dec.length) + ' that went the distance ' + MIDDOT + ' click the tile again for all matches' : drillRoleNote(sets[pick].length, pick) };
   };
 
   function renderStylesModal(p) {
