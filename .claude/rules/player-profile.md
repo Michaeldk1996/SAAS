@@ -722,3 +722,13 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     coloured by whether it is BETTER, not by its sign: fewer double faults than average is green with a minus ("−0.5"),
     more is red with a plus. The one place on the profile where a green figure carries a minus; every other difference
     keeps green = plus, red = minus. **Test:** the tile is `lower: true` in `DNA_TILES.serve`; do not "fix" its colour.
+  - **Calendar record: every tile opens its matches (founder 2026-12-10).** The four tiles above the grid (Best surface ·
+    Best / Worst swing by win rate · Swing opener; in Month view Best / Worst month · Round 1 record) are clickable when
+    they hold a match and open the swing / month match box (`calDrawerV2`, key `tile|<i>`) on exactly the matches the
+    tile's figure is made of, every season, newest edition first, one list per edition ("Roland Garros 2026"). Title =
+    "tile name · pick" ("Best surface · Clay"); the box's Record, Win rate, Yield and priced count equal the tile's.
+    Walkovers are not listed in a tile's box (they are in the season cell's). The match box is 740px with the score
+    track wider than the opponent's (a five-set score was cut at 680). The Swing opener / Round 1 line reads "rest of
+    the swing: 71% · +3.3% yield" (no "win rate": it was cut). Tiles hover with the Calendar box's gliding light.
+    **Test:** `tools/test-pp6.js` "every calendar tile with matches opens its own matches" (box record = tile record;
+    an unknown tile key opens nothing).

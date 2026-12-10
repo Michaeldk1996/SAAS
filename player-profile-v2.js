@@ -11399,7 +11399,7 @@
       var ms = M.filter(function (x) { return x.r.mon === i && x.sw !== 'team'; }), st = calStat(ms);
       var oth = calStat(M.filter(function (x) { return x.r.mon !== i && x.sw !== 'team'; }));
       var ss = seasonsOf(ms);
-      return { name: CAL_MONF[i], st: st, pp: st.y != null && oth.y != null ? st.y - oth.y : null, wp: st.n && oth.n ? st.pct - oth.pct : null, played: ss.played, above: ss.above };
+      return { name: CAL_MONF[i], ms: ms, st: st, pp: st.y != null && oth.y != null ? st.y - oth.y : null, wp: st.n && oth.n ? st.pct - oth.pct : null, played: ss.played, above: ss.above };
     });
     var moRated = pend ? [] : ladder(moStats);
     var opener = [], rest = [], r1 = [], later = [];
@@ -11422,34 +11422,36 @@
     var sStats = ['Hard', 'Clay', 'Grass', 'Indoors'].map(function (sf) {
       var ms = SP.filter(function (x) { return x.surf === sf; }), o = calStat(SP.filter(function (x) { return x.surf !== sf; }));
       var st = calStat(ms);
-      return { sf: sf, st: st, pp: st.n && o.n ? st.pct - o.pct : null };
+      return { sf: sf, ms: ms, st: st, pp: st.n && o.n ? st.pct - o.pct : null };
     });
     sStats = ladder(sStats, [CAL_MIN, 1]).sort(function (a, b) { return b.st.pct - a.st.pct || b.st.n - a.st.n; });
     var wordPct = function (v) { return Math.round(v) + '%'; };
     var ppTxt = function (v) { return v == null ? '' : signed(Math.round(v * 10) / 10, 1, 'pp'); };
     var yieldTxt = function (st) { return st.priced >= CAL_MIN && st.y != null ? signed(st.y, 1, '%') : DASH; };
-    var tile = function (cap, name, st, line) {
+    // founder 2026-12-10 ("make sure the calendar boxes … are clickable and open the history of it"): a tile carries the
+    // matches its figure is made of; clicking it opens them in the swing / month box (calDrawerV2, key "tile|<i>").
+    var tile = function (cap, name, st, line, ms) {
       if (pend) return { cap: cap, name: name || '&nbsp;', pend: true, line: '&nbsp;' };
-      return { cap: cap, name: name, st: st, line: line };
+      return { cap: cap, name: name, st: st, line: line, ms: ms || [] };
     };
     var seasonsLine = function (x) { return x.played.length ? 'winning record in ' + x.above.length + ' of ' + x.played.length + ' seasons' : ''; };
     var bs = sStats[0];
     var restSt = calStat(rest), laterSt = calStat(later);
     var tiles = [
-      bs ? tile('Best surface', bs.sf, bs.st, bs.pp == null ? '' : signed(Math.round(bs.pp * 10) / 10, 1, 'pp') + ' win rate vs other surfaces')
+      bs ? tile('Best surface', bs.sf, bs.st, bs.pp == null ? '' : signed(Math.round(bs.pp * 10) / 10, 1, 'pp') + ' win rate vs other surfaces', bs.ms)
         : tile('Best surface', DASH, null, 'no matches in this selection')];
     if (view === 'swing') {
       var bw = pickOf(rated, 1), ww = pickOf(rated, -1);
-      tiles.push(bw ? tile('Best swing by win rate', bw.s.name, bw.st, seasonsLine(bw)) : tile('Best swing by win rate', DASH, null, 'no matches in this selection'));
-      tiles.push(ww ? tile('Worst swing by win rate', ww.s.name, ww.st, seasonsLine(ww)) : tile('Worst swing by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(bw ? tile('Best swing by win rate', bw.s.name, bw.st, seasonsLine(bw), bw.ms) : tile('Best swing by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(ww ? tile('Worst swing by win rate', ww.s.name, ww.st, seasonsLine(ww), ww.ms) : tile('Worst swing by win rate', DASH, null, 'no matches in this selection'));
       tiles.push(tile('Swing opener', 'First event of a swing', opener.length ? calStat(opener) : null,
-        restSt.n ? 'rest of the swing: ' + wordPct(restSt.pct) + ' win rate' + (restSt.priced >= CAL_MIN && restSt.y != null ? ' ' + MIDDOT + ' ' + signed(restSt.y, 1, '%') + ' yield' : '') : ''));
+        restSt.n ? 'rest of the swing: ' + wordPct(restSt.pct) + (restSt.priced >= CAL_MIN && restSt.y != null ? ' ' + MIDDOT + ' ' + signed(restSt.y, 1, '%') + ' yield' : '') : '', opener));
     } else {
       var bm = pickOf(moRated, 1), wm = pickOf(moRated, -1);
-      tiles.push(bm ? tile('Best month by win rate', bm.name, bm.st, seasonsLine(bm)) : tile('Best month by win rate', DASH, null, 'no matches in this selection'));
-      tiles.push(wm ? tile('Worst month by win rate', wm.name, wm.st, seasonsLine(wm)) : tile('Worst month by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(bm ? tile('Best month by win rate', bm.name, bm.st, seasonsLine(bm), bm.ms) : tile('Best month by win rate', DASH, null, 'no matches in this selection'));
+      tiles.push(wm ? tile('Worst month by win rate', wm.name, wm.st, seasonsLine(wm), wm.ms) : tile('Worst month by win rate', DASH, null, 'no matches in this selection'));
       tiles.push(tile('Round 1 record', 'First match at an event', r1.length ? calStat(r1) : null,
-        laterSt.n ? 'later rounds: ' + wordPct(laterSt.pct) + ' win rate' + (laterSt.priced >= CAL_MIN && laterSt.y != null ? ' ' + MIDDOT + ' ' + signed(laterSt.y, 1, '%') + ' yield' : '') : ''));
+        laterSt.n ? 'later rounds: ' + wordPct(laterSt.pct) + (laterSt.priced >= CAL_MIN && laterSt.y != null ? ' ' + MIDDOT + ' ' + signed(laterSt.y, 1, '%') + ' yield' : '') : '', r1));
     }
     var col2 = function (big, bigCol, label, sub, first) {
       return '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;border-left:1px solid ' + (first ? 'transparent' : 'var(--edge-6)') + ';">' +
@@ -11461,7 +11463,10 @@
       tiles.map(function (t, i) {
         var st = t.st, wr = st && st.n >= CAL_MIN ? wordPct(st.pct) : DASH;
         var yTxt = st ? yieldTxt(st) : DASH, yCol = yTxt === DASH ? 'var(--text-label)' : signColour(Math.round(st.y * 10) / 10);
-        return '<div style="padding:16px 18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;min-width:0;background:var(--card);border:1px solid var(--pp-x-edge-9);border-radius:11px;">' +
+        var open = !t.pend && t.ms && t.ms.length;
+        calTileSets[i] = open ? { title: t.cap + ' ' + MIDDOT + ' ' + t.name, ms: t.ms } : null;
+        return '<div' + (open ? ' data-pp2="cal-cell2" data-v="tile|' + i + '" role="button" tabindex="0" class="pp2-calc" title="' + esc('Open the ' + t.ms.length + ' matches behind this') + '"' : '') +
+          ' style="' + (open ? 'cursor:pointer;' : '') + 'padding:16px 18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;min-width:0;background:var(--card);border:1px solid var(--pp-x-edge-9);border-radius:11px;">' +
           '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);">' + t.cap + '</span>' +
           '<span style="font-size:16px;font-weight:700;line-height:1.1;color:' + (t.name === DASH ? 'var(--text-label)' : 'var(--text)') + ';max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (t.name === '&nbsp;' ? t.name : esc(t.name)) + '</span>' +
           '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-top:1px solid var(--edge-6);padding-top:10px;">' +
@@ -11587,7 +11592,7 @@
       });
     var vsRow = '<span style="' + LAB + 'padding:10px 8px 10px 0;' + RULE + '">Vs others</span>' +
       cellsOf(function (r) {
-        if (r.team) return cellT('not in yield', 'font-size:9.5px;font-weight:700;color:' + FAINT + ';');
+        if (r.team) return cellT('not in yield', 'font-size:9.5px;font-weight:700;letter-spacing:-0.04em;color:' + FAINT + ';');
         if (pend) return cellT('&nbsp;');
         if (!r.ok) return cellT(r.n ? DASH + ' ' + MIDDOT + ' ' + r.n : DASH, 'font-size:10.5px;font-weight:700;color:' + FAINT + ';');
         var thin = r.n < CAL_THIN;
@@ -11640,12 +11645,15 @@
     ['Vs others', 'The swing\u2019s yield minus the yield of every other swing combined. Team events are left out of every yield figure.'],
     ['Dash', 'Rates show from five priced matches up. Under five, a dash with the count.'],
     ['Consistent', 'Seasons the swing finished above .500, out of the seasons he actually played it.']] };
+  var calTileSets = [];   // the matches behind each Calendar tile, written by the tiles as they paint (same render)
   function calDrawerV2(p, M, cols, view) {
     var key = state.calCellV2;
     if (!key) return '';
     var parts = key.split('|'), y = parts[2], col = cols.filter(function (c) { return c.key === parts[0] + '|' + parts[1]; })[0];
-    if (!col) return '';
-    var ms = M.filter(function (x) { return x.r.year === y && col.pred(x); });
+    var tset = parts[0] === 'tile' ? calTileSets[+parts[1]] : null;   // a tile's box: every season, newest first
+    if (!col && !tset) return '';
+    if (tset) col = { pred: function () { return false; }, title: function () { return tset.title; } };
+    var ms = tset ? tset.ms : M.filter(function (x) { return x.r.year === y && col.pred(x); });
     var M_ = 'font-family:\'IBM Plex Mono\',monospace;', st = calStat(ms), pend = shardPending(p);
     // founder 2026-10-22: a walkover is a row in every match list, counted nowhere (no W–L, no price, no sheet)
     var wos = calSpineAll(p).filter(function (r) { return r.wo && r.year === y; }).map(function (r) {
@@ -11663,21 +11671,26 @@
     // tournament its own list box (name · grey record · surface · speed chip · P&L at the right), earliest first; rows
     // carry the Sets pill (green / red on a 5% wash), never a square. A walkover = the WO chip, no score, no price.
     var srcOf = {}; listed.forEach(function (x) { srcOf[x.r.date + '|' + (x.r.opp || '')] = x.r; });
-    var GRIDC = 'display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 56px 44px 44px 56px;gap:0 10px;align-items:center;';
+    var GRIDC = 'display:grid;grid-template-columns:minmax(0,0.85fr) 34px minmax(0,1.15fr) 56px 44px 44px 56px;gap:0 10px;align-items:center;';   // founder 2026-12-10: 740 box, wider score track (a five-set score was cut)
     var pl2 = function (c) { return c == null ? DASH : signed(c / 100, 2, 'u'); };
     var order = [], byEv = {};
+    var evName = {};
     rows.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).forEach(function (r) {
-      var k = r.event || DASH;
-      if (!byEv[k]) { byEv[k] = []; order.push(k); }
+      // a tile's box spans seasons: one list box per edition (season + event), the season after the name
+      var yr = tset ? String((srcOf[r.date + '|' + (r.opp || '')] || {}).year || String(r.date).slice(0, 4)) : '';
+      var k = (tset ? yr + '|' : '') + (r.event || DASH);
+      if (!byEv[k]) { byEv[k] = []; order.push(k); evName[k] = { n: r.event || DASH, y: yr }; }
       byEv[k].push(r);
     });
+    if (tset) order.reverse();
     var groupsHtml = order.map(function (k) {
       var rs = byEv[k], gw = 0, gl = 0, gc = 0, gp = 0;
       rs.forEach(function (r) { if (r.wo) return; if (r.won) gw++; else gl++; var src = srcOf[r.date + '|' + (r.opp || '')] || r; if (src.cents != null) { gp++; gc += src.cents; } });
       var surf = rs[0].surface ? surfaceWord(rs[0].surface) : '';
       return '<div data-pp2-calgrp="1" style="display:flex;flex-direction:column;background:var(--pp-x-inner);border:1px solid var(--edge-6);border-radius:12px;padding:4px 14px 6px;">' +
         '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:10px 0 9px;">' +
-          '<span style="font-size:13px;font-weight:700;color:var(--text);">' + tournLinkHtml(tournDisplayName(k, null) || k, k, (rs[0].tier || rs[0].level) === 'atp') + '</span>' +
+          '<span style="font-size:13px;font-weight:700;color:var(--text);">' + tournLinkHtml(tournDisplayName(evName[k].n, null) || evName[k].n, evName[k].n, (rs[0].tier || rs[0].level) === 'atp') +
+            (evName[k].y ? ' <span style="font-weight:500;color:var(--text-label);">' + esc(evName[k].y) + '</span>' : '') + '</span>' +
           '<span style="' + M_ + 'font-size:11px;color:var(--text-label);">' + esc(recordText(gw, gl) + (surf ? ' ' + MIDDOT + ' ' + surf : '')) + '</span>' +
           evSpeedChip(rowSpeedGap(rs[0])) +
           '<span style="margin-left:auto;' + M_ + 'font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:' + (pend || !gp ? 'var(--text-label)' : signColour(gc)) + ';">' + (pend ? '&nbsp;' : gp ? pl2(gc) : DASH) + '</span></div>' +
@@ -11697,7 +11710,7 @@
             '<span style="' + M_ + 'font-size:11.5px;text-align:right;color:' + plc.c + ';">' + plc.t + '</span></div>';
         }).join('') + '</div>';
     }).join('');
-    var kicker = (view === 'swing' ? 'Swing' : 'Month') + ' ' + MIDDOT + ' ' + (calSurfOf() === 'all' ? 'all surfaces' : calSurfOf().toLowerCase()) +
+    var kicker = (tset ? (calWinOf() === 'l52' ? 'Last 52 weeks' : 'Career') : view === 'swing' ? 'Swing' : 'Month') + ' ' + MIDDOT + ' ' + (calSurfOf() === 'all' ? 'all surfaces' : calSurfOf().toLowerCase()) +
       (wos.length ? ' ' + MIDDOT + ' ' + wos.length + ' walkover' + (wos.length === 1 ? '' : 's') + ', not counted' : '');
     var tileC = function (label, value, color, sub) {
       return '<div style="display:flex;flex-direction:column;gap:6px;background:var(--pp-x-inner);border:1px solid var(--edge-6);border-radius:11px;padding:12px 14px;min-width:0;">' +
@@ -11724,7 +11737,7 @@
     return '<div class="pp2-drillbox" data-pp2-drawer="cal" data-pp2-cal-drill="1" data-pp2-drillbox="1" style="position:fixed;inset:0 0 0 var(--sf-side, 0px);z-index:66;' +
         'background:var(--pp-x-backdrop);display:flex;align-items:safe center;justify-content:center;padding:40px 20px;overflow-y:auto;clip-path:inset(0);text-align:left;">' +
       '<div data-pp2="cal-cell2" style="position:absolute;inset:0;"></div>' +
-      '<div data-pp2="card" style="position:relative;width:100%;max-width:680px;max-height:calc(calc(100vh / var(--sf-z, 1)) - 80px);background:var(--card);border:1px solid var(--edge-16);' +
+      '<div data-pp2="card" style="position:relative;width:100%;max-width:740px;max-height:calc(calc(100vh / var(--sf-z, 1)) - 80px);background:var(--card);border:1px solid var(--edge-16);' +
         'border-radius:16px;box-shadow:var(--pp-x-shadow-box);overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;cursor:default;">' +
         '<div style="display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid ' + EDGE_8 + ';">' +
           '<div style="display:flex;flex-direction:column;gap:5px;min-width:0;"><span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);text-wrap:pretty;">' + esc(col.title(y)) + '</span>' +

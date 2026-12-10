@@ -144,6 +144,26 @@ H.check('drill · a calendar record opens in the middle of the screen', () => {
   assert(/align-items:safe center;justify-content:center;/.test(box[0]) && !/align-items:flex-start/.test(box[0]), 'the drill box is not centred');
 });
 
+// founder 2026-12-10: the four tiles (Best surface, Best / Worst swing, Swing opener) open the matches behind their figure
+H.check('drill · every calendar tile with matches opens its own matches, and the box record is the tile\'s', () => {
+  const html0 = cal();
+  const tiles = /data-pp2-caltiles="1"[\s\S]*?(?=<div data-pp2-calsc="a")/.exec(html0)[0];
+  const keys = [...tiles.matchAll(/data-pp2="cal-cell2" data-v="(tile\|\d)"/g)].map(m => m[1]);
+  assert(keys.length >= 1, 'no clickable tile');
+  keys.forEach(key => {
+    const tile = tiles.slice(tiles.indexOf('data-v="' + key + '"'));
+    const rec = (/>(\d+–\d+)<\/span>/.exec(tile) || [])[1];
+    const html = cal({ calCellV2: key });
+    assert(html.includes('data-pp2-cal-drill="1"'), key + ' opens no box');
+    const box = html.slice(html.indexOf('data-pp2-cal-drill="1"'));
+    const boxRec = (/data-pp2-caltiles2="1"[\s\S]*?>Record<\/span><span[^>]*>(\d+–\d+)</.exec(box) || [])[1];
+    assert(rec && boxRec === rec, key + ': the box record ' + boxRec + ' is not the tile\'s ' + rec);
+  });
+  // control: a key no tile owns opens nothing
+  assert(!cal({ calCellV2: 'tile|9' }).includes('data-pp2-cal-drill="1"'), 'an unknown tile opens a box');
+});
+
+
 // ── hover ───────────────────────────────────────────────────────────────────────────────────────────────────
 const hoverOk = css => {
   assert(/\.pp2-strip-cell\[data-pp2\]:hover\{box-shadow:inset 0 0 0 1px /.test(css), 'the W/L squares have no hover outline');
