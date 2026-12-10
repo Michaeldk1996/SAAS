@@ -7181,7 +7181,17 @@
           'white-space:nowrap;">' + esc((e.davis ? '' : (e.finish || DASH) + ' ' + MIDDOT + ' ') +
           recordText(e.won, e.lost)) + '</span>' +
           // founder 2026-12-10: an edition with no speed reading carries no chip (was "Speed —")
-          (function (g) { return g == null || !isFinite(g) ? '' : evSpeedChip(g); })(rowSpeedGap(e.matches && e.matches[0])) + '</span>';
+          // founder 2026-12-10 ("see the court speed of each venue … Roland Garros 2026, Roland Garros 2025"): the edition's
+          // own speed reading, looked up by the TOURNAMENT and the edition's year (the match rows carry no event name, so
+          // the old lookup on a match found no venue and every chip read a dash). No reading for that year = no chip.
+          (function () {
+            var names = [t.name, t.display, regKey], g = null;
+            for (var i = 0; i < names.length && g == null; i++) {
+              if (!names[i]) continue;
+              try { g = spdEditionGap(speedRowOf({ event: names[i], tournament: names[i], surface: t.surface ? String(t.surface).toLowerCase() : null, year: String(e.year) })); } catch (x) { g = null; }
+            }
+            return g == null || !isFinite(g) ? '' : evSpeedChip(g);
+          })() + '</span>';
       return grp + e.matches.map(function (m) {
         var wl = m.won ? 'var(--pos)' : 'var(--neg)';
         // §3: only advertise a click the sheet can actually resolve. The sheet

@@ -753,3 +753,11 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     tiles and cells a 24% ring on their own corners. One rule (`liftCss`, `LIFT_ROWS` / `LIFT_TILES`); the gliding
     light is off (`PROFILE_HOVER = 'lift'`; `'light'` restores it). No hover fill anywhere. The other pages of the
     site move to the same lift page by page. **Test:** `tools/test-pp2-reconcile.js` "the profile is not on the lift hover".
+  - **Record per tournament: every edition shows its court speed (founder 2026-12-10).** In the history box, each
+    edition header ("Roland Garros 2026 · Won · 7–0") carries the Speed chip for THAT edition: the venue's reading for
+    the edition's year against that year's surface average, signed, two decimals (the Court speed record's own figure,
+    `spdEditionGap`; Roland Garros 2026 +0.14, 2025 −0.05). The lookup is by the tournament and the edition's year —
+    never by a match row, which carries no event name (that lookup found no venue and every chip read a dash). An
+    event with no rated venue (Davis Cup, Laver Cup, United Cup, ATP Cup, the Olympics, a discontinued event) carries
+    no chip, never "Speed —". **Test:** on a rated event every edition header holds a `data-evsp` chip; the 2026 chip
+    equals the Calendar box's chip for the same event and year.
