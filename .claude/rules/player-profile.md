@@ -692,3 +692,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     Market edge band rule (n ÷ Σ price), which holds inside one band only: across mixed prices it read 58.4% for Zverev
     on hard against 69.1% won and −10.8u. The tile's hover states the priced count and his rate on those matches.
     **Test:** `tools/test-pp5-r1.js` (needs 59.5% over prices 1.50, 2.40, 1.90, 1.30).
+  - **A tournament named in a profile box opens its Tournaments page** (the Record per tournament link: `tournLinkHtml`,
+    `data-pp2="tourn-page"`, white, underline on hover): the Recent form ledger groups, every drill box's groups, and the
+    event cell / header of the Level & round, Match-up, Market edge, Court speed and Calendar match lists. Only a
+    tour-level event the Tournaments registry holds links; a Challenger / ITF event, Davis Cup and any name the registry
+    lacks stay plain text. Clicking the name never opens the match sheet. **Test:** click a linked name: the
+    Tournaments page opens on that event (`tourxState.tsSel` = its registry key).

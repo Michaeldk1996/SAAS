@@ -1727,7 +1727,7 @@
         var rec = formRate(g.rows.map(function (x) { return x.m; }));
         return '<div class="pp2-ledger-event" style="display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;' +
             'padding:12px 8px 6px;border-top:1px solid var(--line);">' +
-            '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc(g.ev) + '</span>' +
+            '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + tournLinkHtml(g.ev, g.ev, (g.first.tier || g.first.level) === 'atp') + '</span>' +
             '<span style="' + MONO + 'font-size:10.5px;color:var(--text-label);">' +
               // founder 2026-12-10: no surface on record (Davis Cup) = the segment is left out, never a lone dash
               esc((surfaceWord(g.surface) === DASH ? '' : surfaceWord(g.surface) + ' ' + MIDDOT + ' ') + rec.won + ENDASH + rec.lost) + '</span>' + evSpeedChip(rowSpeedGap(g.first)) +
@@ -5066,10 +5066,21 @@
   }
   // founder 2026-12-10: a tour-level group prints the site's ONE event name ("Shanghai" -> Shanghai Masters), as the
   // ledger does; display only (the grouping key stays r.event). Challenger / ITF groups keep their own name.
+  function drillRowTour(r) {
+    return String((r.m && r.m.tier) || r.tier || '').toLowerCase() === 'atp' || !!(r.level && !/chall|itf/i.test(String(r.level)) && r.tier !== 'chitf');
+  }
   function drillEventName(r) {
     var n = r.event || DASH;
-    var tour = String((r.m && r.m.tier) || r.tier || '').toLowerCase() === 'atp' || (r.level && !/chall|itf/i.test(String(r.level)) && r.tier !== 'chitf');
-    return tour && n !== DASH && typeof window.sfEventName === 'function' ? window.sfEventName(n) || n : n;
+    return drillRowTour(r) && n !== DASH && typeof window.sfEventName === 'function' ? window.sfEventName(n) || n : n;
+  }
+  // founder 2026-12-10: a tournament named in a profile box opens its Tournaments page (the Record per tournament
+  // link: data-pp2="tourn-page", white, underline on hover). Only a tour-level event the Tournaments registry holds
+  // links (`tour` false = never: a Challenger in Rome must not open the Italian Open); anything else is plain text.
+  function tournLinkHtml(text, rawName, tour) {
+    var key = tour !== false && text && text !== DASH && typeof window.pp2TournamentKey === 'function' ? window.pp2TournamentKey(rawName || text, text) : null;
+    if (!key) return esc(text);
+    return '<span data-pp2="tourn-page" data-v="' + esc(key) + '" class="pp2-tlink" title="Open ' + esc(text) + ' ' + RARROW + ' Tournaments" ' +
+      'style="cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;">' + esc(text) + '</span>';
   }
   function drillBodyHtml(rows, from, to, pg) {
     return rows.slice(from, to).map(function (r) {
@@ -5082,7 +5093,7 @@
         grp = '<div style="grid-column:1 / -1;display:flex;align-items:center;gap:10px;' +
           'padding:9px 0 5px;border-top:1px solid var(--line);">' +
           '<div style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;">' +
-            esc(drillEventName(r)) + '</div>' +
+            tournLinkHtml(drillEventName(r), r.event, drillRowTour(r)) + '</div>' +
           '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--text-label);' +
             'white-space:nowrap;">' + esc(eventMetaOf(r, pg.multiYear)) + '</div>' + evSpeedChip(rowSpeedGap(r)) + '</div>';
       }
@@ -7810,7 +7821,7 @@
       wo ? { html: '' } : { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (r.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
       { html: fbDate(r.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: drawOppHtml(r), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
-      { html: esc(tournDisplayName(m.t, null) || DASH), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
+      { html: tournLinkHtml(tournDisplayName(m.t, null) || DASH, m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
       { html: esc(r.round || m.rd || DASH), style: M + 'font-size:10.5px;color:var(--text-label);' },
       { html: wo ? 'WO' : esc(r.sc.text || DASH), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' }
     ];
@@ -7954,7 +7965,7 @@
           { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (t.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
           { html: fbDate(r.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
           { html: drawOppHtml(r), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
-          { html: esc(tournDisplayName(r.m.t, null) || DASH), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
+          { html: tournLinkHtml(tournDisplayName(r.m.t, null) || DASH, r.m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
           { html: esc(r.round || r.m.rd || DASH), style: M + 'font-size:10.5px;color:var(--text-label);' },
           { html: esc(r.sc.text || DASH), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
           // the set as the file holds it, the loser's tiebreak points in brackets (the winner's are not stored: a Slam's
@@ -8313,7 +8324,7 @@
         hook: st === 'wo' ? '' : 'data-pp2="draw-sheet" data-v="' + r.i + '" ', won: r.won, wo: st === 'wo',
         date: c && /^\d{4}-\d{2}-\d{2}/.test(String(c.date || '')) ? String(c.date).slice(0, 10) : r.date,
         oppHtml: drawOppHtml(r),
-        event: tournDisplayName(r.m.t, null) || DASH, round: r.m.rd || DASH,
+        event: tournDisplayName(r.m.t, null) || DASH, eventRaw: r.m.t, round: r.m.rd || DASH,
         score: scoreWithStatus({ wo: st === 'wo', retired: st === 'ret' }, r.sc.text || null),
         scoreOn: !!(r.sc.text || st), scoreWrap: true,
         price: r.price != null ? Number(r.price) : null, oppPrice: r.oppPrice != null ? Number(r.oppPrice) : null,
@@ -9977,7 +9988,7 @@
         { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
         { html: fbDate(m.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: esc(mkOppName(m.opp)), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
-        { html: esc(tournDisplayName(m.event, null) || DASH), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
+        { html: tournLinkHtml(tournDisplayName(m.event, null) || DASH, m.event), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
         { html: esc(shortRound(m.round)), style: M + 'font-size:10.5px;color:var(--text-label);' },
         { html: esc(sc || (m.ret ? 'ret.' : DASH)), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: m.price.toFixed(2), style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
@@ -11630,7 +11641,7 @@
       var surf = rs[0].surface ? surfaceWord(rs[0].surface) : '';
       return '<div data-pp2-calgrp="1" style="display:flex;flex-direction:column;background:var(--pp-x-inner);border:1px solid var(--edge-6);border-radius:12px;padding:4px 14px 6px;">' +
         '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:10px 0 9px;">' +
-          '<span style="font-size:13px;font-weight:700;color:var(--text);">' + esc(tournDisplayName(k, null) || k) + '</span>' +
+          '<span style="font-size:13px;font-weight:700;color:var(--text);">' + tournLinkHtml(tournDisplayName(k, null) || k, k, (rs[0].tier || rs[0].level) === 'atp') + '</span>' +
           '<span style="' + M_ + 'font-size:11px;color:var(--text-label);">' + esc(recordText(gw, gl) + (surf ? ' ' + MIDDOT + ' ' + surf : '')) + '</span>' +
           evSpeedChip(rowSpeedGap(rs[0])) +
           '<span style="margin-left:auto;' + M_ + 'font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:' + (pend || !gp ? 'var(--text-label)' : signColour(gc)) + ';">' + (pend ? '&nbsp;' : gp ? pl2(gc) : DASH) + '</span></div>' +
@@ -12983,7 +12994,7 @@
       var CELL = 'padding:8px 0;border-top:1px solid var(--edge-6);display:flex;align-items:center;';
       var body = groupsE.map(function (G) {
         return '<span data-pp2-spdgroup="1" style="grid-column:1 / -1;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;padding:14px 0 8px;border-top:1px solid var(--edge-6);min-width:0;">' +
-            '<span style="font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;">' + esc((tournDisplayName(G.event, null) || DASH) + ' ' + G.year) + '</span>' +
+            '<span style="font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;">' + tournLinkHtml(tournDisplayName(G.event, null) || DASH, G.event) + esc(' ' + G.year) + '</span>' +   // Court speed is ATP only (round 5)
             '<span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;">' + esc([G.surf, G.level].filter(Boolean).join(' ' + MIDDOT + ' ')) + '</span>' +
             evSpeedChip(G.gap) +
           '</span>' +
@@ -13198,7 +13209,7 @@
           'padding:10px 0 4px;">' +
           // tournDisplayName(name, null) — the tier has its own meta, so it is not appended twice.
           '<span style="font-size:12.5px;font-weight:700;white-space:nowrap;">' +
-            esc(tournDisplayName(m.event, null) + ' ' + m.date.slice(0, 4)) + '</span>' +
+            tournLinkHtml(tournDisplayName(m.event, null), m.event) + esc(' ' + m.date.slice(0, 4)) + '</span>' +
           '<span style="' + MONO + 'font-size:10.5px;color:var(--text-label);white-space:nowrap;">' +
             esc([surfWord, m.level || groupLevel[g]].filter(Boolean).join(' ' + MIDDOT + ' ')) + '</span>' +
         '</div>';
@@ -14076,7 +14087,7 @@
         { html: '' },
         { html: fbDate(m.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: esc(initialSurname(m.opp || '') || DASH), style: 'font-size:12.5px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
-        { html: esc(tournDisplayName(m.event, null) || DASH), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
+        { html: tournLinkHtml(tournDisplayName(m.event, null) || DASH, m.event), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
         { html: esc(m.round || DASH), style: M + 'font-size:10.5px;color:var(--text-label);' },
         { html: m.wo ? '<span style="' + M + 'font-size:8.5px;padding:1px 5px;border-radius:4px;background:var(--wash-6, color-mix(in srgb, var(--text) 6%, transparent));border:1px solid var(--edge-10);color:var(--text-label);">WO</span>' : ENDASH,
           style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
@@ -14089,7 +14100,7 @@
       fbResCell(m),
       { html: fbDate(m.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: esc(initialSurname(m.opp || '') || DASH), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
-      { html: esc(tournDisplayName(m.event, null) || DASH), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
+      { html: tournLinkHtml(tournDisplayName(m.event, null) || DASH, m.event), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
       { html: esc(m.round || DASH), style: M + 'font-size:10.5px;color:var(--text-label);' },
       { html: esc(String(m.score || DASH).replace(/,\s*/g, ' ')), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: m.price != null ? Number(m.price).toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
@@ -14498,7 +14509,7 @@
         x.oppHtml + '</span>' +
       '<span ' + hook + 'style="' + cur + cell + 'font-size:12px;color:var(--text-label);overflow:hidden;' +
         'text-overflow:ellipsis;white-space:nowrap;">' +
-        esc(x.event) + '</span>' +
+        tournLinkHtml(x.event, x.eventRaw, x.tour) + '</span>' +
       '<span ' + hook + 'style="' + cur + cell + mono + 'font-size:10.5px;color:var(--text-label);">' +
         esc(x.round) + '</span>' +
       '<span ' + hook + 'style="' + cur + cell + mono + 'font-size:11px;white-space:' + (x.scoreWrap ? 'normal' : 'nowrap') + ';color:' +
@@ -14534,7 +14545,7 @@
         // Founder 2026-10-31: a listed walkover row opens no match sheet (no ball was played) — it is listed, not a link.
         hook: m.wo ? '' : sheetHook(m.sheetId || (m.date + '|' + m.opp)), won: m.won, date: m.date, wo: !!m.wo, unconf: !!m.unconf,
         oppHtml: esc(m.opp ? styleOppName(m.opp) : DASH),
-        event: tournDisplayName(m.event, null) || DASH, round: m.round || DASH,
+        event: tournDisplayName(m.event, null) || DASH, eventRaw: m.event, round: m.round || DASH,
         // Set scores where recentForm reaches, space-separated ("4-6 3-6"); the
         // retired/walkover marker either way; an honest dash outside that window.
         score: scoreWithStatus(m, s ? s.replace(/,\s*/g, ' ') : s), scoreOn: !!(s || matchStatus(m)),
