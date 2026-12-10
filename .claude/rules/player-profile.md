@@ -707,3 +707,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     box keeps the gliding white light for now** (`GLIDE_SEL`: one faint `--text` 7% light that slides to the hovered row,
     tile or Calendar cell) until he moves it. Neither hover fills a row's own background. **Test:** hover "20–4" in
     Career record: a ring about 16px wider than the number, `translateY(-1px)`, and no glide element lit.
+  - **Career record filter band (founder 2026-12-10, filter polish).** The window pills read **Last 52 weeks · Career**
+    ("All time" is retired: every other box, the box behind a figure and the Record by surface sub-line say "Career");
+    pills are 12px like the other boxes' filters; the band is 14px top and bottom, 24px from the left so the pills start
+    on the content's edge (supersedes the export careerBand's 11.5px pills and 20/24 band). An idle pill lifts 1px with
+    a brighter edge on hover and presses on click. The tile on the profile keeps "all-time" in its support line.
+    **Test:** `tools/test-pp7.js` "career band".

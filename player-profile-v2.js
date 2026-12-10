@@ -436,6 +436,10 @@
         '.pp2-drillrole{transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease;}' +
         '.pp2-drillrole:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
         '.pp2-drillrole:active{transform:translateY(0) scale(.99);}' +
+        // the filter pills of this box: an idle pill rises 1px and its edge brightens; it presses down on click
+        '.pp2-v5seg[data-pp2^="career-"]{transition:transform .16s ease,border-color .16s ease,color .12s ease,background .12s ease;}' +
+        '.pp2-v5seg[data-pp2^="career-"]:not([aria-pressed="true"]):hover{transform:translateY(-1px);border-color:color-mix(in srgb, var(--text) 24%, transparent)!important;}' +
+        '.pp2-v5seg[data-pp2^="career-"]:active{transform:translateY(0) scale(.98);}' +
         '.pp2-dlrow{margin:0 -8px;padding:0 8px;border-radius:8px;transition:box-shadow .16s ease,transform .16s ease;}' +
         '.pp2-dlrow:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
         '.pp2-dlrow:active{transform:translateY(0) scale(.998);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);}'
@@ -5515,10 +5519,13 @@
   function careerTabsHtml() {
     var tab = state.careerTab === 'ratings' ? 'ratings' : 'record';
     // final 2026-11-26 (export careerBand): loose pills 11.5 pad 6/13 r8, gap 8, a 1px divider before the tier pills; band pad 20/24
-    var win = calPills('career-scope', [['l52', 'Last 52 weeks'], ['career', 'All time']], state.careerScope === 'l52' ? 'l52' : 'career', 11.5,
+    // founder 2026-12-10 (filter polish): the window reads "Career", the word every other box and the box behind a
+    // figure use (was "All time"); pills at 12px like the other boxes' filters; the band 14px tall-side (was 20), still
+    // 24 from the left so the pills start on the content's own edge.
+    var win = calPills('career-scope', [['l52', 'Last 52 weeks'], ['career', 'Career']], state.careerScope === 'l52' ? 'l52' : 'career', 12,
       function (t) { return ' data-scope="' + t[0] + '"'; });
-    var tier = tab === 'record' ? '<span style="width:1px;height:18px;background:var(--edge-10);margin:0 6px;"></span>' + calPills('career-tier', CAREER_TIERS, careerTier(), 11.5) : '';
-    return bandBox(win + tier, tab === 'ratings' ? 'joined-8' : 'joined-card', 'padding:20px 24px;gap:8px;');
+    var tier = tab === 'record' ? '<span style="width:1px;height:18px;background:var(--edge-10);margin:0 6px;"></span>' + calPills('career-tier', CAREER_TIERS, careerTier(), 12) : '';
+    return bandBox(win + tier, tab === 'ratings' ? 'joined-8' : 'joined-card', 'padding:14px 24px;gap:8px;');
   }
 
   // ── the WINDOW control, `Career | Last 52` — now in the tab row (TEN-384) ──
@@ -5853,7 +5860,7 @@
       // whose first line is the rate, so the rate keeps the hero's baseline and the mark takes a second line.
       // profile v2 (founder 2026-11-09): no small-sample mark — a 5–9 rate prints like any other
     }
-    var scopeCaps = isL52 ? 'Last 52 weeks' : 'All time';
+    var scopeCaps = isL52 ? 'Last 52 weeks' : 'Career';
     // v5 §1: title 18/800 ("Last 52 weeks" / "Career") over a 13 grey "tier · n matches" | record 26 mono 700 + win rate 14 grey
     var hero = '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;">' +
       '<div style="display:flex;flex-direction:column;gap:4px;min-width:0;">' +

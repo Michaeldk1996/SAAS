@@ -241,7 +241,7 @@ const toolbarOk = X => {
   const c = X.calHeadRow(p, '');
   assert(/data-pp2-calbar="1" style="[^"]*padding:10px 12px;[^"]*border-radius:12px;/.test(c) && /padding:6px 13px;border-radius:8px;font-size:12px;/.test(c), 'calendar bar');
   const cr = X.careerTabsHtml();
-  assert(/padding:6px 13px;border-radius:8px;font-size:11\.5px;/.test(cr) && /padding:20px 24px;gap:8px;/.test(cr), 'career band');
+  assert(/padding:6px 13px;border-radius:8px;font-size:12px;/.test(cr) && /padding:14px 24px;gap:8px;/.test(cr) && />Career</.test(cr) && !/All time/.test(cr), 'career band (founder 2026-12-10: 12px pills, 14/24 band, "Career")');
 };
 H.check('toolbar · compact bars (Court speed, Record per tournament, Calendar, Career record), the count and the reset', () => toolbarOk(I));
 H.mustFail('CONTROL · the pre-ruling tall Court speed bar fails', () => toolbarOk(mutant([["data-pp2-spdbar=\"1\" style=\"display:flex;align-items:center;gap:12px 10px;flex-wrap:wrap;margin-bottom:12px;padding:12px 14px;",
