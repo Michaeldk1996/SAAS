@@ -368,6 +368,11 @@
     '.pp2-psarch:hover{border-color:var(--edge-16)!important;}' +
     '.pp2-dnabox:hover{border-color:var(--edge-16)!important;}' +
     '.pp2-drillrole:hover{border-color:color-mix(in srgb, var(--text) 28%, transparent)!important;}' +
+    // founder 2026-12-10: a clickable As favourite / As underdog tile carries the site's chevron in its top-right corner
+    // (out of the flow: the tile's size and one-line text are unchanged); it turns down and brightens while its filter is on
+    '.pp2-drillrole,.pp2-calrole{position:relative;}' +
+    '.pp2-drillrole::after,.pp2-calrole::after{content:"\u203A";position:absolute;top:7px;right:10px;font-size:15px;font-weight:700;line-height:1;color:var(--text-label);pointer-events:none;transition:transform .16s ease,color .16s ease;}' +
+    '.pp2-drillrole[aria-pressed="true"]::after,.pp2-calrole[aria-pressed="true"]::after{transform:rotate(90deg);color:var(--text);}' +
     '.pp2-stytile:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;transform:translateY(-1px);}' +
     '.pp2-stydot.pp2-hov,.pp2-stydot:hover{background:var(--link)!important;border-color:var(--link)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent)!important;z-index:2;}' +
     '.pp2-stycode:hover{color:var(--text)!important;font-weight:700!important;}' +
