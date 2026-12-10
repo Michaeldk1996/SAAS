@@ -142,8 +142,8 @@ check('Match-up: a thin dot sits at its own rate (hollow, no label), as the refe
   /var yv = d\.pct;/.test(SRC) && /var vals = pts\.map\(function \(d\) \{ return d\.pct; \}\);/.test(SRC) || 'thin dot');
 check('Record per tournament: nothing matching = "No tournaments match these filters" + "Back to ATP · all surfaces" (final 2026-11-26)', () =>
   /No tournaments match these filters/.test(SRC) && /data-pp2="tourn-reset"/.test(SRC) && !/No tournament matches that search/.test(SRC) || 'tourn empty');
-check('Money in units (founder 2026-11-14): no match-list P&L or drawer headline prints a %', () =>
-  !/signed\(m\.pl \|\| 0, 2, '%'\)/.test(SRC) && !/fig: signed\(b\.u, 1, '%'\)/.test(SRC) && /\(has \? signed\(s\.u, 2, 'u'\) : DASH\)/.test(SRC) || 'units');
+check('Yield in % (founder 2026-12-10, replaces "money in units" 2026-11-14): the Market edge tiles and the band box print %, never units', () =>
+  /\(has \? signed\(s\.y, 1, '%'\) : DASH\)/.test(SRC) && !/signed\(s\.u, 2, 'u'\)/.test(SRC) && !/fig: signed\(b\.u, 2, 'u'\)/.test(SRC) || 'units are back');
 const HOST = fs.readFileSync(path.join(ROOT, 'bsp-consult-dashboard.html'), 'utf8');
 check('Record per tournament: a priced retirement left out of Backing says "void" / "no units" beside its score (data review 2026-11-14)', () =>
   /settle: r\.price != null && window\.MarketEdgeCore \? window\.MarketEdgeCore\.retSettlement\(r\) : null/.test(HOST) &&

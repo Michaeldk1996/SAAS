@@ -6868,7 +6868,7 @@
     defs: [['W' + ENDASH + 'L', 'Main-draw wins and losses at that event across every edition.'],
       ['Win %', 'Wins divided by matches at that event.'],
       ['Wins ' + MIDDOT + ' losses', 'The bar is his win rate at that event. The small tick in the middle marks 50%.'],
-      ['Backing him', 'Units won or lost backing him at a flat 1 unit on every priced match there, closing price. A dash means no price on record.'],
+      ['Backing him', 'The yield backing him at a flat stake on every priced match there, closing price. A dash means no price on record.'],
       ['Pills', 'Level and surface keep only the events that match. Search finds an event by name.'],
       ['Tournament name', 'Opens the tournament page.']]
   };
@@ -6933,11 +6933,13 @@
     var lvl = state.tourLevel || 'ATP', word = lvl === 'all' ? '' : lvl + ' ';
     return list.length ? list.length + ' ' + word + 'tournament' + (list.length === 1 ? '' : 's') + ' ' + MIDDOT + ' ' + recordText(w, l) : 'No ' + word + 'tournaments';
   }
+  // founder 2026-12-10: Backing is the yield in %, never units (the host's units text is not printed)
+  function backYieldTxt(pl, n) { return n ? signed(100 * pl / n, 1, '%') : DASH; }
   function tournScopeLine(views) {
     var w = 0, l = 0, u = 0, pu = 0;
-    views.forEach(function (t) { w += t.won; l += t.lost; if (t.pinN) { u += t.pinPl; pu++; } });
+    views.forEach(function (t) { w += t.won; l += t.lost; if (t.pinN) { u += t.pinPl; pu += t.pinN; } });
     return 'Career ' + MIDDOT + ' ' + views.length + ' events ' + MIDDOT + ' ' + recordText(w, l) + ' ' + MIDDOT + ' ' + rateText0(w, l) +
-      (pu ? ' ' + MIDDOT + ' ' + signed(u, 1, 'u') + ' backing him' : '');
+      (pu ? ' ' + MIDDOT + ' ' + backYieldTxt(u, pu) + ' backing him' : '');
   }
   function renderTournModal(p) {
     var views = tournViews(p);
@@ -7018,7 +7020,7 @@
             (t.n ? 'var(--text)' : DASH_COLOUR) + ';">' + (t.n ? Math.round(pct) + '%' : DASH) + '</span>' +
           '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;white-space:nowrap;color:' +   // centred under its head
             (pin == null ? 'var(--text-label)' : pin > 0 ? 'var(--pos)' : pin < 0 ? 'var(--neg)' : 'var(--text-label)') + ';">' +
-            (t.backingPending ? BACKING_PEND_HTML : pin == null ? DASH : t.pinTxt || signed(pin, 1, 'u')) + '</span>' +
+            (t.backingPending ? BACKING_PEND_HTML : pin == null ? DASH : backYieldTxt(pin, t.pinN)) + '</span>' +
           '<span style="font-size:15px;font-weight:700;color:var(--text-label);line-height:1;pointer-events:none;">›</span>' +
         '</div>' +
         (open ? renderTournDetail(p, t, regKey) : '') +
@@ -7097,7 +7099,7 @@
     // the file's is W-L record / Best result / Sets won / Last played / Backing
     // him here. README §Fidelity makes the file the authority, so the file wins
     // and the difference is in the report.
-    var pinTxt = t.backingPending ? BACKING_PEND_HTML : t.pinN ? t.pinTxt || signed(t.pinPl, 1, 'u') : DASH;
+    var pinTxt = t.backingPending ? BACKING_PEND_HTML : t.pinN ? backYieldTxt(t.pinPl, t.pinN) : DASH;
     var pinColour = !t.pinN ? DASH_COLOUR : t.pinPl >= 0 ? 'var(--pos)' : 'var(--neg)';
     // The file's fifth-tile sub is "+3.4pt vs market". TEN-312 D6 gave it a
     // formula (win rate minus the de-vigged implied rate, n >= 5 priced) and
@@ -8007,8 +8009,8 @@
           : { label: 'Win rate', fig: s.win.toFixed(1) + '%', sub: recordText(s.w, s.l) + ' ' + MIDDOT + ' ' + s.n + ' matches' },
         S.join === 'pending' ? { label: 'Backing him', fig: '<span data-pp2-pending="spl-pl">&nbsp;</span>', sub: '&nbsp;' }
           : S.join !== 'ready' ? { label: 'Backing him', fig: DASH, figColor: 'var(--text-label)', sub: 'prices unavailable' }
-          : { label: 'Backing him', fig: priced.length ? signed(units, 2, 'u') : DASH, figColor: priced.length ? signColour(units) : 'var(--text-label)',
-            sub: priced.length ? signed(100 * units / priced.length, 1, '%') + ' yield ' + MIDDOT + ' ' + priced.length + ' priced' : 'no price on record' },
+          : { label: 'Backing him', fig: priced.length ? signed(100 * units / priced.length, 1, '%') : DASH, figColor: priced.length ? signColour(units) : 'var(--text-label)',
+            sub: priced.length ? priced.length + ' priced' : 'no price on record' },
         roleT('As favourite', roleSets.fav, 'fav'), roleT('As underdog', roleSets.dog, 'dog')
       ];
     } else if (view === 'sets') {
@@ -8427,7 +8429,7 @@
     // P&L with its denominator, always: "P&L +4.12u over 38 of 44 priced matches" (founder wording).
     var pl = pend ? '<span data-pp2-pending="draw-pl">&nbsp;</span>'
       : failed ? 'P&amp;L ' + DASH + ' ' + MIDDOT + ' prices unavailable'
-      : M.priced ? 'P&amp;L ' + signed(M.cents / 100, 2, 'u') + ' over ' + M.priced + ' of ' + listN + ' priced matches'
+      : M.priced ? 'Backing him ' + signed(M.cents / M.priced, 1, '%') + ' over ' + M.priced + ' of ' + listN + ' priced matches'
       : 'P&amp;L ' + DASH + ' ' + MIDDOT + ' 0 of ' + listN + ' priced matches';
     var plColour = !pend && !failed && M.priced ? (M.cents >= 0 ? 'var(--pos)' : 'var(--neg)') : 'var(--text-label)';
     var dot = '<span style="color:var(--text-label);">' + MIDDOT + '</span>';
@@ -8474,7 +8476,7 @@
       : '';
     var foot = '<div data-pp2-draw="note" style="font-size:12px;line-height:19.2px;color:var(--text-label);">' +
       'Price and Opp are closing prices, Pinnacle, else Bet365 (the Database archive) ' + MIDDOT +
-      ' P&amp;L is 1 unit flat on ' + esc(initialSurname(p.name)) + ' at his price ' + MIDDOT +
+      ' P&amp;L is the return on a flat stake on ' + esc(initialSurname(p.name)) + ' at his price ' + MIDDOT +
       ' a dash means no closing price on record' +
       (window.MarketEdgeCore && window.MarketEdgeCore.RET_SETTLE_NOTE ? ' ' + MIDDOT + ' <span data-ret-note="draw">' +
         esc(window.MarketEdgeCore.RET_SETTLE_NOTE) + '</span>' : '') +
@@ -9866,7 +9868,7 @@
           '<span data-mk-meta style="' + M + 'font-size:12px;color:var(--text-label);white-space:nowrap;">' + (s.n ? s.n + (s.n === 1 ? ' match' : ' matches') : 'no matches') + '</span></span>' +
         '<span style="display:flex;align-items:baseline;gap:10px;pointer-events:none;">' +
           '<span data-mk-yield style="' + M + 'font-size:26px;font-weight:700;line-height:1;color:' + (has ? 'var(--text)' : 'var(--pp-x-faint)') + ';">' +
-            (has ? signed(s.u, 2, 'u') : DASH) + '</span>' +   // founder 2026-11-14: money in units (the gap and the tour stay yields)
+            (has ? signed(s.y, 1, '%') : DASH) + '</span>' +   // founder 2026-12-10: the yield in %, never units (replaces 2026-11-14)
           '<span data-mk-gap style="' + M + 'font-size:13px;font-weight:700;color:' + (gap == null ? 'var(--text-label)' : signColour(gap)) + ';">' +
             (gap == null ? '' : signed(gap, 1, 'pp')) + '</span></span>' +
         '<span style="position:relative;display:block;height:4px;border-radius:2px;background:var(--pp-x-track-7);pointer-events:none;">' +
@@ -9957,8 +9959,8 @@
       '</div>';
     return { cards: cards, chart: chart, pool: pool };
   }
-  var MK_INFO1 = { what: 'What backing him at a flat 1 unit at closing returned, in all matches, as favourite and as underdog, and how that return built up over time.', defs: [
-    ['Units', 'Units won or lost at 1 unit on him, every priced match in the filter; the yield (return per unit staked) sits under it.'],
+  var MK_INFO1 = { what: 'What backing him at a flat stake at closing returned, in all matches, as favourite and as underdog, and how that return built up over time.', defs: [
+    ['Yield', 'The return per unit staked backing him at a flat stake, every priced match in the filter.'],
     ['+pp vs tour', 'His yield minus the flat-stake yield of all rated players at closing, which is the market margin.'],
     ['Favourite', 'The shorter closing price of the two players.'],
     ['Chart', 'Cumulative units at a flat 1 unit per match, for the selected role and the active filters.']] };
@@ -10094,18 +10096,20 @@
     var pp = function (x) { return signed(Math.round(x * 10) / 10 || 0, 1, 'pp'); };   // never "−0.0pp"
     // founder 2026-12-10 (polish pass): the band box follows the other boxes — centred tiles, ONE line under each
     // figure, "Backing him" (was "On the price"). The gap vs the tour rides in that one line where a tour figure exists.
+    // founder 2026-12-10: Losses carries what the price expected (n x (1 - implied)), so it compares like Win rate does;
+    // Market expected sits beside Win rate, Backing him after it; the yield in %, never units.
     var lossTile = { label: 'Losses', fig: String(b.l), figColor: b.l ? null : 'var(--text-label)',
-      sub: shortest ? 'shortest ' + shortest.price.toFixed(2) + ' ' + MIDDOT + ' ' + esc(mkOppName(shortest.opp)) : 'no loss in this band' };
+      sub: 'expected ' + (b.n * (1 - impl / 100)).toFixed(1) + (shortest ? ' ' + MIDDOT + ' shortest ' + shortest.price.toFixed(2) : '') };
     var tiles = thin ? [
       { label: 'Record', fig: recordText(b.w, b.l), sub: b.n + ' matches' },
-      { label: 'Backing him', fig: signed(b.u, 2, 'u'), figColor: signColour(b.u), sub: b.n + ' priced' },
       { label: 'Market expected', fig: Math.round(impl) + '%', sub: 'implied by his closing price' },
+      { label: 'Backing him', fig: DASH, figColor: 'var(--text-label)', sub: b.n + ' priced ' + MIDDOT + ' too few for a yield' },
       lossTile
     ] : [
       { label: 'Win rate', fig: b.win.toFixed(1) + '%', sub: recordText(b.w, b.l) + ' ' + MIDDOT + ' ' + (tb && tb.winRate != null ? pp(b.win - tb.winRate) + ' vs tour' : b.n + ' matches') },
-      { label: 'Backing him', fig: signed(b.u, 2, 'u'), figColor: signColour(b.u),
-        sub: signed(b.y, 1, '%') + ' yield ' + MIDDOT + ' ' + (tb && tb.yield != null ? pp(b.y - tb.yield) + ' vs tour' : b.n + ' priced') },
       { label: 'Market expected', fig: impl.toFixed(1) + '%', sub: pp(b.win - impl) + ' actual vs implied' },
+      { label: 'Backing him', fig: signed(b.y, 1, '%'), figColor: signColour(b.y),
+        sub: b.n + ' priced' + (tb && tb.yield != null ? ' ' + MIDDOT + ' ' + pp(b.y - tb.yield) + ' vs tour' : '') },
       lossTile
     ];
     var M = 'font-family:\'IBM Plex Mono\',monospace;';
@@ -10121,7 +10125,7 @@
         { html: esc(sc || (m.ret ? 'ret.' : DASH)), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: m.price.toFixed(2), style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
         { html: m.oppPrice != null ? m.oppPrice.toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-        { html: signed(m.pl || 0, 2, 'u'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + signColour(m.pl || 0) + ';' }
+        { html: signed(Math.round((m.pl || 0) * 100), 0, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + signColour(m.pl || 0) + ';' }
       ] };
     });
     return { name: B[2], code: B[1] + ' ' + MIDDOT + ' closing price',
@@ -11716,7 +11720,7 @@
           '<span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">' + (swingV ? 'By swing' : 'By month') + '</span>' +
           infoIcon('calI', CAL_SWING_INFO, 'How this is counted') + '</span>' +
           '<span style="font-size:13px;color:var(--text-label);">' + esc(calScopeText(nAct).charAt(0).toUpperCase() + calScopeText(nAct).slice(1)) +
-            (pend ? '' : ' ' + MIDDOT + ' ' + tm.priced + ' of ' + M.length + ' matches ' + MIDDOT + ' flat 1u') + '</span></span></div>' +
+            (pend ? '' : ' ' + MIDDOT + ' ' + tm.priced + ' of ' + M.length + ' matches ' + MIDDOT + ' flat stake') + '</span></span></div>' +
       '<div data-pp2-calsc="b" style="overflow-x:auto;"><div style="display:grid;grid-template-columns:' + TCA + ';gap:0 4px;align-items:end;min-width:' + MINW + 'px;">' +
         '<span style="' + LAB + 'padding-bottom:6px;">' + (swingV ? 'Vs other swings' : 'Vs other months') + '</span>' +
         '<span style="grid-column:2 / ' + (nC + 2) + ';position:relative;display:grid;grid-template-columns:' + IN + ';gap:0 4px;height:96px;border-bottom:1px solid var(--edge-6);">' +
@@ -11837,9 +11841,9 @@
     var tiles = '<div data-pp2-caltiles2="1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 22px 4px;">' +
       tileC('Win rate', ms.length ? (100 * st.w / ms.length).toFixed(1) + '%' : DASH, ms.length ? 'var(--text)' : 'var(--text-label)',
         recordText(st.w, st.l) + ' ' + MIDDOT + ' ' + ms.length + ' match' + (ms.length === 1 ? '' : 'es')) +
-      (pend ? tileC('Profit at 1u flat', '&nbsp;', 'var(--text)', '&nbsp;')
-        : tileC('Profit at 1u flat', st.priced ? signed(st.units, 2, 'u') : DASH, st.priced ? signColour(st.units) : 'var(--text-label)',
-            st.priced >= 5 ? 'yield ' + signed(st.y, 1, '%') + ' ' + MIDDOT + ' ' + st.priced + ' priced' : st.priced + ' priced ' + MIDDOT + ' yield needs 5')) +
+      (pend ? tileC('Backing him', '&nbsp;', 'var(--text)', '&nbsp;')
+        : tileC('Backing him', st.priced >= 5 ? signed(st.y, 1, '%') : DASH, st.priced >= 5 ? signColour(st.units) : 'var(--text-label)',
+            st.priced >= 5 ? st.priced + ' priced' : st.priced + ' priced ' + MIDDOT + ' yield needs 5')) +
       roleTile('As favourite', favRows, 'fav') + roleTile('As underdog', dogRows, 'dog') + '</div>';
     var headC = '<div data-pp2-calhead="1" style="' + GRIDC + 'margin-top:14px;padding:8px 37px;background:var(--card);border-top:1px solid var(--edge-6);border-bottom:1px solid var(--edge-6);' +
       'font-family:\'Hanken Grotesk\',sans-serif;font-size:11.5px;font-weight:600;color:var(--text-label);">' +
@@ -12293,7 +12297,7 @@
       recPanelHead('By month ' + MIDDOT + ' career ' + MIDDOT + ' ' + esc(sw),
         calPend ? PEND_HTML
           : esc(info.priced.toLocaleString('en-US') + ' of ' + rows.length.toLocaleString('en-US') + ' matches ' +
-          MIDDOT + ' flat 1u')) +
+          MIDDOT + ' flat stake')) +
       renderCalFooter(info, rows, calPend) +
       '<div style="margin-top:16px;font-size:11px;line-height:1.65;color:var(--text-label);max-width:900px;">' +
         note + '</div>', 'bottom');
@@ -12871,7 +12875,7 @@
     ['Band', 'Set per edition from the measured court speed against the average court of the same surface: fast above +' + PP4.SPEED_BAND_GAP.toFixed(2) + ', slow below −' + PP4.SPEED_BAND_GAP.toFixed(2) + ', medium between. So a fast clay court and a fast grass court are each fast for their surface. A season the court sheet has no reading for takes the venue\'s current reading.'],
     ['Speed', 'The court\'s measured speed minus the average of its surface. The row shows the range of the editions in the band.'],
     ['Figure', 'His win rate in that band. The small line is his record.'],
-    ['Signed figure', 'Units won or lost at 1 unit on him, closing price, on his priced matches in that band.'],
+    ['Signed figure', 'The yield backing him at a flat stake, closing price, on his priced matches in that band.'],
     ['ATP only', 'Court speed covers ATP matches only.'],
     ['Click a row', 'Opens its tiles and every match in it. A second click closes it.'],
     ['Filters', 'Window and surface sit in the bar. Price role and altitude sit behind Filters. Every figure follows them, and the gap then compares with his unfiltered rate in that band.'],
@@ -12880,7 +12884,7 @@
   var SPD_INFO2 = { what: 'The selected band in detail.', defs: [
     ['Win rate', 'Wins divided by matches in the band, and the gap to his other courts.'],
     ['Vs tour', 'His win rate in the band minus the tour average on those courts. No tour figure is held yet, so it shows a dash.'],
-    ['Backing him', 'Units at 1 unit on him, closing price, with the yield and the number of priced matches.'],
+    ['Backing him', 'The yield at a flat stake on him, closing price, with the number of priced matches.'],
     ['As favourite', 'His record when the market had him shorter, and when it had him longer.'],
     ['Deciding sets', 'His record in matches that went the distance.'],
     ['Altitude', 'The venue\'s height above sea level. Altitude = venues at ' + PP4.ALT_CUT_M + ' m or higher.'],
@@ -13113,7 +13117,7 @@
         '<span style="' + M + 'white-space:nowrap;font-size:14px;font-weight:700;color:' + (thin ? 'var(--text-label)' : 'var(--text)') + ';text-align:right;pointer-events:none;">' + (thin ? DASH : Math.round(b.pct) + '%') + '</span>' +
         '<span title="' + (g == null ? '' : esc(sgnStr(g, 1) + 'pp vs ' + gapWord)) + '" style="' + M + 'white-space:nowrap;font-size:13px;font-weight:700;color:' + sgnCol(g, 1) + ';text-align:right;">' + (g == null ? '' : sgnStr(g, 1) + 'pp') + '</span>' +
         '<span style="' + M + 'white-space:nowrap;font-size:13px;font-weight:700;color:' + (spPend || !b.priced ? 'var(--text-label)' : sgnCol(b.units, 1)) + ';text-align:right;pointer-events:none;">' +
-          (spPend ? '&nbsp;' : b.priced ? sgnStr(b.units, 1) + 'u' : DASH) + '</span>' +
+          (spPend ? '&nbsp;' : b.priced ? sgnStr(100 * b.units / b.priced, 1) + '%' : DASH) + '</span>' +
         '<span style="font-size:15px;font-weight:700;color:var(--pp-x-link);line-height:1;display:inline-block;pointer-events:none;">' + (thin ? '' : '›') + '</span>' +
       '</div>';
       if (!on) return '<div data-pp2-spdrow="' + b.key + '">' + head + '</div>';
@@ -13135,7 +13139,7 @@
       };
       var tl = [
         Object.assign({ label: 'Backing him' }, spPend ? { fig: '&nbsp;', sub: '&nbsp;', tail: '' } : !b.priced ? none('no prices kept')
-          : { fig: sgnStr(b.units, 1) + 'u', figColor: sgnCol(b.units, 1), sub: 'ROI ' + sgnStr(Math.round(y), 0) + '% ' + MIDDOT + ' ' + b.priced + ' priced', tail: '' }),   // founder 2026-12-10: one line under the figure
+          : { fig: sgnStr(y, 1) + '%', figColor: sgnCol(b.units, 1), sub: b.priced + ' priced', tail: '' }),   // founder 2026-12-10: one line under the figure
         // founder 2026-12-10 ("that should be the rule everywhere"): As favourite / As underdog = his win rate in that
         // role over "W–L · needs X%" (needs = mean of 1 / his closing price), and the tile is clickable: the list
         // under it shows only those matches; the four tiles keep the whole band.
@@ -13245,7 +13249,7 @@
           '<span style="' + M + 'font-size:26px;font-weight:700;line-height:1;color:var(--text);">' + (D.tn ? recordText(D.tw, D.tn - D.tw) : DASH) + '</span>' +
           '<span style="' + M + 'font-size:14px;color:var(--text-label);">' + (D.tn ? Math.round(100 * D.tw / D.tn) + '%' : DASH) + '</span>' +
           '<span style="display:inline-flex;align-items:baseline;gap:6px;"><span data-pp2-spd-yield="1" style="' + M + 'font-size:14px;font-weight:700;color:' + (spPend || !tP ? 'var(--text-label)' : sgnCol(tU, 1)) + ';">' +
-            (spPend ? '&nbsp;' : tP ? sgnStr(tU, 1) + 'u' : DASH) + '</span><span style="font-size:12px;color:var(--text-label);">backing him</span></span></span>' +
+            (spPend ? '&nbsp;' : tP ? sgnStr(100 * tU / tP, 1) + '%' : DASH) + '</span><span style="font-size:12px;color:var(--text-label);">backing him</span></span></span>' +
       '</div>' +
       '<div style="overflow-x:auto;"><div style="min-width:660px;display:flex;flex-direction:column;">' +
         '<div style="' + RGRID + 'padding:0 14px 9px;">' +
@@ -13713,7 +13717,7 @@
     ['Dot', 'One archetype. Higher is a better win rate, bigger is more matches.'],
     ['Under ' + STY_FLOOR, 'Fewer than ' + STY_FLOOR + ' matches: a hollow dot, the record only and no rate.'],
     ['vs his avg', 'His win rate against that archetype minus his average, the line in the chart.'],
-    ['Backing him', 'Units won or lost at 1 unit on him at closing price, every priced match. Retirements count.'],
+    ['Backing him', 'The yield at a flat stake on him at closing price, every priced match. Retirements count.'],
     ['Click', 'A dot or a row opens its matches. A column head sorts the table.']] };
   // The spine row's surface bucket: Indoors is its own (an indoor court), Hard is outdoor hard.
   function rowSurfBucket(m) {
@@ -13857,7 +13861,7 @@
   var STY_GRID = 'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 56px 60px 52px 76px 64px;gap:0 12px;align-items:center;';
   function styTable(D) {
     var so = state.stySort || { k: 'pct', d: -1 };
-    var keyOf = function (d) { return so.k === 'name' ? d.name : so.k === 'wl' ? d.w - d.l : so.k === 'n' ? d.n : so.k === 'u' ? (d.priced ? d.units : -Infinity) : (d.pct == null ? -Infinity : d.pct); };
+    var keyOf = function (d) { return so.k === 'name' ? d.name : so.k === 'wl' ? d.w - d.l : so.k === 'n' ? d.n : so.k === 'u' ? (d.priced ? d.units / d.priced : -Infinity) : (d.pct == null ? -Infinity : d.pct); };
     var list = D.data.slice().sort(function (a, b) {
       var ta = a.thin || a.empty ? 1 : 0, tb = b.thin || b.empty ? 1 : 0;
       if (ta !== tb) return ta - tb;
@@ -13869,7 +13873,7 @@
     var cols = [['Record by archetype', 'left', 'name', 'Sort A to Z'], ['Win rate', 'left'], ['W' + ENDASH + 'L', 'right', 'wl', 'Sort by wins minus losses'],
       ['Matches', 'right', 'n', 'Sort by matches played'], ['Win %', 'right', 'pct', 'Sort by win rate'],
       ['vs his avg', 'right', null, 'Win rate minus his average across all archetypes'],
-      ['Backing', 'right', 'u', 'Backing him: units at 1 unit on him at closing price, every priced match. Click to sort']];
+      ['Backing', 'right', 'u', 'Backing him: the yield at a flat stake on him at closing price, every priced match. Click to sort']];
     var head = '<div style="' + STY_GRID + 'margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--edge-10);">' + cols.map(function (c) {
       var on = c[2] && so.k === c[2];
       return '<span' + (c[2] ? ' data-pp2="sty-sort" data-v="' + c[2] + '"' : '') + ' title="' + esc(c[3] || '') + '" style="display:flex;align-items:baseline;gap:5px;' +
@@ -13907,7 +13911,7 @@
           (gp == null ? DASH : signed(gp, 1, 'pp')) + '</span>' +
         '<span style="' + MONO + 'font-size:12px;font-weight:600;text-align:right;color:' +
           (STYLE_PEND || dim || y == null ? 'var(--pp-x-faint)' : 'var(--text-soft)') + ';">' +
-          (STYLE_PEND ? '&nbsp;' : dim || y == null ? DASH : styU(d.units)) + '</span>' +
+          (STYLE_PEND ? '&nbsp;' : dim || y == null ? DASH : signed(y, 1, '%')) + '</span>' +
         '</div>';
     }).join('');
     return head + rows;
@@ -13947,7 +13951,7 @@
         '<span style="position:absolute;left:0;top:0;bottom:0;width:' + d.pct.toFixed(1) + '%;border-radius:2px;background:' + pp4Bar(on) + ';"></span>' +
         '<span style="position:absolute;left:calc(' + D.avg.toFixed(1) + '% - 1px);top:-3px;bottom:-3px;width:2px;background:var(--text);"></span></span>' +
       '<span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;' + STY_MONO + 'font-size:11.5px;color:var(--text-label);white-space:nowrap;pointer-events:none;">' +
-        '<span>' + recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches</span><span>' + (STYLE_PEND ? '&nbsp;' : y == null ? DASH : styU(d.units)) + '</span></span>' +
+        '<span>' + recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches</span><span>' + (STYLE_PEND ? '&nbsp;' : y == null ? DASH : signed(y, 1, '%')) + '</span></span>' +
       '</div>';
   }
   // ── Profile v5 (handoff 2026-11-19, CHANGES §6.1) · Match-up record: filter card + ONE card (dot chart over table) ──
@@ -14033,7 +14037,7 @@
   var STY5_GRID = 'display:grid;grid-template-columns:minmax(340px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;align-items:center;';   // final 2026-11-26: the name + badge never cut
   function styTableV5(D, MK) {
     var so = state.stySort || { k: 'pct', d: -1 };
-    var keyOf = function (d) { return so.k === 'name' ? d.name : so.k === 'wl' ? d.w - d.l : so.k === 'n' ? d.n : so.k === 'u' ? (d.priced ? d.units : -Infinity) : (d.pct == null ? -Infinity : d.pct); };
+    var keyOf = function (d) { return so.k === 'name' ? d.name : so.k === 'wl' ? d.w - d.l : so.k === 'n' ? d.n : so.k === 'u' ? (d.priced ? d.units / d.priced : -Infinity) : (d.pct == null ? -Infinity : d.pct); };
     var list = D.data.slice().sort(function (a, b) {
       var ta = a.thin || a.empty ? 1 : 0, tb = b.thin || b.empty ? 1 : 0;
       if (ta !== tb) return ta - tb;
@@ -14045,7 +14049,7 @@
     var cols = [['Archetype', 'left', 'name', 'Sort A to Z'], ['Win rate', 'left'], ['W' + ENDASH + 'L', 'right', 'wl', 'Sort by wins minus losses'],
       ['Matches', 'right', 'n', 'Sort by matches played'], ['Win %', 'right', 'pct', 'Sort by win rate'],
       ['vs his avg', 'right', null, 'Win rate minus his average across all archetypes'],
-      ['Backing him', 'right', 'u', 'Backing him: units at 1 unit on him at closing price, every priced match. Click to sort']];
+      ['Backing him', 'right', 'u', 'Backing him: the yield at a flat stake on him at closing price, every priced match. Click to sort']];
     var head = '<div style="' + STY5_GRID + '">' + cols.map(function (c) {
       var on = c[2] && so.k === c[2];
       return '<span' + (c[2] ? ' data-pp2="sty-sort" data-v="' + c[2] + '"' : '') + ' title="' + esc(c[3] || '') + '" style="display:flex;align-items:baseline;gap:5px;' +
@@ -14080,7 +14084,7 @@
         '<span style="' + MONO + 'font-size:13.5px;font-weight:700;text-align:center;pointer-events:none;color:' + (dim ? 'var(--text-label)' : 'var(--text)') + ';">' + (dim ? DASH : Math.round(d.pct) + '%') + '</span>' +
         '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none;color:' + styGapColour(gp) + ';">' + (gp == null ? DASH : signed(gp, 1, 'pp')) + '</span>' +
         '<span style="' + MONO + 'font-size:13px;font-weight:700;text-align:center;pointer-events:none;color:' + (STYLE_PEND || dim || y == null ? 'var(--text-label)' : signColour(d.units)) + ';">' +
-          (STYLE_PEND ? '&nbsp;' : dim || y == null ? DASH : styU(d.units)) + '</span>' +
+          (STYLE_PEND ? '&nbsp;' : dim || y == null ? DASH : signed(y, 1, '%')) + '</span>' +
         '<span style="text-align:right;font-size:15px;line-height:1;color:var(--text-label);opacity:' + (d.empty ? 0 : 1) + ';pointer-events:none;">›</span>' +
         '</div>';
     }).join('');
@@ -14339,7 +14343,7 @@
       { html: esc(String(m.score || DASH).replace(/,\s*/g, ' ')), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: m.price != null ? Number(m.price).toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
       { html: m.oppPrice != null ? Number(m.oppPrice).toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-      { html: pl == null ? DASH : signed(pl, 2, 'u'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }
+      { html: pl == null ? DASH : signed(Math.round(pl * 100), 0, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }
     ] };
   }
   function setsOfScore(m) {
@@ -14380,7 +14384,7 @@
       d.thin ? { label: 'Win rate', fig: recordText(d.w, d.l), sub: nm(d.n) + ' ' + MIDDOT + ' under ' + F }
         : { label: 'Win rate', fig: Math.round(d.pct) + '%', sub: recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + nm(d.n) },
       d.thin ? { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' under ' + F + ' matches' }
-        : { label: 'Backing him', fig: STYLE_PEND ? '&nbsp;' : y == null ? DASH : styU(d.units), figColor: y == null ? 'var(--pp-x-faint)' : d.units >= 0 ? 'var(--pos)' : 'var(--neg)',
+        : { label: 'Backing him', fig: STYLE_PEND ? '&nbsp;' : y == null ? DASH : signed(y, 1, '%'), figColor: y == null ? 'var(--pp-x-faint)' : d.units >= 0 ? 'var(--pos)' : 'var(--neg)',
           sub: STYLE_PEND ? '' : d.priced ? d.priced + ' priced ' + MIDDOT + ' ' + styPct(y) + ' yield' : 'no prices kept' },
       roleT('As favourite', fav, 'fav'), roleT('As underdog', dog, 'dog'),
       { label: 'Deciding sets', role: dec.length ? 'dec' : null, on: pick === 'dec', fig: dec.length ? recordText(decW, dec.length - decW) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)',

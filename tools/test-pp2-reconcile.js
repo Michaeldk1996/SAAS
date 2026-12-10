@@ -1894,7 +1894,7 @@ check('item 3 · the subtitle M is the GRID total and carries the span', () => w
 check('profile v2 · By swing states its priced count over the matches it shows', () => withCal(() => {
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null });
   const t = TXT(I.renderSeasonModal(CAL_P));
-  assert(t.includes(`${CAL_EXPECT.priced} of ${CAL_EXPECT.grid} matches · flat 1u`), 'the priced count is not stated: ' + (/BY SWING.{0,80}/i.exec(t) || [''])[0]);
+  assert(t.includes(`${CAL_EXPECT.priced} of ${CAL_EXPECT.grid} matches · flat stake`), 'the priced count is not stated: ' + (/BY SWING.{0,80}/i.exec(t) || [''])[0]);
 }));
 check('items 13 + 12 · empty months are a middot; v5 §2 (2026-11-20): the tint grows with the W–L margin', () => withCal(() => {
   I.state.calTab = 'calendar'; I.state.calSurface = 'all'; I.state.calCell = null;
@@ -1921,7 +1921,7 @@ check('profile v2 · a grid cell opens the drill box (founder 2026-11-10: a box,
   I.state.calCellV2 = 'sw|aus|2026';
   html = I.renderSeasonModal(CAL_P);
   const d2 = html.slice(html.indexOf('data-pp2-drawer="cal"'));
-  assert(/>3–9 · 12 matches</.test(d2) && /0 priced · yield needs 5/.test(d2) && />Profit at 1u flat<\/span>[^]*?>—</.test(d2) && />As favourite<\/span>[^]*?>No priced matches</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
+  assert(/>3–9 · 12 matches</.test(d2) && /0 priced · yield needs 5/.test(d2) && />Backing him<\/span>[^]*?>—</.test(d2) && />As favourite<\/span>[^]*?>No priced matches</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
   I.state.calCellV2 = null;
 }));
 // profile v2 (founder 2026-11-09): the Calendar record is the export's swing grid + Streaks.
@@ -1955,7 +1955,7 @@ check('profile v2 · a player with no priced match keeps the grid and dashes the
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null });
   const html = I.renderSeasonModal(CAL_P), t = TXT(html);
   assert(/>8–4</.test(html), 'the grid lost its records');
-  assert(t.includes(`0 of ${CAL_EXPECT.grid} matches · flat 1u`), 'the priced count does not read 0');
+  assert(t.includes(`0 of ${CAL_EXPECT.grid} matches · flat stake`), 'the priced count does not read 0');
   const by = t.slice(t.search(/BY SWING/i));
   assert(!/[+−]\d+\.\d%/.test(by.slice(by.search(/YIELD/i), by.search(/VS OTHERS/i))), 'a yield printed with nothing priced');
 }));
@@ -6190,7 +6190,9 @@ check('§5.3 items 11-12 · the open row is highlighted and BACKING is the Tourn
     I.state.tournOpen = 'Australian Open';
     const open = I.renderTournModal(ZVEREV);
     I.state.tournOpen = null;
-    assert(/Backing him here[\s\S]{0,400}\+1\.3u/.test(open), 'the tile does not print the join\'s units');
+    // founder 2026-12-10: the tile prints the join's figure as a YIELD (units over priced), never units
+    const wantY = '+' + (100 * ao.pinPl / ao.pinN).toFixed(1) + '%';
+    assert(new RegExp('Backing him here[\\s\\S]{0,400}' + wantY.replace(/[+.]/g, '\\$&')).test(open) && !/Backing him here[\s\S]{0,400}\+1\.3u/.test(open), 'the tile does not print the join\'s yield ' + wantY);
   });
   console.log(`        no join: ${views.length} events dash; ${basis.length} market basis rows never reach the column`);
 });

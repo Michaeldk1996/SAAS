@@ -87,7 +87,7 @@ const checks = {
     assert(/% won/.test(T(det)), 'As favourite / underdog carry no win rate');
     assert(/grid-template-columns:58px 22px minmax\(0,1\.1fr\) 46px 50px minmax\(0,1\.3fr\) 52px 52px;gap:0;/.test(html), 'the match grid');
     assert(/data-pp2-spdgroup="1"[\s\S]*?data-evsp="1"[\s\S]*?>Speed<\/span>/.test(html), 'the group line has no speed chip');   // final 2026-11-26: the lifted Speed chip
-    assert(/[+−]\d+\.\du\b/.test(T(html)) && /backing him/.test(T(html)), 'no units backing him');
+    assert(/[+−]\d+\.\d%/.test(T(html)) && /backing him/.test(T(html)) && !/[+−]\d+\.\du\b/.test(T(html)), 'no yield backing him, or units are back');   // founder 2026-12-10: %, never units
   },
 };
 // ── the checks on the shipped renderer

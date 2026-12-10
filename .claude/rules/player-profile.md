@@ -828,6 +828,15 @@ An archetype he has not faced in the window is left out of the table (founder 20
     favourite · As underdog tiles (Match winner and Derived lines) lift with a ROUNDED ring (radius 10), as the
     odds-band rows under them; no square ring anywhere in the box. **Test:** hover an unpicked role tile: its ring has
     round corners.
+  - **Backing him is a YIELD in %, never units (founder 2026-12-10: "use % instead of U … everywhere"; replaces "money
+    in units", 2026-11-14).** On the profile: the Market edge role tiles, the odds-band box (tile and the per-match
+    column, +32% / −100%), Level & round, Court speed, Match-up record (table, tile, per-match column), Record per
+    tournament (column, tile, scope line — the host's units text is not printed) and the Calendar tournament box
+    ("Backing him", was "Profit at 1u flat"). Wording says "flat stake", never "1u". **Open:** the Cumulative return
+    chart (total and axis) still reads units until the founder rules what it should show; inner drill lists not yet
+    converted are listed in the report. **Test:** no "+N.Nu" in any profile box except that chart.
+  - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
+    Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
