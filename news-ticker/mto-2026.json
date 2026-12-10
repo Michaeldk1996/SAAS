@@ -2,8 +2,31 @@
  "tournament": "Medical timeouts",
  "tournamentKey": "mto",
  "season": "2026",
- "updatedAt": "2026-12-07T14:58:22.710Z",
+ "updatedAt": "2026-12-10T15:19:26.046Z",
  "items": [
+  {
+   "id": "mto-day-2026-12-10",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-10T15:17:33+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Kouame",
+   "playerId": "68751",
+   "players": [
+    {
+     "key": "68751",
+     "name": "Kouame"
+    }
+   ],
+   "text": "Medical timeouts on 10 Dec: Kouame, 1–4 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "630f30c0c5c1c57d",
+   "publishedAt": "2026-12-10T15:19:26.046Z"
+  },
   {
    "id": "mto-day-2026-11-19",
    "type": "status",

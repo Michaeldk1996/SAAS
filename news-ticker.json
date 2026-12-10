@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-10T14:55:36.478Z",
+ "generatedAt": "2026-12-10T15:19:26.046Z",
  "tournaments": [
+  {
+   "key": "mto",
+   "season": "2026",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2026.json",
+   "items": 7,
+   "byType": {
+    "status": 7
+   },
+   "latestTimestamp": "2026-12-10T15:17:33+00:00",
+   "updatedAt": "2026-12-10T15:19:26.046Z"
+  },
   {
    "key": "2793",
    "season": "2026",
@@ -76,18 +88,6 @@
    },
    "latestTimestamp": "2026-11-23T17:23:23.000Z",
    "updatedAt": "2026-12-07T05:25:21.859Z"
-  },
-  {
-   "key": "mto",
-   "season": "2026",
-   "name": "Medical timeouts",
-   "file": "news-ticker/mto-2026.json",
-   "items": 6,
-   "byType": {
-    "status": 6
-   },
-   "latestTimestamp": "2026-11-19T15:15:03+00:00",
-   "updatedAt": "2026-12-07T14:58:22.710Z"
   },
   {
    "key": "1681",
@@ -192,6 +192,30 @@
   }
  ],
  "latest": [
+  {
+   "id": "mto-day-2026-12-10",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-10T15:17:33+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Kouame",
+   "playerId": "68751",
+   "players": [
+    {
+     "key": "68751",
+     "name": "Kouame"
+    }
+   ],
+   "text": "Medical timeouts on 10 Dec: Kouame, 1–4 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "630f30c0c5c1c57d",
+   "publishedAt": "2026-12-10T15:19:26.046Z",
+   "file": "news-ticker/mto-2026.json"
+  },
   {
    "id": "report-12185253",
    "type": "report",
@@ -2149,26 +2173,6 @@
    "sourceHash": "ef1ed45b9845d37b",
    "publishedAt": "2026-12-08T12:28:44.539Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18122110900798098",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "37897",
-   "player": "Sakamoto",
-   "timestamp": "2026-12-07T21:47:54+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Getting ready for a big stage at the Next Gen Finals",
-   "originalText": "Getting ready for a big stage nextgenfinals",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/Dgqbhb9DWOr/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "52e77e39a6de4291",
-   "publishedAt": "2026-12-10T11:54:57.432Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
