@@ -366,6 +366,9 @@
     '.pp2-callift .pp2-calc:hover,.pp2-callift .pp2-v5row[data-pp2]:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 24%, transparent);}' +
     '.pp2-callift .pp2-calc:active{transform:translateY(0) scale(.99);}' +
     // the match rows of the box a tile / cell opens: the row rises 1px inside a 16% ring (its hairline gives way to the ring)
+    '.pp2-calrole{transition:transform .16s ease,box-shadow .16s ease;}' +
+    '.pp2-calrole:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+    '.pp2-calrole:active{transform:translateY(0) scale(.99);}' +
     '.pp2-calrow{transition:transform .16s ease,box-shadow .16s ease;}' +
     '.pp2-calrow:hover{transform:translateY(-1px);border-top-color:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
     '.pp2-calrow:active{transform:translateY(0) scale(.998);}' +   // founder 2026-12-10: the Calendar cell's hover is the gliding light too
@@ -11679,6 +11682,15 @@
     // tournament its own list box (name · grey record · surface · speed chip · P&L at the right), earliest first; rows
     // carry the Sets pill (green / red on a 5% wash), never a square. A walkover = the WO chip, no score, no price.
     var srcOf = {}; listed.forEach(function (x) { srcOf[x.r.date + '|' + (x.r.opp || '')] = x.r; });
+    // founder 2026-12-10: As favourite / As underdog tiles, clickable — the list shows only those matches (the four
+    // tiles keep the whole selection). Role = the row's own closing prices, as the Career record's box (drillRoleRow);
+    // priced = the rows the box's P&L counts (cents on the spine row).
+    var allRows = rows;
+    var roleRows = function (k) { return allRows.filter(function (r) { return drillRoleRow(r) === k && (srcOf[r.date + '|' + (r.opp || '')] || {}).cents != null; }); };
+    var favRows = roleRows('fav'), dogRows = roleRows('dog');
+    var pickR = state.calRole && state.calRole.key === key && (state.calRole.role === 'fav' || state.calRole.role === 'dog') ? state.calRole.role : null;
+    if (pickR && !(pickR === 'fav' ? favRows : dogRows).length) pickR = null;
+    if (pickR) rows = pickR === 'fav' ? favRows : dogRows;
     var GRIDC = 'display:grid;grid-template-columns:minmax(0,0.85fr) 34px minmax(0,1.15fr) 56px 44px 44px 56px;gap:0 10px;align-items:center;';   // founder 2026-12-10: 740 box, wider score track (a five-set score was cut)
     var pl2 = function (c) { return c == null ? DASH : signed(c / 100, 2, 'u'); };
     var order = [], byEv = {};
@@ -11719,19 +11731,34 @@
         }).join('') + '</div>';
     }).join('');
     var kicker = (tset ? (calWinOf() === 'l52' ? 'Last 52 weeks' : 'Career') : view === 'swing' ? 'Swing' : 'Month') + ' ' + MIDDOT + ' ' + (calSurfOf() === 'all' ? 'all surfaces' : calSurfOf().toLowerCase()) +
-      (wos.length ? ' ' + MIDDOT + ' ' + wos.length + ' walkover' + (wos.length === 1 ? '' : 's') + ', not counted' : '');
-    var tileC = function (label, value, color, sub) {
-      return '<div style="display:flex;flex-direction:column;gap:6px;background:var(--pp-x-inner);border:1px solid var(--edge-6);border-radius:11px;padding:12px 14px;min-width:0;">' +
+      (wos.length ? ' ' + MIDDOT + ' ' + wos.length + ' walkover' + (wos.length === 1 ? '' : 's') + ', not counted' : '') +
+      (pickR ? ' ' + MIDDOT + ' ' + drillRoleNote(rows.length, pickR) : '');
+    var tileC = function (label, value, color, sub, roleKey, tip) {
+      var on = roleKey && pickR === roleKey;
+      return '<div ' + (roleKey ? 'data-pp2="cal-role" data-v="' + roleKey + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-calrole" title="' +
+          esc((tip ? tip + ' ' : '') + (on ? 'Click to show all matches.' : 'Click to show only his matches as ' + (roleKey === 'fav' ? 'favourite.' : 'underdog.'))) + '" ' : '') +
+        'style="' + (roleKey ? 'cursor:pointer;' : '') + 'display:flex;flex-direction:column;gap:6px;background:' + (on ? 'color-mix(in srgb, var(--text) 4%, var(--pp-x-inner))' : 'var(--pp-x-inner)') +
+        ';border:1px solid ' + (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--edge-6)') + ';border-radius:11px;padding:12px 10px 12px 12px;min-width:0;">' +
         '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);white-space:nowrap;">' + label + '</span>' +
         '<span style="' + M_ + 'font-size:18px;font-weight:700;color:' + color + ';white-space:nowrap;font-variant-numeric:tabular-nums;">' + value + '</span>' +
-        '<span style="' + M_ + 'font-size:10.5px;color:var(--text-label);white-space:nowrap;">' + sub + '</span></div>';
+        '<span style="' + M_ + 'font-size:10.5px;letter-spacing:-0.03em;color:var(--text-label);white-space:nowrap;">' + sub + '</span></div>';
+    };
+    // founder 2026-12-10: Win rate (record under it) · Profit at 1u flat (yield under it) · As favourite · As underdog,
+    // each role with its record and the rate he NEEDED at those closing prices (mean of 1 / price, as the Career box)
+    var roleTile = function (label, l, k) {
+      if (pend) return tileC(label, '&nbsp;', 'var(--text)', '&nbsp;');
+      if (!l.length) return tileC(label, DASH, 'var(--text-label)', 'No priced matches');
+      var w = l.filter(function (r) { return r.won; }).length, need = 100 * l.reduce(function (t, r) { return t + 1 / r.price; }, 0) / l.length;
+      return tileC(label, (100 * w / l.length).toFixed(1) + '%', 'var(--text)', recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%', k,
+        'Needs ' + need.toFixed(1) + '%: the average win chance his closing prices implied over these ' + l.length + ' priced match' + (l.length === 1 ? '' : 'es') + '.');
     };
     var tiles = '<div data-pp2-caltiles2="1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 22px 4px;">' +
-      tileC('Record', recordText(st.w, st.l), 'var(--text)', ms.length + ' match' + (ms.length === 1 ? '' : 'es')) +
-      tileC('Win rate', ms.length ? Math.round(100 * st.w / ms.length) + '%' : DASH, ms.length ? 'var(--text)' : 'var(--text-label)', order.length + (order.length === 1 ? ' tournament' : ' tournaments')) +
-      (pend ? tileC('Yield', '&nbsp;', 'var(--text)', '&nbsp;') + tileC('Profit at 1u flat', '&nbsp;', 'var(--text)', '&nbsp;')
-        : tileC('Yield', st.priced >= 5 ? signed(st.y, 1, '%') : DASH, st.priced >= 5 ? signColour(st.y) : 'var(--text-label)', st.priced + ' priced' + (st.priced >= 5 ? '' : ' ' + MIDDOT + ' needs 5')) +
-          tileC('Profit at 1u flat', st.priced ? signed(st.units, 2, 'u') : DASH, st.priced ? signColour(st.units) : 'var(--text-label)', 'closing price')) + '</div>';
+      tileC('Win rate', ms.length ? (100 * st.w / ms.length).toFixed(1) + '%' : DASH, ms.length ? 'var(--text)' : 'var(--text-label)',
+        recordText(st.w, st.l) + ' ' + MIDDOT + ' ' + ms.length + ' match' + (ms.length === 1 ? '' : 'es')) +
+      (pend ? tileC('Profit at 1u flat', '&nbsp;', 'var(--text)', '&nbsp;')
+        : tileC('Profit at 1u flat', st.priced ? signed(st.units, 2, 'u') : DASH, st.priced ? signColour(st.units) : 'var(--text-label)',
+            st.priced >= 5 ? 'yield ' + signed(st.y, 1, '%') + ' ' + MIDDOT + ' ' + st.priced + ' priced' : st.priced + ' priced ' + MIDDOT + ' yield needs 5')) +
+      roleTile('As favourite', favRows, 'fav') + roleTile('As underdog', dogRows, 'dog') + '</div>';
     var headC = '<div data-pp2-calhead="1" style="' + GRIDC + 'margin-top:14px;padding:8px 37px;background:var(--card);border-top:1px solid var(--edge-6);border-bottom:1px solid var(--edge-6);' +
       'font-family:\'Hanken Grotesk\',sans-serif;font-size:11.5px;font-weight:600;color:var(--text-label);">' +
       '<span>Opponent</span><span>Rd</span><span>Score</span><span style="text-align:center;">Sets</span>' +
@@ -17385,6 +17412,7 @@
     else if (kind === 'cal-win') { state.calWin = v === 'l52' ? 'l52' : 'career'; state.calCellV2 = null; }
     else if (kind === 'cal-surf') { state.calSurf = v; state.calCellV2 = null; }
     else if (kind === 'cal-view') { state.calView = v === 'month' ? 'month' : 'swing'; state.calCellV2 = null; }
+    else if (kind === 'cal-role') { var cr0 = state.calRole; state.calRole = cr0 && cr0.key === state.calCellV2 && cr0.role === v ? null : { key: state.calCellV2, role: v }; }
     else if (kind === 'cal-cell2') { state.calCellV2 = v && state.calCellV2 !== v ? v : null; }
     else if (kind === 'tourn-row') { state.tournOpen = toggleVal(state.tournOpen, el.getAttribute('data-t')); tournNeedJoin(); }
     else if (kind === 'tourn-close' || (kind === 'tourn-scrim' && e.target === el)) { state.tournOpen = null; }

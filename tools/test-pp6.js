@@ -156,13 +156,32 @@ H.check('drill · every calendar tile with matches opens its own matches, and th
     const html = cal({ calCellV2: key });
     assert(html.includes('data-pp2-cal-drill="1"'), key + ' opens no box');
     const box = html.slice(html.indexOf('data-pp2-cal-drill="1"'));
-    const boxRec = (/data-pp2-caltiles2="1"[\s\S]*?>Record<\/span><span[^>]*>(\d+–\d+)</.exec(box) || [])[1];
+    const boxRec = (/data-pp2-caltiles2="1"[\s\S]*?>Win rate<\/span><span[^>]*>[^<]*<\/span><span[^>]*>(\d+–\d+) ·/.exec(box) || [])[1];
     assert(rec && boxRec === rec, key + ': the box record ' + boxRec + ' is not the tile\'s ' + rec);
   });
   // control: a key no tile owns opens nothing
   assert(!cal({ calCellV2: 'tile|9' }).includes('data-pp2-cal-drill="1"'), 'an unknown tile opens a box');
 });
 
+
+H.check('drill · As favourite / As underdog are clickable and the list holds only that role', () => {
+  const key = (/data-pp2="cal-cell2" data-v="(tile\|0)"/.exec(cal()) || [])[1];
+  assert(key, 'no tile');
+  const boxOf = o => { const h = cal(Object.assign({ calCellV2: key }, o)); return h.slice(h.indexOf('data-pp2-cal-drill="1"')); };
+  const all = boxOf({ calRole: null });
+  const rowsOf = b => [...b.matchAll(/class="pp2-calrow"[\s\S]*?text-align:right;">([\d.]+)<\/span><span[^>]*text-align:right;">([\d.]+)</g)].map(m => [+m[1], +m[2]]);
+  assert(/data-pp2="cal-role" data-v="fav"/.test(all) || /data-pp2="cal-role" data-v="dog"/.test(all), 'no clickable role tile (fixture has no priced match?)');
+  ['fav', 'dog'].forEach(role => {
+    if (!new RegExp('data-pp2="cal-role" data-v="' + role + '"').test(all)) return;
+    const b = boxOf({ calRole: { key, role } }), rs = rowsOf(b);
+    assert(rs.length > 0 && rs.length < rowsOf(all).length + 1, role + ': no rows');
+    assert(rs.every(r => role === 'fav' ? r[0] < r[1] : r[0] > r[1]), role + ': a listed match is not his as ' + role);
+    assert(new RegExp('data-v="' + role + '" role="button" aria-pressed="true"').test(b), role + ': the tile is not marked on');
+    assert(/click the tile again for all matches/.test(b), role + ': no note');
+  });
+  // control: a role kept from ANOTHER box does not filter this one
+  assert.strictEqual(rowsOf(boxOf({ calRole: { key: 'sw|x|1999', role: 'fav' } })).length, rowsOf(all).length, 'another box\'s role filtered this list');
+});
 
 // ── hover ───────────────────────────────────────────────────────────────────────────────────────────────────
 const hoverOk = css => {

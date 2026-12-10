@@ -732,3 +732,11 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     the swing: 71% · +3.3% yield" (no "win rate": it was cut). **Hover = the lift** (founder 2026-12-10, chosen after trying light and lift side by side): tiles and season cells rise 1px inside a 24% ring, the match rows of the opened box inside a 16% ring; the gliding light is off inside this box (`.pp2-callift`).
     **Test:** `tools/test-pp6.js` "every calendar tile with matches opens its own matches" (box record = tile record;
     an unknown tile key opens nothing).
+  - **Calendar match box tiles (founder 2026-12-10; replaces Record · Win rate · Yield · Profit).** Four tiles:
+    **Win rate** (one decimal) over "W–L · N matches"; **Profit at 1u flat** over "yield ±x% · N priced" (under 5
+    priced: "N priced · yield needs 5", profit a dash at 0); **As favourite** and **As underdog**: his win rate in that
+    role over "W–L · needs X%" (needs = mean of 1 / his closing price, as the Career box; role = the row's own closing
+    prices, a tie is neither; priced rows only; none = "No priced matches", not clickable). A role tile is clickable:
+    the list shows only those matches, the tile is marked on, the line under the title says "N matches as favourite ·
+    click the tile again for all matches"; the four tiles keep the whole selection. A role picked in one box never
+    filters another (`state.calRole.key`). **Test:** `tools/test-pp6.js` "As favourite / As underdog are clickable".

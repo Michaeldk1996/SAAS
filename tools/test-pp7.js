@@ -201,7 +201,7 @@ const calOk = X => {
   X.state.fmOpen = null; X.state.calCellV2 = key;
   const b = X.renderSeasonModalV2(p), t = T(b);
   assert(/max-width:740px/.test(b), 'box width (founder 2026-12-10: 740, was 680)');
-  ['Record', 'Win rate', 'Yield', 'Profit at 1u flat'].forEach(w => assert(t.includes(w), 'tile ' + w));
+  ['Win rate', 'Profit at 1u flat', 'As favourite', 'As underdog'].forEach(w => assert(t.includes(w), 'tile ' + w));
   assert(/data-pp2-calhead="1"[\s\S]*Opponent[\s\S]*Rd[\s\S]*Score[\s\S]*Sets[\s\S]*Opp\.[\s\S]*P&amp;L/.test(b), 'list head');
   assert(/data-pp2-calgrp="1"/.test(b) && /data-evsp="1"/.test(b), 'tournament list boxes with the speed chip');
   assert(/data-pp2-calsets="1"/.test(b), 'no Sets pill');

@@ -1915,13 +1915,13 @@ check('profile v2 · a grid cell opens the drill box (founder 2026-11-10: a box,
   assert(/data-pp2-cal-drill="1"/.test(html), 'the drawer did not open');
   const d = html.slice(html.indexOf('data-pp2-drawer="cal"'));
   assert(/data-pp2-drillbox="1"/.test(d) && !/position:fixed;top:0;right:0;bottom:0/.test(d), 'the cell opened a side panel, not the box');
-  assert(/data-pp2-caltiles2="1"[\s\S]*?>Record<\/span>[^]*?>8–4<\/span>[^]*?12 matches</.test(d), 'the box record is not 8–4');   // final 2026-11-26: the record is the first tile
+  assert(/data-pp2-caltiles2="1"[\s\S]*?>Win rate<\/span>[^]*?>66\.7%<\/span>[^]*?>8–4 · 12 matches</.test(d), 'the box record is not 8–4');   // founder 2026-12-10: the record sits under the win rate   // final 2026-11-26: the record is the first tile
   assert.strictEqual((d.match(/data-pp2-calsets="1" style="[^"]*color:var\(--pos\)/g) || []).length, 8, 'eight wins listed');
   assert(/\+0\.00u/.test(d) && /12 priced/.test(d), "the box P&L is not +0.00u over 12 priced");
   I.state.calCellV2 = 'sw|aus|2026';
   html = I.renderSeasonModal(CAL_P);
   const d2 = html.slice(html.indexOf('data-pp2-drawer="cal"'));
-  assert(/>Record<\/span>[^]*?>3–9<\/span>/.test(d2) && /0 priced · needs 5/.test(d2) && />Profit at 1u flat<\/span>[^]*?>—</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
+  assert(/>3–9 · 12 matches</.test(d2) && /0 priced · yield needs 5/.test(d2) && />Profit at 1u flat<\/span>[^]*?>—</.test(d2) && />As favourite<\/span>[^]*?>No priced matches</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
   I.state.calCellV2 = null;
 }));
 // profile v2 (founder 2026-11-09): the Calendar record is the export's swing grid + Streaks.
