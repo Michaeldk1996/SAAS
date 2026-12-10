@@ -797,6 +797,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     UNDER it (above, "1–0" on a 100% dot ran into the card's title); in every Window × Surface combination no chart
     label touches another label, a dot or the title, and nothing is cut off. With a filter tile on, the archetype box
     prints the note line of every other filter box ("7 matches as underdog · click the tile again for all matches").
+An archetype he has not faced in the window is left out of the table (founder 2026-12-10: "Yes, hide them"; the
+    Level & round rule), kept only when the whole table would be empty. **Test:** Last 52 weeks · Grass lists only
+    archetypes with at least one match.
     The title band stays the title only (final 2026-11-26). **Test:** `tools/test-pp4-styles.js` (note line); by eye /
     script: the ten Last 52 weeks · Career × surface states have no overlapping chart text.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

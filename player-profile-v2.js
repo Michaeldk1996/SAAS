@@ -14063,6 +14063,10 @@
     }).join('') + '<span></span></div>';
     var sel = state.fb && state.fb.box === 'styles' ? state.fb.v : null;
     var MONO = STY_MONO + 'font-variant-numeric:tabular-nums;';
+    // founder 2026-12-10 ("Yes, hide them"): an archetype he has not faced is a row of dashes, so it is left out
+    // (kept only when the whole table would be empty) — the Level & round rule
+    var faced = list.filter(function (d) { return !d.empty; });
+    if (faced.length) list = faced;
     var rows = list.map(function (d) {
       var dim = d.thin || d.empty, on = sel === d.name, mk = MK[d.name], gp = dim ? null : styGap(d, D.avg), y = styYield(d);
       return '<div ' + (d.empty ? '' : 'data-pp2="fb-open" data-box="styles" data-v="' + esc(d.name) + '" ') + 'class="pp2-styrow pp2-v5row' + (on ? ' on' : '') + '" ' +
