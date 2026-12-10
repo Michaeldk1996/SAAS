@@ -674,3 +674,21 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
 - **"Career" once.** The surface section is titled "Record by surface" with the period in its sub-line
   ("All time · All tiers · 985 matches" / "Last 52 weeks · …"); the period pill reads "All time" (was "Career").
 
+
+- **Founder rulings 2026-12-10 (profile polish).**
+  - **Event names in Recent form, the ledger and every drill group:** a tour-level match prints the site's one event name
+    (`sfEventName`: ATP Finals, Vienna Open, Shanghai Masters); a Challenger / ITF row keeps its own (a Challenger in
+    Rome is never "Italian Open"). Supersedes h2h.md's "not yet renamed: the profile's per-match event labels".
+    A blank round at the ATP Finals / Next Gen Finals reads **RR** (the Head to Head rule); Davis Cup stays a dash.
+    A ledger group with no surface leaves the segment out ("Davis Cup - World Group · 1–0"). **Test:**
+    `tools/test-pp-ledger-names.js`.
+  - **A (?) message opened by hover closes when the pointer leaves** the icon and the message (180 ms), or the profile;
+    one opened by a click stays until closed. **Test:** hover the icon, move away: no message is left on screen.
+  - **Drill box (the box behind a Career record figure):** each tile's support line is ONE line. The list note (shown /
+    walkovers / what the two price columns are) is never loose text under the list: it sits behind a (?) beside the
+    subtitle. Set counts read "2–0".
+  - **Drill tiles carry the needed win rate:** Win rate, As favourite and As underdog read "W–L · needs X%". Needs = the
+    mean of 1 / his closing price over the tile's priced rows (the average win chance the prices implied). *Not* the
+    Market edge band rule (n ÷ Σ price), which holds inside one band only: across mixed prices it read 58.4% for Zverev
+    on hard against 69.1% won and −10.8u. The tile's hover states the priced count and his rate on those matches.
+    **Test:** `tools/test-pp5-r1.js` (needs 59.5% over prices 1.50, 2.40, 1.90, 1.30).
