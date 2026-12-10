@@ -16521,7 +16521,7 @@
     '.pp2-v5opt:hover{background:var(--pp-x-hover);}' +
     '.pp2-ltx:hover{color:var(--text)!important;border-color:var(--pp-x-edge-20)!important;}' +
     '.pp2-ltrow > *{pointer-events:none;}.pp2-ltrowgo{color:var(--text-label);opacity:.55;}' +
-    '.pp2-ltrow:hover,.pp2-ltrow:focus-visible{background:var(--wash-4);border-bottom-color:transparent!important;outline:none;}.pp2-ltrow:hover .pp2-ltrowgo{color:var(--text);opacity:1;}' +
+    '.pp2-ltrow:hover,.pp2-ltrow:focus-visible{border-color:var(--edge-16)!important;outline:none;}.pp2-ltrow:hover .pp2-ltrowgo{color:var(--text);opacity:1;}' +
     '.pp2-ltpill:hover{border-color:color-mix(in srgb, var(--text) 30%, transparent)!important;}' +
     '.pp2-ltdone:hover,.pp2-ltchip:hover{border-color:color-mix(in srgb, var(--text) 40%, transparent)!important;}' +
     '.pp2-ltclear:hover{color:var(--text)!important;}' +
@@ -16826,17 +16826,17 @@
       var on = open[g.title] == null ? true : !!open[g.title];
       return '<div style="display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 16px;border-top:1px solid var(--edge-6);">' +
         '<div data-pp2="sit-toggle" data-v="' + esc(g.title) + '" role="button" aria-expanded="' + (on ? 'true' : 'false') + '" ' +
-          'style="cursor:pointer;display:flex;align-items:center;gap:10px;height:50px;align-self:start;">' +
+          'style="cursor:pointer;display:flex;align-items:center;gap:10px;height:60px;align-self:start;">' +
           '<span style="font-size:14px;font-weight:700;letter-spacing:-0.01em;color:var(--text);white-space:nowrap;pointer-events:none;">' + esc(g.title) + '</span>' +
           '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="transform:rotate(' + (on ? '90deg' : '0deg') + ');transition:transform .14s ease;flex:none;pointer-events:none;">' +
             '<path d="M3 1l4 4-4 4" stroke="var(--text-label)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-        '<div style="display:flex;flex-direction:column;margin-bottom:-1px;min-width:0;">' +
+        '<div style="display:flex;flex-direction:column;padding:4px 0;min-width:0;">' +
         (on ? g.rows.map(function (r) {
           // founder 2026-12-10: every row that holds a record is a button that opens its box (the matches behind it);
           // the row lifts on hover and carries a chevron, so it reads as clickable
           return '<div data-lt-row="' + esc(r.id) + '"' + (r.held ? ' data-pp2="lt-row" data-v="' + esc(r.id) + '" role="button" tabindex="0" class="pp2-ltrow"' : '') +
-            ' style="' + (r.held ? 'cursor:pointer;' : '') + 'position:relative;display:grid;grid-template-columns:' + LT_COLS + ';gap:0 16px;align-items:center;height:50px;' +
-            'margin:0 -12px;padding:0 12px;border-radius:9px;border-bottom:1px solid var(--edge-6);"' +
+            ' style="' + (r.held ? 'cursor:pointer;' : '') + 'position:relative;display:grid;grid-template-columns:' + LT_COLS + ';gap:0 16px;align-items:center;height:46px;box-sizing:border-box;' +
+            'margin:3px -13px;padding:0 12px;border-radius:10px;background:var(--card);border:1px solid var(--edge-7);"' +
             ' title="' + esc(r.why || (r.held ? (r.src === 'set' ? 'Click for the matches behind this record.' : 'Click for the breakdown of this record.') : '')) + '">' +
             (r.held ? '<svg class="pp2-ltrowgo" width="9" height="9" viewBox="0 0 10 10" fill="none" style="position:absolute;right:1px;top:50%;margin-top:-4.5px;pointer-events:none;">' +
               '<path d="M3 1l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
@@ -16886,10 +16886,10 @@
       return '<div ' + (role ? 'data-pp2="lt-spotrole" data-v="' + role + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
           (on ? 'Click to show all matches.' : 'Click to show only these matches.') + '" ' : '') +
         'style="' + (role ? 'cursor:pointer;' : '') + 'background:' + (on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';border:1.25px solid ' +
-        (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--edge-6)') + ';border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;' +
-        'align-items:center;text-align:center;gap:7px;min-width:0;"><span style="' + LT_CAPS + 'max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
-        esc(cap) + '</span><span style="' + LT_MONO + 'font-size:21px;font-weight:700;line-height:1;color:' + (color || 'var(--text)') + ';">' + esc(value) + '</span>' +
-        '<span style="font-size:11.5px;color:var(--text-soft);white-space:nowrap;">' + esc(sub) + '</span></div>';
+        (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:14px 12px;display:flex;flex-direction:column;' +
+        'align-items:center;text-align:center;gap:6px;min-width:0;"><span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+        esc(cap) + '</span><span style="' + LT_MONO + 'font-size:20px;font-weight:700;line-height:1.1;color:' + (color || 'var(--text)') + ';">' + esc(value) + '</span>' +
+        '<span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;">' + esc(sub) + '</span></div>';
     }
     function edgeCol(c) { return c.edge == null || c.edge === 0 ? 'var(--text-label)' : c.edge > 0 ? 'var(--pos)' : 'var(--neg)'; }
     var FD = ltSpotRoles(M, r);
@@ -16902,7 +16902,7 @@
       // founder 2026-11-29: a point-by-point situation with no role split shows no role tiles, not empty ones
       tile('Vs tour', r.T.txt, r.T.base ? 'tour ' + r.T.base : 'no tour rate', edgeCol(r.T)) +
       (FD.none || !FD.c ? '' : roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog'));
-    var pills = '<div style="display:flex;gap:3px;background:var(--pp-x-track);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;">' +
+    var pills = '<div style="display:flex;gap:3px;background:var(--card);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;">' +
       [['all', 'All'], ['yes', 'Happened'], ['no', 'Did not']].map(function (s) {
         var on = f === s[0];
         return '<span data-pp2="lt-spotf" data-v="' + s[0] + '" style="cursor:pointer;white-space:nowrap;padding:5px 12px;border-radius:7px;font-size:11px;' +
@@ -16921,7 +16921,7 @@
       }).filter(Boolean).sort(function (a, b) { return a.m.date < b.m.date ? 1 : a.m.date > b.m.date ? -1 : 0; })
         .filter(function (x) { return !pickRole || ltRoleOf(x.m) === pickRole; })
         .filter(function (x) { return f === 'all' || (f === 'yes') === x.hit; });
-      var C = 'padding:7px 0;border-top:1px solid var(--line);';
+      var C = 'padding:7px 0;border-top:1px solid var(--edge-6);';
       var head = [['', 'left'], ['Date', 'left'], ['Opponent', 'left'], ['Event', 'left'], ['Rd', 'left'], ['Score', 'left'], ['Happened', 'right']].map(function (h) {
         // founder 2026-11-29: the column names stay under the pinned title (73px head - the scrim's 40px padding); the shadow covers the 10px column gaps
         return '<span style="' + LT_CAPS + 'text-align:' + h[1] + ';padding:8px 0;border-bottom:1px solid var(--pp-x-edge-12);white-space:nowrap;' +
@@ -16949,7 +16949,7 @@
       '<div data-pp2-mhead="1" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;' + LT_STICKY_HEAD + 'margin-bottom:4px;">' +
         '<div style="display:flex;flex-direction:column;gap:4px;min-width:0;"><span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;">' +
           esc(r.label) + '</span><span style="font-size:12.5px;color:var(--text-label);">' + esc(scope) + '</span></div>' + LT_CLOSE('lt-close') + '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(' + (FD.none || !FD.c ? 2 : 4) + ',minmax(0,1fr));gap:8px;margin-bottom:14px;">' + tiles + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(' + (FD.none || !FD.c ? 2 : 4) + ',minmax(0,1fr));gap:8px;margin:12px 0 16px;">' + tiles + '</div>' +
       (pickRole && FD.c ? '<div data-lt-rolenote="1" style="font-size:11.5px;color:var(--text-label);line-height:1.5;margin:-6px 0 12px;">' + esc(drillRoleNote(FD.c[pickRole][1], pickRole)) + '</div>' : '') +
       // founder 2026-11-29: the square in front of each match is the match result, said in words beside the buttons
       (r.src === 'set' ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">' + pills +

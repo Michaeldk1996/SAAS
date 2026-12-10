@@ -869,7 +869,9 @@ An archetype he has not faced in the window is left out of the table (founder 20
     by situation is four lines. **Test:** `tools/test-situational-render.js` "Filters".
   - **Live trading situation box (founder 2026-12-10).** Tiles: Rate (the rate over "w of n": Record and Rate are one
     tile) · Vs tour · As favourite · As underdog. Every Record by situation row that holds a record is a button that
-    opens this box (hover lift, a chevron at the row's end, columns unmoved); a dashed row is not. On a row that keeps a match list, each role tile is a button that
+    opens this box; a dashed row is not. Each row is its own tile (`--card` + 1px `--edge-7`, radius 10, a chevron at
+    its end, columns unmoved); hover changes the edge to `--edge-16` only, never the background. The box's tiles are the
+    other boxes' tiles (sentence-case label, 20px figure, `--pp-x-edge-9` ring, radius 11). On a row that keeps a match list, each role tile is a button that
     shows only those matches, with a line under the tiles saying so; clicking it again shows all. A point-by-point row
     keeps no list, so its role tiles are not clickable; with no role split it shows Rate and Vs tour only.
     **Test:** `tools/test-pp7.js` "spot box tiles", `tools/test-situational-roles.js`.
