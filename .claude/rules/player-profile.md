@@ -857,6 +857,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     before. `tools/test-pp6.js` (the tile, the button), `tools/test-pp7.js` (the meta line).
     *Not followed:* the panel beside the chips keeps its family caption ("Total games" over "Over 20"): on the website
     it sits beside all three families, not under one.
+  - **Every Filters menu carries the window (founder 2026-12-10: "Yes, add it").** The page menus of Market edge
+    (Match winner, Derived lines: Career · Last 24 months · Last 52 weeks), Court speed and Calendar (Career · Last 52
+    weeks) open with a "Window" group first; it is the same setting as the window buttons beside the menu, so picking
+    one moves the other, and each choice shows the matches it leaves. The two pop-up menus carry it too (above).
+    **Test:** pick Last 52 weeks in the menu: the buttons read Last 52 weeks; pick Career: they read Career.
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

@@ -9291,6 +9291,7 @@
     var base = lineCoverage(p, fmt, 'all', { win: O.win, surf: O.surf }).all;
     var cntOf = function (key) { return function (v) { var o = {}; o[key] = v; try { return lineCoverage(p, lcFmtNow(o), 'all', lcOpts(o)).all; } catch (e) { return null; } }; };
     var groups = [
+      { key: 'lcWin', title: 'Window', cur: O.win === 'career' ? 'all' : O.win, options: [['all', 'Career'], ['l24', 'Last 24 months'], ['l52', 'Last 52 weeks']], count: cntOf('lcWin') },
       { key: 'lcFmt', title: 'Format', cur: fmt, options: [['bo3', 'Best of 3'], ['bo5', 'Best of 5']], count: cntOf('lcFmt') },
       { key: 'lcSpeed', title: 'Court speed', cur: O.speed, options: [['all', 'All speeds']].concat(SPEED_BANDS.map(function (b) { return [b.id, b.label]; })), count: cntOf('lcSpeed') },
       { key: 'lcTier', title: 'Level', cur: state.lcTier === 'ATP' || state.lcTier === 'Challenger' || state.lcTier === 'ITF' ? state.lcTier : 'all',
@@ -9857,6 +9858,8 @@
       try { var r = levelRecords(p, v === 'Challenger' ? 'ch' : 'itf'); return r && r.all ? r.all.n : null; } catch (e) { return null; }
     };
     return [
+      { key: 'mkWin', title: 'Window', cur: state.mkWin === 'l52' || state.mkWin === 'l24' ? state.mkWin : 'all', options: [['all', 'Career'], ['l24', 'Last 24 months'], ['l52', 'Last 52 weeks']],
+        count: function (v) { return mkBase(mk, { mkWin: v }).filter(function (m) { return mkFilterOk(m); }).length; } },
       { key: 'mkFmt', title: 'Format', cur: state.mkFmt || 'all', options: [['all', 'All formats'], ['bo3', 'Best of 3'], ['bo5', 'Best of 5']], count: cnt('mkFmt') },
       { key: 'mkSpeed', title: 'Court speed', cur: state.mkSpeed || 'all', options: [['all', 'All speeds'], ['fast', 'Fast'], ['medium', 'Medium'], ['slow', 'Slow']], count: cnt('mkSpeed') },
       { key: 'mkLvl', title: 'Level', cur: lvl, options: [['all', 'All levels'], ['ATP', 'ATP'], ['Challenger', 'Challenger'], ['ITF', 'ITF']], count: lvlCount },
@@ -11455,9 +11458,11 @@
     list.forEach(function (x) { if (x.r.won) w++; else l++; if (x.r.cents != null) { pc++; cents += x.r.cents; } });
     return { w: w, l: l, n: w + l, pct: w + l ? 100 * w / (w + l) : null, priced: pc, units: cents / 100, y: pc ? cents / pc : null };
   }
-  function calFilterGroups(W0) {
+  function calFilterGroups(W0, all) {
     var cnt = function (key, field) { return function (v) { return W0.filter(function (x) { return calPass(x, key) && (v === 'all' || String(x[field]) === String(v)); }).length; }; };
-    return [
+    var cut52 = mkCut('l52');
+    return (all ? [{ key: 'calWin', title: 'Window', cur: calWinOf() === 'l52' ? 'l52' : 'all', options: [['all', 'Career'], ['l52', 'Last 52 weeks']],
+      count: function (v) { return all.filter(function (x) { return (v !== 'l52' || String(x.r.date) >= cut52) && calPass(x); }).length; } }] : []).concat([
       { key: 'calSpeed', title: 'Court speed', cur: state.calSpeed || 'all', options: [['all', 'All speeds'], ['fast', 'Fast'], ['medium', 'Medium'], ['slow', 'Slow']], count: cnt('calSpeed', 'speed') },
       { key: 'calFmt', title: 'Format', cur: state.calFmt || 'all', options: [['all', 'All formats'], ['bo3', 'Best of 3'], ['bo5', 'Best of 5']], count: cnt('calFmt', 'fmt') },
       { key: 'calBand', title: 'His price', cur: state.calBand || 'all', options: [['all', 'All prices']].concat(MK_BANDS.map(function (b, i) {
@@ -11467,7 +11472,7 @@
         return [a.label, a.label.replace('Big Server + First Strike', 'Big Server + FS').replace('Big Server + Complete Baseliner', 'Big Server + CB')]; })),
         count: cnt('calArch', 'arch') },
       { key: 'calOpp', title: 'Opponent level', cur: state.calOpp || 'all', options: OPP_LEVELS, count: cnt('calOpp', 'lvl') }
-    ];
+    ]);
   }
   var CAL_INFO1 = { what: 'Where in the tennis calendar he wins, swing by swing and season by season.', defs: [
     ['Swing', 'A stretch of the tour that shares region, surface and conditions, set from each match’s month, surface and the event’s country. Hover a code for the full name; the Month toggle shows the same seasons by month.'],
@@ -11511,7 +11516,7 @@
     if (calSurfOf() === 'Indoors' && !W0.some(function (x) { return x.r.court != null || x.r.seasonIndoor != null; })) {
       return calHeadRow(p) + calEmpty('No per-match court type on record for these matches, so Indoors cannot be split out yet.');
     }
-    var groups = calFilterGroups(W0), nAct = groups.filter(function (g) { return g.cur !== 'all'; }).length;
+    var groups = calFilterGroups(W0, all), nAct = groups.filter(function (g) { return g.key !== 'calWin' && g.cur !== 'all'; }).length;
     var view = state.calView === 'month' ? 'month' : 'swing';
     var years = []; W0.forEach(function (x) { if (years.indexOf(x.r.year) < 0) years.push(x.r.year); });
     years.sort(function (a, b) { return String(b).localeCompare(String(a)); });
@@ -13118,6 +13123,7 @@
       return pool.filter(function (r) { return spdIsAtp(r) && spdRowOk(r, g, cut); }).length;
     };
     var groups = [
+      { key: 'spdWin', title: 'Window', cur: F.win === 'l52' ? 'l52' : 'all', options: [['all', 'Career'], ['l52', 'Last 52 weeks']], count: function (v) { return countOf('win', v === 'all' ? 'career' : v); } },
       { key: 'spdRole', title: 'Price role', cur: F.role, options: SPD_ROLES, count: function (v) { return countOf('role', v); } },
       { key: 'spdAlt', title: 'Altitude', cur: F.alt, options: SPD_ALTS, count: function (v) { return countOf('alt', v); },
         hint: 'Altitude = venues at ' + PP4.ALT_CUT_M + ' m or higher.' }
@@ -17497,7 +17503,8 @@
       if (kind === 'fm-set') state.fb.f[el.getAttribute('data-g')] = v; else { (FM_KEYS.fbf || []).forEach(function (k) { state.fb.f[k] = 'all'; }); state.fmOpen = null; }
       state.fmSel = null; state.lcDrillRes = null; state.fb.role = null; repaint(); return;
     }
-    if (kind === 'fm-set') { var fk = el.getAttribute('data-g'); if (fk && Object.prototype.hasOwnProperty.call(state, fk)) state[fk] = v; state.fb = null; state.fmSel = null; repaint(); return; }
+    if (kind === 'fm-set') { var fk = el.getAttribute('data-g'); if (/Win$/.test(fk || '') && v === 'all') v = 'career'; if (fk === 'calWin') state.calCellV2 = null;   // the menu's Career = the window buttons' own value
+      if (fk && Object.prototype.hasOwnProperty.call(state, fk)) state[fk] = v; state.fb = null; state.fmSel = null; repaint(); return; }
     if (kind === 'fm-reset') { (FM_KEYS[v] || []).forEach(function (k) { state[k] = 'all'; }); state.fmOpen = null; state.fmSel = null; state.fb = null; repaint(); return; }
     if (kind === 'cmp-toggle') { state.cmpOpen = !state.cmpOpen; state.cmpQ = ''; repaint(); focusCmp(); return; }
     if (kind === 'cmp-close') { state.cmpOpen = false; state.cmpQ = ''; repaint(); return; }
