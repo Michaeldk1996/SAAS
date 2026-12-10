@@ -13108,7 +13108,8 @@
       var decW = dec.filter(function (m) { return m.won; }).length;
       var y = b.priced ? 100 * b.units / b.priced : null;
       var none = function (sub) { return { fig: DASH, figColor: 'var(--text-label)', sub: sub, tail: '' }; };
-      var lr0 = state.spdListRole, pickLR = lr0 && lr0.key === String(state.spdBand) && (lr0.role === 'fav' ? fav : lr0.role === 'dog' ? dog : []).length ? lr0.role : null;
+      var lrSets = { fav: fav, dog: dog, dec: dec };   // founder 2026-12-10 ("Deciding sets also!"): that tile filters the list too
+      var lr0 = state.spdListRole, pickLR = lr0 && lr0.key === String(state.spdBand) && (lrSets[lr0.role] || []).length ? lr0.role : null;
       var roleT = function (label, l, k) {
         if (!l.length) return Object.assign({ label: label }, none('none yet'));
         var w = l.filter(function (m) { return m.won; }).length, need = 100 * l.reduce(function (x, m) { return x + 1 / +m.price; }, 0) / l.length;
@@ -13122,11 +13123,11 @@
         // under it shows only those matches; the four tiles keep the whole band.
         roleT('As favourite', fav, 'fav'), roleT('As underdog', dog, 'dog'),
         Object.assign({ label: 'Deciding sets' }, dec.length ? { fig: recordText(decW, dec.length - decW), sub: Math.round(100 * decW / dec.length) + '% won' + (str.length ? ' ' + MIDDOT + ' ' + wl(str) + ' straight sets' : ''),
-          tail: '' } : none('none yet'))
+          tail: '', role: 'dec' } : none('none yet'))
       ].map(function (t) {
         var onR = t.role && pickLR === t.role;
         return '<div ' + (t.role ? 'data-pp2="spd-listrole" data-v="' + t.role + '" role="button" aria-pressed="' + (onR ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
-            (onR ? 'Click to show all matches.' : 'Click to show only his matches as ' + (t.role === 'fav' ? 'favourite.' : 'underdog.')) + '" ' : '') +
+            (onR ? 'Click to show all matches.' : 'Click to show only his matches ' + (t.role === 'dec' ? 'that went to a deciding set.' : t.role === 'fav' ? 'as favourite.' : 'as underdog.')) + '" ' : '') +
           'style="' + (t.role ? 'cursor:pointer;' : '') + (onR ? 'background:color-mix(in srgb, var(--text) 4%, var(--card));' : '') + 'border:1px solid ' +
           (onR ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
           '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + t.label + '</span>' +
@@ -13137,7 +13138,7 @@
           '</span></div>';
       }).join('');
       // matches grouped by edition (event + year), newest first; walkovers listed with a WO tag and counted nowhere
-      var all = (pickLR ? (pickLR === 'fav' ? fav : dog).slice() : b.ms.concat(b.listed)).sort(function (x, z) { return String(z.date).localeCompare(String(x.date)); });
+      var all = (pickLR ? lrSets[pickLR].slice() : b.ms.concat(b.listed)).sort(function (x, z) { return String(z.date).localeCompare(String(x.date)); });
       var groupsE = [], idx = {};
       all.forEach(function (m) {
         var k = (m.event || '') + '|' + String(m.date || '').slice(0, 4);

@@ -782,6 +782,10 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     white while its filter is on; out of the flow, so the tile's size and one-line text do not change); a dash tile shows
     none. **Test:** every `.pp2-drillrole` / `.pp2-calrole` tile's `::after` content is `›`, and a role tile without
     that class has no `data-pp2`.
+    **Court speed band box: Deciding sets is a filter tile too** (founder 2026-12-10, "Deciding sets also!"): clicking it
+    lists only the matches that went the distance (the tile's own W–L), same `›`, on state and second-click-clears as the
+    role tiles (`spd-listrole`, `data-v="dec"`); no deciders = a dash, not clickable. **Test:** with the tile on, every
+    listed match is a 3-setter (5 at a Slam) and the count equals the tile's W + L.
   - **Court speed record: a band opens in a box (founder 2026-12-10, "a box that opens"; supersedes the in-page
     accordion).** Clicking Fast / Medium / Slow opens that band's matches in a box on top, the tournament history's
     shell (820 wide, title "Fast courts", the record pill, "72% · 220 matches · speed −0.15 to +0.60", a "?" holding the
