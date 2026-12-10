@@ -241,14 +241,14 @@ const linesTile = (I2) => {
   assert(box, 'no results box for ' + rows[0].label);
   const t = JSON.stringify(box);
   // founder 2026-12-10 (the app's list): the Field tile is "Among his lines", the field's rate sits under Cover rate
-  assert(/Among his lines/.test(t) && !/Expected cover rate/.test(t), 'no Among his lines tile');
+  assert(box.tiles[0].label === 'Cover rate' && box.tiles[1].label === 'Expected cover rate' && !/Among his lines/.test(t), 'the first two tiles are not Cover rate · Expected cover rate');
   assert(box.filterHtml && /data-pp2="fm-toggle" data-v="fbf"/.test(box.filterHtml), 'the box has no filter button');
   assert(!/Average (games|sets) margin|Average total/.test(t), 'the Average margin tile is back');
   assert(box.tiles.every(x => !x.tail), 'a second line under a figure (founder 2026-12-10: one line under every value)');
 };
-H.check('lines · the results box tiles are Cover rate · Last 20 · Among his lines · Reliability, with its own filter button', () => linesTile(I));
+H.check('lines · the results box tiles are Cover rate · Expected cover rate · Last 20 · Reliability, with its own filter button', () => linesTile(I));
 H.mustFail('CONTROL · the pre-ruling tile (Average games margin) fails', () => {
-  const mut = SRC.split("label: 'Among his lines', fig:").join("label: 'Average games margin', fig:");
+  const mut = SRC.split("label: 'Expected cover rate', fig:").join("label: 'Average games margin', fig:");
   assert.notStrictEqual(mut, SRC, 'mutation not applied');
   linesTile(L.loadPp2({ src: mut, now: FX.asOf, players: { [KEY]: p }, careerHistory: { [KEY]: FX.careerHistory }, marketEdge: { [KEY]: FX.marketEdge } }).I);
 });

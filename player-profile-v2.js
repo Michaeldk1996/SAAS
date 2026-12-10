@@ -9390,29 +9390,23 @@
     var relWord = in10 == null ? '' : lcReliability(row.rate).word;
     // founder 2026-11-26 (export, final lock): the third tile is Expected cover rate = the field's cover rate on this line
     // (the same Field figure the table prints); tail = his rate minus it, green / red. The Average games margin tile is gone.
-    // founder 2026-12-10 (the app's list): the field's rate sits under Cover rate; the third tile is "Among his lines" =
-    // this line's rank among the family's offered lines (both sides) by his cover rate minus the field's, highest first,
-    // lines with no field figure left out; the note names the best line and its gap.
+    // founder 2026-12-10 ("among his lines is noise … after cover rate, expected rate"): the SECOND tile is the Expected
+    // cover rate = the field's cover rate on this line, so the first two tiles read as a pair (his rate, the rate to beat)
     var expTile = function () {
-      var ranked = (fam ? fam.rows : []).map(function (r) {
-        var f = lcFieldOf(d, fmt, r.label), n = r.n - (r.voids || 0);
-        return n >= MK_FLOOR && f && f.rate != null && r.rate != null ? { label: r.label, gap: r.rate - f.rate } : null;
-      }).filter(Boolean).sort(function (a, b) { return b.gap - a.gap; });
-      var at = -1; ranked.forEach(function (x, i) { if (x.label === label) at = i; });
-      return at < 0 ? { label: 'Among his lines', fig: DASH, figColor: 'var(--text-label)', sub: 'no field figure for this line' }
-        : { label: 'Among his lines', fig: (at + 1) + ' of ' + ranked.length, sub: at === 0 ? 'his best vs the field' : 'best ' + esc(ranked[0].label) + ' ' + signed(ranked[0].gap, 1, 'pp') };
+      return { label: 'Expected cover rate', fig: fld && fld.rate != null ? fld.rate.toFixed(1) + '%' : DASH, figColor: fld && fld.rate != null ? null : 'var(--text-label)',
+        sub: fld && fld.rate != null ? 'the field on this line' : 'no field figure for this line' };
     };
     // founder 2026-12-10 (Market edge polish): centred tiles with ONE line under each figure, as every other box.
     // The gap vs the field rides in the Cover rate line (it is the same gap the Expected tile's old tail printed).
     var tiles = thin ? [
       { label: 'Record', fig: rn ? recOf(rated) : DASH, sub: rn + ' matches' },
-      { label: 'Last 20', fig: recOf(last20), sub: 'his ' + last20.length + ' latest on this line' },
       expTile(),
+      { label: 'Last 20', fig: recOf(last20), sub: 'his ' + last20.length + ' latest on this line' },
       { label: 'Reliability', fig: in10 == null ? DASH : in10 + ' in 10', sub: rn ? relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss : 'no completed match' }
     ] : [
-      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: gap == null ? recOf(rated) + ' ' + MIDDOT + ' ' + rn + ' matches' : signed(gap, 1, 'pp') + ' vs field ' + fld.rate.toFixed(1) + '%' },
-      { label: 'Last 20', fig: r20 == null ? DASH : Math.round(r20) + '%', sub: recOf(last20) + (d20 == null ? ' ' + MIDDOT + ' his latest here' : ' ' + MIDDOT + ' ' + signed(d20, 1, 'pp') + ' vs his rate') },
+      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: recOf(rated) + ' ' + MIDDOT + ' ' + (gap == null ? rn + ' matches' : signed(gap, 1, 'pp') + ' vs expected') },
       expTile(),
+      { label: 'Last 20', fig: r20 == null ? DASH : Math.round(r20) + '%', sub: recOf(last20) + (d20 == null ? ' ' + MIDDOT + ' his latest here' : ' ' + MIDDOT + ' ' + signed(d20, 1, 'pp') + ' vs his rate') },
       { label: 'Reliability', fig: in10 + ' in 10', sub: relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss }
     ];
     var n = { all: all.length, cover: row.hit, miss: rn - row.hit, void: row.voids || 0, retired: row.retired || 0 };
