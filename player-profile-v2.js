@@ -382,7 +382,7 @@
     '.pp2-stycode:hover{color:var(--text)!important;font-weight:700!important;}' +
     '.pp2-stylab.pp2-hov{color:var(--text)!important;}.pp2-stycode.pp2-hov{color:var(--text)!important;font-weight:700!important;}' +
     '.pp2-mkcard[aria-pressed="false"]:hover{}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
-    '.pp2-v5fmrow:hover{background:var(--pp-x-hover)!important;}.pp2-fmrow:hover{background:var(--wash-5)!important;}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
+    '.pp2-v5fmrow,.pp2-fmrow{transition:transform .16s ease,box-shadow .16s ease;}.pp2-v5fmrow:hover,.pp2-fmrow:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}.pp2-v5fmrow:active,.pp2-fmrow:active{transform:translateY(0) scale(.99);}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
     '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +   // founder 2026-12-10: the fill is the gliding light   // v4 §6
     '.pp2-calc:hover{}' + liftCss() +
     '.pp2-callift .pp2-calc,.pp2-callift .pp2-v5row[data-pp2]{transition:transform .16s ease,box-shadow .16s ease;}' +
@@ -4019,10 +4019,10 @@
             'justify-content:space-between;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:12px;font-weight:' + (on ? 700 : 500) + ';' +
             'color:' + (on ? 'var(--text)' : X && n === 0 ? 'var(--pp-x-faint)' : 'var(--text-soft)') + ';background:' + (on ? 'var(--selected)' : 'transparent') + ';">' +
             '<span style="white-space:nowrap;' + (NOELL ? '' : 'overflow:hidden;text-overflow:ellipsis;min-width:0;') + 'pointer-events:none;">' + esc(o[1]) + '</span>' +
-            '<span style="display:flex;gap:8px;align-items:center;pointer-events:none;"><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;' +
-            'color:var(--text-label);font-weight:400;">' + (n == null ? DASH : n) + '</span>' +
-            (on ? '<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.2 2.2L8.5 2.8" stroke="var(--text)" stroke-width="1.6" ' +
-              'stroke-linecap="round" stroke-linejoin="round"></path></svg>' : '') + '</span></span>';
+            '<span style="display:flex;gap:8px;align-items:center;pointer-events:none;flex:none;"><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;' +
+            'color:var(--text-label);font-variant-numeric:tabular-nums;font-weight:400;">' + (n == null ? DASH : n) + '</span>' +
+            '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="flex:none;visibility:' + (on ? 'visible' : 'hidden') + ';"><path d="M1.5 5.5l2.2 2.2L8.5 2.8" stroke="var(--text)" stroke-width="1.6" ' +
+              'stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>';
         }).join('') + (g.maxH || o.gutter ? '</div>' : '') + (g.select || v4 || V5 ? '</div>' : '')) +
         (g.hint ? '<span style="font-size:11px;color:var(--text-label);line-height:1.45;padding:8px 8px 0;text-wrap:pretty;">' + esc(g.hint) + '</span>' : '') + '</div>';
     }).join('');
@@ -9293,7 +9293,7 @@
     var fGroups = groups.map(function (g) { return g.key === 'lcFmt' ? Object.assign({}, g, { cur: fmt === 'bo5' ? 'bo5' : 'all', options: [['all', 'Best of 3'], ['bo5', 'Best of 5']] }) : g; });
     var filterRow = mkBandHtml('<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
         stySegPills('lc-surf', [['all', 'All surfaces'], ['hard', 'Hard'], ['clay', 'Clay'], ['grass', 'Grass'], ['indoors', 'Indoors']], O.surf) +
-        filtersTriggerHtml('lc', fGroups, d.all, base, null, true, { x: true, noEllipsis: true }) + '</div>',
+        filtersTriggerHtml('lc', fGroups, d.all, base, 580, true, { x: true, noEllipsis: true }) + '</div>',
       winSeg('lc-win', O.win, true), filtersAppliedHtml('lc', fGroups, d.all, base, { v4: true, count: true }));
     var pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : DASH; };
     var poolOf = function (r) { return r === 'all' ? d.pool : d.pool.filter(function (m) { return m.role === r; }); };
@@ -9778,7 +9778,7 @@
   var MK_FM_KEYS = ['mkFmt', 'mkSpeed', 'mkLvl', 'mkArch', 'mkOpp'];
   // Profile v2 (founder 2026-11-09): Opponent level = the opponent's Elo rank at the match (pp2OppEloRank, the host's
   // weekly snapshot strictly before the match day); 'unk' when no snapshot or name join can tell — in no level but All.
-  var OPP_LEVELS = [['all', 'All opponent levels'], ['t10', 'Top 10'], ['t50', 'Top 11\u201350'], ['t100', 'Top 51\u2013100'], ['out', 'Outside 100']];
+  var OPP_LEVELS = [['all', 'All ranks'], ['t10', 'Top 10'], ['t50', 'Top 11\u201350'], ['t100', 'Top 51\u2013100'], ['out', 'Outside 100']];
   function oppLevelOf(name, iso) {
     var r = typeof window.pp2OppEloRank === 'function' ? window.pp2OppEloRank(name, iso) : null;
     return r == null ? 'unk' : r <= 10 ? 't10' : r <= 50 ? 't50' : r <= 100 ? 't100' : 'out';
@@ -10045,7 +10045,7 @@
     var base = mkBase(mk), scoped = mkFiltered(p, mk);
     var lvl = state.mkLvl || 'all';
     var bandL = '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' + stySegPills('mk-surf', STY_SURFS, state.mkSurf || 'all', 'var(--edge-6)') +
-        filtersTriggerHtml('mk', groups, scoped.length, base.length, null, true, { x: true, noEllipsis: true }) + '</div>';
+        filtersTriggerHtml('mk', groups, scoped.length, base.length, 580, true, { x: true, noEllipsis: true }) + '</div>';
     // the reference draws Match winner's off pills (surfaces and window) on a 6% ring; Derived lines keeps the 8% one
     var bandR = v5Seg('mk-win', [['l52', 'Last 52 weeks'], ['l24', 'Last 24 months'], ['career', 'Career']], state.mkWin || 'career');
     var appliedMk = filtersAppliedHtml('mk', groups, scoped.length, base.length, { v4: true, count: true });

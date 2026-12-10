@@ -856,6 +856,13 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     Reliability ("reliable · longest miss streak 5"). A rounded zero gap prints "+0.0pp", never "−0.0pp". Rows and
     list head are the shared box's (lift hover, Court speed head). **Test:** `tools/test-pp6.js` (line box: four
     labels, no tile has a tail).
+  - **The Filters menu, every box (founder 2026-12-10: "refine polish and clean the filter … when they open").** In an
+    open Filters menu every option row keeps a 10px slot for the tick, shown or not, so (1) the counts of a column
+    sit on one right edge and (2) the tick never leaves its row; no option row is wider than its column (Market edge
+    and Derived lines menus are 580px; the Opponent level "all" option reads "All ranks"); an option lifts on hover
+    (1px up, 16% ring), no hover fill — the selected option keeps its `--selected` ground. **Test:** in each open
+    menu (Market edge, Court speed, Calendar) no row's scrollWidth exceeds its clientWidth and each column has one
+    count right edge.
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
