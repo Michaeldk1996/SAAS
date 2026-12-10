@@ -344,7 +344,7 @@
     // selected look (blue fill + ring + 4px halo; a thin sample keeps its hollow look with the soft ring), its label and code white.
     '.pp2-styrow[data-pp2]:not(.pp2-v5row):hover{box-shadow:inset 0 0 0 100px var(--wash-4);}' +
     // v5 §0.5 · a resting row is a straight hairline; hover = the hover tone, radius 10, the hairline hidden
-    '.pp2-v5row{transition:background .12s ease;}.pp2-v5row[data-pp2]:hover{background:var(--pp-x-hover)!important;border-radius:10px!important;border-top-color:transparent!important;}' +
+    '.pp2-v5row{transition:background .12s ease;}.pp2-v5row[data-pp2]:hover{border-top-color:transparent!important;}' +
     // v5 §6.2 · the Playing styles grid: a hovered cell lights its row + column, lifts itself, dims the rest
     '.pp2-psgrid.pp2-iso .pp2-psx{opacity:.35;}.pp2-psgrid .pp2-psx.pp2-lit{opacity:1;background:var(--pp-x-hover);}' +
     '.pp2-psgrid .pp2-psx.pp2-x{background:var(--pp-x-lifted)!important;box-shadow:inset 0 0 0 1px ' + 'color-mix(in srgb, var(--text) 14%, transparent);z-index:5;}' +
@@ -356,17 +356,17 @@
     '.pp2-stydot.pp2-hov,.pp2-stydot:hover{background:var(--link)!important;border-color:var(--link)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent)!important;z-index:2;}' +
     '.pp2-stycode:hover{color:var(--text)!important;font-weight:700!important;}' +
     '.pp2-stylab.pp2-hov{color:var(--text)!important;}.pp2-stycode.pp2-hov{color:var(--text)!important;font-weight:700!important;}' +
-    '.pp2-mkcard[aria-pressed="false"]:hover{background:var(--pp-x-hover)!important;}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{background:var(--wash-4)!important;box-shadow:-10px 0 0 var(--wash-4),10px 0 0 var(--wash-4)!important;}.pp2-utab:hover{color:var(--text)!important;}' +
+    '.pp2-mkcard[aria-pressed="false"]:hover{background:var(--pp-x-hover)!important;}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
     '.pp2-v5fmrow:hover{background:var(--pp-x-hover)!important;}.pp2-fmrow:hover{background:var(--wash-5)!important;}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
     '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;background:var(--pp-x-hover)!important;}' +   // v4 §6
-    '.pp2-calc:hover{filter:brightness(1.6);}' +
+    '.pp2-calc:hover{}' +   // founder 2026-12-10: the Calendar cell's hover is the gliding light too
     '.pp2-tlink:hover{text-decoration-color:color-mix(in srgb, var(--text) 45%, transparent)!important;}' +
     // §5.3 item 7 — the file gives the tournament row a hover fill
     // (`style-hover="background:var(--inner)"`, Player Stat Boxes
     // .dc.html:489). An inline style cannot express :hover, so it lands here,
     // scoped to the one class that carries it. The selected row sets its own
     // inline background, which outranks this.
-    '.pp2-trow:hover{background:var(--pp-x-hover)!important;border-radius:10px!important;border-top-color:transparent!important;}' +   // v5 §0.5
+    '.pp2-trow:hover{border-top-color:transparent!important;}' +   // founder 2026-12-10: every row hover on the profile is the gliding light (GLIDE_SEL)   // v5 §0.5
     '.pp2-csrow:hover{border-top-color:transparent!important;}.pp2-csrow:hover + .pp2-csrow{border-top-color:transparent!important;}' +   // founder 2026-12-10: the row's hover is the gliding light   // v5 §0.5   // v4: Career record surface row hover
     // v4 §4 · the reference's 9px scrollbar (thumb white 13%) on the tournament head, list and match list, so the
     // stable gutter they reserve is the reference's width and the head's columns line up with the rows.
@@ -3464,7 +3464,7 @@
     '.pp2-spdband{transition:border-color .15s ease,background .15s ease;}.pp2-spdband[data-pp2]:hover{border-color:var(--edge-16)!important;}' +
     '.pp2-spdrow:not(.wo):hover>*{background:var(--pp-x-hover);}' +
     // v5 §3 · a shut Court speed row: straight hairline at rest, hover colour + radius 10 on hover; the open row's head takes none
-    '.pp2-spdhead{transition:background .12s ease,border-color .12s ease;}.pp2-spdhead[data-pp2]:not([data-open="1"]):hover{background:var(--pp-x-hover)!important;border-radius:10px!important;border-top-color:transparent!important;}' +
+    '.pp2-spdhead{transition:background .12s ease,border-color .12s ease;}.pp2-spdhead[data-pp2]:not([data-open="1"]):hover{border-top-color:transparent!important;}' +
     '.pp2-v5seg{transition:background .12s ease,color .12s ease;}.pp2-v5seg:not([aria-pressed="true"]):hover{color:var(--text)!important;}' +
     '.pp2-v5fm:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;color:var(--text)!important;}' +
     '.pp2-spdrow.pp2-rowopen>*{background:var(--selected)!important;}' +
@@ -15997,9 +15997,9 @@
     '.pp2-atile{transition:background .12s ease,border-color .12s ease;}' +
     '.pp2-atile:not(.on):hover{background:var(--tile-hover)!important;border-color:var(--edge-16)!important;}' +
     '.pp2-arow{transition:background .12s ease;}' +
-    '.pp2-arow:hover{background:var(--tile-hover);}' +
+    '.pp2-arow:hover{}' +
     // Matchup ledger rows: hover lifts to --tile-hover, bled 10px like the open row.
-    '.pp2-mrow:not(.on):hover{background:var(--tile-hover);box-shadow:-10px 0 0 var(--tile-hover),10px 0 0 var(--tile-hover);}' +
+    '.pp2-mrow:not(.on):hover{}' +
     // A table that scrolls inside a modal: the thin blended bar (white 13% thumb).
     '.pp2-yscroll::-webkit-scrollbar{width:9px;height:9px;}' +
     '.pp2-yscroll::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--text) 13%, transparent);border-radius:5px;}' +
@@ -17105,6 +17105,10 @@
   // A season figure (.pp2-crec): the light hugs the number itself, not the cell. A surface row (.pp2-csrow): the row.
   // It lives on <body> (a repaint replaces everything inside the mount), is never clickable, and hides on scroll,
   // click, repaint and when the pointer leaves.
+  // Every clickable ROW on the profile takes it (all boxes): surface rows, Level & round and tournament rows, Court speed
+  // bands, Market edge and Match-up bands. Tiles and menu options keep their own hover.
+  var GLIDE_SEL = '.pp2-crec, .pp2-csrow, .pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc';
+  var GLIDE_BLEED = '.pp2-mkband, .pp2-mrow';   // rows whose old hover bled 10px past each side
   var glideEl = null, glideOn = false;
   function glideRect(el) {
     var r;
@@ -17114,14 +17118,16 @@
       return { l: r.left - 8, t: r.top - 5, w: r.width + 16, h: r.height + 10, rad: 7 };
     }
     r = el.getBoundingClientRect();
-    return { l: r.left, t: r.top, w: r.width, h: r.height, rad: 10 };
+    var b = el.matches(GLIDE_BLEED) ? 10 : 0;
+    // a Calendar cell is its own small rounded chip: the light takes the chip's own corner radius
+    return { l: r.left - b, t: r.top, w: r.width + 2 * b, h: r.height, rad: el.classList.contains('pp2-calc') ? (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 6) : 10 };
   }
   function glideTo(el) {
     if (!glideEl) {
       glideEl = document.createElement('div');
       glideEl.setAttribute('data-pp2-glide', '1');
       glideEl.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;' +
-        'background:color-mix(in srgb, var(--text) 7%, transparent);';
+        'background:color-mix(in srgb, var(--text) 7%, transparent);';   // over a coloured Calendar chip the same 7% reads as a lift
       document.body.appendChild(glideEl);
     }
     var z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sf-z')) || 1;
@@ -17134,7 +17140,7 @@
   }
   function glideHide() { if (glideEl && glideOn) { glideEl.style.transition = 'opacity .15s'; glideEl.style.opacity = '0'; } glideOn = false; }
   function onOver(e) {
-    var gl = e.target && e.target.closest ? e.target.closest('.pp2-crec, .pp2-csrow') : null;
+    var gl = e.target && e.target.closest ? e.target.closest(GLIDE_SEL) : null;
     if (gl && mounted && mounted.contains(gl)) glideTo(gl); else glideHide();
     styHover(e);
     psGridHover(e);

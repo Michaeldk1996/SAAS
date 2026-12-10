@@ -703,3 +703,7 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     what the pointer is on. On a Record by season figure it hugs the NUMBER (8px / 5px around the text), never the whole
     cell; on a Record by surface row it covers the row. The figure only brightens to `--text`; no blue, no box.
     **Test:** hover "20–4": the light's box is about 16px wider than the text, not the cell's width.
+    **Every clickable ROW in every profile box takes the same light** (`GLIDE_SEL`: Record per tournament rows, Court
+    speed bands, Level & round rows, Match-up and Market edge rows and bands, Calendar cells); none fills its own
+    background on hover. Tiles (the stat cards) and menu options keep their own hover. Live trading has no clickable
+    row. **Test:** hover a row in any box: the row's own background stays transparent and the light sits on it.
