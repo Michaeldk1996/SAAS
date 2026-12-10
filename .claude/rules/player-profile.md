@@ -698,13 +698,10 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     tour-level event the Tournaments registry holds links; a Challenger / ITF event, Davis Cup and any name the registry
     lacks stay plain text. Clicking the name never opens the match sheet. **Test:** click a linked name: the
     Tournaments page opens on that event (`tourxState.tsSel` = its registry key).
-  - **Career record hover = one gliding white light** (founder 2026-12-10, his pick of ten 21st.dev-style options;
-    supersedes the filled `--pp-x-hover` box and the blue figure): a single faint white light (`--text` 7%) slides to
-    what the pointer is on. On a Record by season figure it hugs the NUMBER (8px / 5px around the text), never the whole
-    cell; on a Record by surface row it covers the row. The figure only brightens to `--text`; no blue, no box.
-    **Test:** hover "20–4": the light's box is about 16px wider than the text, not the cell's width.
-    **Every clickable ROW in every profile box takes the same light** (`GLIDE_SEL`: Record per tournament rows, Court
-    speed bands, Level & round rows, Match-up and Market edge rows and bands, Calendar cells); none fills its own
-    background on hover. The clickable stat tiles inside the boxes take it too (Level & round's four tiles, Live
-    trading's three, Market edge's role cards, the drill box's As favourite / As underdog), keeping their edge change;
-    the light takes the tile's own corners. Menu options and the profile's eight main boxes keep their own hover. **Test:** hover a row in any box: the row's own background stays transparent and the light sits on it.
+  - **Profile box hover (founder 2026-12-10): the lift, box by box.** The founder picked the **lift** over the gliding
+    light, and the boxes move to it one at a time on his word. **Career record = lift** (`CAREER_HOVER = 'lift'`): a
+    hairline white ring fades in tight round the number (Record by season figures, year labels, the Career row) or round
+    the row (Record by surface) and it rises 1px; it presses down on click. No fill, no blue, no light. **Every other
+    box keeps the gliding white light for now** (`GLIDE_SEL`: one faint `--text` 7% light that slides to the hovered row,
+    tile or Calendar cell) until he moves it. Neither hover fills a row's own background. **Test:** hover "20–4" in
+    Career record: a ring about 16px wider than the number, `translateY(-1px)`, and no glide element lit.
