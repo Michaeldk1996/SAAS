@@ -2,8 +2,174 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-10T14:55:36.478Z",
+ "updatedAt": "2026-12-10T16:02:10.568Z",
  "items": [
+  {
+   "id": "conditions-2793-2026-12-10",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-10T15:48:27.202Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals - Jeddah after 6 matches: service games held 79% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.2 aces a match, 0 of 21 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "951ca343ade58a1c",
+   "publishedAt": "2026-12-10T16:02:10.568Z"
+  },
+  {
+   "id": "report-12185249",
+   "type": "report",
+   "playerId": "38839",
+   "opponentId": "68751",
+   "player": "J. Kumstat",
+   "opponent": "M. Kouame",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185249",
+   "timestamp": "2026-12-10T15:32:59.890Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-10T15:32:59.890Z"
+   },
+   "category": "Statistics",
+   "text": "Kumstat beat Kouame in their first meeting, 4-0, 4-1, 4-2.\n\nKumstat: W: 16 / UE: 10 | DR: 2.31\n\nKouame: W: 10 / UE: 15 | DR: 0.43",
+   "ms": {
+    "a": "J. Kumstat",
+    "b": "M. Kouame",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      2.31,
+      0.43,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      60,
+      51,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      92,
+      71,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      63,
+      35,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.6,
+      0.67,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.2,
+      0.12,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.12,
+      0.19,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Kumstat beat Kouame in their first meeting, 4-0, 4-1, 4-2.",
+   "rating": [
+    "Kumstat: W: 16 / UE: 10 | DR: 2.31",
+    "Kouame: W: 10 / UE: 15 | DR: 0.43"
+   ],
+   "mto": [
+    "Physically, it is something to follow.",
+    "Kouame took a medical timeout at 1–4 in the second set.",
+    "We do not know the reason.",
+    "Maybe something to follow up for the next tournaments of Kouame."
+   ],
+   "fields": {
+    "score": "4-0, 4-1, 4-2",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p2",
+      "n": 7,
+      "set": 1,
+      "from": {
+       "me": 0,
+       "opp": 0
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 8,
+      "total": 40
+     }
+    ],
+    "winner": {
+     "aces": 6,
+     "winners": 16,
+     "unforcedErrors": 10,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 0,
+     "winners": 10,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 8,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185249.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "b077fd1f985b619f",
+   "publishedAt": "2026-12-10T16:02:10.568Z"
+  },
   {
    "id": "report-12185253",
    "type": "report",
