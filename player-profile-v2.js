@@ -7104,7 +7104,7 @@
     var wlRate = rateText0(t.won, t.lost);
     var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost), wlRate + ' ' + MIDDOT + ' main draw');
 
-    var tiles;
+    var tiles, roleRows = null, pickRole = null;
     if (t.isSlam) {
       var slams = views.filter(function (v) { return v.isSlam; });
       var sw = 0, sl = 0;
@@ -7146,7 +7146,7 @@
       // record in that role and the rate he NEEDED at those closing prices (mean of 1 / price, as the Career box).
       // Role = the row's own closing prices (a tie is neither); a walkover, a void or unreadable retirement is out.
       var bp = tournBestParts(t.best);
-      var roleRows = { fav: [], dog: [] };
+      roleRows = { fav: [], dog: [] };
       t.editions.forEach(function (e) { e.matches.forEach(function (m) {
         if (m.walkover || m.settle || !(m.price >= 1.01 && m.oppPrice >= 1.01) || m.price === m.oppPrice) return;
         roleRows[m.price < m.oppPrice ? 'fav' : 'dog'].push(m);
@@ -7156,8 +7156,12 @@
         if (t.backingFailed) return tile(label, DASH, BACKING_FAIL_TXT, DASH_COLOUR);
         if (!l.length) return tile(label, DASH, 'no priced matches', DASH_COLOUR);
         var w = l.filter(function (m) { return m.won; }).length, need = 100 * l.reduce(function (x, m) { return x + 1 / m.price; }, 0) / l.length;
-        return tile(label, (100 * w / l.length).toFixed(1) + '%', recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%');
+        var c = tile(label, (100 * w / l.length).toFixed(1) + '%', recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%');
+        c.role = label === 'As favourite' ? 'fav' : 'dog';   // clickable: the list shows only his matches in that role
+        return c;
       };
+      var tr0 = state.tournRole;
+      if (tr0 && tr0.key === t.name && roleRows[tr0.role] && roleRows[tr0.role].length && !t.backingPending && !t.backingFailed) pickRole = tr0.role;
       tiles = [
         tile('W' + ENDASH + 'L record', recordText(t.won, t.lost),
           wlRate + (bp ? ' ' + MIDDOT + ' best ' + bp.code + (bp.year ? ' ' + bp.year : '') : '')),
@@ -7186,7 +7190,13 @@
         'border-bottom:1px solid var(--edge-10);">' + hdTxt(h[0]) + '</span>';
     }).join('');
 
-    var body = t.editions.map(function (e) {
+    // a picked role: only his matches in that role, per edition (an edition with none is not listed); the edition's
+    // record is then the listed matches'. The five tiles keep the whole event.
+    var eds = !pickRole ? t.editions : t.editions.map(function (e) {
+      var ms = e.matches.filter(function (m) { return roleRows[pickRole].indexOf(m) > -1; });
+      return Object.assign({}, e, { matches: ms, won: ms.filter(function (m) { return m.won; }).length, lost: ms.filter(function (m) { return !m.won; }).length });
+    }).filter(function (e) { return e.matches.length; });
+    var body = eds.map(function (e) {
       var grp = '<span style="grid-column:1 / -1;display:flex;align-items:baseline;gap:10px;' +
         'padding:11px 0 5px 10px;">' +
         '<span style="font-size:12.5px;font-weight:700;white-space:nowrap;">' +
@@ -7281,10 +7291,15 @@
       '<div data-pp2-tourn-tiles="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">' +
         tiles.map(function (c) {
           // founder 2026-12-10: ONE line under the figure, never wrapped (as the Career record's box)
-          return '<div style="padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;' +
-            'min-width:0;background:var(--card);border:1px solid var(--pp-x-edge-9);border-radius:11px;">' +
+          var on = c.role && pickRole === c.role;
+          return '<div ' + (c.role ? 'data-pp2="tourn-role" data-v="' + c.role + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-drillrole" ' +
+              'title="' + (on ? 'Click to show all matches.' : 'Click to show only his matches as ' + (c.role === 'fav' ? 'favourite.' : 'underdog.')) + '" ' : '') +
+            'style="' + (c.role ? 'cursor:pointer;' : '') + 'padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;' +
+            'min-width:0;background:' + (on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';border:1px solid ' +
+            (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;">' +
             c.html.replace('max-width:100%;text-wrap:balance;', 'max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;') + '</div>';
         }).join('') + '</div>' +
+      (pickRole ? '<div data-pp2-tourn-rolenote="1" style="font-size:12px;color:var(--text-label);margin:-4px 0 -2px;">' + esc(drillRoleNote(roleRows[pickRole].length, pickRole)) + '</div>' : '') +
       '<div class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 330px);min-height:200px;overflow-y:auto;padding-right:10px;scrollbar-gutter:stable;">' +
         '<div style="' + MGRID + '">' + mhead + body + '</div>' +
       '</div>' +
@@ -13088,15 +13103,27 @@
       var decW = dec.filter(function (m) { return m.won; }).length;
       var y = b.priced ? 100 * b.units / b.priced : null;
       var none = function (sub) { return { fig: DASH, figColor: 'var(--text-label)', sub: sub, tail: '' }; };
+      var lr0 = state.spdListRole, pickLR = lr0 && lr0.key === String(state.spdBand) && (lr0.role === 'fav' ? fav : lr0.role === 'dog' ? dog : []).length ? lr0.role : null;
+      var roleT = function (label, l, k) {
+        if (!l.length) return Object.assign({ label: label }, none('none yet'));
+        var w = l.filter(function (m) { return m.won; }).length, need = 100 * l.reduce(function (x, m) { return x + 1 / +m.price; }, 0) / l.length;
+        return { label: label, fig: (100 * w / l.length).toFixed(1) + '%', sub: recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%', tail: '', role: k };
+      };
       var tl = [
         Object.assign({ label: 'Backing him' }, spPend ? { fig: '&nbsp;', sub: '&nbsp;', tail: '' } : !b.priced ? none('no prices kept')
           : { fig: sgnStr(b.units, 1) + 'u', figColor: sgnCol(b.units, 1), sub: 'ROI ' + sgnStr(Math.round(y), 0) + '%', tail: b.priced + ' priced' }),
-        Object.assign({ label: 'As favourite' }, fav.length ? { fig: wl(fav), sub: pctWon(fav), tail: fav.length + (fav.length === 1 ? ' match' : ' matches') } : none('none yet')),
-        Object.assign({ label: 'As underdog' }, dog.length ? { fig: wl(dog), sub: pctWon(dog), tail: dog.length + (dog.length === 1 ? ' match' : ' matches') } : none('none yet')),
+        // founder 2026-12-10 ("that should be the rule everywhere"): As favourite / As underdog = his win rate in that
+        // role over "W–L · needs X%" (needs = mean of 1 / his closing price), and the tile is clickable: the list
+        // under it shows only those matches; the four tiles keep the whole band.
+        roleT('As favourite', fav, 'fav'), roleT('As underdog', dog, 'dog'),
         Object.assign({ label: 'Deciding sets' }, dec.length ? { fig: recordText(decW, dec.length - decW), sub: Math.round(100 * decW / dec.length) + '% won',
           tail: str.length ? wl(str) + ' straight sets' : '' } : none('none yet'))
       ].map(function (t) {
-        return '<div style="border:1px solid var(--pp-x-edge-9);border-radius:11px;padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
+        var onR = t.role && pickLR === t.role;
+        return '<div ' + (t.role ? 'data-pp2="spd-listrole" data-v="' + t.role + '" role="button" aria-pressed="' + (onR ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
+            (onR ? 'Click to show all matches.' : 'Click to show only his matches as ' + (t.role === 'fav' ? 'favourite.' : 'underdog.')) + '" ' : '') +
+          'style="' + (t.role ? 'cursor:pointer;' : '') + (onR ? 'background:color-mix(in srgb, var(--text) 4%, var(--card));' : '') + 'border:1px solid ' +
+          (onR ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
           '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + t.label + '</span>' +
           '<span style="' + M + 'font-size:20px;font-weight:700;line-height:1;color:' + (t.figColor || 'var(--text)') + ';white-space:nowrap;">' + t.fig + '</span>' +
           '<span style="display:flex;flex-direction:column;gap:2px;max-width:100%;min-width:0;">' +
@@ -13105,7 +13132,7 @@
           '</span></div>';
       }).join('');
       // matches grouped by edition (event + year), newest first; walkovers listed with a WO tag and counted nowhere
-      var all = b.ms.concat(b.listed).sort(function (x, z) { return String(z.date).localeCompare(String(x.date)); });
+      var all = (pickLR ? (pickLR === 'fav' ? fav : dog).slice() : b.ms.concat(b.listed)).sort(function (x, z) { return String(z.date).localeCompare(String(x.date)); });
       var groupsE = [], idx = {};
       all.forEach(function (m) {
         var k = (m.event || '') + '|' + String(m.date || '').slice(0, 4);
@@ -17458,6 +17485,8 @@
     else if (kind === 'cal-view') { state.calView = v === 'month' ? 'month' : 'swing'; state.calCellV2 = null; }
     else if (kind === 'cal-role') { var cr0 = state.calRole; state.calRole = cr0 && cr0.key === state.calCellV2 && cr0.role === v ? null : { key: state.calCellV2, role: v }; }
     else if (kind === 'cal-cell2') { state.calCellV2 = v && state.calCellV2 !== v ? v : null; }
+    else if (kind === 'spd-listrole') { var sl = state.spdListRole; state.spdListRole = sl && sl.key === String(state.spdBand) && sl.role === v ? null : { key: String(state.spdBand), role: v }; }
+    else if (kind === 'tourn-role') { var tr1 = state.tournRole; state.tournRole = tr1 && tr1.key === state.tournOpen && tr1.role === v ? null : { key: state.tournOpen, role: v }; }
     else if (kind === 'tourn-row') { state.tournOpen = toggleVal(state.tournOpen, el.getAttribute('data-t')); tournNeedJoin(); }
     else if (kind === 'tourn-close' || (kind === 'tourn-scrim' && e.target === el)) { state.tournOpen = null; }
     else if (kind === 'cal-tab') { state.calTab = v; state.calCell = null; }

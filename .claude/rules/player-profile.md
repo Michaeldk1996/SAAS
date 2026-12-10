@@ -769,3 +769,12 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     the row's own closing prices on the one Database join; a tie is neither; a walkover and a void / unreadable
     retirement are out. No priced match = a dash over "no priced matches"; prices loading / failed follow the Backing
     tile's words. The Slam tiles are unchanged. **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15.
+  - **As favourite / As underdog: one rule everywhere (founder 2026-12-10: "that should be the rule everywhere").**
+    Wherever a box shows As favourite and As underdog tiles above a match list, each tile is his win rate in that role
+    (one decimal) over "W–L · needs X%" (needs = mean of 1 / his closing price), and it is clickable: the list shows only
+    his matches in that role, the tile is marked on, a second click brings every match back; the other tiles keep the
+    whole selection. A role picked in one box never filters another. Applied in: the Career record's box behind a
+    figure (`drill-role`), the Calendar match box (`cal-role`), the Record per tournament history box, non-Slam
+    (`tourn-role`), and the Court speed band (`spd-listrole`). Already a role switch of their own (unchanged): Market
+    edge role cards, Derived lines cards, the Database, Match analysis → Market edge. A role with no priced match is a
+    dash and not clickable. **Test:** `tools/test-pp6.js` (Calendar), `tools/test-pp5-r1.js` (Career).
