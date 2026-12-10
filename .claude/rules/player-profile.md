@@ -797,6 +797,13 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
     Match-up record after it has: the archetype rows carry matches.
+  - **Court speed record hovers (founder 2026-12-10: "rounded and not squared … as how it is in record by
+    tournament"; "use the tile instead of the white background color when you go on a match").** A Fast / Medium / Slow
+    row hovers as a tournament row does: radius 10, 16% ring, 1px up (`LIFT_ROWS`). A match row of the band box takes
+    the same lift — a rounded 16% ring 8px outside its text, 1px up, its hairline hidden — and NO hover fill. With a
+    filter tile on, one grey line under the tiles says which and how to clear it ("61 matches as underdog · click the
+    tile again for all matches"), as the tournament history box. **Test:** `.pp2-spdhead` is in `LIFT_ROWS`, not
+    `LIFT_TILES`; no `.pp2-spdrow:hover` rule sets a background; the note line exists iff a filter tile is on.
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,

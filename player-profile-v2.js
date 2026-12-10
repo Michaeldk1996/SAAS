@@ -67,8 +67,8 @@
   // founder 2026-12-10 ("lift it everywhere … we want uniformity"): every clickable row, tile and cell of the profile
   // hovers with the lift (1px rise + a thin ring). 'light' brings the gliding light back.
   var PROFILE_HOVER = 'lift';
-  var LIFT_ROWS = '.pp2-v5row[data-pp2], .pp2-trow, .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on)';
-  var LIFT_TILES = '.pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"]';
+  var LIFT_ROWS = '.pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on)';   // founder 2026-12-10: the Court speed band row is rounded on hover, as a tournament row
+  var LIFT_TILES = '.pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"]';
   function liftCss() {
     if (PROFILE_HOVER !== 'lift') return '';
     var each = function (list, suffix) { return list.split(', ').map(function (x) { return x + suffix; }).join(','); };
@@ -3515,7 +3515,11 @@
     '.pp2-dopp{cursor:pointer;}.pp2-dopp:hover{text-decoration:underline;}' +
     // v4 §5 · Court speed: a band tile lifts its ring on hover; a match row fills edge to edge (no column gap)
     '.pp2-spdband{transition:border-color .15s ease,background .15s ease;}.pp2-spdband[data-pp2]:hover{border-color:var(--edge-16)!important;}' +
-    '.pp2-spdrow:not(.wo):hover>*{background:var(--pp-x-hover);}' +
+    // founder 2026-12-10: a match row of the band box lifts inside a rounded ring (no hover fill); the ring sits 8px outside the text
+    '.pp2-spdrow{position:relative;transition:transform .16s ease;}' +
+    '.pp2-spdrow::after{content:"";position:absolute;inset:0 -8px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .16s ease;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+    '.pp2-spdrow:not(.wo):hover{transform:translateY(-1px);}.pp2-spdrow:not(.wo):hover::after{opacity:1;}.pp2-spdrow:not(.wo):hover>*{border-top-color:transparent!important;}' +
+    '.pp2-spdrow:not(.wo):active{transform:translateY(0) scale(.998);}' +
     // v5 §3 · a shut Court speed row: straight hairline at rest, hover colour + radius 10 on hover; the open row's head takes none
     '.pp2-spdhead{transition:background .12s ease,border-color .12s ease;}.pp2-spdhead[data-pp2]:not([data-open="1"]):hover{border-top-color:transparent!important;}' +
     '.pp2-v5seg{transition:background .12s ease,color .12s ease;}.pp2-v5seg:not([aria-pressed="true"]):hover{color:var(--text)!important;}' +
@@ -13172,7 +13176,7 @@
             var sets = unconf || wo ? '' : esc(m.sets || DASH);
             var favR = spdRoleOf(m) === 'fav';
             var rowOpen = !quiet && state.sheetRow === (m.sheetId || (m.date + '|' + m.opp)) && sheetOnScreen();
-            return '<div class="pp2-spdrow' + (quiet ? ' wo' : '') + (rowOpen ? ' pp2-rowopen' : '') + '"' + (wo ? ' data-pp2-wo-row="1"' : '') + ' style="display:contents;">' +
+            return '<div class="pp2-spdrow' + (quiet ? ' wo' : '') + (rowOpen ? ' pp2-rowopen' : '') + '"' + (wo ? ' data-pp2-wo-row="1"' : '') + ' style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;">' +
               c(fmtDotDate(m.date) + '.', M + 'font-size:11px;color:var(--text-label);white-space:nowrap;') +
               c(dot) +
               c('<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(initialSurname(m.opp || '') || DASH) + '</span>' + (wo ? woChipHtml() : ''), 'font-size:13px;color:var(--text);min-width:0;padding-right:10px;gap:8px;') +
@@ -13207,7 +13211,11 @@
               '</span></span>' + xBtn +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">' + tl + '</div>' +
-          '<div class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 330px);min-height:200px;overflow-y:auto;padding-right:10px;scrollbar-gutter:stable;"><div style="' + LGRID + '">' + lhead + body + '</div></div>' +
+          // the tournament history box's note line: which filter is on and how to clear it
+          (pickLR ? '<div data-pp2-spd-rolenote="1" style="font-size:12px;color:var(--text-label);margin:-4px 0 -2px;">' + esc(pickLR === 'dec'
+            ? dec.length + ' match' + (dec.length === 1 ? '' : 'es') + ' that went the distance ' + MIDDOT + ' click the tile again for all matches'
+            : drillRoleNote(lrSets[pickLR].length, pickLR)) + '</div>' : '') +
+          '<div class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 330px);min-height:200px;overflow-y:auto;padding:0 10px;margin-left:-10px;scrollbar-gutter:stable;"><div style="' + LGRID + '">' + lhead + body + '</div></div>' +
         '</div></div></div>';
     }).join('');
 
