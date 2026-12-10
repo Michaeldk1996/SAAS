@@ -246,7 +246,7 @@ H.check('C5 · Last 52: the box lists that window only (= the Last 52 row)', () 
   const S = I.splModel(P);
   assert(S.rows.every(r => r.m.d >= FX.file.cutoff52), 'a row before the cutoff');
   const a = FX.splits.last52['Best of 3'], fb = box(I, 'Extra stats|Best of 3');
-  assert(fb.meta.startsWith(a.W + '–' + a.L + ' ') && /last 52 weeks$/.test(fb.meta), fb.meta);
+  assert(fb.meta.startsWith(a.W + '–' + a.L + ' ') && fb.win === 'last52' && !/last 52 weeks|career/i.test(fb.meta), fb.meta);   // the window is said once, by the box's switch
 });
 H.check('C6 · a walkover is listed (no sheet hook, no price, no P&L) and is in no W–L', () => {
   const { I } = load();
@@ -316,6 +316,9 @@ H.check('C11 · the tiebreak box: every 7–6 set of the counted matches, Won / 
   const gs = S.groups.Level.find(x => x.label === 'Grand Slams').s;
   assert(fb.rows.length === gs.tw + gs.tl && fb.rows.length > 0 && fb.pills.length === 3 && fb.tiles[1].on === true, 'the row box does not list its tiebreaks: ' + fb.rows.length + ' vs ' + (gs.tw + gs.tl));
   assert.strictEqual(fb.rows.filter(r => /var\(--pos\)/.test(r.cells[0].html)).length, gs.tw, 'squares = tiebreaks won');
+  I.state.splView = 'service'; I.state.fb = null;
+  { const sv = box(I, 'Level|Grand Slams'); assert.deepStrictEqual(sv.head.slice(-4).map(h => h.label), ['Aces', 'DF', 'Held', 'Broke']); const sm = I.splModel(P).groups.Level.find(x => x.label === 'Grand Slams'); const withS = sm.rows.filter(r => !r.sc.wo && Array.isArray(r.m.s) && r.m.s.length >= 9 && r.m.s[3] > 0 && r.m.s[6] > 0).length;
+    assert(sv.rows.every(r => r.cells.length === 10), 'ten cells a row'); assert.strictEqual(sv.rows.filter(r => /^\d+\/\d+$/.test(r.cells[8].html)).length, withS, 'a Held figure for every match with serve counts (' + withS + ')'); }
   ['sets', 'service'].forEach(v => { I.state.splView = v; I.state.fb = null; assert(box(I, 'Level|Grand Slams').tiles.every(t => !t.tail), v + ': a second line under a figure'); });
   I.state.splView = 'results'; I.state.fb = null;
   return n + ' tiebreaks';

@@ -354,7 +354,11 @@
     '.pp2-cmpbtn:hover{border-color:var(--edge-24)!important;}' +
     '.pp2-cmphit:hover{background:var(--wash-4);}' +
     '.pp2-ulink:hover{text-decoration-color:var(--text)!important;}' +
-    '.pp2-fbrow:hover>*{background:var(--wash-4);box-shadow:-6px 0 0 var(--wash-4),6px 0 0 var(--wash-4);}' +
+    // founder 2026-12-10: a match row of any drill box lifts inside a rounded ring (no hover fill), as the Court speed band box
+    '.pp2-fbrow{position:relative;transition:transform .16s ease;}' +
+    '.pp2-fbrow::after{content:"";position:absolute;inset:0 -8px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .16s ease;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+    '.pp2-fbrow.pp2-fbclick:hover{transform:translateY(-1px);}.pp2-fbrow.pp2-fbclick:hover::after{opacity:1;}.pp2-fbrow.pp2-fbclick:hover>*{border-top-color:transparent!important;}' +
+    '.pp2-fbrow.pp2-fbclick:active{transform:translateY(0) scale(.998);}' +
     '.pp2-clearall:hover{color:var(--text)!important;}' +
     // v4 §7 · Match-up record hovers: a row = inset 4% white wash edge to edge; a summary tile lifts; a hovered dot takes the
     // selected look (blue fill + ring + 4px halo; a thin sample keeps its hollow look with the soft ring), its label and code white.
@@ -3898,13 +3902,13 @@
     var rows = (fb.rows || []).map(function (r, i) {
       var hook = r.hook != null ? r.hook : r.id != null ? sheetHook(r.id) : '';
       var cur = hook ? 'cursor:pointer;' : '';
-      return '<div class="pp2-fbrow" ' + hook + (r.attr || '') + 'style="display:contents;">' + r.cells.map(function (c) {
+      return '<div class="pp2-fbrow' + (hook ? ' pp2-fbclick' : '') + '" ' + hook + (r.attr || '') + 'style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;">' + r.cells.map(function (c) {
         return '<span ' + (r.attr || '') + 'style="' + cur + 'padding:7px 0;border-top:' + (i ? '1px solid var(--line)' : '0') + ';min-width:0;' +
           (c.style || '') + '">' + c.html + '</span>';
       }).join('') + '</div>';
     }).join('');
     var list = (fb.rows || []).length
-      ? '<div style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 380px);overflow-y:auto;padding-right:12px;">' +
+      ? '<div style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 380px);overflow-y:auto;padding:0 12px 0 10px;margin-left:-10px;">' +
           '<div style="display:grid;grid-template-columns:' + fb.cols + ';gap:0 10px;align-items:start;">' + head + rows + '</div></div>'
       : '<div style="padding:18px 0;font-size:12.5px;color:var(--text-label);">' + esc(fb.empty || 'No matches on record') + '</div>';
     return '<div class="pp2-fb" data-pp2="fb-scrim" style="position:fixed;inset:0 0 0 var(--sf-side, 0px);z-index:64;' +
@@ -7926,7 +7930,7 @@
         '<span style="position:relative;display:block;height:4px;border-radius:2px;background:var(--pp-x-track-7);margin:8px 0 4px;">' +
           '<span data-pp2-splbar style="position:absolute;left:0;top:0;bottom:0;width:' + b.barW + ';border-radius:2px;background:' + b.barColor + ';"></span>' +
           '<span data-pp2-spltick style="position:absolute;left:' + b.tickX + ';top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);opacity:' + b.tickOp + ';"></span></span>' +
-        '<span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;' + M + 'font-size:11.5px;color:var(--text-label);white-space:nowrap;">' +
+        '<span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;' + M + 'font-size:10.5px;color:var(--text-label);white-space:nowrap;">' +
           '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.sub + '</span><span>' + b.tour + '</span></span>' +
         '</div>';
     }).join('') + '</div>';
@@ -7934,7 +7938,7 @@
     return '<div style="display:flex;flex-direction:column;gap:16px;">' + head +
       '<div style="overflow-x:auto;"><div class="pp2-splwrap" style="min-width:1170px;display:flex;flex-direction:column;gap:16px;">' + boxHtml +
         '<div class="pp2-splgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch;">' + secHtml.join('') + '</div>' +
-        '<div data-pp2-splfoot="1" style="font-size:11.5px;color:var(--text-label);text-align:center;">18+. Bet responsibly.</div>' +   // founder 2026-11-29: all FOUR cards the same height and width (grid-auto-rows:1fr); rows share each card's height
+        '<div data-pp2-splfoot="1" style="font-size:11.5px;color:var(--text-label);text-align:center;padding:6px 0 10px;">18+. Bet responsibly.</div>' +   // founder 2026-11-29: all FOUR cards the same height and width (grid-auto-rows:1fr); rows share each card's height
       '</div></div></div>';
   }
   function splRowCells(r, view, join) {
@@ -7953,6 +7957,11 @@
         { html: r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
         { html: r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, Number(r.oppPrice).toFixed(2)) : Number(r.oppPrice).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
         { html: wo ? '' : (r.sc.setsW || 0) + ENDASH + (r.sc.setsL || 0), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:var(--text);' }]);
+    }
+    if (view === 'service') {   // founder 2026-12-10 polish: the Service page lists serve figures, not sets and games
+      var v = r.m.s, has = !wo && Array.isArray(v) && v.length >= 9 && v[3] > 0 && v[6] > 0;
+      var sc = function (t, strong) { return { html: has ? t : DASH, style: M + 'font-size:11px;text-align:right;color:' + (has && strong ? 'var(--text)' : 'var(--text-label)') + ';' + (has && strong ? 'font-weight:700;' : '') }; };
+      return base.concat(has ? [sc(String(v[0])), sc(String(v[1])), sc((v[3] - (v[5] - v[4])) + '/' + v[3], 1), sc((v[8] - v[7]) + '/' + v[6], 1)] : [sc(''), sc(''), sc(''), sc('')]);
     }
     var sets = (r.sc.setsW || 0) + '–' + (r.sc.setsL || 0), gw = 0, gl = 0, tw = 0, tl = 0;
     (r.sc.sets || []).forEach(function (x) { gw += x.p; gl += x.o; if ((x.p === 7 && x.o === 6) || (x.p === 6 && x.o === 7)) { if (x.p > x.o) tw++; else tl++; } });
@@ -8026,16 +8035,17 @@
     }
     var head = [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }].concat(view === 'results'
       ? [{ label: 'Price', align: 'right' }, { label: 'Opp', align: 'right' }, { label: 'Sets', align: 'right' }]
+      : view === 'service' ? [{ label: 'Aces', align: 'right' }, { label: 'DF', align: 'right' }, { label: 'Held', align: 'right' }, { label: 'Broke', align: 'right' }]
       : [{ label: 'Sets', align: 'right' }, { label: 'Games', align: 'right' }, { label: 'TB', align: 'right' }]);
     tiles.forEach(function (t) { t.tail = ''; });   // founder 2026-12-10: one line under every value, on all three pages of this box
     // founder 2026-12-10: the Tiebreaks won tile lists this row's tiebreaks (square = that tiebreak, Won / Lost pills)
     var TBL = tbOn ? splTbList(x.rows) : null;
     if (TBL) return { name: x.label, code: x.group, win: S.scope, tiles: tiles, pills: TBL.pills, cols: TBL.cols, head: TBL.head, rows: TBL.rows,
       foot: TBL.N + ' tiebreak' + (TBL.N === 1 ? '' : 's') + ' in these matches ' + MIDDOT + ' the square is the tiebreak ' + MIDDOT + ' click the tile again for all matches',
-      meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches ' + MIDDOT + ' ' + scopeLabel.toLowerCase() };
+      meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches' };
     return { name: x.label, code: x.group,
-      meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches ' + MIDDOT + ' ' + scopeLabel.toLowerCase(),
-      tiles: tiles, cols: FB_LIST_COLS, head: head, win: S.scope, foot: pickRole ? drillRoleNote(roleSets[pickRole].length, pickRole) : '',
+      meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches',
+      tiles: tiles, cols: view === 'service' ? FB_LIST_COLS.replace(/46px 46px 54px$/, '38px 30px 50px 50px') : FB_LIST_COLS, head: head, win: S.scope, foot: pickRole ? drillRoleNote(roleSets[pickRole].length, pickRole) : '',
       rows: (pickRole ? roleSets[pickRole] : list).map(function (r) { return { id: null, hook: r.sc.wo ? '' : 'data-pp2="draw-sheet" data-v="' + r.i + '" ', attr: r.sc.wo ? 'data-pp2-wo-row="1" ' : '', cells: splRowCells(r, view, S.join) }; }) };
   };
   // v4 §6 · a summary box opens the row it names: v = view~label~target, target 'spl:group|label' or 'spltb:'
@@ -8088,7 +8098,7 @@
     var l10 = tbs.slice(0, 10), l10W = l10.filter(function (t) { return t.won; }).length;
     var pct = N ? 100 * W / N : null, gap = pct == null ? null : Math.round((pct - 50) * 10) / 10;
     // v4 §6 (reference tbBox): code = the window, meta ends on the matches behind the tiebreaks
-    return { name: 'Tiebreak record', code: S.scope === 'last52' ? 'Last 52 weeks' : 'Career',
+    return { name: 'Tiebreak record', code: 'All matches',
       meta: recordText(W, N - W) + (pct == null ? '' : ' ' + MIDDOT + ' ' + pct.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + N + ' tiebreaks ' + MIDDOT + ' ' + S.base.n + ' matches',
       tiles: [
         { label: 'Tiebreaks won', role: W ? 'won' : null, hook: 'lc-drill-res', v: LIST === 'won' ? 'all' : 'won', on: LIST === 'won', fig: pct == null ? DASH : pct.toFixed(1) + '%', sub: recordText(W, N - W) + ' ' + MIDDOT + ' ' + N + ' tiebreaks', tail: '' },   // v4 §6: no tour tiebreak figure is held (the 50% was a placeholder)

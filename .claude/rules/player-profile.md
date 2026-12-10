@@ -831,6 +831,15 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
       row's box carries a second line, on Results, Sets & games and Service alike. Match shape reads
       "75–10 straight · 25–14 deciding". **Test:** C11 — no tile of the box has a `tail` on any of the three pages.
     - *Foot:* "18+. Bet responsibly." under the tables.
+    - *Polish pass (founder 2026-12-10: "clean, refine and polish … results, sets & games and service"):* (1) no
+      highlight box line is cut off at 1512 (its bottom line is mono 10.5); (2) a box's meta line never repeats the
+      window — the switch says it once; (3) on the Service page a row's box lists serve figures per match: Aces · DF ·
+      Held ("11/11") · Broke ("1/11"), a dash where the file holds no serve counts; (4) the foot line has 6 / 10px of
+      air. **Test:** C5 (no window word in the meta), C11 (Service columns; a Held figure for every match with counts).
+  - **A match row of every drill box lifts, never fills (founder 2026-12-10, the Court speed ruling applied to the
+    shared box).** In the shared float box (Level & round rows, Tiebreak record, Versus playing styles, Market edge
+    bands) a clickable match row rises 1px inside a rounded 16% ring 8px outside its text; a walkover row does nothing.
+    **Test:** no `.pp2-fbrow` hover rule sets a background; the row's columns start at the same x as the head's.
     **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
