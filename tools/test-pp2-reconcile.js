@@ -6072,7 +6072,9 @@ check('§5.3 items 6-7 · seven columns on the v2 grid, with SURFACE, the bar an
   assert(/left:50%;top:-4px;width:1px;height:12px;background:color-mix\(in srgb, var\(--text\) 35%, transparent\)/.test(T_HTML), 'the 50% tick is missing');
   assert(/background:var\(--pp-x-bar-55\);/.test(T_HTML), 'a closed row\'s bar is not the 55% blue');
   assert(!/border-radius:2px;width:[\d.]+%;background:var\(--pp-x-link\)/.test(T_HTML), 'a closed row\'s bar is full blue');
-  assert(/\.pp2-v5row\[data-pp2\]:hover\{background:var\(--pp-x-hover\)!important;border-radius:10px!important;border-top-color:transparent!important;\}/.test(PP2_SRC), 'the row has no v5 hover');
+  // founder 2026-12-10: the hover fill is retired — the row takes the gliding light (GLIDE_SEL) and only drops its hairline
+  assert(/\.pp2-v5row\[data-pp2\]:hover\{border-top-color:transparent!important;\}/.test(PP2_SRC) && /GLIDE_SEL = [^\n]*\.pp2-v5row\[data-pp2\]/.test(PP2_SRC) &&
+    !/\.pp2-v5row\[data-pp2\]:hover\{background/.test(PP2_SRC), 'the row has no hover (gliding light, no fill)');
   assert(/class="pp2-trow pp2-v5row"/.test(T_HTML), 'the row is not a v5 row');
   ['tourn-level', 'tourn-surf'].forEach(k => assert(T_HTML.indexOf('data-pp2="' + k + '"') > 0, `the ${k} pills are missing`));
 });

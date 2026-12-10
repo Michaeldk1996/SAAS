@@ -729,6 +729,6 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     "tile name · pick" ("Best surface · Clay"); the box's Record, Win rate, Yield and priced count equal the tile's.
     Walkovers are not listed in a tile's box (they are in the season cell's). The match box is 740px with the score
     track wider than the opponent's (a five-set score was cut at 680). The Swing opener / Round 1 line reads "rest of
-    the swing: 71% · +3.3% yield" (no "win rate": it was cut). Tiles hover with the Calendar box's gliding light.
+    the swing: 71% · +3.3% yield" (no "win rate": it was cut). **Hover = the lift** (founder 2026-12-10, chosen after trying light and lift side by side): tiles and season cells rise 1px inside a 24% ring, the match rows of the opened box inside a 16% ring; the gliding light is off inside this box (`.pp2-callift`).
     **Test:** `tools/test-pp6.js` "every calendar tile with matches opens its own matches" (box record = tile record;
     an unknown tile key opens nothing).

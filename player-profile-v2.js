@@ -364,7 +364,11 @@
     '.pp2-calc:hover{}' +
     '.pp2-callift .pp2-calc,.pp2-callift .pp2-v5row[data-pp2]{transition:transform .16s ease,box-shadow .16s ease;}' +
     '.pp2-callift .pp2-calc:hover,.pp2-callift .pp2-v5row[data-pp2]:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 24%, transparent);}' +
-    '.pp2-callift .pp2-calc:active{transform:translateY(0) scale(.99);}' +   // founder 2026-12-10: the Calendar cell's hover is the gliding light too
+    '.pp2-callift .pp2-calc:active{transform:translateY(0) scale(.99);}' +
+    // the match rows of the box a tile / cell opens: the row rises 1px inside a 16% ring (its hairline gives way to the ring)
+    '.pp2-calrow{transition:transform .16s ease,box-shadow .16s ease;}' +
+    '.pp2-calrow:hover{transform:translateY(-1px);border-top-color:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+    '.pp2-calrow:active{transform:translateY(0) scale(.998);}' +   // founder 2026-12-10: the Calendar cell's hover is the gliding light too
     '.pp2-tlink:hover{text-decoration-color:color-mix(in srgb, var(--text) 45%, transparent)!important;}' +
     // §5.3 item 7 — the file gives the tournament row a hover fill
     // (`style-hover="background:var(--inner)"`, Player Stat Boxes
@@ -11637,12 +11641,8 @@
         codeRows + [winRow, pricedRow, yieldRow, vsRow, consRow].map(function (r) { return r + '<span></span>'; }).join('') +
       '</div></div></div>';
     var trig = filtersTriggerHtml('cal', groups, M.length, W0.length, 620, true, { x: true, small: true, gap: '18px 18px', gutter: true });   // the export's Calendar menu is 620px, anchored right
-    // REVIEW TRIAL (founder 2026-12-10, "show me both with a toggle so I choose"): light vs lift on this box. Remove the
-    // strip and keep one once he picks.
-    var trial = '<div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--text-label);">' +
-      '<span>Review only ' + MIDDOT + ' hover style</span>' +
-      calPills('cal-hover-trial', [['light', 'Light'], ['lift', 'Lift']], CAL_HOVER_TRIAL) + '</div>';
-    return '<div' + (CAL_HOVER_TRIAL === 'lift' ? ' class="pp2-callift"' : '') + '>' + trial + calHeadRow(p, trig) + filtersAppliedHtml('cal', groups, M.length, W0.length) + card1 + card2 + calDrawerV2(p, M, cols, view) + '</div>';
+    // founder 2026-12-10 ("Lift", after trying both with a switch): this box hovers with the lift, not the gliding light
+    return '<div class="pp2-callift">' + calHeadRow(p, trig) + filtersAppliedHtml('cal', groups, M.length, W0.length) + card1 + card2 + calDrawerV2(p, M, cols, view) + '</div>';
   }
   // The right-side drawer: 520px, fixed to the viewport edge; matches grouped by tournament (earliest first).
   // the export's "i" after By swing (file :287, defs :3879): how the swing figures are counted
@@ -11653,7 +11653,6 @@
     ['Vs others', 'The swing\u2019s yield minus the yield of every other swing combined. Team events are left out of every yield figure.'],
     ['Dash', 'Rates show from five priced matches up. Under five, a dash with the count.'],
     ['Consistent', 'Seasons the swing finished above .500, out of the seasons he actually played it.']] };
-  var CAL_HOVER_TRIAL = 'light';
   var calTileSets = [];   // the matches behind each Calendar tile, written by the tiles as they paint (same render)
   function calDrawerV2(p, M, cols, view) {
     var key = state.calCellV2;
@@ -11707,8 +11706,8 @@
           var src = srcOf[r.date + '|' + (r.opp || '')] || r, plc = r.wo ? { t: '', c: 'var(--text-label)' } : calPlCell(src, pend);
           var sm = /(\d+)\s*[-–]\s*(\d+)/.exec(String(r.sets || '')), sets = r.wo ? '' : sm ? sm[1] + ENDASH + sm[2] : '';
           var hook = r.wo ? '' : r.sheetId ? sheetHook(r.sheetId) : '';
-          return '<div ' + hook + (r.wo ? 'data-pp2-wo-row="1" ' : '') + 'title="' + esc((r.wo ? 'Walkover' : r.won ? 'Won' : 'Lost') + ' ' + MIDDOT + ' ' + (r.round || DASH) + ' ' + MIDDOT + ' ' + (r.opp || '')) + '" ' +
-            'style="' + GRIDC + (hook ? sheetCursor() : '') + 'padding:8px 0;border-top:1px solid var(--edge-6);font-variant-numeric:tabular-nums;">' +
+          return '<div ' + hook + (hook ? 'class="pp2-calrow" ' : '') + (r.wo ? 'data-pp2-wo-row="1" ' : '') + 'title=""' + esc((r.wo ? 'Walkover' : r.won ? 'Won' : 'Lost') + ' ' + MIDDOT + ' ' + (r.round || DASH) + ' ' + MIDDOT + ' ' + (r.opp || '')) + '" ' +
+            'style="' + GRIDC + (hook ? sheetCursor() : '') + 'margin:0 -8px;padding:8px 8px;border-radius:8px;border-top:1px solid var(--edge-6);font-variant-numeric:tabular-nums;">' +
             '<span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">' +
               esc(r.opp ? initialSurname(r.opp) : DASH) + '</span>' + (r.wo ? woChipHtml() : '') + '</span>' +
             '<span style="' + M_ + 'font-size:11px;color:var(--text-label);">' + esc(r.round || DASH) + '</span>' +
@@ -17385,7 +17384,6 @@
     else if (kind === 'spl-view') { state.splView = v; }
     else if (kind === 'cal-win') { state.calWin = v === 'l52' ? 'l52' : 'career'; state.calCellV2 = null; }
     else if (kind === 'cal-surf') { state.calSurf = v; state.calCellV2 = null; }
-    else if (kind === 'cal-hover-trial') { CAL_HOVER_TRIAL = v === 'lift' ? 'lift' : 'light'; }
     else if (kind === 'cal-view') { state.calView = v === 'month' ? 'month' : 'swing'; state.calCellV2 = null; }
     else if (kind === 'cal-cell2') { state.calCellV2 = v && state.calCellV2 !== v ? v : null; }
     else if (kind === 'tourn-row') { state.tournOpen = toggleVal(state.tournOpen, el.getAttribute('data-t')); tournNeedJoin(); }
