@@ -356,9 +356,9 @@
     '.pp2-stydot.pp2-hov,.pp2-stydot:hover{background:var(--link)!important;border-color:var(--link)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent)!important;z-index:2;}' +
     '.pp2-stycode:hover{color:var(--text)!important;font-weight:700!important;}' +
     '.pp2-stylab.pp2-hov{color:var(--text)!important;}.pp2-stycode.pp2-hov{color:var(--text)!important;font-weight:700!important;}' +
-    '.pp2-mkcard[aria-pressed="false"]:hover{background:var(--pp-x-hover)!important;}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
+    '.pp2-mkcard[aria-pressed="false"]:hover{}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
     '.pp2-v5fmrow:hover{background:var(--pp-x-hover)!important;}.pp2-fmrow:hover{background:var(--wash-5)!important;}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
-    '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;background:var(--pp-x-hover)!important;}' +   // v4 §6
+    '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +   // founder 2026-12-10: the fill is the gliding light   // v4 §6
     '.pp2-calc:hover{}' +   // founder 2026-12-10: the Calendar cell's hover is the gliding light too
     '.pp2-tlink:hover{text-decoration-color:color-mix(in srgb, var(--text) 45%, transparent)!important;}' +
     // §5.3 item 7 — the file gives the tournament row a hover fill
@@ -16219,7 +16219,7 @@
     'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';
   var LT_STYLE = '<style>' +
     '.pp2-lttile{transition:border-color .15s,transform .15s;}' +
-    '.pp2-lttile:hover{background:var(--pp-x-hover)!important;border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +
+    '.pp2-lttile:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +
     '.pp2-v5opt:hover{background:var(--pp-x-hover);}' +
     '.pp2-ltx:hover{color:var(--text)!important;border-color:var(--pp-x-edge-20)!important;}' +
     '.pp2-ltpill:hover{border-color:color-mix(in srgb, var(--text) 30%, transparent)!important;}' +
@@ -17107,7 +17107,7 @@
   // click, repaint and when the pointer leaves.
   // Every clickable ROW on the profile takes it (all boxes): surface rows, Level & round and tournament rows, Court speed
   // bands, Market edge and Match-up bands. Tiles and menu options keep their own hover.
-  var GLIDE_SEL = '.pp2-crec, .pp2-csrow, .pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc';
+  var GLIDE_SEL = '.pp2-crec, .pp2-csrow, .pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"], .pp2-drillrole';   // + the clickable stat tiles
   var GLIDE_BLEED = '.pp2-mkband, .pp2-mrow';   // rows whose old hover bled 10px past each side
   var glideEl = null, glideOn = false;
   function glideRect(el) {
@@ -17119,8 +17119,7 @@
     }
     r = el.getBoundingClientRect();
     var b = el.matches(GLIDE_BLEED) ? 10 : 0;
-    // a Calendar cell is its own small rounded chip: the light takes the chip's own corner radius
-    return { l: r.left - b, t: r.top, w: r.width + 2 * b, h: r.height, rad: el.classList.contains('pp2-calc') ? (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 6) : 10 };
+    return { l: r.left - b, t: r.top, w: r.width + 2 * b, h: r.height, rad: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 10 };   // a chip or tile keeps its own corners; a square row gets 10
   }
   function glideTo(el) {
     if (!glideEl) {

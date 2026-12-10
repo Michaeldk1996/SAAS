@@ -705,5 +705,6 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     **Test:** hover "20–4": the light's box is about 16px wider than the text, not the cell's width.
     **Every clickable ROW in every profile box takes the same light** (`GLIDE_SEL`: Record per tournament rows, Court
     speed bands, Level & round rows, Match-up and Market edge rows and bands, Calendar cells); none fills its own
-    background on hover. Tiles (the stat cards) and menu options keep their own hover. Live trading has no clickable
-    row. **Test:** hover a row in any box: the row's own background stays transparent and the light sits on it.
+    background on hover. The clickable stat tiles inside the boxes take it too (Level & round's four tiles, Live
+    trading's three, Market edge's role cards, the drill box's As favourite / As underdog), keeping their edge change;
+    the light takes the tile's own corners. Menu options and the profile's eight main boxes keep their own hover. **Test:** hover a row in any box: the row's own background stays transparent and the light sits on it.
