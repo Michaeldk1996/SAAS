@@ -62,6 +62,8 @@
   var MINUS = '−';   // U+2212, never a hyphen
   var ENDASH = '–';  // ranges
   var MIDDOT = '·';  // separators
+  // The Career record's hover: 'lift' (trial, founder 2026-12-10) or 'light' (the gliding light every other box uses).
+  var CAREER_HOVER = 'lift';
   var DASH = '—';    // the "not held" em dash
   var EMDASH = '—';  // the same glyph used as PUNCTUATION, not as a missing value
   var RANGLE = '›';  // U+203A, the "open this" affordance in the design
@@ -420,6 +422,17 @@
     // founder 2026-12-10: no box and no blue on hover. One soft white light (glide, below) sits behind the NUMBER and
     // slides from figure to figure; the figure itself only brightens.
     '.pp2-crec:hover{color:var(--text)!important;}' +
+    // TRIAL (founder 2026-12-10, "apply lift to see how it would give, just to the Career record"): CAREER_HOVER 'lift' =
+    // a hairline ring fades in round the number / the surface row and it rises 1px, pressing down on click; no light.
+    // 'light' puts the Career record back on the gliding light the other boxes use.
+    (CAREER_HOVER === 'lift'
+      ? '.pp2-crn{display:inline-block;padding:5px 8px;margin:-5px -8px;border-radius:7px;transition:box-shadow .16s ease,transform .16s ease;}' +
+        '.pp2-crec:hover .pp2-crn{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 24%, transparent);transform:translateY(-1px);}' +
+        '.pp2-crec:active .pp2-crn{transform:translateY(0) scale(.985);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 42%, transparent);}' +
+        '.pp2-csrow{transition:box-shadow .16s ease,transform .16s ease;}' +
+        '.pp2-csrow:hover{border-radius:10px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);transform:translateY(-1px);}' +
+        '.pp2-csrow:active{transform:translateY(0) scale(.997);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);}'
+      : '') +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
     // 0.42 with an inset ring, a loss cell to red, a level cell to white 0.14.
@@ -6004,7 +6017,7 @@
           'letter-spacing:' + (isTot ? '-0.14px' : '-0.13px') + ';text-align:right;' +
           'padding:14px 6px;margin:0 -6px;border-radius:0;border-top:1px solid var(--edge-6);' +
           'color:' + (!r ? DIM_COLOUR : isTot || on ? 'var(--text)' : 'var(--text-soft)') + ';' +
-          (can ? 'cursor:pointer;' : '') + '">' + txt + '</div>';
+          (can ? 'cursor:pointer;' : '') + '">' + (can ? '<span class="pp2-crn">' + txt + '</span>' : txt) + '</div>';
       }).join('');
       var drill = '';
       if (openCell !== null) {
@@ -6016,7 +6029,7 @@
         ' style="' + MONO + 'font-size:13px;font-weight:700;' +
         'letter-spacing:0.26px;padding:14px 6px;margin:0 -6px;border-radius:0;border-top:1px solid var(--edge-6);' +
         'color:' + (yearCan ? 'var(--text)' : DIM_COLOUR) + ';' + (yearCan ? 'cursor:pointer;' : '') + '">' +
-        esc(yearStr) + '</div>' + cellsHtml + drill;
+        (yearCan ? '<span class="pp2-crn">' + esc(yearStr) + '</span>' : esc(yearStr)) + '</div>' + cellsHtml + drill;
     }).join('');
 
     var cf = careerTierCells(p, tier);
@@ -6029,7 +6042,7 @@
       'letter-spacing:0.10em;text-transform:uppercase;color:' +
       (openCareerCell === '' ? 'var(--text)' : 'var(--text-label)') + ';padding:15px 0 13px;' +
       (careerCan ? 'cursor:pointer;' : '') +
-      'border-top:1px solid var(--pp-x-edge-12);">Career</div>' +
+      'border-top:1px solid var(--pp-x-edge-12);">' + (careerCan ? '<span class="pp2-crn">Career</span>' : 'Career') + '</div>' +
       HEADS.slice(1).map(function (h) {
         var r = cf[h.id];
         var can = cellCan(r);
@@ -6037,7 +6050,7 @@
           ' style="' + MONO + 'font-size:14px;font-weight:700;letter-spacing:-0.14px;text-align:right;' +
           'padding:15px 6px 13px;margin:0 -6px;border-radius:0;color:' + (r ? 'var(--text)' : DIM_COLOUR) + ';' + (can ? 'cursor:pointer;' : '') +
           'border-top:1px solid var(--pp-x-edge-12);">' +
-          (r ? recordText(r.won, r.lost) : DASH) + '</div>';
+          (can ? '<span class="pp2-crn">' + recordText(r.won, r.lost) + '</span>' : r ? recordText(r.won, r.lost) : DASH) + '</div>';
       }).join('') +
       (openCareerCell !== null
         ? drillFor('career', openCareerCell || null,
@@ -17107,7 +17120,7 @@
   // click, repaint and when the pointer leaves.
   // Every clickable ROW on the profile takes it (all boxes): surface rows, Level & round and tournament rows, Court speed
   // bands, Market edge and Match-up bands. Tiles and menu options keep their own hover.
-  var GLIDE_SEL = '.pp2-crec, .pp2-csrow, .pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"], .pp2-drillrole';   // + the clickable stat tiles
+  var GLIDE_SEL = (CAREER_HOVER === 'lift' ? '' : '.pp2-crec, .pp2-csrow, ') + '.pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"], .pp2-drillrole';   // + the clickable stat tiles
   var GLIDE_BLEED = '.pp2-mkband, .pp2-mrow';   // rows whose old hover bled 10px past each side
   var glideEl = null, glideOn = false;
   function glideRect(el) {
