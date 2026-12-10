@@ -637,7 +637,7 @@ ${P} .tt-rp-addmenu{ left:0; width:260px; }
 ${P} .tt-rp-search{ width:100%; ${lifted} border-radius:8px; padding:7px 10px; outline:none; color:var(--tt-text); font-size:12.5px; font-family:inherit; margin-bottom:6px; }
 ${P} .tt-rp-mlist{ max-height:212px; overflow:auto; scrollbar-width:thin; display:flex; flex-direction:column; }
 ${P} .tt-rp-mopt{ display:flex; align-items:center; gap:10px; padding:6px 9px; border-radius:7px; cursor:pointer; }
-${P} .tt-rp-mopt:hover{ background:var(--tt-hover); }
+${P} .tt-rp-mopt:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-mon{ flex:1; font-size:12.5px; font-weight:600; color:var(--tt-text); }
 ${P} .tt-rp-mor{ flex:none; font-size:10px; color:var(--tt-muted); }
 ${P} .tt-rp-hopt .tt-rp-mor{ font-size:11px; }
@@ -654,7 +654,7 @@ ${P} .tt-rp-preach{ flex:none; font-size:12px; color:var(--tt-muted); white-spac
 ${P} .tt-rp-chev{ flex:none; display:inline-flex; color:var(--tt-muted); transition:transform 0.15s; }
 ${P} .tt-rp-hmenu{ left:0; right:0; max-height:280px; overflow:auto; }
 ${P} .tt-rp-hopt{ display:flex; align-items:center; gap:10px; padding:7px 9px; border-radius:7px; background:transparent; cursor:pointer; }
-${P} .tt-rp-hopt:hover{ background:var(--tt-hover); }
+${P} .tt-rp-hopt:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-hopt.on{ background:var(--tt-lifted); }
 ${P} .tt-rp-hopt.off{ opacity:0.35; }
 ${P} .tt-rp-hon{ flex:1; min-width:0; font-size:12.5px; font-weight:600; color:var(--tt-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }

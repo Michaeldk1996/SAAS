@@ -43,7 +43,7 @@
 .nx-input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; color: var(--news-text); padding: 1px 2px; }
 .nx-input::placeholder, .nx-ta::placeholder { color: var(--news-grey); opacity: 1; }
 .nx-x { position: relative; width: 18px; height: 18px; border-radius: 5px; flex: none; }
-.nx-x:hover { background: var(--news-hover); }
+.nx-x:hover { /* lift (sf-lift) */  }
 .nx-x::before, .nx-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.5px; background: var(--news-grey); }
 .nx-x::before { transform: translate(-50%, -50%) rotate(45deg); }
 .nx-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -63,7 +63,7 @@
 .nx-panel.r { right: 0; min-width: 160px; }
 .nx-panel.l { left: 0; min-width: 210px; }
 .nx-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--news-text); background: transparent; white-space: nowrap; }
-.nx-opt:hover { background: var(--news-hover); }
+.nx-opt:hover { /* lift (sf-lift) */  }
 .nx-opt.on { background: var(--news-on); }
 .nx-tick { color: var(--news-text); font-size: 12px; }
 .nx-post { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--news-text); background: var(--news-lifted); border: 1px solid color-mix(in srgb, var(--news-white) 34%, transparent); white-space: nowrap; }
@@ -97,7 +97,7 @@
 .nx-hits { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; display: flex; flex-direction: column; background: var(--news-card); border: 1px solid var(--nx-e09); border-radius: 10px; padding: 4px; box-shadow: var(--news-shadow); max-height: 264px; overflow: auto; scrollbar-width: thin; }
 .nx-hits:empty { display: none; }
 .nx-hit { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 7px; }
-.nx-hit:hover { background: var(--news-hover); }
+.nx-hit:hover { /* lift (sf-lift) */  }
 .nx-hit b { font-size: 13.5px; font-weight: 700; color: var(--news-text); white-space: nowrap; }
 .nx-hit span:last-child { margin-left: auto; font-size: 12px; color: var(--news-grey); white-space: nowrap; }
 .nx-nohit { padding: 9px 10px; font-size: 13px; color: var(--news-grey); }

@@ -317,7 +317,9 @@ test('nothing is starred by default; star states and tooltips', () => {
   assert.match(F.mxFavStarHtml({ id: 'upcoming-1' }), /class="mc-star is-on" data-fav="1" title="Remove from favourites"/);
   assert.match(slice('renderMatches'), /<div class="mc-head"[^>]*>\s*\$\{isCompleted \? '' : mxFavStarHtml\(m\)\}\s*<span class="mc-surface/, 'the star is the FIRST item of an Upcoming header');
   assert.match(lastRule(`${M} .match-card .mc-star`), /width:24px; height:24px; margin:-4px 0 -4px -6px; padding:0; border:0; border-radius:7px;/);
-  assert.match(lastRule(`${M} .match-card .mc-star:hover`), /background:var\(--inner\)/);
+  // founder 2026-12-10 ("Lift"): the star lifts with the shared rule, no --inner fill
+  assert.doesNotMatch(lastRule(`${M} .match-card .mc-star:hover`) || '', /background/);
+  assert.ok(/\n\.mc-star:hover,/.test(html.slice(html.indexOf('sf-lift:start'), html.indexOf('sf-lift:end'))), 'the star is not on the lift list');
   assert.match(lastRule(`${M} .mc-star path, ${M} .mx-favcard__star path`), /stroke:currentColor; stroke-width:1\.5/);
   assert.match(lastRule(`${M} .mc-star.is-on path, ${M} .mx-favcard__star path`), /fill:currentColor/);
 });

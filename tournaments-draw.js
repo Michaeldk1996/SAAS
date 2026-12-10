@@ -1475,7 +1475,7 @@ ${SCOPE} .tt-draw-edge:hover{ border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-tile:hover{ box-shadow:inset 0 0 0 1px ${W(22)}; }
 ${SCOPE} .tt-draw-prow:hover{ /* lift (sf-lift) */  }
 ${SCOPE} .tt-draw-score:hover, ${SCOPE} .tt-draw-score:focus-visible{ background:${W(10)}; outline:none; }
-${SCOPE} .tt-draw-sug:hover{ background:${C.hover}; border-color:${W(22)} !important; }
+${SCOPE} .tt-draw-sug:hover{ /* lift (sf-lift) */  border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-chg{ color:${C.muted}; } ${SCOPE} .tt-draw-chg:hover{ color:${C.text}; }
 ${SCOPE} .tt-draw-plink{ color:${C.text}; } ${SCOPE} .tt-draw-plink:hover{ text-decoration:underline; text-underline-offset:3px; }
 ${SCOPE} input::placeholder{ color:${C.muted}; }

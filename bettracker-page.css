@@ -266,7 +266,7 @@
   font-weight: 600; color: var(--tracker-pill-text); background: transparent; white-space: nowrap; }
 [data-page="tracker"] .bt-mrow.is-zero { color: color-mix(in srgb, var(--tracker-pill-text) 40%, transparent); }
 [data-page="tracker"] .bt-mrow.on { font-weight: 700; color: var(--text); background: var(--tracker-inner); }
-[data-page="tracker"] .bt-mrow:hover { background: var(--tracker-inner); }
+[data-page="tracker"] .bt-mrow:hover { /* lift (sf-lift) */  }
 [data-page="tracker"] .bt-mrow-r { display: flex; align-items: center; gap: 10px; }
 [data-page="tracker"] .bt-mrow-n { font-family: var(--font-nums); font-size: 10.5px; color: var(--text-label); }
 [data-page="tracker"] .bt-tick { width: 12px; color: var(--text); }

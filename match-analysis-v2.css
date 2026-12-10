@@ -20,7 +20,7 @@
 #analysisModal .avslabel2{ font-size:12.5px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ma2-quiet); }
 #analysisModal .ahead2 .close{ width:34px; height:34px; border-radius:9px; font-size:15px; color:var(--ma2-grey); background:var(--ma2-lifted);
   border:1px solid color-mix(in srgb, var(--ma2-white) 14%, transparent); transition:none; }
-#analysisModal .ahead2 .close:hover{ background:var(--ma2-hover); color:var(--ma2-text); }
+#analysisModal .ahead2 .close:hover{ /* lift (sf-lift) */  color:var(--ma2-text); }
 #analysisModal .asidenav{ border-right:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); padding:16px 14px; gap:2px; scrollbar-width:none; }
 #analysisModal .asidenav::-webkit-scrollbar{ display:none; }
 #analysisModal .asidenav-item{ font-size:13.5px; font-weight:600; color:var(--ma2-grey); background:transparent; box-shadow:none; }
@@ -35,7 +35,7 @@
   border:1px solid color-mix(in srgb, var(--ma2-white) 14%, transparent); object-fit:cover; display:flex; align-items:center; justify-content:center;
   font-family:'Hanken Grotesk', sans-serif; font-weight:800; font-size:17px; color:var(--ma2-text); box-sizing:border-box; }
 .ma2-sheet .ma2-seg:not([aria-disabled]):hover{ color:var(--ma2-white) !important; }
-.ma2-sheet .ma2-close:hover{ background:var(--ma2-hover) !important; color:var(--ma2-text) !important; }
+.ma2-sheet .ma2-close:hover{ /* lift (sf-lift) */  color:var(--ma2-text) !important; }
 
 /* ---- shared parts ---- */
 .ma2-av{ display:inline-flex; flex:none; }

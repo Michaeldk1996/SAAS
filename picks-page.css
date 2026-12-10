@@ -75,7 +75,7 @@
 [data-page="picks"] .pk-card.is-routed { cursor: pointer; }
 [data-page="picks"] .pk-hd { display: flex; align-items: center; gap: 6px 8px; padding: 11px 16px; border-bottom: 1px solid var(--edge-6); white-space: nowrap; }
 [data-page="picks"] .pk-star { cursor: pointer; width: 24px; height: 24px; margin: -4px 0 -4px -6px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex: none; }
-[data-page="picks"] .pk-star:hover { background: var(--inner); }
+[data-page="picks"] .pk-star:hover { /* lift (sf-lift) */  }
 [data-page="picks"] .pk-star svg { fill: none; stroke: var(--text-label); }
 [data-page="picks"] .pk-star.is-on svg { fill: var(--text); stroke: var(--text); }
 [data-page="picks"] .pk-surf { flex: none; font-size: 11px; font-weight: 600; color: var(--text-label); }
@@ -248,7 +248,7 @@
 .pkd-sinput input::placeholder, .pkd-ov input::placeholder, .pkd-ov textarea::placeholder { color: var(--text-label); }
 .pkd-hit { display: grid; grid-template-columns: minmax(0, 1fr) 40px 40px; gap: 0 10px; align-items: center; height: 46px; padding: 0 12px; cursor: pointer; border-bottom: 1px solid transparent; }
 .pkd-hit.is-ruled { border-bottom-color: var(--line); }
-.pkd-hit:hover, .pkd-hit.on { background: var(--inner); }
+.pkd-hit.on { background: var(--inner); }   /* hover = the lift (sf-lift) */
 .pkd-hit-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pkd-hit-n { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkd-hit-s { font-size: 11px; color: var(--text-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

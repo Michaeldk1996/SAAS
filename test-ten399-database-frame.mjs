@@ -255,7 +255,7 @@ CHECKS.css = (src) => {
     ['.db-menu.has-search', /max-height:212px/, 'search menu is not 212px'],
     ['.db-pop', /max-height:212px/, 'search list is not 212px'],
     ['.db-mrow', /padding:6px 9px; border-radius:7px; font-family:var\(--db-ui\); font-size:12.5px/, 'menu rows are not 12.5px 6x9'],
-    ['.db-mrow:hover', /background:var\(--inner\)/, 'row hover is not --inner'],
+    ['.db-mrow:hover', /^(?![\s\S]*background)/, 'the menu row hover still carries a fill (founder 2026-12-10: the lift)'],
     ['.db-mrow.on', /background:var\(--selected\)/, 'selected row is not the selected tone'],
     ['.db-mrow.on .db-box', /background:var\(--text\)/, 'ticks are not white'],
     ['.db-msearch input', /height:32px; box-sizing:border-box; background:var\(--inner\); border:1px solid transparent/, 'in-menu search is not 32px --inner, no edge'],
