@@ -827,6 +827,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
       that row's tiebreaks, one line per tiebreak, with the pills: the W / L square is the TIEBREAK's result, so the
       opponent column says who he won it against and who he lost it to. **Test:** `test-draw-record-drill.js` C11
       (won filter = green squares only; the row box lists W + L tiebreaks, green squares = tiebreaks won).
+    - *One line under every value (founder 2026-12-10: "Yes cut them, one line under every value"):* no tile of a
+      row's box carries a second line, on Results, Sets & games and Service alike. Match shape reads
+      "75–10 straight · 25–14 deciding". **Test:** C11 — no tile of the box has a `tail` on any of the three pages.
     - *Foot:* "18+. Bet responsibly." under the tables.
     **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the

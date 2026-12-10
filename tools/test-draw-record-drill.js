@@ -316,6 +316,7 @@ H.check('C11 · the tiebreak box: every 7–6 set of the counted matches, Won / 
   const gs = S.groups.Level.find(x => x.label === 'Grand Slams').s;
   assert(fb.rows.length === gs.tw + gs.tl && fb.rows.length > 0 && fb.pills.length === 3 && fb.tiles[1].on === true, 'the row box does not list its tiebreaks: ' + fb.rows.length + ' vs ' + (gs.tw + gs.tl));
   assert.strictEqual(fb.rows.filter(r => /var\(--pos\)/.test(r.cells[0].html)).length, gs.tw, 'squares = tiebreaks won');
+  ['sets', 'service'].forEach(v => { I.state.splView = v; I.state.fb = null; assert(box(I, 'Level|Grand Slams').tiles.every(t => !t.tail), v + ': a second line under a figure'); });
   I.state.splView = 'results'; I.state.fb = null;
   return n + ' tiebreaks';
 });

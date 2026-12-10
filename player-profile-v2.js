@@ -8012,7 +8012,7 @@
         Object.assign(tile('Tiebreaks won', s.tbPct == null ? DASH : s.tbPct.toFixed(1) + '%', tbn ? recordText(s.tw, s.tl) + ' ' + MIDDOT + ' ' + (tbn / s.n).toFixed(2) + ' played per match' : 'no tiebreak played', pp(s.tbPct, 50), 'vs tour at 50%'), tbn ? { role: 'tb', on: tbOn } : {}),
         { label: 'Games won', fig: s.gamePct == null ? DASH : s.gamePct.toFixed(1) + '%', sub: recordText(s.gw, s.gl) + ' ' + MIDDOT + ' ' + (s.n ? ((s.gw + s.gl) / s.n).toFixed(1) : DASH) + ' games per match',
           tail: gm == null ? '' : (gm >= 0 ? '+' : MINUS) + Math.abs(gm).toFixed(1) + ' games margin per match', tailColor: gm == null ? null : signColour(gm) },
-        { label: 'Match shape', fig: s.n ? Math.round(100 * straight.length / s.n) + '%' : DASH, sub: 'in straight sets ' + MIDDOT + ' ' + rec(straight), tail: 'deciding sets ' + rec(decid) }
+        { label: 'Match shape', fig: s.n ? Math.round(100 * straight.length / s.n) + '%' : DASH, sub: rec(straight) + ' straight ' + MIDDOT + ' ' + rec(decid) + ' deciding' }
       ];
     } else {
       tiles = [
@@ -8027,6 +8027,7 @@
     var head = [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }].concat(view === 'results'
       ? [{ label: 'Price', align: 'right' }, { label: 'Opp', align: 'right' }, { label: 'Sets', align: 'right' }]
       : [{ label: 'Sets', align: 'right' }, { label: 'Games', align: 'right' }, { label: 'TB', align: 'right' }]);
+    tiles.forEach(function (t) { t.tail = ''; });   // founder 2026-12-10: one line under every value, on all three pages of this box
     // founder 2026-12-10: the Tiebreaks won tile lists this row's tiebreaks (square = that tiebreak, Won / Lost pills)
     var TBL = tbOn ? splTbList(x.rows) : null;
     if (TBL) return { name: x.label, code: x.group, win: S.scope, tiles: tiles, pills: TBL.pills, cols: TBL.cols, head: TBL.head, rows: TBL.rows,
