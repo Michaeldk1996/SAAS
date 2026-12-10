@@ -16869,18 +16869,29 @@
     M.groups.forEach(function (g) { g.rows.forEach(function (x) { if (x.id === id) r = x; }); });
     if (!r) return '';
     var S = M.S, f = state.ltSpotF || 'all';
-    function tile(cap, value, sub, color) {
-      return '<div style="background:var(--card);border:1.25px solid var(--edge-6);border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;' +
+    // founder 2026-12-10: Record and Rate are ONE tile (the rate over "w of n"); As favourite and As underdog are their own
+    // tiles and, where the row keeps a match list, clickable filters of that list (the one rule of every other box)
+    var pickRole = r.src === 'set' && (state.ltSpotRole === 'fav' || state.ltSpotRole === 'dog') ? state.ltSpotRole : null;
+    function tile(cap, value, sub, color, role) {
+      var on = role && pickRole === role;
+      return '<div ' + (role ? 'data-pp2="lt-spotrole" data-v="' + role + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
+          (on ? 'Click to show all matches.' : 'Click to show only these matches.') + '" ' : '') +
+        'style="' + (role ? 'cursor:pointer;' : '') + 'background:' + (on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';border:1.25px solid ' +
+        (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--edge-6)') + ';border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;' +
         'align-items:center;text-align:center;gap:7px;min-width:0;"><span style="' + LT_CAPS + 'max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
         esc(cap) + '</span><span style="' + LT_MONO + 'font-size:21px;font-weight:700;line-height:1;color:' + (color || 'var(--text)') + ';">' + esc(value) + '</span>' +
         '<span style="font-size:11.5px;color:var(--text-soft);white-space:nowrap;">' + esc(sub) + '</span></div>';
     }
     function edgeCol(c) { return c.edge == null || c.edge === 0 ? 'var(--text-label)' : c.edge > 0 ? 'var(--pos)' : 'var(--neg)'; }
     var FD = ltSpotRoles(M, r);
-    var tiles = tile('Record', r.held ? r.w + ' of ' + r.n : DASH, 'times it happened') +
-      tile('Rate', r.rateTxt, r.held ? 'of ' + r.n : '') +
-      // founder 2026-11-29: a point-by-point situation has no role split yet (totals only), so it shows three tiles, not an empty fourth
-      (FD.none ? '' : tile('Favourite ' + MIDDOT + ' underdog', FD.value, FD.sub)) +
+    var roleMin = r.src !== 'set' ? 10 : 5, canPick = r.src === 'set';
+    var roleTile = function (cap, k) {
+      var x = FD.c ? FD.c[k] : [0, 0];
+      return tile(cap, x[1] >= roleMin ? Math.round(100 * x[0] / x[1]) + '%' : DASH, x[1] ? x[0] + ' of ' + x[1] : 'no match', null, canPick && x[1] ? k : null);
+    };
+    var tiles = tile('Rate', r.held ? r.rateTxt : DASH, r.held ? r.w + ' of ' + r.n : 'no match') +
+      // founder 2026-11-29: a point-by-point situation with no role split shows no role tiles, not empty ones
+      (FD.none || !FD.c ? '' : roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog')) +
       tile('Vs tour', r.T.txt, r.T.base ? 'tour ' + r.T.base : 'no tour rate', edgeCol(r.T));
     var pills = '<div style="display:flex;gap:3px;background:var(--pp-x-track);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;">' +
       [['all', 'All'], ['yes', 'Happened'], ['no', 'Did not']].map(function (s) {
@@ -16899,6 +16910,7 @@
         (ev || []).forEach(function (e) { if (e[0] === r.id) hit = e[1]; });
         return hit == null ? null : { m: m, hit: hit };
       }).filter(Boolean).sort(function (a, b) { return a.m.date < b.m.date ? 1 : a.m.date > b.m.date ? -1 : 0; })
+        .filter(function (x) { return !pickRole || ltRoleOf(x.m) === pickRole; })
         .filter(function (x) { return f === 'all' || (f === 'yes') === x.hit; });
       var C = 'padding:7px 0;border-top:1px solid var(--line);';
       var head = [['', 'left'], ['Date', 'left'], ['Opponent', 'left'], ['Event', 'left'], ['Rd', 'left'], ['Score', 'left'], ['Happened', 'right']].map(function (h) {
@@ -16928,7 +16940,8 @@
       '<div data-pp2-mhead="1" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;' + LT_STICKY_HEAD + 'margin-bottom:4px;">' +
         '<div style="display:flex;flex-direction:column;gap:4px;min-width:0;"><span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;">' +
           esc(r.label) + '</span><span style="font-size:12.5px;color:var(--text-label);">' + esc(scope) + '</span></div>' + LT_CLOSE('lt-close') + '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(' + (FD.none ? 3 : 4) + ',minmax(0,1fr));gap:8px;margin-bottom:14px;">' + tiles + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(' + (FD.none || !FD.c ? 2 : 4) + ',minmax(0,1fr));gap:8px;margin-bottom:14px;">' + tiles + '</div>' +
+      (pickRole && FD.c ? '<div data-lt-rolenote="1" style="font-size:11.5px;color:var(--text-label);line-height:1.5;margin:-6px 0 12px;">' + esc(drillRoleNote(FD.c[pickRole][1], pickRole)) + '</div>' : '') +
       // founder 2026-11-29: the square in front of each match is the match result, said in words beside the buttons
       (r.src === 'set' ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">' + pills +
         '<span data-lt-sqkey="1" style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-label);white-space:nowrap;">' +
@@ -17195,7 +17208,7 @@
     // drop-down group inside a Filters popover ('<menu id>|<group key>')
     spdWin: 'career', spdLvl: 'all', spdRole: 'all', spdAlt: 'all', spdArch: 'all', fmSel: null,
     // v4 §9 Live trading: Window · Surface · the four Filters groups, the open box ('heat' is state.heat) and the last-clicked tile
-    ltWin: 'm24', ltSurf: 'all', ltRole: 'all', ltFmt: 'all', ltLvl: 'all', ltArch: 'all', ltBox: null, ltPicked: null, ltSpotF: 'all'
+    ltWin: 'm24', ltSurf: 'all', ltRole: 'all', ltFmt: 'all', ltLvl: 'all', ltArch: 'all', ltBox: null, ltPicked: null, ltSpotF: 'all', ltSpotRole: null
   };
 
   function buildCtx(p) {
@@ -17643,7 +17656,8 @@
     // v4 §9 Live trading: the band, the two situation tiles (last clicked stays blue after its box closes), the box
     else if (kind === 'lt-win') { state.ltWin = v === 'w52' || v === 'career' ? v : 'm24'; state.fmOpen = null; }
     else if (kind === 'lt-surf') { state.ltSurf = v; state.fmOpen = null; }
-    else if (kind === 'lt-tile') { state.ltBox = v; state.ltPicked = v; state.ltSpotF = 'all'; state.heat = false; }
+    else if (kind === 'lt-tile') { state.ltBox = v; state.ltPicked = v; state.ltSpotF = 'all'; state.ltSpotRole = null; state.heat = false; }
+    else if (kind === 'lt-spotrole') state.ltSpotRole = state.ltSpotRole === v ? null : v;
     else if (kind === 'lt-close' || (kind === 'lt-scrim' && e.target === el)) state.ltBox = null;
     else if (kind === 'lt-scrim') return;
     else if (kind === 'lt-spotf') state.ltSpotF = v === 'yes' || v === 'no' ? v : 'all';

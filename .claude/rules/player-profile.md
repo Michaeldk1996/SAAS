@@ -867,6 +867,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     Last 24 months · Last 52 weeks, the same setting as the buttons; it never lights "Filters · n", since this page
     always has a window) · Price role · Format · Level · Opponent style. The surface reads "Indoors". The "?" of Record
     by situation is four lines. **Test:** `tools/test-situational-render.js` "Filters".
+  - **Live trading situation box (founder 2026-12-10).** Tiles: Rate (the rate over "w of n": Record and Rate are one
+    tile) · As favourite · As underdog · Vs tour. On a row that keeps a match list, each role tile is a button that
+    shows only those matches, with a line under the tiles saying so; clicking it again shows all. A point-by-point row
+    keeps no list, so its role tiles are not clickable; with no role split it shows Rate and Vs tour only.
+    **Test:** `tools/test-pp7.js` "spot box tiles", `tools/test-situational-roles.js`.
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

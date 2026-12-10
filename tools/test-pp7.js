@@ -137,12 +137,18 @@ const spotOk = X => {
   assert.strictEqual(fd.sub, f[0] + ' of ' + f[1] + ' · ' + d[0] + ' of ' + d[1]);
   X.state.ltBox = r.id;
   const box = X.ltSpotBoxHtml(p, M), t = T(box);
-  assert(/Favourite · underdog/.test(t) && !/Vs his norm/i.test(t), 'tile caption');
+  // founder 2026-12-10: Record + Rate are one tile; As favourite and As underdog are their own tiles, clickable filters of the list
+  assert(/As favourite/.test(t) && /As underdog/.test(t) && !/Favourite · underdog/.test(t) && !/Vs his norm/i.test(t), 'tile captions');
+  assert(!/>Record<\/span><span[^>]*font-size:21px/.test(box) && (box.match(/data-pp2="lt-spotrole"/g) || []).length === 2, 'Record is still its own tile, or a role tile is not clickable');
+  X.state.ltSpotRole = 'dog';
+  const picked = X.ltSpotBoxHtml(p, M);
+  X.state.ltSpotRole = null;
+  assert(/data-lt-rolenote/.test(picked) && new RegExp(d[1] + ' match(es)? as underdog').test(T(picked)), 'no note line under a picked role tile');
   const pbp = [].concat(...M.groups.map(g => g.rows)).find(x => x.src === 'pbp');
   if (pbp) assert.strictEqual(X.ltSpotRoles(M, pbp).value, '— · —', 'a point-by-point row claims a split');
 };
-H.check('live · spot box third tile = Favourite · underdog, the real split by closing price (5 floor), no Vs his norm tile', () => spotOk(I));
-H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["tile('Favourite ' + MIDDOT + ' underdog', FD.value, FD.sub) +", "tile('Vs his norm', r.N.txt, '') +"]])));
+H.check('live · spot box tiles = Rate · As favourite · As underdog · Vs tour, the real split by closing price (5 floor), role tiles filter the list', () => spotOk(I));
+H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog')) +", "tile('Vs his norm', r.N.txt, '')) +"]])));
 
 // ── results ─────────────────────────────────────────────────────────────────────────────────────────────────
 const resultsOk = X => {

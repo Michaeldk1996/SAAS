@@ -100,13 +100,14 @@ function load(withSplit) {
 check('with the split: rate · count for the favourite, count only for an underdog under 10 occasions', () => {
   const L = load(true), fd = L.X.ltSpotRoles(L.M, L.r);
   assert.strictEqual(fd.value, '74% · —'); assert.strictEqual(fd.sub, '456 of 619 · 4 of 7'); assert(!fd.none);
-  assert(/\|Favourite · underdog\|74% · —\|456 of 619 · 4 of 7\|/.test(L.box), 'the popup does not show the tile: ' + L.box.slice(0, 400));
+  // founder 2026-12-10: two tiles, As favourite and As underdog (a point-by-point row keeps no match list, so they are not clickable)
+  assert(/\|As favourite\|74%\|456 of 619\|/.test(L.box) && /\|As underdog\|—\|4 of 7\|/.test(L.box), 'the popup does not show the role tiles: ' + L.box.slice(0, 400));
   assert(!/no match list for this row/.test(L.box));
 });
 check('CONTROL · a file without the split keeps the three-tile popup', () => {
   const L = load(false), fd = L.X.ltSpotRoles(L.M, L.r);
   assert.strictEqual(fd.none, true); assert.strictEqual(fd.value, '— · —');
-  assert(!/Favourite · underdog/.test(L.box), 'a fourth tile rendered with nothing to show');
+  assert(!/As favourite|As underdog/.test(L.box), 'a role tile rendered with nothing to show');
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });
