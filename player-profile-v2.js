@@ -3779,7 +3779,7 @@
               '<div style="font-size:17px;font-weight:800;letter-spacing:-0.17px;">' + esc(title) + modalTitleCountHtml(key, p) + '</div>' +
               '<div style="display:flex;align-items:center;gap:8px;margin-top:2px;position:relative;">' +
                 '<span style="font-size:12.5px;color:var(--text-label);">' + esc(modalSubtitle(key, p, ctx)) + '</span>' +
-                (modalInfoSpec(key, p) ? infoIcon('m-' + key, modalInfoSpec(key, p), 'About this drawer') : '') + '</div>' +
+                (modalInfoSpec(key, p) && !(key === 'styles' && state.styTab === 'grid') ? infoIcon('m-' + key, modalInfoSpec(key, p), 'About this drawer') : '') + '</div>' +
             '</div>' +
             // v3 B1 · the pages sit in the header as one sliding switch (Level & round's window moved into its band)
             pageSwitchHtml(key) +
@@ -13708,20 +13708,13 @@
   var STY_SURFS = [['all', 'All surfaces'], ['Hard', 'Hard'], ['Clay', 'Clay'], ['Grass', 'Grass'], ['Indoors', 'Indoors']];
   // v4 §7 (handoff 2026-11-14) · the drawer's one (?) (the table card's is hidden in the reference): every definition
   // lives here, no captions on the page (§0.4). The coverage fact is its note.
-  var STY_INFO1 = { what: 'His win rate against each playing archetype, as dots.', defs: [
-    ['Dot', 'One archetype. Height is his win rate against it; the label above is the figure.'],
-    ['Hollow dot', 'Fewer than ' + STY_FLOOR + ' matches. No rate, hover for the record.'],
-    ['His average', 'The line is his overall win rate in the current filter.'],
-    ['Brackets', 'Serve-first, baseline and all-court group the archetypes.'],
-    ['Click a dot', 'Opens the archetype box with tiles and every match. The two tiles and every table row open it too.'],
-    ['Dot size', 'The more matches against that archetype, the larger the dot.'],
-    ['Toughest', 'All Court Elite is the toughest match-up for almost every player. When it is his worst, the box shows his toughest outside the elite; his All Court Elite record is in the table.'],
-    ['W' + ENDASH + 'L', 'Wins and losses against that archetype.'],
-    ['vs his avg', 'Win rate against that archetype minus his average across all archetypes. The white tick on each bar is that average.'],
-    ['Backing him', 'Units won or lost at 1 unit on him at closing price, every priced match.'],
-    ['Retirements', 'Matches that ended by retirement are included in every record and yield here. Each one is marked ret. after its score in the match list. They are left out of deciding sets and straight sets.'],
-    ['Under ' + STY_FLOOR, 'Fewer than ' + STY_FLOOR + ' matches: the record is shown and no rate. These rows sit at the foot.'],
-    ['Heads', 'Click a column head to sort by it.']] };
+  // founder 2026-12-10: the "?" carries the key information only (it took the whole page) — five lines, no essay
+  var STY_INFO1 = { what: 'His win rate against each playing style.', defs: [
+    ['Dot', 'One archetype. Higher is a better win rate, bigger is more matches.'],
+    ['Under ' + STY_FLOOR, 'Fewer than ' + STY_FLOOR + ' matches: a hollow dot, the record only and no rate.'],
+    ['vs his avg', 'His win rate against that archetype minus his average, the line in the chart.'],
+    ['Backing him', 'Units won or lost at 1 unit on him at closing price, every priced match. Retirements count.'],
+    ['Click', 'A dot or a row opens its matches. A column head sorts the table.']] };
   // The spine row's surface bucket: Indoors is its own (an indoor court), Hard is outdoor hard.
   function rowSurfBucket(m) {
     var indoor = m.court ? String(m.court).toLowerCase() === 'indoor' : m.seasonIndoor === true;
@@ -14107,7 +14100,7 @@
     var D = styData(p), MK = styMarks(D);
     var win = state.styWin || 'career', surf = state.stySurf || 'all';
     var title = (win === 'l52' ? 'Last 52 weeks' : win === 'l24' ? 'Last 24 months' : 'Career') + (surf === 'all' ? '' : ' ' + MIDDOT + ' ' + surf);
-    var scopeLine = title + ' ' + MIDDOT + ' ' + D.TN + ' matches ' + MIDDOT + ' by the opponent’s playing style ' + MIDDOT + ' a bigger dot is more matches ' + MIDDOT + ' click a dot or a row for its matches';
+    var scopeLine = title + ' ' + MIDDOT + ' ' + D.TN + ' matches ' + MIDDOT + ' by the opponent’s playing style';
     var filter = '<div data-pp2-band="v5" data-pp2-stybar="1" style="display:flex;align-items:center;gap:12px 10px;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px;' +
       'background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;">' +
       stySwitch('sty-win', [['l52', 'Last 52 weeks'], ['career', 'Career']], win, 'Window') + stySwitch('sty-surf', STY_SURFS, surf, 'Surface') + '</div>';   // final 2026-11-26: Window then Surface
@@ -14169,13 +14162,13 @@
       return '<span style="display:flex;align-items:center;gap:7px;"><span style="width:6px;height:6px;border-radius:50%;background:' + l[0] + ';"></span>' + l[1] + '</span>';
     }).join('');
     var small = A.filter(function (a) { return a.small; });
+    // founder 2026-12-10: the "?" carries the key information only — the colours are the legend's, the essay is gone
     var info = { what: 'How each playing style does against every other style on the tour.', defs: [
-      ['Large figure', 'How far the row style is from an even 50% split against the column style.'],
+      ['Large figure', 'The row style’s edge over an even 50% split against the column style.'],
       ['Small figure', 'The row style’s win rate in that match-up.'],
-      ['Colour', 'Green when the row style wins more, red when it wins less, grey within 2 points of even.']]
-      .concat(small.length ? [['Small sample', small.map(function (a) { return a.name + ' (' + a.count + ' players)'; }).join(' and ') + (small.length === 1 ? ' has' : ' have') + ' fewer than ' + PS_SMALL_N + ' players, so read those figures with care.']] : [])
-      .concat([['Archetypes', 'Each card shows its two best and two worst match-ups. Click a card for all seven and its players.']]),
-      notes: P.note ? [P.note] : [] };
+      ['Dash', 'Fewer than ' + (typeof PS_PAGE_MIN_N !== 'undefined' ? PS_PAGE_MIN_N : 30) + ' matches between the two styles.']]
+      .concat(small.length ? [['Small sample', small.map(function (a) { return a.name; }).join(' and ') + ': under ' + PS_SMALL_N + ' players, read with care.']] : []),
+      notes: P.note ? [String(P.note).split('. ')[0].replace(/\.?$/, '.')] : [] };
     var gridCard = '<div data-pp2-psgrid="1" style="background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;padding:22px 24px 12px;display:flex;flex-direction:column;">' +
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-bottom:16px;">' +
         '<span style="display:inline-flex;align-items:center;gap:10px;"><span style="font-size:18px;font-weight:800;letter-spacing:-0.005em;color:var(--text);">Row against column</span>' +
@@ -14208,7 +14201,7 @@
           '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);transform:rotate(' + (isOpen ? 90 : 0) + 'deg);transition:transform .16s;margin-top:3px;pointer-events:none;">›</span></div>';
       if (isOpen) {
         var avg = a.avg, tw = avg == null ? 0 : Math.min(50, Math.abs(avg) / 40 * 50);
-        var ec = avg == null ? 'var(--text-label)' : avg > 0 ? 'var(--pos)' : avg < 0 ? 'var(--neg)' : 'var(--text)';
+        var ec = avg == null ? 'var(--text-label)' : avg > 2 ? 'var(--pos)' : avg < -2 ? 'var(--neg)' : 'var(--text)';   // the grid's band: white within 2 points
         var ex = (a.examples || []).map(function (e) {
           var ini = String(e.name || '').split(/[\s.-]+/).filter(Boolean), iniTxt = (ini.length > 1 ? ini[0][0] + ini[ini.length - 1][0] : String(e.name || '').slice(0, 2)).toUpperCase();
           var ph = e.key && typeof W.playerPhotoImg === 'function' ? W.playerPhotoImg(e.key, e.name) : '';
@@ -14241,7 +14234,7 @@
       return html + '</div>';
     }).join('');
     return '<div style="display:flex;flex-direction:column;gap:12px;">' + gridCard +
-      '<div style="display:flex;flex-direction:column;gap:8px;"><div style="padding:6px 2px 6px;"><span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Eight archetypes</span></div>' + cards + '</div></div>';
+      '<div style="display:flex;flex-direction:column;gap:8px;"><div style="padding:6px 2px 6px;"><span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Eight archetypes</span><span style="margin-left:12px;font-size:12.5px;color:var(--text-label);">Click a style for its match-ups and players</span></div>' + cards + '</div></div>';
   }
   // v5 §6.2 hover: row + column lit, the cell lifted, the rest 35%; the hover box sits in a fixed layer (never clipped).
   function psGridHover(e) {

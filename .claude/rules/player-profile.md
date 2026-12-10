@@ -803,6 +803,15 @@ An archetype he has not faced in the window is left out of the table (founder 20
     archetypes with at least one match.
     The title band stays the title only (final 2026-11-26). **Test:** `tools/test-pp4-styles.js` (note line); by eye /
     script: the ten Last 52 weeks · Career × surface states have no overlapping chart text.
+  - **Match-up record: every "?" carries the key information only (founder 2026-12-10: "takes the whole page").**
+    Record tab: one sentence, the scope chip ("Career · N matches · by the opponent's playing style"), the coverage
+    line and five lines (Dot · Under 5 · vs his avg · Backing him · Click). Playing styles tab: the first sentence of
+    the grid note and at most four lines (Large figure · Small figure · Dash · Small sample); the colours are the
+    legend's. **Test:** neither box is taller than the chart / grid behind it at 1512.
+  - **Match-up record → Playing styles tab polish (founder 2026-12-10).** The drawer's own "?" (it describes the
+    Record tab) is not drawn on this tab — the grid card's "?" is the only one. The open card's average edge follows
+    the grid's band: green above +2, red below −2, white within. "Eight archetypes" carries "Click a style for its
+    match-ups and players".
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
