@@ -713,3 +713,8 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     on the content's edge (supersedes the export careerBand's 11.5px pills and 20/24 band). An idle pill lifts 1px with
     a brighter edge on hover and presses on click. The tile on the profile keeps "all-time" in its support line.
     **Test:** `tools/test-pp7.js` "career band".
+  - **Ratings tab stat names (founder 2026-12-10, Ratings polish).** One spelling per stat: the Serve tiles read
+    "1st serve in · 1st serve points won · 2nd serve points won", as the Return tiles and the site's metric names do
+    (the export's "First / Second" on Serve only is retired); "Tiebreaks won"; the Raw rating table is sentence case
+    ("Under pressure", "Dominance ratio", "Elo rating"), the radar prints the same names in caps. **Test:** the tab's
+    text holds no "First serve", "Second serve", "Tie breaks" or "Under Pressure".

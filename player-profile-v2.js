@@ -5254,9 +5254,9 @@
   var DNA_AXES = [
     { key: 'serve', label: 'Serve', dp: 0 },
     { key: 'return', label: 'Return', dp: 1 },
-    { key: 'underPressure', label: 'Under Pressure', dp: 1 },
-    { key: 'dominanceRatio', label: 'Dominance Ratio', dp: 2 },
-    { key: 'elo', label: 'Elo Rating', dp: 0 }
+    { key: 'underPressure', label: 'Under pressure', dp: 1 },
+    { key: 'dominanceRatio', label: 'Dominance ratio', dp: 2 },
+    { key: 'elo', label: 'Elo rating', dp: 0 }
   ];
   // The Career modal has no surface control, so the node is the whole-field one.
   // 'All' is the DNA file's own union node, not a surface we picked.
@@ -5264,13 +5264,16 @@
   // `_meta.inclusion` already gates the FILE at >10 sinceBase matches; this is the
   // per-scope render floor, the same >=10 the rest of §9 uses.
   var DNA_FLOOR = 10;
+  // founder 2026-12-10 (Ratings polish): one spelling per stat across the tab and the site — "1st / 2nd serve" on the
+  // Serve tiles as on the Return tiles (the export wrote "First / Second" on Serve only), "Tiebreaks", and sentence
+  // case in the Raw rating table ("Under pressure", "Dominance ratio", "Elo rating"; the radar prints them in caps).
   var DNA_TILES = {
     // labels and ORDER are `Player Stat Boxes.dc.html` :3480-3498 verbatim, bar
     // the two unit-corrected serve labels noted above.
     serve: [
-      { f: 'firstInPct', label: 'First serve in', dp: 1, unit: '%' },
-      { f: 'firstWonPct', label: 'First serve points won', dp: 1, unit: '%' },
-      { f: 'secondWonPct', label: 'Second serve points won', dp: 1, unit: '%' },
+      { f: 'firstInPct', label: '1st serve in', dp: 1, unit: '%' },
+      { f: 'firstWonPct', label: '1st serve points won', dp: 1, unit: '%' },
+      { f: 'secondWonPct', label: '2nd serve points won', dp: 1, unit: '%' },
       // v3 C3 (Ratings brief point 4): the terms of the Serve rating, with Service games won.
       { f: 'holdPct', label: 'Service games won', dp: 1, unit: '%' },
       // founder 2026-11-15 ("always the ATP rules"): the ATP Serve rating adds average aces PER MATCH and subtracts average
@@ -5289,7 +5292,7 @@
       // one figure in both groups (Ratings brief point 7): Under pressure reads Return's converted rate and its average
       { f: 'bpConvPct', label: 'Break points converted', dp: 1, unit: '%', of: 'bpChances', from: 'return' },
       { f: 'bpSavedPct', label: 'Break points saved', dp: 1, unit: '%', of: 'bpFaced' },
-      { f: 'tbWinPct', label: 'Tie breaks won', dp: 1, unit: '%', of: 'tbPlayed' },
+      { f: 'tbWinPct', label: 'Tiebreaks won', dp: 1, unit: '%', of: 'tbPlayed' },
       { f: 'decWinPct', label: 'Deciding sets won', dp: 1, unit: '%', of: 'decPlayed' }
     ]
   };
