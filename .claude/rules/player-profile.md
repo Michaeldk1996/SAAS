@@ -828,20 +828,18 @@ An archetype he has not faced in the window is left out of the table (founder 20
     favourite · As underdog tiles (Match winner and Derived lines) lift with a ROUNDED ring (radius 10), as the
     odds-band rows under them; no square ring anywhere in the box. **Test:** hover an unpicked role tile: its ring has
     round corners.
-  - **Backing him is a YIELD in %, never units (founder 2026-12-10: "use % instead of U … everywhere"; replaces "money
-    in units", 2026-11-14).** On the profile: the Market edge role tiles, the odds-band box (tile and the per-match
-    column: a match's P&L is % of bankroll at a flat 1% stake, so a win at 1.13 reads +0.13% and a loss −1.00% —
-    founder 2026-12-10: "should have been 0.13%"), Level & round, Court speed, Match-up record (table, tile, per-match column), Record per
-    tournament (column, tile, scope line — the host's units text is not printed) and the Calendar tournament box
-    ("Backing him", was "Profit at 1u flat"). Wording says "flat stake", never "1u". **The Market edge chart is "Running yield"** (founder 2026-12-10: "Running
-    yield %"): his yield after each match, axis and total in %; the total equals the picked tile; with 40 or more
-    matches the line starts at the 20th (`MK_RUN_FROM`), where the figure has settled. **Test:** no "+N.Nu" in any
-    profile box; the chart total = the tile (`tools/test-pp4-market.js`).
-  - **Market edge → Match winner, full pass (founder 2026-12-10).** Price sensitivity carries an **Expected** column
-    (the win rate his closing prices implied) beside Win %, and each role's head line reads "W–L · x% won · expected
-    y%"; a band with no match is left out (kept only when the role has no match at all); the chart's "Break even" label
-    sits under the zero line when he ends above it, over it otherwise, never on the line's end; both "?" boxes are
-    four lines. **Test:** `tools/test-pp4-market.js` (the grid, ten heads, an Expected cell per band row).
+  - **Backing him = % of bankroll, with the yield under it; never units (founder 2026-12-10: "use % instead of U",
+    "should have been 0.13%", "show both"; replaces "money in units", 2026-11-14).** One scale: a flat 1% of bankroll
+    per match, so a win at 1.13 is +0.13%, a loss −1.00%, and a tile's figure is the sum of its rows (the old units
+    number with a % sign). The yield (profit per bet) sits in the line under the figure wherever a tile has one:
+    "+4.38%" over "+2.6% yield · +3.7pp vs tour". Where there is room for one figure only (a table column, the
+    tournament Backing column) it is the % of bankroll. On: the Market edge role tiles ("yield +2.7% · tour −3.96%"
+    under the figure), the odds-band box and its match list, Level & round, Court speed, Match-up record, Record per
+    tournament, the Calendar tournament box ("Backing him", was "Profit at 1u flat"). Wording says "flat 1% stake" or
+    "flat stake", never "1u". **The Market edge chart is "Running yield"** (founder: "Running yield %"): his yield
+    after each match, axis and total in %; with 40 or more matches the line starts at the 20th (`MK_RUN_FROM`).
+    **Test:** no "+N.Nu" in any profile box; the rows of a box sum to its Backing him tile
+    (`tools/test-draw-record-drill.js` C2, `tools/test-pp4-market.js`, `tools/test-pp4-page.js`).
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

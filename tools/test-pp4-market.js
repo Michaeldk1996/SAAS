@@ -28,7 +28,7 @@ H.check('8.1 role strip: three cells padded 20/24, meta "n matches", subline "to
   cs.forEach((c, i) => {
     assert(/padding:20px 24px;/.test(c), 'cell ' + i + ' padding');   // all three tiles the same since the "?" left the third (founder 2026-11-29)
     assert(/data-mk-meta[^>]*>(\d+ matches?|no matches)</.test(c), 'cell ' + i + ' meta');
-    assert(/data-mk-sub[^>]*>(tour [+−]\d+\.\d\d%|tour —|nothing priced in this filter)</.test(c), 'cell ' + i + ' subline: ' + T(c));
+    assert(/data-mk-sub[^>]*>((yield [+−]\d+\.\d% · )?tour [+−]\d+\.\d\d%|(yield [+−]\d+\.\d% · )?tour —|nothing priced in this filter)</.test(c), 'cell ' + i + ' subline: ' + T(c));
   });
   assert(!/vs tour|flat 1u/.test(T(h)), 'v3 wording left: ' + (T(h).match(/.{20}(vs tour|flat 1u).{20}/) || [])[0]);
   return 'three cells';
@@ -47,12 +47,12 @@ H.check('8.1 / §0.1 the strip bar is neutral unless its role is selected, then 
 H.check('8.1 no placeholder tour figure: with no tour-baselines file the subline reads "tour —" and no gap prints; a real file prints its own figure', () => {
   cells(win()).forEach((c) => {
     if (/nothing priced/.test(c)) return;
-    assert(/data-mk-sub[^>]*>tour \u2014</.test(c), 'subline ' + T(c));
+    assert(/data-mk-sub[^>]*>(yield [+−]\d+\.\d% · )?tour \u2014</.test(c), 'subline ' + T(c));
     assert(/data-mk-gap[^>]*><\/span>/.test(c), 'a gap printed without a tour figure');
   });
   const B = load(null, { extra: { tourBaselines: { roles: { all: { yield: -0.0401 }, favourite: { yield: -0.0222 }, underdog: { yield: -0.0633 } } } } });
   const h = (() => { const st = B.I.state; Object.assign(st, { key: B.p.key, marketTab: 'winner' }); return B.I.renderMarketModal(B.p); })();
-  assert(/>tour \u22124\.01%</.test(h) && />tour \u22122\.22%</.test(h) && />tour \u22126\.33%</.test(h), 'the file figures');
+  assert(/tour \u22124\.01%</.test(h) && /tour \u22122\.22%</.test(h) && /tour \u22126\.33%</.test(h), 'the file figures');
   assert(!/3\.79%|2\.14%|5\.44%/.test(h), 'the reference placeholder tour figure');
   return 'dashed without the file, the file\'s own figures with it';
 });

@@ -216,9 +216,9 @@ H.check('C2 · Backing him = Σ flat 1u over the counted priced rows, with its p
   const t = fb.tiles.find(x => x.label === 'Backing him');
   const S = I.splModel(P), rows = S.groups['By round'].find(x => x.label === 'Semi-finals').rows.filter(r => !r.sc.wo);
   const pr = rows.filter(r => r.cents != null), sum = pr.reduce((a, r) => a + r.cents, 0);
-  const y = sum / pr.length, want = (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%';
-  // founder 2026-12-10 ("use % instead of U"): the yield is the figure, the priced count the sub line
-  assert(t.fig === want && t.sub === pr.length + ' priced', t.fig + ' / ' + t.sub + ' vs ' + want);
+  const want = (sum < 0 ? '−' : '+') + (Math.abs(sum) / 100).toFixed(2) + '%';
+  // founder 2026-12-10 ("show both"): % of bankroll at a flat 1% stake is the figure, the yield and the priced count the sub line
+  assert(t.fig === want && t.sub.endsWith(' yield · ' + pr.length + ' priced'), t.fig + ' / ' + t.sub + ' vs ' + want);
   return t.fig + ' · ' + t.sub;
 });
 H.check('C3 · prices pending → the tile and the price cells are blank (never 0, never —); failed → "prices unavailable"', () => {

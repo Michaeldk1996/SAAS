@@ -6191,7 +6191,7 @@ check('§5.3 items 11-12 · the open row is highlighted and BACKING is the Tourn
     const open = I.renderTournModal(ZVEREV);
     I.state.tournOpen = null;
     // founder 2026-12-10: the tile prints the join's figure as a YIELD (units over priced), never units
-    const wantY = '+' + (100 * ao.pinPl / ao.pinN).toFixed(1) + '%';
+    const wantY = '+' + ao.pinPl.toFixed(1) + '%';   // % of bankroll at a flat 1% stake ("show both": the yield is the sub line's)
     assert(new RegExp('Backing him here[\\s\\S]{0,400}' + wantY.replace(/[+.]/g, '\\$&')).test(open) && !/Backing him here[\s\S]{0,400}\+1\.3u/.test(open), 'the tile does not print the join\'s yield ' + wantY);
   });
   console.log(`        no join: ${views.length} events dash; ${basis.length} market basis rows never reach the column`);
