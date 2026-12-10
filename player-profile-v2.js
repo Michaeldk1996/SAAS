@@ -357,7 +357,7 @@
     // founder 2026-12-10: a match row of any drill box lifts inside a rounded ring (no hover fill), as the Court speed band box
     '.pp2-fbrow{position:relative;transition:transform .16s ease;}' +
     '.pp2-fbrow::after{content:"";position:absolute;inset:0 -8px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .16s ease;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
-    '.pp2-fbrow.pp2-fbclick:hover{transform:translateY(-1px);}.pp2-fbrow.pp2-fbclick:hover::after{opacity:1;}.pp2-fbrow.pp2-fbclick:hover>*{border-top-color:transparent!important;}' +
+    '.pp2-fbrow.pp2-fbclick:hover{transform:translateY(-1px);}.pp2-fbrow.pp2-fbclick:hover::after{opacity:1;}.pp2-fbrow.pp2-fbclick:hover{border-top-color:transparent!important;}' +
     '.pp2-fbrow.pp2-fbclick:active{transform:translateY(0) scale(.998);}' +
     '.pp2-clearall:hover{color:var(--text)!important;}' +
     // v4 §7 · Match-up record hovers: a row = inset 4% white wash edge to edge; a summary tile lifts; a hovered dot takes the
@@ -3897,13 +3897,13 @@
     var head = (fb.head || []).map(function (h) {
       return '<span style="position:sticky;top:0;z-index:1;background:var(--card);font-family:var(--font-words);font-size:10.5px;' +
         'font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);text-align:' + (h.align || 'left') + ';' +
-        'padding:3px 0 8px;border-bottom:1px solid var(--edge-10);white-space:nowrap;">' + hdTxt(h.label) + '</span>';
+        'padding:10px 0 9px;white-space:nowrap;">' + hdTxt(h.label) + '</span>';
     }).join('');
     var rows = (fb.rows || []).map(function (r, i) {
       var hook = r.hook != null ? r.hook : r.id != null ? sheetHook(r.id) : '';
       var cur = hook ? 'cursor:pointer;' : '';
-      return '<div class="pp2-fbrow' + (hook ? ' pp2-fbclick' : '') + '" ' + hook + (r.attr || '') + 'style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;">' + r.cells.map(function (c) {
-        return '<span ' + (r.attr || '') + 'style="' + cur + 'padding:7px 0;border-top:' + (i ? '1px solid var(--line)' : '0') + ';min-width:0;' +
+      return '<div class="pp2-fbrow' + (hook ? ' pp2-fbclick' : '') + '" ' + hook + (r.attr || '') + 'style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;border-top:1px solid var(--edge-6);">' + r.cells.map(function (c) {
+        return '<span ' + (r.attr || '') + 'style="' + cur + 'padding:7px 0;min-width:0;' +
           (c.style || '') + '">' + c.html + '</span>';
       }).join('') + '</div>';
     }).join('');

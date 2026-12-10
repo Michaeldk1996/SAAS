@@ -840,6 +840,11 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     shared box).** In the shared float box (Level & round rows, Tiebreak record, Versus playing styles, Market edge
     bands) a clickable match row rises 1px inside a rounded 16% ring 8px outside its text; a walkover row does nothing.
     **Test:** no `.pp2-fbrow` hover rule sets a background; the row's columns start at the same x as the head's.
+    **Its list head is the Court speed band box's head** (founder 2026-12-10: "just implement what you've implemented
+    in court speed record the header there"): caps 10.5 / 700, padding 10 / 9, NO underline of its own (so no stub of
+    line left of "Date" over the empty result column); each row carries ONE unbroken hairline on the row itself, never a
+    border per cell broken at the column gaps. **Test:** a head cell's bottom border is 0; a row's top border is 1px
+    and its cells' is 0.
     **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
