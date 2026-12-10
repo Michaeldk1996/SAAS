@@ -7416,30 +7416,31 @@ async function intelPruneToMax(db){
 // Playing Styles page and the Match analysis Playing style tab both read this list. `ids` lists the source labels each
 // displayed archetype absorbs (one each today). Descriptions = the reference's texts (TEN-408); Big Server + First
 // Strike has no reference counterpart (the reference draws an All-Court Player instead) and keeps its own.
+// founder 2026-12-10: the descriptions are plain sentences, no dashes ("make sure the text is humanized")
 const PS_ARCHETYPES = [
   { id:'big_server', ids:['Big Server'], code:'SRV', name:'Big Server',
-    description:'The serve is the weapon. Wins points in the first two shots through aces, unreturned serves and cheap holds — but has little to fall back on once the rally is on.',
+    description:'The serve is his weapon. He wins points in the first two shots with aces, serves that do not come back and easy holds. Once the rally starts he has little to fall back on.',
     count:null, players:[] },
   { id:'big_server_first_strike', ids:['Big Server + First Strike'], code:'SFS', name:'Big Server + First Strike',
-    description:'Heavy serve combined with an aggressive first-ball attack — ends points quickly in two shots after a free-point serve.',
+    description:'A heavy serve followed by an attacking first shot. He ends points quickly, often in two shots after a serve that earns a weak reply.',
     count:null, players:[] },
   { id:'big_server_complete', ids:['Big Server + Complete Baseliner'], code:'SCB', name:'Big Server + Complete Baseliner',
-    description:'A heavy serve backed by a dependable baseline game — holds with ease, then grinds out the return games with steady, low-error ball-striking.',
+    description:'A heavy serve with a dependable baseline game behind it. He holds with ease, then wears opponents down in the return games with steady hitting and few errors.',
     count:null, players:[] },
   { id:'attacking_baseliner', ids:['Attacking Baseliner'], code:'ATB', name:'Attacking Baseliner',
-    description:'Dictates play aggressively from the baseline. Short rallies, a high winner rate and constant pressure — always looking to end the point first.',
+    description:'He dictates from the baseline. Rallies are short, he hits a lot of winners and keeps the pressure on, always looking to end the point first.',
     count:null, players:[] },
   { id:'solid_baseliner', ids:['Solid Baseliner'], code:'SLB', name:'Solid Baseliner',
-    description:'Consistent and reliable from the back of the court. High hold rate, low double faults, wins through steady margin play and few unforced errors.',
+    description:'Consistent and reliable from the back of the court. He holds serve often, hits few double faults and wins with steady play and few unforced errors.',
     count:null, players:[] },
   { id:'counterpuncher', ids:['Counterpuncher'], code:'CTR', name:'Counterpuncher',
-    description:'Returns everything and turns defence into attack. Thrives on long exchanges, absorbs pace and neutralises raw aggression from the baseline.',
+    description:'He gets everything back and turns defence into attack. He thrives in long rallies, absorbs pace and takes the sting out of big hitters.',
     count:null, players:[] },
   { id:'solid_defender', ids:['Solid Defender'], code:'SLD', name:'Solid Defender',
-    description:'Extreme defensive specialist. Wins almost entirely through opponent errors — absorbs everything thrown at it but rarely dictates a point on its own terms.',
+    description:'A pure defender. He wins mostly through his opponent’s errors. He absorbs everything thrown at him but rarely takes charge of a point himself.',
     count:null, players:[] },
   { id:'all_court_elite', ids:['All Court Elite'], code:'ACE', name:'All Court Elite',
-    description:'The complete, generational players. Elite serving, returning and movement with no exploitable weakness anywhere on the court.',
+    description:'The complete players of a generation. Elite on serve, on return and in movement, with no weakness to attack anywhere on the court.',
     count:null, players:[] },
 ];
 // Badge pills on the player tags (classify-styles.js emits these four keys).

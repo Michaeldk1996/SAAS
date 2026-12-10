@@ -814,8 +814,10 @@ An archetype he has not faced in the window is left out of the table (founder 20
     match-ups and players".
 **A card opens THE box** (founder 2026-12-10, "Ok do it"; the drop-down under the card is gone): the shared
     float box (`FB_BUILD.psarch`) — tiles Average edge · Best match-up · Worst match-up · Players, the list Against ·
-    Matches · Win % · Edge best to worst, then the example players by Elo. Best / Worst leave out a small-sample style
-    (it stays in the list). **Test:** `tools/test-pp7.js` "a card opens the box" (control: the drop-down back).
+    Matches · Win % · Edge best to worst, then the example players by Elo. Best / Worst are the list's own best and worst, small-sample styles
+    INCLUDED (founder 2026-12-10: "Include them!"; no note line). **The eight archetype descriptions are plain
+    sentences with no dash** (founder 2026-12-10: "make sure the text is humanized"; `PS_ARCHETYPES` in the
+    dashboard — this replaces the reference's texts). **Test:** no " — " in any text of the tab. **Test:** `tools/test-pp7.js` "a card opens the box" (control: the drop-down back).
     Each card row is ONE line ("Strong against  SLB  bar  +16": the word in a fixed 92px track, then the code), so
     the eight cards are the same height and no taller than their text. The grid's hover box says "2 points under an
     even split", never "−2 points under".

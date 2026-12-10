@@ -48,8 +48,7 @@ screenshots. The reference's surfaces are not ours: the founder kept `tokens.css
   classifier's eight, verbatim** (founder, card 369e281c, 2026-10-09: Big Server, Big Server + First Strike, Big Server +
   Complete Baseliner, Attacking Baseliner, Solid Baseliner, Counterpuncher, Solid Defender, All Court Elite), not the
   reference's eight ("Big Server + Baseliner", "All-Court Player", "Counter Puncher", "All-Court Elite"). Descriptions =
-  the reference's texts; Big Server + First Strike has no reference text and keeps its own (founder, 2026-10-09: keep it as
-  it is).
+  plain sentences with no dash, the founder's 2026-12-10 rewrite (`PS_ARCHETYPES`; replaces the reference's texts).
 - **A board label belongs to ONE player:** `tools/apply-board-archetypes.js` matches a board name to a styles row only
   when their full given names do not clash (the same `givenClash` test; initials and "J-L." never clash). Measured 9 Oct:
   the only change is "Dali Blanch" losing the board label written for "Dar. Blanch" (Darwin) — Dali's row is the frozen

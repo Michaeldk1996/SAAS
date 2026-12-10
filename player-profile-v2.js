@@ -14133,8 +14133,8 @@
     if (!a) return null;
     var A = P.arch, C = P.cells, M = STY_MONO, W = typeof window !== 'undefined' ? window : {};
     var col = function (e) { return e == null ? 'var(--text-label)' : e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'var(--text)'; };
-    // the page's rule: a small-sample style is left out of every best / worst pick (it stays in the list)
-    var rated = (a.vs || []).filter(function (j) { return C[a.i][j].edge != null && !A[j].small; });
+    // founder 2026-12-10 ("Include them!"): the tiles are the list's own best and worst, small-sample styles included
+    var rated = (a.vs || []).filter(function (j) { return C[a.i][j].edge != null; });
     var pick = function (label, j) {
       return j == null ? { label: label, fig: null, sub: 'no rated match-up' }
         : { label: label, fig: psFmtEdge(C[a.i][j].edge), figColor: col(C[a.i][j].edge), sub: esc(A[j].name) };
@@ -14155,8 +14155,6 @@
         { label: 'Average edge', fig: a.avg == null ? null : psFmtEdge(a.avg), figColor: col(a.avg), sub: a.avg == null ? '' : esc(psVerdict(a.avg)) },
         pick('Best match-up', rated.length ? rated[0] : null), pick('Worst match-up', rated.length > 1 ? rated[rated.length - 1] : null),
         { label: 'Players', fig: a.count == null ? null : String(a.count), sub: 'in the top 200' }],
-      foot: (function () { var sm = A.filter(function (x) { return x.small && x.i !== a.i; }).map(function (x) { return x.name; });
-        return sm.length ? 'Best and worst leave out styles with under ' + PS_SMALL_N + ' players: ' + sm.join(' and ') + '.' : ''; })(),
       cols: 'minmax(0,1fr) 70px 64px 64px',
       head: [{ label: 'Against' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }],
       rows: (a.vs || []).map(function (j) {
