@@ -845,8 +845,10 @@
   function roundLabel(m) {
     var q = qualifyingCode(m && m.round);
     if (q) return q;
-    return roundOfN(m && m.round) || DASH;
+    // founder 2026-12-10: a blank round at the season finals is the round robin (the Head to Head page's rule)
+    return roundOfN(m && m.round) || (FINALS_RR_RE.test(String((m && m.tournament) || '')) ? 'RR' : DASH);
   }
+  var FINALS_RR_RE = /\b(tour finals|atp finals|next ?gen(eration)?( atp)? finals|finals - turin|masters cup)\b/i;
   // TEN-384 fix item 13 (founder 2026-10-05: group name "ATP Indian Wells" -> "Indian Wells").
   // The "ATP " prefix is minted upstream: api-tennis' tournament_name, stored verbatim on every
   // recentForm and career-history row. The Calendar / Court speed drills already showed the
@@ -858,7 +860,11 @@
     var raw = String((m && m.tournament) || '');
     if (!raw) return DASH;
     var a = p ? eventAliasFor(p) : null;
-    return (a && a[raw]) || calEventClean(raw) || DASH;
+    var name = (a && a[raw]) || calEventClean(raw) || DASH;
+    // founder 2026-12-10: a tour-level match prints the site's ONE event name here too ("Tour Finals" -> ATP Finals,
+    // "Vienna" -> Vienna Open). Tour level only: a Challenger in Rome is not the Italian Open.
+    var tour = (m.tier || m.level) === 'atp';
+    return tour && name !== DASH && typeof window.sfEventName === 'function' ? window.sfEventName(name) || name : name;
   }
   function eventAliasFor(p) {
     var ch = careerHistoryFor(p.key), th = p.tournamentHistory;
@@ -1723,7 +1729,8 @@
             'padding:12px 8px 6px;border-top:1px solid var(--line);">' +
             '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc(g.ev) + '</span>' +
             '<span style="' + MONO + 'font-size:10.5px;color:var(--text-label);">' +
-              esc(surfaceWord(g.surface)) + ' ' + MIDDOT + ' ' + rec.won + ENDASH + rec.lost + '</span>' + evSpeedChip(rowSpeedGap(g.first)) +
+              // founder 2026-12-10: no surface on record (Davis Cup) = the segment is left out, never a lone dash
+              esc((surfaceWord(g.surface) === DASH ? '' : surfaceWord(g.surface) + ' ' + MIDDOT + ' ') + rec.won + ENDASH + rec.lost) + '</span>' + evSpeedChip(rowSpeedGap(g.first)) +
           '</div>' +
           g.rows.map(ledgerRowHtml).join('');
       }).join('') + '</div>';
