@@ -381,7 +381,7 @@
     '.pp2-stydot.pp2-hov,.pp2-stydot:hover{background:var(--link)!important;border-color:var(--link)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent)!important;z-index:2;}' +
     '.pp2-stycode:hover{color:var(--text)!important;font-weight:700!important;}' +
     '.pp2-stylab.pp2-hov{color:var(--text)!important;}.pp2-stycode.pp2-hov{color:var(--text)!important;font-weight:700!important;}' +
-    '.pp2-mkcard[aria-pressed="false"]:hover{}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
+    '.pp2-mkcard[aria-pressed="false"]:hover{border-radius:10px!important;border-right-color:transparent!important;}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
     '.pp2-v5fmrow,.pp2-fmrow{transition:transform .16s ease,box-shadow .16s ease;}.pp2-v5fmrow:hover,.pp2-fmrow:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}.pp2-v5fmrow:active,.pp2-fmrow:active{transform:translateY(0) scale(.99);}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
     '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +   // founder 2026-12-10: the fill is the gliding light   // v4 §6
     '.pp2-calc:hover{}' + liftCss() +
@@ -14150,7 +14150,7 @@
     }).join('');
     var num = function (t, c, w) { return { html: '<span style="' + M + 'font-size:13px;font-weight:' + (w || 400) + ';color:' + (c || 'var(--text-soft)') + ';">' + t + '</span>', style: 'text-align:right;align-self:center;' }; };
     // founder 2026-12-10 ("they need to be better"): the box ties the style to THIS player (his own record against it),
-    // draws each match-up as a bar from the even line, and every row opens that style's box.
+    // and draws each match-up as a bar from the even line. Rows are not links.
     var own = p && p.key != null ? archetypeFor(p.key) : null;
     var mine = null;
     try { mine = (styData(p).data || []).filter(function (d) { return d.name === a.name; })[0] || null; } catch (e) { mine = null; }
@@ -14170,17 +14170,15 @@
           sub: !mine || mine.empty ? 'no match on record' : (mine.thin ? mine.n + ' matches' : recordText(mine.w, mine.l)) + ' ' + MIDDOT + ' ' + winWord },
         { label: 'Average edge', fig: a.avg == null ? null : psFmtEdge(a.avg), figColor: col(a.avg), sub: a.avg == null ? '' : esc(psVerdict(a.avg)) },
         pick('Best match-up', rated.length ? rated[0] : null), pick('Worst match-up', rated.length > 1 ? rated[rated.length - 1] : null)],
-      foot: 'Against each other style on the tour, best to worst. The bar runs from an even 50% split. Click a style to open it.',
-      cols: 'minmax(0,1fr) minmax(120px,220px) 70px 56px 56px 10px',
-      head: [{ label: 'Against' }, { label: '' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }, { label: '' }],
+      foot: 'Against each other style on the tour, best to worst. The bar runs from an even 50% split.',
+      cols: 'minmax(0,1fr) minmax(120px,220px) 70px 56px 56px',
+      head: [{ label: 'Against' }, { label: '' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }],
       rows: (a.vs || []).map(function (j) {
         var x = C[a.i][j];
-        return { hook: 'data-pp2="fb-open" data-box="psarch" data-v="' + j + '" title="Open ' + esc(A[j].name) + '" ',
-          cells: [{ style: 'align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;', html: '<span style="font-size:13px;font-weight:600;color:var(--text);">' + esc(A[j].name) + '</span>' +
+        return { cells: [{ style: 'align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;', html: '<span style="font-size:13px;font-weight:600;color:var(--text);">' + esc(A[j].name) + '</span>' +
               '<span style="' + M + 'font-size:10.5px;color:var(--text-label);margin-left:8px;">' + esc(A[j].code) + '</span>' },
             bar(x.edge), num(x.n == null ? DASH : Number(x.n).toLocaleString('en-US')), num(x.edge == null ? DASH : x.wr + '%'),
-            num(x.edge == null ? DASH : psFmtEdge(x.edge), col(x.edge), 700),
-            { style: 'align-self:center;text-align:right;', html: '<span style="font-size:14px;line-height:1;color:var(--text-label);">›</span>' }] };
+            num(x.edge == null ? DASH : psFmtEdge(x.edge), col(x.edge), 700)] };
       }),
       after: '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--edge-6);display:flex;flex-direction:column;gap:10px;">' +
         '<span style="font-family:var(--font-words);font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);">Example players ' + MIDDOT + ' by Elo</span>' +

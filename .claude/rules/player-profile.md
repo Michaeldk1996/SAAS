@@ -815,7 +815,7 @@ An archetype he has not faced in the window is left out of the table (founder 20
 **A card opens THE box** (founder 2026-12-10, "Ok do it"; the drop-down under the card is gone): the shared
     float box (`FB_BUILD.psarch`) — tiles His record against it (the Record tab's own figure for this player, in its
     window) · Average edge · Best match-up · Worst match-up; one note line; the list Against · bar from the even line ·
-    Matches · Win % · Edge best to worst, each row opening that style's box; then the example players by Elo
+    Matches · Win % · Edge best to worst, rows are NOT links (founder: "why do you make other archetypes clickable"); then the example players by Elo
     ("they need to be better", same day). Best / Worst are the list's own best and worst, small-sample styles
     INCLUDED (founder 2026-12-10: "Include them!"; no note line). The four lines on each card follow the same rule: the list's two best
     and two worst, small-sample styles included ("Yes, include them"). **The eight archetype descriptions are plain
@@ -824,6 +824,10 @@ An archetype he has not faced in the window is left out of the table (founder 20
     Each card row is ONE line ("Strong against  SLB  bar  +16": the word in a fixed 92px track, then the code), so
     the eight cards are the same height and no taller than their text. The grid's hover box says "2 points under an
     even split", never "−2 points under".
+  - **Market edge: one hover shape (founder 2026-12-10: "rounded or square but not both").** The All matches · As
+    favourite · As underdog tiles (Match winner and Derived lines) lift with a ROUNDED ring (radius 10), as the
+    odds-band rows under them; no square ring anywhere in the box. **Test:** hover an unpicked role tile: its ring has
+    round corners.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
