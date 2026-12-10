@@ -718,3 +718,7 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     (the export's "First / Second" on Serve only is retired); "Tiebreaks won"; the Raw rating table is sentence case
     ("Under pressure", "Dominance ratio", "Elo rating"), the radar prints the same names in caps. **Test:** the tab's
     text holds no "First serve", "Second serve", "Tie breaks" or "Under Pressure".
+  - **Ratings tab, "Double faults per match" (founder 2026-12-10: "Keep green").** Its difference to the ATP average is
+    coloured by whether it is BETTER, not by its sign: fewer double faults than average is green with a minus ("−0.5"),
+    more is red with a plus. The one place on the profile where a green figure carries a minus; every other difference
+    keeps green = plus, red = minus. **Test:** the tile is `lower: true` in `DNA_TILES.serve`; do not "fix" its colour.
