@@ -3922,7 +3922,7 @@
             'align-items:center;justify-content:center;box-sizing:border-box;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" ' +
             'style="pointer-events:none;"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>' +
         '</div>' +
-        (tiles ? '<div style="display:grid;grid-template-columns:' + (fb.v5 ? 'repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:16px;' : 'repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;') + '">' + tiles + '</div>' : '') +
+        (tiles ? '<div style="display:grid;grid-template-columns:' + (fb.v5 ? 'repeat(auto-fit,minmax(' + ((fb.tiles || []).length > 4 ? 140 : 170) + 'px,1fr));gap:8px;margin-bottom:16px;' : 'repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;') + '">' + tiles + '</div>' : '') +
         // fb.foot (additive, v4 §8.1 band box): one grey line under the tiles saying what the tour figure is
         (fb.foot ? '<div data-pp2-fbfoot="1" style="font-size:11.5px;color:var(--text-label);line-height:1.5;margin:-6px 0 12px;">' + esc(fb.foot) + '</div>' : '') +
         pills + list +
@@ -13581,9 +13581,10 @@
   // Anything else is counted UNLABELLED and says so in the footnote.
   var styleByName = null, styleBySurname = null;
   function styleStores() {
-    if (styleByName) return;
-    styleByName = {}; styleBySurname = {};
     var src = window.playingStyles;
+    // rebuilt when the styles file lands: built once before it loaded, every opponent stayed unlabelled for the session
+    if (styleByName && styleStores._src === src) return;
+    styleStores._src = src; styleByName = {}; styleBySurname = {};
     var list = (src && src.players) || (Array.isArray(src) ? src : []);
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
@@ -14309,33 +14310,29 @@
     var bo5 = function (m) { var k = setsOfScore(m); return (k != null && k >= 4) || /grand slam/i.test(String(m.level || '')); };
     var dec = ms.filter(function (m) { return !m.retired && setsOfScore(m) === (bo5(m) ? 5 : 3); });
     var str = ms.filter(function (m) { return !m.retired && setsOfScore(m) === (bo5(m) ? 3 : 2); });
-    var oW = D.TW - d.w, oN = D.TN - d.n, oPct = oN ? 100 * oW / oN : null;
-    var gap = d.pct != null && oPct != null ? d.pct - oPct : null;
     var y = styYield(d), F = STY_FLOOR;
-    var units = d.units == null ? '' : signed(d.units, 2, ' units');
     var decW = dec.filter(function (m) { return m.won; }).length;
     var nm = function (k) { return k + (k === 1 ? ' match' : ' matches'); };
-    // founder 2026-12-10 ("also in Versus playing styles"): the Deciding sets tile filters the list (as the Court speed band box)
-    var decRole = dec.length ? 'dec' : null, pickDec = !!(decRole && state.fb && state.fb.role === 'dec');
-    var favTile = { label: 'Favourite ' + MIDDOT + ' underdog', fig: wl(fav), sub: 'as favourite ' + MIDDOT + ' ' + nm(fav.length),
-      tail: wl(dog) + ' as underdog ' + MIDDOT + ' ' + nm(dog.length) };
-    var yTail = '1 unit on him at closing price, every priced match';
-    // v4 §7 · the archetype box. Retirements count in the record and the yield, never in deciding / straight sets.
-    var tiles = d.thin ? [
-      { label: 'Win rate', fig: recordText(d.w, d.l), sub: nm(d.n) + ' ' + MIDDOT + ' under ' + F },
-      { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' none under ' + F + ' matches', tail: yTail, tailColor: 'var(--text-soft)' },
-      favTile,
-      { label: 'Deciding sets', role: decRole, on: pickDec, fig: dec.length ? wl(dec) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)', sub: str.length ? wl(str) + ' in straight sets' : '' }
-    ] : [
-      { label: 'Win rate', fig: Math.round(d.pct) + '%', sub: recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + nm(d.n),
-        tail: gap == null ? '' : signed(gap, 1, 'pp') + ' vs other archetypes', tailColor: gap == null ? null : styGapColour(gap) },
-      { label: 'Backing him', fig: STYLE_PEND ? '&nbsp;' : y == null ? DASH : styU(d.units), figColor: y == null ? 'var(--pp-x-faint)' : d.units >= 0 ? 'var(--pos)' : 'var(--neg)',
-        sub: STYLE_PEND ? '' : d.priced ? d.priced + ' priced ' + MIDDOT + ' ' + styPct(y) + ' yield' : 'no prices kept', tail: yTail, tailColor: 'var(--text-soft)' },
-      favTile,
-      // A rate only from STY_FLOOR deciders on (thin samples: count, no rate).
-      { label: 'Deciding sets', role: decRole, on: pickDec, fig: dec.length ? recordText(decW, dec.length - decW) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)',
-        sub: !dec.length ? 'none yet' : dec.length >= F ? Math.round(100 * decW / dec.length) + '% when it goes the distance' : nm(dec.length) + ' went the distance',
-        tail: str.length ? wl(str) + ' in straight sets' : '' }
+    // founder 2026-12-10: the box's tiles follow the site's one rule — As favourite and As underdog are two tiles
+    // (win rate over "W–L · needs X%"), they and Deciding sets filter the list, and every tile has ONE line under its figure.
+    var sets = { fav: fav, dog: dog, dec: dec };
+    var pick = state.fb && state.fb.role && (sets[state.fb.role] || []).length ? state.fb.role : null;
+    var roleT = function (label, l, k) {
+      if (STYLE_PEND) return { label: label, fig: '&nbsp;', sub: '&nbsp;' };
+      if (!l.length) return { label: label, fig: DASH, figColor: 'var(--pp-x-faint)', sub: 'none yet' };
+      var w = l.filter(function (m) { return m.won; }).length, need = 100 * l.reduce(function (x, m) { return x + 1 / +m.price; }, 0) / l.length;
+      return { label: label, role: k, on: pick === k, fig: (100 * w / l.length).toFixed(1) + '%', sub: recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%' };
+    };
+    // Retirements count in the record and the yield, never in deciding / straight sets. A rate only from STY_FLOOR on.
+    var tiles = [
+      d.thin ? { label: 'Win rate', fig: recordText(d.w, d.l), sub: nm(d.n) + ' ' + MIDDOT + ' under ' + F }
+        : { label: 'Win rate', fig: Math.round(d.pct) + '%', sub: recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + nm(d.n) },
+      d.thin ? { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' under ' + F + ' matches' }
+        : { label: 'Backing him', fig: STYLE_PEND ? '&nbsp;' : y == null ? DASH : styU(d.units), figColor: y == null ? 'var(--pp-x-faint)' : d.units >= 0 ? 'var(--pos)' : 'var(--neg)',
+          sub: STYLE_PEND ? '' : d.priced ? d.priced + ' priced ' + MIDDOT + ' ' + styPct(y) + ' yield' : 'no prices kept' },
+      roleT('As favourite', fav, 'fav'), roleT('As underdog', dog, 'dog'),
+      { label: 'Deciding sets', role: dec.length ? 'dec' : null, on: pick === 'dec', fig: dec.length ? recordText(decW, dec.length - decW) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)',
+        sub: !dec.length ? 'none yet' : (dec.length >= F ? Math.round(100 * decW / dec.length) + '% won' : nm(dec.length)) + (str.length ? ' ' + MIDDOT + ' ' + wl(str) + ' straight' : '') }
     ];
     var rowOf = function (m) {
       var r = fbMatchRow(m);
@@ -14349,7 +14346,7 @@
     };
     return { name: d.name, code: d.code, tileRing: true, lineNormal: true,
       meta: recordText(d.w, d.l) + (d.thin ? '' : ' ' + MIDDOT + ' ' + Math.round(d.pct) + '%') + ' ' + MIDDOT + ' ' + nm(d.n) + ' ' + MIDDOT + ' ' + esc(scope),
-      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: (pickDec ? dec : all).map(rowOf) };
+      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: (pick ? sets[pick] : all).map(rowOf) };
   };
 
   function renderStylesModal(p) {

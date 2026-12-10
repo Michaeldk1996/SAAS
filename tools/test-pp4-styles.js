@@ -138,8 +138,8 @@ H.check('box · Backing him tile (units), card-ring tiles, retirements marked "r
   assert(fb, 'no box');
   assert.strictEqual(fb.tileRing, true, 'box tiles are not on the card ring');
   const labels = fb.tiles.map(t => t.label);
-  assert.deepStrictEqual(labels, ['Win rate', 'Backing him', 'Favourite · underdog', 'Deciding sets'], labels.join(' | '));
-  assert(/1 unit on him at closing price/.test(fb.tiles[1].tail), 'yield tile tail');
+  assert.deepStrictEqual(labels, ['Win rate', 'Backing him', 'As favourite', 'As underdog', 'Deciding sets'], labels.join(' | '));
+  assert(fb.tiles.every(t => !t.tail), 'a tile carries a second line under its figure (founder 2026-12-10: one line)');
   const html = E.I.floatBoxHtml(fb);
   assert(/border:1\.25px solid var\(--edge-6\);border-radius:12px/.test(html), 'tile ring');
   assert(FX.careerHistory.some(r => r.retired), 'vacuous: the fixture holds no retirement');

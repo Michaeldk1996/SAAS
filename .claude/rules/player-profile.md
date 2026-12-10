@@ -786,9 +786,17 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     lists only the matches that went the distance (the tile's own W–L), same `›`, on state and second-click-clears as the
     role tiles (`spd-listrole`, `data-v="dec"`); no deciders = a dash, not clickable. **Test:** with the tile on, every
     listed match is a 3-setter (5 at a Slam) and the count equals the tile's W + L.
-    **Same in the Versus playing styles archetype box** (founder 2026-12-10, "also in Versus playing styles"): its
-    Deciding sets tile is a filter (`fb-role`, `data-v="dec"`, held on `state.fb.role`, cleared when the box closes);
-    its four tile labels are unchanged ("Favourite · underdog" stays one tile, not a filter).
+    **Versus playing styles archetype box follows the same rule** (founder 2026-12-10: "Split Favourite · underdog into
+    two clickable tiles too … just one sentence under the value so we have uniformity"; supersedes v4 §7's four tiles
+    with tail lines): five tiles — Win rate · Backing him · As favourite · As underdog · Deciding sets — each with ONE
+    line under its figure and no tail; As favourite / As underdog are the win rate over "W–L · needs X%"; those two and
+    Deciding sets filter the list (`fb-role`, `data-v` fav / dog / dec, held on `state.fb.role`, gone when the box
+    closes); an empty set is a dash, not clickable. **Test:** `tools/test-pp4-styles.js` (five labels, no tile has a
+    tail), `tools/test-pp2-reconcile.js`; with a tile on, the list length equals that tile's W + L.
+  - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
+    rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
+    (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
+    Match-up record after it has: the archetype rows carry matches.
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
