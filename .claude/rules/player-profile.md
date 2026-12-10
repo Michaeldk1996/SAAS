@@ -862,6 +862,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     weeks) open with a "Window" group first; it is the same setting as the window buttons beside the menu, so picking
     one moves the other, and each choice shows the matches it leaves. The two pop-up menus carry it too (above).
     **Test:** pick Last 52 weeks in the menu: the buttons read Last 52 weeks; pick Career: they read Career.
+  - **Live trading polish (founder 2026-12-10).** Its Filters button opens the site's ONE Filters menu (rows with a
+    tick and a count, "Reset filters"), no longer its own chip popover with Clear all / Done; groups Window (Career ·
+    Last 24 months · Last 52 weeks, the same setting as the buttons; it never lights "Filters · n", since this page
+    always has a window) · Price role · Format · Level · Opponent style. The surface reads "Indoors". The "?" of Record
+    by situation is four lines. **Test:** `tools/test-situational-render.js` "Filters".
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

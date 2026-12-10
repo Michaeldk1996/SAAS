@@ -170,10 +170,12 @@ check('Filters: per-option counts, Applied chips, the title sample "n of N match
   const I = load();
   I.state.fmOpen = 'lt';
   let html = I.renderProfileModal(SUBJECT);
-  assert(/data-pp4-pop="lt"[^>]*width:620px/.test(html), 'the 620px popover is not open');
-  ['Price role', 'Format', 'Level', 'Opponent archetype'].forEach(g => assert(html.includes('>' + g + '<'), 'group ' + g + ' missing'));
+  // founder 2026-12-10 (Live trading polish): the site's one Filters menu (rows with a tick and a count, Reset filters),
+  // with the Window group first; the old chip popover with Clear all / Done is gone
+  assert(!/data-pp4-pop="lt"/.test(html) && !/>Done</.test(html), 'the old chip popover is back');
+  ['Window', 'Price role', 'Format', 'Level', 'Opponent style'].forEach(g => assert(html.includes('>' + g + '<'), 'group ' + g + ' missing'));
   assert(/data-g="ltFmt" data-v="bo3"[^>]*>[\s\S]*?>34<\/span>/.test(html), 'Best of 3 count is not 34');
-  assert(/>Done</.test(html) && /data-pp2="fm-reset" data-v="lt"/.test(html), 'Clear all / Done missing');
+  assert(/data-g="ltWin" data-v="w52"/.test(html) && /data-pp2="fm-reset" data-v="lt"/.test(html), 'no Window group or no Reset filters');
   I.state.fmOpen = null; I.state.ltFmt = 'bo5';
   html = I.renderProfileModal(SUBJECT);
   assert(/data-pp4-applied="lt"[\s\S]*>Best of 5</.test(html), 'no Applied chip');
