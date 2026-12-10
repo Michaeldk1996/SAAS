@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T23:58:00.162Z",
+ "generatedAt": "2026-12-10T09:08:58.066Z",
  "tournaments": [
   {
    "key": "tour",
@@ -24,7 +24,7 @@
     "report": 4
    },
    "latestTimestamp": "2026-12-09T21:48:47.315Z",
-   "updatedAt": "2026-12-09T22:11:07.418Z"
+   "updatedAt": "2026-12-10T09:08:58.066Z"
   },
   {
    "key": "instagram",
@@ -317,7 +317,7 @@
     "endedAt": "2026-12-09T21:48:47.315Z"
    },
    "category": "Statistics",
-   "text": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.\n\nLandaluce: W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: W: 7 / UE: 19 | DR: 0.65",
+   "text": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.\n\nLandaluce: W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: W: 7 / UE: 19 | DR: 0.65",
    "ms": {
     "a": "M. Landaluce",
     "b": "J. J. Schwaerzler",
@@ -381,11 +381,27 @@
      ]
     ]
    },
-   "baseText": "Landaluce beat Schwaerzler in their first meeting, 4-1, 4-2, 4-2.",
+   "baseText": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.",
    "rating": [
     "Landaluce: W: 12 / UE: 18 | DR: 1.54",
     "Schwaerzler: W: 7 / UE: 19 | DR: 0.65"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-09T20:40:00.000Z",
+    "sheetHash": "5bbbdac264aaf69b",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 18845,
+     "output": 2533,
+     "calls": 1
+    },
+    "body": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler."
+   },
    "fields": {
     "score": "4-1, 4-2, 4-2",
     "round": null,
@@ -460,8 +476,10 @@
    "sourceUrl": "pbp/12185245.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "7e407e03776801d2",
+   "sourceHash": "f18fe7fcad5f178e",
    "publishedAt": "2026-12-09T22:11:07.418Z",
+   "revisedAt": "2026-12-10T09:08:58.066Z",
+   "revision": 1,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -556,6 +574,22 @@
     "Blanch: W: 34 / UE: 18 | DR: 1.24",
     "Cina: W: 15 / UE: 21 | DR: 0.80"
    ],
+   "composed": {
+    "version": 4,
+    "sheetHash": "106e41d9b12b3dd9",
+    "status": "failed-check",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37398,
+     "output": 4040,
+     "calls": 2
+    },
+    "failures": [
+     "score \"3-3\" is not on the sheet"
+    ],
+    "rejected": "Blanch lost the first set to Cina in Jeddah, then won the next three to take a 2–4, 4–2, 4–2, 4–3 win at the Next Gen Finals. It was the first appearance at this event for both players. Blanch came in on a good run this season, with a title in Tiburon.\n\nBoth players held until 3–2 in the first set, and then Cina broke to take it 4–2. Blanch answered in the second. He broke for 2–1 and held the rest of the way to take it 4–2.\n\nIt was the same story in the third set: Blanch broke in the very first game and served it out 4–2. The fourth was the closest set of the match. Nobody broke, both players held all the way to 3–3, and Blanch won the tiebreak to take it 4–3.\n\nFor me, his serve is what turned this match around. He served very well, with 85% of his first-serve points won, and after the first set Cina never broke him again. Blanch also picked his moments to come forward well, winning 7 of his 8 points at the net.\n\nNot the easiest start for Blanch, but the break in the opening game of the third put him in front, and he never let Cina back into the match. He plays Landaluce in his next match. Landaluce beat Schwaerzler in straight sets but faced 5 break points and won 65% of his first-serve points. Against Blanch, who held this easily here, he will need to protect his own serve much better."
+   },
    "fields": {
     "score": "2-4, 4-2, 4-2, 4-3",
     "round": null,
@@ -598,10 +632,10 @@
    "sourceUrl": "pbp/12185244.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "db2088a848d2fc04",
+   "sourceHash": "da8e9a2b7435a4b4",
    "publishedAt": "2026-12-09T20:41:03.466Z",
-   "revisedAt": "2026-12-09T21:06:32.322Z",
-   "revision": 1,
+   "revisedAt": "2026-12-10T09:08:58.066Z",
+   "revision": 2,
    "file": "news-ticker/2793-2026.json"
   },
   {
