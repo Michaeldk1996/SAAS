@@ -4914,15 +4914,29 @@
       var st = MEC && typeof MEC.retSettlement === 'function' ? MEC.retSettlement({ ret: true, sets: r.setGames }) : 'no-sets';
       return st !== 'void' && st !== 'no-sets';
     });
-    var rec = function (l) { var w = l.filter(function (r) { return r.won; }).length; return { w: w, n: l.length }; };
+    // founder 2026-12-10: each rate carries what he NEEDED at those closing prices, so the tile says whether he over- or
+    // under-performed. Needs = the mean of 1 / his closing price (the win rate at which flat 1u on every match breaks
+    // even when each match is won as often as its price implies). NOT the Market edge band rule n / Σ price: that holds
+    // inside one price band, and across favourites and underdogs together it reads far too low (Zverev, hard: 58.4%
+    // "needed" against 69.1% won and −10.8u). Priced rows only; none = no figure.
+    var needsOf = function (l) { return l.length ? 100 * l.reduce(function (t, r) { return t + 1 / r.price; }, 0) / l.length : null; };
+    var needsTxt = function (l) { var v = needsOf(l); return v == null ? '' : ' ' + MIDDOT + ' needs ' + v.toFixed(1) + '%'; };
+    var needsTip = function (l) {
+      var v = needsOf(l); if (v == null) return '';
+      var w = l.filter(function (r) { return r.won; }).length;
+      return 'Needs ' + v.toFixed(1) + '%: the average win chance his closing prices implied, so the rate that breaks even, over ' + l.length + ' priced match' + (l.length === 1 ? '' : 'es') +
+        '. He won ' + (100 * w / l.length).toFixed(1) + '% of them (' + recordText(w, l.length - w) + ').';
+    };
+    var rec = function (l) { var w = l.filter(function (r) { return r.won; }).length; return { w: w, n: l.length, l: l }; };
     var fav = rec(priced.filter(function (r) { return r.price < r.oppPrice; })), dog = rec(priced.filter(function (r) { return r.price > r.oppPrice; }));
     var units = priced.reduce(function (t, r) { return t + (r.won ? Math.round(r.price * 100) - 100 : -100); }, 0) / 100;
     var w = opts.won || 0, l = opts.lost || 0, n = w + l;
     var dk = drillKeyOf(opts);
-    var T = function (label, fig, col, sub, roleKey, n) {
+    var T = function (label, fig, col, sub, roleKey, n, tip) {
       var click = roleKey && n && !pend, on = click && pick === roleKey;
-      return '<div ' + (click ? 'data-pp2="drill-role" data-v="' + roleKey + '" data-k="' + esc(dk) + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-drillrole" ' +
-        'title="' + (on ? 'Show all matches' : 'Show only his matches as ' + (roleKey === 'fav' ? 'favourite' : 'underdog')) + '" ' : '') +
+      return '<div ' + (tip ? 'data-pp2-needs="' + esc(tip) + '" ' : '') + (click ? 'data-pp2="drill-role" data-v="' + roleKey + '" data-k="' + esc(dk) + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-drillrole" ' +
+        'title="' + esc((tip ? tip + ' ' : '') + (on ? 'Click to show all matches.' : 'Click to show only his matches as ' + (roleKey === 'fav' ? 'favourite.' : 'underdog.'))) + '" '
+          : tip ? 'title="' + esc(tip) + '" ' : '') +
         'style="cursor:' + (click ? 'pointer' : 'default') + ';background:' + (on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';' +
         'border:1px solid ' + (on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:13px 12px;display:flex;flex-direction:column;' +
         'align-items:center;text-align:center;gap:6px;min-width:0;"><span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;' +
@@ -4933,10 +4947,11 @@
     };
     var role = function (label, x, k) {
       return pend ? T(label, '&nbsp;', 'var(--text)', '&nbsp;') : T(label, x.n ? (100 * x.w / x.n).toFixed(1) + '%' : DASH, x.n ? 'var(--text)' : 'var(--text-label)',
-        x.n ? recordText(x.w, x.n - x.w) + ' ' + MIDDOT + ' ' + x.n + ' match' + (x.n === 1 ? '' : 'es') : 'No matches', k, x.n);
+        x.n ? recordText(x.w, x.n - x.w) + needsTxt(x.l) : 'No matches', k, x.n, needsTip(x.l));
     };
     return '<div data-pp2-drilltiles="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">' +
-      T('Win rate', n ? (100 * w / n).toFixed(1) + '%' : DASH, n ? 'var(--text)' : 'var(--text-label)', recordText(w, l) + ' ' + MIDDOT + ' ' + n + ' matches') +
+      T('Win rate', n ? (100 * w / n).toFixed(1) + '%' : DASH, n ? 'var(--text)' : 'var(--text-label)',
+        recordText(w, l) + (pend || !priced.length ? ' ' + MIDDOT + ' ' + n + ' matches' : needsTxt(priced)), null, 0, pend ? '' : needsTip(priced)) +
       (pend ? T('Units backing him', '&nbsp;', 'var(--text)', '&nbsp;')
         : T('Units backing him', priced.length ? signed(units, 1, 'u') : DASH,
           !priced.length ? 'var(--text-label)' : units > 0 ? 'var(--pos)' : units < 0 ? 'var(--neg)' : 'var(--text-label)',
