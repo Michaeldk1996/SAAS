@@ -7084,7 +7084,7 @@
           : t.vmTxt
             ? t.vmTxt + (t.vmSmall ? ' ' + MIDDOT + ' ' + smallSampleText(t.pinN) : '')
             : t.pinN
-              ? t.pinN + ' priced ' + MIDDOT + ' closing price: Pinnacle, else Bet365'
+              ? t.pinN + ' priced ' + MIDDOT + ' needs 5'
               : 'none of these priced';
     var backTile = tile('Backing him here', pinTxt, pinSub, pinColour);
     var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost),
@@ -7104,15 +7104,16 @@
         wlTile,
         tile('Grand Slam career', recordText(sw, sl),
           rateText0(sw, sl) + ' ' + MIDDOT + ' ' + slams.length +
-          (slams.length === 1 ? ' major' : ' majors') + ' on record'),
+          (slams.length === 1 ? ' major' : ' majors')),
         tile('Over 3.5 sets ' + MIDDOT + ' here',
           here.pct == null ? DASH : Math.round(here.pct) + '%',
-          here.tot ? here.over + ' of ' + here.tot + ' matches went over'
-                   : 'no completed match with a readable score'),
+          here.tot ? here.over + ' of ' + here.tot + ' went over'
+                   : 'no readable score'),
         tile('Over 3.5 ' + MIDDOT + ' other majors',
           oPct == null ? DASH : Math.round(oPct) + '%',
-          oTot ? oOver + ' of ' + oTot + ' ' + MIDDOT + ' ' +
-                 (gap == null ? DASH : signed(gap, 1, 'pp')) + ' vs here'
+          // founder 2026-12-10 (one line): "66/122 · here −3.2pp" = this major's rate minus the other majors'
+          oTot ? oOver + '/' + oTot + ' ' + MIDDOT + ' here ' +
+                 (gap == null ? DASH : signed(gap, 1, 'pp'))
                : 'no other major on record'),
         backTile
       ];
@@ -7164,7 +7165,9 @@
           esc(t.display + ' ' + e.year) + '</span>' +
         '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;color:var(--text-label);' +
           'white-space:nowrap;">' + esc((e.davis ? '' : (e.finish || DASH) + ' ' + MIDDOT + ' ') +
-          recordText(e.won, e.lost)) + '</span>' + evSpeedChip(rowSpeedGap(e.matches && e.matches[0])) + '</span>';
+          recordText(e.won, e.lost)) + '</span>' +
+          // founder 2026-12-10: an edition with no speed reading carries no chip (was "Speed —")
+          (function (g) { return g == null || !isFinite(g) ? '' : evSpeedChip(g); })(rowSpeedGap(e.matches && e.matches[0])) + '</span>';
       return grp + e.matches.map(function (m) {
         var wl = m.won ? 'var(--pos)' : 'var(--neg)';
         // §3: only advertise a click the sheet can actually resolve. The sheet
@@ -7230,6 +7233,8 @@
               '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700;color:var(--text);background:var(--pp-x-lifted);box-shadow:inset 0 0 0 1px ' + EDGE_14 + ';border-radius:8px;padding:3px 8px;">' +
                 esc(recordText(t.won, t.lost)) + '</span>' +
               '<span style="font-size:13px;color:var(--text-label);">' + esc([tournLevelMeta(t.level), surfWord, 'Career'].filter(Boolean).join(' ' + MIDDOT + ' ')) + '</span>' +
+              // founder 2026-12-10: the foot line ("N matches · grouped by edition · click a match…") lives behind this "?"
+              drillNoteIcon({ note: n + ' match' + (n === 1 ? '' : 'es') + ', grouped by edition, newest first. Click a match for its stats.', hasRows: n > 0 }) +
             '</span></span></span>' +
         '<span data-pp2="tourn-close" role="button" aria-label="Close" style="flex:none;width:32px;height:32px;border-radius:9px;background:var(--wash-5);border:1.25px solid var(--edge-6);' +
           'color:var(--text-label);cursor:pointer;display:flex;align-items:center;justify-content:center;box-sizing:border-box;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="pointer-events:none;">' +
@@ -7237,14 +7242,15 @@
       '</div>' +
       '<div data-pp2-tourn-tiles="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">' +
         tiles.map(function (c) {
+          // founder 2026-12-10: ONE line under the figure, never wrapped (as the Career record's box)
           return '<div style="padding:13px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;' +
-            'min-width:0;background:var(--card);border:1px solid var(--pp-x-edge-9);border-radius:11px;">' + c.html + '</div>';
+            'min-width:0;background:var(--card);border:1px solid var(--pp-x-edge-9);border-radius:11px;">' +
+            c.html.replace('max-width:100%;text-wrap:balance;', 'max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;') + '</div>';
         }).join('') + '</div>' +
       '<div class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 330px);min-height:200px;overflow-y:auto;padding-right:10px;scrollbar-gutter:stable;">' +
         '<div style="' + MGRID + '">' + mhead + body + '</div>' +
       '</div>' +
-      '<div style="font-size:12px;color:var(--text-label);line-height:1.5;">' + n + ' matches ' + MIDDOT + ' grouped by edition ' + MIDDOT + ' click a match for its stats' +
-        (t.reconciles ? '' : '. The stored record for this event reads ' + recordText(t.storedWon, t.storedLost) + ' against ' + recordText(t.won, t.lost) + ' in the editions listed.') + '</div>' +
+      (t.reconciles ? '' : '<div style="font-size:12px;color:var(--text-label);line-height:1.5;">The stored record for this event reads ' + recordText(t.storedWon, t.storedLost) + ' against ' + recordText(t.won, t.lost) + ' in the editions listed.</div>') +
       '</div></div>';
   }
 

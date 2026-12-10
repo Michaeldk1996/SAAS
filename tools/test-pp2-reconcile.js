@@ -6204,7 +6204,7 @@ check('§5.3 items 13-14 · the detail is the file\'s container and carries the 
   assert(/data-pp2="tourn-scrim" style="position:fixed;/.test(open), 'the detail is not a fixed overlay');
   assert(open.indexOf('max-width:820px;background:var(--card);border:1px solid var(--edge-16);border-radius:14px;padding:20px 22px 22px;') > 0, 'the history box drifted from the reference');
   assert(/position:sticky;top:0;z-index:1;align-self:stretch;min-height:14px;background:var\(--card\)[^"]*border-bottom:1px solid var\(--edge-10\);">Date</.test(open), 'the detail head row is not the v4 sticky --card head');
-  assert(/\d+ matches · grouped by edition · click a match/.test(open), 'the foot line is missing');
+  assert(/class="pp2-dq"[\s\S]*?\d+ matches, grouped by edition, newest first\. Click a match for its stats\./.test(open) && !/grouped by edition · click a match/.test(open), 'the list note is not behind the "?" (founder 2026-12-10: no loose foot line)');
   assert(/font-size:24px;font-weight:800;[^"]*">Australian Open</.test(open), 'the 24/800 title is missing');
 });
 mustFail('[neg] the detail check would catch the shipped header-less container', () => {

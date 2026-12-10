@@ -740,3 +740,10 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     the list shows only those matches, the tile is marked on, the line under the title says "N matches as favourite ·
     click the tile again for all matches"; the four tiles keep the whole selection. A role picked in one box never
     filters another (`state.calRole.key`). **Test:** `tools/test-pp6.js` "As favourite / As underdog are clickable".
+  - **Record per tournament history box (founder 2026-12-10, polish).** Every tile's line under the figure is ONE line
+    (never wrapped): "82% · main draw", "77% · 4 majors", "27 of 53 went over", "66/122 · here −3.2pp" (this major's
+    over-3.5 rate minus the other majors'), "+8.2pt vs market", "N priced · needs 5". An edition with no speed reading
+    carries no Speed chip (was "Speed —"). The loose foot line is gone: "N matches, grouped by edition, newest first.
+    Click a match for its stats." and the price-column legend sit behind the "?" after "Grand Slam · Clay · Career";
+    only the stored-record disagreement line stays visible (a data disclosure). Tile padding stays the design's 13/12.
+    **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15 + "the list note is not behind the ?".
