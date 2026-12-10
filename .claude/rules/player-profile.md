@@ -836,6 +836,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     yield %"): his yield after each match, axis and total in %; the total equals the picked tile; with 40 or more
     matches the line starts at the 20th (`MK_RUN_FROM`), where the figure has settled. **Test:** no "+N.Nu" in any
     profile box; the chart total = the tile (`tools/test-pp4-market.js`).
+  - **Market edge → Match winner, full pass (founder 2026-12-10).** Price sensitivity carries an **Expected** column
+    (the win rate his closing prices implied) beside Win %, and each role's head line reads "W–L · x% won · expected
+    y%"; a band with no match is left out (kept only when the role has no match at all); the chart's "Break even" label
+    sits under the zero line when he ends above it, over it otherwise, never on the line's end; both "?" boxes are
+    four lines. **Test:** `tools/test-pp4-market.js` (the grid, ten heads, an Expected cell per band row).
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

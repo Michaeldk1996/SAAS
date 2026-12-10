@@ -9807,7 +9807,8 @@
   function mkStat(ms) {
     var n = ms.length, w = ms.filter(function (m) { return m.won; }).length;
     var u = ms.reduce(function (a, m) { return a + (m.pl || 0); }, 0);
-    return { n: n, w: w, l: n - w, u: u, y: n ? 100 * u / n : null, win: n ? 100 * w / n : null };
+    var ex = ms.reduce(function (a, m) { return a + (m.price ? 1 / m.price : 0); }, 0);
+    return { n: n, w: w, l: n - w, u: u, y: n ? 100 * u / n : null, win: n ? 100 * w / n : null, exp: n ? 100 * ex / n : null };
   }
   function mkScopeTxt() {
     var win = state.mkWin || 'career', surf = state.mkSurf || 'all';
@@ -9956,7 +9957,7 @@
             '<path d="' + line + '" fill="none" stroke="var(--link)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>' +
           '<span style="position:absolute;right:-4px;top:' + (Y(last) / H * 100).toFixed(2) + '%;width:8px;height:8px;margin-top:-4px;border-radius:50%;' +
             'background:var(--link);border:2px solid var(--card);"></span>' +
-          '<span style="position:absolute;right:0;top:' + (Y(0) / H * 100).toFixed(2) + '%;transform:translateY(-130%);font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);">Break even</span>' +
+          '<span style="position:absolute;right:0;top:' + (Y(0) / H * 100).toFixed(2) + '%;transform:translateY(' + (last >= 0 ? '40%' : '-130%') + ');font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);">Break even</span>' +
         '</div></div>' +
         '<div style="display:flex;gap:10px;margin-top:8px;"><span style="width:46px;flex:none;"></span><div style="position:relative;flex:1;height:18px;' +
           'min-width:0;border-top:1px solid var(--edge-6);">' + ticks + '</div></div>'
@@ -9965,23 +9966,22 @@
     return { cards: cards, chart: chart, pool: pool };
   }
   var MK_RUN_FROM = 20;
-  var MK_INFO1 = { what: 'What backing him at a flat stake at closing returned, in all matches, as favourite and as underdog, and how that return built up over time.', defs: [
-    ['Yield', 'The return per unit staked backing him at a flat stake, every priced match in the filter.'],
-    ['+pp vs tour', 'His yield minus the flat-stake yield of all rated players at closing, which is the market margin.'],
+  var MK_INFO1 = { what: 'What backing him at a flat stake at closing returned.', defs: [
+    ['Yield', 'The return per unit staked, every priced match in the filter.'],
+    ['+pp vs tour', 'His yield minus the tour’s yield at closing, which is the market margin.'],
     ['Favourite', 'The shorter closing price of the two players.'],
-    ['Chart', 'His yield after each match, for the selected role and the active filters. With 40 or more matches the line starts at the 20th, where the figure has settled.']] };
-  var MK_INFO2 = { what: 'His record and return by how short his own closing price was.', defs: [
-    ['Band', 'His own closing price, grouped. A band says how short he was, not whether he was favourite.'],
-    ['Win %', 'Wins divided by matches in the band.'],
-    ['Yield', 'Return per unit staked at a flat 1 unit in the band. The line grows from the centre: right and green above break even, left and red below; the chip states the figure.'],
-    ['Under ' + MK_FLOOR, 'Fewer than ' + MK_FLOOR + ' matches: the record is shown and no rate.'],
-    ['Click a band', 'Opens the band box: win rate and yield against the tour at the same price, the win rate the market expected, his losses and every match.']] };
+    ['Chart', 'His yield after each match. With 40 or more matches the line starts at the 20th.']] };
+  var MK_INFO2 = { what: 'His record and yield by how short his own closing price was.', defs: [
+    ['Yield', 'The return per unit staked in the band. Green right of the centre is a profit, red left is a loss.'],
+    ['Expected', 'The win rate his closing prices implied. Compare it with Win %.'],
+    ['Under ' + MK_FLOOR, 'Fewer than ' + MK_FLOOR + ' matches: the record only, no rate.'],
+    ['Click a band', 'Opens its matches.']] };
   // Price sensitivity · LOCKED (§8.1): per role group a title line (role 17/700 · "W–L · win % won" grey mono · role
   // yield 17px by sign), caps heads Price · W–L · Win % · Yield vs break even · Yield, band rows of 58px on the grid
   // minmax(120px,200px) 64px 64px minmax(0,1fr) 68px gap 20, an 8px green / red bar on a 4px 5% track around a soft-ink
   // zero tick, one scale across every shown band (max half-width 46%), the second group after a full-bleed 10% hairline
   // + 26px. No total row. A role under MK_FLOOR matches = a dash.
-  var MK_PS_COLS = 'display:grid;grid-template-columns:168px minmax(0,1fr) 64px 64px 8px;gap:0 16px;';   // v5 §8
+  var MK_PS_COLS = 'display:grid;grid-template-columns:168px minmax(0,1fr) 64px 64px 70px 8px;gap:0 16px;';   // v5 §8 + Expected (founder 2026-12-10: the win rate beside what the market expected)
   function mkLadder(pool) {
     var filt = state.mkRole || 'all';
     var stats = MK_BANDS.map(function (B, i) {
@@ -10002,11 +10002,13 @@
       var gpool = pool.filter(function (m) { return mkRoleOf(m) === key; });
       var gstats = statsOf(gpool);
       var gs = mkStat(gpool), ok = gs.n >= MK_FLOOR;
-      var rec = !gs.n ? 'no matches' : recordText(gs.w, gs.l) + ' ' + MIDDOT + ' ' + (ok ? gs.win.toFixed(1) + '% won' : 'under ' + MK_FLOOR);
+      var rec = !gs.n ? 'no matches' : recordText(gs.w, gs.l) + ' ' + MIDDOT + ' ' + (ok ? gs.win.toFixed(1) + '% won ' + MIDDOT + ' expected ' + gs.exp.toFixed(1) + '%' : 'under ' + MK_FLOOR);
       // v5 §8 (handoff 2026-11-19) · rows = the Database band row: odds low – high (mono 19/700, the dash 500 grey) over the
       // band name; a yield line (4px, 7% track) from the centre, green right / red left, width 14% + min(|yield| / 30, 1) × 32%,
       // with a lifted chip on its centre (grey "—" under the floor); W–L 13 grey · Win % 14/700 white · blue ›.
-      var rows = gstats.filter(function (b) { return b.B[0] === key || b.n > 0; }).map(function (b) {
+      // founder 2026-12-10 (the Level & round / Match-up rule): a band with no match is a row of dashes, so it is left
+      // out — kept only when the role has no match at all
+      var rows = gstats.filter(function (b) { return gs.n ? b.n > 0 : b.B[0] === key; }).map(function (b) {
         var thin = b.n < MK_FLOOR, empty = !b.n, on = sel === key + ':' + b.i;
         var w = thin || Math.abs(b.y) < 0.005 ? 0 : 14 + Math.min(Math.abs(b.y) / 30, 1) * 32;
         var chipC = thin ? 'var(--text-label)' : b.y > 0 ? 'var(--pos)' : b.y < 0 ? 'var(--neg)' : 'var(--text-label)';
@@ -10025,6 +10027,7 @@
               'background:var(--pp-x-lifted);box-shadow:0 0 0 1px ' + EDGE_14 + ';border-radius:9px;padding:0 7px;white-space:nowrap;">' + (thin ? DASH : signed(b.y, 1, '%')) + '</span></div>' +
           '<span style="' + M + 'font-size:13px;color:var(--text-label);text-align:center;white-space:nowrap;pointer-events:none;">' + (empty ? DASH : recordText(b.w, b.l)) + '</span>' +
           '<span style="' + M + 'font-size:14px;font-weight:700;color:var(--text);text-align:center;pointer-events:none;">' + (thin ? DASH : b.win.toFixed(1) + '%') + '</span>' +
+          '<span data-mk-exp style="' + M + 'font-size:13px;color:var(--text-label);text-align:center;pointer-events:none;">' + (thin ? DASH : b.exp.toFixed(1) + '%') + '</span>' +
           '<span style="color:' + (empty ? 'transparent' : 'var(--pp-x-link)') + ';font-size:14px;font-weight:700;pointer-events:none;">›</span>' +
           '</div>';
       }).join('');
@@ -10036,7 +10039,7 @@
             '<span data-mk-pssum style="' + M + 'font-size:17px;font-weight:700;color:' + (!ok ? 'var(--text-label)' : (gs.y >= 0 ? 'var(--pos)' : 'var(--neg)')) + ';">' +
               (ok ? signed(gs.y, 1, '%') : DASH) + '</span></span></div>' +
         '<div style="' + MK_PS_COLS + 'align-items:end;padding:18px 0 10px;' + MK_CELL_CAPS + 'color:var(--text-label);white-space:nowrap;">' +
-          '<span>Odds</span><span style="text-align:center;">Yield</span><span style="text-align:center;">W' + ENDASH + 'L</span><span style="text-align:center;">Win %</span><span></span></div>' +
+          '<span>Odds</span><span style="text-align:center;">Yield</span><span style="text-align:center;">W' + ENDASH + 'L</span><span style="text-align:center;">Win %</span><span style="text-align:center;" title="The win rate his closing prices implied">Expected</span><span></span></div>' +
         rows + '</div>';
     }).join('');
     return '<div data-mk-ps style="position:relative;min-width:0;background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;padding:24px 24px 10px;">' +

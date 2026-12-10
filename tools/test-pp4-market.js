@@ -81,9 +81,10 @@ H.check('v5 §8 Price sensitivity: one card 24/24/10, two role groups on All, on
   }
   assert(ids.length >= 8, 'band rows ' + ids.length);
   assert.strictEqual((ps.match(/min-height:64px/g) || []).length, ids.length, '64px band rows');
-  assert((ps.match(/grid-template-columns:168px minmax\(0,1fr\) 64px 64px 8px;gap:0 16px;/g) || []).length === ids.length + 2, 'v5 grid');
-  const heads = (ps.match(/<span[^>]*>(Odds|Yield|W–L|Win %)<\/span>/g) || []).length;
-  assert.strictEqual(heads, 8, 'heads ' + heads);
+  assert((ps.match(/grid-template-columns:168px minmax\(0,1fr\) 64px 64px 70px 8px;gap:0 16px;/g) || []).length === ids.length + 2, 'v5 grid');
+  const heads = (ps.match(/<span[^>]*>(Odds|Yield|W–L|Win %|Expected)<\/span>/g) || []).length;
+  assert.strictEqual(heads, 10, 'heads ' + heads);   // founder 2026-12-10: + Expected, the win rate the closing prices implied
+  assert((ps.match(/data-mk-exp /g) || []).length === ids.length, 'a band row has no Expected cell');
   assert(!/Yield vs break even/.test(ps), 'the retired locked head is back');
   assert(/font-size:19px;font-weight:700;line-height:1;/.test(ps), 'the odds are not mono 19/700');
   assert(/margin:0 -24px;padding:26px 24px 0;border-top:1px solid var\(--edge-10\)/.test(ps), 'second group: full-bleed 10% hairline + 26px');
