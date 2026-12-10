@@ -117,8 +117,12 @@ const liveOk = X => {
   assert(head && /grid-template-columns:190px minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px/.test(head[1]), 'head grid');
   const hs = [...head[2].matchAll(/text-align:(\w+);">([^<]*)</g)].map(x => [x[2], x[1]]);
   assert.deepStrictEqual(hs, [['Group', 'left'], ['Situation', 'left'], ['Record', 'center'], ['Rate', 'center'], ['vs his norm', 'center'], ['vs tour', 'center']], 'heads');
-  const row = /data-lt-row="[^"]+" style="display:grid;grid-template-columns:minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px;[^"]*height:50px/.exec(h);
+  const row = /data-lt-row="[^"]+"[^>]*style="[^"]*display:grid;grid-template-columns:minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px;[^"]*height:50px/.exec(h);
   assert(row, 'value rows do not share the grid');
+  // founder 2026-12-10: every row that holds a record is a button that opens its box; its hover padding is cancelled by an equal negative margin, so the columns stay on the head's
+  const held = [].concat(...M.groups.map(g => g.rows)).filter(r => r.held);
+  assert(held.length && held.every(r => new RegExp('data-lt-row="' + r.id + '" data-pp2="lt-row" data-v="' + r.id + '" role="button"').test(h)), 'a held row is not clickable');
+  assert(/margin:0 -12px;padding:0 12px;/.test(h), 'the row padding moves the columns off the head');
   assert(!/data-lt-row[\s\S]*?text-align:right/.test(h.slice(h.indexOf('data-lt-row'), h.indexOf('data-lt-row') + 1200)), 'a right-aligned value');
 };
 H.check('live · Record by situation: one grid 190 · situation · 4 × 88, heads Group … vs tour, figures centred', () => liveOk(I));
@@ -148,7 +152,7 @@ const spotOk = X => {
   if (pbp) assert.strictEqual(X.ltSpotRoles(M, pbp).value, '— · —', 'a point-by-point row claims a split');
 };
 H.check('live · spot box tiles = Rate · As favourite · As underdog · Vs tour, the real split by closing price (5 floor), role tiles filter the list', () => spotOk(I));
-H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog')) +", "tile('Vs his norm', r.N.txt, '')) +"]])));
+H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog'));", "tile('Vs his norm', r.N.txt, ''));"]])));
 
 // ── results ─────────────────────────────────────────────────────────────────────────────────────────────────
 const resultsOk = X => {

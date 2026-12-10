@@ -16471,7 +16471,8 @@
       });
       out.pbpPlayers = (st.meta && st.meta.players) || null;
     }
-    _sitTour = out;
+    // kept only once situational.json has answered: a copy made before it landed held no tour rate for the point-by-point rows, for the whole visit
+    if (st) _sitTour = out;
     return out;
   }
 
@@ -16519,6 +16520,8 @@
     '.pp2-lttile:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +
     '.pp2-v5opt:hover{background:var(--pp-x-hover);}' +
     '.pp2-ltx:hover{color:var(--text)!important;border-color:var(--pp-x-edge-20)!important;}' +
+    '.pp2-ltrow > *{pointer-events:none;}.pp2-ltrowgo{color:var(--text-label);opacity:.55;}' +
+    '.pp2-ltrow:hover,.pp2-ltrow:focus-visible{background:var(--wash-4);border-bottom-color:transparent!important;outline:none;}.pp2-ltrow:hover .pp2-ltrowgo{color:var(--text);opacity:1;}' +
     '.pp2-ltpill:hover{border-color:color-mix(in srgb, var(--text) 30%, transparent)!important;}' +
     '.pp2-ltdone:hover,.pp2-ltchip:hover{border-color:color-mix(in srgb, var(--text) 40%, transparent)!important;}' +
     '.pp2-ltclear:hover{color:var(--text)!important;}' +
@@ -16815,7 +16818,7 @@
       ', not the full career figure shown in Career record. Situations are counted per match, so a match can appear in several rows. ' +
       'Nothing here is estimated.';
     var head = '<div data-lt-head="1" style="display:grid;grid-template-columns:190px ' + LT_COLS + ';gap:0 16px;align-items:center;margin-top:16px;padding:9px 0;border-top:1px solid var(--edge-6);white-space:nowrap;">' +
-      [['Group', 'Click a group to fold it'], ['Situation', 'The match state the record is counted on'], ['Record', 'Times it happened out of the times it could'],
+      [['Group', 'Click a group to fold it'], ['Situation', 'Click a row for the matches behind it'], ['Record', 'Times it happened out of the times it could'],
         ['Rate', 'Record as a percentage'], ['vs his norm', 'His rate here minus his own usual rate'], ['vs tour', 'His rate here minus the tour rate']].map(function (h, i) {
         return '<span title="' + esc(h[1]) + '" style="font-family:\'Hanken Grotesk\',sans-serif;font-size:11.5px;font-weight:600;color:var(--text-label);text-align:' + (i > 1 ? 'center' : 'left') + ';">' + h[0] + '</span>';
       }).join('') + '</div>';
@@ -16829,8 +16832,14 @@
             '<path d="M3 1l4 4-4 4" stroke="var(--text-label)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
         '<div style="display:flex;flex-direction:column;margin-bottom:-1px;min-width:0;">' +
         (on ? g.rows.map(function (r) {
-          return '<div data-lt-row="' + esc(r.id) + '" style="display:grid;grid-template-columns:' + LT_COLS + ';gap:0 16px;align-items:center;height:50px;border-bottom:1px solid var(--edge-6);"' +
-            (r.why ? ' title="' + esc(r.why) + '"' : '') + '>' +
+          // founder 2026-12-10: every row that holds a record is a button that opens its box (the matches behind it);
+          // the row lifts on hover and carries a chevron, so it reads as clickable
+          return '<div data-lt-row="' + esc(r.id) + '"' + (r.held ? ' data-pp2="lt-row" data-v="' + esc(r.id) + '" role="button" tabindex="0" class="pp2-ltrow"' : '') +
+            ' style="' + (r.held ? 'cursor:pointer;' : '') + 'position:relative;display:grid;grid-template-columns:' + LT_COLS + ';gap:0 16px;align-items:center;height:50px;' +
+            'margin:0 -12px;padding:0 12px;border-radius:9px;border-bottom:1px solid var(--edge-6);"' +
+            ' title="' + esc(r.why || (r.held ? (r.src === 'set' ? 'Click for the matches behind this record.' : 'Click for the breakdown of this record.') : '')) + '">' +
+            (r.held ? '<svg class="pp2-ltrowgo" width="9" height="9" viewBox="0 0 10 10" fill="none" style="position:absolute;right:1px;top:50%;margin-top:-4.5px;pointer-events:none;">' +
+              '<path d="M3 1l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
             '<span style="display:flex;align-items:baseline;gap:10px;min-width:0;"><span title="' + esc(r.label) + '" style="font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
               esc(r.label) + '</span>' + (r.note ? '<span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;">' + esc(r.note) + '</span>' : '') + '</span>' +
             '<span style="' + LT_MONO + 'font-size:12.5px;color:var(--pp-x-text-soft);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;">' + esc(r.rec) + '</span>' +
@@ -16891,8 +16900,8 @@
     };
     var tiles = tile('Rate', r.held ? r.rateTxt : DASH, r.held ? r.w + ' of ' + r.n : 'no match') +
       // founder 2026-11-29: a point-by-point situation with no role split shows no role tiles, not empty ones
-      (FD.none || !FD.c ? '' : roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog')) +
-      tile('Vs tour', r.T.txt, r.T.base ? 'tour ' + r.T.base : 'no tour rate', edgeCol(r.T));
+      tile('Vs tour', r.T.txt, r.T.base ? 'tour ' + r.T.base : 'no tour rate', edgeCol(r.T)) +
+      (FD.none || !FD.c ? '' : roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog'));
     var pills = '<div style="display:flex;gap:3px;background:var(--pp-x-track);border:1.25px solid var(--edge-6);border-radius:9px;padding:2px;width:fit-content;">' +
       [['all', 'All'], ['yes', 'Happened'], ['no', 'Did not']].map(function (s) {
         var on = f === s[0];
@@ -17657,6 +17666,7 @@
     else if (kind === 'lt-win') { state.ltWin = v === 'w52' || v === 'career' ? v : 'm24'; state.fmOpen = null; }
     else if (kind === 'lt-surf') { state.ltSurf = v; state.fmOpen = null; }
     else if (kind === 'lt-tile') { state.ltBox = v; state.ltPicked = v; state.ltSpotF = 'all'; state.ltSpotRole = null; state.heat = false; }
+    else if (kind === 'lt-row') { state.ltBox = v; state.ltSpotF = 'all'; state.ltSpotRole = null; state.heat = false; }
     else if (kind === 'lt-spotrole') state.ltSpotRole = state.ltSpotRole === v ? null : v;
     else if (kind === 'lt-close' || (kind === 'lt-scrim' && e.target === el)) state.ltBox = null;
     else if (kind === 'lt-scrim') return;

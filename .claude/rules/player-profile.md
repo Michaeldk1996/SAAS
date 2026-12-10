@@ -868,7 +868,8 @@ An archetype he has not faced in the window is left out of the table (founder 20
     always has a window) · Price role · Format · Level · Opponent style. The surface reads "Indoors". The "?" of Record
     by situation is four lines. **Test:** `tools/test-situational-render.js` "Filters".
   - **Live trading situation box (founder 2026-12-10).** Tiles: Rate (the rate over "w of n": Record and Rate are one
-    tile) · As favourite · As underdog · Vs tour. On a row that keeps a match list, each role tile is a button that
+    tile) · Vs tour · As favourite · As underdog. Every Record by situation row that holds a record is a button that
+    opens this box (hover lift, a chevron at the row's end, columns unmoved); a dashed row is not. On a row that keeps a match list, each role tile is a button that
     shows only those matches, with a line under the tiles saying so; clicking it again shows all. A point-by-point row
     keeps no list, so its role tiles are not clickable; with no role split it shows Rate and Vs tour only.
     **Test:** `tools/test-pp7.js` "spot box tiles", `tools/test-situational-roles.js`.
