@@ -1935,11 +1935,11 @@
         }
       ]
     },
-    "live": false,
-    "liveStatus": null,
+    "live": true,
+    "liveStatus": "Set 4",
     "liveScore": null,
-    "liveGameScore": null,
-    "liveServer": null,
+    "liveGameScore": "15 - 0",
+    "liveServer": "p1",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/38264_f-cina.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/32558_j-j-schwarzler.jpg",
     "tournamentKey": "2793",
@@ -2568,7 +2568,10 @@
       "edgeVsPinnacleP1": 0.0313,
       "edgeVsPinnacleP2": -0.0313,
       "ts": "2026-12-10T17:14:20.878Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12185252",
@@ -7280,13 +7283,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.83,
+      "p2": 1.83,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.95,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 1.91,
+        "bookmaker": "Betfair"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -9174,13 +9183,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.14,
+      "p2": 5.0,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.21,
+        "bookmaker": "Betfair"
+      },
+      "p2": {
+        "price": 5.0,
+        "bookmaker": "bet365"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
