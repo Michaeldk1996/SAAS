@@ -62,7 +62,7 @@ check('CONTROL: the same non-admin with beta off is written', rowFor('someone', 
 // ── Book drops (owner 2026-12-07): bookmakers + drop size per member, Sharp+ only ──
 const da = Core.normalizeDropAlerts({});
 check('book drops default = off, Pinnacle (Bet105), 5%, all three levels (owner 2026-12-09)',
-  JSON.stringify(da) === JSON.stringify({ enabled: false, books: ['Bet105'], minDrop: 5, tiers: ['ATP', 'Challenger', 'ITF'] }), JSON.stringify(da));
+  JSON.stringify(da) === JSON.stringify({ enabled: false, books: ['Bet105'], minDrop: 5, tiers: ['ATP'] }), JSON.stringify(da));
 check('the sharp book and the prediction markets, no soft book (owner 2026-12-09: we sell sharp moves)',
   JSON.stringify(Core.DROP_BOOKS) === '["Bet105","Polymarket","Kalshi"]' && Core.DROP_BOOK_LABEL.Bet105 === 'Pinnacle');
 check('a saved soft book (Superbet, Napoleon) is dropped; nothing left = Pinnacle',
@@ -72,7 +72,7 @@ check('a size under 1% is raised to 1, over 50 lowered to 50', Core.normalizeDro
 check('a size is rounded to the nearest 0.5', Core.normalizeDropAlerts({ minDrop: 3.3 }).minDrop === 3.5 && Core.normalizeDropAlerts({ minDrop: 2 }).minDrop === 2);
 check('a size that is not a number takes the default 5', Core.normalizeDropAlerts({ minDrop: 'x' }).minDrop === 5 && Core.normalizeDropAlerts({ minDrop: null }).minDrop === 5);
 check('an unknown book (Pinnacle) is dropped, never stored', JSON.stringify(Core.normalizeDropAlerts({ books: ['Pinnacle', 'Bet105', 'Bet105'] }).books) === '["Bet105"]');
-check('no level ticked = all three; an unknown level dropped', Core.normalizeDropAlerts({ tiers: [] }).tiers.length === 3
+check('no level ticked = ATP only (owner 2026-12-10); an unknown level dropped', JSON.stringify(Core.normalizeDropAlerts({ tiers: [] }).tiers) === '["ATP"]'
   && JSON.stringify(Core.normalizeDropAlerts({ tiers: ['ATP', 'WTA'] }).tiers) === '["ATP"]');
 check('on only when enabled is exactly true', Core.normalizeDropAlerts({ enabled: 'yes' }).enabled === false && Core.normalizeDropAlerts({ enabled: true }).enabled === true);
 check('book drops: garbage never throws', (() => { try { Core.normalizeDropAlerts('x'); Core.normalizeDropAlerts(null); return true; } catch { return false; } })());

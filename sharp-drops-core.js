@@ -78,7 +78,7 @@
   var DROP_BOOKS = ['Bet105', 'Polymarket', 'Kalshi'];
   var DROP_BOOK_LABEL = { Bet105: 'Pinnacle', Polymarket: 'Polymarket', Kalshi: 'Kalshi' };
   var DROP_TIERS = ['ATP', 'Challenger', 'ITF'];
-  var DROP_DEFAULTS = { enabled: false, books: ['Bet105'], minDrop: 5, tiers: DROP_TIERS.slice() };
+  var DROP_DEFAULTS = { enabled: false, books: ['Bet105'], minDrop: 5, tiers: ['ATP'] };   // owner 2026-12-10: only ATP on by default
   // cleaned settings: size 1–50% in steps of 0.5 (default 5), known books and levels only, none ticked = Pinnacle; never throws
   function normalizeDropAlerts(doc) {
     var d = doc && typeof doc === 'object' ? doc : {};
@@ -87,7 +87,7 @@
     var books = uniq(d.books, DROP_BOOKS);
     return { enabled: d.enabled === true, books: books.length ? books : DROP_DEFAULTS.books.slice(),
              minDrop: isFinite(size) ? Math.min(50, Math.max(1, Math.round(size * 2) / 2)) : DROP_DEFAULTS.minDrop,
-             tiers: tiers.length ? tiers : DROP_TIERS.slice() };
+             tiers: tiers.length ? tiers : DROP_DEFAULTS.tiers.slice() };
   }
   // ── MTO alerts (owner 2026-12-07): medical timeouts sent to the member's Telegram, men's singles only ──
   var MTO_TOURS = ['ATP', 'Challenger'];

@@ -61,7 +61,7 @@ A member's own bookmakers and drop size, sent to the same Telegram link. Separat
   `SharpDropsCore.normalizeDropAlerts`). Saving it never erases the Sharp drops settings, and the reverse.
 - **Books:** Bet105, Superbet, Napoleon Sports BE, Polymarket, Kalshi. **No Pinnacle** (its history arrives about
   15 minutes late). **Test:** an unknown book is dropped from the settings.
-- **Drop size:** his own, 1–50% in steps of 0.5, default 5. Window 10 minutes, fixed. Levels: ATP, Challenger, ITF.
+- **Drop size:** his own, 1–50% in steps of 0.5, default 5. Window 10 minutes, fixed. Levels: ATP, Challenger, ITF; only ATP on by default (owner 2026-12-10).
 - **Detection = each book's own bot** (its loader with the live cut, its scan, its price floor / depth), called at
   the member's size with mode `backtest`, run `members`: the 5% bots, the shared drop chat and the Dropping Odds page
   (mode `live`) never see these rows. One scan per size, so a small drop sent to one member never hides a later bigger
