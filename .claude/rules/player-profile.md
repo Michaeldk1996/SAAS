@@ -811,7 +811,8 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
       lines. Backing reads in units (the site's stake), not the app's 1%. The best-split note stays (Q1: the tile and
       the box agree). It stays the site's popover; the app's "opens in place" is not copied.
     - *Highlights:* "Best level" / "Worst level" (picked by the gap vs tour, so never "by win rate"); each box opens
-      its row's matches.
+      its row's matches. "Worst level" keeps its name even when its gap is above the tour (founder
+      2026-12-10: "Keep Worst level"); it is not renamed "Smallest edge" as on Sets & games.
     - *The match box behind a row (Results):* its own Last 52 weeks · Career switch in the head (`fb-win`; opens on the
       page's window, never changes the page, clears the role filter); four tiles, one line each: Win rate · Backing him
       ("±x.x% yield · N priced") · As favourite · As underdog (the one rule: win rate over "W–L · needs X%", filters,
