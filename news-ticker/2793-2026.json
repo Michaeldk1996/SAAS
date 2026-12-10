@@ -2,8 +2,138 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-10T09:08:58.066Z",
+ "updatedAt": "2026-12-10T14:30:38.384Z",
  "items": [
+  {
+   "id": "report-12185253",
+   "type": "report",
+   "playerId": "37897",
+   "opponentId": "69812",
+   "player": "R. Sakamoto",
+   "opponent": "P. Basile",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185253",
+   "timestamp": "2026-12-10T14:14:00.142Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-10T14:14:00.142Z"
+   },
+   "category": "Statistics",
+   "text": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 21 / UE: 22 | DR: 1.82\n\nBasile: W: 5 / UE: 20 | DR: 0.55",
+   "ms": {
+    "a": "R. Sakamoto",
+    "b": "P. Basile",
+    "sets": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.82,
+      0.55,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      66,
+      66,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      84,
+      64,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      69,
+      53,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.95,
+      0.25,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.22,
+      0.05,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.21,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.",
+   "rating": [
+    "Sakamoto: W: 21 / UE: 22 | DR: 1.82",
+    "Basile: W: 5 / UE: 20 | DR: 0.55"
+   ],
+   "fields": {
+    "score": "4-3, 4-2, 4-1",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 10,
+      "total": 47
+     }
+    ],
+    "winner": {
+     "aces": 10,
+     "winners": 21,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 5,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185253.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e4b02a74e42f4937",
+   "publishedAt": "2026-12-10T14:30:38.384Z"
+  },
   {
    "id": "report-12185245",
    "type": "report",

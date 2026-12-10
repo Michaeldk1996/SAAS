@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-10T11:54:57.432Z",
+ "generatedAt": "2026-12-10T14:30:38.384Z",
  "tournaments": [
+  {
+   "key": "2793",
+   "season": "2026",
+   "name": "Next Gen Finals - Jeddah",
+   "file": "news-ticker/2793-2026.json",
+   "items": 5,
+   "byType": {
+    "report": 5
+   },
+   "latestTimestamp": "2026-12-10T14:14:00.142Z",
+   "updatedAt": "2026-12-10T14:30:38.384Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-09T22:18:43.000Z",
    "updatedAt": "2026-12-10T11:54:57.432Z"
-  },
-  {
-   "key": "2793",
-   "season": "2026",
-   "name": "Next Gen Finals - Jeddah",
-   "file": "news-ticker/2793-2026.json",
-   "items": 4,
-   "byType": {
-    "report": 4
-   },
-   "latestTimestamp": "2026-12-09T21:48:47.315Z",
-   "updatedAt": "2026-12-10T09:08:58.066Z"
   },
   {
    "key": "instagram",
@@ -192,6 +192,137 @@
   }
  ],
  "latest": [
+  {
+   "id": "report-12185253",
+   "type": "report",
+   "playerId": "37897",
+   "opponentId": "69812",
+   "player": "R. Sakamoto",
+   "opponent": "P. Basile",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185253",
+   "timestamp": "2026-12-10T14:14:00.142Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-10T14:14:00.142Z"
+   },
+   "category": "Statistics",
+   "text": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 21 / UE: 22 | DR: 1.82\n\nBasile: W: 5 / UE: 20 | DR: 0.55",
+   "ms": {
+    "a": "R. Sakamoto",
+    "b": "P. Basile",
+    "sets": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.82,
+      0.55,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      66,
+      66,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      84,
+      64,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      69,
+      53,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.95,
+      0.25,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.22,
+      0.05,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.23,
+      0.21,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.",
+   "rating": [
+    "Sakamoto: W: 21 / UE: 22 | DR: 1.82",
+    "Basile: W: 5 / UE: 20 | DR: 0.55"
+   ],
+   "fields": {
+    "score": "4-3, 4-2, 4-1",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 10,
+      "total": 47
+     }
+    ],
+    "winner": {
+     "aces": 10,
+     "winners": 21,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 5,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185253.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e4b02a74e42f4937",
+   "publishedAt": "2026-12-10T14:30:38.384Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "digest-370e8ce1efc505",
    "type": "digest",
@@ -2036,40 +2167,6 @@
    "sourceHash": "52e77e39a6de4291",
    "publishedAt": "2026-12-10T11:54:57.432Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "quote-f6ea1aa15d4ca2",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-07T16:14:33.169Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I miss him, tennis needs him",
-   "originalText": "Il me manque, le tennis a besoin de lui",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "La DH Les Sports+",
-   "sourceUrl": "https://www.dhnet.be/sports/tennis/2026/12/07/carlos-alcaraz-a-t-il-trouve-lamour-lespagnol-a-ete-repere-avec-une-celebre-mannequin-a-miami-WAY2DBSG2VGZFESMPUXLYDQ7LI/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Jannik Sinner's prolonged absence from tennis",
-   "settingTried": true,
-   "sourceHash": "c7ccfc57f484c4f7",
-   "publishedAt": "2026-11-26T02:48:24.212Z",
-   "revisedAt": "2026-12-07T17:09:21.492Z",
-   "revision": 2,
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
