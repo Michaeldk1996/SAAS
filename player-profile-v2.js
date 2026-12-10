@@ -13111,13 +13111,13 @@
       };
       var tl = [
         Object.assign({ label: 'Backing him' }, spPend ? { fig: '&nbsp;', sub: '&nbsp;', tail: '' } : !b.priced ? none('no prices kept')
-          : { fig: sgnStr(b.units, 1) + 'u', figColor: sgnCol(b.units, 1), sub: 'ROI ' + sgnStr(Math.round(y), 0) + '%', tail: b.priced + ' priced' }),
+          : { fig: sgnStr(b.units, 1) + 'u', figColor: sgnCol(b.units, 1), sub: 'ROI ' + sgnStr(Math.round(y), 0) + '% ' + MIDDOT + ' ' + b.priced + ' priced', tail: '' }),   // founder 2026-12-10: one line under the figure
         // founder 2026-12-10 ("that should be the rule everywhere"): As favourite / As underdog = his win rate in that
         // role over "W–L · needs X%" (needs = mean of 1 / his closing price), and the tile is clickable: the list
         // under it shows only those matches; the four tiles keep the whole band.
         roleT('As favourite', fav, 'fav'), roleT('As underdog', dog, 'dog'),
-        Object.assign({ label: 'Deciding sets' }, dec.length ? { fig: recordText(decW, dec.length - decW), sub: Math.round(100 * decW / dec.length) + '% won',
-          tail: str.length ? wl(str) + ' straight sets' : '' } : none('none yet'))
+        Object.assign({ label: 'Deciding sets' }, dec.length ? { fig: recordText(decW, dec.length - decW), sub: Math.round(100 * decW / dec.length) + '% won' + (str.length ? ' ' + MIDDOT + ' ' + wl(str) + ' straight sets' : ''),
+          tail: '' } : none('none yet'))
       ].map(function (t) {
         var onR = t.role && pickLR === t.role;
         return '<div ' + (t.role ? 'data-pp2="spd-listrole" data-v="' + t.role + '" role="button" aria-pressed="' + (onR ? 'true' : 'false') + '" class="pp2-drillrole" title="' +

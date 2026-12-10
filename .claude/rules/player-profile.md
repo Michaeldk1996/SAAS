@@ -782,5 +782,5 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     accordion).** Clicking Fast / Medium / Slow opens that band's matches in a box on top, the tournament history's
     shell (820 wide, title "Fast courts", the record pill, "72% · 220 matches · speed −0.15 to +0.60", a "?" holding the
     count note, an X): the four tiles, then the list scrolling under them. The three rows stay rows (no open state, no
-    turned chevron). The X, Esc and a click outside close it; a click inside never does. One band at a time; all
+    turned chevron). Every tile is ONE line under its figure: "ROI +4% · 303 priced", "61% won · 111–36 straight sets". The X, Esc and a click outside close it; a click inside never does. One band at a time; all
     closed by default; a thin band never opens. **Test:** `tools/test-pp4-speed.js` 6–7.
