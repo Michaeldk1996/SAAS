@@ -101,12 +101,13 @@ H.mustFail('CONTROL · Surface before Window fails', () => matchupOk(mutant([
 const stylesOk = src => {
   assert(/var GRID = 'display:grid;grid-template-columns:176px repeat\(/.test(src), 'label column 176');
   assert(/return '<div style="' \+ GRID \+ 'align-items:center;min-height:54px;/.test(src), 'rows 54');
-  assert(/listHead\('Against ' \+ MIDDOT \+ ' best to worst'\)/.test(src), 'list head caps');
-  assert(/' \+ M \+ 'font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:' \+ ec/.test(src), 'average edge mono 24');
+  // founder 2026-12-10: a card opens THE box (the shared float box), the drop-down under the card is gone
+  assert(/data-pp2="fb-open" data-box="psarch" data-v="' \+ a\.i/.test(src) && !/"ps-open"|state\.psOpen\b/.test(src), 'a card does not open the box');
+  assert(/FB_BUILD\.psarch = function/.test(src) && /lcline\|psarch\)\$/.test(src), 'no archetype box on the shared box');
   assert(/\.pp2-psarch:hover\{border-color:var\(--edge-16\)/.test(src), 'card hover 16%');
 };
-H.check('styles · grid label 176 / rows 54, opened list head Hanken not caps, average edge 24, hover 16%', () => stylesOk(SRC));
-H.mustFail('CONTROL · the pre-ruling caps list head fails', () => stylesOk(SRC.replace("listHead('Against ' + MIDDOT + ' best to worst')", "recCaps('Against ' + MIDDOT + ' best to worst')")));
+H.check('styles · grid label 176 / rows 54, a card opens the box, hover 16%', () => stylesOk(SRC));
+H.mustFail('CONTROL · the drop-down back fails', () => stylesOk(SRC.replace('data-pp2="fb-open" data-box="psarch"', 'data-pp2="ps-open"')));
 
 // ── live ────────────────────────────────────────────────────────────────────────────────────────────────────
 const liveOk = X => {

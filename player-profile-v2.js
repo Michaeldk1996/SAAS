@@ -3939,7 +3939,7 @@
         (tiles ? '<div style="display:grid;grid-template-columns:' + (fb.v5 ? 'repeat(auto-fit,minmax(' + ((fb.tiles || []).length > 4 ? 140 : 170) + 'px,1fr));gap:8px;margin-bottom:16px;' : 'repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;') + '">' + tiles + '</div>' : '') +
         // fb.foot (additive, v4 §8.1 band box): one grey line under the tiles saying what the tour figure is
         (fb.foot ? '<div data-pp2-fbfoot="1" style="font-size:11.5px;color:var(--text-label);line-height:1.5;margin:-6px 0 12px;">' + esc(fb.foot) + '</div>' : '') +
-        pills + list +
+        pills + list + (fb.after || '') +
       '</div></div>';
   }
   // A result square for a float-box row: 8px, radius 2, --pos / --neg; a walkover has none.
@@ -14120,6 +14120,55 @@
   // ── v5 §6.2 · Match-up record → Playing styles: the tour-wide grid (the Playing Styles page's own model, psStylesModel),
   // embedded: no page header, cards radius 16, 16px apart. Hover lights the row + column (the hover tone), the hovered cell is
   // lifted, everything else 35%; the hover box is a fixed layer so the side scroller never clips it.
+  function psGridModel() {
+    if (typeof psStylesModel !== 'function' || typeof psMatrixData === 'undefined' || !psMatrixData) return null;
+    var idx = typeof playerIndex !== 'undefined' && Array.isArray(playerIndex) && playerIndex.length ? playerIndex : null;
+    return psStylesModel({ matrix: psMatrixData, styles: (typeof window !== 'undefined' ? window : {}).playingStyles, index: idx, elo: typeof eloRatings !== 'undefined' ? eloRatings : null });
+  }
+  // founder 2026-12-10 ("Ok do it"): an archetype card opens THE box (the shared float box, as every other drill on the
+  // profile), no longer a drop-down under the card. Tiles: Average edge · Best · Worst · Players; the list: the other
+  // styles best to worst; under it the example players by Elo.
+  FB_BUILD.psarch = function (p, v) {
+    var P = psGridModel(), a = P && P.arch[+v];
+    if (!a) return null;
+    var A = P.arch, C = P.cells, M = STY_MONO, W = typeof window !== 'undefined' ? window : {};
+    var col = function (e) { return e == null ? 'var(--text-label)' : e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'var(--text)'; };
+    // the page's rule: a small-sample style is left out of every best / worst pick (it stays in the list)
+    var rated = (a.vs || []).filter(function (j) { return C[a.i][j].edge != null && !A[j].small; });
+    var pick = function (label, j) {
+      return j == null ? { label: label, fig: null, sub: 'no rated match-up' }
+        : { label: label, fig: psFmtEdge(C[a.i][j].edge), figColor: col(C[a.i][j].edge), sub: esc(A[j].name) };
+    };
+    var ex = (a.examples || []).map(function (e) {
+      var ini = String(e.name || '').split(/[\s.-]+/).filter(Boolean), iniTxt = (ini.length > 1 ? ini[0][0] + ini[ini.length - 1][0] : String(e.name || '').slice(0, 2)).toUpperCase();
+      var ph = e.key && typeof W.playerPhotoImg === 'function' ? W.playerPhotoImg(e.key, e.name) : '';
+      return '<span style="display:inline-flex;align-items:center;gap:8px;' + STY5_CHIP + 'border-radius:8px;padding:5px 11px 5px 6px;">' +
+        '<span style="position:relative;overflow:hidden;flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge-10);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:var(--text-soft);">' + esc(iniTxt) + ph + '</span>' +
+        (e.key && e.hasProfile ? '<span data-pp2="ps-player" data-v="' + esc(e.key) + '" class="pp2-ulink" style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text);">' + esc(e.name) + '</span>'
+          : '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc(e.name) + '</span>') +
+        '<span style="' + M + 'font-size:11.5px;color:var(--text-label);">' + e.elo + '</span></span>';
+    }).join('');
+    var num = function (t, c, w) { return { html: '<span style="' + M + 'font-size:12.5px;font-weight:' + (w || 400) + ';color:' + (c || 'var(--text-soft)') + ';">' + t + '</span>', style: 'text-align:right;' }; };
+    return {
+      name: a.name, code: a.code + ' ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players' + (a.small ? ' ' + MIDDOT + ' small sample' : ''), meta: esc(a.description),
+      tiles: [
+        { label: 'Average edge', fig: a.avg == null ? null : psFmtEdge(a.avg), figColor: col(a.avg), sub: a.avg == null ? '' : esc(psVerdict(a.avg)) },
+        pick('Best match-up', rated.length ? rated[0] : null), pick('Worst match-up', rated.length > 1 ? rated[rated.length - 1] : null),
+        { label: 'Players', fig: a.count == null ? null : String(a.count), sub: 'in the top 200' }],
+      foot: (function () { var sm = A.filter(function (x) { return x.small && x.i !== a.i; }).map(function (x) { return x.name; });
+        return sm.length ? 'Best and worst leave out styles with under ' + PS_SMALL_N + ' players: ' + sm.join(' and ') + '.' : ''; })(),
+      cols: 'minmax(0,1fr) 70px 64px 64px',
+      head: [{ label: 'Against' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }],
+      rows: (a.vs || []).map(function (j) {
+        var x = C[a.i][j];
+        return { cells: [{ html: '<span style="font-size:13px;font-weight:600;color:var(--text);">' + esc(A[j].name) + '</span>' },
+          num(x.n == null ? DASH : Number(x.n).toLocaleString('en-US')), num(x.edge == null ? DASH : x.wr + '%'),
+          num(x.edge == null ? DASH : psFmtEdge(x.edge), col(x.edge), 700)] };
+      }),
+      after: '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;"><span style="font-size:11.5px;font-weight:600;color:var(--text-label);">Example players ' + MIDDOT + ' by Elo</span>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + (ex || '<span style="font-size:12.5px;color:var(--text-label);">' + DASH + '</span>') + '</div></div>'
+    };
+  };
   function styGridTabV5(p) {
     var W = typeof window !== 'undefined' ? window : {};
     // founder 2026-11-29: the grid is the same for every player, so the profile's own style is tagged in it
@@ -14133,8 +14182,7 @@
       if (typeof ensurePsMatrix === 'function' && !styGridTabV5._asked) { styGridTabV5._asked = true; ensurePsMatrix().then(function () { styGridTabV5._asked = false; repaint(); }); }
       return speedEmptyBox('Loading the playing styles grid…');
     }
-    var idx = typeof playerIndex !== 'undefined' && Array.isArray(playerIndex) && playerIndex.length ? playerIndex : null;
-    var P = psStylesModel({ matrix: psMatrixData, styles: W.playingStyles, index: idx, elo: typeof eloRatings !== 'undefined' ? eloRatings : null });
+    var P = psGridModel();
     var A = P.arch, C = P.cells, M = STY_MONO;
     var band = function (e) { return e == null ? 'var(--text-label)' : e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'var(--text-label)'; };
     var fmt = function (e) { return psFmtEdge(e); };
@@ -14175,7 +14223,7 @@
           '<span style="position:relative;display:inline-flex;z-index:3;">' + infoIcon('psg', Object.assign({ width: 400, v4: true }, info)) + '</span></span>' +
         '<span style="display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--text-label);padding-top:5px;">' + legend + '</span></div>' +
       '<div style="overflow-x:auto;scrollbar-width:thin;margin:0 -10px;padding:0 10px;"><div class="pp2-psgrid" style="min-width:712px;">' + head + rows + '</div></div></div>';
-    var open = state.psOpen;
+    var open = state.fb && state.fb.box === 'psarch' ? +state.fb.v : null;
     var cards = A.map(function (a) {
       var isOpen = open === a.i;
       var bar = function (j) {
@@ -14190,7 +14238,7 @@
           '<span style="text-align:right;' + M + 'font-size:13px;font-weight:700;color:' + band(e) + ';">' + (e == null ? DASH : fmt(e)) + '</span></div>';
       };
       var html = '<div data-pp2-psarch="' + a.i + '" class="pp2-psarch" style="background:var(--card);border:1.25px solid ' + (isOpen ? EDGE_14 : 'var(--edge-6)') + ';border-radius:16px;padding:18px 24px;transition:border-color 120ms;">' +
-        '<div data-pp2="ps-open" data-v="' + a.i + '" style="display:grid;grid-template-columns:24px minmax(0,1fr) minmax(260px,320px) 12px;gap:18px;align-items:start;cursor:pointer;">' +
+        '<div data-pp2="fb-open" data-box="psarch" data-v="' + a.i + '" style="display:grid;grid-template-columns:24px minmax(0,1fr) minmax(260px,320px) 12px;gap:18px;align-items:start;cursor:pointer;">' +
           '<span style="' + M + 'font-size:12px;color:var(--text-label);margin-top:3px;pointer-events:none;">' + String(a.i + 1).padStart(2, '0') + '</span>' +
           '<div style="min-width:0;pointer-events:none;"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">' +
             '<span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">' + esc(a.name) + '</span>' +
@@ -14198,39 +14246,7 @@
             (a.small ? '<span style="align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:600;color:var(--text-soft);">Small sample</span>' : '') + ownTag(a) + '</div>' +
             '<div style="font-size:13px;color:var(--text-label);line-height:1.5;margin-top:5px;max-width:600px;text-wrap:pretty;">' + esc(a.description) + '</div></div>' +
           '<div style="display:flex;flex-direction:column;gap:10px;padding-top:3px;pointer-events:none;">' + (a.picks || []).slice().sort(function (x, y) { var ex = C[a.i][x].edge, ey = C[a.i][y].edge; return (ey == null ? -Infinity : ey) - (ex == null ? -Infinity : ex); }).map(bar).join('') + '</div>' +
-          '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);transform:rotate(' + (isOpen ? 90 : 0) + 'deg);transition:transform .16s;margin-top:3px;pointer-events:none;">›</span></div>';
-      if (isOpen) {
-        var avg = a.avg, tw = avg == null ? 0 : Math.min(50, Math.abs(avg) / 40 * 50);
-        var ec = avg == null ? 'var(--text-label)' : avg > 2 ? 'var(--pos)' : avg < -2 ? 'var(--neg)' : 'var(--text)';   // the grid's band: white within 2 points
-        var ex = (a.examples || []).map(function (e) {
-          var ini = String(e.name || '').split(/[\s.-]+/).filter(Boolean), iniTxt = (ini.length > 1 ? ini[0][0] + ini[ini.length - 1][0] : String(e.name || '').slice(0, 2)).toUpperCase();
-          var ph = e.key && typeof W.playerPhotoImg === 'function' ? W.playerPhotoImg(e.key, e.name) : '';
-          return '<span style="display:inline-flex;align-items:center;gap:8px;' + STY5_CHIP + 'border-radius:8px;padding:5px 11px 5px 6px;">' +
-            '<span style="position:relative;overflow:hidden;flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge-10);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:var(--text-soft);">' + esc(iniTxt) + ph + '</span>' +
-            (e.key && e.hasProfile ? '<span data-pp2="ps-player" data-v="' + esc(e.key) + '" class="pp2-ulink" style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text);">' + esc(e.name) + '</span>'
-              : '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc(e.name) + '</span>') +
-            '<span style="' + M + 'font-size:11.5px;color:var(--text-label);">' + e.elo + '</span></span>';
-        }).join('');
-        html += '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:18px;padding:18px 0 2px 42px;border-top:1px solid var(--edge-6);">' +
-          '<div style="display:flex;flex-direction:column;gap:12px;">' +
-            '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);">Average edge across its ' + ({ 7: 'seven', 6: 'six', 5: 'five', 4: 'four', 3: 'three', 2: 'two', 1: 'one' }[a.rated] || a.rated) + ' match-up' + (a.rated === 1 ? '' : 's') + '</span>' +
-            '<span style="display:flex;align-items:baseline;gap:10px;"><span style="' + M + 'font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:' + ec + ';">' + (avg == null ? DASH : fmt(avg)) + '</span>' +
-              '<span style="font-size:14px;font-weight:700;color:var(--text);">' + (avg == null ? '' : psVerdict(avg)) + '</span></span>' +
-            '<span style="position:relative;display:block;height:4px;border-radius:2px;background:var(--pp-x-track-7);"><span style="position:absolute;top:0;bottom:0;left:' + (avg >= 0 ? 50 : 50 - tw).toFixed(1) + '%;width:' + tw.toFixed(1) + '%;background:' + ec + ';border-radius:2px;"></span>' +
-              '<span style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);"></span></span>' +
-            '<span style="display:flex;justify-content:space-between;' + M + 'font-size:10.5px;color:var(--text-label);"><span>−40</span><span>0</span><span>+40</span></span>' +
-            '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);margin-top:10px;">Example players ' + MIDDOT + ' by Elo</span>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + (ex || '<span style="font-size:12.5px;color:var(--text-label);">' + DASH + '</span>') + '</div></div>' +
-          '<div style="display:flex;flex-direction:column;"><div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:0 12px;padding-bottom:10px;">' +
-            listHead('Against ' + MIDDOT + ' best to worst') + listHead('Win %', 'text-align:right;') + listHead('Edge', 'text-align:right;') + '</div>' +
-            (a.vs || []).map(function (j) {
-              var x = C[a.i][j];
-              return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:0 12px;align-items:center;min-height:38px;border-top:1px solid var(--edge-6);font-variant-numeric:tabular-nums;">' +
-                '<span style="font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(A[j].name) + '</span>' +
-                '<span style="' + M + 'font-size:13px;color:var(--pp-x-text-soft);text-align:right;">' + (x.edge == null ? DASH : x.wr + '%') + '</span>' +
-                '<span style="' + M + 'font-size:13px;font-weight:700;color:' + band(x.edge) + ';text-align:right;">' + (x.edge == null ? DASH : fmt(x.edge)) + '</span></div>';
-            }).join('') + '</div></div>';
-      }
+          '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);margin-top:3px;pointer-events:none;">›</span></div>';
       return html + '</div>';
     }).join('');
     return '<div style="display:flex;flex-direction:column;gap:12px;">' + gridCard +
@@ -15829,7 +15845,7 @@
       try {
         var fbo = FB_BUILD[state.fb.box](p, state.fb.v, ctx);
         // v5 §0.9 / §11.2: Level & round and Match-up open the row box with four centred tiles
-        if (fbo && /^(styles|spl|splbox|spltb|mkband|lcline)$/.test(state.fb.box)) fbo.v5 = true;
+        if (fbo && /^(styles|spl|splbox|spltb|mkband|lcline|psarch)$/.test(state.fb.box)) fbo.v5 = true;
         fbHtml = floatBoxHtml(fbo);
       } catch (e) { fbHtml = ''; }
     }
@@ -17117,7 +17133,7 @@
     // Compare-with popover and its query. Each is one value, so only one of each can be open.
     info: null, fmOpen: null, fb: null, cmpOpen: false, cmpQ: '', mtoOpen: false,
     tourLevel: 'ATP', tourSurf: 'all', tourSort: { k: 'wl', d: -1 },
-    stySurf: 'all', styWin: 'career', styTab: 'record', psOpen: null, stySort: { k: 'pct', d: -1 },
+    stySurf: 'all', styWin: 'career', styTab: 'record', stySort: { k: 'pct', d: -1 },
     mkSurf: 'all', mkWin: 'career', mkRole: 'all', mkFmt: 'all', mkSpeed: 'all', mkLvl: 'all', mkArch: 'all',
     lcBandF: 'all', lcArch: 'all', spdSurf: 'all', spdBand: null,
     // v4 §5 · Court speed's shared filter bar: Window (default Career) and the three hidden filters; fmSel = the open
@@ -17516,7 +17532,6 @@
     else if (kind === 'sty-surf') { state.stySurf = v; state.fb = null; }
     else if (kind === 'sty-win') { state.styWin = v; state.fb = null; }
     else if (kind === 'sty-tab') { state.styTab = v === 'grid' ? 'grid' : 'record'; state.fb = null; state.info = null; }
-    else if (kind === 'ps-open') { state.psOpen = state.psOpen === +v ? null : +v; }
     else if (kind === 'ps-player') { if (typeof window.psOpenProfile === 'function') window.psOpenProfile(v); return; }
     else if (kind === 'sty-sort') { var sc = state.stySort || { k: 'pct', d: -1 }; state.stySort = sc.k === v ? { k: v, d: -sc.d } : { k: v, d: v === 'name' ? 1 : -1 }; }
     else if (kind === 'mk-surf') { state.mkSurf = v; state.fb = null; }
