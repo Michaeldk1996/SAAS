@@ -367,7 +367,7 @@
     // scoped to the one class that carries it. The selected row sets its own
     // inline background, which outranks this.
     '.pp2-trow:hover{background:var(--pp-x-hover)!important;border-radius:10px!important;border-top-color:transparent!important;}' +   // v5 §0.5
-    '.pp2-csrow:hover{background:var(--pp-x-hover);border-radius:10px!important;border-top-color:transparent!important;}' +   // v5 §0.5   // v4: Career record surface row hover
+    '.pp2-csrow:hover{border-top-color:transparent!important;}.pp2-csrow:hover + .pp2-csrow{border-top-color:transparent!important;}' +   // founder 2026-12-10: the row's hover is the gliding light   // v5 §0.5   // v4: Career record surface row hover
     // v4 §4 · the reference's 9px scrollbar (thumb white 13%) on the tournament head, list and match list, so the
     // stable gutter they reserve is the reference's width and the head's columns line up with the rows.
     '.pp2-tscroll::-webkit-scrollbar{width:9px;height:9px;}' +
@@ -417,7 +417,9 @@
     // Level & round (founder 2026-11-29): where the 1170px layout does not fit, the tables stack in one column and the tiles go two by two, so nothing needs sideways scrolling
     '@media (max-width:1349px){.pp2-splwrap{min-width:0!important;}.pp2-splgrid{grid-template-columns:minmax(0,1fr)!important;}.pp2-splboxes{grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr));}}' +
     '.pp2-calsc{overflow-x:auto;}@media (min-width:1210px){.pp2-calsc{overflow:visible;}}' +
-    '.pp2-crec:hover{background:var(--pp-x-hover);color:var(--link)!important;border-radius:8px!important;border-top-color:transparent!important;}' +
+    // founder 2026-12-10: no box and no blue on hover. One soft white light (glide, below) sits behind the NUMBER and
+    // slides from figure to figure; the figure itself only brightens.
+    '.pp2-crec:hover{color:var(--text)!important;}' +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
     // 0.42 with an inset ring, a loss cell to red, a level cell to white 0.14.
@@ -5139,6 +5141,7 @@
   // Scroll-driven append. Installed with capture:true because `scroll` does not
   // bubble — a delegated listener on the mount root never sees it otherwise.
   function onDrillScroll(e) {
+    glideHide();   // any scroll inside the profile: the light is fixed to the viewport, the figure has moved
     var sc = e.target;
     if (!sc || !sc.getAttribute || !sc.getAttribute('data-pp2-drill-scroll')) return;
     var pg = drillPager;
@@ -17037,6 +17040,7 @@
       return '--' + t + ':var(--pp-x-' + t + ');';
     }).join('') + '}</style>';
   function repaint() {
+    glideHide();
     if (!mounted || !state.key) return;
     var p = profileFor(state.key);
     if (!p) return;
@@ -17097,7 +17101,41 @@
     var pts = mounted.querySelectorAll('.pp2-stychart [data-sty-i="' + i + '"]');
     for (var j = 0; j < pts.length; j++) pts[j].classList.add('pp2-hov');
   }
+  // founder 2026-12-10 · the Career record's hover: ONE soft white light that glides to whatever the pointer is on.
+  // A season figure (.pp2-crec): the light hugs the number itself, not the cell. A surface row (.pp2-csrow): the row.
+  // It lives on <body> (a repaint replaces everything inside the mount), is never clickable, and hides on scroll,
+  // click, repaint and when the pointer leaves.
+  var glideEl = null, glideOn = false;
+  function glideRect(el) {
+    var r;
+    if (el.classList.contains('pp2-crec') && el.firstChild) {
+      var rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect();
+      if (!r.width) r = el.getBoundingClientRect();
+      return { l: r.left - 8, t: r.top - 5, w: r.width + 16, h: r.height + 10, rad: 7 };
+    }
+    r = el.getBoundingClientRect();
+    return { l: r.left, t: r.top, w: r.width, h: r.height, rad: 10 };
+  }
+  function glideTo(el) {
+    if (!glideEl) {
+      glideEl = document.createElement('div');
+      glideEl.setAttribute('data-pp2-glide', '1');
+      glideEl.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;' +
+        'background:color-mix(in srgb, var(--text) 7%, transparent);';
+      document.body.appendChild(glideEl);
+    }
+    var z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sf-z')) || 1;
+    var g = glideRect(el), st = glideEl.style;
+    // first appearance: land on the target, then fade in; after that, slide
+    st.transition = glideOn ? 'transform .22s cubic-bezier(.2,.8,.2,1),width .22s cubic-bezier(.2,.8,.2,1),height .22s,opacity .15s' : 'opacity .15s';
+    st.width = (g.w / z) + 'px'; st.height = (g.h / z) + 'px'; st.borderRadius = g.rad + 'px';
+    st.transform = 'translate(' + (g.l / z) + 'px,' + (g.t / z) + 'px)'; st.opacity = '1';
+    glideOn = true;
+  }
+  function glideHide() { if (glideEl && glideOn) { glideEl.style.transition = 'opacity .15s'; glideEl.style.opacity = '0'; } glideOn = false; }
   function onOver(e) {
+    var gl = e.target && e.target.closest ? e.target.closest('.pp2-crec, .pp2-csrow') : null;
+    if (gl && mounted && mounted.contains(gl)) glideTo(gl); else glideHide();
     styHover(e);
     psGridHover(e);
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2="info"]') : null;
@@ -17121,7 +17159,7 @@
     infoLeaveTimer = null;
     if (state.info && state.infoHover) { state.info = null; state.infoHover = false; repaint(); }
   }
-  function onLeave() { infoLeaveCancel(); infoLeaveNow(); }
+  function onLeave() { glideHide(); infoLeaveCancel(); infoLeaveNow(); }
   function onClick(e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2]') : null;
     if (!el || !mounted.contains(el)) return;

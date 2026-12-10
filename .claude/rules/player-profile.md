@@ -698,3 +698,8 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     tour-level event the Tournaments registry holds links; a Challenger / ITF event, Davis Cup and any name the registry
     lacks stay plain text. Clicking the name never opens the match sheet. **Test:** click a linked name: the
     Tournaments page opens on that event (`tourxState.tsSel` = its registry key).
+  - **Career record hover = one gliding white light** (founder 2026-12-10, his pick of ten 21st.dev-style options;
+    supersedes the filled `--pp-x-hover` box and the blue figure): a single faint white light (`--text` 7%) slides to
+    what the pointer is on. On a Record by season figure it hugs the NUMBER (8px / 5px around the text), never the whole
+    cell; on a Record by surface row it covers the row. The figure only brightens to `--text`; no blue, no box.
+    **Test:** hover "20–4": the light's box is about 16px wider than the text, not the cell's width.

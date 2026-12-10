@@ -6413,7 +6413,8 @@ check('v4 §2 · Career record: surface bars neutral, blue for the surface whose
   // v5 §0.5 / §1 (2026-11-20): one grid per surface, 54 high, bled 10px, a straight 6% top hairline at rest, hover #171B28 r10
   assert(/class="pp2-csrow" style="display:grid;grid-template-columns:84px minmax\(60px,1fr\) 70px 62px 72px 8px;gap:0 14px;align-items:center;min-height:54px;padding:0 10px;margin:0 -10px;border-radius:0;border-top:1px solid var\(--edge-6\);/.test(closed),
     'a surface row is not the reference\'s row grid');
-  assert(/\.pp2-csrow:hover\{background:var\(--pp-x-hover\);border-radius:10px!important;border-top-color:transparent!important;\}/.test(PP2_SRC), 'the surface row has no v5 hover');
+  // founder 2026-12-10: the surface row's hover is the gliding light (no filled box, no blue), as on the season figures
+  assert(/\.pp2-csrow:hover\{border-top-color:transparent!important;\}/.test(PP2_SRC) && /function glideTo\(el\)/.test(PP2_SRC) && !/\.pp2-crec:hover\{background/.test(PP2_SRC), 'the Career record hover is not the gliding light');
   // v5 §0.5: no heavy line under the caps heads — the first row's own 6% hairline separates them
   assert(/data-pp2-shead="1" style="[^"]*padding-bottom:10px;">/.test(closed) && !/data-pp2-shead="1" style="[^"]*border-bottom/.test(closed), 'the surface head carries a rule');
 });
