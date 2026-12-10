@@ -761,3 +761,11 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     event with no rated venue (Davis Cup, Laver Cup, United Cup, ATP Cup, the Olympics, a discontinued event) carries
     no chip, never "Speed —". **Test:** on a rated event every edition header holds a `data-evsp` chip; the 2026 chip
     equals the Calendar box's chip for the same event and year.
+  - **Record per tournament history box, non-Slam tiles (founder 2026-12-10; replaces W–L record · Best result · Sets
+    won · Last played · Backing him here).** Five tiles: **W–L record** (the record over "72% · best W 2025": his rate
+    and the best result with its year; no best result on record = the rate alone) · **Sets won** · **As favourite** ·
+    **As underdog** · **Backing him here**. Last played / "N editions listed" is removed. A role tile = his win rate
+    in that role (one decimal) over "W–L · needs X%" (needs = mean of 1 / his closing price, as the Career box). Role =
+    the row's own closing prices on the one Database join; a tie is neither; a walkover and a void / unreadable
+    retirement are out. No priced match = a dash over "no priced matches"; prices loading / failed follow the Backing
+    tile's words. The Slam tiles are unchanged. **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15.

@@ -7101,8 +7101,8 @@
               ? t.pinN + ' priced ' + MIDDOT + ' needs 5'
               : 'none of these priced';
     var backTile = tile('Backing him here', pinTxt, pinSub, pinColour);
-    var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost),
-      rateText0(t.won, t.lost) + ' ' + MIDDOT + ' main draw');
+    var wlRate = rateText0(t.won, t.lost);
+    var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost), wlRate + ' ' + MIDDOT + ' main draw');
 
     var tiles;
     if (t.isSlam) {
@@ -7141,16 +7141,30 @@
         var parts = String(m.sets).split(' - ');
         sW += Number(parts[0]); sT += m.totalSets;
       }); });
+      // founder 2026-12-10 (non-Slam tiles): W–L record and Best result are ONE tile (the record, his rate and the best
+      // result under it); Last played / "N editions listed" is gone; As favourite and As underdog join, each with his
+      // record in that role and the rate he NEEDED at those closing prices (mean of 1 / price, as the Career box).
+      // Role = the row's own closing prices (a tie is neither); a walkover, a void or unreadable retirement is out.
+      var bp = tournBestParts(t.best);
+      var roleRows = { fav: [], dog: [] };
+      t.editions.forEach(function (e) { e.matches.forEach(function (m) {
+        if (m.walkover || m.settle || !(m.price >= 1.01 && m.oppPrice >= 1.01) || m.price === m.oppPrice) return;
+        roleRows[m.price < m.oppPrice ? 'fav' : 'dog'].push(m);
+      }); });
+      var roleTile = function (label, l) {
+        if (t.backingPending) return tile(label, BACKING_PEND_HTML, 'loading prices');
+        if (t.backingFailed) return tile(label, DASH, BACKING_FAIL_TXT, DASH_COLOUR);
+        if (!l.length) return tile(label, DASH, 'no priced matches', DASH_COLOUR);
+        var w = l.filter(function (m) { return m.won; }).length, need = 100 * l.reduce(function (x, m) { return x + 1 / m.price; }, 0) / l.length;
+        return tile(label, (100 * w / l.length).toFixed(1) + '%', recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%');
+      };
       tiles = [
-        wlTile,
-        (function () {
-          var bp = tournBestParts(t.best);
-          return tile('Best result', bp ? esc(bp.code) : DASH, (bp && bp.year ? bp.year + ' ' + MIDDOT + ' ' : '') + 'furthest here');
-        })(),
+        tile('W' + ENDASH + 'L record', recordText(t.won, t.lost),
+          wlRate + (bp ? ' ' + MIDDOT + ' best ' + bp.code + (bp.year ? ' ' + bp.year : '') : '')),
         tile('Sets won', sT ? Math.round(100 * sW / sT) + '%' : DASH,
           sT ? sW + ' of ' + sT + ' sets listed' : 'no readable set count'),
-        tile('Last played', t.lastYear == null ? DASH : String(t.lastYear),
-          t.editions.length + (t.editions.length === 1 ? ' edition listed' : ' editions listed')),
+        roleTile('As favourite', roleRows.fav),
+        roleTile('As underdog', roleRows.dog),
         backTile
       ];
     }

@@ -6230,7 +6230,8 @@ check('§5.3 item 15 · five tiles, and a Slam\'s middle three differ from a non
     ['W–L record', 'Grand Slam career', 'Over 3.5 sets · here',
      'Over 3.5 · other majors', 'Backing him here']);
   assert.deepStrictEqual(tiles(oHtml),
-    ['W–L record', 'Best result', 'Sets won', 'Last played', 'Backing him here']);
+    ['W–L record', 'Sets won', 'As favourite', 'As underdog', 'Backing him here']);   // founder 2026-12-10: record + best result one tile, Last played out, the two roles in
+  assert(/· best [A-Z0-9]+( \d{4})?</.test(oHtml), 'the best result is not under the W–L record');
   // v4 §4 (handoff 2026-11-14): five SEPARATE --card tiles on the card ring, r12, gap 8 (was one joined strip).
   // v5 §11.1 / §0.9: five tiles on one line (min 140), 9% ring, r11, pad 13/12; label 11.5/600 sentence case, figure 20/700
   assert(/data-pp2-tourn-tiles="1" style="display:grid;grid-template-columns:repeat\(auto-fit,minmax\(140px,1fr\)\);gap:8px;"/.test(sHtml),
