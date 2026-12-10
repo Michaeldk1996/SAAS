@@ -9101,18 +9101,14 @@
   // Right (340px): the picked line. A chip click only picks; the default pick is the rated line with the largest gap
   // above the field; the pick survives filter changes (state.lcPick). The population, the field file, the bettable side,
   // the dimming and the one-green / one-red rule are the founder's (player-profile.md "Derived lines"), unchanged.
-  var LC_INFO1_V4 = { what: 'How often his matches landed on each derived line, from the set scores on record.', defs: [
-    ['Line', 'A games handicap, set handicap or total built from the final score, not a bet he placed.'],
-    ['Cover rate', 'Matches that landed on his side of the line divided by completed matches in the filter.'],
-    ['Field', 'How often the tracked players as a whole cover the same line under the same filters.'],
-    ['Vs field', 'His cover rate minus the field, in points. Green on the line furthest above the field, red on the one furthest below; a gap inside the field’s sampling noise stays grey.'],
-    ['Push', 'A whole-number line that lands exactly on the margin or total. Pushes count in neither the covers nor the misses.'],
-    ['Favourite', 'The player with the shorter closing price in that match; the underdog is the longer.'],
-    ['Retired', 'Matches ending in a retirement are left out of every line.'],
-    ['Colour', 'How often he covers the line himself: green = most of the time, red = rarely, faint = close to half. A grey tile has under ' + MK_FLOOR + ' matches.'],
-    ['Dot', 'A white dot on a tile = his cover rate is also at least ' + PP4.LC_FIELD_DOT_PP + ' point above the field, outside its sampling noise.'],
-    ['Click a line', 'Shows that line in the panel: what it needs, his cover rate, reliability, record, latest matches and the gap to the field. "See the matches" opens every match on it.'],
-    ['Reliability', 'How many of 10 matches he covers this line, read as a score.']] };
+  // founder 2026-12-10: the "?" carries the key information only (it was eleven lines, one of them printed "under
+  // undefined matches": MK_FLOOR is declared further down the file).
+  var LC_INFO1_V4 = { what: 'How often his matches landed on each line, from the set scores on record.', defs: [
+    ['Colour', 'His cover rate: green covers most of the time, red rarely, faint close to half. Grey has under 5 matches.'],
+    ['Dot', 'He also covers at least ' + PP4.LC_FIELD_DOT_PP + ' point more often than the field.'],
+    ['Push', 'A whole line that lands exactly on the number. It counts as neither a cover nor a miss.'],
+    ['Retired', 'Matches that ended in a retirement are left out.'],
+    ['Click a line', 'Shows it in the panel on the right.']] };
   // a chip's colour from his cover rate: green above 50%, red below, alpha 10% → 85% at PP4.LC_TINT_FULL_PP away
   function lcTint(rate) {
     var a = 10 + 75 * Math.min(1, Math.abs(rate - 50) / PP4.LC_TINT_FULL_PP);
@@ -9300,8 +9296,8 @@
     var pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : DASH; };
     var poolOf = function (r) { return r === 'all' ? d.pool : d.pool.filter(function (m) { return m.role === r; }); };
     var M = 'font-family:\'IBM Plex Mono\',monospace;';
-    var cards = [['all', 'All matches', d.all, d.unpriced ? d.unpriced + ' without a closing price' : 'set scores on record'], ['fav', 'As favourite', d.favN, pct(d.favN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' shorter closing price'],
-      ['dog', 'As underdog', d.dogN, pct(d.dogN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' longer closing price']].map(function (c, i) {
+    var cards = [['all', 'All matches', d.all, d.unpriced ? d.unpriced + ' without a closing price' : 'set scores on record'], ['fav', 'As favourite', d.favN, d.favN ? pct(d.favN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' shorter closing price' : 'none in this filter'],
+      ['dog', 'As underdog', d.dogN, d.dogN ? pct(d.dogN, d.all) + ' of ' + d.all + ' ' + MIDDOT + ' longer closing price' : 'none in this filter']].map(function (c, i) {
       var on = role === c[0], ms = poolOf(c[0]), w = ms.filter(function (m) { return m.sc && m.sc.w > m.sc.l; }).length;
       return '<div data-pp2="lc-role" data-v="' + c[0] + '" class="pp2-mkcard" aria-pressed="' + (on ? 'true' : 'false') + '" style="cursor:pointer;' +
         'background:' + (on ? 'var(--selected)' : 'transparent') + ';border-right:' + (i < 2 ? '1px solid var(--edge-6)' : '0') + ';' +

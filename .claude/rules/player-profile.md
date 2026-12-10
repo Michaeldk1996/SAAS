@@ -840,6 +840,9 @@ An archetype he has not faced in the window is left out of the table (founder 20
     after each match, axis and total in %; with 40 or more matches the line starts at the 20th (`MK_RUN_FROM`).
     **Test:** no "+N.Nu" in any profile box; the rows of a box sum to its Backing him tile
     (`tools/test-draw-record-drill.js` C2, `tools/test-pp4-market.js`, `tools/test-pp4-page.js`).
+  - **Market edge → Derived lines polish (founder 2026-12-10).** The "?" is five lines (Colour · Dot · Push · Retired ·
+    Click a line); it never prints "under undefined matches" (the floor is written as 5). A role tile with no match
+    reads "none in this filter", never "0% of 4". The heat chips, the panel and the thin-sample dimming are unchanged.
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
