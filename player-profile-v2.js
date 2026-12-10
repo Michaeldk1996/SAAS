@@ -3862,7 +3862,7 @@
     // fb.lineNormal (additive): the card's line-height is the reference's `normal` (rows 32px), not the page's 1.5.
     var tRing = !!fb.tileRing;
     var tiles = fb.v5 ? (fb.tiles || []).map(function (t) {
-      return '<div ' + (t.role ? 'data-pp2="fb-role" data-v="' + esc(t.role) + '" role="button" aria-pressed="' + (t.on ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
+      return '<div ' + (t.role ? 'data-pp2="' + (t.hook || 'fb-role') + '" data-v="' + esc(t.v != null ? t.v : t.role) + '" role="button" aria-pressed="' + (t.on ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
           (t.on ? 'Click to show all matches.' : 'Click to show only these matches.') + '" ' : '') +
         'style="' + (t.role ? 'cursor:pointer;' : '') + 'background:' + (t.on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';border:1.25px solid ' +
         (t.on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
@@ -7980,7 +7980,7 @@
       return { label: label, fig: fig, sub: sub, figColor: figColor, tail: tailV == null ? (tailWord && tailV === undefined ? tailWord : '') : signed(tailV, 1, 'pp') + ' ' + tailWord, tailColor: tailV == null ? null : signColour(tailV) };
     };
     var list = splRowsFor(x.rows), counted = list.filter(function (r) { return !r.sc.wo; });
-    var tiles, roleSets = {}, pickRole = null;
+    var tiles, roleSets = {}, pickRole = null, tbOn = false;
     if (view === 'results') {
       // founder 2026-12-10 (the app's list): Win rate · Backing him · As favourite · As underdog, one line under each figure.
       // A match is on a side only if both closing prices exist, it is not a walkover and the bet stands (cents set).
@@ -8006,9 +8006,10 @@
       var straight = counted.filter(function (r) { return (r.sc.setsW === 0 || r.sc.setsL === 0); }), decid = counted.filter(function (r) { return Math.min(r.sc.setsW || 0, r.sc.setsL || 0) === (r.m.bo === 5 ? 2 : 1); });
       var rec = function (a) { var w = a.filter(function (r) { return r.won; }).length; return recordText(w, a.length - w); };
       var tbn = s.tw + s.tl, gm = s.n ? (s.gw - s.gl) / s.n : null;
+      tbOn = !!(tbn && state.fb && state.fb.role === 'tb');
       tiles = [
         tile('Sets won', s.setPct == null ? DASH : s.setPct.toFixed(1) + '%', recordText(s.sw, s.sl) + ' sets ' + MIDDOT + ' ' + s.n + ' matches', pp(s.setPct, B.setPct), 'vs his ' + scopeLabel.toLowerCase() + ' rate'),
-        tile('Tiebreaks won', s.tbPct == null ? DASH : s.tbPct.toFixed(1) + '%', tbn ? recordText(s.tw, s.tl) + ' ' + MIDDOT + ' ' + (tbn / s.n).toFixed(2) + ' played per match' : 'no tiebreak played', pp(s.tbPct, 50), 'vs tour at 50%'),
+        Object.assign(tile('Tiebreaks won', s.tbPct == null ? DASH : s.tbPct.toFixed(1) + '%', tbn ? recordText(s.tw, s.tl) + ' ' + MIDDOT + ' ' + (tbn / s.n).toFixed(2) + ' played per match' : 'no tiebreak played', pp(s.tbPct, 50), 'vs tour at 50%'), tbn ? { role: 'tb', on: tbOn } : {}),
         { label: 'Games won', fig: s.gamePct == null ? DASH : s.gamePct.toFixed(1) + '%', sub: recordText(s.gw, s.gl) + ' ' + MIDDOT + ' ' + (s.n ? ((s.gw + s.gl) / s.n).toFixed(1) : DASH) + ' games per match',
           tail: gm == null ? '' : (gm >= 0 ? '+' : MINUS) + Math.abs(gm).toFixed(1) + ' games margin per match', tailColor: gm == null ? null : signColour(gm) },
         { label: 'Match shape', fig: s.n ? Math.round(100 * straight.length / s.n) + '%' : DASH, sub: 'in straight sets ' + MIDDOT + ' ' + rec(straight), tail: 'deciding sets ' + rec(decid) }
@@ -8026,6 +8027,11 @@
     var head = [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }].concat(view === 'results'
       ? [{ label: 'Price', align: 'right' }, { label: 'Opp', align: 'right' }, { label: 'Sets', align: 'right' }]
       : [{ label: 'Sets', align: 'right' }, { label: 'Games', align: 'right' }, { label: 'TB', align: 'right' }]);
+    // founder 2026-12-10: the Tiebreaks won tile lists this row's tiebreaks (square = that tiebreak, Won / Lost pills)
+    var TBL = tbOn ? splTbList(x.rows) : null;
+    if (TBL) return { name: x.label, code: x.group, win: S.scope, tiles: tiles, pills: TBL.pills, cols: TBL.cols, head: TBL.head, rows: TBL.rows,
+      foot: TBL.N + ' tiebreak' + (TBL.N === 1 ? '' : 's') + ' in these matches ' + MIDDOT + ' the square is the tiebreak ' + MIDDOT + ' click the tile again for all matches',
+      meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches ' + MIDDOT + ' ' + scopeLabel.toLowerCase() };
     return { name: x.label, code: x.group,
       meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches ' + MIDDOT + ' ' + scopeLabel.toLowerCase(),
       tiles: tiles, cols: FB_LIST_COLS, head: head, win: S.scope, foot: pickRole ? drillRoleNote(roleSets[pickRole].length, pickRole) : '',
@@ -8038,12 +8044,11 @@
     var kind = t.slice(0, i), arg = t.slice(i + 1);
     return kind === 'spltb' ? FB_BUILD.spltb(p) : kind === 'spl' ? FB_BUILD.spl(p, arg) : null;
   };
-  // the tiebreak box: every tiebreak in the window, deciding-set and first-set tiebreaks, his last ten
-  (typeof FB_BUILD === 'object' ? FB_BUILD : {}).spltb = function (p) {
-    var S = splModel(p, state.fb && state.fb.win);
-    if (S.st !== 'ready') return null;
-    var tbs = [];
-    splRowsFor(S.rows).forEach(function (r) {
+  // Every tiebreak of a set of matches, newest first, as a list a box can show: the W / L square is the TIEBREAK's
+  // result, so the opponent column reads "who he won it against / lost it to"; All · Won · Lost pills filter it.
+  function splTbList(rows) {
+    var tbs = [], M = 'font-family:\'IBM Plex Mono\',monospace;';
+    splRowsFor(rows).forEach(function (r) {
       if (r.sc.wo) return;
       var need = r.m.bo === 5 ? 5 : 3;
       (r.sc.sets || []).forEach(function (x, si) {
@@ -8053,28 +8058,14 @@
     });
     var LIST = state.lcDrillRes === 'won' || state.lcDrillRes === 'lost' ? state.lcDrillRes : 'all';
     var W = tbs.filter(function (t) { return t.won; }).length, N = tbs.length;
-    var dec = tbs.filter(function (t) { return t.set === 'dec'; }), decW = dec.filter(function (t) { return t.won; }).length;
-    var first = tbs.filter(function (t) { return t.first; }), firstW = first.filter(function (t) { return t.won; }).length;
-    var l10 = tbs.slice(0, 10), l10W = l10.filter(function (t) { return t.won; }).length;
-    var pct = N ? 100 * W / N : null, gap = pct == null ? null : Math.round((pct - 50) * 10) / 10;
-    var M = 'font-family:\'IBM Plex Mono\',monospace;';
-    var shown = tbs.filter(function (t) { return LIST === 'all' || (LIST === 'won') === t.won; });
-    // v4 §6 (reference tbBox): code = the window, meta ends on the matches behind the tiebreaks
-    return { name: 'Tiebreak record', code: S.scope === 'last52' ? 'Last 52 weeks' : 'Career',
-      meta: recordText(W, N - W) + (pct == null ? '' : ' ' + MIDDOT + ' ' + pct.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + N + ' tiebreaks ' + MIDDOT + ' ' + S.base.n + ' matches',
-      tiles: [
-        { label: 'Tiebreaks won', fig: pct == null ? DASH : pct.toFixed(1) + '%', sub: recordText(W, N - W) + ' ' + MIDDOT + ' ' + N + ' tiebreaks', tail: '' },   // v4 §6: no tour tiebreak figure is held (the 50% was a placeholder)
-        { label: 'Deciding-set tiebreaks', fig: dec.length ? Math.round(100 * decW / dec.length) + '%' : DASH, sub: recordText(decW, dec.length - decW) + ' ' + MIDDOT + ' ' + dec.length + ' played' },
-        { label: 'First-set tiebreaks', fig: first.length ? Math.round(100 * firstW / first.length) + '%' : DASH, sub: recordText(firstW, first.length - firstW) + ' ' + MIDDOT + ' ' + first.length + ' played' },
-        { label: 'Last 10', fig: recordText(l10W, l10.length - l10W), figColor: l10.length ? (l10W * 2 >= l10.length ? 'var(--pos)' : 'var(--neg)') : null, sub: 'his latest ' + l10.length + ' tiebreaks' }
-      ],
+    return { tbs: tbs, LIST: LIST, W: W, N: N,
       pills: [['all', 'All ' + MIDDOT + ' ' + N], ['won', 'Won ' + MIDDOT + ' ' + W], ['lost', 'Lost ' + MIDDOT + ' ' + (N - W)]].map(function (x) { return { hook: 'lc-drill-res', v: x[0], label: x[1], on: LIST === x[0] }; }),
-      win: S.scope, cols: FB_LIST_COLS.replace(/46px 46px 54px$/, '40px 64px'),   // founder 2026-12-10: the set's score at the right (the W / L square says who won it)
+      cols: FB_LIST_COLS.replace(/46px 46px 54px$/, '40px 64px'),   // founder 2026-12-10: the set's score at the right (the W / L square says who won it)
       head: [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }, { label: 'Set', align: 'right' }, { label: 'TB', align: 'right' }],
-      rows: shown.map(function (t) {
+      rows: tbs.filter(function (t) { return LIST === 'all' || (LIST === 'won') === t.won; }).map(function (t) {
         var r = t.r;
         return { id: null, hook: 'data-pp2="draw-sheet" data-v="' + r.i + '" ', cells: [
-          { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (t.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
+          { html: '<span title="' + (t.won ? 'Won this tiebreak' : 'Lost this tiebreak') + '" style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (t.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
           { html: fbDate(r.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
           { html: drawOppHtml(r), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
           { html: tournLinkHtml(tournDisplayName(r.m.t, null) || DASH, r.m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
@@ -8085,6 +8076,26 @@
           { html: t.x.p + '–' + t.x.o + (t.tb != null ? '(' + t.tb + ')' : ''), style: M + 'font-size:11.5px;font-weight:700;color:var(--text);text-align:right;white-space:nowrap;' }
         ] };
       }) };
+  }
+  // the tiebreak box: every tiebreak in the window, deciding-set and first-set tiebreaks, his last ten
+  (typeof FB_BUILD === 'object' ? FB_BUILD : {}).spltb = function (p) {
+    var S = splModel(p, state.fb && state.fb.win);
+    if (S.st !== 'ready') return null;
+    var T = splTbList(S.rows), tbs = T.tbs, LIST = T.LIST, W = T.W, N = T.N;
+    var dec = tbs.filter(function (t) { return t.set === 'dec'; }), decW = dec.filter(function (t) { return t.won; }).length;
+    var first = tbs.filter(function (t) { return t.first; }), firstW = first.filter(function (t) { return t.won; }).length;
+    var l10 = tbs.slice(0, 10), l10W = l10.filter(function (t) { return t.won; }).length;
+    var pct = N ? 100 * W / N : null, gap = pct == null ? null : Math.round((pct - 50) * 10) / 10;
+    // v4 §6 (reference tbBox): code = the window, meta ends on the matches behind the tiebreaks
+    return { name: 'Tiebreak record', code: S.scope === 'last52' ? 'Last 52 weeks' : 'Career',
+      meta: recordText(W, N - W) + (pct == null ? '' : ' ' + MIDDOT + ' ' + pct.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + N + ' tiebreaks ' + MIDDOT + ' ' + S.base.n + ' matches',
+      tiles: [
+        { label: 'Tiebreaks won', role: W ? 'won' : null, hook: 'lc-drill-res', v: LIST === 'won' ? 'all' : 'won', on: LIST === 'won', fig: pct == null ? DASH : pct.toFixed(1) + '%', sub: recordText(W, N - W) + ' ' + MIDDOT + ' ' + N + ' tiebreaks', tail: '' },   // v4 §6: no tour tiebreak figure is held (the 50% was a placeholder)
+        { label: 'Deciding-set tiebreaks', fig: dec.length ? Math.round(100 * decW / dec.length) + '%' : DASH, sub: recordText(decW, dec.length - decW) + ' ' + MIDDOT + ' ' + dec.length + ' played' },
+        { label: 'First-set tiebreaks', fig: first.length ? Math.round(100 * firstW / first.length) + '%' : DASH, sub: recordText(firstW, first.length - firstW) + ' ' + MIDDOT + ' ' + first.length + ' played' },
+        { label: 'Last 10', fig: recordText(l10W, l10.length - l10W), figColor: l10.length ? (l10W * 2 >= l10.length ? 'var(--pos)' : 'var(--neg)') : null, sub: 'his latest ' + l10.length + ' tiebreaks' }
+      ],
+      pills: T.pills, win: S.scope, cols: T.cols, head: T.head, rows: T.rows };
   };
 
   function renderSplitsModal(p) {

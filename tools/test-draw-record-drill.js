@@ -302,7 +302,21 @@ H.check('C11 · the tiebreak box: every 7–6 set of the counted matches, Won / 
   fb = box(I, '', 'spltb');
   assert(fb.rows.every(r => r.cells.length === 8 && /var\(--neg\)/.test(r.cells[0].html) && /^[67]–[67](\(\d+\))?$/.test(r.cells[7].html)) && fb.rows.length < n, 'Lost filter; the set score at the right, no Won / Lost words');
   assert(fb.tiles.every(t => !t.tail), 'one line under every figure');
+  // founder 2026-12-10: the Tiebreaks won tile is a filter (won tiebreaks; a second click = all)
   I.state.lcDrillRes = null;
+  fb = box(I, '', 'spltb');
+  assert(fb.tiles[0].role && fb.tiles[0].hook === 'lc-drill-res' && fb.tiles[0].v === 'won' && !fb.tiles[0].on, 'the tile is not a filter');
+  I.state.lcDrillRes = 'won';
+  fb = box(I, '', 'spltb');
+  assert(fb.tiles[0].on && fb.tiles[0].v === 'all' && fb.rows.length > 0 && fb.rows.every(r => /var\(--pos\)/.test(r.cells[0].html)), 'won filter');
+  I.state.lcDrillRes = null;
+  // … and in a row's Sets & games box it lists that row's tiebreaks (the square = the tiebreak)
+  I.state.splView = 'sets'; I.state.fb = { box: 'spl', v: 'Level|Grand Slams', role: 'tb' };
+  fb = I.FB_BUILD.spl(P, 'Level|Grand Slams');
+  const gs = S.groups.Level.find(x => x.label === 'Grand Slams').s;
+  assert(fb.rows.length === gs.tw + gs.tl && fb.rows.length > 0 && fb.pills.length === 3 && fb.tiles[1].on === true, 'the row box does not list its tiebreaks: ' + fb.rows.length + ' vs ' + (gs.tw + gs.tl));
+  assert.strictEqual(fb.rows.filter(r => /var\(--pos\)/.test(r.cells[0].html)).length, gs.tw, 'squares = tiebreaks won');
+  I.state.splView = 'results'; I.state.fb = null;
   return n + ' tiebreaks';
 });
 
