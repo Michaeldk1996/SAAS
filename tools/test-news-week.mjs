@@ -184,7 +184,8 @@ test('Returning: the off-season is not an absence; a walkover is not a played ma
   assert.deepEqual(RET({ date: '2027-01-04', hist: [{ date: '2026-11-03', tournament: 'Metz' }] }), [], 'mutation: the off-season counted as time away');
   assert.equal(RET({ date: '2026-06-20', hist: [{ date: '2026-06-10', tournament: 'Stuttgart', walkover: true }, { date: '2026-04-20', tournament: 'Madrid' }] }).length, 1, 'mutation: a walkover counted as a match');
   assert.deepEqual(RET({ date: '2027-01-04', hist: [] }), [], 'mutation: a debut called a comeback');
-  assert.match(RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }] })[0].text, /No injury on file from his time away\.$/);
+  assert.match(RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }] })[0].text, /^Back after \d+ weeks: .* in [A-Za-z ]+\.$/);
+  assert.ok(!/injur/i.test(RET({ date: '2026-06-20', hist: [{ date: '2026-04-20', tournament: 'Madrid' }] })[0].text), 'mutation: an injury claim with no sign on file');
 });
 
 import { comebackFrom } from './news-ticker/returning.mjs';
@@ -215,7 +216,7 @@ test('Returning: 6+ months off the ATP Tour while playing lower down is told as 
   assert.deepEqual(RET({ date: '2026-09-01', hist: hist.filter((r) => r.date < '2026-09-01').concat([{ date: '2026-08-25', tournament: 'Como', level: 'chitf' }]) }), []);
   // a long absence of every match that is ALSO a long time off the tour says both, once
   const both = RET({ date: '2027-03-01', hist: [{ date: '2026-07-01', tournament: 'Braunschweig', level: 'chitf' }, { date: '2026-03-01', tournament: 'Indian Wells', level: 'atp' }] })[0];
-  assert.match(both.text, /^Back after \d+ months: Kyrgios plays his first match since Braunschweig on 1 Jul 2026, .* It is also his first tour-level match since Indian Wells on 1 Mar 2026\. No injury on file/);
+  assert.match(both.text, /^Back after \d+ months: Kyrgios plays his first match since Braunschweig on 1 Jul 2026, .* It is also his first tour-level match since Indian Wells on 1 Mar 2026\.$/);
 });
 
 test('off the tour: 9 months when he kept playing lower down, 6 months when he played very little', () => {

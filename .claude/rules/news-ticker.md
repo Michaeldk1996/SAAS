@@ -472,7 +472,8 @@ retirement, no walkover — the board first, then the draw store's frozen copies
   `RETURN_MIN_DAYS` 42 days of the season without a played match (career history, any level; a walkover or an
   unconfirmed row is not played), as soon as the match is on the board. The off-season (24 Nov – 31 Dec) is not counted
   as time away (without it 48 of 58 Brisbane / Hong Kong 2026 matches flagged a player; with it 6). It ends with the last
-  injury sign we hold from his time away, or "No injury on file from his time away." **Test:** `tools/test-news-week.mjs`.
+  injury sign we hold from his time away; with none it says nothing about injury (founder 2026-12-10: never "No injury
+  on file" — an injury we have not heard of is not no injury). **Test:** `tools/test-news-week.mjs`.
 - **Injury watch** (`injury-<player>-<first day>` in `news-ticker/injuries-<season>.json`, category Injuries): every sign
   we hold for a player — a medical timeout (call and score, never a body part), a withdrawal (reason or "no reason
   given"), a walkover given (dropped when the draw sheet lists the withdrawal), a retirement, an injury quote whose label

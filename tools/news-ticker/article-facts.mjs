@@ -11,11 +11,17 @@ const SIDE = '(?:(?:left|right|lower|upper)\\s+)?';
 const NAME = "([A-Z][\\p{L}'’-]+(?:\\s+(?:de|del|van|von|da|di|le|la|[A-Z][\\p{L}'’-]+)){0,3})";
 const EVENT = "((?:the\\s+)?[A-Z][\\p{L}'’.-]+(?:\\s+(?:de|of|[A-Z0-9][\\p{L}0-9'’.-]*)){0,4})";
 const SPECULATIVE = /\b(could|might|may|would|reportedly|rumou?r|rumou?red|expected to|likely|hop(?:e|es|ing) to|plans? to|planning to|considering|set to|aims? to|not|n't|never|denied|if)\b/i;
+// founder 2026-12-10 ("widen it"): the reports said "has undergone a \"minor\" operation", "undergoes knee surgery", "on his
+// troublesome right knee" — every wording of one fact, the same checks after it
+const OP_VERB = '(underwent|has undergone|has had|had|undergoes|is undergoing|will undergo|is to undergo|will have)';
+const OP_MOD = '(?:["“”]?(?:successful|minor|arthroscopic|keyhole|small)["“”]?\\s+)*';
+const OP_NOUN = '(?:surgery|operation|procedure)';
+const OP_ADJ = '(?:troublesome|bothersome|injured|ailing|painful|problematic|sore)';
 // [kind, regex, (match) -> our line]
 const RULES = [
-  ['surgery', new RegExp(`\\b(underwent|has undergone|had|will undergo|is to undergo|will have)\\s+(?:successful\\s+|minor\\s+|arthroscopic\\s+)*(?:an?\\s+)?surgery\\s+on\\s+(?:his|the)\\s+(${SIDE}${BODY})\\b`, 'iu'),
+  ['surgery', new RegExp(`\\b${OP_VERB}\\s+${OP_MOD}(?:an?\\s+)?${OP_MOD}${OP_NOUN}\\s+on\\s+(?:his|the)\\s+(?:${OP_ADJ}\\s+)?(${SIDE}${BODY})\\b`, 'iu'),
     (m) => `${/will|is to/i.test(m[1]) ? 'will have' : 'had'} surgery on his ${m[2].toLowerCase()}`],
-  ['surgery', new RegExp(`\\b(underwent|has undergone|had|will undergo|is to undergo|will have)\\s+(?:successful\\s+|minor\\s+|arthroscopic\\s+)*(?:an?\\s+)?(${SIDE}${BODY})\\s+surgery\\b`, 'iu'),
+  ['surgery', new RegExp(`\\b${OP_VERB}\\s+${OP_MOD}(?:an?\\s+)?${OP_MOD}(${SIDE}${BODY})\\s+${OP_NOUN}\\b`, 'iu'),
     (m) => `${/will|is to/i.test(m[1]) ? 'will have' : 'had'} surgery on his ${m[2].toLowerCase()}`],
   ['coach', new RegExp(`\\b(?:has\\s+)?(?:split|parted ways|separated|ended (?:his|their) (?:partnership|collaboration))\\s+(?:from|with)\\s+(?:his\\s+)?(?:long-?time\\s+|former\\s+)?coach\\s+${NAME}`, 'u'),
     (m) => `split with his coach ${m[1]}`],
@@ -32,7 +38,9 @@ const RULES = [
 export function factsFromParagraphs({ pars, players, url, sourceName, published }) {
   const out = new Map();
   for (const par of pars || []) for (const s of String(par).split(/(?<=[.!?])\s+(?=[A-Z“"])/)) {
-    if (/[“”"]/.test(s)) continue;                               // a quote is the player's words, not a stated fact
+    // a quote is the player's words, not a stated fact; one word in quote marks ('a "minor" operation') is the writer's
+    const qm = (s.match(/[“”"]/g) || []).length;
+    if (qm % 2 || /[“"][^”"]*\s[^”"]*[”"]/.test(s)) continue;
     // history, not news: "who had knee surgery in 2023", "last year", "two years ago"
     const yr = String(published || '').slice(0, 4);
     if (/\b(last (?:year|season)|previously|in the past|years? ago|months ago|back in|earlier in his career|former)\b/i.test(s)

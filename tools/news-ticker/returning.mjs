@@ -77,8 +77,9 @@ export function returningItems({ cards, name, key, season, history, signs = [], 
         const tourToo = longOffTour && lastTour !== last ? ` It is also his first tour-level match since ${since(lastTour)}.` : '';
         const id = `return-${pk}-${ek(m)}`;
         out.push({ ...base, id, timestamp: prevTs(id) || nowIso,
-          text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${span(days(last.date, m.date))}: ${who} plays his first match since ${since(last)}, ${vs}.${tourToo} `
-            + (sign ? `Last on file from his time away: ${dmy(sign.at)}${sign.event ? ', ' + sign.event : ''}, ${sign.text}.` : 'No injury on file from his time away.'),
+          text: `Back${from ? ' ' + comebackFrom(from.reason) : ''} after ${span(days(last.date, m.date))}: ${who} plays his first match since ${since(last)}, ${vs}.${tourToo}`
+            // founder 2026-12-10: say nothing when we hold no sign; "no injury on file" reads as "no injury", which we cannot know
+            + (sign ? ` Last on file from his time away: ${dmy(sign.at)}${sign.event ? ', ' + sign.event : ''}, ${sign.text}.` : ''),
           lastMatch: { date: last.date, tournament: last.tournament || null, level: last.level || null }, absenceDays: days(last.date, m.date), seasonDaysAway: gap,
           basis: 'career history (his last played match) and the injury watch signs' });
       } else {

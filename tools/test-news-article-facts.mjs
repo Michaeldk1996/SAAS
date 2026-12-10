@@ -16,6 +16,11 @@ test('surgery, coach and schedule lines in our words', () => {
 });
 test('never a guess: speculation, quotes, history, two players, no player', () => {
   assert.deepEqual(f('Ruud could undergo surgery on his knee.'), [], 'mutation: "could" kept');
+  // founder 2026-12-10, the Sinner reports (ESPN, Sky, Tennishead): every wording of the same fact
+  assert.deepEqual(f('Jannik Sinner has undergone a "minor" operation on his bothersome right knee after it didn\'t respond well enough to other treatments.'), ['2:surgery:had surgery on his right knee']);
+  assert.deepEqual(f('Jannik Sinner undergoes surgery on his right knee.'), ['2:surgery:had surgery on his right knee']);
+  assert.deepEqual(f('Jannik Sinner undergoes successful knee surgery.'), ['2:surgery:had surgery on his knee']);
+  assert.deepEqual(f('Sinner said "it was a minor operation on my knee".'), [], 'mutation: a quoted sentence kept');
   assert.deepEqual(f('Sinner reportedly split with his coach Darren Cahill.'), [], 'mutation: "reportedly" kept');
   assert.deepEqual(f('“I had surgery on my knee,” Ruud said.'), [], 'mutation: a quote kept');
   assert.deepEqual(f('Ruud, who had surgery on his knee in 2023, won today.'), [], 'mutation: an old surgery told as news');
