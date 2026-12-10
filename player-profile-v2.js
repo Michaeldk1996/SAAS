@@ -431,7 +431,11 @@
         '.pp2-crec:active .pp2-crn{transform:translateY(0) scale(.985);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 42%, transparent);}' +
         '.pp2-csrow{transition:box-shadow .16s ease,transform .16s ease;}' +
         '.pp2-csrow:hover{border-radius:10px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);transform:translateY(-1px);}' +
-        '.pp2-csrow:active{transform:translateY(0) scale(.997);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);}'
+        '.pp2-csrow:active{transform:translateY(0) scale(.997);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);}' +
+        // the box behind a figure: its two clickable tiles (As favourite / As underdog) lift the same way
+        '.pp2-drillrole{transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease;}' +
+        '.pp2-drillrole:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+        '.pp2-drillrole:active{transform:translateY(0) scale(.99);}'
       : '') +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
@@ -17120,7 +17124,7 @@
   // click, repaint and when the pointer leaves.
   // Every clickable ROW on the profile takes it (all boxes): surface rows, Level & round and tournament rows, Court speed
   // bands, Market edge and Match-up bands. Tiles and menu options keep their own hover.
-  var GLIDE_SEL = (CAREER_HOVER === 'lift' ? '' : '.pp2-crec, .pp2-csrow, ') + '.pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"], .pp2-drillrole';   // + the clickable stat tiles
+  var GLIDE_SEL = (CAREER_HOVER === 'lift' ? '' : '.pp2-crec, .pp2-csrow, ') + '.pp2-v5row[data-pp2], .pp2-trow, .pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"]' + (CAREER_HOVER === 'lift' ? '' : ', .pp2-drillrole');   // + the clickable stat tiles
   var GLIDE_BLEED = '.pp2-mkband, .pp2-mrow';   // rows whose old hover bled 10px past each side
   var glideEl = null, glideOn = false;
   function glideRect(el) {

@@ -701,7 +701,8 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
   - **Profile box hover (founder 2026-12-10): the lift, box by box.** The founder picked the **lift** over the gliding
     light, and the boxes move to it one at a time on his word. **Career record = lift** (`CAREER_HOVER = 'lift'`): a
     hairline white ring fades in tight round the number (Record by season figures, year labels, the Career row) or round
-    the row (Record by surface) and it rises 1px; it presses down on click. No fill, no blue, no light. **Every other
+    the row (Record by surface) and it rises 1px; it presses down on click. No fill, no blue, no light. The box behind a
+    figure follows it: its two clickable tiles (As favourite / As underdog) lift the same way. **Every other
     box keeps the gliding white light for now** (`GLIDE_SEL`: one faint `--text` 7% light that slides to the hovered row,
     tile or Calendar cell) until he moves it. Neither hover fills a row's own background. **Test:** hover "20–4" in
     Career record: a ring about 16px wider than the number, `translateY(-1px)`, and no glide element lit.
