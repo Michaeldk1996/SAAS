@@ -794,7 +794,8 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     closes); an empty set is a dash, not clickable. **Test:** `tools/test-pp4-styles.js` (five labels, no tile has a
     tail), `tools/test-pp2-reconcile.js`; with a tile on, the list length equals that tile's W + L.
   - **Match-up record → Record tab polish (founder 2026-12-10).** A dot at the top of the chart carries its label
-    UNDER it (above, "1–0" on a 100% dot ran into the card's title); in every Window × Surface combination no chart
+    UNDER it (above, "1–0" on a 100% dot ran into the card's title) — only a label that would really leave the chart's
+    top; a Best / Toughest chip stays ABOVE its dot and never sits on the average line; in every Window × Surface combination no chart
     label touches another label, a dot or the title, and nothing is cut off. With a filter tile on, the archetype box
     prints the note line of every other filter box ("7 matches as underdog · click the tile again for all matches").
 An archetype he has not faced in the window is left out of the table (founder 2026-12-10: "Yes, hide them"; the

@@ -13992,7 +13992,8 @@
       var size = Math.round(14 + d.n / maxN * 20), mk = MK[d.name], on = sel === d.name, x = xOf(i).toFixed(1) + '%', y = top(d.pct);
       var under = AVG != null && d.pct < AVG && (d.pct - LO) / (HI - LO) * H > size / 2 + 34;
       // founder 2026-12-10 polish: a dot at the top of the chart carries its label UNDER it — above, it ran into the card's title
-      if (frac(d.pct) * H < size / 2 + (MK[d.name] ? 34 : 22)) under = true;
+      // only when the label would really leave the chart's top (20px of air sit between the chart and the title)
+      if (frac(d.pct) * H < size / 2 + (MK[d.name] ? 5 : 2)) under = true;
       var sg = under ? '' : '-';
       var tip = d.thin ? recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches' : d.name + ' ' + MIDDOT + ' ' + recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + d.n + ' matches';
       var lit = on || mk;
