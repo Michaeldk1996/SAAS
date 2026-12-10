@@ -200,7 +200,7 @@ const mutants = [
   ['colour by value instead of the engine tag', "var hue = c.tag === 'up' ? 'var(--pos)' : c.tag === 'down' ? 'var(--neg)' : null;",
     "var hue = 100 * w / n >= 85 ? 'var(--pos)' : 'var(--neg)';", /engine gap tag/],
   ['Set 4 / 5 lose "best of 5 only"', "['Set 4', 'best of 5 only'], ['Set 5', 'best of 5 only']", "['Set 4', ''], ['Set 5', '']", /best of 5 only/],
-  ['the gap leaves the hover title', "' ' + MIDDOT + ' ' + gapTxt + ' vs this pair across all sets'", "''", /hover title/],
+  ['the gap leaves the hover title', "' ' + MIDDOT + ' ' + gapTxt + ' vs the same game across all sets'", "''", /hover title/],
   ['the scope is ignored (every scope draws all surfaces)', "var M = ltModel(p), S = M.S, node = M.hbNode;", "var M = ltModel(p), S = M.S, node = 'all';", /clay scope|unheld scope/],
 ];
 console.log('\n  mutation controls\n');

@@ -17029,8 +17029,9 @@
     var st = model ? hbStripModel(model) : null;
     var counts = model ? ltHeatCounts(p, mode, node, S) : null;
     var games = st ? st.n : null;
-    var covTip = cov ? 'Parsed from ' + cov.matches + ' of ' + sn + '’s matches ' + MIDDOT + ' ' + cov.svcGames + ' service games' +
-      (cov.from && cov.to ? ' ' + MIDDOT + ' ' + cov.from + ' ' + ENDASH + ' ' + cov.to : '') : '';
+    var hbDay = function (d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(d)); return m ? +m[3] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : String(d); };
+    var covTip = cov ? 'Read from ' + cov.matches + ' of ' + sn + '’s matches ' + MIDDOT + ' ' + Number(cov.svcGames).toLocaleString('en-US') + ' service games' +
+      (cov.from && cov.to ? ' ' + MIDDOT + ' ' + hbDay(cov.from) + ' ' + ENDASH + ' ' + hbDay(cov.to) : '') : '';
     var eyebrow = ltScopeTxt(S) + (node === 'all' && cov ? ' ' + MIDDOT + ' ' + cov.matches + ' matches' : '') +
       (games ? ' ' + MIDDOT + ' ' + games.toLocaleString('en-US') + ' ' + (mode === 'break' ? 'return' : 'service') + ' games' : '');
     var body;
@@ -17045,16 +17046,16 @@
         'on all surfaces, clay or grass, with no other filter.</div>';
     } else {
       var tile = function (cap, value, sub) {
-        return '<div style="padding:13px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:1.25px solid var(--edge-6);border-radius:12px;">' +
-          '<span style="' + LT_CAPS + '">' + esc(cap) + '</span><span style="' + LT_MONO + 'font-size:20px;font-weight:700;color:' + (value === DASH ? 'var(--text-label)' : 'var(--text)') + ';">' +
-          esc(value) + '</span><span style="' + LT_MONO + 'font-size:11.5px;color:var(--text-label);">' + esc(sub) + '</span></div>';
+        return '<div style="padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;border:1.25px solid var(--pp-x-edge-9);border-radius:11px;">' +
+          '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);white-space:nowrap;">' + esc(cap) + '</span><span style="' + LT_MONO + 'font-size:20px;font-weight:700;line-height:1.1;color:' + (value === DASH ? 'var(--text-label)' : 'var(--text)') + ';">' +
+          esc(value) + '</span><span style="font-size:11.5px;color:var(--text-label);white-space:nowrap;">' + esc(sub) + '</span></div>';
       };
-      var pairSub = function (q) { return q ? q.label + ' ' + MIDDOT + ' ' + q.w + ' of ' + q.n : 'no pair on ' + MIN + '+ games'; };
+      var pairSub = function (q) { return q ? q.label + ' ' + MIDDOT + ' ' + q.w + ' of ' + q.n : 'none on ' + MIN + '+ games'; };
       var tiles = '<div data-hb="strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">' +
-        tile((mode === 'break' ? 'Break' : 'Hold') + ' rate ' + MIDDOT + ' all', st.n ? (100 * st.won / st.n).toFixed(1) + '%' : DASH,
+        tile(mode === 'break' ? 'Return games broken' : 'Service games held', st.n ? (100 * st.won / st.n).toFixed(1) + '%' : DASH,
           st.n ? st.won.toLocaleString('en-US') + ' of ' + st.n.toLocaleString('en-US') + ' games' : DASH) +
-        tile('Best pair', st.best ? st.best.pct + '%' : DASH, pairSub(st.best)) +
-        tile('Weakest pair', st.worst ? st.worst.pct + '%' : DASH, pairSub(st.worst)) + '</div>';
+        tile('Best game', st.best ? st.best.pct + '%' : DASH, pairSub(st.best)) +
+        tile('Weakest game', st.worst ? st.worst.pct + '%' : DASH, pairSub(st.worst)) + '</div>';
       var heads = '<span></span>' + [['All sets', ''], ['Set 1', ''], ['Set 2', ''], ['Set 3', ''], ['Set 4', 'best of 5 only'], ['Set 5', 'best of 5 only']].map(function (h) {
         return '<span style="display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:4px;"><span style="' + LT_CAPS + '">' + h[0] +
           '</span><span style="font-size:10.5px;color:var(--text-label);height:13px;">' + h[1] + '</span></span>';
@@ -17082,7 +17083,7 @@
             w + ' of ' + n + '</span></span>';
           var hue = c.tag === 'up' ? 'var(--pos)' : c.tag === 'down' ? 'var(--neg)' : null;
           var gapTxt = E.gapText ? E.gapText(c.gap) : '';
-          return '<span data-pp2="hb-cell" data-tier="full" data-tag="' + esc(c.tag || 'even') + '" title="' + esc(tipHead + ' ' + MIDDOT + ' ' + gapTxt + ' vs this pair across all sets') + '" style="' + CELL +
+          return '<span data-pp2="hb-cell" data-tier="full" data-tag="' + esc(c.tag || 'even') + '" title="' + esc(tipHead + ' ' + MIDDOT + ' ' + gapTxt + ' vs the same game across all sets') + '" style="' + CELL +
             'align-items:center;background:' + (hue ? 'color-mix(in srgb, ' + hue + ' 16%, transparent)' : 'color-mix(in srgb, var(--text) 3%, transparent)') + ';' +
             'border:1px solid ' + (hue ? 'color-mix(in srgb, ' + hue + ' 40%, transparent)' : 'color-mix(in srgb, var(--text) 7%, transparent)') + ';">' +
             '<span style="' + LT_MONO + 'font-size:14px;font-weight:700;color:' + (hue || 'var(--text)') + ';white-space:nowrap;">' + Math.round(100 * w / n) + '%</span>' +
@@ -17092,12 +17093,12 @@
       }).join('');
       var sw = function (bg, bd) { return '<span style="width:12px;height:12px;border-radius:3px;box-sizing:border-box;' + (bg ? 'background:' + bg + ';' : '') + 'border:1px solid ' + bd + ';"></span>'; };
       var legend = '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--text-label);">' +
-        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--pos) 16%, transparent)', 'color-mix(in srgb, var(--pos) 40%, transparent)') + '4+ pts above this pair across all sets</span>' +
-        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--neg) 16%, transparent)', 'color-mix(in srgb, var(--neg) 40%, transparent)') + '4+ pts below</span>' +
-        '<span style="display:flex;align-items:center;gap:7px;">' + sw(null, 'var(--edge-10)') + 'Under ' + MIN + ' games: count only, no rate, no colour</span></div>';
+        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--pos) 16%, transparent)', 'color-mix(in srgb, var(--pos) 40%, transparent)') + '4+ points above the same game across all sets</span>' +
+        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--neg) 16%, transparent)', 'color-mix(in srgb, var(--neg) 40%, transparent)') + '4+ points below</span>' +
+        '<span style="display:flex;align-items:center;gap:7px;">' + sw(null, 'var(--edge-10)') + 'Under ' + MIN + ' games: count only</span></div>';
       body = tiles + '<div class="pp2-hb-grid" style="display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:6px;align-items:stretch;">' + heads + cells + '</div>' + legend;
     }
-    var modes = '<span data-pp2-seg="hb-mode" style="display:flex;gap:3px;border:1.25px solid var(--edge-6);border-radius:9px;padding:3px;">' +
+    var modes = '<span data-pp2-seg="hb-mode" style="display:flex;gap:3px;background:var(--inner);border:1px solid ' + EDGE_8 + ';border-radius:10px;padding:3px;">' +
       HB_MODES.map(function (t) {
         var on = t.id === mode;
         return '<span data-pp2="hb-mode" data-v="' + t.id + '" style="cursor:pointer;padding:5px 14px;border-radius:7px;font-size:11.5px;font-weight:' + (on ? 700 : 600) + ';' +
@@ -17108,10 +17109,9 @@
       'border-radius:14px;padding:20px 22px 22px;box-shadow:var(--pp-x-shadow-box);display:flex;flex-direction:column;gap:18px;box-sizing:border-box;cursor:default;" role="dialog" aria-modal="true">' +
       '<div data-pp2-mhead="1" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;' + LT_STICKY_HEAD + 'margin-bottom:-12px;">' +
         '<div style="display:flex;flex-direction:column;gap:6px;">' +
-          '<span data-hb="eyebrow"' + (covTip ? ' title="' + esc(covTip) + '"' : '') + ' style="' + LT_CAPS + '">' + esc(eyebrow) + '</span>' +
-          '<span style="font-size:18px;font-weight:800;letter-spacing:-0.015em;">Hold / break heatmap</span>' +
-          '<span style="font-size:12.5px;color:var(--text-label);">' + esc(p.name || sn) + ' ' + MIDDOT + ' how often he ' + (mode === 'break' ? 'broke serve' : 'held serve') +
-            ' in each game pair, overall and by set</span>' +
+          // founder 2026-12-10: the head of every other profile box, title then one grey line (the caps line above the title and the second sentence are gone)
+          '<span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;">' + (mode === 'break' ? 'Breaks of serve' : 'Holds of serve') + ' by game</span>' +
+          '<span data-hb="eyebrow"' + (covTip ? ' title="' + esc(covTip) + '"' : '') + ' style="font-size:12.5px;color:var(--text-label);">' + esc(eyebrow) + '</span>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:12px;">' + modes + LT_CLOSE('heat-close') + '</div>' +
       '</div>' + body + '</div>', 'heat-scrim');

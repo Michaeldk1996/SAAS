@@ -875,6 +875,12 @@ An archetype he has not faced in the window is left out of the table (founder 20
     shows only those matches, with a line under the tiles saying so; clicking it again shows all. A point-by-point row
     keeps no list, so its role tiles are not clickable; with no role split it shows Rate and Vs tour only.
     **Test:** `tools/test-pp7.js` "spot box tiles", `tools/test-situational-roles.js`.
+  - **Hold / break heatmap box polish (founder 2026-12-10).** Head = the other boxes': title ("Holds of serve by game" /
+    "Breaks of serve by game", following the Hold | Break switch) over ONE grey line (window · surface · matches ·
+    games; no caps line above the title, no second sentence). Tiles = the other boxes' tiles: Service games held /
+    Return games broken · Best game · Weakest game. Legend: "4+ points above the same game across all sets" · "4+
+    points below" · "Under 10 games: count only". The hover on the grey line prints the count with its thousands
+    separator and dates as "18 Dec 2024". The colour rule is unchanged (TEN-417).
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

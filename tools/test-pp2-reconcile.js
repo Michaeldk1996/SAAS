@@ -4131,7 +4131,8 @@ check('the modal states its own match count, never the career total', () => {
     // renderer that stops stating the count still can.
     assert(html.indexOf(String(cov.matches)) > -1,
       `${p.name}: the heat layer does not state its parsed match count`);
-    assert(html.indexOf(String(cov.svcGames)) > -1,
+    // founder 2026-12-10 (heatmap polish): the count is printed with its thousands separator
+    assert(html.indexOf(String(cov.svcGames)) > -1 || html.indexOf(Number(cov.svcGames).toLocaleString('en-US')) > -1,
       `${p.name}: the heat layer does not state its service-game count`);
     // The LAUNCHER deliberately carries no count: the export's card is title /
     // mono subtitle / one figure / "Open ›" and nothing else, and the figure it
