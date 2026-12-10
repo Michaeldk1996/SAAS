@@ -218,7 +218,7 @@ H.check('C2 · On the price = Σ flat 1u over the counted priced rows, with its 
   const pr = rows.filter(r => r.cents != null), sum = pr.reduce((a, r) => a + r.cents, 0);
   const want = (sum < 0 ? '−' : '+') + (Math.abs(sum) / 100).toFixed(2) + 'u';
   // founder 2026-11-14 ("use units"): the units are the figure, the yield and the priced count the sub line
-  assert(t.fig === want && t.sub.includes('on ' + pr.length + ' of 90 priced'), t.fig + ' / ' + t.sub + ' vs ' + want);
+  assert(t.fig === want && t.sub.includes(' ' + pr.length + ' of 90 priced'), t.fig + ' / ' + t.sub + ' vs ' + want);
   return t.fig + ' · ' + t.sub;
 });
 H.check('C3 · prices pending → the tile and the price cells are blank (never 0, never —); failed → "prices unavailable"', () => {

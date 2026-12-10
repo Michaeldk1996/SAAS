@@ -1780,7 +1780,7 @@
     return String((p && p.name) || '').replace(/\./g, ' ').split(/[\s-]+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
   }
   function subjAvatarHtml() {
-    return '<span data-pp2-subjav="1" title="His closing price" style="display:inline-flex;vertical-align:middle;width:20px;height:20px;margin:-4px 0;border-radius:50%;' +
+    return '<span data-pp2-subjav="1" title="His closing price" style="display:inline-flex;vertical-align:top;width:20px;height:20px;margin:0 0 -6px;border-radius:50%;' +   // founder 2026-12-10: hangs DOWN into the head's padding; centred on the text it rose above a sticky head and the scroller cut its top
       'background:var(--pp-x-lifted);border:1px solid var(--edge-16);align-items:center;justify-content:center;font-family:var(--font-words);font-size:8.5px;' +
       'font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);box-sizing:border-box;">' + esc(subjIni()) + '</span>';
   }
@@ -7867,7 +7867,7 @@
         S.join === 'pending' ? { label: 'On the price', fig: '<span data-pp2-pending="spl-pl">&nbsp;</span>', sub: '&nbsp;', tail: '' }
           : S.join !== 'ready' ? { label: 'On the price', fig: DASH, figColor: 'var(--text-label)', sub: 'prices unavailable', tail: '' }
           : { label: 'On the price', fig: priced.length ? signed(units, 2, 'u') : DASH,
-            sub: priced.length ? signed(100 * units / priced.length, 1, '%') + ' yield ' + MIDDOT + ' flat 1u on ' + priced.length + ' of ' + counted.length + ' priced' : 'no price on record',
+            sub: priced.length ? signed(100 * units / priced.length, 1, '%') + ' yield ' + MIDDOT + ' ' + priced.length + ' of ' + counted.length + ' priced' : 'no price on record',
             tail: 'fav ' + wl(fav) + ' ' + MIDDOT + ' dog ' + wl(dog) },
         // v4 §6 · the Grand Slams row's 4th tile is his Over 3.5 sets record (best-of-5 matches that went 4 or 5 sets)
         x.label === 'Grand Slams' && o35
@@ -9954,7 +9954,7 @@
     var rng = B[1].replace(/ /g, '');
     var pp = function (x) { return signed(x, 1, 'pp'); };
     var lossTile = { label: 'Losses', fig: String(b.l),
-      sub: shortest ? 'shortest loss ' + shortest.price.toFixed(2) + ' ' + MIDDOT + ' ' + esc(mkOppName(shortest.opp)) + ', ' + esc(tournDisplayName(shortest.event, null) || '') : 'no loss in this band',
+      sub: shortest ? 'shortest loss ' + shortest.price.toFixed(2) + ' ' + MIDDOT + ' ' + esc(mkOppName(shortest.opp)) : 'no loss in this band',   // founder 2026-12-10: one line; the event is on his row in the list below
       tail: losses.length ? 'last loss ' + fbDate(losses[0].date) : '' };
     var tiles = thin ? [
       { label: 'Record', fig: recordText(b.w, b.l), sub: b.n + ' matches', tail: 'too few matches for a rate' },
@@ -14129,7 +14129,7 @@
     // v4 §7 · the archetype box. Retirements count in the record and the yield, never in deciding / straight sets.
     var tiles = d.thin ? [
       { label: 'Win rate', fig: recordText(d.w, d.l), sub: nm(d.n) + ' ' + MIDDOT + ' under ' + F },
-      { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' no figure under ' + F + ' matches', tail: yTail, tailColor: 'var(--text-soft)' },
+      { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' none under ' + F + ' matches', tail: yTail, tailColor: 'var(--text-soft)' },
       favTile,
       { label: 'Deciding sets', fig: dec.length ? wl(dec) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)', sub: str.length ? wl(str) + ' in straight sets' : '' }
     ] : [
