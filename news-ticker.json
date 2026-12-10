@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T21:40:58.645Z",
+ "generatedAt": "2026-12-10T22:00:59.631Z",
  "tournaments": [
   {
    "key": "2793",
@@ -11,8 +11,8 @@
     "conditions": 1,
     "report": 7
    },
-   "latestTimestamp": "2026-12-10T21:30:06.589Z",
-   "updatedAt": "2026-12-10T21:40:58.645Z"
+   "latestTimestamp": "2026-12-10T21:48:55.868Z",
+   "updatedAt": "2026-12-10T22:00:59.631Z"
   },
   {
    "key": "mto",
@@ -200,17 +200,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-10T21:30:06.589Z",
+   "timestamp": "2026-12-10T21:48:55.868Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 7 matches: service games held 79% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.9 aces a match, 0 of 25 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "317b76c492b38c89",
+   "sourceHash": "2679b0fa7ebba5b7",
    "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-10T21:40:58.645Z",
-   "revision": 10,
+   "revisedAt": "2026-12-10T22:00:59.631Z",
+   "revision": 11,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1181,10 +1181,10 @@
       "tone": "good",
       "metric": "firstIn",
       "value": 79,
-      "baseline": 61,
+      "baseline": 62,
       "scope": "last52",
       "surface": "Hard",
-      "n": 18
+      "n": 19
      },
      {
       "player": "winner",
@@ -1204,7 +1204,7 @@
       "baseline": 24,
       "scope": "last52",
       "surface": "Hard",
-      "n": 18
+      "n": 19
      },
      {
       "player": "winner",
@@ -1216,7 +1216,7 @@
       "baseline": 50,
       "scope": "last52",
       "surface": "Hard",
-      "n": 18
+      "n": 19
      }
     ],
     "winner": {
@@ -1240,10 +1240,10 @@
    "sourceUrl": "pbp/12185245.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "145e567426f62217",
+   "sourceHash": "dd469f73a7fe0436",
    "publishedAt": "2026-12-09T22:11:07.418Z",
-   "revisedAt": "2026-12-10T20:40:32.887Z",
-   "revision": 2,
+   "revisedAt": "2026-12-10T22:00:59.631Z",
+   "revision": 3,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1939,6 +1939,18 @@
     "standouts": [
      {
       "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 81,
+      "won": 48,
+      "total": 59,
+      "baseline": 69,
+      "scope": "last52",
+      "surface": "All",
+      "n": 15
+     },
+     {
+      "player": "winner",
       "tone": null,
       "metric": "breakPoints",
       "saved": 5,
@@ -1973,10 +1985,10 @@
    "sourceUrl": "pbp/12185242.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "57fb23734220e5de",
+   "sourceHash": "dc6b28a412508b31",
    "publishedAt": "2026-12-09T15:56:00.858Z",
-   "revisedAt": "2026-12-10T20:40:32.887Z",
-   "revision": 3,
+   "revisedAt": "2026-12-10T22:00:59.631Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
