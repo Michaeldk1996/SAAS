@@ -242,6 +242,7 @@ const linesTile = (I2) => {
   const t = JSON.stringify(box);
   assert(/Expected cover rate/.test(t) && /the field on this line/.test(t), 'no Expected cover rate tile');
   assert(!/Average (games|sets) margin|Average total/.test(t), 'the Average margin tile is back');
+  assert(box.tiles.every(x => !x.tail), 'a second line under a figure (founder 2026-12-10: one line under every value)');
 };
 H.check('lines · the results box tiles are Cover rate · Last 20 · Expected cover rate · Reliability', () => linesTile(I));
 H.mustFail('CONTROL · the pre-ruling tile (Average games margin) fails', () => {

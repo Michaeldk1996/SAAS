@@ -9366,24 +9366,21 @@
     // founder 2026-11-26 (export, final lock): the third tile is Expected cover rate = the field's cover rate on this line
     // (the same Field figure the table prints); tail = his rate minus it, green / red. The Average games margin tile is gone.
     var expTile = function () {
-      var thinOrNone = thin || row.rate == null;
-      return { label: 'Expected cover rate', fig: fld && fld.rate != null ? fld.rate.toFixed(1) + '%' : DASH, sub: 'the field on this line',
-        tail: !fld || fld.rate == null ? 'no field rate for this line' : thinOrNone ? 'too few matches to compare' : signed(row.rate - fld.rate, 1, 'pp') + ' vs expected',
-        tailColor: !fld || fld.rate == null || thinOrNone ? null : signColour(Math.round((row.rate - fld.rate) * 10) / 10) };
+      return { label: 'Expected cover rate', fig: fld && fld.rate != null ? fld.rate.toFixed(1) + '%' : DASH, figColor: fld && fld.rate != null ? null : 'var(--text-label)',
+        sub: 'the field on this line' };
     };
+    // founder 2026-12-10 (Market edge polish): centred tiles with ONE line under each figure, as every other box.
+    // The gap vs the field rides in the Cover rate line (it is the same gap the Expected tile's old tail printed).
     var tiles = thin ? [
-      { label: 'Record', fig: rn ? recOf(rated) : DASH, sub: rn + ' matches', tail: 'too few matches for a rate' },
+      { label: 'Record', fig: rn ? recOf(rated) : DASH, sub: rn + ' matches' },
       { label: 'Last 20', fig: recOf(last20), sub: 'his ' + last20.length + ' latest on this line' },
       expTile(),
-      { label: 'Reliability', fig: in10 == null ? DASH : in10 + ' in 10', sub: 'covers this line ' + MIDDOT + ' ' + rn + ' matches', tail: rn ? relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss : 'no completed match' }
+      { label: 'Reliability', fig: in10 == null ? DASH : in10 + ' in 10', sub: rn ? relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss : 'no completed match' }
     ] : [
-      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: recOf(rated) + ' ' + MIDDOT + ' ' + rn + ' matches',
-        tail: gap == null ? 'field ' + DASH : signed(gap, 1, 'pp') + ' vs the field at ' + fld.rate.toFixed(1) + '%', tailColor: gap == null ? null : signColour(gap) },
-      { label: 'Last 20', fig: r20 == null ? DASH : Math.round(r20) + '%', sub: recOf(last20) + ' ' + MIDDOT + ' his latest on this line',
-        tail: d20 == null ? '' : signed(d20, 1, 'pp') + ' vs his rate here', tailColor: d20 == null ? null : signColour(d20) },
+      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: recOf(rated) + ' ' + MIDDOT + ' ' + (gap == null ? rn + ' matches' : signed(gap, 1, 'pp') + ' vs the field') },
+      { label: 'Last 20', fig: r20 == null ? DASH : Math.round(r20) + '%', sub: recOf(last20) + (d20 == null ? ' ' + MIDDOT + ' his latest here' : ' ' + MIDDOT + ' ' + signed(d20, 1, 'pp') + ' vs his rate') },
       expTile(),
-      { label: 'Reliability', fig: in10 + ' in 10', sub: 'covers this line ' + MIDDOT + ' ' + rn + ' matches', tail: relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss,
-        tailColor: lcReliability(row.rate).colour }
+      { label: 'Reliability', fig: in10 + ' in 10', sub: relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss }
     ];
     var n = { all: all.length, cover: row.hit, miss: rn - row.hit, void: row.voids || 0, retired: row.retired || 0 };
     var pills = [['all', 'All'], ['cover', 'Covered'], ['miss', 'Missed'], ['void', 'Pushed'], ['retired', 'Retired']]
@@ -10094,22 +10091,21 @@
     var impl = ms.reduce(function (a, m) { return a + 1 / m.price; }, 0) / ms.length * 100;
     var losses = ms.filter(function (m) { return !m.won; });
     var shortest = losses.slice().sort(function (x, y) { return x.price - y.price; })[0];
-    var rng = B[1].replace(/ /g, '');
-    var pp = function (x) { return signed(x, 1, 'pp'); };
-    var lossTile = { label: 'Losses', fig: String(b.l),
-      sub: shortest ? 'shortest loss ' + shortest.price.toFixed(2) + ' ' + MIDDOT + ' ' + esc(mkOppName(shortest.opp)) : 'no loss in this band',   // founder 2026-12-10: one line; the event is on his row in the list below
-      tail: losses.length ? 'last loss ' + fbDate(losses[0].date) : '' };
+    var pp = function (x) { return signed(Math.round(x * 10) / 10 || 0, 1, 'pp'); };   // never "−0.0pp"
+    // founder 2026-12-10 (polish pass): the band box follows the other boxes — centred tiles, ONE line under each
+    // figure, "Backing him" (was "On the price"). The gap vs the tour rides in that one line where a tour figure exists.
+    var lossTile = { label: 'Losses', fig: String(b.l), figColor: b.l ? null : 'var(--text-label)',
+      sub: shortest ? 'shortest ' + shortest.price.toFixed(2) + ' ' + MIDDOT + ' ' + esc(mkOppName(shortest.opp)) : 'no loss in this band' };
     var tiles = thin ? [
-      { label: 'Record', fig: recordText(b.w, b.l), sub: b.n + ' matches', tail: 'too few matches for a rate' },
-      { label: 'On the price', fig: signed(b.u, 2, 'u'), figColor: signColour(b.u), sub: 'flat 1u stake', tail: b.n + ' priced' },
-      { label: 'Market expected', fig: Math.round(impl) + '%', sub: 'implied by his closing price', tail: 'no rate under ' + MK_FLOOR },
+      { label: 'Record', fig: recordText(b.w, b.l), sub: b.n + ' matches' },
+      { label: 'Backing him', fig: signed(b.u, 2, 'u'), figColor: signColour(b.u), sub: b.n + ' priced' },
+      { label: 'Market expected', fig: Math.round(impl) + '%', sub: 'implied by his closing price' },
       lossTile
     ] : [
-      { label: 'Win rate', fig: b.win.toFixed(1) + '%', sub: recordText(b.w, b.l) + ' ' + MIDDOT + ' ' + b.n + ' matches',
-        tail: tb && tb.winRate != null ? pp(b.win - tb.winRate) + ' vs tour at ' + rng : 'tour at ' + rng + ' ' + DASH, tailColor: tb && tb.winRate != null ? signColour(b.win - tb.winRate) : null },
-      { label: 'On the price', fig: signed(b.u, 2, 'u'), sub: signed(b.y, 1, '%') + ' yield ' + MIDDOT + ' flat 1u stake',
-        tail: tb && tb.yield != null ? pp(b.y - tb.yield) + ' vs tour at ' + rng : 'tour at ' + rng + ' ' + DASH, tailColor: tb && tb.yield != null ? signColour(b.y - tb.yield) : null },
-      { label: 'Market expected', fig: impl.toFixed(1) + '%', sub: 'implied by his closing price', tail: pp(b.win - impl) + ' actual vs implied', tailColor: signColour(b.win - impl) },
+      { label: 'Win rate', fig: b.win.toFixed(1) + '%', sub: recordText(b.w, b.l) + ' ' + MIDDOT + ' ' + (tb && tb.winRate != null ? pp(b.win - tb.winRate) + ' vs tour' : b.n + ' matches') },
+      { label: 'Backing him', fig: signed(b.u, 2, 'u'), figColor: signColour(b.u),
+        sub: signed(b.y, 1, '%') + ' yield ' + MIDDOT + ' ' + (tb && tb.yield != null ? pp(b.y - tb.yield) + ' vs tour' : b.n + ' priced') },
+      { label: 'Market expected', fig: impl.toFixed(1) + '%', sub: pp(b.win - impl) + ' actual vs implied' },
       lossTile
     ];
     var M = 'font-family:\'IBM Plex Mono\',monospace;';
@@ -15831,7 +15827,7 @@
       try {
         var fbo = FB_BUILD[state.fb.box](p, state.fb.v, ctx);
         // v5 §0.9 / §11.2: Level & round and Match-up open the row box with four centred tiles
-        if (fbo && /^(styles|spl|splbox|spltb)$/.test(state.fb.box)) fbo.v5 = true;
+        if (fbo && /^(styles|spl|splbox|spltb|mkband|lcline)$/.test(state.fb.box)) fbo.v5 = true;
         fbHtml = floatBoxHtml(fbo);
       } catch (e) { fbHtml = ''; }
     }

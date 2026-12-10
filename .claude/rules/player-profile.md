@@ -846,6 +846,16 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     border per cell broken at the column gaps. **Test:** a head cell's bottom border is 0; a row's top border is 1px
     and its cells' is 0.
     **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
+  - **Market edge boxes follow the other boxes (founder 2026-12-10: "clean, refine and polish Market edge").** The two
+    pages (Match winner, Derived lines) are unchanged. The box behind a price band and the box behind a derived line
+    carry centred tiles with ONE line under each figure (supersedes the caps tiles with tail lines, export lock
+    2026-11-26, for these two boxes). Band box: Win rate ("215–30 · −1.4pp vs tour") · **Backing him** (was "On the
+    price"; "−1.9% yield · −1.0pp vs tour") · Market expected ("−1.5pp actual vs implied") · Losses ("shortest 1.07 ·
+    M. Jaziri"); without a tour figure the line ends in the match / priced count. Line box: Cover rate ("459–253 ·
+    +10.7pp vs the field") · Last 20 ("16–4 · +15.5pp vs his rate") · Expected cover rate ("the field on this line") ·
+    Reliability ("reliable · longest miss streak 5"). A rounded zero gap prints "+0.0pp", never "−0.0pp". Rows and
+    list head are the shared box's (lift hover, Court speed head). **Test:** `tools/test-pp6.js` (line box: four
+    labels, no tile has a tail).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
