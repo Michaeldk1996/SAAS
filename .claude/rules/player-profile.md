@@ -804,6 +804,25 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     filter tile on, one grey line under the tiles says which and how to clear it ("61 matches as underdog · click the
     tile again for all matches"), as the tournament history box. **Test:** `.pp2-spdhead` is in `LIFT_ROWS`, not
     `LIFT_TILES`; no `.pp2-spdrow:hover` rule sets a background; the note line exists iff a filter tile is on.
+  - **Level & round follows the app's list (founder 2026-12-10, "Level & round: what the app changed, for the
+    website").** No figure on the page changes.
+    - *The "?":* seven lines only — Round · Rank · Vs his avg · Vs tour · Highlights · Backing · Source — under the
+      heading "Level & round"; no opening sentence, no scope chip, no Group / Win % / Tiebreaks / Hold / Break / Window
+      lines. Backing reads in units (the site's stake), not the app's 1%. The best-split note stays (Q1: the tile and
+      the box agree). It stays the site's popover; the app's "opens in place" is not copied.
+    - *Highlights:* "Best level" / "Worst level" (picked by the gap vs tour, so never "by win rate"); each box opens
+      its row's matches.
+    - *The match box behind a row (Results):* its own Last 52 weeks · Career switch in the head (`fb-win`; opens on the
+      page's window, never changes the page, clears the role filter); four tiles, one line each: Win rate · Backing him
+      ("±x.x% yield · N priced") · As favourite · As underdog (the one rule: win rate over "W–L · needs X%", filters,
+      note line). A match is on a side only with both closing prices, not a walkover, and the bet standing. No Tour
+      average, no Last 10 here, no Over 3.5 sets tile. List columns: Date · Opponent · Event · Rd · Score · his price ·
+      Opp · Sets ("3–1", white); no per-match P&L.
+    - *Sets & games:* "Tiebreaks won" with "17–6 · 0.43 played per match" (highlight box and row-box tile).
+    - *Tiebreak record box:* the same window switch; columns end Set · TB ("7–6(4)", white) — no Won / Lost word (the
+      square says it); every tile one line ("26–18 · 44 played").
+    - *Foot:* "18+. Bet responsibly." under the tables.
+    **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,

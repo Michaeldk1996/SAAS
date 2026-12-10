@@ -3921,6 +3921,12 @@
             '</span>' +
             '<span style="font-size:12.5px;color:var(--text-label);">' + (fb.meta || '') + '</span>' +
           '</div>' +
+          (fb.win ? '<span data-pp2-fbwin="1" style="display:flex;gap:3px;background:var(--inner);border:1px solid ' + EDGE_8 + ';border-radius:10px;padding:3px;flex:none;margin-left:auto;">' +
+            [['last52', 'Last 52 weeks'], ['career', 'Career']].map(function (t) {
+              var on = fb.win === t[0];
+              return '<span data-pp2="fb-win" data-v="' + t[0] + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-v5seg" style="cursor:pointer;white-space:nowrap;padding:5px 12px;' +
+                'border-radius:7px;font-size:12px;font-weight:' + (on ? 700 : 600) + ';color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';background:' + (on ? 'var(--selected)' : 'transparent') + ';">' + t[1] + '</span>';
+            }).join('') + '</span>' : '') +
           '<span data-pp2="fb-close" role="button" aria-label="Close" style="flex:none;width:32px;height:32px;border-radius:9px;' +
             'background:var(--wash-5);border:1.25px solid var(--edge-6);color:var(--text-label);cursor:pointer;display:flex;' +
             'align-items:center;justify-content:center;box-sizing:border-box;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" ' +
@@ -7617,10 +7623,10 @@
       tbPct: c.tw + c.tl ? 100 * c.tw / (c.tw + c.tl) : null, hold: c.sv ? 100 * c.held / c.sv : null,
       brk: c.ret ? 100 * c.broke / c.ret : null, acePct: c.pts ? 100 * c.aces / c.pts : null, dfPct: c.pts ? 100 * c.dfs / c.pts : null };
   }
-  function splModel(p) {
+  function splModel(p, win) {   // win: a match box's own window (it opens on the page's and never changes the page)
     var f = typeof window.pp2DrawMatches === 'function' ? window.pp2DrawMatches(p.key) : { st: 'none' };
     if (f.st !== 'ready') return { st: f.st };
-    var all = drawRowsFor(p, f.d), scope = state.splitScope === 'last52' ? 'last52' : 'career', cut = f.d.cutoff52;
+    var all = drawRowsFor(p, f.d), scope = (win || state.splitScope) === 'last52' ? 'last52' : 'career', cut = f.d.cutoff52;
     var rows = all.rows.filter(function (r) { return scope !== 'last52' || String(r.m.d) >= String(cut); });
     var groups = splGroupsDef(all.rows);
     var base = splStats(rows);
@@ -7708,17 +7714,15 @@
     return (r > 0 ? '+' : r < 0 ? MINUS : '') + Math.abs(r).toFixed(1) + 'pp';
   }
   function splPpColour(v) { var r = Math.round(v * 10) / 10; return r > 0 ? 'var(--pos)' : r < 0 ? 'var(--neg)' : 'var(--text-label)'; }
-  var SPL_INFO1 = { what: 'His record by round, level, opponent hand, opponent rank and format, with tiebreaks and serve in the same row.', defs: [
-    ['Group', 'Round reached, tournament level, opponent rank or extra stats. By round and Level each cover every match in the window; Opponent rank bands are cumulative (Top 20 includes Top 10) and use his opponent\'s ATP rank on the day.'],
-    ['Win %', 'Wins divided by matches in that group.'],
-    ['vs his avg', 'The row minus his own figure for the whole window, in points. Results compares win %, Sets & games compares sets won, Service compares hold. Grey: later rounds and stronger opponents are harder for everyone.'],
-    ['vs tour', 'The row minus the pooled record of every player we track in the same situation and window, in points. Green above, red below; grey under ' + PP4.SPL_MINB + ' matches; a dash where we hold no tour figure.'],
-    ['Boxes', 'The boxes pick the largest gaps vs tour among rows with ' + PP4.SPL_MINB + '+ matches and a tour figure. Click a box for its matches.'],
-    ['Tiebreaks', 'Tiebreaks won and lost in those matches, then won as a share of tiebreaks played.'],
-    ['Hold', 'Service games held as a share of his service games.'],
-    ['Break', 'Return games won as a share of his return games.'],
-    ['Window', 'Last 52 weeks or career, from the pills on the right.'],
-    ['Source', 'Tour-level matches from Tennis Abstract; no Challenger matches. An event the catalog does not list counts as ATP 250.']] };
+  // founder 2026-12-10 (the app's Level & round list): seven short lines, no opening sentence and no scope chip
+  var SPL_INFO1 = { what: 'Level & round', defs: [
+    ['Round', 'Counted from the draw\'s first round; a seed\'s bye still counts as his Round 1.'],
+    ['Rank', 'His opponent\'s ATP rank on the day. Bands are cumulative: Top 20 includes Top 10.'],
+    ['Vs his avg', 'The row minus his own figure for the whole window, in points.'],
+    ['Vs tour', 'The row minus the pooled figure of every player we track in the same row and window.'],
+    ['Highlights', 'The largest gaps vs tour among rows with ' + PP4.SPL_MINB + ' matches or more.'],
+    ['Backing', 'Return at a flat 1 unit stake on every priced match, on closing prices.'],
+    ['Source', 'Tour-level matches from Tennis Abstract. An event the catalog does not list counts as ATP 250.']] };
   var SPL_INFO2 = { what: 'Extra stats: his record by opponent hand and match format, and his tiebreak record. Click the tiebreak row for every tiebreak, deciding-set and first-set tiebreaks and his last ten.', defs: [
     ['W' + ENDASH + 'L', 'Tiebreaks won and lost in the window.'],
     ['Win %', 'Won as a share of tiebreaks played.'],
@@ -7771,7 +7775,7 @@
         'padding:22px 24px;background:var(--card);border:1.25px solid var(--edge-6);border-radius:16px;">' +
       '<span style="display:inline-flex;align-items:center;gap:10px;">' +
         '<span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);white-space:nowrap;">' + esc(base.label) + '</span>' +
-        '<span style="position:relative;display:inline-flex;z-index:3;">' + infoIcon('spl1', Object.assign({ v4: true, scopeChip: base.label + ' ' + MIDDOT + ' ' + base.rec + ' ' + MIDDOT + ' ' + base.pct + ' ' + MIDDOT + ' ' + base.n }, splInfo1(p))) + '</span></span>' +
+        '<span style="position:relative;display:inline-flex;z-index:3;">' + infoIcon('spl1', Object.assign({ v4: true }, splInfo1(p))) + '</span></span>' +
       '<span style="display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;">' +
         '<span style="display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap;">' +
           '<span data-pp2-splbase style="font-family:\'IBM Plex Mono\',monospace;font-size:26px;font-weight:700;line-height:1;color:var(--text);white-space:nowrap;">' + base.rec + '</span>' +
@@ -7882,7 +7886,7 @@
     var boxes;
     if (view === 'results') {
       var t10 = infos.filter(function (i) { return i.x.label === 'vs Top 10'; })[0];
-      boxes = [winBox('Strongest level by win rate', lv, 1), winBox('Weakest level by win rate', lv, -1), winBox('Best round', rd, 1),   // founder 2026-11-29: the tile says what it ranks by
+      boxes = [winBox('Best level', lv, 1), winBox('Worst level', lv, -1), winBox('Best round', rd, 1),   // founder 2026-12-10: picked by the gap vs tour, so never "by win rate"
         t10 ? box('Opponent rank', 'vs Top 10', t10.x.s.win, t10.tour ? t10.tour.rate : null, 100, recordText(t10.x.s.w, t10.x.s.l), t10.target) : nob('Opponent rank', minbWhy)];   // founder 2026-11-29: the table's name over its row, said once (was "vs Top 10" over "Top 10 opponents")
     } else if (view === 'sets') {
       var tbN = B.tw + B.tl, TA = splTourFor('All matches', scope);
@@ -7895,7 +7899,7 @@
         // founder 2026-11-30: a figure above the tour is not a weakness, so the tile says what it is (the Live trading rule)
         return box(dir < 0 && i.x.s.setPct - i.tour.setPct > 0 ? 'Smallest edge' : label, i.x.label, i.x.s.setPct, i.tour.setPct, 100, recordText(i.x.s.sw, i.x.s.sl) + ' sets', i.target);
       };
-      boxes = [tbN ? box('Tiebreaks', 'Tiebreaks won', 100 * B.tw / tbN, TA && TA.tbPct, 100, recordText(B.tw, B.tl) + ' ' + MIDDOT + ' ' + (tbN / B.n).toFixed(2) + ' per match', 'spltb:') : nob('Tiebreaks', 'no tiebreak played'),
+      boxes = [tbN ? box('Tiebreaks won', 'All tiebreaks', 100 * B.tw / tbN, TA && TA.tbPct, 100, recordText(B.tw, B.tl) + ' ' + MIDDOT + ' ' + (tbN / B.n).toFixed(2) + ' played per match', 'spltb:') : nob('Tiebreaks won', 'no tiebreak played'),
         box('Sets won', 'All sets', B.setPct, TA && TA.setPct, 100, recordTextK(B.sw, B.sl), 'spl:Overall|All matches'),
         setBox('Strongest situation', 1), setBox('Weakest situation', -1)];
     } else {
@@ -7929,7 +7933,8 @@
 
     return '<div style="display:flex;flex-direction:column;gap:16px;">' + head +
       '<div style="overflow-x:auto;"><div class="pp2-splwrap" style="min-width:1170px;display:flex;flex-direction:column;gap:16px;">' + boxHtml +
-        '<div class="pp2-splgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch;">' + secHtml.join('') + '</div>' +   // founder 2026-11-29: all FOUR cards the same height and width (grid-auto-rows:1fr); rows share each card's height
+        '<div class="pp2-splgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch;">' + secHtml.join('') + '</div>' +
+        '<div data-pp2-splfoot="1" style="font-size:11.5px;color:var(--text-label);text-align:center;">18+. Bet responsibly.</div>' +   // founder 2026-11-29: all FOUR cards the same height and width (grid-auto-rows:1fr); rows share each card's height
       '</div></div></div>';
   }
   function splRowCells(r, view, join) {
@@ -7943,11 +7948,11 @@
       { html: wo ? 'WO' : esc(r.sc.text || DASH), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' }
     ];
     if (view === 'results') {
-      var pl = r.cents != null ? r.cents / 100 : null, pend = join === 'pending';   // prices loading: blank, never a dash
+      var pend = join === 'pending';   // prices loading: blank, never a dash
       return base.concat([
         { html: r.price != null ? (typeof sfOdds === 'function' ? sfOdds(r.price, Number(r.price).toFixed(2)) : Number(r.price).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
         { html: r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, Number(r.oppPrice).toFixed(2)) : Number(r.oppPrice).toFixed(2)) : pend ? '' : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-        { html: pl == null ? (pend ? '' : r.settle === 'void' ? 'void' : DASH) : signed(pl, 2, 'u'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }]);
+        { html: wo ? '' : (r.sc.setsW || 0) + ENDASH + (r.sc.setsL || 0), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:var(--text);' }]);
     }
     var sets = (r.sc.setsW || 0) + '–' + (r.sc.setsL || 0), gw = 0, gl = 0, tw = 0, tl = 0;
     (r.sc.sets || []).forEach(function (x) { gw += x.p; gl += x.o; if ((x.p === 7 && x.o === 6) || (x.p === 6 && x.o === 7)) { if (x.p > x.o) tw++; else tl++; } });
@@ -7960,7 +7965,7 @@
     return list.slice().sort(function (a, b) { return String(b.m.d).localeCompare(String(a.m.d)) || a.i - b.i; });
   }
   (typeof FB_BUILD === 'object' ? FB_BUILD : {}).spl = function (p, v) {
-    var S = splModel(p);
+    var S = splModel(p, state.fb && state.fb.win);
     if (S.st !== 'ready') return null;
     var parts = String(v).split('|'), g = S.groups[parts[0]], x = g ? g.filter(function (r) { return r.label === parts[1]; })[0] : null;
     // v4 §6 · the overall boxes (Sets won · Hold · Return games won · Aces) open every match in the window
@@ -7975,34 +7980,27 @@
       return { label: label, fig: fig, sub: sub, figColor: figColor, tail: tailV == null ? (tailWord && tailV === undefined ? tailWord : '') : signed(tailV, 1, 'pp') + ' ' + tailWord, tailColor: tailV == null ? null : signColour(tailV) };
     };
     var list = splRowsFor(x.rows), counted = list.filter(function (r) { return !r.sc.wo; });
-    var tiles;
+    var tiles, roleSets = {}, pickRole = null;
     if (view === 'results') {
-      var gapV = isOwnBase ? pp(s.win, B.win) : pp(s.win, O.win);
-      var tourT = splTourFor(x.label, S.scope);
-      var o35 = (S.groups['Extra stats'] || []).filter(function (r) { return r.label === 'Over 3.5 sets'; })[0];
+      // founder 2026-12-10 (the app's list): Win rate · Backing him · As favourite · As underdog, one line under each figure.
+      // A match is on a side only if both closing prices exist, it is not a walkover and the bet stands (cents set).
       var priced = counted.filter(function (r) { return r.cents != null; }), units = priced.reduce(function (a, r) { return a + r.cents; }, 0) / 100;
-      var fav = priced.filter(function (r) { return r.oppPrice != null && +r.price < +r.oppPrice; }), dog = priced.filter(function (r) { return r.oppPrice != null && +r.price > +r.oppPrice; });
-      var wl = function (a) { var w = a.filter(function (r) { return r.won; }).length; return recordText(w, a.length - w); };
-      var l10 = counted.slice(0, 10), l10W = l10.filter(function (r) { return r.won; }).length;
-      var run = 0; for (var i = 0; i < counted.length && counted[i].won === (counted[0] && counted[0].won); i++) run++;
+      roleSets = { fav: priced.filter(function (r) { return r.oppPrice != null && +r.price < +r.oppPrice; }), dog: priced.filter(function (r) { return r.oppPrice != null && +r.price > +r.oppPrice; }) };
+      pickRole = state.fb && state.fb.role && (roleSets[state.fb.role] || []).length ? state.fb.role : null;
+      var roleT = function (label, l, k) {
+        if (S.join === 'pending') return { label: label, fig: '&nbsp;', sub: '&nbsp;' };
+        if (!l.length) return { label: label, fig: DASH, figColor: 'var(--text-label)', sub: S.join !== 'ready' ? 'prices unavailable' : 'none yet' };
+        var w = l.filter(function (r) { return r.won; }).length, need = 100 * l.reduce(function (a, r) { return a + 1 / +r.price; }, 0) / l.length;
+        return { label: label, role: k, on: pickRole === k, fig: (100 * w / l.length).toFixed(1) + '%', sub: recordText(w, l.length - w) + ' ' + MIDDOT + ' needs ' + need.toFixed(1) + '%' };
+      };
       tiles = [
-        thin ? { label: 'Record', fig: recordText(s.w, s.l), sub: s.n + ' matches', tail: 'too few matches for a rate' }
-          : tile('Win rate', s.win.toFixed(1) + '%', recordText(s.w, s.l) + ' ' + MIDDOT + ' ' + s.n + ' matches', gapV, isOwnBase ? 'vs his ' + scopeLabel.toLowerCase() + ' rate' : 'vs his other rows'),
-        // v4 §6 (founder 2026-11-14 "follow design") · the reference: the tracked players' pooled record in this row
-        // (splTourFor), else 50% (a two-sided row is 50% by construction)
-        (function () { var ta = tourT ? tourT.rate : 50;
-          return tile('Tour average', ta.toFixed(1) + '%', 'win rate of rated players here', thin ? null : pp(s.win, ta), 'his rate vs tour'); })(),
-        S.join === 'pending' ? { label: 'On the price', fig: '<span data-pp2-pending="spl-pl">&nbsp;</span>', sub: '&nbsp;', tail: '' }
-          : S.join !== 'ready' ? { label: 'On the price', fig: DASH, figColor: 'var(--text-label)', sub: 'prices unavailable', tail: '' }
-          : { label: 'On the price', fig: priced.length ? signed(units, 2, 'u') : DASH,
-            sub: priced.length ? signed(100 * units / priced.length, 1, '%') + ' yield ' + MIDDOT + ' ' + priced.length + ' of ' + counted.length + ' priced' : 'no price on record',
-            tail: 'fav ' + wl(fav) + ' ' + MIDDOT + ' dog ' + wl(dog) },
-        // v4 §6 · the Grand Slams row's 4th tile is his Over 3.5 sets record (best-of-5 matches that went 4 or 5 sets)
-        x.label === 'Grand Slams' && o35
-          ? { label: 'Over 3.5 sets', fig: o35.s.n ? recordText(o35.s.w, o35.s.l) : DASH, figColor: o35.s.n ? null : 'var(--text-label)', sub: 'record when it went 4 or 5 sets',
-            tail: o35.s.n >= SPL_FLOOR ? o35.s.win.toFixed(1) + '% won' : o35.s.n ? o35.s.n + ' matches' : 'no match went 4 or 5 sets' }
-          : { label: 'Last 10 here', fig: recordText(l10W, l10.length - l10W), figColor: l10.length ? (l10W / l10.length >= 0.5 ? 'var(--pos)' : 'var(--neg)') : null,
-          sub: 'his latest ' + l10.length + ' in this row', tail: counted[0] ? run + ' ' + (counted[0].won ? 'won' : 'lost') + ' in a row ' + MIDDOT + ' last ' + fbDate(counted[0].date) : '' }
+        thin ? { label: 'Record', fig: recordText(s.w, s.l), sub: s.n + ' matches' }
+          : { label: 'Win rate', fig: s.win.toFixed(1) + '%', sub: recordText(s.w, s.l) + ' ' + MIDDOT + ' ' + s.n + ' matches' },
+        S.join === 'pending' ? { label: 'Backing him', fig: '<span data-pp2-pending="spl-pl">&nbsp;</span>', sub: '&nbsp;' }
+          : S.join !== 'ready' ? { label: 'Backing him', fig: DASH, figColor: 'var(--text-label)', sub: 'prices unavailable' }
+          : { label: 'Backing him', fig: priced.length ? signed(units, 2, 'u') : DASH, figColor: priced.length ? signColour(units) : 'var(--text-label)',
+            sub: priced.length ? signed(100 * units / priced.length, 1, '%') + ' yield ' + MIDDOT + ' ' + priced.length + ' priced' : 'no price on record' },
+        roleT('As favourite', roleSets.fav, 'fav'), roleT('As underdog', roleSets.dog, 'dog')
       ];
     } else if (view === 'sets') {
       var straight = counted.filter(function (r) { return (r.sc.setsW === 0 || r.sc.setsL === 0); }), decid = counted.filter(function (r) { return Math.min(r.sc.setsW || 0, r.sc.setsL || 0) === (r.m.bo === 5 ? 2 : 1); });
@@ -8010,7 +8008,7 @@
       var tbn = s.tw + s.tl, gm = s.n ? (s.gw - s.gl) / s.n : null;
       tiles = [
         tile('Sets won', s.setPct == null ? DASH : s.setPct.toFixed(1) + '%', recordText(s.sw, s.sl) + ' sets ' + MIDDOT + ' ' + s.n + ' matches', pp(s.setPct, B.setPct), 'vs his ' + scopeLabel.toLowerCase() + ' rate'),
-        tile('Tiebreaks', s.tbPct == null ? DASH : s.tbPct.toFixed(1) + '%', tbn ? recordText(s.tw, s.tl) + ' ' + MIDDOT + ' ' + (tbn / s.n).toFixed(2) + ' per match' : 'no tiebreak played', pp(s.tbPct, 50), 'vs tour at 50%'),
+        tile('Tiebreaks won', s.tbPct == null ? DASH : s.tbPct.toFixed(1) + '%', tbn ? recordText(s.tw, s.tl) + ' ' + MIDDOT + ' ' + (tbn / s.n).toFixed(2) + ' played per match' : 'no tiebreak played', pp(s.tbPct, 50), 'vs tour at 50%'),
         { label: 'Games won', fig: s.gamePct == null ? DASH : s.gamePct.toFixed(1) + '%', sub: recordText(s.gw, s.gl) + ' ' + MIDDOT + ' ' + (s.n ? ((s.gw + s.gl) / s.n).toFixed(1) : DASH) + ' games per match',
           tail: gm == null ? '' : (gm >= 0 ? '+' : MINUS) + Math.abs(gm).toFixed(1) + ' games margin per match', tailColor: gm == null ? null : signColour(gm) },
         { label: 'Match shape', fig: s.n ? Math.round(100 * straight.length / s.n) + '%' : DASH, sub: 'in straight sets ' + MIDDOT + ' ' + rec(straight), tail: 'deciding sets ' + rec(decid) }
@@ -8026,12 +8024,12 @@
       ];
     }
     var head = [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }].concat(view === 'results'
-      ? [{ label: 'Price', align: 'right' }, { label: 'Opp', align: 'right' }, { label: 'P&L', align: 'right' }]
+      ? [{ label: 'Price', align: 'right' }, { label: 'Opp', align: 'right' }, { label: 'Sets', align: 'right' }]
       : [{ label: 'Sets', align: 'right' }, { label: 'Games', align: 'right' }, { label: 'TB', align: 'right' }]);
     return { name: x.label, code: x.group,
       meta: recordText(s.w, s.l) + (thin ? '' : ' ' + MIDDOT + ' ' + s.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + s.n + ' matches ' + MIDDOT + ' ' + scopeLabel.toLowerCase(),
-      tiles: tiles, cols: FB_LIST_COLS, head: head,
-      rows: list.map(function (r) { return { id: null, hook: r.sc.wo ? '' : 'data-pp2="draw-sheet" data-v="' + r.i + '" ', attr: r.sc.wo ? 'data-pp2-wo-row="1" ' : '', cells: splRowCells(r, view, S.join) }; }) };
+      tiles: tiles, cols: FB_LIST_COLS, head: head, win: S.scope, foot: pickRole ? drillRoleNote(roleSets[pickRole].length, pickRole) : '',
+      rows: (pickRole ? roleSets[pickRole] : list).map(function (r) { return { id: null, hook: r.sc.wo ? '' : 'data-pp2="draw-sheet" data-v="' + r.i + '" ', attr: r.sc.wo ? 'data-pp2-wo-row="1" ' : '', cells: splRowCells(r, view, S.join) }; }) };
   };
   // v4 §6 · a summary box opens the row it names: v = view~label~target, target 'spl:group|label' or 'spltb:'
   (typeof FB_BUILD === 'object' ? FB_BUILD : {}).splbox = function (p, v) {
@@ -8042,7 +8040,7 @@
   };
   // the tiebreak box: every tiebreak in the window, deciding-set and first-set tiebreaks, his last ten
   (typeof FB_BUILD === 'object' ? FB_BUILD : {}).spltb = function (p) {
-    var S = splModel(p);
+    var S = splModel(p, state.fb && state.fb.win);
     if (S.st !== 'ready') return null;
     var tbs = [];
     splRowsFor(S.rows).forEach(function (r) {
@@ -8057,7 +8055,6 @@
     var W = tbs.filter(function (t) { return t.won; }).length, N = tbs.length;
     var dec = tbs.filter(function (t) { return t.set === 'dec'; }), decW = dec.filter(function (t) { return t.won; }).length;
     var first = tbs.filter(function (t) { return t.first; }), firstW = first.filter(function (t) { return t.won; }).length;
-    var firstMatchW = first.filter(function (t) { return t.won && t.r.won; }).length;
     var l10 = tbs.slice(0, 10), l10W = l10.filter(function (t) { return t.won; }).length;
     var pct = N ? 100 * W / N : null, gap = pct == null ? null : Math.round((pct - 50) * 10) / 10;
     var M = 'font-family:\'IBM Plex Mono\',monospace;';
@@ -8067,15 +8064,13 @@
       meta: recordText(W, N - W) + (pct == null ? '' : ' ' + MIDDOT + ' ' + pct.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + N + ' tiebreaks ' + MIDDOT + ' ' + S.base.n + ' matches',
       tiles: [
         { label: 'Tiebreaks won', fig: pct == null ? DASH : pct.toFixed(1) + '%', sub: recordText(W, N - W) + ' ' + MIDDOT + ' ' + N + ' tiebreaks', tail: '' },   // v4 §6: no tour tiebreak figure is held (the 50% was a placeholder)
-        { label: 'Deciding-set tiebreaks', fig: dec.length ? Math.round(100 * decW / dec.length) + '%' : DASH, sub: recordText(decW, dec.length - decW) + ' ' + MIDDOT + ' ' + dec.length + ' played', tail: 'the tiebreak that settles the match' },
-        { label: 'First-set tiebreaks', fig: first.length ? Math.round(100 * firstW / first.length) + '%' : DASH, sub: recordText(firstW, first.length - firstW) + ' ' + MIDDOT + ' ' + first.length + ' played',
-          tail: firstW ? 'won the match ' + firstMatchW + ' of ' + firstW + ' after winning it' : '' },
-        { label: 'Last 10', fig: recordText(l10W, l10.length - l10W), figColor: l10.length ? (l10W * 2 >= l10.length ? 'var(--pos)' : 'var(--neg)') : null, sub: 'his latest ' + l10.length + ' tiebreaks',
-          tail: tbs[0] ? 'last ' + fbDate(tbs[0].r.date) + ' ' + MIDDOT + ' ' + initialSurname(tbs[0].r.opp || '') : '' }
+        { label: 'Deciding-set tiebreaks', fig: dec.length ? Math.round(100 * decW / dec.length) + '%' : DASH, sub: recordText(decW, dec.length - decW) + ' ' + MIDDOT + ' ' + dec.length + ' played' },
+        { label: 'First-set tiebreaks', fig: first.length ? Math.round(100 * firstW / first.length) + '%' : DASH, sub: recordText(firstW, first.length - firstW) + ' ' + MIDDOT + ' ' + first.length + ' played' },
+        { label: 'Last 10', fig: recordText(l10W, l10.length - l10W), figColor: l10.length ? (l10W * 2 >= l10.length ? 'var(--pos)' : 'var(--neg)') : null, sub: 'his latest ' + l10.length + ' tiebreaks' }
       ],
       pills: [['all', 'All ' + MIDDOT + ' ' + N], ['won', 'Won ' + MIDDOT + ' ' + W], ['lost', 'Lost ' + MIDDOT + ' ' + (N - W)]].map(function (x) { return { hook: 'lc-drill-res', v: x[0], label: x[1], on: LIST === x[0] }; }),
-      cols: FB_LIST_COLS.replace(/46px 46px 54px$/, '60px 40px 54px'),   // v4: '7–6(11)' on one line
-      head: [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }, { label: 'TB', align: 'right' }, { label: 'Set', align: 'right' }, { label: 'Result', align: 'right' }],
+      win: S.scope, cols: FB_LIST_COLS.replace(/46px 46px 54px$/, '40px 64px'),   // founder 2026-12-10: the set's score at the right (the W / L square says who won it)
+      head: [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' }, { label: 'Set', align: 'right' }, { label: 'TB', align: 'right' }],
       rows: shown.map(function (t) {
         var r = t.r;
         return { id: null, hook: 'data-pp2="draw-sheet" data-v="' + r.i + '" ', cells: [
@@ -8085,11 +8080,9 @@
           { html: tournLinkHtml(tournDisplayName(r.m.t, null) || DASH, r.m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
           { html: esc(r.round || r.m.rd || DASH), style: M + 'font-size:10.5px;color:var(--text-label);' },
           { html: esc(r.sc.text || DASH), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
-          // the set as the file holds it, the loser's tiebreak points in brackets (the winner's are not stored: a Slam's
-          // deciding-set tiebreak runs to 10, so they cannot be derived). One line: the TB column is widened below.
-          { html: t.x.p + '–' + t.x.o + (t.tb != null ? '(' + t.tb + ')' : ''), style: M + 'font-size:11px;color:var(--text-soft);text-align:right;white-space:nowrap;' },
           { html: t.set, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-          { html: t.won ? 'Won' : 'Lost', style: M + 'font-size:11px;font-weight:700;text-align:right;color:' + (t.won ? 'var(--pos)' : 'var(--neg)') + ';' }
+          // the set as the file holds it, the loser's tiebreak points in brackets (the winner's are not stored)
+          { html: t.x.p + '–' + t.x.o + (t.tb != null ? '(' + t.tb + ')' : ''), style: M + 'font-size:11.5px;font-weight:700;color:var(--text);text-align:right;white-space:nowrap;' }
         ] };
       }) };
   };
@@ -17378,6 +17371,7 @@
     if (kind === 'info-close') { infoLeaveCancel(); state.info = null; state.infoHover = false; repaint(); return; }
     if (kind === 'fb-close' || (kind === 'fb-scrim' && e.target === el)) { state.fb = null; repaint(); return; }
     if (kind === 'fb-scrim') return;
+    if (kind === 'fb-win') { if (state.fb) { state.fb.win = v === 'last52' ? 'last52' : 'career'; state.fb.role = null; } repaint(); return; }
     if (kind === 'fb-role') { if (state.fb) state.fb.role = state.fb.role === v ? null : v; repaint(); return; }
     if (kind === 'fb-open') { state.fb = { box: el.getAttribute('data-box'), v: v }; state.info = null; state.fmOpen = null; state.lcDrillRes = null; repaint(); return; }
     if (kind === 'mto-toggle') { state.mtoOpen = !state.mtoOpen; repaint(); return; }
