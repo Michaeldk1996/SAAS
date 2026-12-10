@@ -120,10 +120,13 @@ test('player card: rank, two initials, a lifted odds tile that is not a link, Vi
 test('card surfaces: no outline, no hover lift, avatar + odds tile --selected (ruling Q3), View profile --link', () => {
   assert.match(cssRule('.playercard'), /background:var\(--card\); border:1px solid transparent; box-shadow:var\(--top-light\)/);
   // founder 2026-11-28: a card that opens turns one step lighter under the mouse; a colour step only (no lift, no edge, no motion)
-  assert.match(cssRule('.playercard[data-clickable="1"]:hover'), /^[^;]*background:var\(--tile-hover\);\s*$/, 'the hover is the tile-hover colour and nothing else');
+  // founder 2026-12-10 ("lift it everywhere", supersedes the 2026-11-28 colour step): the card lifts with the site's shared rule, no fill
+  assert.doesNotMatch(cssRule('.playercard[data-clickable="1"]:hover') || '', /background/, 'the card hover still carries a fill');
+  assert.match(html.slice(html.indexOf('sf-lift:start'), html.indexOf('sf-lift:end')), /\.playercard\[data-clickable="1"\]:hover,/, 'the player card is not on the lift list');
   // founder 2026-12-09 (the export): the one other hover rule is "View profile" turning white with its card
   assert.match(cssRule('.playercard[data-clickable="1"]:hover .pc-view'), /^[^;]*color:var\(--text\);\s*$/);
-  assert.ok(!/\.playercard(?!\[data-clickable="1"\]:hover(?: \.pc-view)?\{)[^{]*:hover[^{]*\{/.test(html), 'no other hover rule on the player card');
+  { const noLift = html.slice(0, html.indexOf('/* sf-lift:start')) + html.slice(html.indexOf('/* sf-lift:end */'));   // the shared lift list names the card too
+    assert.ok(!/\.playercard(?!\[data-clickable="1"\]:hover(?: \.pc-view)?\s*\{)[^{]*:hover[^{]*\{/.test(noLift), 'no other hover rule on the player card'); }
   assert.ok(!/translateY\(-2px\)/.test(cssRule('.playercard[data-clickable="1"]') || ''));
   assert.match(cssRule('.playercard .pc-odds'), /border:1px solid var\(--line\); border-radius:9px; background:var\(--selected\)/);
   assert.match(cssRule('.playercard .pc-avatar-init'), /background:var\(--selected\); border:1px solid var\(--line\)/);

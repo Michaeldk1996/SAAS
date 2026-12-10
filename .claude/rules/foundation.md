@@ -17,6 +17,18 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
 
 ## Tests
 
+- **Hover = the lift, site-wide (founder 2026-12-10: "lift it everywhere on the website, since we want uniformity").**
+  A clickable row, tile or card rises 1px and shows a thin ring, and presses on click; **no hover fill**. This
+  SUPERSEDES every "hover = `--inner` / `--tile-hover` / 3% wash" in this file and the page rules for rows, tiles and
+  cards (the Players card's colour step, the clickable tile's `--tile-hover`, ledger and list row washes). One rule:
+  the `sf-lift` block in `bsp-consult-dashboard.html` — rows get a 16% `--text` ring, tiles and cards keep the edge
+  their own rule brightens; the Player Profile carries the same lift in `player-profile-v2.js` (`liftCss`).
+  *Not on the lift (unchanged):* drop-down menu options, segmented controls, icon buttons (close, star, clear), text
+  links, the rail, the match card's own 2px head / row lift, and Dropping Odds (its compiled hover classes are a
+  separate pass). **Test:** a clickable row / tile / card added to a page is named in one of the two `sf-lift` lists
+  and its own `:hover` rule carries no `background`; `test-ten384-landing.mjs`, `test-ten314-components.mjs`,
+  `test-ten303-colours.mjs`.
+
 - **One colour file.** `tools/lint-raw-colours.mjs` (first step of `npm test`) finds **zero** raw colours (hex,
   rgb/rgba, hsl/hsla — comments included) in every page, stylesheet and script `pipeline.yml` publishes. Colours are
   `var(--token)` or `color-mix(in srgb, var(--token) N%, transparent)`; JS reads a token with `getComputedStyle`.

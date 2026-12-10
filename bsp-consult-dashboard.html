@@ -1335,7 +1335,7 @@ window.sfEarlyFetch = function (u, init) {
   .playercard[data-clickable="1"]{ cursor:pointer; }
   /* Founder ruling 2026-11-28 (replaces TEN-384 "no hover"): a card that opens turns one step lighter under the mouse.
      A colour step only: still no lift, no edge, no motion. */
-  .playercard[data-clickable="1"]:hover{ background:var(--tile-hover); }
+  .playercard[data-clickable="1"]:hover{ /* lift (sf-lift) */  }
   /* founder 2026-12-09 (the export): "View profile" turns white while its card is under the mouse. */
   .playercard[data-clickable="1"]:hover .pc-view{ color:var(--text); }
   .playercard:focus-visible{ outline:2px solid var(--edge-16); outline-offset:2px; }   /* keyboard only: the card opens on Enter */
@@ -1605,7 +1605,7 @@ window.sfEarlyFetch = function (u, init) {
   #aSectionProgression .seg{ cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; }
   #aSectionProgression .pg-hcell:hover{ filter:brightness(1.35); }
   /* TEN-380: a road card is a clickable tile (README §2 / step 3): --card + 1px --edge-7, hover --tile-hover + --edge-16. */
-  #aSectionProgression .pg-tile:hover{ background:var(--tile-hover) !important; border-color:var(--edge-16) !important; }
+  #aSectionProgression .pg-tile:hover{ /* lift (sf-lift) */  border-color:var(--edge-16) !important; }
   #aSectionProgression .pg-chips{ scrollbar-width:thin; }
   #aSectionProgression .pg-face:hover{ color:var(--text) !important; }
   #aSectionProgression .pg-met-reset:hover{ color:var(--text) !important; }
@@ -1857,10 +1857,10 @@ window.sfEarlyFetch = function (u, init) {
   /* Two-column player grid (Tournament tab, Recent results). */
   .yr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
   /* TEN-334 · Overview (DF style-hover, L2057 / L1978): a count that opens its pop-up, a season row that does. */
-  #aSectionOverview .ov-cell.ov-open:hover{ background:color-mix(in srgb, var(--text) 5%, transparent); }   /* TEN-380: white 5% */
+  #aSectionOverview .ov-cell.ov-open:hover{ /* lift (sf-lift) */  }   /* TEN-380: white 5% */
   /* TEN-380: the pop-up's figure tiles = --inner, no edge (the Overview pop-up content; the frame is maPopFrame's). */
   #ovPop .ov-pop-stats > div{ border-color:transparent !important; }
-  #aSectionOverview .ov-srow.ov-open:hover{ background:var(--inner) !important; }
+  #aSectionOverview .ov-srow.ov-open:hover{ /* lift (sf-lift) */  }
   #aSectionOverview .seg{ transition:background .14s ease, color .14s ease, border-color .14s ease; }
   .yr-drill{ margin-top:2px; }
   .yr-drill-head{ display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:600; color:var(--text-soft); padding:9px 2px 7px; border-top:1px solid var(--line); }
@@ -2259,6 +2259,267 @@ window.sfEarlyFetch = function (u, init) {
     .sf-menu{ left:auto; right:0; bottom:auto; top:calc(100% + 10px); }
   }
   /* sf-rail:end */
+/* sf-lift:start — founder 2026-12-10 ("lift it everywhere on the website, since we want uniformity"): a clickable row,
+   tile or card rises 1px inside a thin ring and presses on click. No hover fill. Rows get the ring here; tiles and
+   cards keep the edge their own rule brightens. Add a new clickable element to one of the two lists. */
+.playercard[data-clickable="1"],
+#aSectionOverview .ov-cell.ov-open,
+#aSectionOverview .ov-srow.ov-open,
+[data-page="trading"] .tr-row,
+[data-db-root] .db3-lr.go,
+[data-db-root] .db3-brow,
+[data-db-root] .db3-lr:not(.hd),
+[data-db-root] .db3-more,
+[data-db-root] .db3-pgr,
+[data-db-root] .db3-fr:not(.hd),
+[data-db-root] .db3-fmore,
+[data-db-root] .db-quick__c,
+[data-db-root] .db2-rrow,
+[data-db-root] .db2-lnrow,
+[data-db-root] .db2-lncmprow,
+.sm-lrg,
+.sm-mvr,
+#aSectionMarketEdge .me-row,
+.aox-row:not(.aox-nodata):not(.aox-on),
+.ma-row,
+[data-page="matches"] .mc-sg--led .mc-sg-row.go,
+#h2hRoot .x-ovbox,
+#analysisModal .ma2-row,
+.ma2-pop .ma2-row,
+#analysisModal .ma2-btn2[onclick],
+.ma2-news .mnrow:not(.mnopen),
+.nx-wr:not(.open),
+[data-page="picks"] .pk-recstats,
+[data-page="picks"] .pk-lr,
+[data-page="picks"] .pk-hr,
+[data-page="tracker"] .bt-tr,
+[data-page="tracker"] .bt-mpop-row,
+[data-page="tracker"] .bt-wl-r,
+[data-page="tracker"] .bt-brow,
+[data-page="tracker"] .bt-mk-row,
+.tt-draw-hov,
+.tt-draw-prow,
+.tt-entry-ev,
+.tt-entry-prow,
+.tt-ov-sprow,
+.tt-ov-cpr,
+.tt-ov-kv.cpi,
+.tt-ov-qrow,
+.tt-rp-hcell.live,
+#aSectionProgression .pg-tile,
+#tourxDraw .dv-card--done,
+[data-db-root] .db3-lntile:not(.off),
+[data-db-root] .db2-pill2,
+.sm-tog,
+.lvcard,
+[data-page="matches"] .mc-story--click,
+[data-page="players"] .pg-watchcard,
+[data-page="matches"] .mx-favcard,
+#analysisModal .ma2-tile,
+[data-page="picks"] .pk-band:not(.is-gated),
+[data-page="tracker"] .bt-mcard:not(.on),
+[data-page="tracker"] .bt-bank:not(.is-on),
+[data-page="tracker"] .bt-mchip:not(.on),
+[data-page="series"] .sr-card.sr-has-detail,
+#h2hRoot .frc,
+.tt-draw-edge,
+.tt-draw-tile,
+.tt-ov-tile.open,
+.tt-ov-qcard.open { transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.playercard[data-clickable="1"]:hover,
+#aSectionOverview .ov-cell.ov-open:hover,
+#aSectionOverview .ov-srow.ov-open:hover,
+[data-page="trading"] .tr-row:hover,
+[data-db-root] .db3-lr.go:hover,
+[data-db-root] .db3-brow:hover,
+[data-db-root] .db3-lr:not(.hd):hover,
+[data-db-root] .db3-more:hover,
+[data-db-root] .db3-pgr:hover,
+[data-db-root] .db3-fr:not(.hd):hover,
+[data-db-root] .db3-fmore:hover,
+[data-db-root] .db-quick__c:hover,
+[data-db-root] .db2-rrow:hover,
+[data-db-root] .db2-lnrow:hover,
+[data-db-root] .db2-lncmprow:hover,
+.sm-lrg:hover,
+.sm-mvr:hover,
+#aSectionMarketEdge .me-row:hover,
+.aox-row:not(.aox-nodata):not(.aox-on):hover,
+.ma-row:hover,
+[data-page="matches"] .mc-sg--led .mc-sg-row.go:hover,
+#h2hRoot .x-ovbox:hover,
+#analysisModal .ma2-row:hover,
+.ma2-pop .ma2-row:hover,
+#analysisModal .ma2-btn2[onclick]:hover,
+.ma2-news .mnrow:not(.mnopen):hover,
+.nx-wr:not(.open):hover,
+[data-page="picks"] .pk-recstats:hover,
+[data-page="picks"] .pk-lr:hover,
+[data-page="picks"] .pk-hr:hover,
+[data-page="tracker"] .bt-tr:hover,
+[data-page="tracker"] .bt-mpop-row:hover,
+[data-page="tracker"] .bt-wl-r:hover,
+[data-page="tracker"] .bt-brow:hover,
+[data-page="tracker"] .bt-mk-row:hover,
+.tt-draw-hov:hover,
+.tt-draw-prow:hover,
+.tt-entry-ev:hover,
+.tt-entry-prow:hover,
+.tt-ov-sprow:hover,
+.tt-ov-cpr:hover,
+.tt-ov-kv.cpi:hover,
+.tt-ov-qrow:hover,
+.tt-rp-hcell.live:hover { transform:translateY(-1px) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent) !important; }
+#aSectionProgression .pg-tile:hover,
+#tourxDraw .dv-card--done:hover,
+[data-db-root] .db3-lntile:not(.off):hover,
+[data-db-root] .db2-pill2:hover,
+.sm-tog:hover,
+.lvcard:hover,
+[data-page="matches"] .mc-story--click:hover,
+[data-page="players"] .pg-watchcard:hover,
+[data-page="matches"] .mx-favcard:hover,
+#analysisModal .ma2-tile:hover,
+[data-page="picks"] .pk-band:not(.is-gated):hover,
+[data-page="tracker"] .bt-mcard:not(.on):hover,
+[data-page="tracker"] .bt-bank:not(.is-on):hover,
+[data-page="tracker"] .bt-mchip:not(.on):hover,
+[data-page="series"] .sr-card.sr-has-detail:hover,
+#h2hRoot .frc:hover,
+.tt-draw-edge:hover,
+.tt-draw-tile:hover,
+.tt-ov-tile.open:hover,
+.tt-ov-qcard.open:hover { transform:translateY(-1px) !important; }
+.playercard[data-clickable="1"]:active,
+#aSectionOverview .ov-cell.ov-open:active,
+#aSectionOverview .ov-srow.ov-open:active,
+[data-page="trading"] .tr-row:active,
+[data-db-root] .db3-lr.go:active,
+[data-db-root] .db3-brow:active,
+[data-db-root] .db3-lr:not(.hd):active,
+[data-db-root] .db3-more:active,
+[data-db-root] .db3-pgr:active,
+[data-db-root] .db3-fr:not(.hd):active,
+[data-db-root] .db3-fmore:active,
+[data-db-root] .db-quick__c:active,
+[data-db-root] .db2-rrow:active,
+[data-db-root] .db2-lnrow:active,
+[data-db-root] .db2-lncmprow:active,
+.sm-lrg:active,
+.sm-mvr:active,
+#aSectionMarketEdge .me-row:active,
+.aox-row:not(.aox-nodata):not(.aox-on):active,
+.ma-row:active,
+[data-page="matches"] .mc-sg--led .mc-sg-row.go:active,
+#h2hRoot .x-ovbox:active,
+#analysisModal .ma2-row:active,
+.ma2-pop .ma2-row:active,
+#analysisModal .ma2-btn2[onclick]:active,
+.ma2-news .mnrow:not(.mnopen):active,
+.nx-wr:not(.open):active,
+[data-page="picks"] .pk-recstats:active,
+[data-page="picks"] .pk-lr:active,
+[data-page="picks"] .pk-hr:active,
+[data-page="tracker"] .bt-tr:active,
+[data-page="tracker"] .bt-mpop-row:active,
+[data-page="tracker"] .bt-wl-r:active,
+[data-page="tracker"] .bt-brow:active,
+[data-page="tracker"] .bt-mk-row:active,
+.tt-draw-hov:active,
+.tt-draw-prow:active,
+.tt-entry-ev:active,
+.tt-entry-prow:active,
+.tt-ov-sprow:active,
+.tt-ov-cpr:active,
+.tt-ov-kv.cpi:active,
+.tt-ov-qrow:active,
+.tt-rp-hcell.live:active,
+#aSectionProgression .pg-tile:active,
+#tourxDraw .dv-card--done:active,
+[data-db-root] .db3-lntile:not(.off):active,
+[data-db-root] .db2-pill2:active,
+.sm-tog:active,
+.lvcard:active,
+[data-page="matches"] .mc-story--click:active,
+[data-page="players"] .pg-watchcard:active,
+[data-page="matches"] .mx-favcard:active,
+#analysisModal .ma2-tile:active,
+[data-page="picks"] .pk-band:not(.is-gated):active,
+[data-page="tracker"] .bt-mcard:not(.on):active,
+[data-page="tracker"] .bt-bank:not(.is-on):active,
+[data-page="tracker"] .bt-mchip:not(.on):active,
+[data-page="series"] .sr-card.sr-has-detail:active,
+#h2hRoot .frc:active,
+.tt-draw-edge:active,
+.tt-draw-tile:active,
+.tt-ov-tile.open:active,
+.tt-ov-qcard.open:active { transform:translateY(0) scale(.995) !important; }
+@media (prefers-reduced-motion: reduce) { .playercard[data-clickable="1"]:hover,
+#aSectionOverview .ov-cell.ov-open:hover,
+#aSectionOverview .ov-srow.ov-open:hover,
+[data-page="trading"] .tr-row:hover,
+[data-db-root] .db3-lr.go:hover,
+[data-db-root] .db3-brow:hover,
+[data-db-root] .db3-lr:not(.hd):hover,
+[data-db-root] .db3-more:hover,
+[data-db-root] .db3-pgr:hover,
+[data-db-root] .db3-fr:not(.hd):hover,
+[data-db-root] .db3-fmore:hover,
+[data-db-root] .db-quick__c:hover,
+[data-db-root] .db2-rrow:hover,
+[data-db-root] .db2-lnrow:hover,
+[data-db-root] .db2-lncmprow:hover,
+.sm-lrg:hover,
+.sm-mvr:hover,
+#aSectionMarketEdge .me-row:hover,
+.aox-row:not(.aox-nodata):not(.aox-on):hover,
+.ma-row:hover,
+[data-page="matches"] .mc-sg--led .mc-sg-row.go:hover,
+#h2hRoot .x-ovbox:hover,
+#analysisModal .ma2-row:hover,
+.ma2-pop .ma2-row:hover,
+#analysisModal .ma2-btn2[onclick]:hover,
+.ma2-news .mnrow:not(.mnopen):hover,
+.nx-wr:not(.open):hover,
+[data-page="picks"] .pk-recstats:hover,
+[data-page="picks"] .pk-lr:hover,
+[data-page="picks"] .pk-hr:hover,
+[data-page="tracker"] .bt-tr:hover,
+[data-page="tracker"] .bt-mpop-row:hover,
+[data-page="tracker"] .bt-wl-r:hover,
+[data-page="tracker"] .bt-brow:hover,
+[data-page="tracker"] .bt-mk-row:hover,
+.tt-draw-hov:hover,
+.tt-draw-prow:hover,
+.tt-entry-ev:hover,
+.tt-entry-prow:hover,
+.tt-ov-sprow:hover,
+.tt-ov-cpr:hover,
+.tt-ov-kv.cpi:hover,
+.tt-ov-qrow:hover,
+.tt-rp-hcell.live:hover,
+#aSectionProgression .pg-tile:hover,
+#tourxDraw .dv-card--done:hover,
+[data-db-root] .db3-lntile:not(.off):hover,
+[data-db-root] .db2-pill2:hover,
+.sm-tog:hover,
+.lvcard:hover,
+[data-page="matches"] .mc-story--click:hover,
+[data-page="players"] .pg-watchcard:hover,
+[data-page="matches"] .mx-favcard:hover,
+#analysisModal .ma2-tile:hover,
+[data-page="picks"] .pk-band:not(.is-gated):hover,
+[data-page="tracker"] .bt-mcard:not(.on):hover,
+[data-page="tracker"] .bt-bank:not(.is-on):hover,
+[data-page="tracker"] .bt-mchip:not(.on):hover,
+[data-page="series"] .sr-card.sr-has-detail:hover,
+#h2hRoot .frc:hover,
+.tt-draw-edge:hover,
+.tt-draw-tile:hover,
+.tt-ov-tile.open:hover,
+.tt-ov-qcard.open:hover { transform:none !important; } }
+/* sf-lift:end */
+
 
   /* item 7 / review-item 4 — content column left-aligned beside the sidebar (export
      is flex:1 left-aligned, NOT centred: centring + a 280px rail was pushing everything
@@ -2415,7 +2676,7 @@ window.sfEarlyFetch = function (u, init) {
   [data-page="trading"] .tr-row{ align-items:center; padding:10px 18px; border-top:1px solid transparent; transition:background .14s ease; position:relative; z-index:0; }
   [data-page="trading"] .tr-row.sep-match,[data-page="trading"] .tr-row.sep-flat{ border-top-color:var(--edge-6); }
   [data-page="trading"] .tr-row.sep-pair{ border-top-color:color-mix(in srgb, var(--text) 3%, transparent); }
-  [data-page="trading"] .tr-row:hover{ background:var(--tile-hover); }
+  [data-page="trading"] .tr-row:hover{ /* lift (sf-lift) */  }
   [data-page="trading"] .tr-c1{ display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
   [data-page="trading"] .tr-time{ font-family:var(--font-nums); font-size:13px; font-weight:600; color:var(--text); }
   /* status pill (item 8, override): LIVE = mono 9/700 caps white on --selected; PRE = grey caps on --inner;
@@ -3149,7 +3410,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 #tourxDraw .dv-col + .dv-col .dv-card::before{ content:''; position:absolute; left:-16px; width:15px; top:50%; border-top:1px solid var(--line); }
 #tourxDraw .dv-card{ position:relative; width:100%; box-sizing:border-box; background:var(--card); border:1px solid var(--edge-6); border-radius:10px; padding:6px 9px; }
 #tourxDraw .dv-card--done{ cursor:pointer; transition:border-color .12s ease, background-color .12s ease; }
-#tourxDraw .dv-card--done:hover, #tourxDraw .dv-card--done:focus-visible{ background:var(--tile-hover); border-color:var(--edge-16); outline:none; }
+#tourxDraw .dv-card--done:hover, #tourxDraw .dv-card--done:focus-visible{ /* lift (sf-lift) */  border-color:var(--edge-16); outline:none; }
 /* Round 2 (founder 2026-10-21): the bye box is muted — no fill, a quiet edge, label-grey "(Bye)", never clickable. */
 #tourxDraw .dv-card--bye{ background:transparent; border-color:var(--edge-6); }
 #tourxDraw .dv-card--bye .dv-name{ color:var(--text-soft); }
@@ -3318,7 +3579,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
      ([data-db-root]) the foundation surfaces read the export's own values (--db2-* in tokens.css). Values are the
      reference's inline styles (Database.dc.html L44-135), unrounded. ===== */
   [data-db-root] .db3-lr.go{ cursor:pointer; }
-  [data-db-root] .db3-lr.go:hover{ background:var(--db2-hover); }
+  [data-db-root] .db3-lr.go:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-bm small{ display:block; margin-top:4px; font:600 11.5px var(--db-mono); color:var(--db2-ink-2); text-align:right; }
   [data-db-root]{ line-height:normal; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }   /* as the export renders: line-height normal on every element, antialiased text (without it every glyph draws heavier) */
   [data-db-root]{ --card:var(--db2-card); --inner:var(--db2-inset); --selected:var(--db2-raised);
@@ -3448,7 +3709,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-bhead .a span{ font-size:12px; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-bcols{ display:grid; gap:0 16px; align-items:end; margin-top:20px; padding-bottom:10px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-brow{ flex:1 1 auto; display:grid; gap:0 16px; align-items:center; min-height:64px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid var(--db2-h6); cursor:pointer; }
-  [data-db-root] .db3-brow:hover{ background:var(--db2-hover); }
+  [data-db-root] .db3-brow:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-odds{ display:flex; flex-direction:column; gap:6px; min-width:0; }
   [data-db-root] .db3-odds .o{ display:flex; align-items:baseline; gap:9px; font-family:var(--db-mono); font-size:19px; font-weight:700; line-height:1; white-space:nowrap; color:var(--db2-ink); }
   [data-db-root] .db3-odds .o i{ font-style:normal; font-weight:500; color:var(--db2-muted); }
@@ -3487,7 +3748,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-lh span{ font-size:12px; color:var(--db2-muted); }
   [data-db-root] .db3-lr{ display:grid; gap:0 12px; align-items:center; padding:11px 16px; border-top:1px solid var(--db2-h6); font-size:13px; }
   [data-db-root] .db3-lr.hd{ padding:9px 16px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); white-space:nowrap; }
-  [data-db-root] .db3-lr:not(.hd):hover{ background:var(--db2-raised); }
+  [data-db-root] .db3-lr:not(.hd):hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-lr .d, [data-db-root] .db3-lr .rd{ font-family:var(--db-mono); font-size:12px; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-lr .sc{ font-family:var(--db-mono); font-size:12px; color:var(--db2-ink-2); white-space:nowrap; }
   [data-db-root] .db3-lr .ev{ min-width:0; color:var(--db2-ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -3499,7 +3760,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-lr .rp.l{ color:var(--db2-red); background:color-mix(in srgb, var(--db2-red) 12%, transparent); }
   [data-db-root] .db3-lr .rt{ text-align:right; font-family:var(--db-mono); font-weight:700; }
   [data-db-root] .db3-more{ padding:12px 16px; border-top:1px solid var(--db2-h6); text-align:center; font-size:13px; font-weight:600; color:var(--db2-blue); cursor:pointer; }
-  [data-db-root] .db3-more:hover{ background:var(--db2-raised); }
+  [data-db-root] .db3-more:hover{ /* lift (sf-lift) */  }
   /* Database v3 (CHANGES §5): pair compare tiles and band cards */
   [data-db-root] .db3-halves{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:20px; }
   [data-db-root] .db3-half{ display:grid; grid-template-columns:1fr 1fr; gap:10px; min-width:0; }
@@ -3514,7 +3775,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-pgh{ align-items:baseline; margin-top:20px; padding-bottom:10px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-pgh > span:first-child{ font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--db2-ink); }
   [data-db-root] .db3-pgr{ align-items:center; min-height:60px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid var(--db2-h6); cursor:pointer; }
-  [data-db-root] .db3-pgr:hover{ background:var(--db2-hover); }
+  [data-db-root] .db3-pgr:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-pgr .db3-odds .o{ gap:7px; font-size:17px; }
   /* Database v3 (CHANGES §8): Lines, stacked cards */
   [data-db-root] .db3-lnstack, [data-db-root] .db2-card.db2-lncard.db3-lnstack{ display:flex; flex-direction:column; gap:16px; background:transparent; border:0; padding:0; box-shadow:none; }
@@ -3522,7 +3783,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-lncard.db3-lnstack > .db2-lnhead > .db2-lnwho{ flex:1 1 280px; }
   [data-db-root] .db3-lntiles{ flex:1 1 480px; min-width:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
   [data-db-root] .db3-lntile{ cursor:pointer; background:var(--db2-card); border:1px solid var(--db2-h9); border-radius:11px; padding:14px 16px; display:flex; align-items:center; gap:14px; min-width:0; }
-  [data-db-root] .db3-lntile:hover{ background:var(--db2-hover); border-color:var(--db2-h22); }
+  [data-db-root] .db3-lntile:hover{ /* lift (sf-lift) */  border-color:var(--db2-h22); }
   [data-db-root] .db3-lntile.off{ cursor:default; } [data-db-root] .db3-lntile.off:hover{ background:var(--db2-card); border-color:var(--db2-h9); }
   [data-db-root] .db3-lntile .l{ min-width:0; flex:1; }
   [data-db-root] .db3-lntile .n{ margin-top:6px; font-size:15px; font-weight:700; color:var(--db2-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -3579,7 +3840,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-ftab{ overflow-x:auto; margin:0 -10px; padding:0 10px; }
   [data-db-root] .db3-ftab > div{ min-width:688px; }
   [data-db-root] .db3-fr{ display:grid; grid-template-columns:26px minmax(128px,1.1fr) minmax(94px,1.3fr) 88px 126px 78px 78px 14px; gap:0 8px; align-items:center; min-height:56px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid var(--db2-h6); cursor:pointer; }
-  [data-db-root] .db3-fr:hover{ background:var(--db2-hover); }
+  [data-db-root] .db3-fr:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-fr.hd{ min-height:0; margin-top:18px; padding-top:10px; padding-bottom:10px; border-radius:0; font-size:11.5px; font-weight:600; color:var(--db2-muted); white-space:nowrap; cursor:default; }
   [data-db-root] .db3-fr.hd:hover{ background:transparent; }
   [data-db-root] .db3-fr.pin{ margin-bottom:8px; border-radius:10px; border-top-color:transparent; background:var(--db2-layer); box-shadow:inset 0 0 0 1px var(--db2-h14); }
@@ -3598,7 +3859,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-fr .st span{ font-size:11.5px; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-fr .pr{ text-align:center; font-family:var(--db-mono); font-size:13.5px; font-variant-numeric:tabular-nums; font-weight:500; color:var(--db2-ink-2); }
   [data-db-root] .db3-fmore{ margin:0 -10px; padding:13px 10px; border-top:1px solid var(--db2-h6); border-radius:8px; text-align:center; font-size:13px; font-weight:600; color:var(--db2-blue); cursor:pointer; }
-  [data-db-root] .db3-fmore:hover{ background:var(--db2-hover); }
+  [data-db-root] .db3-fmore:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-boxh .ava44{ width:44px; height:44px; font-size:13px; }
   [data-db-root] .db3-boxh .lnk{ flex:none; font-size:13px; font-weight:600; color:var(--db2-blue); white-space:nowrap; cursor:pointer; background:none; border:0; padding:0; font-family:var(--db-ui); }
   [data-db-root] .db3-boxh .lnk:hover{ color:var(--db2-blue-hov); }
@@ -3745,7 +4006,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-pcwl{ margin-right:4px; }
   [data-db-root] .db2-pill2{ display:flex; align-items:center; gap:8px; height:34px; box-sizing:border-box; padding:0 13px 0 5px; border-radius:17px; background:var(--db2-layer);
     border:1px solid var(--db2-h8); font-family:var(--db-ui); font-size:12.5px; font-weight:600; color:var(--db2-ink); white-space:nowrap; cursor:pointer; }
-  [data-db-root] .db2-pill2:hover{ border-color:var(--db2-h22); background:var(--db2-hover); }   /* v3 §6: no blue wash */
+  [data-db-root] .db2-pill2:hover{ /* lift (sf-lift) */ border-color:var(--db2-h22);  }   /* v3 §6: no blue wash */
   [data-db-root] .db2-pill2i{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--db2-inset); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
     font-family:var(--db-mono); font-size:9.5px; font-weight:700; color:var(--db2-muted); }
   [data-db-root] .db2-pill2i img{ position:absolute; inset:0; width:24px; height:24px; object-fit:cover; }
@@ -3784,7 +4045,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db-quick{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:20px; }
   [data-db-root] .db-quick__l{ font-size:12.5px; color:var(--db2-muted); margin-right:2px; }
   [data-db-root] .db-quick__c{ font-size:12.5px; font-weight:600; color:var(--db2-ink); border:1.25px solid var(--db2-h6); border-radius:8px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
-  [data-db-root] .db-quick__c:hover{ background:var(--db2-hover); }
+  [data-db-root] .db-quick__c:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db-quick__c--pl{ display:inline-flex; align-items:center; gap:8px; padding:5px 12px 5px 6px; }
   [data-db-root] .db-quick__av{ position:relative; flex:none; width:24px; height:24px; border-radius:50%; overflow:hidden; background:var(--db2-inset); display:flex; align-items:center; justify-content:center; font-family:var(--db-mono); font-size:9px; font-weight:700; color:var(--db2-muted); }
   [data-db-root] .db2-lntile0{ cursor:default; }
@@ -3806,7 +4067,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-rmc{ padding:1px 6px; border-radius:6px; background:var(--db2-layer); border:1px solid var(--db2-h10); font-family:var(--db-mono); font-size:11.5px; font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; color:var(--db2-ink-2); white-space:nowrap; }
   [data-db-root] .db2-rq{ text-align:center; font-family:var(--db-mono); font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--db2-muted); }
   [data-db-root] .db2-rrow{ display:grid; gap:8px; align-items:center; min-height:52px; padding:0 10px; border-radius:8px; border-top:1px solid var(--db2-h6); }
-  [data-db-root] .db2-rrow:hover{ background:var(--db2-hover); }
+  [data-db-root] .db2-rrow:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db2-rrow.on{ background:var(--db2-layer); border-top-color:transparent; box-shadow:inset 0 0 0 1px var(--db2-h14); }   /* v3 §9: lifted grey, never a blue wash */
   [data-db-root] .db2-rrank{ font-family:var(--db-mono); font-size:12.5px; font-variant-numeric:tabular-nums; font-weight:500; color:var(--db2-muted); }
   [data-db-root] .db2-rrank.top{ font-weight:700; color:var(--db2-ink); }
@@ -3951,7 +4212,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-lncols{ display:grid; gap:0 9px; margin-top:18px; padding:0 8px 9px; font-family:var(--db-ui); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); }
   [data-db-root] .db2-lncols .r, [data-db-root] .db2-lncmph2 .r{ text-align:right; }
   [data-db-root] .db2-lnrow{ cursor:pointer; display:grid; gap:0 9px; align-items:center; padding:13px 8px; border-radius:0; border-top:1px solid var(--db2-h6); transition:background .15s; }
-  [data-db-root] .db2-lnrow:hover{ background:color-mix(in srgb, var(--db2-blue) 8%, transparent); }
+  [data-db-root] .db2-lnrow:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db2-lnrow.open{ background:color-mix(in srgb, var(--db2-blue) 10%, transparent); box-shadow:inset 0 0 0 1px var(--db2-blue); border-radius:8px; }
   [data-db-root] .db2-lnbet{ font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--db2-ink); white-space:nowrap; }
   [data-db-root] .db2-lnrate{ text-align:right; font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:15px; }
@@ -3995,7 +4256,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-lncmpfam span:first-child{ font-size:14.5px; font-weight:700; letter-spacing:-0.005em; color:var(--db2-ink); }
   [data-db-root] .db2-lncmpfam span + span{ font-size:12px; color:var(--db2-muted); }
   [data-db-root] .db2-lncmprow{ cursor:pointer; display:grid; gap:12px; align-items:center; padding:9px 8px; border-radius:8px; border-bottom:1px solid var(--db2-h5); }
-  [data-db-root] .db2-lncmprow:hover{ background:color-mix(in srgb, var(--db2-white) 3%, transparent); }
+  [data-db-root] .db2-lncmprow:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db2-lncmprow.open{ background:color-mix(in srgb, var(--db2-blue) 8%, transparent); }
   [data-db-root] .db2-lncmpl{ display:flex; align-items:center; gap:9px; min-width:0; font-size:13.5px; font-weight:600; color:var(--db2-ink); white-space:nowrap; }
   [data-db-root] .db2-lncmpl span:last-child{ overflow:hidden; text-overflow:ellipsis; }
@@ -5078,7 +5339,7 @@ window.EntryListsTab = (function(){
   .sm-legend .sm-dot{ width:8px; height:8px; border-radius:50%; }
   .sm-legend .sm-mono{ font-weight:700; color:var(--sm-text); }
   .sm-tog{ text-align:start; display:flex; align-items:center; justify-content:center; gap:8px; background:var(--sm-pill); border:1px solid color-mix(in srgb, var(--sm-white) 9%, transparent); border-radius:10px; padding:11px 14px; font-size:13px; font-weight:600; color:var(--sm-blue); font-family:'Hanken Grotesk', sans-serif; width:100%; }
-  .sm-tog:hover{ background:var(--sm-raised); border-color:color-mix(in srgb, var(--sm-white) 16%, transparent); }
+  .sm-tog:hover{ /* lift (sf-lift) */  border-color:color-mix(in srgb, var(--sm-white) 16%, transparent); }
   .sm-tog .c{ display:inline-block; font-size:10px; transition:transform 0.2s; }
   .sm-ich-fav{ font-size:12px; color:var(--sm-muted); }
   .sm-ich-tot{ font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:700; line-height:1; color:var(--sm-pos); white-space:nowrap; }
@@ -5093,7 +5354,7 @@ window.EntryListsTab = (function(){
   .sm-lr{ display:flex; flex-direction:column; border-top:1px solid color-mix(in srgb, var(--sm-white) 6%, transparent); background:transparent; box-shadow:none; transition:box-shadow .3s ease, background .2s ease; min-width:400px; }
   .sm-lr.flash{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sm-white) 35%, transparent); }
   .sm-lrg{ display:grid; align-items:center; padding:12px 14px; text-align:center; cursor:pointer; }
-  .sm-lrg:hover{ background:var(--sm-raised); }
+  .sm-lrg:hover{ /* lift (sf-lift) */  }
   .sm-sp{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:700; color:var(--sm-pos); background:transparent; border-radius:999px; padding:4px 0; white-space:nowrap; }
   .sm-sp.on{ background:color-mix(in srgb, var(--sm-pos) 12%, transparent); }
   .sm-rt{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:500; color:var(--sm-soft); }
@@ -5172,7 +5433,7 @@ window.EntryListsTab = (function(){
   .sm-mv .sm-cs{ border-top:0; text-align:left; }
   .sm-mv .sm-cs > span:nth-child(4){ text-align:center; }
   .sm-mvr{ display:grid; align-items:center; padding:12px 14px; border-top:1px solid color-mix(in srgb, var(--sm-white) 6%, transparent); cursor:pointer; transition:background .14s ease; }
-  .sm-mvr:hover{ background:var(--sm-raised); }
+  .sm-mvr:hover{ /* lift (sf-lift) */  }
   .sm-mvr-rk{ font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:700; color:var(--sm-muted); }
   .sm-mvr-l{ display:flex; flex-direction:column; gap:3px; min-width:0; }
   .sm-mvr-l .n{ font-size:13.5px; font-weight:600; line-height:1.3; color:var(--sm-text); overflow-wrap:anywhere; }
@@ -17349,7 +17610,7 @@ function meEnsureStyles(){
   el.textContent = `
   #aSectionMarketEdge, #mePop{ line-height:normal; font-size:16px; }
   #aSectionMarketEdge .seg, #mePop .seg{ cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; }
-  #aSectionMarketEdge .me-row:hover{ background:${ME_C.hover} !important; }
+  #aSectionMarketEdge .me-row:hover{ /* lift (sf-lift) */  }
   #mePop .me-x:hover{ color:${ME_C.text} !important; border-color:${ME_C.xLine} !important; }`;
   document.head.appendChild(el);
 }
@@ -34398,7 +34659,7 @@ window.DatabaseTab = (function(){
   #lvRoot, #lvOverlay { line-height: normal; font-size: 16px; }
   #lvTab .sf-ph, #lvOverlay .sf-ph { box-sizing: border-box; }
   .lvcard { cursor:pointer; transition:border-color .14s ease, background .14s ease; }
-  .lvcard:hover { background:var(--lv-card-hover) !important; border-color:color-mix(in srgb, var(--ma2-white) 14%, transparent) !important; }
+  .lvcard:hover { /* lift (sf-lift) */  border-color:color-mix(in srgb, var(--ma2-white) 14%, transparent) !important; }
   .lvseg:hover, .lv-more:hover, .lv-cmp:hover { color:var(--ma2-white) !important; }
   .lvq::placeholder { color:var(--ma2-quiet); }
   .lvq:hover { border-color:color-mix(in srgb, var(--ma2-white) 14%, transparent) !important; }
@@ -35832,7 +36093,7 @@ window.DatabaseTab = (function(){
   [data-page="matches"] .mc-sg--led .mc-sg-bar3 .tk{ position:absolute; top:1px; height:10px; width:2px; margin-left:-1px; background:var(--sig-tick); }
   [data-page="matches"] .mc-sg--led .is-blur{ filter:blur(5px); user-select:none; }
   [data-page="matches"] .mc-sg--led .mc-sg-row.go{ cursor:pointer; }
-  [data-page="matches"] .mc-sg--led .mc-sg-row.go:hover{ background:var(--wash-4); }
+  [data-page="matches"] .mc-sg--led .mc-sg-row.go:hover{ /* lift (sf-lift) */  }
   [data-page="matches"] .mc-sg--led .mc-sg-row.go:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
   [data-page="matches"] .mc-sg--led .mc-sg-stale{ margin:0 0 4px; }
   [data-page="matches"] .mc-sg-src{ display:inline-flex; align-items:center; gap:7px; min-width:0; cursor:default; }
@@ -35914,7 +36175,7 @@ window.DatabaseTab = (function(){
   .modal-analysis .asidenav-item .aicon{ color:var(--text); }
   .modal-analysis .asidenav-item.active{ background:var(--inner); box-shadow:inset 0 0 0 1px var(--edge-10); color:var(--text); }
   .modal-analysis .asidenav-item.active .aicon{ color:var(--text); }
-  .aox-row:not(.aox-nodata):not(.aox-on):hover{ background:color-mix(in srgb, var(--text) 3%, transparent) !important; }   /* TEN-380 reference: white 3%, no edge */
+  .aox-row:not(.aox-nodata):not(.aox-on):hover{ /* lift (sf-lift) */  }   /* TEN-380 reference: white 3%, no edge */
   .aox-tile.aox-able:hover{ box-shadow:inset 0 0 0 1px var(--edge-16) !important; }
   .aox-x:hover{ color:var(--text) !important; border-color:var(--edge-16) !important; }
 </style>
@@ -35931,7 +36192,7 @@ window.DatabaseTab = (function(){
   .ma-fade{ animation:maFade .12s ease; }
   .ma-seg-item{ transition:background .14s ease, color .14s ease, border-color .14s ease; }
   .ma-row{ transition:background .12s ease; }
-  .ma-row:hover{ background:color-mix(in srgb, var(--text) 3%, transparent) !important; }   /* DF style-hover color-mix(in srgb, var(--text) 3%, transparent) */
+  .ma-row:hover{ /* lift (sf-lift) */  }   /* DF style-hover color-mix(in srgb, var(--text) 3%, transparent) */
   .ma-pop-x:hover{ color:var(--text) !important; border-color:color-mix(in srgb, var(--text) 20%, transparent) !important; }
   .elotip-pop{ position:absolute; left:50%; transform:translateX(-50%); z-index:30; opacity:0; visibility:hidden; transition:opacity .12s ease; pointer-events:none;
     background:var(--card); border:1px solid var(--edge-10); border-radius:8px; padding:8px 11px;

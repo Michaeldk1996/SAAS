@@ -188,7 +188,7 @@
 .nx-cl { border-radius: 14px; padding: 6px 10px; display: flex; flex-direction: column; }
 .nx-wr { display: flex; flex-direction: column; padding: 0 16px; border-top: 1px solid var(--nx-e06); border-radius: 0; cursor: pointer; transition: background 120ms ease; }
 .nx-wr:first-child { border-top-color: transparent; }
-.nx-wr:hover { background: var(--news-hover); border-radius: 10px; border-top-color: transparent; }
+.nx-wr:hover { /* lift (sf-lift) */  border-radius: 10px; border-top-color: transparent; }
 .nx-wr:hover + .nx-wr, .nx-wr.open + .nx-wr { border-top-color: transparent; }
 .nx-wr.open, .nx-wr.open:hover { background: var(--news-card); border-radius: 10px; border-top-color: transparent; box-shadow: inset 0 0 0 1px var(--nx-e12); margin: 4px 0; cursor: default; }
 .nx-wr:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--nx-e16); }

@@ -193,7 +193,9 @@ test('maMatchRowsHtml: README §5 grid (TEN-380) — sticky --card header, group
   assert.ok(h.includes('background:var(--selected)'), 'the selected row (its sheet open) = --selected');
   assert.equal((h.match(/background:var\(--selected\)/g) || []).length, 1, 'only the selected row is lifted');
   assert.ok(h.includes('>Washington 2025<') && h.includes('>Won · 5–0<'));
-  assert.match(html, /\.ma-row:hover\{ background:color-mix\(in srgb, var\(--text\) 3%, transparent\) !important; \}/, 'hover wash = DF style-hover white 0.03 as a token + opacity');
+  // founder 2026-12-10 ("lift it everywhere"): no hover wash — the row is on the shared lift list (sf-lift)
+  assert.doesNotMatch(html, /\.ma-row:hover\{[^}]*background/, 'the row hover still carries a fill');
+  assert.match(html.slice(html.indexOf('sf-lift:start'), html.indexOf('sf-lift:end')), /\n\.ma-row:hover,/, 'the match row is not on the lift list');
 });
 
 // Mutation: the tooltip's 120ms opacity / raised surface / mono 11px drift, or maTipHtml stops emitting the class pair.

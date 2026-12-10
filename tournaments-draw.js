@@ -1470,10 +1470,10 @@ ${SCOPE}{ font-family:'Hanken Grotesk',sans-serif; font-size:16px; line-height:n
 ${SCOPE} *{ box-sizing:border-box; }
 ${SCOPE} .tt-draw-pane{ padding:22px 24px 28px; }
 ${SCOPE} .tt-draw-seg{ transition:background .14s ease, color .14s ease, border-color .14s ease; }
-${SCOPE} .tt-draw-hov:hover{ background:${C.hover} !important; }
+${SCOPE} .tt-draw-hov:hover{ /* lift (sf-lift) */  }
 ${SCOPE} .tt-draw-edge:hover{ border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-tile:hover{ box-shadow:inset 0 0 0 1px ${W(22)}; }
-${SCOPE} .tt-draw-prow:hover{ background:${C.hover} !important; }
+${SCOPE} .tt-draw-prow:hover{ /* lift (sf-lift) */  }
 ${SCOPE} .tt-draw-score:hover, ${SCOPE} .tt-draw-score:focus-visible{ background:${W(10)}; outline:none; }
 ${SCOPE} .tt-draw-sug:hover{ background:${C.hover}; border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-chg{ color:${C.muted}; } ${SCOPE} .tt-draw-chg:hover{ color:${C.text}; }

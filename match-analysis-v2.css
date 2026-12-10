@@ -43,14 +43,14 @@
   border:var(--ring); box-shadow:var(--rsh, none); object-fit:cover; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace;
   font-size:var(--fs); font-weight:700; color:var(--ma2-text); }
 #analysisModal .ma2-seg:hover, .ma2-pop .ma2-seg:hover{ color:var(--ma2-text) !important; }
-#analysisModal .ma2-row:hover, .ma2-pop .ma2-row:hover{ background:var(--ma2-hover) !important; }
+#analysisModal .ma2-row:hover, .ma2-pop .ma2-row:hover{ /* lift (sf-lift) */  }
 .ma2-pop .ma2-btn:hover{ border-color:color-mix(in srgb, var(--ma2-white) 22%, transparent) !important; }
 #aSectionOdds{ font-size:14px; line-height:normal; color:var(--ma2-text); }
 
 /* ---- Form: bar hover box, lifted buttons ---- */
 #analysisModal .ma2-ftip{ display:none; }
 #analysisModal .ma2-fbar:hover .ma2-ftip{ display:flex; }
-#analysisModal .ma2-btn2[onclick]:hover{ background:var(--ma2-hover) !important; }
+#analysisModal .ma2-btn2[onclick]:hover{ /* lift (sf-lift) */  }
 /* ---- Head to head: quiet Close, tile hover, narrow column (<640px: Rd, surface word, score in the line history hide) ---- */
 #analysisModal .ma2-quietlink:hover{ color:var(--ma2-text) !important; }
 #analysisModal .ma2-tile:hover{ border-color:color-mix(in srgb, var(--ma2-white) 22%, transparent) !important; }
@@ -64,7 +64,7 @@
 /* News tab (design 2026-11-21, LOCKED): Compact rows; under a 640px feed the name column hides (avatars identify him) */
 .ma2-news .mnrow { border-top: 1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); transition: background 120ms ease; }
 .ma2-news .mnrow:first-child { border-top-color: transparent; }
-.ma2-news .mnrow:hover { background: var(--ma2-hover); border-radius: 10px; border-top-color: transparent; }
+.ma2-news .mnrow:hover { /* lift (sf-lift) */  border-radius: 10px; border-top-color: transparent; }
 .ma2-news .mnrow:hover + .mnrow, .ma2-news .mnopen + .mnrow { border-top-color: transparent; }
 .ma2-news .mnopen, .ma2-news .mnopen:hover { background: var(--ma2-card); border-radius: 10px; border-top-color: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ma2-white) 12%, transparent); margin: 4px 0; }
 .ma2-news .ma2-seg:hover { color: var(--ma2-white) !important; }

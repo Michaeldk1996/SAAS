@@ -716,7 +716,7 @@ ${P} .tt-rp-hsur.focus{ font-weight:700; }
 ${P} .tt-rp-hcell{ position:relative; display:flex; align-items:center; justify-content:center; height:28px; border-radius:6px; font-family:${MONO}; font-size:10.5px; font-weight:400; color:var(--tt-a3); background:${W(3)}; }
 ${P} .tt-rp-hcell.lead{ background:${W(15)}; box-shadow:inset 0 0 0 1px ${W(18)}; font-weight:700; color:var(--tt-white); }
 ${P} .tt-rp-hcell.live{ cursor:pointer; }
-${P} .tt-rp-hcell.live:hover{ background:${W(18)}; }
+${P} .tt-rp-hcell.live:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-hcell.none{ background:transparent; font-size:11px; color:var(--tt-muted); border-radius:0; }
 ${P} .tt-rp-havg{ display:flex; align-items:baseline; justify-content:flex-end; gap:2px; height:28px; border-left:1px solid ${W(6)}; padding-left:4px; }
 ${P} .tt-rp-havg span{ align-self:center; font-family:${MONO}; font-weight:700; font-size:10.5px; color:var(--tt-text); font-variant-numeric:tabular-nums; }
