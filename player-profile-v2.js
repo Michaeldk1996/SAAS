@@ -1835,7 +1835,7 @@
     return String((p && p.name) || '').replace(/\./g, ' ').split(/[\s-]+/).filter(Boolean).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
   }
   function subjAvatarHtml() {
-    return '<span data-pp2-subjav="1" title="His closing price" style="display:inline-flex;vertical-align:top;width:20px;height:20px;margin:0 0 -6px;border-radius:50%;' +   // founder 2026-12-10: hangs DOWN into the head's padding; centred on the text it rose above a sticky head and the scroller cut its top
+    return '<span data-pp2-subjav="1" title="His closing price" style="display:inline-flex;vertical-align:top;width:20px;height:20px;margin:-3px 0 -3px;border-radius:50%;' +   // founder 2026-12-10: centred on the head's text (3px above, 3px below its line); every sticky head carries 3px top padding so the scroller does not cut its top
       'background:var(--pp-x-lifted);border:1px solid var(--edge-16);align-items:center;justify-content:center;font-family:var(--font-words);font-size:8.5px;' +
       'font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);box-sizing:border-box;">' + esc(subjIni()) + '</span>';
   }
@@ -3858,7 +3858,10 @@
     // fb.lineNormal (additive): the card's line-height is the reference's `normal` (rows 32px), not the page's 1.5.
     var tRing = !!fb.tileRing;
     var tiles = fb.v5 ? (fb.tiles || []).map(function (t) {
-      return '<div style="background:var(--card);border:1.25px solid var(--pp-x-edge-9);border-radius:11px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
+      return '<div ' + (t.role ? 'data-pp2="fb-role" data-v="' + esc(t.role) + '" role="button" aria-pressed="' + (t.on ? 'true' : 'false') + '" class="pp2-drillrole" title="' +
+          (t.on ? 'Click to show all matches.' : 'Click to show only these matches.') + '" ' : '') +
+        'style="' + (t.role ? 'cursor:pointer;' : '') + 'background:' + (t.on ? 'color-mix(in srgb, var(--text) 4%, var(--card))' : 'var(--card)') + ';border:1.25px solid ' +
+        (t.on ? 'color-mix(in srgb, var(--text) 28%, transparent)' : 'var(--pp-x-edge-9)') + ';border-radius:11px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;">' +
         '<span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(t.label) + '</span>' +
         '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:20px;font-weight:700;line-height:1.1;color:' + (t.figColor || 'var(--text)') + ';">' + (t.fig == null ? DASH : t.fig) + '</span>' +
         '<span style="font-size:11.5px;color:var(--text-label);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (t.sub || '&nbsp;') + '</span>' +
@@ -3886,7 +3889,7 @@
     var head = (fb.head || []).map(function (h) {
       return '<span style="position:sticky;top:0;z-index:1;background:var(--card);font-family:var(--font-words);font-size:10.5px;' +
         'font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);text-align:' + (h.align || 'left') + ';' +
-        'padding-bottom:8px;border-bottom:1px solid var(--edge-10);white-space:nowrap;">' + hdTxt(h.label) + '</span>';
+        'padding:3px 0 8px;border-bottom:1px solid var(--edge-10);white-space:nowrap;">' + hdTxt(h.label) + '</span>';
     }).join('');
     var rows = (fb.rows || []).map(function (r, i) {
       var hook = r.hook != null ? r.hook : r.id != null ? sheetHook(r.id) : '';
@@ -5020,7 +5023,7 @@
     var head = o.head.map(function (h) {
       return '<div style="position:sticky;top:0;background:var(--card);font-family:var(--font-words);' +
         'font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase; font-weight:700;color:var(--text-label);' +
-        'text-align:' + h[1] + ';padding:0 0 7px;">' + hdTxt(h[0]) + '</div>';
+        'text-align:' + h[1] + ';padding:3px 0 7px;">' + hdTxt(h[0]) + '</div>';
     }).join('');
     return '<div ' + (o.attr || '') + 'style="grid-column:1 / -1;background:var(--card);' +
       'border:1.25px solid var(--edge-6);border-radius:11px;' +
@@ -5051,7 +5054,7 @@
     var head = o.head.map(function (h) {
       return '<div style="position:sticky;top:0;z-index:1;background:var(--card);font-family:var(--font-words);' +
         'font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--text-label);' +
-        'text-align:' + h[1] + ';padding:0 0 7px;">' + hdTxt(h[0]) + '</div>';
+        'text-align:' + h[1] + ';padding:3px 0 7px;">' + hdTxt(h[0]) + '</div>';
     }).join('');
     return '<div class="pp2-drillbox" data-pp2-drillbox="1" style="position:fixed;inset:0 0 0 var(--sf-side, 0px);z-index:64;' +
         'background:var(--pp-x-backdrop);display:flex;align-items:flex-start;justify-content:center;' +
@@ -7191,7 +7194,7 @@
       // v4 §4: the sticky head is --card (the box's own ground), 9px under the label, on a 10% rule
       return '<span style="position:sticky;top:0;z-index:1;align-self:stretch;min-height:14px;background:var(--card);' +
         'font-family:var(--font-words);font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;' +
-        'color:var(--text-label);text-align:' + h[1] + ';white-space:nowrap;padding:0 0 9px 10px;' +
+        'color:var(--text-label);text-align:' + h[1] + ';white-space:nowrap;padding:3px 0 9px 10px;' +
         'border-bottom:1px solid var(--edge-10);">' + hdTxt(h[0]) + '</span>';
     }).join('');
 
@@ -13422,7 +13425,7 @@
           'color:var(--text-label);text-align:right;">' + (m.oppPrice == null ? (spPend ? '&nbsp;' : DASH) : m.oppPrice.toFixed(2)) + '</span>';
     });
     // §8.13 · one grid for the whole list, with the reference's ledger tracks and sticky caps heads.
-    var HEAD = 'position:sticky;top:0;z-index:1;background:var(--card);padding:0 0 7px;border-bottom:1px solid var(--line);' +
+    var HEAD = 'position:sticky;top:0;z-index:1;background:var(--card);padding:3px 0 7px;border-bottom:1px solid var(--line);' +
       'font-family:var(--font-words);font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;' +
       'color:var(--text-label);';
     var heads = [['Date', 'left'], ['', 'left'], ['Opponent', 'left'], ['Rd', 'left'], ['Sets', 'left'],
@@ -14312,6 +14315,8 @@
     var units = d.units == null ? '' : signed(d.units, 2, ' units');
     var decW = dec.filter(function (m) { return m.won; }).length;
     var nm = function (k) { return k + (k === 1 ? ' match' : ' matches'); };
+    // founder 2026-12-10 ("also in Versus playing styles"): the Deciding sets tile filters the list (as the Court speed band box)
+    var decRole = dec.length ? 'dec' : null, pickDec = !!(decRole && state.fb && state.fb.role === 'dec');
     var favTile = { label: 'Favourite ' + MIDDOT + ' underdog', fig: wl(fav), sub: 'as favourite ' + MIDDOT + ' ' + nm(fav.length),
       tail: wl(dog) + ' as underdog ' + MIDDOT + ' ' + nm(dog.length) };
     var yTail = '1 unit on him at closing price, every priced match';
@@ -14320,7 +14325,7 @@
       { label: 'Win rate', fig: recordText(d.w, d.l), sub: nm(d.n) + ' ' + MIDDOT + ' under ' + F },
       { label: 'Backing him', fig: DASH, figColor: 'var(--pp-x-faint)', sub: d.priced + ' priced ' + MIDDOT + ' none under ' + F + ' matches', tail: yTail, tailColor: 'var(--text-soft)' },
       favTile,
-      { label: 'Deciding sets', fig: dec.length ? wl(dec) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)', sub: str.length ? wl(str) + ' in straight sets' : '' }
+      { label: 'Deciding sets', role: decRole, on: pickDec, fig: dec.length ? wl(dec) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)', sub: str.length ? wl(str) + ' in straight sets' : '' }
     ] : [
       { label: 'Win rate', fig: Math.round(d.pct) + '%', sub: recordText(d.w, d.l) + ' ' + MIDDOT + ' ' + nm(d.n),
         tail: gap == null ? '' : signed(gap, 1, 'pp') + ' vs other archetypes', tailColor: gap == null ? null : styGapColour(gap) },
@@ -14328,7 +14333,7 @@
         sub: STYLE_PEND ? '' : d.priced ? d.priced + ' priced ' + MIDDOT + ' ' + styPct(y) + ' yield' : 'no prices kept', tail: yTail, tailColor: 'var(--text-soft)' },
       favTile,
       // A rate only from STY_FLOOR deciders on (thin samples: count, no rate).
-      { label: 'Deciding sets', fig: dec.length ? recordText(decW, dec.length - decW) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)',
+      { label: 'Deciding sets', role: decRole, on: pickDec, fig: dec.length ? recordText(decW, dec.length - decW) : DASH, figColor: dec.length ? null : 'var(--pp-x-faint)',
         sub: !dec.length ? 'none yet' : dec.length >= F ? Math.round(100 * decW / dec.length) + '% when it goes the distance' : nm(dec.length) + ' went the distance',
         tail: str.length ? wl(str) + ' in straight sets' : '' }
     ];
@@ -14344,7 +14349,7 @@
     };
     return { name: d.name, code: d.code, tileRing: true, lineNormal: true,
       meta: recordText(d.w, d.l) + (d.thin ? '' : ' ' + MIDDOT + ' ' + Math.round(d.pct) + '%') + ' ' + MIDDOT + ' ' + nm(d.n) + ' ' + MIDDOT + ' ' + esc(scope),
-      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: all.map(rowOf) };
+      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: (pickDec ? dec : all).map(rowOf) };
   };
 
   function renderStylesModal(p) {
@@ -14658,7 +14663,7 @@
   var ML_GRID = 'display:grid;grid-template-columns:12px 64px minmax(0,1.25fr) minmax(0,1fr) 36px ' +
     '128px 46px 46px 54px;gap:0 10px;align-items:center;';
   function mlHeadsHtml() {
-    var headCell = 'position:sticky;top:0;z-index:1;background:var(--card);padding:0 0 7px;' +
+    var headCell = 'position:sticky;top:0;z-index:1;background:var(--card);padding:3px 0 7px;' +
       'border-bottom:1px solid var(--line);' + STYLE_CAPS;
     // The first head cell is EMPTY — the W/L square carries no label.
     return '<span style="' + headCell + '"></span>' +
@@ -17368,6 +17373,7 @@
     if (kind === 'info-close') { infoLeaveCancel(); state.info = null; state.infoHover = false; repaint(); return; }
     if (kind === 'fb-close' || (kind === 'fb-scrim' && e.target === el)) { state.fb = null; repaint(); return; }
     if (kind === 'fb-scrim') return;
+    if (kind === 'fb-role') { if (state.fb) state.fb.role = state.fb.role === v ? null : v; repaint(); return; }
     if (kind === 'fb-open') { state.fb = { box: el.getAttribute('data-box'), v: v }; state.info = null; state.fmOpen = null; state.lcDrillRes = null; repaint(); return; }
     if (kind === 'mto-toggle') { state.mtoOpen = !state.mtoOpen; repaint(); return; }
     if (kind === 'mto-close') { state.mtoOpen = false; repaint(); return; }

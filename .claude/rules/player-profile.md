@@ -786,6 +786,13 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     lists only the matches that went the distance (the tile's own W–L), same `›`, on state and second-click-clears as the
     role tiles (`spd-listrole`, `data-v="dec"`); no deciders = a dash, not clickable. **Test:** with the tile on, every
     listed match is a 3-setter (5 at a Slam) and the count equals the tile's W + L.
+    **Same in the Versus playing styles archetype box** (founder 2026-12-10, "also in Versus playing styles"): its
+    Deciding sets tile is a filter (`fb-role`, `data-v="dec"`, held on `state.fb.role`, cleared when the box closes);
+    its four tile labels are unchanged ("Favourite · underdog" stays one tile, not a filter).
+  - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
+    20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
+    3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
+    and its top is not above its scroller's top.
   - **Court speed record: a band opens in a box (founder 2026-12-10, "a box that opens"; supersedes the in-page
     accordion).** Clicking Fast / Medium / Slow opens that band's matches in a box on top, the tournament history's
     shell (820 wide, title "Fast courts", the record pill, "72% · 220 matches · speed −0.15 to +0.60", a "?" holding the
