@@ -830,7 +830,8 @@ An archetype he has not faced in the window is left out of the table (founder 20
     round corners.
   - **Backing him is a YIELD in %, never units (founder 2026-12-10: "use % instead of U … everywhere"; replaces "money
     in units", 2026-11-14).** On the profile: the Market edge role tiles, the odds-band box (tile and the per-match
-    column, +32% / −100%), Level & round, Court speed, Match-up record (table, tile, per-match column), Record per
+    column: a match's P&L is % of bankroll at a flat 1% stake, so a win at 1.13 reads +0.13% and a loss −1.00% —
+    founder 2026-12-10: "should have been 0.13%"), Level & round, Court speed, Match-up record (table, tile, per-match column), Record per
     tournament (column, tile, scope line — the host's units text is not printed) and the Calendar tournament box
     ("Backing him", was "Profit at 1u flat"). Wording says "flat stake", never "1u". **The Market edge chart is "Running yield"** (founder 2026-12-10: "Running
     yield %"): his yield after each match, axis and total in %; the total equals the picked tile; with 40 or more

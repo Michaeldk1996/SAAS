@@ -10134,7 +10134,7 @@
         { html: esc(sc || (m.ret ? 'ret.' : DASH)), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: m.price.toFixed(2), style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
         { html: m.oppPrice != null ? m.oppPrice.toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-        { html: signed(Math.round((m.pl || 0) * 100), 0, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + signColour(m.pl || 0) + ';' }
+        { html: signed(m.pl || 0, 2, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + signColour(m.pl || 0) + ';' }
       ] };
     });
     return { name: B[2], code: B[1] + ' ' + MIDDOT + ' closing price',
@@ -14352,7 +14352,7 @@
       { html: esc(String(m.score || DASH).replace(/,\s*/g, ' ')), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: m.price != null ? Number(m.price).toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-soft);text-align:right;' },
       { html: m.oppPrice != null ? Number(m.oppPrice).toFixed(2) : DASH, style: M + 'font-size:11px;color:var(--text-label);text-align:right;' },
-      { html: pl == null ? DASH : signed(Math.round(pl * 100), 0, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }
+      { html: pl == null ? DASH : signed(pl, 2, '%'), style: M + 'font-size:11.5px;font-weight:700;text-align:right;color:' + (pl == null ? 'var(--text-label)' : signColour(pl)) + ';' }
     ] };
   }
   function setsOfScore(m) {
