@@ -4001,7 +4001,7 @@
           'style="flex:1;min-width:0;background:transparent;border:0;outline:0;font-family:\'Hanken Grotesk\',sans-serif;font-size:12px;color:var(--text);"></span>' +
           '<span data-pp4-nohits="1" style="display:' + (g.options.length < 2 ? 'block' : 'none') + ';font-size:11.5px;color:var(--pp-x-faint);padding:6px 8px;">' + esc(g.noHits || 'No matches') + '</span>' : '';
       return '<div' + (g.search ? ' data-pp4-search="1"' : '') + ' style="display:flex;flex-direction:column;gap:2px;min-width:0;">' +
-        '<span style="font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);padding:0 0 8px;">' + esc(g.title) + '</span>' + srch +
+        '<span style="font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);padding:0 8px 8px ' + (g.select || v4 || V5 ? 9 : 8) + 'px;">' + esc(g.title) + '</span>' + srch +   // founder 2026-12-10: the heading starts exactly above its options' text
         (g.select ? '<span data-pp2="fm-sel" data-v="' + esc(id + '|' + g.key) + '" class="pp2-fmsel" style="display:flex;align-items:center;justify-content:space-between;gap:8px;' +
           'cursor:pointer;margin:0 0 6px;padding:7px 9px 7px 10px;border-radius:7px;background:var(--inner);border:1px solid ' +
           (selOpen ? 'color-mix(in srgb, var(--text) 22%, transparent)' : EDGE_8) + ';font-size:12px;font-weight:600;color:var(--text);">' +

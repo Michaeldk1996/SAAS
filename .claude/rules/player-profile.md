@@ -863,6 +863,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     (1px up, 16% ring), no hover fill — the selected option keeps its `--selected` ground. **Test:** in each open
     menu (Market edge, Court speed, Calendar) no row's scrollWidth exceeds its clientWidth and each column has one
     count right edge.
+    **A group heading starts exactly above its options' text** (founder 2026-12-10: the headings "look a bit more to
+    the left as the values under"). **Test:** in every open menu, the left edge of the heading text equals the left
+    edge of its first option's label (0px).
   - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
     20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
     3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
