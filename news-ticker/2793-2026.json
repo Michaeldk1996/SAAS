@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-10T14:30:38.384Z",
+ "updatedAt": "2026-12-10T14:55:36.478Z",
  "items": [
   {
    "id": "report-12185253",
@@ -23,7 +23,7 @@
     "endedAt": "2026-12-10T14:14:00.142Z"
    },
    "category": "Statistics",
-   "text": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 21 / UE: 22 | DR: 1.82\n\nBasile: W: 5 / UE: 20 | DR: 0.55",
+   "text": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 23 / UE: 22 | DR: 1.87\n\nBasile: W: 5 / UE: 20 | DR: 0.54",
    "ms": {
     "a": "R. Sakamoto",
     "b": "P. Basile",
@@ -44,37 +44,37 @@
     "rows": [
      [
       "Dominance ratio",
-      1.82,
-      0.55,
+      1.87,
+      0.54,
       "dr"
      ],
      [
       "1st serve in",
-      66,
-      66,
+      65,
+      65,
       "%"
      ],
      [
       "1st serve points won",
       84,
-      64,
+      66,
       "%"
      ],
      [
       "2nd serve points won",
-      69,
+      71,
       53,
       "%"
      ],
      [
       "Ratio W/UE",
-      0.95,
+      1.05,
       0.25,
       "2"
      ],
      [
       "Winners / point",
-      0.22,
+      0.24,
       0.05,
       "2"
      ],
@@ -89,8 +89,8 @@
    },
    "baseText": "Sakamoto beat Basile in their first meeting, 4-3, 4-2, 4-1.",
    "rating": [
-    "Sakamoto: W: 21 / UE: 22 | DR: 1.82",
-    "Basile: W: 5 / UE: 20 | DR: 0.55"
+    "Sakamoto: W: 23 / UE: 22 | DR: 1.87",
+    "Basile: W: 5 / UE: 20 | DR: 0.54"
    ],
    "fields": {
     "score": "4-3, 4-2, 4-1",
@@ -107,12 +107,12 @@
       "tone": "good",
       "metric": "servePointsLost",
       "value": 10,
-      "total": 47
+      "total": 48
      }
     ],
     "winner": {
      "aces": 10,
-     "winners": 21,
+     "winners": 23,
      "unforcedErrors": 22,
      "breakPointsSaved": 2,
      "breakPointsFaced": 3,
@@ -131,8 +131,10 @@
    "sourceUrl": "pbp/12185253.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "e4b02a74e42f4937",
-   "publishedAt": "2026-12-10T14:30:38.384Z"
+   "sourceHash": "c0b70e2a37524664",
+   "publishedAt": "2026-12-10T14:30:38.384Z",
+   "revisedAt": "2026-12-10T14:55:36.478Z",
+   "revision": 1
   },
   {
    "id": "report-12185245",
