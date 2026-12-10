@@ -14151,7 +14151,7 @@
         A.map(function (c) {
           var x = C[r.i][c.i], at = 'data-r="' + r.i + '" data-c="' + c.i + '"';
           var tip = x.diag || x.edge == null ? '' : ' data-tip-h="' + esc(r.name + ' against ' + c.name) + '" data-tip-r="' + x.wr + '%" data-tip-e="' +
-            esc(x.edge === 0 ? '' : fmt(x.edge) + ' points') + '" data-tip-t="' + esc(x.edge > 0 ? ' over an even split' : x.edge < 0 ? ' under an even split' : 'level with an even split') + '" data-tip-c="' + band(x.edge) + '"';
+            esc(x.edge === 0 ? '' : Math.abs(x.edge) + ' point' + (Math.abs(x.edge) === 1 ? '' : 's')) + '" data-tip-t="' + esc(x.edge > 0 ? ' over an even split' : x.edge < 0 ? ' under an even split' : 'level with an even split') + '" data-tip-c="' + band(x.edge) + '"';
           var title = !x.diag && x.edge == null && x.n != null ? ' title="' + esc(r.name + ' vs ' + c.name + ': ' + x.n + ' matches, under 30') + '"' : '';
           return '<span ' + at + tip + title + ' class="pp2-psx" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;border-radius:8px;transition:opacity 120ms ease,background 120ms ease;">' +
             '<span style="' + M + 'font-size:15px;font-weight:700;line-height:1;color:' + (x.diag || x.edge == null ? 'color-mix(in srgb, var(--text-label) 55%, transparent)' : band(x.edge)) + ';">' + (x.diag || x.edge == null ? DASH : fmt(x.edge)) + '</span>' +
@@ -14182,8 +14182,8 @@
         var x = C[a.i][j], e = x.edge;
         var w = e == null ? 0 : Math.max(1, Math.abs(e)), l = e == null ? 50 : Math.min(50 + e, 50);
         return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;align-items:center;gap:10px;">' +
-          '<span style="min-width:0;"><span style="display:block;font-size:11.5px;font-weight:600;color:var(--text-label);line-height:1.3;">' + (e > 2 ? 'Strong against' : e < -2 ? 'Weak against' : 'Even against') + '</span>' +
-            '<span title="' + esc(A[j].name) + '" style="display:block;width:fit-content;pointer-events:auto;' + M + 'font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;">' + esc(A[j].code) + '</span></span>' +
+          '<span style="min-width:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;"><span style="flex:none;width:92px;font-size:12px;font-weight:600;color:var(--text-label);">' + (e > 2 ? 'Strong against' : e < -2 ? 'Weak against' : 'Even against') + '</span>' +
+            '<span title="' + esc(A[j].name) + '" style="pointer-events:auto;' + M + 'font-size:13px;font-weight:700;color:var(--text);">' + esc(A[j].code) + '</span></span>' +
           '<span style="position:relative;display:block;height:4px;border-radius:2px;background:var(--pp-x-track-7);">' +
             '<span style="position:absolute;left:' + l + '%;top:0;bottom:0;width:' + w + '%;border-radius:2px;background:' + (e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'color-mix(in srgb, var(--text) 35%, transparent)') + ';"></span>' +
             '<span style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);"></span></span>' +
@@ -14197,7 +14197,7 @@
             '<span style="font-size:12px;color:var(--text-label);white-space:nowrap;"><span style="' + M + '">' + esc(a.code) + '</span> ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players</span>' +
             (a.small ? '<span style="align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:600;color:var(--text-soft);">Small sample</span>' : '') + ownTag(a) + '</div>' +
             '<div style="font-size:13px;color:var(--text-label);line-height:1.5;margin-top:5px;max-width:600px;text-wrap:pretty;">' + esc(a.description) + '</div></div>' +
-          '<div style="display:flex;flex-direction:column;gap:8px;pointer-events:none;">' + (a.picks || []).slice().sort(function (x, y) { var ex = C[a.i][x].edge, ey = C[a.i][y].edge; return (ey == null ? -Infinity : ey) - (ex == null ? -Infinity : ex); }).map(bar).join('') + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px;padding-top:3px;pointer-events:none;">' + (a.picks || []).slice().sort(function (x, y) { var ex = C[a.i][x].edge, ey = C[a.i][y].edge; return (ey == null ? -Infinity : ey) - (ex == null ? -Infinity : ex); }).map(bar).join('') + '</div>' +
           '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);transform:rotate(' + (isOpen ? 90 : 0) + 'deg);transition:transform .16s;margin-top:3px;pointer-events:none;">›</span></div>';
       if (isOpen) {
         var avg = a.avg, tw = avg == null ? 0 : Math.min(50, Math.abs(avg) / 40 * 50);

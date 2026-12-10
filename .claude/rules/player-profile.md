@@ -812,6 +812,9 @@ An archetype he has not faced in the window is left out of the table (founder 20
     Record tab) is not drawn on this tab — the grid card's "?" is the only one. The open card's average edge follows
     the grid's band: green above +2, red below −2, white within. "Eight archetypes" carries "Click a style for its
     match-ups and players".
+    Each card row is ONE line ("Strong against  SLB  bar  +16": the word in a fixed 92px track, then the code), so
+    the eight cards are the same height and no taller than their text. The grid's hover box says "2 points under an
+    even split", never "−2 points under".
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
     rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
     (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
