@@ -3442,6 +3442,8 @@
     // v4: a drawer clips its content (overflow hidden, as the export draws it); while one of its (?) popovers is open
     // the drawer stops clipping, so a definition list longer than the drawer runs past its foot into the scrolling scrim
     '.pp2-card:has([data-pp2-infopop]){overflow:visible!important;}' +
+    '.pp2-dq-pop{display:none;}.pp2-dq:hover .pp2-dq-pop,.pp2-dq:focus .pp2-dq-pop{display:block;}' +
+    '.pp2-dq:hover .pp2-qi,.pp2-dq:focus .pp2-qi{color:var(--text);border-color:var(--edge-24);}' +
     '.pp2-seg-idle{border-color:transparent!important;}' +
     '.pp2-seg-idle:hover{border-color:var(--line)!important;}' +
     '.pp2-tile{transition:background .12s ease,border-color .12s ease;}' +
@@ -4926,7 +4928,8 @@
         'align-items:center;text-align:center;gap:6px;min-width:0;"><span style="font-size:11.5px;font-weight:600;color:var(--text-label);max-width:100%;' +
         'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + label + '</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:20px;' +
         'font-weight:700;line-height:1;color:' + col + ';">' + fig + '</span><span style="font-size:11.5px;line-height:1.35;color:var(--text-label);max-width:100%;' +
-        'text-wrap:balance;">' + sub + '</span></div>';
+        // founder 2026-12-10: ONE line under the figure, never wrapped
+        'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + sub + '</span></div>';
     };
     var role = function (label, x, k) {
       return pend ? T(label, '&nbsp;', 'var(--text)', '&nbsp;') : T(label, x.n ? (100 * x.w / x.n).toFixed(1) + '%' : DASH, x.n ? 'var(--text)' : 'var(--text-label)',
@@ -4938,7 +4941,8 @@
         : T('Units backing him', priced.length ? signed(units, 1, 'u') : DASH,
           !priced.length ? 'var(--text-label)' : units > 0 ? 'var(--pos)' : units < 0 ? 'var(--neg)' : 'var(--text-label)',
           // founder 2026-11-20 ("choose what's best"): units stay the figure, the yield sits under it with its n
-          priced.length + ' priced match' + (priced.length === 1 ? '' : 'es') + ' ' + MIDDOT + ' yield ' + signed(100 * units / priced.length, 1, '%'))) +
+          // founder 2026-12-10: "306 priced" (one line in the tile; the label says what is priced)
+          priced.length + ' priced ' + MIDDOT + ' yield ' + signed(100 * units / priced.length, 1, '%'))) +
       role('As favourite', fav, 'fav') + role('As underdog', dog, 'dog') + '</div>';
   }
   function drillPanelHtml(o) {
@@ -4989,8 +4993,9 @@
         '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">' +
           '<div style="display:flex;flex-direction:column;gap:4px;min-width:0;">' +
             '<span style="font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">' + esc(o.title + ' ' + MIDDOT + ' ' + o.record) + '</span>' +
-            '<span style="font-size:12.5px;color:var(--text-label);">' + esc((o.sub ? o.sub + ' ' + MIDDOT + ' ' : '') +
-              'grouped by tournament ' + MIDDOT + ' click a match for its stats') + '</span>' +
+            '<span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-label);">' +
+              '<span>' + esc((o.sub ? o.sub + ' ' + MIDDOT + ' ' : '') + 'grouped by tournament ' + MIDDOT + ' click a match for its stats') + '</span>' +
+              drillNoteIcon(o) + '</span>' +
           '</div>' +
           '<span data-pp2="' + o.close + '" role="button" aria-label="Close" class="pp2-fbclose" style="flex:none;width:32px;height:32px;' +
             'border-radius:9px;background:var(--wash-5);border:1.25px solid var(--edge-6);color:var(--text-label);cursor:pointer;display:flex;' +
@@ -5001,10 +5006,23 @@
           ? '<div data-pp2-drill-scroll="1" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - ' + (o.tiles ? 330 : 230) + 'px);min-height:200px;overflow-y:auto;padding-right:10px;">' +
               '<div data-pp2-drill-grid="1" style="' + o.grid + '">' + head + o.body + '</div></div>'
           : (o.empty || '<div style="min-height:120px;"></div>')) +
-        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--text-label);' +
-          'padding-top:12px;border-top:1px solid var(--edge-10);"><span data-pp2-drill-note="1">' + esc(o.note) + '</span>' +
-          (o.hasRows ? esc(' ' + MIDDOT + ' ' + DRILL_HA_LEGEND) : '') + '</div>' +
       '</div></div>';
+  }
+  // founder 2026-12-10: the list's note (how many are shown, walkovers, what the two price columns are) lives behind a
+  // (?) beside the subtitle, never as loose text under the list. Shown by CSS on hover / focus (.pp2-dq, in
+  // MODAL_SHELL_CSS): no repaint, so the list keeps its scroll, and the note node stays in the page for the pager.
+  function drillNoteIcon(o) {
+    return '<span class="pp2-dq" tabindex="0" role="button" aria-label="About this list" style="position:relative;flex:none;display:inline-flex;outline:none;">' +
+      '<span class="pp2-qi" style="cursor:help;width:16px;height:16px;border-radius:50%;box-sizing:border-box;border:1px solid var(--edge-16);' +
+        'color:var(--text-label);display:flex;align-items:center;justify-content:center;font-family:\'IBM Plex Mono\',monospace;font-size:10px;' +
+        'font-weight:700;line-height:1;user-select:none;">?</span>' +
+      '<span class="pp2-dq-pop" style="position:absolute;top:100%;left:-12px;z-index:5;padding-top:8px;width:340px;max-width:calc(100vw - 96px);">' +
+        '<span style="display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--pp-x-edge-12);border-radius:14px;' +
+          'box-shadow:var(--pp-x-shadow-pop);padding:14px 16px 16px;font-size:12px;line-height:1.5;color:var(--text-soft);text-wrap:pretty;cursor:default;">' +
+          '<span style="font-size:13px;font-weight:700;color:var(--text);">About this list</span>' +
+          '<span data-pp2-drill-note="1">' + esc(o.note) + '</span>' +
+          (o.hasRows ? '<span>' + esc(DRILL_HA_LEGEND.charAt(0).toUpperCase() + DRILL_HA_LEGEND.slice(1)) + '</span>' : '') +
+        '</span></span></span>';
   }
   // One page of drill rows. `pg` is the pager, mutated in place so the caller can
   // ask "how far have I painted" without re-deriving it from the DOM.
@@ -5031,6 +5049,13 @@
     return ' <span data-pp2-conflict="' + esc(r.conflicts.map(function (c) { return c.kind; }).join(' ')) +
       '" title="' + esc('Sources disagree — ' + parts.join('; ')) + '" style="color:var(--text-label);cursor:help;">≠</span>';
   }
+  // founder 2026-12-10: a tour-level group prints the site's ONE event name ("Shanghai" -> Shanghai Masters), as the
+  // ledger does; display only (the grouping key stays r.event). Challenger / ITF groups keep their own name.
+  function drillEventName(r) {
+    var n = r.event || DASH;
+    var tour = String((r.m && r.m.tier) || r.tier || '').toLowerCase() === 'atp' || (r.level && !/chall|itf/i.test(String(r.level)) && r.tier !== 'chitf');
+    return tour && n !== DASH && typeof window.sfEventName === 'function' ? window.sfEventName(n) || n : n;
+  }
   function drillBodyHtml(rows, from, to, pg) {
     return rows.slice(from, to).map(function (r) {
       var grp = '';
@@ -5042,7 +5067,7 @@
         grp = '<div style="grid-column:1 / -1;display:flex;align-items:center;gap:10px;' +
           'padding:9px 0 5px;border-top:1px solid var(--line);">' +
           '<div style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;">' +
-            esc(r.event || DASH) + '</div>' +
+            esc(drillEventName(r)) + '</div>' +
           '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--text-label);' +
             'white-space:nowrap;">' + esc(eventMetaOf(r, pg.multiYear)) + '</div>' + evSpeedChip(rowSpeedGap(r)) + '</div>';
       }
@@ -5071,7 +5096,7 @@
           ? cell('font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:var(--text);white-space:nowrap;padding:5px 0;',
               esc((r.won ? 'W ' : 'L ') + (r.sets ? String(r.sets).replace(/\s*-\s*/, '-') : DASH)))
           : cell('font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700;color:' + (r.sets ? wl : DASH_COLOUR) +
-             ';padding:5px 0;', esc(r.sets || DASH))) +
+             ';padding:5px 0;white-space:nowrap;', esc(r.sets ? String(r.sets).replace(/\s*-\s*/, ENDASH) : DASH))) +   // "2–0", as the ledger prints it
         cell('font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:var(--text-label);' +
              'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:5px 0;', esc(scoreWithStatus(r, r.setScores)) + conflictMark(r) + notCountedMark(r) +
                // founder 2026-10-23 · a Derived line's drill shows no provisional source label (the field stays on the row)

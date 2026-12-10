@@ -7568,7 +7568,8 @@ check('fix 13 · an event is named without its feed prefix, the same as the Cale
   assert.strictEqual(I.eventName({ tournament: '' }), '—');
   for (const p of SAMPLE) {
     const html = ledgerHtmlFor(p);
-    assert(!/font-weight:700;color:var\(--text\);">ATP /.test(html), `${p.name}: a ledger group reads "ATP …"`);
+    // "ATP Finals" / "ATP Cup" are the site's own event names (founder 2026-12-10), not the feed prefix
+    assert(!/font-weight:700;color:var\(--text\);">ATP (?!Finals<|Cup<)/.test(html), `${p.name}: a ledger group reads "ATP …"`);
   }
 });
 
