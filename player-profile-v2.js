@@ -435,7 +435,10 @@
         // the box behind a figure: its two clickable tiles (As favourite / As underdog) lift the same way
         '.pp2-drillrole{transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease;}' +
         '.pp2-drillrole:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
-        '.pp2-drillrole:active{transform:translateY(0) scale(.99);}'
+        '.pp2-drillrole:active{transform:translateY(0) scale(.99);}' +
+        '.pp2-dlrow{margin:0 -8px;padding:0 8px;border-radius:8px;transition:box-shadow .16s ease,transform .16s ease;}' +
+        '.pp2-dlrow:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);}' +
+        '.pp2-dlrow:active{transform:translateY(0) scale(.998);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);}'
       : '') +
     // §5.4 item 14 — the heat cell's hover, verbatim from the design file's own
     // stylesheet (`Player Stat Boxes.dc.html`:24-26). A win cell goes to green
@@ -5037,7 +5040,7 @@
             'style="pointer-events:none;"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>' +
         '</div>' + (o.tiles || '') +
         (o.hasRows
-          ? '<div data-pp2-drill-scroll="1" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - ' + (o.tiles ? 330 : 230) + 'px);min-height:200px;overflow-y:auto;padding-right:10px;">' +
+          ? '<div data-pp2-drill-scroll="1" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - ' + (o.tiles ? 330 : 230) + 'px);min-height:200px;overflow-y:auto;padding:0 10px 0 8px;margin-left:-8px;">' +
               '<div data-pp2-drill-grid="1" style="' + o.grid + '">' + head + o.body + '</div></div>'
           : (o.empty || '<div style="min-height:120px;"></div>')) +
       '</div></div>';
@@ -5126,7 +5129,10 @@
       var cell = function (style, txt, attr) {
         return '<div ' + hook + (attr || '') + 'style="' + cur + style + '">' + txt + '</div>';
       };
-      return grp +
+      // founder 2026-12-10: one wrapper per match (a subgrid, so the columns still line up with the head) so the whole
+      // row can lift on hover. Only a row that opens something lifts, and only in the Career record's box.
+      return grp + '<div' + (hook && !pg.neutral && !pg.tail ? ' class="pp2-dlrow"' : '') +
+        ' style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;align-items:center;">' +
         cell('font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:var(--text-label);padding:5px 0;',
              woDateHtml(r, r.date ? fmtDotDate(r.date) + '.' : DASH), 'data-pp2-drill-row="' + (r.unconf ? 'U' : r.wo ? 'WO' : r.won ? 'W' : 'L') + '"' +
              (r.wo ? ' data-pp2-wo-row="1"' : '') + ' ') +
@@ -5151,7 +5157,7 @@
         cell('font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;font-weight:700;color:var(--text);' +
              'text-align:right;padding:5px 0;', oddsText(r.price)) +
         cell('font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:var(--text-label);' +
-             'text-align:right;padding:5px 0;', oddsText(r.oppPrice)));
+             'text-align:right;padding:5px 0;', oddsText(r.oppPrice))) + '</div>';
     }).join('');
   }
 
