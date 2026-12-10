@@ -3762,7 +3762,9 @@
       return '<span style="font-size:12px;color:var(--text-soft);line-height:1.5;text-wrap:pretty;">' + esc(t) + '</span>';
     }).join('');
     return icon +
-      '<div data-pp2="info-close" style="position:fixed;inset:0;z-index:70;"></div>' +
+      // the click-outside layer only under a pinned message: over a hover-opened one it would cover the icon, and the
+      // pointer resting on the icon would read as having left it
+      (state.infoHover ? '' : '<div data-pp2="info-close" style="position:fixed;inset:0;z-index:70;"></div>') +
       '<div data-pp2="card" data-pp2-infopop="1" style="position:absolute;top:calc(100% + ' + (v4 ? 8 : 10) + 'px);' + (right ? 'right:0;' : 'left:0;') + 'z-index:71;' +
         'width:' + w + 'px;max-width:calc(calc(100vw / var(--sf-z, 1)) - 48px);background:var(--card);border:1px solid ' + (v4 ? 'var(--pp-x-edge-12)' : 'var(--edge-10)') + ';border-radius:14px;' +
         'box-shadow:' + (v4 ? 'var(--pp-x-shadow-pop)' : 'var(--shadow-pop)') + ';padding:' + (spec.pad || (v4 ? '14px 16px 16px' : '16px 18px 18px')) + ';display:flex;flex-direction:column;gap:' + (spec.gap || (v4 ? 8 : 10)) + 'px;text-align:left;' +
@@ -17048,11 +17050,27 @@
     styHover(e);
     psGridHover(e);
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2="info"]') : null;
-    if (!el || !mounted || !mounted.contains(el)) return;
+    if (!el || !mounted || !mounted.contains(el)) {
+      // founder 2026-12-10: a (?) message opened by hover goes away once the pointer has left the icon and the message
+      // (a short delay lets the pointer cross the gap between the two). One opened by a click stays until closed.
+      if (state.info && state.infoHover) {
+        if (e.target && e.target.closest && e.target.closest('[data-pp2-infopop]')) infoLeaveCancel();
+        else if (!infoLeaveTimer) infoLeaveTimer = setTimeout(infoLeaveNow, INFO_LEAVE_MS);
+      }
+      return;
+    }
+    infoLeaveCancel();
     var v = el.getAttribute('data-v');
     if (state.info === v) return;
-    state.info = v; repaint();
+    state.info = v; state.infoHover = true; repaint();
   }
+  var INFO_LEAVE_MS = 180, infoLeaveTimer = null;
+  function infoLeaveCancel() { if (infoLeaveTimer) { clearTimeout(infoLeaveTimer); infoLeaveTimer = null; } }
+  function infoLeaveNow() {
+    infoLeaveTimer = null;
+    if (state.info && state.infoHover) { state.info = null; state.infoHover = false; repaint(); }
+  }
+  function onLeave() { infoLeaveCancel(); infoLeaveNow(); }
   function onClick(e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2]') : null;
     if (!el || !mounted.contains(el)) return;
@@ -17076,8 +17094,9 @@
     if (kind === 'cmp-search' || kind === 'tourn-search') return;   // a text field: never a click action
     e.preventDefault();
     // Profile v2 shared parts: the (?) popovers, the drill box, the Filters menus, Compare with…
-    if (kind === 'info') { state.info = state.info === v ? null : v; repaint(); return; }
-    if (kind === 'info-close') { state.info = null; repaint(); return; }
+    // a click on an icon the hover already opened pins it (it then stays until closed); otherwise it toggles
+    if (kind === 'info') { infoLeaveCancel(); state.info = state.info === v && !state.infoHover ? null : v; state.infoHover = false; repaint(); return; }
+    if (kind === 'info-close') { infoLeaveCancel(); state.info = null; state.infoHover = false; repaint(); return; }
     if (kind === 'fb-close' || (kind === 'fb-scrim' && e.target === el)) { state.fb = null; repaint(); return; }
     if (kind === 'fb-scrim') return;
     if (kind === 'fb-open') { state.fb = { box: el.getAttribute('data-box'), v: v }; state.info = null; state.fmOpen = null; state.lcDrillRes = null; repaint(); return; }
@@ -17357,6 +17376,8 @@
     if (mounted !== container) {
       if (mounted) {
         mounted.removeEventListener('click', onClick);
+        mounted.removeEventListener('mouseover', onOver);
+        mounted.removeEventListener('mouseleave', onLeave);
         mounted.removeEventListener('input', onInput);
         mounted.removeEventListener('scroll', onDrillScroll, true);
         mounted.removeEventListener('scroll', onCalSync, true);
@@ -17364,6 +17385,7 @@
       container.addEventListener('click', onClick);
       container.addEventListener('input', onInput);
       container.addEventListener('mouseover', onOver);
+      container.addEventListener('mouseleave', onLeave);
       // capture:true — `scroll` does not bubble, so a delegated listener on the
       // container never fires without it. This is what feeds the drill pager.
       container.addEventListener('scroll', onDrillScroll, true);
