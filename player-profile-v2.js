@@ -14148,22 +14148,42 @@
           : '<span style="font-size:12.5px;font-weight:700;color:var(--text);">' + esc(e.name) + '</span>') +
         '<span style="' + M + 'font-size:11.5px;color:var(--text-label);">' + e.elo + '</span></span>';
     }).join('');
-    var num = function (t, c, w) { return { html: '<span style="' + M + 'font-size:12.5px;font-weight:' + (w || 400) + ';color:' + (c || 'var(--text-soft)') + ';">' + t + '</span>', style: 'text-align:right;' }; };
+    var num = function (t, c, w) { return { html: '<span style="' + M + 'font-size:13px;font-weight:' + (w || 400) + ';color:' + (c || 'var(--text-soft)') + ';">' + t + '</span>', style: 'text-align:right;align-self:center;' }; };
+    // founder 2026-12-10 ("they need to be better"): the box ties the style to THIS player (his own record against it),
+    // draws each match-up as a bar from the even line, and every row opens that style's box.
+    var own = p && p.key != null ? archetypeFor(p.key) : null;
+    var mine = null;
+    try { mine = (styData(p).data || []).filter(function (d) { return d.name === a.name; })[0] || null; } catch (e) { mine = null; }
+    var winWord = state.styWin === 'l52' ? 'last 52 weeks' : 'career';
+    var bar = function (e) {
+      if (e == null) return { html: '' };
+      var w = Math.min(50, Math.max(1, Math.abs(e))), l = e < 0 ? 50 - w : 50;
+      return { style: 'align-self:center;', html: '<span style="position:relative;display:block;height:6px;border-radius:3px;background:var(--pp-x-track-7);">' +
+        '<span style="position:absolute;left:' + l + '%;top:0;bottom:0;width:' + w + '%;border-radius:3px;background:' + (e > 2 ? 'var(--pos)' : e < -2 ? 'var(--neg)' : 'color-mix(in srgb, var(--text) 35%, transparent)') + ';"></span>' +
+        '<span style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);"></span></span>' };
+    };
     return {
-      name: a.name, code: a.code + ' ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players' + (a.small ? ' ' + MIDDOT + ' small sample' : ''), meta: esc(a.description),
+      name: a.name, code: a.code + ' ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players' + (a.small ? ' ' + MIDDOT + ' small sample' : '') + (own === a.name ? ' ' + MIDDOT + ' his style' : ''),
+      meta: esc(a.description),
       tiles: [
+        { label: 'His record against it', fig: !mine || mine.empty ? null : mine.thin ? recordText(mine.w, mine.l) : Math.round(mine.pct) + '%',
+          sub: !mine || mine.empty ? 'no match on record' : (mine.thin ? mine.n + ' matches' : recordText(mine.w, mine.l)) + ' ' + MIDDOT + ' ' + winWord },
         { label: 'Average edge', fig: a.avg == null ? null : psFmtEdge(a.avg), figColor: col(a.avg), sub: a.avg == null ? '' : esc(psVerdict(a.avg)) },
-        pick('Best match-up', rated.length ? rated[0] : null), pick('Worst match-up', rated.length > 1 ? rated[rated.length - 1] : null),
-        { label: 'Players', fig: a.count == null ? null : String(a.count), sub: 'in the top 200' }],
-      cols: 'minmax(0,1fr) 70px 64px 64px',
-      head: [{ label: 'Against' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }],
+        pick('Best match-up', rated.length ? rated[0] : null), pick('Worst match-up', rated.length > 1 ? rated[rated.length - 1] : null)],
+      foot: 'Against each other style on the tour, best to worst. The bar runs from an even 50% split. Click a style to open it.',
+      cols: 'minmax(0,1fr) minmax(120px,220px) 70px 56px 56px 10px',
+      head: [{ label: 'Against' }, { label: '' }, { label: 'Matches', align: 'right' }, { label: 'Win %', align: 'right' }, { label: 'Edge', align: 'right' }, { label: '' }],
       rows: (a.vs || []).map(function (j) {
         var x = C[a.i][j];
-        return { cells: [{ html: '<span style="font-size:13px;font-weight:600;color:var(--text);">' + esc(A[j].name) + '</span>' },
-          num(x.n == null ? DASH : Number(x.n).toLocaleString('en-US')), num(x.edge == null ? DASH : x.wr + '%'),
-          num(x.edge == null ? DASH : psFmtEdge(x.edge), col(x.edge), 700)] };
+        return { hook: 'data-pp2="fb-open" data-box="psarch" data-v="' + j + '" title="Open ' + esc(A[j].name) + '" ',
+          cells: [{ style: 'align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;', html: '<span style="font-size:13px;font-weight:600;color:var(--text);">' + esc(A[j].name) + '</span>' +
+              '<span style="' + M + 'font-size:10.5px;color:var(--text-label);margin-left:8px;">' + esc(A[j].code) + '</span>' },
+            bar(x.edge), num(x.n == null ? DASH : Number(x.n).toLocaleString('en-US')), num(x.edge == null ? DASH : x.wr + '%'),
+            num(x.edge == null ? DASH : psFmtEdge(x.edge), col(x.edge), 700),
+            { style: 'align-self:center;text-align:right;', html: '<span style="font-size:14px;line-height:1;color:var(--text-label);">›</span>' }] };
       }),
-      after: '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;"><span style="font-size:11.5px;font-weight:600;color:var(--text-label);">Example players ' + MIDDOT + ' by Elo</span>' +
+      after: '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--edge-6);display:flex;flex-direction:column;gap:10px;">' +
+        '<span style="font-family:var(--font-words);font-size:10.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-label);">Example players ' + MIDDOT + ' by Elo</span>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + (ex || '<span style="font-size:12.5px;color:var(--text-label);">' + DASH + '</span>') + '</div></div>'
     };
   };

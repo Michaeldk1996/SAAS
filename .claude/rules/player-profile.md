@@ -813,8 +813,10 @@ An archetype he has not faced in the window is left out of the table (founder 20
     the grid's band: green above +2, red below −2, white within. "Eight archetypes" carries "Click a style for its
     match-ups and players".
 **A card opens THE box** (founder 2026-12-10, "Ok do it"; the drop-down under the card is gone): the shared
-    float box (`FB_BUILD.psarch`) — tiles Average edge · Best match-up · Worst match-up · Players, the list Against ·
-    Matches · Win % · Edge best to worst, then the example players by Elo. Best / Worst are the list's own best and worst, small-sample styles
+    float box (`FB_BUILD.psarch`) — tiles His record against it (the Record tab's own figure for this player, in its
+    window) · Average edge · Best match-up · Worst match-up; one note line; the list Against · bar from the even line ·
+    Matches · Win % · Edge best to worst, each row opening that style's box; then the example players by Elo
+    ("they need to be better", same day). Best / Worst are the list's own best and worst, small-sample styles
     INCLUDED (founder 2026-12-10: "Include them!"; no note line). The four lines on each card follow the same rule: the list's two best
     and two worst, small-sample styles included ("Yes, include them"). **The eight archetype descriptions are plain
     sentences with no dash** (founder 2026-12-10: "make sure the text is humanized"; `PS_ARCHETYPES` in the
