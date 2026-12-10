@@ -14243,7 +14243,7 @@
             '<span style="font-size:12px;color:var(--text-label);white-space:nowrap;"><span style="' + M + '">' + esc(a.code) + '</span> ' + MIDDOT + ' ' + (a.count == null ? DASH : a.count) + ' players</span>' +
             (a.small ? '<span style="align-self:center;' + STY5_CHIP + 'padding:3px 8px 4px;font-size:11px;font-weight:600;color:var(--text-soft);">Small sample</span>' : '') + ownTag(a) + '</div>' +
             '<div style="font-size:13px;color:var(--text-label);line-height:1.5;margin-top:5px;max-width:600px;text-wrap:pretty;">' + esc(a.description) + '</div></div>' +
-          '<div style="display:flex;flex-direction:column;gap:10px;padding-top:3px;pointer-events:none;">' + (a.picks || []).slice().sort(function (x, y) { var ex = C[a.i][x].edge, ey = C[a.i][y].edge; return (ey == null ? -Infinity : ey) - (ex == null ? -Infinity : ex); }).map(bar).join('') + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px;padding-top:3px;pointer-events:none;">' + (function () { var r = (a.vs || []).filter(function (j) { return C[a.i][j].edge != null; }); return r.length > 4 ? r.slice(0, 2).concat(r.slice(-2)) : r; })().map(bar).join('') + '</div>' +
           '<span style="display:inline-flex;justify-content:center;font-size:15px;line-height:1;color:var(--text-label);margin-top:3px;pointer-events:none;">›</span></div>';
       return html + '</div>';
     }).join('');
