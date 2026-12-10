@@ -61,9 +61,9 @@ H.check('8.1 chart: padding 24, one head line (caps title + n matches, total rig
   assert(/data-mk-chart style="padding:24px 24px 20px;/.test(h), 'chart padding');
   // v5 §8 (2026-11-19): caps "Break even" at the zero line's right end; the head is "Cumulative return" 18/800
   assert(/text-transform:uppercase;[^"]*">Break even<\/span>/.test(ch), 'Break even is not the caps label');
-  assert(/font-size:18px;font-weight:800;[^"]*">Cumulative return</.test(ch), 'the 18/800 head is missing');
-  assert(/data-mk-total[^>]*>([+−]\d+\.\d\du|—)</.test(ch), 'total in units');
-  assert(!/RETURN · FLAT|Return · flat/i.test(T(ch)) && !/white-space:nowrap;">[+−]?[\d.]+%<\/span>/.test(ch), 'second caption or a % axis on the chart');
+  assert(/font-size:18px;font-weight:800;[^"]*">Running yield</.test(ch), 'the 18/800 head is missing');
+  assert(/data-mk-total[^>]*>([+−]\d+\.\d%|—)</.test(ch) && !/\d+u</.test(ch), 'total not a yield in %, or units on the axis');   // founder 2026-12-10
+  assert(!/RETURN · FLAT|Return · flat/i.test(T(ch)) && /white-space:nowrap;">[+−]?[\d.]+%<\/span>/.test(ch) && !/white-space:nowrap;">[+−]?[\d.]+u<\/span>/.test(ch), 'second caption, or the axis is not in %');   // founder 2026-12-10: running yield
   return 'one head line';
 });
 // v5 §8 (handoff 2026-11-19, replaces the locked 5a bars): the Database band row — odds over band name, a yield line from the

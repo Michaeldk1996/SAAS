@@ -9881,19 +9881,24 @@
     }).join('');
     var pool = scoped.filter(function (m) { return filt === 'all' || mkRoleOf(m) === filt; })
       .slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    // founder 2026-12-10 ("Running yield %"): the line is his yield AFTER each match (units so far / matches so far), in %,
+    // never cumulative units. The first matches swing wildly (one win at 1.32 is +32%), so from 40 matches on the line
+    // starts at the 20th match (MK_RUN_FROM) and the scale is the drawn part's.
     var v = 0, cum = [0];
-    pool.forEach(function (m) { v += m.pl || 0; cum.push(v); });
-    var lo = Math.min.apply(null, cum), hi = Math.max.apply(null, cum), last = cum[cum.length - 1];
+    pool.forEach(function (m, i) { v += m.pl || 0; cum.push(100 * v / (i + 1)); });
+    var K = pool.length >= 2 * MK_RUN_FROM ? MK_RUN_FROM : pool.length ? 1 : 0;
+    var drawn = cum.slice(K).concat([0]);
+    var lo = Math.min.apply(null, drawn), hi = Math.max.apply(null, drawn), last = cum[cum.length - 1];
     var pad = (hi - lo) * 0.1 + 0.6; lo -= pad; hi += pad;
     var W = 1000, H = 300, Y = function (x) { return (1 - (x - lo) / (hi - lo)) * H; };
     var X = function (i) { return cum.length > 1 ? i / (cum.length - 1) * W : 0; };
-    var line = cum.map(function (x, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); }).join(' ');
-    var area = line + ' L' + X(cum.length - 1).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L0 ' + Y(0).toFixed(1) + ' Z';
+    var line = cum.map(function (x, i) { return i < K ? '' : (i > K ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); }).filter(Boolean).join(' ');
+    var area = line + ' L' + X(cum.length - 1).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L' + X(K).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
     var span = hi - lo, step = span > 80 ? 20 : span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1, grid = '';
     for (var g = Math.ceil(lo / step) * step; g <= hi; g += step) {
       var gg = Math.round(g * 100) / 100;
       grid += '<span style="position:absolute;right:0;top:' + (Y(gg) / H * 100).toFixed(2) + '%;transform:translateY(-50%);' + M +
-        'font-size:10.5px;color:var(--text-label);white-space:nowrap;">' + (gg > 0 ? '+' : gg < 0 ? MINUS : '') + Math.abs(gg) + 'u</span>';   // founder 2026-11-14: units
+        'font-size:10.5px;color:var(--text-label);white-space:nowrap;">' + (gg > 0 ? '+' : gg < 0 ? MINUS : '') + Math.abs(gg) + '%</span>';   // founder 2026-12-10: the running yield in %
     }
     // x labels: real dates of the matches at even steps through the series (the line is drawn per match)
     var ticks = '';
@@ -9935,12 +9940,12 @@
       '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap;">' +
         // final 2026-11-26 (export chartTitle / chartSub): the sub line sits on the title's line, baseline, gap 12
         '<span data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;">' +
-          '<span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Cumulative return</span>' +
+          '<span style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);">Running yield</span>' +
           '<span style="font-size:13px;color:var(--text-label);">' + roleWord.charAt(0).toUpperCase() + roleWord.slice(1) + ' ' + MIDDOT + ' ' + pool.length + ' matches</span>' +
           // the "?" of the tiles and the chart sits on the chart's title line, not inside the third tile (founder 2026-11-29)
           '<span style="position:relative;display:inline-flex;align-self:center;">' + infoIcon('mk1', Object.assign({ width: 400 }, MK_INFO1)) + '</span></span>' +
         '<span data-mk-total style="' + M + 'font-size:26px;font-weight:700;line-height:1;color:' + (pool.length ? signColour(last) : 'var(--text-label)') + ';">' +
-          (pool.length ? signed(last, 2, 'u') : DASH) + '</span>' +   // two decimals, the same as the tile above it (founder 2026-11-29)
+          (pool.length ? signed(last, 1, '%') : DASH) + '</span>' +   // the tile's own figure (founder 2026-12-10: %, never units)
       '</div>' +
       (pool.length ? '<div style="display:flex;gap:10px;">' +
         '<div style="position:relative;width:46px;height:240px;flex:none;">' + grid + '</div>' +
@@ -9959,11 +9964,12 @@
       '</div>';
     return { cards: cards, chart: chart, pool: pool };
   }
+  var MK_RUN_FROM = 20;
   var MK_INFO1 = { what: 'What backing him at a flat stake at closing returned, in all matches, as favourite and as underdog, and how that return built up over time.', defs: [
     ['Yield', 'The return per unit staked backing him at a flat stake, every priced match in the filter.'],
     ['+pp vs tour', 'His yield minus the flat-stake yield of all rated players at closing, which is the market margin.'],
     ['Favourite', 'The shorter closing price of the two players.'],
-    ['Chart', 'Cumulative units at a flat 1 unit per match, for the selected role and the active filters.']] };
+    ['Chart', 'His yield after each match, for the selected role and the active filters. With 40 or more matches the line starts at the 20th, where the figure has settled.']] };
   var MK_INFO2 = { what: 'His record and return by how short his own closing price was.', defs: [
     ['Band', 'His own closing price, grouped. A band says how short he was, not whether he was favourite.'],
     ['Win %', 'Wins divided by matches in the band.'],

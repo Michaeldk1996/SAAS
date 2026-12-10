@@ -272,7 +272,7 @@ H.mustFail('CONTROL · caps role labels fail', () => lcOk(mutant([[
   "'<span data-pp2-lcrole-label=\"1\" style=\"font-family:\\'Hanken Grotesk\\',sans-serif;font-size:13px;font-weight:700;",
   "'<span data-pp2-lcrole-label=\"1\" style=\"font-family:\\'Hanken Grotesk\\',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;"]])));
 const mkOk = src => assert(/data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;/.test(src), 'the chart sub line is not on the title line');
-H.check('market · "Cumulative return" and its sub line share one baseline (gap 12)', () => mkOk(SRC));
+H.check('market · "Running yield" and its sub line share one baseline (gap 12)', () => mkOk(SRC));
 H.mustFail('CONTROL · the stacked chart head fails', () => mkOk(SRC.replace('data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;', 'data-mk-charthead="1" style="display:flex;flex-direction:column;gap:5px;')));
 // ── narrow widths (README "known and not fixed in the design", Michael 2026-11-28: fix them) ─────────────────
 const narrowOk = X => {

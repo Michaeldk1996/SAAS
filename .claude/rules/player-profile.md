@@ -832,9 +832,10 @@ An archetype he has not faced in the window is left out of the table (founder 20
     in units", 2026-11-14).** On the profile: the Market edge role tiles, the odds-band box (tile and the per-match
     column, +32% / −100%), Level & round, Court speed, Match-up record (table, tile, per-match column), Record per
     tournament (column, tile, scope line — the host's units text is not printed) and the Calendar tournament box
-    ("Backing him", was "Profit at 1u flat"). Wording says "flat stake", never "1u". **Open:** the Cumulative return
-    chart (total and axis) still reads units until the founder rules what it should show; inner drill lists not yet
-    converted are listed in the report. **Test:** no "+N.Nu" in any profile box except that chart.
+    ("Backing him", was "Profit at 1u flat"). Wording says "flat stake", never "1u". **The Market edge chart is "Running yield"** (founder 2026-12-10: "Running
+    yield %"): his yield after each match, axis and total in %; the total equals the picked tile; with 40 or more
+    matches the line starts at the 20th (`MK_RUN_FROM`), where the figure has settled. **Test:** no "+N.Nu" in any
+    profile box; the chart total = the tile (`tools/test-pp4-market.js`).
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
