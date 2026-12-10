@@ -63,7 +63,7 @@
   var ENDASH = '–';  // ranges
   var MIDDOT = '·';  // separators
   // The Career record's hover: 'lift' (trial, founder 2026-12-10) or 'light' (the gliding light every other box uses).
-  var CAREER_HOVER = 'lift';
+  var CAREER_HOVER = 'light';
   var DASH = '—';    // the "not held" em dash
   var EMDASH = '—';  // the same glyph used as PUNCTUATION, not as a missing value
   var RANGLE = '›';  // U+203A, the "open this" affordance in the design
