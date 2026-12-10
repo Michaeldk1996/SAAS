@@ -3447,7 +3447,7 @@
         : state.splView === 'service' ? 'Serve and return by round, level, opponent and format'
         : 'Record by round, level, opponent and format';   // v4 export (Player Stat Boxes.dc.html:5729)
       // the Derived lines page shows no returns, so it has its own line (founder 2026-11-29)
-      case 'market': return state.marketTab === 'lines' ? 'How often his matches land on each handicap and total line'
+      case 'market': return state.marketTab === 'lines' ? 'Cover rate on each line'
         : 'How the market has priced him, and what backing him flat has returned';
       case 'speed': return 'Win rate by court pace band';
       // TEN-228 item 5 · the file's own BOXES subtitle, verbatim and static
@@ -3925,6 +3925,7 @@
             '</span>' +
             '<span style="font-size:12.5px;color:var(--text-label);">' + (fb.meta || '') + '</span>' +
           '</div>' +
+          (fb.filterHtml ? '<span data-pp2-fbfilter="1" style="flex:none;margin-left:auto;">' + fb.filterHtml + '</span>' : '') +
           (fb.win ? '<span data-pp2-fbwin="1" style="display:flex;gap:3px;background:var(--inner);border:1px solid ' + EDGE_8 + ';border-radius:10px;padding:3px;flex:none;margin-left:auto;">' +
             [['last52', 'Last 52 weeks'], ['career', 'Career']].map(function (t) {
               var on = fb.win === t[0];
@@ -3942,6 +3943,8 @@
         pills + list + (fb.after || '') +
       '</div></div>';
   }
+  // the filter button of a box that opens (founder 2026-12-10): the page's Filters menu, its picks kept in state.fb.f
+  function fbFilterHtml(groups, nIn, nAll) { return filtersTriggerHtml('fbf', groups, nIn, nAll, 580, true, { x: true, noEllipsis: true }); }
   // A result square for a float-box row: 8px, radius 2, --pos / --neg; a walkover has none.
   function fbResCell(m) {
     if (!m || m.walkover) return { html: '' };
@@ -9081,8 +9084,17 @@
     o = o || {};
     var tier = o.lcTier || state.lcTier || 'all';
     return { win: lcWindowOf(state.lcWin), tier: tier === 'ATP' ? 'atp' : tier === 'Challenger' ? 'ch' : tier === 'ITF' ? 'itf' : lcTierOf(tier),
-      surf: lcSurfOf(state.lcSurf), speed: lcSpeedOf(o.lcSpeed || state.lcSpeed),
+      surf: lcSurfOf(o.lcSurf || state.lcSurf), speed: lcSpeedOf(o.lcSpeed || state.lcSpeed),
       band: o.lcBandF || state.lcBandF || 'all', arch: o.lcArch || state.lcArch || 'all' };
+  }
+  // founder 2026-12-10 (the app's list): the Cover rate card's sub-line never repeats the match count (the All matches
+  // tile has it): the filters in force, then "N retired, not counted"
+  function lcMetaTxt(d, groups, retN) {
+    var bits = [];
+    if (d.surf && d.surf !== 'all') bits.push(String(d.surf).charAt(0).toUpperCase() + String(d.surf).slice(1));
+    (groups || []).forEach(function (g) { if (g.cur !== 'all') { var o = g.options.filter(function (x) { return x[0] === g.cur; })[0]; bits.push(o ? o[1] : g.cur); } });
+    if (retN) bits.push(retN + ' retired, not counted');
+    return bits.join(' ' + MIDDOT + ' ');
   }
   function lcFmtNow(o) { var f = (o && o.lcFmt) || state.lcFmt; return f === 'bo5' ? 'bo5' : 'bo3'; }
   function lcScopeTxt(d, fmt) {
@@ -9323,7 +9335,7 @@
             '<div style="display:flex;flex-direction:column;min-width:0;padding:24px;">' +
               '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap;padding-right:28px;">' +
                 '<span style="font-size:18px;font-weight:800;color:var(--text);line-height:1.2;">Cover rate by line</span>' +
-                '<span data-pp2-lcmeta="1" style="font-size:13px;color:var(--text-label);white-space:nowrap;">' + total + ' matches' + (retN ? ' ' + MIDDOT + ' ' + retN + ' retired, not counted' : '') + '</span></div>' +
+                '<span data-pp2-lcmeta="1" style="font-size:13px;color:var(--text-label);white-space:nowrap;">' + esc(lcMetaTxt(d, fGroups, retN)) + '</span></div>' +
               lcGridHtml(model, fmt) +
             '</div>' + lcPanelHtml(model, fmt) +
           '</div></div></div>';
@@ -9341,10 +9353,25 @@
   }
   (typeof FB_BUILD === 'object' ? FB_BUILD : {}).lcline = function (p, label) {
     var fmt = lcFmtNow(), role = state.lcRole === 'fav' || state.lcRole === 'dog' ? state.lcRole : 'all';
-    var O = lcOpts(), d = lineCoverage(p, fmt, role, O);
+    // founder 2026-12-10 (the app's list): the box carries the page's filter groups, pre-set to the page's filters and
+    // changing ONLY the box (state.fb.f); no Format group, a line belongs to its format
+    var F = (state.fb && state.fb.f) || {};
+    var O = lcOpts(F), d = lineCoverage(p, fmt, role, O);
     d.band = O.band; d.arch = O.arch;
-    var row = null, famTitle = '', spec = null;
-    d.groups.forEach(function (g) { g.rows.forEach(function (r) { if (r.label === label) { row = r; famTitle = g.title; } }); });
+    var row = null, famTitle = '', spec = null, fam = null;
+    d.groups.forEach(function (g) { g.rows.forEach(function (r) { if (r.label === label) { row = r; famTitle = g.title; fam = g; } }); });
+    var lineN = function (key) { return function (v) {
+      var o = Object.assign({}, F); o[key] = v;
+      try { var dd = lineCoverage(p, fmt, role, lcOpts(o)), n = 0; dd.groups.forEach(function (g) { g.rows.forEach(function (r) { if (r.label === label) n = r.members.length; }); }); return n; } catch (e) { return null; }
+    }; };
+    var styleOpts = [['all', 'All styles']].concat(STYLE_AXIS.map(function (a) { return [a.label, a.label.replace('Big Server + First Strike', 'Big Server + FS').replace('Big Server + Complete Baseliner', 'Big Server + CB')]; }));
+    var tierCur = F.lcTier || state.lcTier, fGroups = [
+      { key: 'lcSurf', title: 'Surface', cur: O.surf, options: [['all', 'All surfaces'], ['hard', 'Hard'], ['clay', 'Clay'], ['grass', 'Grass'], ['indoors', 'Indoors']], count: lineN('lcSurf') },
+      { key: 'lcSpeed', title: 'Court speed', cur: O.speed, options: [['all', 'All speeds']].concat(SPEED_BANDS.map(function (b) { return [b.id, b.label]; })), count: lineN('lcSpeed') },
+      { key: 'lcTier', title: 'Level', cur: tierCur === 'ATP' || tierCur === 'Challenger' || tierCur === 'ITF' ? tierCur : 'all', options: [['all', 'All levels'], ['ATP', 'ATP'], ['Challenger', 'Challenger'], ['ITF', 'ITF']], count: lineN('lcTier') },
+      { key: 'lcBandF', title: 'His price', cur: O.band, options: LC_BAND_OPTS, count: lineN('lcBandF') },
+      { key: 'lcArch', title: 'Opponent style', cur: O.arch, options: styleOpts, count: lineN('lcArch') }];
+    FM_KEYS.fbf = fGroups.map(function (g) { return g.key; });
     (LINE_DEFS[fmt] || LINE_DEFS.bo3).groups.forEach(function (g) { g[1].forEach(function (sp) { if (sp[0] === label) spec = sp; }); });
     if (!row || !spec) return null;
     var kind = spec[1], arg = spec[2], dir = spec[3], isT = kind === 'tg';
@@ -9363,9 +9390,17 @@
     var relWord = in10 == null ? '' : lcReliability(row.rate).word;
     // founder 2026-11-26 (export, final lock): the third tile is Expected cover rate = the field's cover rate on this line
     // (the same Field figure the table prints); tail = his rate minus it, green / red. The Average games margin tile is gone.
+    // founder 2026-12-10 (the app's list): the field's rate sits under Cover rate; the third tile is "Among his lines" =
+    // this line's rank among the family's offered lines (both sides) by his cover rate minus the field's, highest first,
+    // lines with no field figure left out; the note names the best line and its gap.
     var expTile = function () {
-      return { label: 'Expected cover rate', fig: fld && fld.rate != null ? fld.rate.toFixed(1) + '%' : DASH, figColor: fld && fld.rate != null ? null : 'var(--text-label)',
-        sub: 'the field on this line' };
+      var ranked = (fam ? fam.rows : []).map(function (r) {
+        var f = lcFieldOf(d, fmt, r.label), n = r.n - (r.voids || 0);
+        return n >= MK_FLOOR && f && f.rate != null && r.rate != null ? { label: r.label, gap: r.rate - f.rate } : null;
+      }).filter(Boolean).sort(function (a, b) { return b.gap - a.gap; });
+      var at = -1; ranked.forEach(function (x, i) { if (x.label === label) at = i; });
+      return at < 0 ? { label: 'Among his lines', fig: DASH, figColor: 'var(--text-label)', sub: 'no field figure for this line' }
+        : { label: 'Among his lines', fig: (at + 1) + ' of ' + ranked.length, sub: at === 0 ? 'his best vs the field' : 'best ' + esc(ranked[0].label) + ' ' + signed(ranked[0].gap, 1, 'pp') };
     };
     // founder 2026-12-10 (Market edge polish): centred tiles with ONE line under each figure, as every other box.
     // The gap vs the field rides in the Cover rate line (it is the same gap the Expected tile's old tail printed).
@@ -9375,7 +9410,7 @@
       expTile(),
       { label: 'Reliability', fig: in10 == null ? DASH : in10 + ' in 10', sub: rn ? relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss : 'no completed match' }
     ] : [
-      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: recOf(rated) + ' ' + MIDDOT + ' ' + (gap == null ? rn + ' matches' : signed(gap, 1, 'pp') + ' vs the field') },
+      { label: 'Cover rate', fig: row.rate.toFixed(1) + '%', sub: gap == null ? recOf(rated) + ' ' + MIDDOT + ' ' + rn + ' matches' : signed(gap, 1, 'pp') + ' vs field ' + fld.rate.toFixed(1) + '%' },
       { label: 'Last 20', fig: r20 == null ? DASH : Math.round(r20) + '%', sub: recOf(last20) + (d20 == null ? ' ' + MIDDOT + ' his latest here' : ' ' + MIDDOT + ' ' + signed(d20, 1, 'pp') + ' vs his rate') },
       expTile(),
       { label: 'Reliability', fig: in10 + ' in 10', sub: relWord + ' ' + MIDDOT + ' longest miss streak ' + longMiss }
@@ -9406,6 +9441,7 @@
     return { name: famTitle + ' ' + MIDDOT + ' ' + label, code: lcScopeTxt(d, fmt),
       meta: (rn ? recOf(rated) + (thin ? '' : ' ' + MIDDOT + ' ' + row.rate.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + rn + ' matches' : 'no completed match') +
         (n.void ? ' ' + MIDDOT + ' ' + n.void + ' pushed' : '') + (n.retired ? ' ' + MIDDOT + ' ' + n.retired + ' retired' : ''),
+      filterHtml: fbFilterHtml(fGroups, all.length, lineN('__none')('all') == null ? all.length : (function () { var o = {}; FM_KEYS.fbf.forEach(function (k) { o[k] = 'all'; }); try { var dd = lineCoverage(p, fmt, role, lcOpts(o)), n = 0; dd.groups.forEach(function (g) { g.rows.forEach(function (r) { if (r.label === label) n = r.members.length; }); }); return n; } catch (e) { return all.length; } })()),
       tiles: tiles, pills: pills, cols: FB_LIST_COLS, tailWrap: true,   // the Reliability tail wraps, never cut (export)
       head: [{ label: '' }, { label: 'Date' }, { label: 'Opponent' }, { label: 'Event' }, { label: 'Rd' }, { label: 'Score' },
         { label: isT ? 'Total' : 'Margin', align: 'right' }, { label: 'Line', align: 'right' }, { label: 'Result', align: 'right' }],
@@ -9792,8 +9828,8 @@
     if (a !== 'all' && mkArchOf(m) !== a) return false;
     return true;
   }
-  function mkBase(mk) {
-    var cut = mkCut(state.mkWin || 'career'), surf = state.mkSurf || 'all';
+  function mkBase(mk, o) {
+    var cut = mkCut(state.mkWin || 'career'), surf = (o && o.mkSurf) || state.mkSurf || 'all';
     return (mk.matches || []).filter(function (m) {
       if (!m.inBasis || m.price == null) return false;
       if (cut && String(m.date) < cut) return false;
@@ -10091,10 +10127,27 @@
     var i = parseInt(role ? vs.split(':')[1] : vs, 10), B = MK_BANDS[i];
     if (!B) return null;
     var filt = role || state.mkRole || 'all';
-    var pool = mkFiltered(p, mk).filter(function (m) { return filt === 'all' || mkRoleOf(m) === filt; });
+    // founder 2026-12-10 (the app's list): the box's own filter button, pre-set to the page's filters, changing only the box
+    var F = (state.fb && state.fb.f) || {};
+    var poolOf = function (o) { return mkBase(mk, o).filter(function (m) { return mkFilterOk(m, o) && (filt === 'all' || mkRoleOf(m) === filt); }); };
+    var bandN = function (key) { return function (v) { var o = Object.assign({}, F); o[key] = v; return poolOf(o).filter(function (m) { return mkBandIdx(m.price) === i; }).length; }; };
+    var cur = function (k) { return F[k] || state[k] || 'all'; };
+    var bGroups = [
+      { key: 'mkSurf', title: 'Surface', cur: cur('mkSurf'), options: [['all', 'All surfaces'], ['Hard', 'Hard'], ['Clay', 'Clay'], ['Grass', 'Grass'], ['Indoors', 'Indoors']], count: bandN('mkSurf') },
+      { key: 'mkFmt', title: 'Format', cur: cur('mkFmt'), options: [['all', 'All formats'], ['bo3', 'Best of 3'], ['bo5', 'Best of 5']], count: bandN('mkFmt') },
+      { key: 'mkSpeed', title: 'Court speed', cur: cur('mkSpeed'), options: [['all', 'All speeds'], ['fast', 'Fast'], ['medium', 'Medium'], ['slow', 'Slow']], count: bandN('mkSpeed') },
+      { key: 'mkArch', title: 'Opponent style', cur: cur('mkArch'), options: [['all', 'All styles']].concat(STYLE_AXIS.map(function (a) {
+        return [a.label, a.label.replace('Big Server + First Strike', 'Big Server + FS').replace('Big Server + Complete Baseliner', 'Big Server + CB')]; })), count: bandN('mkArch') },
+      { key: 'mkOpp', title: 'Opponent level', cur: cur('mkOpp'), options: OPP_LEVELS, count: bandN('mkOpp') }];
+    FM_KEYS.fbf = bGroups.map(function (g) { return g.key; });
+    var pool = poolOf(F);
     var ms = pool.filter(function (m) { return mkBandIdx(m.price) === i; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     var b = mkStat(ms), thin = b.n < MK_FLOOR;
-    if (!b.n) return null;
+    var allOff = {}; FM_KEYS.fbf.forEach(function (k) { allOff[k] = 'all'; });
+    var bandAll = poolOf(allOff).filter(function (m) { return mkBandIdx(m.price) === i; }).length;
+    var fHtml = fbFilterHtml(bGroups, b.n, bandAll);
+    if (!b.n) return state.fb && state.fb.f ? { name: B[2], code: B[1] + ' ' + MIDDOT + ' closing price', meta: 'no match with these filters', filterHtml: fHtml,
+      tiles: [], cols: FB_LIST_COLS, head: [], rows: [], empty: 'No match in this band with these filters' } : null;
     var tb = mkTourBand(B);
     var impl = ms.reduce(function (a, m) { return a + 1 / m.price; }, 0) / ms.length * 100;
     var losses = ms.filter(function (m) { return !m.won; });
@@ -10135,8 +10188,9 @@
       ] };
     });
     return { name: B[2], code: B[1] + ' ' + MIDDOT + ' closing price',
-      meta: recordText(b.w, b.l) + (thin ? '' : ' ' + MIDDOT + ' ' + b.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + b.n + ' matches ' + MIDDOT + ' ' + esc(mkScopeTxt()),
-      tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: rows,
+      meta: recordText(b.w, b.l) + (thin ? '' : ' ' + MIDDOT + ' ' + b.win.toFixed(1) + '%') + ' ' + MIDDOT + ' ' + b.n + ' matches ' + MIDDOT + ' ' + esc(mkScopeTxt()) +
+        bGroups.filter(function (g) { return F[g.key] && F[g.key] !== 'all'; }).map(function (g) { var o = g.options.filter(function (x) { return x[0] === g.cur; })[0]; return ' ' + MIDDOT + ' ' + esc(String(o ? o[1] : g.cur).toLowerCase()); }).join(''),
+      filterHtml: fHtml, tiles: tiles, cols: FB_LIST_COLS, head: fbMatchHead(), rows: rows,
       // the tour figure is the whole tour's (tour-baselines.json: every priced ATP main-draw match since 2010 at a closing
       // price in this band), not this drawer's window or surface — the line says so, never the export's "same window"
       foot: thin || !tb ? '' : 'tour at this band = every priced ATP main-tour match since 2010 with a closing price in ' + B[1] + ' ' + MIDDOT + ' all surfaces' };
@@ -17441,6 +17495,11 @@
     if (kind === 'fm-toggle') { state.fmOpen = state.fmOpen === v ? null : v; state.fmSel = null; repaint(); return; }
     if (kind === 'fm-close') { state.fmOpen = null; state.fmSel = null; repaint(); return; }
     if (kind === 'fm-sel') { state.fmSel = state.fmSel === v ? null : v; repaint(); return; }   // v4 · a drop-down group in the popover
+    if ((kind === 'fm-set' || kind === 'fm-reset') && state.fb && el.closest && el.closest('.pp2-fb')) {
+      state.fb.f = state.fb.f || {};
+      if (kind === 'fm-set') state.fb.f[el.getAttribute('data-g')] = v; else { (FM_KEYS.fbf || []).forEach(function (k) { state.fb.f[k] = 'all'; }); state.fmOpen = null; }
+      state.fmSel = null; state.lcDrillRes = null; state.fb.role = null; repaint(); return;
+    }
     if (kind === 'fm-set') { var fk = el.getAttribute('data-g'); if (fk && Object.prototype.hasOwnProperty.call(state, fk)) state[fk] = v; state.fb = null; state.fmSel = null; repaint(); return; }
     if (kind === 'fm-reset') { (FM_KEYS[v] || []).forEach(function (k) { state[k] = 'all'; }); state.fmOpen = null; state.fmSel = null; state.fb = null; repaint(); return; }
     if (kind === 'cmp-toggle') { state.cmpOpen = !state.cmpOpen; state.cmpQ = ''; repaint(); focusCmp(); return; }

@@ -255,7 +255,8 @@ const lcOk = X => {
   assert.deepStrictEqual(labels.map(x => x[2]), ['All matches', 'As favourite', 'As underdog'], 'role labels');
   labels.forEach(x => assert(/font-size:13px;font-weight:700;/.test(x[1]) && !/uppercase/.test(x[1]), 'a caps role label'));
   const meta = /data-pp2-lcmeta="1"[^>]*>([^<]*)</.exec(h);
-  assert(meta && /^\d+ matches( · \d+ retired, not counted)?$/.test(meta[1]), 'the table meta carries scope words: ' + (meta && meta[1]));
+  // founder 2026-12-10 (the app's list): never the match count again (the All matches tile has it) — the filters in force and the retired count
+  assert(meta && !/\d+ matches/.test(meta[1]) && /^(\d+ retired, not counted)?$/.test(meta[1]), 'the table meta repeats the count or carries a filter with none on: ' + (meta && meta[1]));
   reset(X, { modal: 'market', marketTab: 'lines', info: 'ln1' });
   assert(/best of 3 · career · \d+ matches/.test(T(X.renderLinesTabV2(p))), 'the scope is not in the "?" chip');
   const rows = [].concat(...X.lineCoverage(p, 'bo3', 'all', { win: 'career', tier: 'all' }).groups.map(g => g.rows)).filter(r => r.n >= 5);

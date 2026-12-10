@@ -843,6 +843,20 @@ An archetype he has not faced in the window is left out of the table (founder 20
   - **Market edge → Derived lines polish (founder 2026-12-10).** The "?" is five lines (Colour · Dot · Push · Retired ·
     Click a line); it never prints "under undefined matches" (the floor is written as 5). A role tile with no match
     reads "none in this filter", never "0% of 4". The heat chips, the panel and the thin-sample dimming are unchanged.
+  - **Market edge, the app's list for the website (founder 2026-12-10, from the app's HANDOVER.md).**
+    (1) The Cover rate card's sub-line never repeats the match count: the filters in force, then "N retired, not
+    counted". (2) Surfaces read Hard · Clay · Grass · Indoors on both tabs. (3) The Derived lines subtitle is "Cover
+    rate on each line". (4) Line box: Cover rate reads "+10.7pp vs field 53.8%" under it; the third tile is **Among
+    his lines** = this line's rank among its family's offered lines (both sides) by his cover rate minus the field's,
+    highest first, lines with no field figure or under 5 matches left out; the note names the best line and its gap,
+    or "his best vs the field". (5) The line box and the odds-band box carry a **Filters button**: the page's groups
+    (line: Surface · Court speed · Level · His price · Opponent style, no Format; band: Surface · Format · Court speed ·
+    Opponent style · Opponent level), pre-set to the page's filters, changing ONLY the box (`state.fb.f`); the count
+    beside a choice is this line's / band's matches; a filter that leaves none says "No match in this band with these
+    filters"; Reset returns to all. **Test:** pick a filter in the box, close it: the page's tiles and filters are as
+    before. `tools/test-pp6.js` (the tile, the button), `tools/test-pp7.js` (the meta line).
+    *Not followed:* the panel beside the chips keeps its family caption ("Total games" over "Over 20"): on the website
+    it sits beside all three families, not under one.
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
