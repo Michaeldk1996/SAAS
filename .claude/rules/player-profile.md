@@ -747,3 +747,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     Click a match for its stats." and the price-column legend sit behind the "?" after "Grand Slam · Clay · Career";
     only the stored-record disagreement line stays visible (a data disclosure). Tile padding stays the design's 13/12.
     **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15 + "the list note is not behind the ?".
+  - **Profile hover = the lift, everywhere (founder 2026-12-10: "lift it everywhere on the website, since we want
+    uniformity"; supersedes "the lift, box by box" and the gliding light).** Every clickable row, tile and cell of the
+    profile rises 1px inside a thin ring and presses on click: rows a 16% ring (radius 10, their hairline gives way),
+    tiles and cells a 24% ring on their own corners. One rule (`liftCss`, `LIFT_ROWS` / `LIFT_TILES`); the gliding
+    light is off (`PROFILE_HOVER = 'lift'`; `'light'` restores it). No hover fill anywhere. The other pages of the
+    site move to the same lift page by page. **Test:** `tools/test-pp2-reconcile.js` "the profile is not on the lift hover".

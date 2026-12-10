@@ -6075,6 +6075,9 @@ check('§5.3 items 6-7 · seven columns on the v2 grid, with SURFACE, the bar an
   // founder 2026-12-10: the hover fill is retired — the row takes the gliding light (GLIDE_SEL) and only drops its hairline
   assert(/\.pp2-v5row\[data-pp2\]:hover\{border-top-color:transparent!important;\}/.test(PP2_SRC) && /GLIDE_SEL = [^\n]*\.pp2-v5row\[data-pp2\]/.test(PP2_SRC) &&
     !/\.pp2-v5row\[data-pp2\]:hover\{background/.test(PP2_SRC), 'the row has no hover (gliding light, no fill)');
+  // founder 2026-12-10 ("lift it everywhere"): the profile hovers with the lift — one rule for every clickable row and tile
+  assert(/var PROFILE_HOVER = 'lift';/.test(PP2_SRC) && /var LIFT_ROWS = '[^']*\.pp2-v5row\[data-pp2\][^']*\.pp2-trow/.test(PP2_SRC) &&
+    /var LIFT_TILES = '[^']*\.pp2-calc[^']*\.pp2-lttile/.test(PP2_SRC) && /PROFILE_HOVER !== 'lift' && gl/.test(PP2_SRC), 'the profile is not on the lift hover');
   assert(/class="pp2-trow pp2-v5row"/.test(T_HTML), 'the row is not a v5 row');
   ['tourn-level', 'tourn-surf'].forEach(k => assert(T_HTML.indexOf('data-pp2="' + k + '"') > 0, `the ${k} pills are missing`));
 });

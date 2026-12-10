@@ -64,6 +64,20 @@
   var MIDDOT = '·';  // separators
   // The Career record's hover: 'lift' (founder's pick, 2026-12-10; the boxes move to it one by one) or 'light'.
   var CAREER_HOVER = 'lift';
+  // founder 2026-12-10 ("lift it everywhere … we want uniformity"): every clickable row, tile and cell of the profile
+  // hovers with the lift (1px rise + a thin ring). 'light' brings the gliding light back.
+  var PROFILE_HOVER = 'lift';
+  var LIFT_ROWS = '.pp2-v5row[data-pp2], .pp2-trow, .pp2-mkband, .pp2-arow, .pp2-mrow:not(.on)';
+  var LIFT_TILES = '.pp2-spdhead[data-pp2]:not([data-open="1"]), .pp2-calc, .pp2-splbox[data-pp2], .pp2-lttile, .pp2-mkcard[aria-pressed="false"]';
+  function liftCss() {
+    if (PROFILE_HOVER !== 'lift') return '';
+    var each = function (list, suffix) { return list.split(', ').map(function (x) { return x + suffix; }).join(','); };
+    var ring = function (n) { return 'inset 0 0 0 1px color-mix(in srgb, var(--text) ' + n + '%, transparent)'; };
+    return each(LIFT_ROWS + ', ' + LIFT_TILES, '') + '{transition:transform .16s ease,box-shadow .16s ease;}' +
+      each(LIFT_ROWS, ':hover') + '{transform:translateY(-1px)!important;border-radius:10px!important;border-top-color:transparent!important;box-shadow:' + ring(16) + '!important;}' +
+      each(LIFT_TILES, ':hover') + '{transform:translateY(-1px)!important;box-shadow:' + ring(24) + '!important;}' +
+      each(LIFT_ROWS + ', ' + LIFT_TILES, ':active') + '{transform:translateY(0) scale(.995)!important;}';
+  }
   var DASH = '—';    // the "not held" em dash
   var EMDASH = '—';  // the same glyph used as PUNCTUATION, not as a missing value
   var RANGLE = '›';  // U+203A, the "open this" affordance in the design
@@ -361,7 +375,7 @@
     '.pp2-mkcard[aria-pressed="false"]:hover{}.pp2-lchip:hover{filter:brightness(1.35);}.pp2-mkband:hover{}.pp2-utab:hover{color:var(--text)!important;}' +
     '.pp2-v5fmrow:hover{background:var(--pp-x-hover)!important;}.pp2-fmrow:hover{background:var(--wash-5)!important;}.pp2-fmtrig:hover{border-color:var(--edge-24)!important;color:var(--text)!important;}' +
     '.pp2-splbox[data-pp2]:hover{border-color:color-mix(in srgb, var(--text) 22%, transparent)!important;}' +   // founder 2026-12-10: the fill is the gliding light   // v4 §6
-    '.pp2-calc:hover{}' +
+    '.pp2-calc:hover{}' + liftCss() +
     '.pp2-callift .pp2-calc,.pp2-callift .pp2-v5row[data-pp2]{transition:transform .16s ease,box-shadow .16s ease;}' +
     '.pp2-callift .pp2-calc:hover,.pp2-callift .pp2-v5row[data-pp2]:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 24%, transparent);}' +
     '.pp2-callift .pp2-calc:active{transform:translateY(0) scale(.99);}' +
@@ -17227,7 +17241,7 @@
   function glideHide() { if (glideEl && glideOn) { glideEl.style.transition = 'opacity .15s'; glideEl.style.opacity = '0'; } glideOn = false; }
   function onOver(e) {
     var gl = e.target && e.target.closest ? e.target.closest(GLIDE_SEL) : null;
-    if (gl && mounted && mounted.contains(gl) && !gl.closest('.pp2-callift')) glideTo(gl); else glideHide();
+    if (PROFILE_HOVER !== 'lift' && gl && mounted && mounted.contains(gl) && !gl.closest('.pp2-callift')) glideTo(gl); else glideHide();
     styHover(e);
     psGridHover(e);
     var el = e.target && e.target.closest ? e.target.closest('[data-pp2="info"]') : null;
