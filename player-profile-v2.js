@@ -13076,9 +13076,9 @@
       var g = gapOf(b);
       var gaps = b.ms.map(spdEditionGap).filter(function (v) { return v != null; });
       var range = gaps.length ? 'speed ' + sgnStr(Math.min.apply(null, gaps), 2) + ' to ' + sgnStr(Math.max.apply(null, gaps), 2) : '';
-      var head = '<div ' + (thin ? '' : 'data-pp2="spd-band" data-v="' + b.key + '" data-open="' + (on ? 1 : 0) + '" ') + 'class="pp2-spdhead" style="' + RGRID +
+      var head = '<div ' + (thin ? '' : 'data-pp2="spd-band" data-v="' + b.key + '" data-open="0" ') + 'class="pp2-spdhead" style="' + RGRID +
           'min-height:60px;padding:0 14px;cursor:' + (thin ? 'default' : 'pointer') + ';background:transparent;border-radius:0;' +
-          'border-top:1px solid ' + (on ? 'transparent' : 'var(--edge-6)') + ';">' +
+          'border-top:1px solid var(--edge-6);">' +
         '<span style="display:flex;flex-direction:column;gap:3px;min-width:0;pointer-events:none;">' +
           '<span style="font-size:14.5px;font-weight:700;color:' + (thin ? 'var(--text-label)' : on ? 'var(--text)' : 'var(--text-soft)') + ';white-space:nowrap;">' + b.name + '</span>' +
           '<span style="font-size:12px;color:var(--text-label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + range + '</span></span>' +
@@ -13091,7 +13091,7 @@
         '<span title="' + (g == null ? '' : esc(sgnStr(g, 1) + 'pp vs ' + gapWord)) + '" style="' + M + 'white-space:nowrap;font-size:13px;font-weight:700;color:' + sgnCol(g, 1) + ';text-align:right;">' + (g == null ? '' : sgnStr(g, 1) + 'pp') + '</span>' +
         '<span style="' + M + 'white-space:nowrap;font-size:13px;font-weight:700;color:' + (spPend || !b.priced ? 'var(--text-label)' : sgnCol(b.units, 1)) + ';text-align:right;pointer-events:none;">' +
           (spPend ? '&nbsp;' : b.priced ? sgnStr(b.units, 1) + 'u' : DASH) + '</span>' +
-        '<span style="font-size:15px;font-weight:700;color:var(--pp-x-link);line-height:1;display:inline-block;transform:' + (on ? 'rotate(90deg)' : 'none') + ';transition:transform .15s ease;pointer-events:none;">' + (thin ? '' : '›') + '</span>' +
+        '<span style="font-size:15px;font-weight:700;color:var(--pp-x-link);line-height:1;display:inline-block;pointer-events:none;">' + (thin ? '' : '›') + '</span>' +
       '</div>';
       if (!on) return '<div data-pp2-spdrow="' + b.key + '">' + head + '</div>';
 
@@ -13176,13 +13176,30 @@
           }).join('');
       }).join('');
       var woN = b.listed.filter(function (m) { return m.wo; }).length;
-      return '<div data-pp2-spdrow="' + b.key + '" data-pp2-spd="detail" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--pp-x-edge-12);border-radius:12px;margin:6px 0;">' + head +
-        '<div style="padding:0 14px 14px;display:flex;flex-direction:column;">' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:4px 0 6px;">' + tl + '</div>' +
-          '<div style="max-height:440px;overflow-y:auto;padding-right:12px;"><div style="' + LGRID + '">' + lhead + body + '</div></div>' +
-          '<span style="font-size:12px;color:var(--text-label);padding-top:12px;border-top:1px solid var(--edge-6);margin-top:8px;">' +
-            'All ' + b.n + ' matches' + (woN ? ' ' + MIDDOT + ' ' + woN + ' walkover' + (woN === 1 ? '' : 's') + ', not counted' : '') + '</span>' +
-        '</div></div>';
+      // founder 2026-12-10 ("a box that opens", as the tournament history): the band's matches open in a box on top —
+      // title + scope, the four tiles, the list scrolling under them; the row itself stays a row. The count note
+      // lives behind the "?". Esc, the X and a click outside close it.
+      var xBtn = '<span data-pp2="spd-band" data-v="' + b.key + '" data-open="1" role="button" aria-label="Close" style="flex:none;width:32px;height:32px;border-radius:9px;background:var(--wash-5);' +
+        'border:1.25px solid var(--edge-6);color:var(--text-label);cursor:pointer;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">' +
+        '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="pointer-events:none;"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>';
+      var boxNote = 'All ' + b.n + ' matches, grouped by edition, newest first' + (woN ? '. ' + woN + ' walkover' + (woN === 1 ? '' : 's') + ', not counted' : '') + '. Click a match for its stats.';
+      return '<div data-pp2-spdrow="' + b.key + '">' + head +
+        '<div class="pp2-fb" data-pp2="spd-band" data-v="' + b.key + '" data-open="1" data-pp2-spdscrim="1" style="position:fixed;inset:0 0 0 var(--sf-side, 0px);z-index:64;background:var(--pp-x-backdrop);' +
+          'display:flex;align-items:flex-start;justify-content:center;padding:40px 24px;overflow-y:auto;clip-path:inset(0);cursor:default;">' +
+        '<div data-pp2-spd="detail" data-pp2="card" style="position:relative;width:100%;max-width:820px;background:var(--card);border:1px solid var(--edge-16);border-radius:14px;' +
+          'padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--pp-x-shadow-box);box-sizing:border-box;line-height:normal;text-align:left;">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">' +
+            '<span style="display:flex;flex-direction:column;gap:6px;min-width:0;">' +
+              '<span style="font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:var(--text);">' + esc(b.name) + ' courts</span>' +
+              '<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700;color:var(--text);background:var(--pp-x-lifted);box-shadow:inset 0 0 0 1px ' + EDGE_14 + ';border-radius:8px;padding:3px 8px;">' + esc(recordText(b.w, b.l)) + '</span>' +
+                '<span style="font-size:13px;color:var(--text-label);">' + esc([Math.round(b.pct) + '%', b.n + ' matches', range].filter(Boolean).join(' ' + MIDDOT + ' ')) + '</span>' +
+                drillNoteIcon({ note: boxNote, hasRows: true }) +
+              '</span></span>' + xBtn +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">' + tl + '</div>' +
+          '<div class="pp2-tscroll" style="max-height:calc(calc(100vh / var(--sf-z, 1)) - 330px);min-height:200px;overflow-y:auto;padding-right:10px;scrollbar-gutter:stable;"><div style="' + LGRID + '">' + lhead + body + '</div></div>' +
+        '</div></div></div>';
     }).join('');
 
     var tU = 0, tP = 0;
@@ -17478,7 +17495,10 @@
     else if (kind === 'spd-win') { state.spdWin = v === 'l52' ? 'l52' : 'career'; }
     // v4 §5 · the empty state's Clear all: the hidden filters AND Window + Surface
     else if (kind === 'spd-clearall') { state.spdLvl = 'all'; state.spdRole = 'all'; state.spdAlt = 'all'; state.spdArch = 'all'; state.spdWin = 'career'; state.spdSurf = 'all'; state.spdBand = null; state.fmOpen = null; state.fmSel = null; }
-    else if (kind === 'spd-band') { state.spdBand = el.getAttribute('data-open') === '1' ? 'none' : v; }
+    else if (kind === 'spd-band') {
+      if (el.getAttribute('data-pp2-spdscrim') && e.target !== el) return;   // inside the box: not a close
+      state.spdBand = el.getAttribute('data-open') === '1' ? 'none' : v; state.spdListRole = null;
+    }
     else if (kind === 'spl-view') { state.splView = v; }
     else if (kind === 'cal-win') { state.calWin = v === 'l52' ? 'l52' : 'career'; state.calCellV2 = null; }
     else if (kind === 'cal-surf') { state.calSurf = v; state.calCellV2 = null; }
@@ -17607,7 +17627,8 @@
   function escStep() {
     if (state.info || state.fmOpen || state.cmpOpen) { state.info = null; state.fmOpen = null; state.cmpOpen = false; repaint(); return; }
     if (state.fb) { state.fb = null; repaint(); return; }
-    if (state.calCellV2) { state.calCellV2 = null; repaint(); return; }   // v2: the Calendar drawer closes first
+    if (state.calCellV2) { state.calCellV2 = null; repaint(); return; }
+    if (state.spdBand && state.spdBand !== 'none') { state.spdBand = 'none'; repaint(); return; }   // the Court speed band box closes first   // v2: the Calendar drawer closes first
     if (state.careerDrill) { state.careerDrill = null; repaint(); return; }   // the Career record's drill box
     if (state.matchPage) { state.matchPage = null; repaint(); return; }
     if (state.heat) { state.heat = false; repaint(); return; }

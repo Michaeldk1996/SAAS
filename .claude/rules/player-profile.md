@@ -778,3 +778,9 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
     (`tourn-role`), and the Court speed band (`spd-listrole`). Already a role switch of their own (unchanged): Market
     edge role cards, Derived lines cards, the Database, Match analysis → Market edge. A role with no priced match is a
     dash and not clickable. **Test:** `tools/test-pp6.js` (Calendar), `tools/test-pp5-r1.js` (Career).
+  - **Court speed record: a band opens in a box (founder 2026-12-10, "a box that opens"; supersedes the in-page
+    accordion).** Clicking Fast / Medium / Slow opens that band's matches in a box on top, the tournament history's
+    shell (820 wide, title "Fast courts", the record pill, "72% · 220 matches · speed −0.15 to +0.60", a "?" holding the
+    count note, an X): the four tiles, then the list scrolling under them. The three rows stay rows (no open state, no
+    turned chevron). The X, Esc and a click outside close it; a click inside never does. One band at a time; all
+    closed by default; a thin band never opens. **Test:** `tools/test-pp4-speed.js` 6–7.

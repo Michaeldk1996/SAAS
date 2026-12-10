@@ -81,7 +81,7 @@ const checks = {
   },
   // founder 2026-11-19: the open row's four tiles are Backing him (founder 2026-11-29; was "On the price") · As favourite · As underdog · Deciding sets; no Vs tour
   detail(html) {
-    const det = (html.match(/data-pp2-spd="detail"[\s\S]*?(?=<div style="max-height)/) || [''])[0];
+    const det = (html.match(/data-pp2-spd="detail"[\s\S]*?(?=<div class="pp2-tscroll")/) || [''])[0];   // founder 2026-12-10: the band opens in a box; the list is its scroller
     const got = (T(det).match(/Vs tour|Backing him|As favourite|As underdog|Deciding sets/g) || []);
     assert.deepStrictEqual(got, ['Backing him', 'As favourite', 'As underdog', 'Deciding sets'], 'the four tiles');
     assert(/% won/.test(T(det)), 'As favourite / underdog carry no win rate');
@@ -148,7 +148,12 @@ H.check('7 · accordion: all closed by default, a click opens one, "none" shuts 
   assert.strictEqual((render({ spdBand: 'fast' }).match(/data-pp2-spd="detail"/g) || []).length, 1, 'not exactly one open row after a click on Fast');
   assert(!/data-pp2-spd="detail"/.test(render({ spdBand: 'none' })), 'a row is open after the open row was clicked shut');
   const src = fs.readFileSync(process.env.PP4_SRC || path.join(L.ROOT, 'player-profile-v2.js'), 'utf8');
-  assert(/kind === 'spd-band'\) \{ state\.spdBand = el\.getAttribute\('data-open'\) === '1' \? 'none' : v; \}/.test(src), 'a click on the open row does not shut it');
+  // founder 2026-12-10: the band's matches open in a box on top (as the tournament history); its X and its scrim carry data-open="1"
+  assert(/state\.spdBand = el\.getAttribute\('data-open'\) === '1' \? 'none' : v;/.test(src), 'the box X / scrim does not shut it');
+  const openH = render({ spdBand: 'fast' });
+  assert(/data-pp2-spdscrim="1" style="position:fixed;/.test(openH) && /data-pp2-spd="detail" data-pp2="card"/.test(openH), 'the band does not open in a box on top');
+  assert(/>Fast courts<\/span>/.test(openH) && /aria-label="Close"/.test(openH.slice(openH.indexOf('data-pp2-spd="detail"'))), 'the box has no title or close button');
+  assert(/if \(el\.getAttribute\('data-pp2-spdscrim'\) && e\.target !== el\) return;/.test(src), 'a click inside the box would close it');
   let thin = 0;
   for (const surf of ['all', 'Hard', 'Clay', 'Grass', 'Indoors']) for (const role of ['all', 'fav', 'dog']) {
     const st = { spdSurf: surf, spdRole: role };
