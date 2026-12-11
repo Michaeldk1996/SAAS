@@ -1013,6 +1013,7 @@ test('round 7: Hot lines — Last 5 · All track, the population line, a basis u
   assert.ok(o35, 'Over 3.5 sets shows: one best-of-5 meeting');
   assert.match(o35.text, /1 of 1 Best of 5 only/, 'the US Open QF went four sets');
   assert.ok(!rows.some(r => /Over 4\.5 sets/.test(r.text)), 'Over 4.5 sets hidden until a meeting covered it');
+  assert.doesNotMatch(c, /Over 4\.5 sets/, 'nor in the all-lines box (founder 2026-12-11: the full list lives in a box)');
   // Last 5: the window drops the oldest meeting, the population line and the basis follow
   runH(h, hidOf(win, '>Last 5<'));
   assert.equal(h.state.hotWin, 'l5');
