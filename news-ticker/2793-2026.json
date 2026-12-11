@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-11T22:01:26.282Z",
+ "updatedAt": "2026-12-11T22:20:59.673Z",
  "items": [
   {
    "id": "conditions-2793-2026-12-11",
@@ -11,44 +11,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T21:50:36.381Z",
+   "timestamp": "2026-12-11T22:10:51.979Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals - Jeddah after 11 matches: service games held 79% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 11.6 aces a match, 0 of 37 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "44b54b2b0d436ae3",
+   "sourceHash": "dde05e595d2547d7",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T22:01:26.282Z",
-   "revision": 23
-  },
-  {
-   "id": "fact-2793-2026-aces-38839",
-   "type": "fact",
-   "category": "Facts of the week",
-   "tournament": "Next Gen Finals - Jeddah",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "timestamp": "2026-12-11T21:50:36.381Z",
-   "timestampKind": "observed (his last match)",
-   "player": "Kumstat",
-   "playerId": "38839",
-   "players": [
-    {
-     "key": "38839",
-     "name": "Kumstat"
-    }
-   ],
-   "text": "Kumstat leads the field at the Next Gen Finals - Jeddah with 30 aces in 3 matches; next is Dar. Blanch with 18.",
-   "basis": "our box scores this week, compared with the field",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "267437d15a9037aa",
-   "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T22:01:26.282Z",
-   "revision": 23
+   "revisedAt": "2026-12-11T22:20:59.673Z",
+   "revision": 24
   },
   {
    "id": "fact-2793-2026-unbroken-38839",
@@ -57,7 +30,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T21:50:36.381Z",
+   "timestamp": "2026-12-11T22:10:51.979Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -67,15 +40,15 @@
      "name": "Kumstat"
     }
    ],
-   "text": "Kumstat has held all 23 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 79%).",
+   "text": "Kumstat has held all 23 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 80%).",
    "basis": "our box scores this week, compared with the field",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "ff643b682a286f7e",
+   "sourceHash": "7c479074dcf79fd4",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T22:01:26.282Z",
-   "revision": 24
+   "revisedAt": "2026-12-11T22:20:59.673Z",
+   "revision": 25
   },
   {
    "id": "holds-2793-2026-12-11",
@@ -84,7 +57,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T21:50:36.381Z",
+   "timestamp": "2026-12-11T22:10:51.979Z",
    "timestampKind": "observed (last match of the day)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -110,24 +83,185 @@
      "name": "Cina"
     },
     {
-     "key": "68751",
-     "name": "Kouame"
-    },
-    {
      "key": "32558",
      "name": "Schwaerzler"
+    },
+    {
+     "key": "68751",
+     "name": "Kouame"
     },
     {
      "key": "69812",
      "name": "Basile"
     }
    ],
-   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 24/26, Dar. Blanch 17/20, Sakamoto 20/25, Cina 24/32, Kouame 21/30, Schwaerzler 13/19, Basile 19/29 (the field 79%).",
+   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 24/26, Dar. Blanch 27/31, Sakamoto 20/25, Cina 24/32, Schwaerzler 23/31, Kouame 21/30, Basile 19/29 (the field 80%).",
    "basis": "our box scores this week",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "291aa84e5eef763e",
+   "sourceHash": "7cb766da2a64bdaf",
+   "publishedAt": "2026-12-11T14:14:24.316Z",
+   "revisedAt": "2026-12-11T22:20:59.673Z",
+   "revision": 24
+  },
+  {
+   "id": "report-12185246",
+   "type": "report",
+   "playerId": "17463",
+   "opponentId": "32558",
+   "player": "Dar. Blanch",
+   "opponent": "J. J. Schwaerzler",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185246",
+   "timestamp": "2026-12-11T22:08:29.785Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-11T22:08:29.785Z"
+   },
+   "category": "Statistics",
+   "text": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.\n\nBlanch: W: 26 / UE: 20 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
+   "ms": {
+    "a": "Dar. Blanch",
+    "b": "J. J. Schwaerzler",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      2.09,
+      0.48,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      61,
+      59,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      85,
+      71,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      72,
+      50,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.3,
+      0.61,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.18,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.14,
+      0.22,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.",
+   "rating": [
+    "Blanch: W: 26 / UE: 20 | DR: 2.09",
+    "Schwaerzler: W: 19 / UE: 31 | DR: 0.48"
+   ],
+   "fields": {
+    "score": "4-1, 2-4, 4-3, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 19,
+      "unforcedErrors": 31
+     }
+    ],
+    "winner": {
+     "aces": 12,
+     "winners": 26,
+     "unforcedErrors": 20,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 8,
+     "winners": 19,
+     "unforcedErrors": 31,
+     "breakPointsSaved": 7,
+     "breakPointsFaced": 9,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185246.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "4844859b8bc13476",
+   "publishedAt": "2026-12-11T22:20:59.673Z"
+  },
+  {
+   "id": "fact-2793-2026-aces-38839",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T21:50:36.381Z",
+   "timestampKind": "observed (his last match)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    }
+   ],
+   "text": "Kumstat leads the field at the Next Gen Finals - Jeddah with 30 aces in 3 matches; next is Dar. Blanch with 18.",
+   "basis": "our box scores this week, compared with the field",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "267437d15a9037aa",
    "publishedAt": "2026-12-11T14:14:24.316Z",
    "revisedAt": "2026-12-11T22:01:26.282Z",
    "revision": 23
