@@ -47,7 +47,10 @@
   var WIN_H = { open: 1e9, '12h': 12, '24h': 24, '48h': 48 };
   var WIN_TXT = { open: 'since open', '12h': 'last 12h', '24h': 'last 24h', '48h': 'last 48h' };
   var MIN = [[0, 'Any'], [5, '5%'], [10, '10%'], [20, '20%'], [30, '30%']];
-  var MVL = [['all', 'All'], ['both', 'Sharp and soft'], ['sharp', 'Sharp only'], ['soft', 'Soft only'], ['nosharp', 'No sharp line']];
+  // founder 2026-12-11: three plain choices (was five: Sharp and soft / Sharp only / Soft only / No sharp line). Sharp = the
+  // sharp line dropped; Soft = at least one soft book dropped; a selection where both dropped is in both.
+  var MVL = [['all', 'All'], ['sharp', 'Sharp books'], ['soft', 'Soft books']];
+  function mvHit(c, k) { return k === 'all' ? true : k === 'sharp' ? c.sharp.kind === 'drop' : k === 'soft' ? c.soft.down > 0 : false; }
 
   // ─── readings (README `rd` / `calc`) ────────────────────────────────────────
   // half away from zero on the decimal value (4.075 -> 4.08, never the float's 4.0749… -> 4.07)
@@ -388,12 +391,32 @@
   }
 
   function defaults() {
-    return { tiers: TIERS.slice(), books: BOOK_NAMES3(), win: 'open', min: 0, mv: 'all', sort: 'drop', btype: 'all', unit: 'pct', mean: false, q: '', mkTab: 'all' };
+    return { tiers: TIERS.slice(), tierAuto: true, books: BOOK_NAMES3(), win: 'open', min: 0, mv: 'all', sort: 'drop', btype: 'all', unit: 'pct', mean: false, q: '', mkTab: 'all' };
   }
   // README "Sorting and filtering logic" (the file's rank / minVal / pass)
   // Biggest soft drop ranks on the soft reading only; Biggest sharp drop on the sharp reading, selections without one after
   // it by their soft reading (btype 'all'). Drops in = % or pts implied. A reading that is missing (no line, one price)
   // ranks after every real reading, rises included: no soft line never sits above a soft rise (founder 2026-11-27).
+  // founder 2026-12-11: the Window is the span the drop is MEASURED over. 12h = each book's price 12 hours ago against its
+  // price now (a book first recorded inside the window keeps its own first price). "Since open" = the rows as recorded.
+  // Before, the window only hid rows that had not moved inside it, and every upcoming row had, so nothing changed.
+  function winSels(sels, win, now) {
+    var hrs = WIN_H[win];
+    if (!hrs || win === 'open') return sels;
+    var cut = now - hrs * H;
+    return sels.map(function (s) {
+      var bk = {};
+      Object.keys(s.bk).forEach(function (b) {
+        var o = s.bk[b], se = o.series || [], i = -1;
+        for (var j = 0; j < se.length; j++) { if (se[j].t <= cut) i = j; else break; }
+        if (i < 0 || se.length < 2) { bk[b] = o; return; }
+        var n = {}; Object.keys(o).forEach(function (k) { n[k] = o[k]; });
+        n.first = se[i].v; n.firstT = Math.max(se[i].t, cut); n.moveT = i < se.length - 1 ? o.moveT : null;
+        bk[b] = n;
+      });
+      var c = {}; Object.keys(s).forEach(function (k) { c[k] = s[k]; }); c.bk = bk; return c;
+    });
+  }
   function rankOf(c, btype, unit) {
     var vOf = function (r) { var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity; };
     if (btype === 'soft') return vOf(c.soft.r);
@@ -410,7 +433,7 @@
     var mv = movedAtOf(s);
     if (mv.t == null || (now - mv.t) / H > WIN_H[S.win]) return false;
     var c = calc(s.bk);
-    if (!noMv && S.mv !== 'all' && mvOf(c) !== S.mv) return false;
+    if (!noMv && !mvHit(c, S.mv)) return false;
     if (S.mean && !isMean(c)) return false;
     if (S.min > 0 && minValOf(c, S.btype) < S.min) return false;
     var q = String(S.q || '').trim().toLowerCase();
@@ -421,7 +444,7 @@
     var up = sels.filter(function (s) { return isUpcoming(s, now); });
     var list = up.filter(function (s) { return passes(s, S, now); });
     var mvBase = up.filter(function (s) { return passes(s, S, now, true); });
-    var mvN = {}; MVL.forEach(function (x) { mvN[x[0]] = x[0] === 'all' ? mvBase.length : mvBase.filter(function (s) { return mvOf(calc(s.bk)) === x[0]; }).length; });
+    var mvN = {}; MVL.forEach(function (x) { mvN[x[0]] = x[0] === 'all' ? mvBase.length : mvBase.filter(function (s) { return mvHit(calc(s.bk), x[0]); }).length; });
     var mkN = {}; up.forEach(function (s) { if (passes(s, S, now, false, true)) mkN[s.mk] = (mkN[s.mk] || 0) + 1; });
     var key = function (s) {
       if (S.sort === 'recent') return -(movedAtOf(s).t || 0);
@@ -566,7 +589,7 @@
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Movement</span>
+            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Dropped at</span>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
               ${(v.mvOpts||[]).map((o)=>`
                 <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh9">${E(o.label)}</span>
@@ -1357,7 +1380,13 @@
   // the page values (the file's renderVals, desktop and phone)
   function pageVals(st, now, fs, set, mobile) {
     var S = st.S, vw = window.innerWidth || 1440;
-    var v = view(st.sels, S, now), list = st.everLoaded ? v.list : [];
+    // founder 2026-12-11: the page opens on ATP; with no upcoming ATP selection it opens on every tier. Only until the
+    // member picks a tier himself (tierAuto).
+    if (S.tierAuto && st.everLoaded) {
+      var hasAtp = st.sels.some(function (x) { return x.tier === 'ATP' && isUpcoming(x, now); }), want = hasAtp ? ['ATP'] : TIERS.slice();
+      if (S.tiers.join('|') !== want.join('|')) { var nS = {}; Object.keys(S).forEach(function (k) { nS[k] = S[k]; }); nS.tiers = want; S = st.S = nS; }
+    }
+    var v = view(winSels(st.sels, S.win, now), S, now), list = st.everLoaded ? v.list : [];
     var seg = function (label, on, onClick) { return { label: label, on: on, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
     var opt = function (label, on, onClick) { return { label: label, onClick: onClick, c: on ? T.text : T.grey, boxBg: on ? T.lift : T.track, boxBd: on ? T.e22 : T.e14, tick: on ? '✓' : '' }; };
     var togl = function (arr, x) { var i = arr.indexOf(x); if (i >= 0) return arr.length === 1 ? arr : arr.filter(function (y) { return y !== x; }); return arr.concat([x]); };
@@ -1378,7 +1407,7 @@
       onToggle: function () { set({ menu: mOpen ? null : 'book' }); },
       onClear: function (e) { e.stopPropagation(); setS({ books: BOOK_NAMES3() }); set({ menu: null }); } }];
     var MV = S.mv || 'all';
-    var nActive = [S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
+    var nActive = [!S.tierAuto && S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
     var mkTot = v.mkN.mw || 0;
     var tabOf = function (label, on, n, onClick) { return { label: label, n: String(n), onClick: onClick, ul: on ? T.text : 'transparent', c: on ? T.text : T.grey }; };
     var minL = MIN.filter(function (x) { return x[0] === S.min; })[0][1], winL = WIN_TXT[S.win];
@@ -1395,11 +1424,11 @@
       q: S.q, onQ: function (e) { setS({ q: e.target.value }); },
       tabMenus: tabMenus, hasActive: nActive > 0 || !!S.q || !!S.mean,
       resetFilters: function () { set({ S: defaults(), menu: null }); },
-      tierOpts: TIERS.map(function (t) { return seg(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t) }); }); }),
+      tierOpts: TIERS.map(function (t) { return seg(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }),
       winOpts: WINDOWS.map(function (w) { return seg(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }),
       minOpts: MIN.map(function (m) { return seg(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }),
       mvOpts: MVL.map(function (m) { return seg(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }),
-      mean: seg('Meaningful only', !!S.mean, function () { setS({ mean: !S.mean }); }),
+      mean: seg('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); }),
       isDrops: true, disconnected: fs === 'disconnected' && (st.everLoaded || !st.reachable), connected: fs !== 'disconnected',
       reconnect: function () { refresh(); },
       mkTabs: [tabOf('All markets', (S.mkTab || 'all') === 'all', mkTot, function () { setS({ mkTab: 'all' }); })]
@@ -1419,9 +1448,9 @@
       updAgo: updAgo(st.status && st.status.generatedAt, now),
       sheetOpen: !!(mobile && st.sheet), openSheet: function () { set({ sheet: true }); }, closeSheet: function () { set({ sheet: false }); },
       sheetGroups: [
-        { title: 'TIER · MEN ONLY', opts: TIERS.map(function (t) { return chip(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t) }); }); }) },
+        { title: 'TIER · MEN ONLY', opts: TIERS.map(function (t) { return chip(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }) },
         { title: 'BOOK TYPE', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (b) { return chip(b[1], S.btype === b[0], function () { setS({ btype: b[0] }); }); }) },
-        { title: 'MOVEMENT', opts: MVL.map(function (m) { return chip(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }).concat([chip('Meaningful only', !!S.mean, function () { setS({ mean: !S.mean }); })]) },
+        { title: 'DROPPED AT', opts: MVL.map(function (m) { return chip(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }).concat([chip('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); })]) },
         bookGroup('BOOKMAKER · SHARP', 'sharp'), bookGroup('PREDICTION MARKETS', 'pred'), bookGroup('BOOKMAKER · SOFT', 'soft'),
         { title: 'WINDOW', opts: WINDOWS.map(function (w) { return chip(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }) },
         { title: 'MIN DROP', opts: MIN.map(function (m) { return chip(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }) },
@@ -1635,7 +1664,7 @@
     lineKey: lineKey, tierOf: tierOf, boardKeyFor: boardKeyFor, photoKeyFor: photoKeyFor, kiblSame: kiblSame,
     rowMeta: rowMeta, nameIndex: nameIndex, indexHit: indexHit, shortName: shortName, canonToks: canonToks,
     dayBands: dayBands, ENDPOINT: ENDPOINT, AMBER_AFTER_S: AMBER_AFTER_S, DISCONNECTED_AFTER_S: DISCONNECTED_AFTER_S,
-    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL };
+    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit };
   if (typeof module === 'object' && module.exports) module.exports = PURE;
   // the Kibl name rule, shared with the Live page's in-play price join (founder 2026-11-26)
   if (typeof window === 'object' && window) window.KiblJoin = { same: kiblSame };
@@ -1786,7 +1815,7 @@
   // the price history box: the design's drawer (a centred panel; a bottom sheet under 820 px)
   function renderModal() {
     var ov = document.getElementById('do3Overlay');
-    var s = st.drawer && st.sels.filter(function (x) { return x.id === st.drawer; })[0];
+    var s = st.drawer && winSels(st.sels, st.S.win, dataNow()).filter(function (x) { return x.id === st.drawer; })[0];
     if (!s) { if (ov) ov.remove(); REG.box = null; return; }
     if (!ov) { ov = document.createElement('div'); ov.id = 'do3Overlay'; ov.className = 'do3-ov'; document.body.appendChild(ov); wire(ov, 'box'); }
     hoverCss();
@@ -1812,7 +1841,7 @@
     if (!t) return;
     var act = t.getAttribute('data-act'), v = t.getAttribute('data-v'), S = st.S;
     switch (act) {
-      case 'tier': S.tiers = toggle(S.tiers, v, true); break;
+      case 'tier': S.tiers = toggle(S.tiers, v, true); S.tierAuto = false; break;
       case 'win': S.win = v; break;
       case 'min': S.min = +v; break;
       case 'mv': S.mv = v; break;
