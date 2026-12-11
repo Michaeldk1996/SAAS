@@ -305,4 +305,7 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   time of the last good read, never the clock. Before the first good read the list is the loading state. Stalls still
   reach the founder by Telegram (the watchdog). **Test:** `test-drops-v2.mjs` "no Feed disconnected banner" (stale: rows
   stay, no banner words; unreachable: no banner words).
+- **A soft-book drop is red, like a sharp drop** (founder 2026-12-11: in white it read as a different kind of figure): the
+  card's Soft books figure, the box's Soft tile and the archive's soft side. A soft rise stays grey, "No move" stays soft
+  white. **Test:** `test-drops-v2.mjs` (the soft cell's colour on a drop).
 

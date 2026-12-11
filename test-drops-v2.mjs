@@ -443,3 +443,12 @@ test('no "Feed disconnected" banner: a stale feed keeps its rows, an unreachable
   assert.doesNotMatch(h2, /FEED DISCONNECTED|Feed disconnected|Reconnect/i);
 });
 
+// founder 2026-12-11: a soft drop is a drop, so it is red like the sharp one
+test('the card colours a soft-book drop like a sharp drop', async () => {
+  const p = boot(); await p.start();
+  const rows = p.st.lastV.rows, sharp = rows.find((r) => r.sh.deco === 'line-through'), soft = rows.find((r) => r.so.deco === 'line-through');
+  assert.ok(sharp && soft, 'control: the fixture holds a sharp drop and a soft drop');
+  assert.equal(soft.so.c, sharp.sh.c, 'one colour for a drop');
+  const up = rows.find((r) => /^\+/.test(r.so.big)); if (up) assert.notEqual(up.so.c, sharp.sh.c, 'a soft rise is not red');
+});
+
