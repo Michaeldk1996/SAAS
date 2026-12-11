@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-11T09:13:58.379Z",
+ "generatedAt": "2026-12-11T14:14:24.316Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 11,
+   "items": 15,
    "byType": {
-    "conditions": 1,
-    "fact": 2,
-    "report": 8
+    "conditions": 2,
+    "fact": 4,
+    "report": 9
    },
-   "latestTimestamp": "2026-12-11T08:14:20.801Z",
-   "updatedAt": "2026-12-11T09:13:58.379Z"
+   "latestTimestamp": "2026-12-11T14:03:36.729Z",
+   "updatedAt": "2026-12-11T14:14:24.316Z"
   },
   {
    "key": "tour",
@@ -206,6 +206,283 @@
   }
  ],
  "latest": [
+  {
+   "id": "conditions-2793-2026-12-11",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T14:03:36.729Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals - Jeddah after 9 matches: service games held 78% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.2 aces a match, 0 of 31 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "ac9089b37b179816",
+   "publishedAt": "2026-12-11T14:14:24.316Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "fact-2793-2026-aces-38839",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T14:03:36.729Z",
+   "timestampKind": "observed (his last match)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    }
+   ],
+   "text": "Kumstat leads the field at the Next Gen Finals - Jeddah with 30 aces in 3 matches; next is Dar. Blanch with 18.",
+   "basis": "our box scores this week, compared with the field",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "45a877b78ea31e4e",
+   "publishedAt": "2026-12-11T14:14:24.316Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "fact-2793-2026-unbroken-38839",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T14:03:36.729Z",
+   "timestampKind": "observed (his last match)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    }
+   ],
+   "text": "Kumstat has held all 23 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 78%).",
+   "basis": "our box scores this week, compared with the field",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "820a194317c36103",
+   "publishedAt": "2026-12-10T22:24:07.673Z",
+   "revisedAt": "2026-12-11T14:14:24.316Z",
+   "revision": 1,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "holds-2793-2026-12-11",
+   "type": "fact",
+   "category": "Facts of the week",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T14:03:36.729Z",
+   "timestampKind": "observed (last match of the day)",
+   "player": "Kumstat",
+   "playerId": "38839",
+   "players": [
+    {
+     "key": "38839",
+     "name": "Kumstat"
+    },
+    {
+     "key": "39864",
+     "name": "Landaluce"
+    },
+    {
+     "key": "17463",
+     "name": "Dar. Blanch"
+    },
+    {
+     "key": "38264",
+     "name": "Cina"
+    },
+    {
+     "key": "37897",
+     "name": "Sakamoto"
+    },
+    {
+     "key": "32558",
+     "name": "Schwaerzler"
+    },
+    {
+     "key": "68751",
+     "name": "Kouame"
+    },
+    {
+     "key": "69812",
+     "name": "Basile"
+    }
+   ],
+   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 17/18, Dar. Blanch 17/20, Cina 19/24, Sakamoto 11/16, Schwaerzler 13/19, Kouame 15/22, Basile 19/29 (the field 78%).",
+   "basis": "our box scores this week",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "3c06593a29e4a166",
+   "publishedAt": "2026-12-11T14:14:24.316Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "report-12185250",
+   "type": "report",
+   "playerId": "38839",
+   "opponentId": "69812",
+   "player": "J. Kumstat",
+   "opponent": "P. Basile",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185250",
+   "timestamp": "2026-12-11T13:53:19.004Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-11T13:53:19.004Z"
+   },
+   "category": "Statistics",
+   "text": "Kumstat beat Basile in their first meeting, 4-1, 4-0, 4-1.\n\nKumstat: W: 25 / UE: 11 | DR: 4.57\n\nBasile: W: 4 / UE: 15 | DR: 0.22",
+   "ms": {
+    "a": "J. Kumstat",
+    "b": "P. Basile",
+    "sets": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      4.57,
+      0.22,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      59,
+      62,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      95,
+      50,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      77,
+      31,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      2.27,
+      0.27,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.34,
+      0.05,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.15,
+      0.2,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Kumstat beat Basile in their first meeting, 4-1, 4-0, 4-1.",
+   "rating": [
+    "Kumstat: W: 25 / UE: 11 | DR: 4.57",
+    "Basile: W: 4 / UE: 15 | DR: 0.22"
+   ],
+   "fields": {
+    "score": "4-1, 4-0, 4-1",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "longestRun": {
+      "side": "p1",
+      "n": 7,
+      "set": 1,
+      "from": {
+       "me": 3,
+       "opp": 1
+      },
+      "afterBeingBroken": false,
+      "toTheEnd": false
+     }
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 4,
+      "total": 32
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 0,
+      "faced": 0
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 25,
+     "unforcedErrors": 11,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 0,
+     "breakPointsSource": "point-by-point"
+    },
+    "loser": {
+     "aces": 1,
+     "winners": 4,
+     "unforcedErrors": 15,
+     "breakPointsSaved": 6,
+     "breakPointsFaced": 11,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185250.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "01c74970ad01e2c8",
+   "publishedAt": "2026-12-11T14:14:24.316Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "conditions-2793-2026-12-10",
    "type": "conditions",
@@ -668,32 +945,6 @@
    "publishedAt": "2026-12-11T05:09:06.504Z",
    "topic": "On Ivanisevic's help after a difficult 2025",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "fact-2793-2026-unbroken-38839",
-   "type": "fact",
-   "category": "Facts of the week",
-   "tournament": "Next Gen Finals - Jeddah",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "timestamp": "2026-12-10T17:14:20.878Z",
-   "timestampKind": "observed (his last match)",
-   "player": "Kumstat",
-   "playerId": "38839",
-   "players": [
-    {
-     "key": "38839",
-     "name": "Kumstat"
-    }
-   ],
-   "text": "Kumstat has held all 16 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 80%).",
-   "basis": "our box scores this week, compared with the field",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "e80155afe84eca43",
-   "publishedAt": "2026-12-10T22:24:07.673Z",
-   "file": "news-ticker/2793-2026.json"
   },
   {
    "id": "quote-d8f410eb883f99",
@@ -2915,130 +3166,6 @@
    "topic": "On his tense win in fast conditions",
    "sourceHash": "c86936711a9b8ada",
    "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-6d459d13612608",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "The last thing I do before closing my eyes is think about what I've enjoyed most that day. It's like closing circles, … I think that's relaxing for the body because you're finishing the day by closing things off. Then, when you wake up, you're looking forward to what you want to do. It helps as well visualise how I want moment on courts to look.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/landaluce-breathing-yoga-feature-december-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his nightly reflection routine before sleeping",
-   "sourceHash": "bfe31d47685ca842",
-   "publishedAt": "2026-12-10T11:54:57.432Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-aa709a38ae1b8a",
-   "type": "quote",
-   "playerId": "37897",
-   "opponentId": null,
-   "player": "R. Sakamoto",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "He was serving unbelievably,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/kumstat-sakamoto-feature-next-gen-atp-finals-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his opponent's serving",
-   "sourceHash": "06290088d74b13d9",
-   "publishedAt": "2026-12-10T11:54:57.432Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d5b65bd5217b07",
-   "type": "quote",
-   "playerId": "68751",
-   "opponentId": null,
-   "player": "M. Kouame",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Not at all. It’s a five-set match like a Grand Slam, … Until I got the last point, I fought. I tried for every ball, and if I lost this match, it was okay, I have the next one tomorrow. Luckily I won it today and I am really happy to be able to come back from two sets to love.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/kouame-basile-sakamoto-kumstat-next-gen-atp-finals-2026-wednesday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On coming back from two sets down",
-   "sourceHash": "3a1ebe172c8ba61d",
-   "publishedAt": "2026-12-10T11:54:57.432Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d81c2d0468602d",
-   "type": "quote",
-   "playerId": "37897",
-   "opponentId": null,
-   "player": "R. Sakamoto",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "We’ve both become more solid as a unit of a tennis player, as a whole package [since then]. I know his serve was one of his biggest strengths, but it’s even bigger right now. I think he’s gotten taller since the last time I played him. He’s physically taller, more solid off the groundstrokes.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/kumstat-sakamoto-feature-next-gen-atp-finals-2026",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On how his opponent improved since their last meeting",
-   "sourceHash": "b8af59ad23ddbe2a",
-   "publishedAt": "2026-12-10T11:54:57.432Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
