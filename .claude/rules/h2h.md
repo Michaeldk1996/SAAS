@@ -540,3 +540,9 @@ live calculation (Data below).
   matches against a style, Tournament record, the odds-band box) wraps between sets only (`xSetsH`). (2) The Tournament
   record cards show the player's photo over his initials (`xAv`, no ring), like the style and Market edge cards.
   (3) An opponent's name in those lists is never cut with dots: it wraps between words.
+- **The five rate rows carry "tour avg X · best Y" too** (2026-12-11, to match the app's `rateTour`): 1st serve in, 1st /
+  2nd serve points won, Service games held, Return games won. Same pool as the rating rows (`dna-apitennis-ratings.json`,
+  last52 `sample.matches` >= 10 on the surface), plain mean and highest value, a player with no value left out of that
+  rate; follows Surface; none on Career; one decimal with "%". Reference, All surfaces, file of 11 Dec 2026: 62.3 / 71.7,
+  71.6 / 81.0, 50.8 / 58.3, 79.4 / 93.3, 19.6 / 33.0.
+

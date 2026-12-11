@@ -27312,6 +27312,13 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         return sc && sc.sample && sc.sample.matches >= DNA_FLOOR && r && r.rating != null ? +r.rating : null; }).filter(x => x != null);
       out[ax.key] = vals.length ? { avg: vals.reduce((t, x) => t + x, 0) / vals.length, max: Math.max.apply(null, vals), n: vals.length } : null;
     }
+    // 2026-12-11 (to match the app's rateTour): the five rate rows too — the plain mean and the best over the same pool
+    // (last52 sample.matches >= DNA_FLOOR on that surface); a player with no value for a rate is left out of that rate
+    DNA_EXTRA.forEach(x => {
+      const vals = Object.keys(_dna.byKey).map(k => { const sf = _dna.byKey[k].surfaces && _dna.byKey[k].surfaces[surface], sc = sf && sf.last52, v = sc && sc[x[0]] ? sc[x[0]][x[1]] : null;
+        return sc && sc.sample && sc.sample.matches >= DNA_FLOOR && v != null && isFinite(+v) ? +v : null; }).filter(v => v != null);
+      out[x[0] + '.' + x[1]] = vals.length ? { avg: vals.reduce((t, v) => t + v, 0) / vals.length, max: Math.max.apply(null, vals), n: vals.length } : null;
+    });
     return (_dna[ck] = out);
   }
   function dnaVals(a, b) {
@@ -28228,8 +28235,8 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       ['Ratings', D.W.career ? 'Elo peak' : D.surface === 'All' ? 'Elo' : 'Elo on ' + surfLc, raw(D.a, 'elo'), raw(D.b, 'elo'), 0, 'elo'], ['', 'Dominance ratio', raw(D.a, 'dominanceRatio'), raw(D.b, 'dominanceRatio'), 2, 'dominanceRatio'],
       ['', 'Serve rating', raw(D.a, 'serve'), raw(D.b, 'serve'), 0, 'serve'], ['', 'Return rating', raw(D.a, 'return'), raw(D.b, 'return'), 1, 'return'],
       ['', 'Under pressure', raw(D.a, 'underPressure'), raw(D.b, 'underPressure'), 1, 'underPressure'],
-      ['Serve', '1st serve in', ex.a[0], ex.b[0], 3], ['', '1st serve points won', ex.a[1], ex.b[1], 3], ['', '2nd serve points won', ex.a[2], ex.b[2], 3],
-      ['', 'Service games held', ex.a[3], ex.b[3], 3], ['Return', 'Return games won', ex.a[4], ex.b[4], 3],
+      ['Serve', '1st serve in', ex.a[0], ex.b[0], 3, 'serve.firstInPct'], ['', '1st serve points won', ex.a[1], ex.b[1], 3, 'serve.firstWonPct'], ['', '2nd serve points won', ex.a[2], ex.b[2], 3, 'serve.secondWonPct'],
+      ['', 'Service games held', ex.a[3], ex.b[3], 3, 'serve.holdPct'], ['Return', 'Return games won', ex.a[4], ex.b[4], 3, 'return.returnGamesWonPct'],
     ];
     const fmtC = (x, k) => x == null ? '—' : k === 0 ? String(Math.round(x)) : k === 2 ? x.toFixed(2) : k === 3 ? x.toFixed(1) + '%' : x.toFixed(1);
     const rows = spec.map(r => {
