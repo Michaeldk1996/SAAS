@@ -27298,6 +27298,22 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const extra = ok ? [g(nd.serve, 'firstInPct'), g(nd.serve, 'firstWonPct'), g(nd.serve, 'secondWonPct'), g(nd.serve, 'holdPct'), g(nd.return, 'breakPct')] : DNA_EXTRA.map(() => null);   // DNA_EXTRA order (20 Nov §1)
     return { d: { inPool: true, ok, matches, pcts, ratings, career: true }, extra };
   }
+  // founder 2026-12-11: each rating row carries the tour's average and best figure, so both players read against the
+  // field. Population = the ratings file's own: every rated player with DNA_FLOOR+ matches in the last 52 weeks on the
+  // surface (Elo: the file's Elo population). Computed from the loaded file, never typed; n travels in the hover.
+  function dnaTourRef(surface) {
+    if (!_dna || !_dna.byKey) return null;
+    const ck = 'ref|' + surface; if (_dna[ck]) return _dna[ck];
+    const out = {};
+    for (const ax of DNA_AXES) {
+      let vals;
+      if (ax.key === 'elo') { const pop = _dna.meta && _dna.meta.eloPercentiles && _dna.meta.eloPercentiles[surface]; vals = pop && Array.isArray(pop.values) ? pop.values.filter(x => x != null) : []; }
+      else vals = Object.keys(_dna.byKey).map(k => { const sf = _dna.byKey[k].surfaces && _dna.byKey[k].surfaces[surface], sc = sf && sf.last52, r = sc && sc[ax.key];
+        return sc && sc.sample && sc.sample.matches >= DNA_FLOOR && r && r.rating != null ? +r.rating : null; }).filter(x => x != null);
+      out[ax.key] = vals.length ? { avg: vals.reduce((t, x) => t + x, 0) / vals.length, max: Math.max.apply(null, vals), n: vals.length } : null;
+    }
+    return (_dna[ck] = out);
+  }
   function dnaVals(a, b) {
     const W = DNA_WIN[state.dnaWin] || DNA_WIN.w52, cs = state.ctxSurface || 'all', surface = cs === 'all' ? 'All' : cs;
     const side = p => {
@@ -27325,7 +27341,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       return { d, vals, name: p.short, key: p.key, wide, extra: d.ok ? dnaExtraFor(p.key, surface, scope) : DNA_EXTRA.map(() => null) };
     };
     const sA = side(a), sB = side(b);
-    return { W, surface, a: sA, b: sB, extra: { a: sA.extra, b: sB.extra }, loading: W.career ? !!sA.d.loading : !_dna, prof: !!state.dnaProf,
+    return { W, surface, a: sA, b: sB, ref: W.career ? null : dnaTourRef(surface), extra: { a: sA.extra, b: sB.extra }, loading: W.career ? !!sA.d.loading : !_dna, prof: !!state.dnaProf,
       tabs: Object.keys(DNA_WIN).map(k => ({ label: DNA_WIN[k].label, on: (state.dnaWin || 'w52') === k, hid: bindH(() => setState({ dnaWin: k })) })),
       hProf: bindH(() => setState(s2 => ({ dnaProf: !s2.dnaProf }))) };
   }
@@ -28191,7 +28207,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       const tp = ((side ? 52 : CY + (RR + 12) * sn + (sn < -0.9 ? -4 : sn > 0.5 ? 6 : 0)) / 270 * 100).toFixed(2);
       const tx = `translate(${mid ? '-50%' : out ? '0' : '-100%'}, ${sn < -0.9 ? '-80%' : '-50%'})`;
       const val = x => E(x ? _dnaFmt(x.raw, ax.dp) : '—');
-      return `<span data-h2h-axis="${ax.key}" style="position:absolute; left:${lp}%; top:${tp}%; transform:${tx}; display:flex; flex-direction:column; align-items:${mid ? 'center' : out ? 'flex-start' : 'flex-end'}; gap:3px; pointer-events:none;"><span style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; font-weight:600; color:var(--h2h-grey); white-space:nowrap;">${E(LBL[ax.key] || ax.label)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; white-space:nowrap;"><span style="color:var(--h2h-blue);">${val(D.a.vals[i])}</span><span style="color:var(--h2h-grey); font-weight:400;"> · </span><span style="color:var(--h2h-text);">${val(D.b.vals[i])}</span></span></span>`;
+      return `<span data-h2h-axis="${ax.key}" style="position:absolute; left:${lp}%; top:${tp}%; transform:${tx}; display:flex; flex-direction:column; align-items:center; gap:3px; pointer-events:none;"><span style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; font-weight:600; color:var(--h2h-grey); white-space:nowrap;">${E(LBL[ax.key] || ax.label)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; white-space:nowrap;"><span style="color:var(--h2h-blue);">${val(D.a.vals[i])}</span><span style="color:var(--h2h-grey); font-weight:400;"> · </span><span style="color:var(--h2h-text);">${val(D.b.vals[i])}</span></span></span>`;
     }).join('');
     const dots = (s, a) => (!s.d.ok ? '' : s.vals.map((x, i) => { if (x.pct == null) return ''; const q = pt(i, Math.max(0, Math.min(100, x.pct)) / 100).split(',');
       return a ? `<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--h2h-blue)"></circle>` : `<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--h2h-card)" stroke="var(--h2h-text)" stroke-width="1.5"></circle>`; }).join(''));
@@ -28207,15 +28223,15 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const spec = [
       // 20 Nov §1: the fixed order — Ratings: Elo, Dominance ratio, Serve, Return, Under pressure | Serve: 1st serve in,
       // 1st / 2nd serve points won, Service games held | Return: Return games won. No break point rows.
-      ['Ratings', D.W.career ? 'Elo peak' : D.surface === 'All' ? 'Elo' : 'Elo on ' + surfLc, raw(D.a, 'elo'), raw(D.b, 'elo'), 0], ['', 'Dominance ratio', raw(D.a, 'dominanceRatio'), raw(D.b, 'dominanceRatio'), 2],
-      ['', 'Serve rating', raw(D.a, 'serve'), raw(D.b, 'serve'), 0], ['', 'Return rating', raw(D.a, 'return'), raw(D.b, 'return'), 1],
-      ['', 'Under pressure', raw(D.a, 'underPressure'), raw(D.b, 'underPressure'), 1],
+      ['Ratings', D.W.career ? 'Elo peak' : D.surface === 'All' ? 'Elo' : 'Elo on ' + surfLc, raw(D.a, 'elo'), raw(D.b, 'elo'), 0, 'elo'], ['', 'Dominance ratio', raw(D.a, 'dominanceRatio'), raw(D.b, 'dominanceRatio'), 2, 'dominanceRatio'],
+      ['', 'Serve rating', raw(D.a, 'serve'), raw(D.b, 'serve'), 0, 'serve'], ['', 'Return rating', raw(D.a, 'return'), raw(D.b, 'return'), 1, 'return'],
+      ['', 'Under pressure', raw(D.a, 'underPressure'), raw(D.b, 'underPressure'), 1, 'underPressure'],
       ['Serve', '1st serve in', ex.a[0], ex.b[0], 3], ['', '1st serve points won', ex.a[1], ex.b[1], 3], ['', '2nd serve points won', ex.a[2], ex.b[2], 3],
       ['', 'Service games held', ex.a[3], ex.b[3], 3], ['Return', 'Return games won', ex.a[4], ex.b[4], 3],
     ];
     const fmtC = (x, k) => x == null ? '—' : k === 0 ? String(Math.round(x)) : k === 2 ? x.toFixed(2) : k === 3 ? x.toFixed(1) + '%' : x.toFixed(1);
     const rows = spec.map(r => {
-      const x = r[2], y = r[3], both = x != null && y != null;
+      const x = r[2], y = r[3], both = x != null && y != null, tr = r[5] && D.ref ? D.ref[r[5]] : null;
       const xs = fmtC(x, r[4]), ys = fmtC(y, r[4]);
       // lean on the printed figures, so the chip and the lean never disagree with what is read
       const xn = both ? +xs.replace('%', '') : null, yn = both ? +ys.replace('%', '') : null;
@@ -28232,6 +28248,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
           <span style="font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:${aW}; color:${aC};">${E(xs)}</span>
           <div style="display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0;">
             <span style="font-size:12.5px; color:var(--h2h-soft); white-space:nowrap;">${E(r[1])}</span>
+            ${tr ? `<span data-h2h-tourref title="${E('The average and the best figure of ' + tr.n + ' tour players with ' + DNA_FLOOR + '+ matches, last 52 weeks' + (D.surface === 'All' ? '' : ' on ' + surfLc))}" style="margin-top:-3px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--h2h-grey); white-space:nowrap;">tour avg ${E(fmtC(tr.avg, r[4]))} · best ${E(fmtC(tr.max, r[4]))}</span>` : ''}
             <div style="position:relative; width:100%; height:4px; border-radius:2px; background:color-mix(in srgb, var(--h2h-white) 7%, transparent);"><span style="position:absolute; top:0; height:4px; border-radius:2px; left:${ld > 0 ? 50 - w : 50}%; width:${w}%; background:${leadC};"></span><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:${leadC}; background:var(--h2h-layer); box-shadow:0 0 0 1px color-mix(in srgb, var(--h2h-white) 14%, transparent); border-radius:9px; padding:0 6px; white-space:nowrap;">${E(gap)}</span></div>
           </div>
           <span style="text-align:right; font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:${bW}; color:${bC};">${E(ys)}</span>
@@ -28495,7 +28512,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       { k: 'Favourite won', v: fav.length ? favWon + ' of ' + fav.length : '—', sub: fav.length ? udTxt : 'No priced meeting', tip: favTip },
     ];
     const years = []; F.slice().reverse().forEach(r => { const y0 = String(r.date).slice(0, 4); let y = years.find(x => x.y === y0); if (!y) { y = { y: y0, rows: [], w: 0 }; years.push(y); } y.rows.push(r); if (r.won) y.w++; });
-    const COLS = '48px 12px minmax(0,1.8fr) 36px 40px minmax(0,1.1fr) 46px 46px';
+    const COLS = '52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr) 46px 46px';   // = Match analysis M_H2 (founder 2026-12-11: one meetings list design)
     const openMid = state.boxSel || null;
     const rowsHtml = years.map(Y => `<div style="display:flex; align-items:center; gap:10px; padding:11px 14px 5px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:700; white-space:nowrap;">${E(Y.y)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:${X_G}; white-space:nowrap;">${Y.w}–${Y.rows.length - Y.w} · ${Y.rows.length} ${Y.rows.length === 1 ? 'meeting' : 'meetings'}</span></div>
       <div style="padding:0 8px 2px; display:flex; flex-direction:column;">${Y.rows.map(r => { const sel = openMid === r.mid, rc = r.won ? X_UP : X_DN;
@@ -28505,10 +28522,10 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
           <span data-h2h-wl title="${r.won ? 'Won' : 'Lost'}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:var(${r.won ? '--h2h-up' : '--h2h-down'});">${r.won ? 'W' : 'L'}</span>
           <span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${E(r.tourn)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:${X_G}; white-space:nowrap;">${E(xEvSub(r))}</span></span>
           <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G};">${E(r.round || '—')}</span>
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:${r.pS == null || r.ret ? X_G : rc};">${E(sets)}</span>
+          <span data-h2h-setpill style="justify-self:start; font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:${r.pS == null || r.ret ? X_G : rc}; background:var(--h2h-raised); border:1px solid color-mix(in srgb, var(--h2h-white) 14%, transparent); border-radius:6px; padding:2px 7px; white-space:nowrap;">${E(sets)}</span>
           <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G}; white-space:normal;">${E(sc2)}</span>
-          <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--h2h-soft); text-align:right;">${E(r.price == null ? '—' : fhOdd(r.price))}${r.price != null && typeof fhPxMark === 'function' && fhPxMark(r) ? `<sup style="font-size:8px; color:${X_G};">${E(fhPxMark(r))}</sup>` : ''}</span>
-          <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G}; text-align:right;">${E(r.oppPrice == null ? '—' : fhOdd(r.oppPrice))}</span>
+          <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:${r.won ? 700 : 400}; color:${r.price == null ? X_G : r.won ? X_WH : X_G}; text-align:right;">${E(r.price == null ? '—' : fhOdd(r.price))}${r.price != null && typeof fhPxMark === 'function' && fhPxMark(r) ? `<sup style="font-size:8px; color:${X_G};">${E(fhPxMark(r))}</sup>` : ''}</span>
+          <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:${r.won ? 400 : 700}; color:${r.oppPrice == null ? X_G : r.won ? X_G : X_WH}; text-align:right;">${E(r.oppPrice == null ? '—' : fhOdd(r.oppPrice))}</span>
         </div>`; }).join('')}</div>`).join('');
     const pmini = (p, s, nm) => xMini(p, 26, 10, nm + "'s closing price");   // ruling 10: initials, never a photo
     const na = F.filter(r => r.price != null && r.book === 'A' && r.src !== 'oth').length, no = F.filter(r => r.price != null && r.book === 'A' && r.src === 'oth').length;

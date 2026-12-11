@@ -421,6 +421,18 @@ live calculation (Data below).
   `test-ten402-lead.mjs`.
 - **Box tiles share the profile's look:** figure 20px, a 9% ring, radius 11 (meetings box, band box, hot-line box).
 - **A player under no flag gets no country chip** in the picker card, never a lone dash.
+- **The meetings box list = the Match analysis Meetings list** (founder 2026-12-11: "fits the design we decided for
+  the meetings box in Match analysis"): the same grid (`M_H2`: `52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr)
+  46px 46px`), the W / L letter, the sets figure in its small bordered pill (radius 6, 14% edge), and the winner's
+  closing price white 700 with the other grey 400. The box head (avatars, the big record) and its four tiles stay this
+  page's own. **Test:** `test-ten402-b.mjs` "the meetings box", `test-ten402-r4n.mjs` r4 fix 3.
+- **Playing style: every axis name sits centred over its two figures**, Return and Elo in the top corners included.
+- **Each rating row carries the tour's average and best figure** ("tour avg 268 · best 334", mono 10.5 grey, under the
+  row's name): Elo, Dominance ratio, Serve, Return, Under pressure, on the Last 52 weeks window. Population = the
+  ratings file's own rated players with 10+ matches in the last 52 weeks on the chosen surface (Elo: the file's Elo
+  population); the hover states n. Computed from the loaded file, never typed. On Career there is no reference line
+  (no career population is loaded on this page). **Test:** the reference line's figures equal the mean and the maximum
+  of that population, and its hover names n.
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
   and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the

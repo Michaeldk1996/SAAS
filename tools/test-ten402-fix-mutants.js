@@ -191,7 +191,7 @@ const MUTANTS = [
     "both.sort((p2, q2) => q2.last - p2.last ||",
     "both.sort((p2, q2) => p2.last - q2.last ||"],
   ["the meetings-box grid off the design",
-    "const COLS = '48px 12px minmax(0,1.8fr) 36px 40px minmax(0,1.1fr) 46px 46px';",
+    "const COLS = '52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr) 46px 46px';",
     "const COLS = '48px 12px minmax(0,1.4fr) 36px 40px minmax(0,1.3fr) 46px 46px';"],
   ["the hot-line grid off the design",
     "const GRID = 'minmax(150px,0.8fr) 56px 112px minmax(234px,1.6fr) 10px';",

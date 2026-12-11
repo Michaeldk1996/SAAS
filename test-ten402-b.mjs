@@ -738,7 +738,7 @@ test('the meetings box: the design grid, newest first by year ("2025 1–0 · 1 
   const box = h.call(h.h2hBoxHTML, h.view());
   const rows = boxRows(box);
   assert.equal(rows.length, 4);
-  rows.forEach(r => assert.equal(r.cols, '48px 12px minmax(0,1.8fr) 36px 40px minmax(0,1.1fr) 46px 46px', 'the design meetings grid (round 7)'));
+  rows.forEach(r => assert.equal(r.cols, '52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr) 46px 46px', 'the design meetings grid (round 7)'));
   assert.deepEqual(rows.map(r => r.text.slice(0, 9)), ['25.10. W ', '07.08. W ', '25.10. L ', '25.10. W '], 'newest first (2025-10, 2025-08, 2024, 2023), each with its W / L letter (founder 2026-12-11)');
   assert.match(text(box), /2025 2–0 · 2 meetings/);
   assert.match(text(box), /2024 0–1 · 1 meeting/);
