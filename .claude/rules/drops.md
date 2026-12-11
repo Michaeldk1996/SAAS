@@ -288,4 +288,15 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   live site; the files were in the repo but in no publish list). **Test:** every `assets/books/*` path in `drops-page.js`
   is in `tools/site-code.sh`, `tools/publish-site.mjs` and both `pipeline.yml` lists (assemble + check) —
   `test-drops-v2.mjs`.
+- **Opening filters (founder 2026-12-11).**
+  - **Tier opens on ATP.** With no upcoming ATP selection it opens on every tier. The automatic choice ends the moment
+    the member picks a tier; Reset filters brings it back. **Test:** `test-drops-v2.mjs` "opens on ATP".
+  - **Window = the span the drop is measured over** (replaces "12h / 24h / 48h filter on the alert's `detectedAt`", which
+    hid almost nothing: every upcoming row had moved inside the window). 12h = each book's price 12 hours ago against
+    its price now; a book first recorded inside the window keeps its own first price; "Since open" = the rows as
+    recorded. A row whose prices did not move inside the window still leaves the list. The card, its figures and the row
+    box all read the same windowed prices (`winSels`). **Test:** "Window = the span the drop is measured over".
+  - **"Dropped at" has three choices: All · Sharp books · Soft books** (was five: Sharp and soft / Sharp only / Soft only /
+    No sharp line). Sharp = the sharp line dropped; Soft = at least one soft book dropped; a selection where both dropped
+    is in both. The toggle beside it reads "Strong moves only" (was "Meaningful only"; same rule). **Test:** "Dropped at".
 

@@ -32,7 +32,7 @@ const CARD = { id: 'upcoming-999', p1: 'A. Alpha', p2: 'B. Beta', p1Key: 11, p2K
 const CHART = { books: { 'Pinnacle +30s': { p1: [[iso(22), 2.12], [iso(8), 1.9], [iso(4), 1.46]], p2: [[iso(22), 1.8], [iso(4), 2.85]] } },
   meta: { 'Pinnacle +30s': { source: 'Oddspapi', checkedAt: iso(0.2) } } };
 
-function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null, clock = null, shard = null } = {}) {
+function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null, clock = null, shard = null, atpDefault = false } = {}) {
   const mk = () => { const o = { _h: '', _l: {}, addEventListener(t, f) { (o._l[t] = o._l[t] || []).push(f); }, contains: () => false, querySelectorAll: () => [], querySelector: () => null,
     closest: () => ({ classList: { contains: () => true } }) }; Object.defineProperty(o, 'innerHTML', { get: () => o._h, set: (v) => { o._h = v; } }); return o; };
   const root = mk(), ov = mk(); ov.remove = () => { mounted = false; };
@@ -63,7 +63,7 @@ function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP
     root._l.click.forEach((f) => f({ target: { closest: () => el }, stopPropagation() {}, preventDefault() {} })); await flush(); };
   const ev = { stopPropagation() {}, preventDefault() {}, currentTarget: { getBoundingClientRect: () => ({ left: 0, width: 1000 }) } };
   return { D, st: D._state, root, ov, timers, flush, act, sb, winL, ev,
-    start: async () => { D.setActive(true); await flush(); D._state.metaSig = null; D.setActive(true); await flush(); return root.innerHTML; } };
+    start: async () => { D._state.S.tierAuto = !!atpDefault;   /* most tests read every tier; the ATP default has its own test */ D.setActive(true); await flush(); D._state.metaSig = null; D.setActive(true); await flush(); return root.innerHTML; } };
 }
 const sel = (st, re) => st.sels.find((s) => re.test(s.side));
 const kinds = (list, btype) => list.map((s) => { const c = M.calc(s.bk); return btype === 'soft' ? c.soft.r : c.sharp; });
@@ -230,9 +230,9 @@ test('filters: Bookmaker menu (sharp · soft · prediction markets) keeps one on
   assert.equal(p.st.S.books.length, 1, 'at least one stays on');
   assert.match(p.root.innerHTML, />Reset filters</);
   p.st.lastV.tabMenus[0].onClear(p.ev); assert.equal(p.st.S.books.length, M.BOOK_NAMES3().length);
-  p.st.lastV.minOpts[4].onClick(); p.st.lastV.winOpts[1].onClick(); p.st.lastV.mvOpts[2].onClick();
+  p.st.S.q = 'no such player';   /* 2026-12-11: Sharp books now includes selections where the soft books dropped too, so the search empties the list */ p.st.lastV.minOpts[4].onClick(); p.st.lastV.winOpts[1].onClick(); p.st.lastV.mvOpts[1].onClick();
   assert.match(p.root.innerHTML, />No selections match these filters</); assert.match(p.root.innerHTML, />Minimum drop 30% · last 12h</);
-  p.st.lastV.resetFilters(); assert.equal(JSON.stringify(p.st.S), JSON.stringify(M.defaults()));
+  p.st.lastV.resetFilters(); assert.equal(JSON.stringify(p.st.S), JSON.stringify({ ...M.defaults(), tiers: ['ATP'] }), 'Reset goes back to the opening state: ATP while an ATP match is listed');
 });
 
 test('box: tiles with their Opening rows, the chart (sharp blue, compared white), legend switches, bookmaker tables; Match analysis only with a board card', async () => {
@@ -404,5 +404,33 @@ test('every book logo the page names is published (site-code.sh, pipeline.yml as
       assert.ok(fs.existsSync(new URL('./' + l, import.meta.url)), l + ' is not in the repo');
     }
   }
+});
+
+// founder 2026-12-11: opens on ATP (every tier when no ATP match is listed); the Window measures the drop; three movement choices
+test('opens on ATP; with no ATP selection it opens on every tier; picking a tier ends the automatic choice', async () => {
+  const p = boot({ atpDefault: true }); await p.start();
+  assert.deepEqual([...p.st.S.tiers], ['ATP']);
+  assert.ok(p.st.lastV.rows.length > 0 && p.st.lastV.rows.length < M.view(M.buildSelections(FIX.lines.concat([ATP_LINE]), FIX.rows.concat([ATP_ROW]), NOW), M.defaults(), NOW).list.length, 'only the ATP selections are listed');
+  const q = boot({ atpDefault: true, rows: FIX.rows, lines: FIX.lines }); await q.start();
+  assert.deepEqual([...q.st.S.tiers], [...M.TIERS], 'no ATP match listed: every tier');
+  p.st.lastV.tierOpts[1].onClick(); await p.flush();
+  assert.equal(p.st.S.tierAuto, false); assert.deepEqual([...p.st.S.tiers].sort(), ['ATP', 'Challenger']);
+});
+test('Window = the span the drop is measured over: 12h reads each book\'s price 12 hours ago against now', () => {
+  const Hh = 3600e3, se = [{ t: NOW - 30 * Hh, v: 3.0 }, { t: NOW - 20 * Hh, v: 2.5 }, { t: NOW - 2 * Hh, v: 2.0 }];
+  const sel = [{ id: 'x', bk: { Superbet: { first: 3.0, now: 2.0, series: se, firstT: se[0].t, moveT: se[2].t }, bet365: { first: null, now: 1.9, series: [{ t: NOW - Hh, v: 1.9 }], firstT: NOW - Hh, moveT: null } } }];
+  assert.equal(M.winSels(sel, 'open', NOW), sel, 'Since open: the rows as recorded');
+  const w = M.winSels(sel, '12h', NOW)[0].bk;
+  assert.equal(w.Superbet.first, 2.5, '12 hours ago it stood at 2.50, not the 3.00 it opened at');
+  assert.equal(w.Superbet.now, 2.0); assert.equal(w.Superbet.firstT, NOW - 12 * Hh);
+  assert.equal(w.bet365.first, null, 'a book with one price stays one price');
+  assert.equal(M.winSels(sel, '48h', NOW)[0].bk.Superbet.first, 3.0, 'first recorded inside the window: its own first price');
+  assert.equal(sel[0].bk.Superbet.first, 3.0, 'the recorded rows are never changed');
+});
+test('Dropped at: All / Sharp books / Soft books — a selection where both dropped is in both', () => {
+  assert.equal(M.MVL.map((x) => x[1]).join(' / '), 'All / Sharp books / Soft books');
+  const c = (sharpDrop, softDown) => ({ sharp: { kind: sharpDrop ? 'drop' : 'flat' }, soft: { down: softDown } });
+  assert.ok(M.mvHit(c(true, 2), 'sharp') && M.mvHit(c(true, 2), 'soft') && M.mvHit(c(false, 0), 'all'));
+  assert.ok(!M.mvHit(c(false, 1), 'sharp') && !M.mvHit(c(true, 0), 'soft'));
 });
 
