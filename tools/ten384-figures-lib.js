@@ -83,8 +83,9 @@ function readers(I) {
       () => text(I.renderCareerModal(p, {})));
   }
   function readCareer(p) {
-    // founder 2026-11-28: "Record by surface" 18/800 over "All time · All tiers · 981 matches", record 26 + rate on the right
-    const m = /Record by surface All time · All tiers · ([\d,]+) matches/i.exec(careerModal(p, 'career'));
+    // founder 2026-11-28: "Record by surface" 18/800 over "Career · All tiers · 981 matches", record 26 + rate on the right
+    // founder 2026-12-10 (Career record filter band): "All time" is retired, the sub-line says "Career"
+    const m = /Record by surface Career · All tiers · ([\d,]+) matches/i.exec(careerModal(p, 'career'));
     return { total: m ? num(m[1]) : null };
   }
   function readL52(p) {
@@ -115,7 +116,8 @@ function readers(I) {
       return m ? { month: m[1], value: m[2], n: +m[3] } : null;
     };
     return {
-      priced: (/([\d,]+) of [\d,]+ matches · flat 1u/.exec(t) || [])[1], mkn: (/Market edge prices ([\d,]+) matches; ([\d,]+) of them/.exec(t) || []).slice(1),
+      // founder 2026-12-10: % of bankroll at a flat stake — the By swing head reads "N of M matches · flat stake" (was "flat 1u")
+      priced: (/([\d,]+) of [\d,]+ matches · flat stake/.exec(t) || [])[1], mkn: (/Market edge prices ([\d,]+) matches; ([\d,]+) of them/.exec(t) || []).slice(1),
       html: h, t, total: head ? num(head[1]) : null, undated: und ? num(und[1]) : 0, outside: out ? num(out[1]) : 0,
       n: row('n'), vs: row('Vs others'), best: tile('Best month'), worst: tile('Worst month'),
       yieldTile: (/Career yield ([+−]?[\d.]+%|—) ([\d,]+) priced/i.exec(t) || []).slice(1)

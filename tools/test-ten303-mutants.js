@@ -57,7 +57,8 @@ const MUTANTS = [  ['review 2: a finished match\'s table row keeps its last tick
   ['D1: the modal scrim back to a literal', '  #analysisModal{ background:var(--backdrop); backdrop-filter:blur(3px); }', '  #analysisModal{ background:rgba(4,5,8,0.72); backdrop-filter:blur(3px); }'],
   ['D4: Odds player A back to the link blue', "  a: 'var(--text)',         // Player A", "  a: 'var(--link)',         // Player A"],
   ['U3 / TEN-380: the book-row hover on the selected token', "  rowHover: 'color-mix(in srgb, var(--text) 3%, transparent)',", "  rowHover: 'var(--selected)',"],
-  ['TEN-380: the book-row hover CSS back on an edge', "  .aox-row:not(.aox-nodata):not(.aox-on):hover{ background:color-mix(in srgb, var(--text) 3%, transparent) !important; }", "  .aox-row:not(.aox-nodata):not(.aox-on):hover{ background:color-mix(in srgb, var(--text) 3%, transparent) !important; border-color:var(--edge-16) !important; }"],
+  // pp-hand (site hover, Dec 2026): the row hover is the shared lift now, so the mutant puts the edge on today's rule
+  ['TEN-380: the book-row hover CSS back on an edge', "  .aox-row:not(.aox-nodata):not(.aox-on):hover{ /* lift (sf-lift) */  }", "  .aox-row:not(.aox-nodata):not(.aox-on):hover{ border-color:var(--edge-16) !important; }"],
   ['TEN-376: an Odds border back to the old 1.25px', "  hw1: '1px',                // spec 1px borders", "  hw1: '1.25px',                // spec 1px borders"],
   ['review: the Odds tab inherits the modal text (its own rule dropped)', '  #aSectionOdds{ color:var(--text); }\n', ''],
   ['deployed measure: the tab inherits the modal line-height', '  #aSectionOdds{ font-size:16px; line-height:normal; }', '  #aSectionOdds{ font-size:16px; }'],

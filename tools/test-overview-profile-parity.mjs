@@ -56,7 +56,8 @@ function profileFigures(win, p, tier) {
   if (tier !== 'all') return profileFiguresComputed(I, Object.assign({ key: p.key || 'fx' }, p), tier);
   // the window / no-surface notes sit in Record by season's (?) cr2 since profile v2 — opened so they print
   Object.assign(I.state, { careerTab: 'record', careerScope: 'career', careerTier: tier, careerDrill: null, info: 'cr2' });
-  const h = I.renderCareerModal(p, { archetype: null });
+  // pp-hand (Dec 2026): each season figure sits in its hover span; read the figure through it
+  const h = I.renderCareerModal(p, { archetype: null }).replace(/<span class="pp2-crn">([^<]*)<\/span>/g, '$1');
   const hero = /font-size:26px;font-weight:700;[^>]*>([^<]*)<\/span>(?:<span[^>]*><span style="font-size:14px;font-weight:700;[^>]*>([\d.]+%)|<span style="font-size:14px;font-weight:700;[^>]*>([\d.]+%))?/.exec(h);
   const bars = {};
   for (const s of SURFS) {

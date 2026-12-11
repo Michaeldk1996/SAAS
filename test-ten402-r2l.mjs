@@ -316,7 +316,10 @@ test('R2 · until the join lands Record per tournament is a neutral loading stat
   const tile = T(det).match(/Backing him here (.{0,30})/)[1];
   assert.match(tile, /^loading prices/, 'the tile reads "' + tile + '"');
   const nRows = t.editions.reduce((n, e) => n + e.matches.length, 0);
-  assert.equal((det.match(PEND) || []).length, 1 + 2 * nRows, 'the tile + every row\'s H and A are pending');
+  // founder 2026-12-10 (history box, non-Slam tiles): As favourite · As underdog · Backing him here all read the join,
+  // so all three tiles wait on it (was the one Backing tile)
+  for (const cap of ['As favourite', 'As underdog']) assert.match(T(det), new RegExp(cap + ' loading prices'), cap + ' claims something while the join loads');
+  assert.equal((det.match(PEND) || []).length, 3 + 2 * nRows, 'the three price tiles + every row\'s H and A are pending');
   // founder 2026-11-10: the box tile reads the export's words ("W–L Event" / "R% · best event · career"): no price, so
   // it never waits on the join and never prints a Backing figure
   const box = I.boxValues(p, { rows: I.ledgerMatches(p) }).tourn;
@@ -334,7 +337,10 @@ test('R2 · a failed join prints "—" / "prices unavailable" (control: no pendi
   const ok = mod({ units: 7.1, n: 3, rows: 3, vm: null, nb: 0, unitsTxt: '+7.1u', vmTxt: null, small: false });
   const ol = withState(ok.I, { key: ok.p.key, modal: 'tourn' }, () => ok.I.renderTournModal(ok.p));
   assert.ok(!/data-pp2-pending="backing"/.test(ol));
-  assert.ok(backingCells(ol).some(c => T(c) === '+7.1u'), backingCells(ol).map(T).slice(0, 5).join(' | '));
+  // founder 2026-12-10: % of bankroll at a flat 1% stake, never units — the same number with % (the page formats
+  // `units` itself; the host's unitsTxt is not what it prints)
+  assert.ok(backingCells(ol).some(c => T(c) === '+7.1%'), backingCells(ol).map(T).slice(0, 5).join(' | '));
+  assert.ok(!backingCells(ol).some(c => /\du\b/.test(T(c))), 'a Backing cell still prints units');
 });
 
 test('R2 · opening Record per tournament (or one of its events) asks the page for the join; other boxes do not', () => {
