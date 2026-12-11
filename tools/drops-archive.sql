@@ -90,7 +90,7 @@ end $$;
 -- founder 2026-12-11: the side's own Oddspapi Pinnacle +30s series (our capture, public.capture_tick, the book's tick times),
 -- cut before the verified start like every record series. The side is p1 / p2 of the card's newest capture_card row by
 -- name (drops_scope.same); a side that names neither or both gets NULL, never a guess. Read at read time, so records
--- written before this change get it too; the reader prefers it to the Bet105 / 0.9956 stand-in (archive.mjs).
+-- written before this change get it too; the reader prefers it to the Bet105-derived stand-in (archive.mjs).
 create or replace function drops_archive.pin(p_event bigint, p_side text, p_cut timestamptz) returns jsonb
 language sql stable security definer set search_path = pg_catalog, public as $$
   with c as (select p1, p2 from public.capture_card where event_key = p_event order by recorded_at desc limit 1),
