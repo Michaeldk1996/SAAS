@@ -409,6 +409,18 @@ live calculation (Data below).
   a line: `[data-h2h-hotbox]` covers the page and nothing is inserted under the row (`test-ten402-b.mjs`).
 - **The band box marks each match W or L** (mono 11.5 / 700, `--h2h-up` / `--h2h-down`), never a bare coloured dot.
 - **Esc closes an open box** (meetings, band, hot line), after the match sheet on top of it.
+- **No list unfolds in the page (pass 2).** "Show N more matches" (career matches against a style, the Tournament
+  record) and "Show all lines (N)" open the FULL list in a box on top (`xPop`, `[data-h2h-listbox]`); the card keeps its
+  six rows / its best line per market, and there is no "Show fewer" / "Best line per market" toggle. A line clicked in
+  the all-lines box opens its own box; closing that returns to the list. Supersedes founder ruling 5 (2026-11-18)'s
+  in-page toggle. **Test:** click "Show 4 more matches": the card's row count is unchanged and the box holds every
+  row (`test-h2h-1117.mjs` "ruling 5").
+- **Every match row carries a W or L letter** after its date (mono 11.5 / 700, `--h2h-up` / `--h2h-down`): the meetings
+  box, the band box, the career-matches list and the Tournament list (grid `52px 12px …`). A walkover row carries
+  none. The coloured Sets figure stays. **Test:** `test-ten402-b.mjs` (a red L on the 2024 loss, never a dot),
+  `test-ten402-lead.mjs`.
+- **Box tiles share the profile's look:** figure 20px, a 9% ring, radius 11 (meetings box, band box, hot-line box).
+- **A player under no flag gets no country chip** in the picker card, never a lone dash.
 
 ## Backing him shows its yield (founder 2026-12-11)
 - **The Tournament card's "Backing him" tile prints the yield under the figure**, as the Player Profile does

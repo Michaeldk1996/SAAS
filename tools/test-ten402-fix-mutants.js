@@ -245,7 +245,7 @@ const MUTANTS = [
     "const BCOLS = '168px minmax(0,1fr) 54px 60px 8px';",
     "const BCOLS = '160px minmax(0,1fr) 54px 60px 8px';"],
   ["the career-match grid off the design",
-    "grid-template-columns:52px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px; gap:0 10px; align-items:center; margin:0 10px 2px;",
+    "grid-template-columns:52px 12px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px; gap:0 10px; align-items:center; margin:0 10px 2px;",
     "grid-template-columns:56px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px; gap:0 10px; align-items:center; margin:0 10px 2px;"],
   ["the overall score at 40px",
     "font-size:42px; font-weight:800;",
