@@ -514,3 +514,20 @@ test('line markets: the feed service serves them and the page reads them', () =>
   assert.match(srv, /from public\.line_prices_current where book = 'bet105' and start_ts > now\(\)/);
   assert.match(SRC, /st\.lineRows = Array\.isArray\(x\[1\]\.json\.lineMarkets\)/);
 });
+
+test('filters are one kind of control: a named menu with its value (founder 2026-12-11)', async () => {
+  const p = boot(); await p.start();
+  const v = () => p.st.lastV, names = (v().fMenus.concat(v().tabMenus)).map((m) => m.label);
+  assert.equal(String(names), 'Tier,Window,Min drop,Dropped at,Bookmaker');
+  assert.equal(v().fMenus[1].value, 'Since open'); assert.equal(v().fMenus[1].active, false);
+  v().fMenus[1].onToggle(); assert.equal(p.st.menu, 'win');
+  v().fMenus[1].groups[0].opts[2].onClick();   // 24h: the pick sets the filter and closes the menu
+  assert.equal(p.st.S.win, '24h'); assert.equal(p.st.menu, null); assert.equal(v().fMenus[1].value, '24h'); assert.equal(v().fMenus[1].active, true);
+  v().fMenus[1].onClear(p.ev); assert.equal(p.st.S.win, 'open');
+  v().fMenus[2].groups[1].opts[0].onClick(); assert.equal(p.st.S.mean, true); assert.match(v().fMenus[2].value, /strong/);
+  const sm = v().sortMenus[0]; assert.equal(sm.label, 'Sort'); assert.equal(sm.value, 'Biggest sharp drop');
+  sm.groups[0].opts[3].onClick(); assert.equal(p.st.S.sort, 'soon'); assert.equal(v().sortMenus[0].value, 'Starting soonest');
+  v().sortMenus[0].groups[1].opts[1].onClick(); assert.equal(p.st.S.unit, 'pts');
+  const html = p.root.innerHTML;
+  for (const loose of ['>Sort by<', '>Drops in<', '>Min drop</span>\n            <div']) assert.ok(!html.includes(loose), 'no loose label row: ' + loose);
+});

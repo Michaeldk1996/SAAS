@@ -637,7 +637,7 @@
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke-width="1.7" style="stroke:var(--do2-grey)"></circle><path d="M13.2 13.2 17 17" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
             <input value="${E(v.q)}" data-dc-change="${H(v.onQ)}" placeholder="Search players" style="flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--do2-text); font-family:'Hanken Grotesk',sans-serif; font-size:14px;">
           </div>
-          ${(v.tabMenus||[]).map((m)=>`
+          ${((v.fMenus||[]).concat(v.tabMenus||[])).map((m)=>`
             <div style="position:relative;">
               <span data-dc-click="${H(m.onToggle)}" style="display:flex; align-items:center; gap:7px; height:40px; box-sizing:border-box; padding:0 12px; border-radius:10px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, border-color .14s ease; background:${E(m.bg)}; border:1px solid ${E(m.bd)};" class="dxh2">
                 <span style="color:var(--do2-grey); font-weight:600;">${E(m.label)}</span>
@@ -670,41 +670,6 @@
             <span data-dc-click="${H(v.resetFilters)}" style="height:36px; box-sizing:border-box; display:flex; align-items:center; padding:0 14px; border-radius:10px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); cursor:pointer; white-space:nowrap; transition:background .14s ease;" class="dxh5">Reset filters</span>
           `:''}
         </div>
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px 22px; ">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Tier</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.tierOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh6">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Window</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.winOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh7">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Min drop</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.minOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh8">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Dropped at</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.mvOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh9">${E(o.label)}</span>
-              `).join('')}
-            </div>
-            <span data-domean data-dc-click="${H(v.mean.onClick)}" title="Pinnacle moved 5 pts implied or more, or 2 pts or more with at least half of the soft books following" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; margin-left:6px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(v.mean.w)}; color:${E(v.mean.c)}; background:${E(v.mean.bg)}; border:1px solid ${E(v.mean.bd)};" class="dxh10">Strong moves only</span>
-          </div>
-        </div>
       </div>
 
       ${v.isDrops?`
@@ -723,16 +688,35 @@
           `).join('')}
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; padding:8px 0 10px;">
-            <div style="display:flex; align-items:center; gap:10px; flex:none;"><span style="font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Sort by</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.sortOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh13">${E(o.label)}</span>
-              `).join('')}
-            </div></div>
-            <div style="display:flex; align-items:center; gap:10px; flex:none;"><span style="font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Drops in</span>
-            <div data-dounit title="Rank the biggest drops by the price drop in % or by the shift in implied chance in points" style="display:flex; align-items:center; gap:2px;">
-              ${(v.unitOpts||[]).map((o)=>`<span data-dc-click="${H(o.onClick)}" style="padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh14">${E(o.label)}</span>`).join('')}
-            </div></div>
+            ${(v.sortMenus||[]).map((m)=>`
+            <div style="position:relative;">
+              <span data-dc-click="${H(m.onToggle)}" style="display:flex; align-items:center; gap:7px; height:34px; box-sizing:border-box; padding:0 12px; border-radius:10px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, border-color .14s ease; background:${E(m.bg)}; border:1px solid ${E(m.bd)};" class="dxh2">
+                <span style="color:var(--do2-grey); font-weight:600;">${E(m.label)}</span>
+                <span style="font-weight:700; color:${E(m.vc)};">${E(m.value)}</span>
+                ${m.active?`
+                  <span data-dc-click="${H(m.onClear)}" title="Clear" style="color:var(--do2-grey); font-size:14px; line-height:1; padding:0 1px;" class="dxh3">×</span>
+                `:''}
+                ${m.idle?`
+                  <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
+                `:''}
+              </span>
+              ${m.open?`
+                <div data-dc-menu data-dc-scroll style="position:absolute; top:calc(100% + 6px); right:0; min-width:220px; z-index:30; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:6px; display:flex; flex-direction:column; box-shadow:0 16px 36px var(--do3-shadow-a50); max-height:300px; overflow:auto; scrollbar-width:thin;">
+                  ${(m.groups||[]).map((g)=>`
+                    ${g.head?`
+                      <div style="font-size:11.5px; font-weight:600; color:var(--do2-grey); padding:8px 10px 4px;">${E(g.head)}</div>
+                    `:''}
+                    ${(g.opts||[]).map((o)=>`
+                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .14s ease; color:${E(o.c)};" class="dxh4">
+                        <span style="width:16px; height:16px; box-sizing:border-box; border-radius:5px; flex:none; display:flex; align-items:center; justify-content:center; background:${E(o.boxBg)}; border:1px solid ${E(o.boxBd)}; color:var(--do2-text); font-size:10px; font-weight:800;">${E(o.tick)}</span>
+                        <span style="flex:1;">${E(o.label)}</span>
+                      </span>
+                    `).join('')}
+                  `).join('')}
+                </div>
+              `:''}
+            </div>
+          `).join('')}
             <span data-dohelp style="position:relative; display:flex; margin-left:auto;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; cursor:help; transition:color .14s ease;" class="dxh15"><span style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); flex:none;">?</span></span>${v.tip?`<span style="position:absolute; right:0; top:calc(100% + 8px); width:340px; max-width:calc(100vw - 150px); box-sizing:border-box; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Strong moves only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}</span>
           </div>
         </div>
@@ -1515,6 +1499,26 @@
       onToggle: function () { set({ menu: mOpen ? null : 'book' }); },
       onClear: function (e) { e.stopPropagation(); setS({ books: BOOK_NAMES3() }); set({ menu: null }); } }];
     var MV = S.mv || 'all';
+    // founder 2026-12-11 ("too many filters… Window looks like something you can click"): every filter is ONE control, the
+    // Bookmaker menu's — a grey name, the white value, a chevron — in the search row. No second row of loose words.
+    var menuOf = function (key, label, value, active, groups, clear) { var o = st.menu === key; return { label: label, value: value, active: active, idle: !active, open: o, groups: groups,
+      vc: active ? T.text : T.grey, bg: o ? T.hover : T.lift, bd: active || o ? T.e22 : T.e14,
+      onToggle: function () { set({ menu: o ? null : key }); }, onClear: function (e) { e.stopPropagation(); clear(); set({ menu: null }); } }; };
+    var pick = function (o) { return function () { setS(o); set({ menu: null }); }; };
+    var allT = S.tiers.length === TIERS.length, lab = function (L, k) { return L.filter(function (x) { return x[0] === k; })[0][1]; };
+    var fMenus = [
+      menuOf('tier', 'Tier', allT ? 'All' : S.tiers.join(', ') || 'None', !S.tierAuto && !allT, [{ opts: TIERS.map(function (t) { return opt(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }) }], function () { setS({ tiers: TIERS.slice(), tierAuto: false }); }),
+      menuOf('win', 'Window', lab(WINDOWS, S.win), S.win !== 'open', [{ opts: WINDOWS.map(function (w) { return opt(w[1], S.win === w[0], pick({ win: w[0] })); }) }], function () { setS({ win: 'open' }); }),
+      menuOf('min', 'Min drop', lab(MIN, S.min) + (S.mean ? ', strong' : ''), S.min > 0 || !!S.mean, [{ opts: MIN.map(function (m) { return opt(m[1], S.min === m[0], pick({ min: m[0] })); }) },
+        { head: 'Pinnacle moved 5 pts or more, or 2 pts with half the soft books', opts: [opt('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); })] }], function () { setS({ min: 0, mean: false }); }),
+      menuOf('mv', 'Dropped at', lab(MVL, MV), MV !== 'all', [{ opts: MVL.map(function (m) { return opt(m[1], MV === m[0], pick({ mv: m[0] })); }) }], function () { setS({ mv: 'all' }); })];
+    var sortCur = S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop';
+    var sortMenus = [menuOf('sort', 'Sort', sortCur, false, [{ opts: [
+        opt('Biggest sharp drop', sortCur === 'Biggest sharp drop', pick({ sort: 'drop', btype: S.btype === 'soft' ? 'all' : S.btype })),
+        opt('Biggest soft drop', sortCur === 'Biggest soft drop', pick({ sort: 'drop', btype: 'soft' })),
+        opt('Latest move', sortCur === 'Latest move', pick({ sort: 'recent' })),
+        opt('Starting soonest', sortCur === 'Starting soonest', pick({ sort: 'soon' }))] },
+      { head: 'Show drops in', opts: UNITS.map(function (u) { return opt(u[1], U === u[0], pick({ unit: u[0], sort: 'drop' })); }) }], function () {})];
     var nActive = [!S.tierAuto && S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
     var mkTot = Object.keys(MK).reduce(function (t, k) { return t + (v.mkN[k] || 0); }, 0);
     var tabOf = function (label, on, n, onClick) { return { label: label, n: String(n), onClick: onClick, ul: on ? T.text : 'transparent', c: on ? T.text : T.grey }; };
@@ -1530,7 +1534,7 @@
       hdrBiggestC: ranked.length ? T.text : T.dim2,
       updatedVal: st.status && st.status.generatedAt ? clock(st.status.generatedAt) : '—',
       q: S.q, onQ: function (e) { setS({ q: e.target.value }); },
-      tabMenus: tabMenus, hasActive: nActive > 0 || !!S.q || !!S.mean,
+      fMenus: fMenus, sortMenus: sortMenus, tabMenus: tabMenus, hasActive: nActive > 0 || !!S.q || !!S.mean,
       resetFilters: function () { set({ S: defaults(), menu: null }); },
       tierOpts: TIERS.map(function (t) { return seg(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }),
       winOpts: WINDOWS.map(function (w) { return seg(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }),
