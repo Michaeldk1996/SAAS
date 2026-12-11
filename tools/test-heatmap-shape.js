@@ -110,7 +110,7 @@ function sheet(mod, opts) {
 //   · the box reads the drawer's band: Window + Surface + Filters. Honoured at Last 24 months, no filter, on All
 //     surfaces / Clay / Grass (the store's nodes); any other scope says so instead of drawing another population.
 const HB_MIN = 10;
-const SET_CELL_RE = /<span data-pp2="hb-cell" data-tier="(\w+)"(?: data-tag="(\w+)")? title="([^"]*)" style="([^"]*)">([\s\S]*?)<\/span><\/span>/g;
+const SET_CELL_RE = /<span data-pp2="hb-cell" data-tier="(\w+)"(?: data-tag="(\w+)")? title="([^"]*)" style="([^"]*)">([\s\S]*?)<\/span><\/span>(?=<span data-pp2="hb-cell"|<span data-hb="pair"|<\/div>)/g;
 function cellsOf(html) {
   const out = []; let m; SET_CELL_RE.lastIndex = 0;
   while ((m = SET_CELL_RE.exec(html))) out.push({ tier: m[1], tag: m[2] || null, title: m[3], style: m[4], inner: m[5].replace(/<[^>]+>/g, '|') });
