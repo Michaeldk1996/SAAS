@@ -299,4 +299,10 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   - **"Dropped at" has three choices: All · Sharp books · Soft books** (was five: Sharp and soft / Sharp only / Soft only /
     No sharp line). Sharp = the sharp line dropped; Soft = at least one soft book dropped; a selection where both dropped
     is in both. The toggle beside it reads "Strong moves only" (was "Meaningful only"; same rule). **Test:** "Dropped at".
+- **No "Feed disconnected" banner, ever (founder 2026-12-11; REPLACES every banner rule above, and the CLAUDE.md
+  exception: "it looks like a broken website").** A stale or unreachable feed keeps showing the last rows read, undimmed,
+  and the page keeps asking in the background. Honesty is carried by the **Updated** stat, which still shows the real
+  time of the last good read, never the clock. Before the first good read the list is the loading state. Stalls still
+  reach the founder by Telegram (the watchdog). **Test:** `test-drops-v2.mjs` "no Feed disconnected banner" (stale: rows
+  stay, no banner words; unreachable: no banner words).
 

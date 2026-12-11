@@ -1411,7 +1411,7 @@
     var mkTot = v.mkN.mw || 0;
     var tabOf = function (label, on, n, onClick) { return { label: label, n: String(n), onClick: onClick, ul: on ? T.text : 'transparent', c: on ? T.text : T.grey }; };
     var minL = MIN.filter(function (x) { return x[0] === S.min; })[0][1], winL = WIN_TXT[S.win];
-    var loading = !st.everLoaded && st.reachable;
+    var loading = !st.everLoaded;   // 2026-12-11: before the first read the list is the loading state, reachable or not (never a banner, never blank)
     return {
       tabName: 'Dropping Odds', archiveHref: '#drops-archive', openArchive: function (e) { e.preventDefault(); if (!st.A) st.A = archDefaults(); set({ archive: true }); window.scrollTo(0, 0); },
       deckCols: vw < 1400 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr) minmax(0,0.9fr) minmax(0,1.85fr) minmax(0,0.6fr)',
@@ -1429,7 +1429,9 @@
       minOpts: MIN.map(function (m) { return seg(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }),
       mvOpts: MVL.map(function (m) { return seg(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }),
       mean: seg('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); }),
-      isDrops: true, disconnected: fs === 'disconnected' && (st.everLoaded || !st.reachable), connected: fs !== 'disconnected',
+      isDrops: true, // founder 2026-12-11: never a "Feed disconnected" banner (it reads as a broken website). A stale or unreachable
+      // feed keeps showing the last rows read; the Updated stat still tells the read's real time. The page keeps asking.
+      disconnected: false, connected: fs !== 'disconnected',
       reconnect: function () { refresh(); },
       mkTabs: [tabOf('All markets', (S.mkTab || 'all') === 'all', mkTot, function () { setS({ mkTab: 'all' }); })]
         .concat(Object.keys(MK).map(function (k) { return tabOf(MK[k], S.mkTab === k, v.mkN[k] || 0, function () { setS({ mkTab: k }); }); })),

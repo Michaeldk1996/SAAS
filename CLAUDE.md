@@ -162,7 +162,7 @@ Each is phrased as a test you can apply. Surface-specific rulings live in `.clau
 
 ## Non-negotiables
 
-- Never show a pipeline health banner or infrastructure warning to end users. *Exception:* the Dropping Odds page's "Feed disconnected" banner, worded exactly as its export draws it (v2, 2026-11-23) (founder, TEN-297 card 79e9db02 Q3) — see `.claude/rules/drops.md`.
+- Never show a pipeline health banner or infrastructure warning to end users. No exception: the Dropping Odds page's "Feed disconnected" banner is removed (founder 2026-12-11, "it looks like a broken website") — a stale or unreachable feed keeps showing the last rows read; see `.claude/rules/drops.md`.
 - Never highlight the better stat between two players with colour — neutral display only. **Test:** both players' figures and text are the same colour. *Exception (founder ruling 8, TEN-380, 2026-10-03):* two-player BARS split leader / trailer — the leader's bar solid, the trailer's at 45% (`--white-bar` / `--white-bar-2`, or `--bar` / `--bar-2`); the figures beside them stay white. *Live match modal (locked design, founder brief 2026-11-25):* both players' figures are white; the Stats bars carry the player's colour (one blue, two white), never the leader (`.claude/rules/live.md`).
   *Exception (founder 2026-11-16, Head to Head rebuild):* the Head to Head page's Playing style face-to-face rows print the
   better figure white 800 and the other grey 500, as the design export draws it (`.claude/rules/h2h.md`).
