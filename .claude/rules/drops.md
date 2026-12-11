@@ -284,3 +284,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   ILLUSTRATIVE chip, the green "LIVE · updated" line, the placeholder-books footnote. **Test:** `test-drops-v2.mjs`
   "phone" + its mutants.
 - **No placeholder ever ships:** no demo player, price, book or time from the file; no `randomuser.me`.
+- **Every book logo the page names is published** (founder 2026-12-11: bet365 and Polymarket drew as broken images on the
+  live site; the files were in the repo but in no publish list). **Test:** every `assets/books/*` path in `drops-page.js`
+  is in `tools/site-code.sh`, `tools/publish-site.mjs` and both `pipeline.yml` lists (assemble + check) —
+  `test-drops-v2.mjs`.
+

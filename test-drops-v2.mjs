@@ -390,3 +390,19 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   esc(); assert.equal(p.st.A.open, null);
   p.st.lastA.back(); await p.flush(); assert.equal(p.st.archive, false); assert.match(p.root.innerHTML, /data-docard/);
 });
+
+// 2026-12-11: bet365.svg and polymarket.png were in the repo but in no publish list, so the live page drew broken images
+// (pinnacle.svg had the same miss on 6b4b82d11). Every logo the page names must be in all four publish lists.
+test('every book logo the page names is published (site-code.sh, pipeline.yml assemble + check, publish-site.mjs)', async () => {
+  const fs = await import('node:fs');
+  const logos = [...new Set(fs.readFileSync(new URL('./drops-page.js', import.meta.url), 'utf8').match(/assets\/books\/[\w.-]+/g))];
+  assert.ok(logos.length >= 3, 'control: the page names its logos');
+  for (const f of ['tools/site-code.sh', 'tools/publish-site.mjs', '.github/workflows/pipeline.yml']) {
+    const src = fs.readFileSync(new URL('./' + f, import.meta.url), 'utf8');
+    for (const l of logos) {
+      assert.ok(src.split(l).length - 1 >= (f.endsWith('.yml') ? 2 : 1), l + ' missing from ' + f);
+      assert.ok(fs.existsSync(new URL('./' + l, import.meta.url)), l + ' is not in the repo');
+    }
+  }
+});
+
