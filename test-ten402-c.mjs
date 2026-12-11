@@ -429,7 +429,7 @@ function tourView(P, o, h) {
     cols: [{ p: SIN, agg, state: P ? 'ready' : 'loading' }, { p: ALC, agg: null, state: 'none' }] } };
 }
 const J = x => JSON.parse(JSON.stringify(x));   // a value from the vm realm, compared by content
-const tiles = c => /Best result .*? bets? · 1% stake(?= )/.exec(text(c))[0];
+const tiles = c => /Best result .*? yield · \d+ bets?(?= )/.exec(text(c))[0];
 test('ruling 2026-10-08: the Tournament panel draws ONE model — the ledger shows P.all\'s Database prices and Backing = a flat 1% stake over exactly those priced rows', () => {
   const f = tmk({ mid: 'm1', date: '2025-09-07', won: false, round: 'F', opp: 'C. Alcaraz', sets: [[2, 6], [6, 3], [1, 6], [4, 6]], pS: 1, oS: 3, price: 1.81, oppPrice: 2.12, book: 'P' });
   const sf = tmk({ mid: 'm2', date: '2025-09-05', won: true, round: 'SF', opp: 'F. Auger-Aliassime', price: 1.50, oppPrice: 2.60, book: 'B' });
@@ -446,13 +446,13 @@ test('ruling 2026-10-08: the Tournament panel draws ONE model — the ledger sho
   assert.match(led[1], / 1\.50 2\.60 ›$/, 'the semi-final: Bet365');
   assert.match(led[2], / — — ›$/, 'a row the join lacks → dash');
   assert.match(led[3], / 1\.20 4\.50 ›$/, 'the retirement is priced');
-  assert.match(tiles(c), /Backing him −0\.3% 3 bets · 1% stake$/, 'every return in % (CHANGES 2026-11-17 §4)');
+  assert.match(tiles(c), /Backing him −0\.3% −10\.0% yield · 3 bets$/, 'every return in % (CHANGES 2026-11-17 §4)');
   assert.equal(led.filter(t => !/ — — ›$/.test(t)).length, 3, 'tile "3 priced" = the ledger\'s priced rows');
   assert.match(c, /color:var\(--h2h-down\); white-space:nowrap;">−0\.3%</, 'a loss in --h2h-down, true minus');
   // control: the same edition with the retirement unpriced sums the two completed rows only: −0.5% · 2 bets
   const r4u = Object.assign({}, r4, { price: null, oppPrice: null, book: null, src: null });
   const P2 = { eds: [{ year: '2025', rows: [f, sf, qf, r4u] }] };
-  assert.match(tiles(h.call(h.tourneyCard, tourView(P2, null, h))), /Backing him −0\.5% 2 bets · 1% stake$/);
+  assert.match(tiles(h.call(h.tourneyCard, tourView(P2, null, h))), /Backing him −0\.5% −25\.0% yield · 2 bets$/);
   // the record head: W–L (en dash) and the rate through the gate (n 4 → the count, no %)
   assert.match(text(c), /J\. Sinner At US Open · since 2025 3–1 4 matches/);
   // the tournament rows: the design grid; Sets "pS–oS"; the score wraps, never cut
@@ -466,7 +466,7 @@ test('Tournament tiles (xTrAgg): Best result · Sets won · Last played (the new
   const old = tmk({ mid: 'y', date: '2023-09-05', won: true, round: 'F', opp: 'D. Medvedev', price: 1.6, oppPrice: 2.4, book: 'P' });
   const P = { eds: [{ year: '2023', result: 'Won', rows: [old] }, { year: '2024', rows: [r] }, { year: '2026', rows: [] }] };
   const h = page({ db: null });
-  assert.equal(tiles(h.call(h.tourneyCard, tourView(P, null, h))), 'Best result Won 2023 Sets won 4–3 57% of sets Last played 2024 lost SF v Fritz Backing him −0.4% 2 bets · 1% stake');
+  assert.equal(tiles(h.call(h.tourneyCard, tourView(P, null, h))), 'Best result Won 2023 Sets won 4–3 57% of sets Last played 2024 lost SF v Fritz Backing him −0.4% −20.0% yield · 2 bets');
   assert.equal(P.eds[0].year, '2023', 'control: the list position would read 2023');
 });
 test('Tournament default (brief 2026-11-16): an event of THIS week whose posted main draw lists both players, else the most recent event both played; never hard-coded', () => {
