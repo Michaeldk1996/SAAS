@@ -28989,7 +28989,12 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       return Object.assign(M, { state: 'ready' });
     });
     const band = S.mBand != null && core && core.BANDS[S.mBand] ? S.mBand : null;
-    const seriesOf = M => {
+    // founder 2026-12-11: a band is chosen on ONE player's table. The other player is then drawn in the band he is priced
+    // in when the first is priced there — the opposite rung of the ladder (1.51–1.70 against 2.50–2.99), never the same band.
+    const side = band != null && (S.mBandSide === 0 || S.mBandSide === 1) ? S.mBandSide : null;
+    const bandBy = [0, 1].map(i => (band == null ? null : side == null || side === i ? band : core.BANDS.length - 1 - band));
+    const seriesOf = (M, i) => {
+      const band = bandBy[i];
       if (M.state !== 'ready') return [];
       if (band == null) return M.series;
       const rs = M.bands[band].rows.slice().sort(core.byDate);
@@ -28999,7 +29004,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     };
     const ser = MM.map(seriesOf);
     const lbl = scope === 'l52' ? 'Last 52 weeks' : scope === 'm24' ? 'Last 24 months' : 'Career';
-    return { core, scope, scopeLbl: lbl, band, names: [a.short, b.short], MM, ser,
+    return { core, scope, scopeLbl: lbl, band, bandBy, bandSide: side, names: [a.short, b.short], MM, ser,
       chart: core && MM.every(M => M.state !== 'loading') ? cChartModel(core, ser[0], ser[1], scope === 'l52' ? 'l52' : 'career') : null,
       loading: MM.some(M => M.state === 'loading'),
       chips: [
@@ -29073,13 +29078,13 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         const tiles = [grp('fav'), grp('dog'), bw(ranked[0], 'Best band'), bw(ranked[ranked.length - 1], ranked.length && ranked[ranked.length - 1].edge > 0 ? 'Smallest edge' : 'Worst band')];
         const tilesH = `<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 22px 6px;">${tiles.map(t2 => `<div${t2.n ? ` class="seg x-row" role="button" tabindex="0" title="Open his matches" data-hid="${bindH(() => setState({ meBox: { i, k: t2.k }, mBand: typeof t2.k === 'number' ? t2.k : null }))}"` : ''} style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:10px; padding:11px 6px;${t2.n ? ' cursor:pointer;' : ''} display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; min-width:0;"><span style="font-size:11.5px; font-weight:600; color:${G}; white-space:nowrap;">${E(t2.label)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:17px; font-weight:700; line-height:1; color:${t2.c}; white-space:nowrap;">${E(t2.v)}</span><span style="font-size:11px; color:${G}; text-wrap:balance;">${E(t2.sub)}</span></div>`).join('')}</div>`;
         const bandRow = x => {
-          const bd = x.bd, n = x.n, on = m.band === bd.i, click = n > 0;
+          const bd = x.bd, n = x.n, on = m.bandBy[i] === bd.i, click = n > 0;
           const lab = bd.label.replace(/\s/g, ''), op = lab.split('–'), open = op.length < 2;
           const lo = open ? lab.replace('+', '') : op[0], hi = open ? '' : op[1], sep = open ? '+' : '–';
           const dw = x.edge != null && Math.abs(x.edge) > 0.04 ? 14 + Math.min(Math.abs(x.edge) / 30, 1) * 32 : 0;
           const tip = !n ? 'No priced match in this band' : !x.rated ? n + (n === 1 ? ' match' : ' matches') + ': under ' + (core.ME_THIN_FLOOR || 5) + ', no rate' : x.muted ? 'Small sample · n=' + n : '';
           const plC = !x.rated ? G : bd.units >= 0 ? UP : DN;
-          return `<div class="${click ? 'seg x-row' : ''}"${click ? ` data-hid="${bindH(() => setState({ meBox: { i, k: bd.i }, mBand: bd.i }))}" role="button" tabindex="0"` : ''}${tip ? ` title="${E(tip)}"` : ''} style="display:grid; grid-template-columns:${BCOLS}; gap:0 16px; align-items:center; min-height:64px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); background:${on ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${on ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'}; cursor:${click ? 'pointer' : 'default'};">
+          return `<div class="${click ? 'seg x-row' : ''}"${click ? ` data-hid="${bindH(() => setState({ meBox: { i, k: bd.i }, mBand: bd.i, mBandSide: i }))}" role="button" tabindex="0"` : ''}${tip ? ` title="${E(tip)}"` : ''} style="display:grid; grid-template-columns:${BCOLS}; gap:0 16px; align-items:center; min-height:64px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); background:${on ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${on ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'}; cursor:${click ? 'pointer' : 'default'};">
             <span style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span class="x-odds" style="display:flex; align-items:baseline; gap:9px; font-family:'IBM Plex Mono',monospace; font-size:19px; font-weight:700; line-height:1; white-space:nowrap; color:var(--h2h-text);"><span>${E(lo)}</span><span style="font-weight:500; color:${G};">${sep}</span><span>${E(hi)}</span></span><span style="font-size:12px; color:${G}; white-space:nowrap;">${E(xBandName(bd.i, core))}</span></span>
             <div style="position:relative; height:4px; border-radius:2px; background:color-mix(in srgb, var(--h2h-white) 7%, transparent);">${dw ? `<span style="position:absolute; top:0; height:4px; border-radius:2px; left:${(x.edge >= 0 ? 50 : 50 - dw).toFixed(1)}%; width:${dw.toFixed(1)}%; background:${x.ec};"></span>` : ''}<span class="x-edgechip" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; line-height:18px; color:${x.ec}; background:var(--h2h-layer); box-shadow:0 0 0 1px color-mix(in srgb, var(--h2h-white) 14%, transparent); border-radius:9px; padding:0 7px; white-space:nowrap;">${E(x.edge == null ? '—' : sg(x.edge, 1, ''))}</span></div>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--h2h-soft); text-align:right;">${n ? bd.w + '–' + bd.l : '—'}</span>
@@ -29098,11 +29103,13 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     }).join('');
     // the chart
     const C = m.chart, H = 260;
-    const selLbl = m.band != null ? 'Priced ' + core.BANDS[m.band].label.replace(/\s/g, '') : '';
+    const bl = k => core.BANDS[k].label.replace(/\s/g, '');
+    const selLbl = m.band == null ? '' : m.bandSide == null ? 'Priced ' + bl(m.band) : m.names[0] + ' ' + bl(m.bandBy[0]) + ' · ' + m.names[1] + ' ' + bl(m.bandBy[1]);
     // the founder's chart text (ruling 13): his words, the units read in % on this axis (1u = 1% of bankroll, 17 Nov §4)
     // owner 2026-11-30: the chart "?" opens a box of short lines on a click, like the section's own; the facts of his 18 Nov text
     const chartNote = { id: 'marketchart', title: 'Return at a flat 1% stake', rows: [
-      ['Lines', 'Running return from backing each player with 1% of the bankroll at closing odds on every ' + (m.band != null ? 'match priced ' + core.BANDS[m.band].label.replace(/\s/g, '') : 'priced match') + ', oldest to newest. The axis reads in %.'],
+      ['Lines', 'Running return from backing each player with 1% of the bankroll at closing odds on every ' + (m.band != null ? 'match in the chosen band' : 'priced match') + ', oldest to newest. The axis reads in %.'],
+      ...(m.bandSide != null ? [['Band', 'You chose ' + m.names[m.bandSide] + ' at ' + bl(m.band) + '. ' + m.names[1 - m.bandSide] + ' is drawn at ' + bl(m.bandBy[1 - m.bandSide]) + ', the prices he gets when his opponent is priced there.']] : []),
       ['Dates', 'Each line spans that player’s own matches' + (C ? '; the dates follow ' + m.names[C.dateOf] + '’s' : '') + '.'],
       ['Break even', 'The bright line.'],
     ].concat(core ? [['Prices', core.RET_SETTLE_NOTE]] : []), notes: [m.scopeLbl + '.'] };

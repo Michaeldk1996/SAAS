@@ -526,3 +526,9 @@ live calculation (Data below).
   (% of bankroll at a flat 1% stake, yield · n priced under it) · Losses ("expected x.x · shortest p"). Under the sample
   gate: Record in place of Win rate, no yield. No match under the filters = "No match in this band with these filters",
   no tiles. **Test:** `test-ten402-c.mjs` "a band row and a tile open his matches".
+- **A chosen odds band belongs to ONE player; the other is drawn in the opposite band** (founder 2026-12-11). Clicking a
+  band row on a player's Market edge table filters the return chart to that band for HIM and to the mirror rung of the
+  ladder for the other player (rung i against rung N−1−i: 1.01–1.20 v 6.00+, 1.21–1.35 v 4.00–5.99, 1.36–1.50 v
+  3.00–3.99, 1.51–1.70 v 2.50–2.99, 1.71–1.94 v 1.95–2.49) — the prices he gets when his opponent is priced there. The
+  highlighted row on each table and the chart chip ("Zverev 2.50–2.99 · Medvedev 1.51–1.70") name each player's own
+  band. **Test:** `test-ten402-c.mjs` (`bandBy`, both series).
