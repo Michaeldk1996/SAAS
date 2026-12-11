@@ -28830,12 +28830,23 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     if (t.empty) return sec(`<div style="padding:22px 0; text-align:center; font-size:13px; color:${G};">${E(t.emptyText)}</div>`);
     const I = t.info;
     const meta = I.meta.map(m2 => `<div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:11.5px; font-weight:600; color:${G};">${E(m2[0])}</span><span style="font-size:13px; font-weight:600; color:${m2[1] ? 'var(--h2h-text)' : G}; white-space:nowrap;">${E(m2[1] || '—')}</span></div>`).join('');
-    const info = `<div${I.grp && I.unrated ? ` title="${E(I.unrated + (I.unrated === 1 ? ' event has' : ' events have') + ' no court speed rating, so no speed filter includes ' + (I.unrated === 1 ? 'it' : 'them') + '.')}"` : ''} style="background:var(--h2h-card); border:1px solid ${W9}; border-radius:12px; padding:16px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-      <span style="flex:none; width:44px; height:44px; border-radius:11px; background:var(--h2h-raised); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:700;">${E(I.initial)}</span>
-      <div style="flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:${I.grp ? 8 : 3}px;"><span style="font-size:16px; font-weight:800; letter-spacing:-0.01em;">${E(I.name)}${I.grp ? `<span style="margin-left:8px; font-size:12.5px; font-weight:600; color:${G};">${E(I.location)}</span>` : ''}</span>${I.grp
-        ? (I.events.length ? `<div style="display:flex; flex-wrap:wrap; gap:6px;">${I.events.map(ev => `<span class="seg x-evchip" data-hid="${ev.h}" title="Open ${E(ev.label)}" style="font-size:11.5px; font-weight:600; color:var(--h2h-soft); background:var(--h2h-layer); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:999px; padding:3px 10px; white-space:nowrap; cursor:pointer;">${E(ev.label)}</span>`).join('')}</div>` : `<span style="font-size:12.5px; color:${G};">none on record</span>`)
-        : `<span style="font-size:12.5px; color:${G};">${E((I.location || '—') + ' · ' + (I.surface || '—'))}</span>`}</div>
-      <div style="display:flex; gap:22px; flex-wrap:wrap;">${meta}</div>
+    // founder 2026-12-11: a court group (Slow / Medium / Fast, a surface) is two rows: who it is + its filters on the
+    // first, its tournaments on a full-width second row under a hairline (they used to wrap beside the filters).
+    const tileI = `<span style="flex:none; width:44px; height:44px; border-radius:11px; background:var(--h2h-raised); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:700;">${E(I.initial)}</span>`;
+    const metaBox = `<div style="display:flex; gap:22px; flex-wrap:wrap;">${meta}</div>`;
+    const boxSt = `background:var(--h2h-card); border:1px solid ${W9}; border-radius:12px; padding:16px 18px;`;
+    const info = I.grp
+      ? `<div data-h2h-grpbox${I.unrated ? ` title="${E(I.unrated + (I.unrated === 1 ? ' event has' : ' events have') + ' no court speed rating, so no speed filter includes ' + (I.unrated === 1 ? 'it' : 'them') + '.')}"` : ''} style="${boxSt} display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">${tileI}
+        <div style="flex:1 1 160px; min-width:0; display:flex; flex-direction:column; gap:3px;"><span style="font-size:16px; font-weight:800; letter-spacing:-0.01em;">${E(I.name)}</span><span style="font-size:12.5px; color:${G};">${E(I.location)}</span></div>
+        ${metaBox}</div>
+      <div data-h2h-grpevs style="display:flex; flex-wrap:wrap; gap:6px; padding-top:14px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);">${I.events.length
+        ? I.events.map(ev => `<span class="seg x-evchip" data-hid="${ev.h}" title="Open ${E(ev.label)}" style="font-size:12px; font-weight:600; color:var(--h2h-soft); background:var(--h2h-layer); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:999px; padding:5px 11px; white-space:nowrap; cursor:pointer;">${E(ev.label)}</span>`).join('')
+        : `<span style="font-size:12.5px; color:${G};">none on record</span>`}</div>
+    </div>`
+      : `<div style="${boxSt} display:flex; align-items:center; gap:14px; flex-wrap:wrap;">${tileI}
+      <div style="flex:1 1 200px; min-width:0; display:flex; flex-direction:column; gap:3px;"><span style="font-size:16px; font-weight:800; letter-spacing:-0.01em;">${E(I.name)}</span><span style="font-size:12.5px; color:${G};">${E((I.location || '—') + ' · ' + (I.surface || '—'))}</span></div>
+      ${metaBox}
     </div>`;
     const where = t.grp ? 'on ' + t.gLbl : I.name, winTxt = t.TW === 'w52' ? ' in the last 52 weeks' : t.TW === 'm24' ? ' in the last 24 months' : '';
     const panel = (c, i, inBox) => {
