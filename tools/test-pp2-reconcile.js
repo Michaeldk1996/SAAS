@@ -1667,7 +1667,8 @@ check('market box headline and the modal quote the same yield and n', () => {
     const lead = dg == null || (fv != null && Math.abs(fv) > Math.abs(dg)) ? 'fav' : 'dog';
     assert.strictEqual(vals.market.headline, f(lead === 'fav' ? fv : dg) + (lead === 'fav' ? ' as favourite' : ' as underdog'), `${p.name}`);
     const ov = (allY < 0 ? '\u2212' : '') + Math.abs(allY).toFixed(2) + '%';
-    assert(vals.market.support.indexOf('overall ' + ov + ' yield') === 0, `${p.name}: ${vals.market.support}`);
+    // founder 2026-12-11: the line opens by naming the figure — "yield · overall 2.65% · …"
+    assert(vals.market.support.indexOf('yield \u00b7 overall ' + ov) === 0, `${p.name}: ${vals.market.support}`);
     if (lead === 'fav' && dg != null) assert(vals.market.support.includes('dog ' + f(dg)), `${p.name}: ${vals.market.support}`);
     if (lead === 'dog' && fv != null) assert(vals.market.support.includes('fav ' + f(fv)), `${p.name}: ${vals.market.support}`);
     const html = I.renderMarketModal(p);
@@ -7348,7 +7349,7 @@ check('fix 8 · the Live trading tile headlines "set 1 → match" only from 10+ 
     assert(!/small sample/.test(String(v.support)), `${p.name}: "${v.support}"`);
     if (!v.headline) continue;
     if (/set 1 \u2192 match$/.test(v.headline)) {
-      const m = /^(\d+)\u2013(\d+) after set 1/.exec(v.support);
+      const m = /^(\d+)\u2013(\d+) up a set/.exec(v.support);
       assert(m && +m[1] + +m[2] >= 10, `${p.name}: "${v.headline}" over "${v.support}"`);
       assert.strictEqual(v.headline, (100 * +m[1] / (+m[1] + +m[2])).toFixed(1) + '% set 1 \u2192 match', `${p.name}: headline rate`);
       shown++;
@@ -7378,7 +7379,7 @@ check('fx3 D10 · no tile headline from a split under ten; none qualifies -> the
     // Live trading: the headline record is n >= 10, or the overall record over every set-scored match.
     if (v.profile.headline) {
       if (/^all matches with set scores/.test(v.profile.support)) overall.profile++;
-      else { const m = /^(\d+)\u2013(\d+) after set 1/.exec(v.profile.support); assert(m && +m[1] + +m[2] >= 10, `${p.name}: Live trading ${v.profile.headline} / ${v.profile.support}`); }
+      else { const m = /^(\d+)\u2013(\d+) up a set/.exec(v.profile.support); assert(m && +m[1] + +m[2] >= 10, `${p.name}: Live trading ${v.profile.headline} / ${v.profile.support}`); }
     }
     // Draw record and Court speed: a named split / band is n >= 10; otherwise the overall line.
     if (v.splits.headline && /^all splits · /.test(v.splits.support)) overall.splits++;

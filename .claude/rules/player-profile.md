@@ -884,6 +884,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     *Grid (founder 2026-12-11):* the grid stays as built (every cell boxed, rate over "w of n", no gap printed in the
     cell); only its edges are lighter (plain 4%, coloured 26%). A redraw with outline-free cells and the gap in the cell
     was rejected the same day: do not bring it back.
+  - **Main page polish (founder 2026-12-11).** Every box's support line fits ONE row at 1512 wide. Live trading reads
+    "66–8 up a set · 4–11 down a set · +6.1pp vs tour · 2026" (was "after set 1" / "from a set down" / "2026 season").
+    Market edge's line opens by naming the figure: "yield · overall 2.65% · +6.6pp vs tour · fav 1.0%". The header's meta
+    line leaves the playing hand out when unknown (a bare dash with no label says nothing).
+    **Test:** `tools/test-match-panel.js` box 8, `tools/test-pp2-reconcile.js` "market box headline", "fix 8".
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is

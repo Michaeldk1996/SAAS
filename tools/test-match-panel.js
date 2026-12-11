@@ -408,8 +408,9 @@ check('box 8 reads "R% set 1 → match" over "W–L after set 1 · W–L from a 
   const v = liveTile(liveSubject(12, 6));
   // 12 after winning set 1: i % 4 !== 0 wins 9, loses 3 → 75.0%; 6 from a set down: i % 3 === 0 wins 2, loses 4
   assert.strictEqual(v.headline, '75.0% set 1 \u2192 match');
-  assert.ok(v.support.indexOf('9\u20133 after set 1 \u00b7 2\u20134 from a set down \u00b7 ') === 0, v.support);
-  assert.ok(/ vs tour \u00b7 \d{4} season$/.test(v.support), 'v3 A2: the comparison sits in the subline, then the period (founder 2026-11-30): ' + v.support);
+  assert.ok(v.support.indexOf('9\u20133 up a set \u00b7 2\u20134 down a set \u00b7 ') === 0, v.support);
+  assert.ok(/ vs tour \u00b7 \d{4}$/.test(v.support),   // founder 2026-12-11: the year alone, one row
+    'v3 A2: the comparison sits in the subline, then the period (founder 2026-11-30): ' + v.support);
 });
 check('v3 A2: box 8 carries no hold rate, whether or not the heatmap holds one', () => {
   const HB = { players: { 5555: { serve: { all: {} } } } };

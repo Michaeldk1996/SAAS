@@ -1041,7 +1041,7 @@
     var meta = [
       '<span>' + esc(p.country || DASH) + '</span>',
       '<span>' + (p.age == null ? DASH : 'Age ' + esc(p.age)) + '</span>',
-      '<span>' + esc(handText(p)) + '</span>',   // profile v2: "R / 2HBH" (Tennis Abstract), else a dash
+      handText(p) === DASH ? '' : '<span>' + esc(handText(p)) + '</span>',   // profile v2: "R / 2HBH" (Tennis Abstract); unknown = left out (a bare dash with no label says nothing)
       '<span>Elo <span style="font-family:\'IBM Plex Mono\',monospace;font-weight:700;color:' +
         (elo == null ? DASH_COLOUR : 'var(--text)') + ';">' + (elo == null ? DASH : esc(Math.round(Number(elo)))) + '</span></span>'];
     return '' +
@@ -1059,7 +1059,7 @@
         '</div>' +
         '<span style="display:flex;align-items:center;gap:10px;position:relative;">' +
           '<span class="pp2-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;font-weight:600;color:var(--text);">' +
-            badge + meta.join(HAIR) + '</span>' +
+            badge + meta.filter(Boolean).join(HAIR) + '</span>' +
           infoIcon('pinfo', PAGE_INFO, 'About this page') +
         '</span>' +
       '</div>' +
@@ -2921,14 +2921,14 @@
           // v3 A2: "−3.5% as underdog" over "overall −1.67% yield · +1.9pp vs tour · fav −1.1%" — the headline is the role
           // yield furthest from zero; with one role priced, that role; with neither, the overall yield as before.
           var lead = fv == null && dg == null ? null : dg == null || (fv != null && Math.abs(fv) > Math.abs(dg)) ? 'fav' : 'dog';
-          var parts = ['overall ' + neg(allY, 2, '%') + ' yield'];
+          var parts = ['yield', 'overall ' + neg(allY, 2, '%')];   // founder 2026-12-11: the line opens by naming the figure (the drawer's big figure is % of bankroll)
           // TEN-384 fx2 item 3 holds: while the baselines file has not arrived the tour clause is left out (no dash)
           // the gap is taken to the tour figure AS THE MODAL'S ALL TILE PRINTS IT (2 dp): 12 Nov 2026 Alcaraz's unrounded
           // baseline put the box at +9.1 while the tile's −3.95% gives +9.2, and the pre-publish reconcile gate held the data
           if (tourAllBox != null) parts.push(signed(Math.round((allY - Number(tourAllBox.toFixed(2))) * 10) / 10, 1, 'pp') + ' vs tour');
           if (lead === 'fav' && dg != null) parts.push('dog ' + neg(dg, 1, '%'));
           if (lead === 'dog' && fv != null) parts.push('fav ' + neg(fv, 1, '%'));
-          if (!lead) return { headline: neg(allY, 2, '%') + ' yield', support: parts.slice(1).join(' ' + MIDDOT + ' ') + idHidden };
+          if (!lead) return { headline: neg(allY, 2, '%') + ' yield', support: parts.slice(2).join(' ' + MIDDOT + ' ') + idHidden };
           return { headline: neg(lead === 'fav' ? fv : dg, 1, '%') + (lead === 'fav' ? ' as favourite' : ' as underdog'),
             support: parts.join(' ' + MIDDOT + ' ') + idHidden };
         }())
@@ -2963,12 +2963,13 @@
     var sd = fromASetDown(p);
     v.profile = s1.won + s1.lost >= 10
       ? (function () {
-          var parts = [recordText(s1.won, s1.lost) + ' after set 1'];
-          if (sd.n) parts.push(recordText(sd.won, sd.lost) + ' from a set down');
+          // founder 2026-12-11: "up a set" / "down a set" (was "after set 1" / "from a set down"), so the line fits one row
+          var parts = [recordText(s1.won, s1.lost) + ' up a set'];
+          if (sd.n) parts.push(recordText(sd.won, sd.lost) + ' down a set');
           // v3 A2: no hold rate; the comparison is the modal's own "Won set 1 -> won match" row against its tour column
           var sr = sitSetCounts(p).rows.wonS1WonMatch, tw = sitTour().rows.wonS1WonMatch, srn = sr ? sr.w + sr.l : 0;
           parts.push((srn && tw != null ? signed(Math.round((100 * sr.w / srn - tw) * 10) / 10, 1, 'pp') : DASH) + ' vs tour');
-          parts.push(currentYear() + ' season');   // founder 2026-11-30: the tile counts this season's matches (recentForm) and says so
+          parts.push(String(currentYear()));   // founder 2026-12-11: the year alone, so the line stays on one row;   founder 2026-11-30: the tile counts this season's matches (recentForm) and says so
           return { headline: rateText(s1.won, s1.lost) + ' set 1 ' + RARROW + ' match', support: parts.join(' ' + MIDDOT + ' ') };
         }())
       // TEN-384 fx3 (founder D10): no in-play state clears ten -> the OVERALL figure, his record over every
