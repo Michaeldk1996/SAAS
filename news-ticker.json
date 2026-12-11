@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-11T15:17:49.797Z",
+ "generatedAt": "2026-12-11T15:38:25.274Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 15,
+   "items": 16,
    "byType": {
     "conditions": 2,
     "fact": 4,
-    "report": 9
+    "report": 10
    },
-   "latestTimestamp": "2026-12-11T15:04:31.406Z",
-   "updatedAt": "2026-12-11T15:17:49.797Z"
+   "latestTimestamp": "2026-12-11T15:27:15.537Z",
+   "updatedAt": "2026-12-11T15:38:25.274Z"
   },
   {
    "key": "tour",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T15:04:31.406Z",
+   "timestamp": "2026-12-11T15:27:15.537Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals - Jeddah after 9 matches: service games held 78% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.2 aces a match, 0 of 31 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 10 matches: service games held 79% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 11.7 aces a match, 0 of 34 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "bb980b4efb87392e",
+   "sourceHash": "15a2f466947f8fa4",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T15:17:49.797Z",
-   "revision": 3,
+   "revisedAt": "2026-12-11T15:38:25.274Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -233,7 +233,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T15:04:31.406Z",
+   "timestamp": "2026-12-11T15:27:15.537Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -248,10 +248,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "0818c1f6674771d8",
+   "sourceHash": "535ce03ac1082e77",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T15:17:49.797Z",
-   "revision": 3,
+   "revisedAt": "2026-12-11T15:38:25.274Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -261,7 +261,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T15:04:31.406Z",
+   "timestamp": "2026-12-11T15:27:15.537Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -271,15 +271,15 @@
      "name": "Kumstat"
     }
    ],
-   "text": "Kumstat has held all 23 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 78%).",
+   "text": "Kumstat has held all 23 of his service games at the Next Gen Finals - Jeddah, the only player in the field not yet broken (the field holds 79%).",
    "basis": "our box scores this week, compared with the field",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "903f9790fd1e2a45",
+   "sourceHash": "4b16a10c04ac8de6",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T15:17:49.797Z",
-   "revision": 4,
+   "revisedAt": "2026-12-11T15:38:25.274Z",
+   "revision": 5,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -289,7 +289,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T15:04:31.406Z",
+   "timestamp": "2026-12-11T15:27:15.537Z",
    "timestampKind": "observed (last match of the day)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -307,35 +307,166 @@
      "name": "Dar. Blanch"
     },
     {
-     "key": "38264",
-     "name": "Cina"
-    },
-    {
      "key": "37897",
      "name": "Sakamoto"
     },
     {
-     "key": "32558",
-     "name": "Schwaerzler"
+     "key": "38264",
+     "name": "Cina"
     },
     {
      "key": "68751",
      "name": "Kouame"
     },
     {
+     "key": "32558",
+     "name": "Schwaerzler"
+    },
+    {
      "key": "69812",
      "name": "Basile"
     }
    ],
-   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 17/18, Dar. Blanch 17/20, Cina 19/24, Sakamoto 11/16, Schwaerzler 13/19, Kouame 15/22, Basile 19/29 (the field 78%).",
+   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 17/18, Dar. Blanch 17/20, Sakamoto 20/25, Cina 19/24, Kouame 21/30, Schwaerzler 13/19, Basile 19/29 (the field 79%).",
    "basis": "our box scores this week",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "e8d515fa751316e6",
+   "sourceHash": "9d7d775800aada73",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T15:17:49.797Z",
-   "revision": 3,
+   "revisedAt": "2026-12-11T15:38:25.274Z",
+   "revision": 4,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "report-12185248",
+   "type": "report",
+   "playerId": "37897",
+   "opponentId": "68751",
+   "player": "R. Sakamoto",
+   "opponent": "M. Kouame",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185248",
+   "timestamp": "2026-12-11T15:21:38.921Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-11T15:21:38.921Z"
+   },
+   "category": "Statistics",
+   "text": "Sakamoto beat Kouame in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 15 / UE: 17 | DR: 1.85\n\nKouame: W: 10 / UE: 22 | DR: 0.54",
+   "ms": {
+    "a": "R. Sakamoto",
+    "b": "M. Kouame",
+    "sets": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.85,
+      0.54,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      54,
+      42,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      93,
+      95,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      67,
+      46,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.88,
+      0.45,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.15,
+      0.1,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.18,
+      0.23,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Sakamoto beat Kouame in their first meeting, 4-3, 4-2, 4-1.",
+   "rating": [
+    "Sakamoto: W: 15 / UE: 17 | DR: 1.85",
+    "Kouame: W: 10 / UE: 22 | DR: 0.54"
+   ],
+   "fields": {
+    "score": "4-3, 4-2, 4-1",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "servePointsLost",
+      "value": 10,
+      "total": 52
+     }
+    ],
+    "winner": {
+     "aces": 4,
+     "winners": 15,
+     "unforcedErrors": 17,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 3,
+     "winners": 10,
+     "unforcedErrors": 22,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 4,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185248.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "f8e2283911f8a140",
+   "publishedAt": "2026-12-11T15:38:25.274Z",
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -3141,37 +3272,6 @@
    "topic": "On a past match he declines to discuss",
    "sourceHash": "9a2a80ace1c564aa",
    "publishedAt": "2026-12-10T11:54:57.432Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-632c49d4ca05ab",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I think it was a tense match at the start, … We both knew it. We had a big focus on our service games as they were really important in the really fast conditions. I managed well to play better and better, to take the nerves out, and I think the last set was the best. We both played much better. In the next days, I will try to play better and better.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/blanch-cina-landaluce-schwaerzler-next-gen-atp-finals-2026-wednesday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his tense win in fast conditions",
-   "sourceHash": "c86936711a9b8ada",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
