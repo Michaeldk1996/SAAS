@@ -1,0 +1,46 @@
+# Point-by-point archive, weekly (founder 2026-12-11). boxscore-archive/ is the permanent store of every finished ATP (265)
+# and Challenger (281) singles match's point log + box score, one gzipped file per tier-week (TEN-323). Until now it was
+# written once (28 Sep); new matches lived only in point-by-point-cache.json, which rides the Actions cache — not an archive.
+# This job runs tools/tier-page-sweep.js: it fetches every settled whole week that has no file yet (2 requests a week),
+# never rewrites a file that exists, and exits 1 when a settled week is still missing (a failed page, a spent budget).
+# An empty week is re-asked for 21 days before it is stored as {} (off-season weeks are really empty).
+# Tiebreak point rows: week files keep what the feed sends; pbp-tiebreak-floor.json stays the protected copy.
+# Commits ONLY new files under boxscore-archive/ (a data dir in tools/deploy-lane.mjs). A failed run alerts the
+# pipeline chat through job-fail-alert.yml (this workflow is on its watch list).
+name: boxscore-archive
+on:
+  schedule:
+    - cron: '20 6 * * 1'      # Monday: the Fri–Thu week settled on Sunday (SETTLE_DAYS 3)
+    - cron: '20 6 * * 3'      # second slot: this repo's schedules are throttled; a run with nothing to fetch commits nothing
+  workflow_dispatch:
+concurrency:
+  group: boxscore-archive
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sweep:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - name: Fetch settled weeks not yet archived
+        env:
+          API_TENNIS_KEY: ${{ secrets.API_TENNIS_KEY }}
+        run: node tools/tier-page-sweep.js
+      - name: Commit new week files only
+        run: |
+          if [ -n "$(git status --porcelain -- boxscore-archive | grep -v '^??')" ]; then
+            echo "::error title=boxscore-archive::an existing week file changed — week files are write-once"; git status --porcelain -- boxscore-archive; exit 1
+          fi
+          git add -- boxscore-archive
+          if git diff --cached --quiet; then echo "no new weeks"; exit 0; fi
+          git diff --cached --name-only
+          git -c user.name='BSP Archive Bot' -c user.email='bot@bspconsult.local' commit -q -m "chore(pbp): archive settled weeks [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::error title=boxscore-archive::could not push after 3 attempts"; exit 1

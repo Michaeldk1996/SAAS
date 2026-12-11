@@ -52,6 +52,9 @@ const FINAL_STATUSES = ['Finished', 'Retired', 'Walk Over'];
 // A week is only final once late results and stat corrections have landed.
 const SETTLE_DAYS = 3;
 const WINDOW_DAYS = 7;   // the feed's bulk date-range cap
+// A page with no point log (no finished match, or none carrying one) is re-asked until its week ended this long ago:
+// off-season weeks really are empty (12 such files, late Nov / Dec), but a feed hiccup must not freeze a week as {}.
+const EMPTY_GRACE_DAYS = 21;
 const PACE_MS = 300;
 
 const DAY = 86400000;
@@ -81,6 +84,9 @@ function planWindows(from, to, tiers, has) {
   }
   return plan;
 }
+
+// True while a week with no point log is still re-asked rather than stored empty.
+function emptyPending(w, today) { return parseDay(w.stop) > parseDay(today) - EMPTY_GRACE_DAYS * DAY; }
 
 function isSingles(f) {
   return /singles/i.test(f.event_type_type || '') && !/doubles/i.test(f.event_type_type || '');
@@ -152,6 +158,7 @@ async function main() {
   if (dryRun) return;
 
   let requests = 0, failed = 0, written = 0;
+  const pending = new Set();   // empty weeks still inside EMPTY_GRACE_DAYS: not written, not a failure
   for (const { tier, w } of plan) {
     if (requests >= maxRequests) { console.log(`tier-sweep: budget ${maxRequests} reached — the rest wait for the next run.`); break; }
     requests++;
@@ -175,6 +182,11 @@ async function main() {
       if (e.sets && e.sets.length) withPbp++;
       entries[String(f.event_key)] = e;
     }
+    if (!withPbp && emptyPending(w, today)) {
+      pending.add(`${tier}-${w.start}`);
+      console.log(`::warning title=tier-sweep::${tier} ${w.start}..${w.stop} returned no point log (finished=${finished}); not stored, re-asked until ${EMPTY_GRACE_DAYS} days after the week.`);
+      continue;
+    }
     // Written per page, so an interrupted sweep loses at most one page and never
     // holds more than one week in memory. It never touches point-by-point-cache.json.
     writeWeek(dir, tier, w.start, entries);
@@ -184,10 +196,23 @@ async function main() {
     console.log(`tier-sweep ${tier} ${w.start}..${w.stop}  fixtures=${String(fixtures.length).padStart(4)}  finished=${String(finished).padStart(4)}  box=${String(withStats).padStart(4)}  pbp=${String(withPbp).padStart(4)}`);
   }
   console.log(`tier-sweep: ${requests} request(s), ${failed} failed, ${written} week file(s) written to ${path.relative(ROOT, dir)}/.`);
+  // Fail loudly: every settled whole week must now have its file (a failed page, a spent budget or a lost write all
+  // leave one missing), except an empty week still inside its grace period.
+  const missing = missingWeeks(from, to, tiers, dir, pending);
+  if (missing.length) {
+    console.error(`::error title=tier-sweep::${missing.length} settled week(s) still not archived: ${missing.join(', ')}`);
+    process.exit(1);
+  }
+}
+
+// Settled whole tier-weeks with no file, minus the empty weeks still being re-asked.
+function missingWeeks(from, to, tiers, dir, pending = new Set()) {
+  return planWindows(from, to, tiers, (tier, start) => fs.existsSync(weekPath(dir, tier, start)))
+    .map(({ tier, w }) => `${tier}-${w.start}`).filter(k => !pending.has(k));
 }
 
 if (require.main === module) {
   main().catch(e => { console.error('tier-sweep: unexpected error —', e); process.exit(1); });
 }
 
-module.exports = { weekWindows, lastSettledDay, planWindows, archiveEntry, fetchPage, readWeek, writeWeek, listWeeks, weekPath, FILE_RE, SETTLE_DAYS };
+module.exports = { weekWindows, lastSettledDay, planWindows, archiveEntry, fetchPage, readWeek, writeWeek, listWeeks, weekPath, FILE_RE, SETTLE_DAYS, emptyPending, missingWeeks, EMPTY_GRACE_DAYS };

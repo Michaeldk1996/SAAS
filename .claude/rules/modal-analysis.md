@@ -413,5 +413,12 @@ this file wins.
 - **`point-by-point-cache.json` is irreplaceable:** api-tennis no longer returns tiebreak point rows for past
   matches. A from-scratch rebuild must not drop stored tiebreak points. **Test:** a rebuild over a cache holding
   tiebreak points fails if any stored tiebreak point row disappears.
+- **The point-by-point archive keeps growing, weekly** (founder 2026-12-11). `boxscore-archive/` (one gzipped file per
+  tier-week, ATP 265 + Challenger 281, TEN-323) is the permanent store of every finished match's point log; the Actions
+  cache is not. `boxscore-archive.yml` (Mon + Wed) runs `tools/tier-page-sweep.js`: every settled whole week without a
+  file is fetched and committed; an existing file is never rewritten; a week still missing after the run fails it (Telegram
+  via `job-fail-alert.yml`); an empty week is re-asked for 21 days before it is stored as `{}`. The tiebreak floor stays the
+  protected copy of tiebreak rows. **Test:** `tools/test-ten323-tier-sweep.js` 11–13 (grace, missing list, the real tool
+  on a fake feed: a failed page exits 1, a recent empty week is not written).
 - **`dna-apitennis-ratings.json` is rebuilt on a schedule from the current roster** (no absolute paths, never the
   committed July `player-profiles.json`). Playing style does not ship before this lands.

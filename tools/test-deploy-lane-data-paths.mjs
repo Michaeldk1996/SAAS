@@ -21,6 +21,9 @@ const cases = [
   // ten225-fixture-index.yml (bsp-bot, daily 05:50Z, [skip ci]) commits only .ten225-fixture-index.json.gz (coordinator 2026-10-25).
   ['fixture-index bot: index only', { subject: 'chore(odds): refresh the Oddspapi fixture index [skip ci]', authorEmail: 'bsp-bot@users.noreply.github.com', files: ['.ten225-fixture-index.json.gz'] }, true],
   ['fixture-index bot identity, index + code', { subject: 'chore(odds): refresh the Oddspapi fixture index [skip ci]', authorEmail: 'bsp-bot@users.noreply.github.com', files: ['.ten225-fixture-index.json.gz', 'ten225-fixture-index.py'] }, false],
+  // boxscore-archive.yml (founder 2026-12-11): new week files only, BSP Archive Bot.
+  ['archive bot: week files', { subject: 'chore(pbp): archive settled weeks [skip ci]', authorEmail: 'bot@bspconsult.local', files: ['boxscore-archive/265-2026-12-04.json.gz', 'boxscore-archive/281-2026-12-04.json.gz'] }, true],
+  ['archive bot identity, sweep tool', { subject: 'chore(pbp): archive settled weeks [skip ci]', authorEmail: 'bot@bspconsult.local', files: ['boxscore-archive/265-2026-12-04.json.gz', 'tools/tier-page-sweep.js'] }, false],
 ];
 let fail = 0;
 for (const [name, c, want] of cases) {
