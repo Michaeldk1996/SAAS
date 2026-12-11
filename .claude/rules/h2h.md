@@ -427,6 +427,8 @@ live calculation (Data below).
   closing price white 700 with the other grey 400. The box head (avatars, the big record) and its four tiles stay this
   page's own. **Test:** `test-ten402-b.mjs` "the meetings box", `test-ten402-r4n.mjs` r4 fix 3.
 - **Playing style: every axis name sits centred over its two figures**, Return and Elo in the top corners included.
+- **The radar prints the tour average under each axis' two figures** ("avg 134.3", mono 10.5 grey; the same
+  population and window as the rating rows; none on Career).
 - **Each rating row carries the tour's average and best figure** ("tour avg 268 · best 334", mono 10.5 grey, under the
   row's name): Elo, Dominance ratio, Serve, Return, Under pressure, on the Last 52 weeks window. Population = the
   ratings file's own rated players with 10+ matches in the last 52 weeks on the chosen surface (Elo: the file's Elo
