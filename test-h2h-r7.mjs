@@ -258,4 +258,9 @@ test('founder 2026-11-27 ("both"): every Record against each style card shows La
   const blocks = [...card.matchAll(/data-style-win="([^"]+)"[\s\S]*?(?=data-style-win=|<\/div>\s*<\/div>\s*<\/div>`|$)/g)].map(x => text(x[0]));
   assert.deepEqual([...card.matchAll(/data-style-win="([^"]+)"/g)].map(x => x[1]), ['Last 52 weeks', 'Career', 'Last 52 weeks', 'Career']);
   assert.match(blocks[0], /Record 2–0/); assert.match(blocks[1], /Record 2–3/);
+  // founder 2026-12-11: the blocks follow the Window chip — Career alone on Career, Last 24 months over Career on 24 months
+  const wins = w => { h.state.psRecWin = w; const c = h.call(h.stylesCard, { a: ZV, b: SN, styles: { sides: [side(ZV), side(SN)], arch: ['x', 'y'] } }); h.state.psRecWin = 'w52';
+    return [...c.matchAll(/data-style-win="([^"]+)"/g)].map(x => x[1]); };
+  assert.deepEqual(wins('career'), ['Career', 'Career'], 'Career chosen: one block per player, never the same block twice');
+  assert.deepEqual(wins('m24'), ['Last 24 months', 'Career', 'Last 24 months', 'Career']);
 });

@@ -316,7 +316,7 @@ test('Record vs style filters: Window by the row date, Surface by the row surfac
   const ppv2 = { speedRowOf: r => r, speedBandForRow: r => (r.event === 'Basel' ? { key: 'fast', label: 'Fast' } : r.event === 'Rome' ? { key: 'slow', label: 'Slow' } : null) };
   const h = page({ db: DB, ppv2 });
   const rows = [recRow(20, true), recRow(30, true, { surface: 'clay', tournament: 'Rome' }), recRow(400, false), recRow(40, true, { tournament: 'Nowhere' })];
-  const st = S => { Object.assign(h.state, S); return /^Record (\S+)/.exec(styleCards(h.call(h.stylesCard, styleView(rows, [])))[h.state.psRecWin === 'career' ? 1 : 0])[1]; };
+  const st = S => { Object.assign(h.state, S); return /^Record (\S+)/.exec(styleCards(h.call(h.stylesCard, styleView(rows, [])))[0])[1]   /* founder 2026-12-11: the first block IS the chosen window (Career alone on Career) */; };
   assert.equal(st({ psRecWin: 'career', psRecSurf: 'all', psSpeed: 'all' }), '3–1');
   assert.equal(st({ psRecWin: 'w52' }), '3–0', 'Last 52 weeks drops the 400-day row');
   assert.equal(st({ psRecWin: 'career', psRecSurf: 'clay' }), '1–0');
@@ -326,7 +326,7 @@ test('Record vs style filters: Window by the row date, Surface by the row surfac
   assert.deepEqual([...c.matchAll(/data-frchip="([^"]+)"[^>]*><span>([^<]+)<\/span>/g)].map(x => x[1] + ':' + x[2]), ['Surface:All surfaces', 'Window:Career', 'Format:All formats', 'Court speed:Fast'], 'the chips show the picks');
   // round 7: Format filters the real matches (a Grand Slam main draw = best of five, xBoOf)
   const slam = rows.concat([recRow(50, false, { tournament: 'US Open', round: 'R16' }), recRow(60, true, { tournament: 'US Open', round: 'Qualifying' })]);
-  const fm = S => { Object.assign(h.state, S); return /^Record (\S+)/.exec(styleCards(h.call(h.stylesCard, styleView(slam, [])))[h.state.psRecWin === 'career' ? 1 : 0])[1]; };
+  const fm = S => { Object.assign(h.state, S); return /^Record (\S+)/.exec(styleCards(h.call(h.stylesCard, styleView(slam, [])))[0])[1]   /* founder 2026-12-11: the first block IS the chosen window (Career alone on Career) */; };
   assert.equal(fm({ psRecWin: 'career', psRecSurf: 'all', psSpeed: 'all', psRecFmt: 'all' }), '4–2');
   assert.equal(fm({ psRecFmt: 5 }), '0–1', 'the US Open main-draw match only');
   assert.equal(fm({ psRecFmt: 3 }), '4–1', 'qualifying at a Slam is best of three');

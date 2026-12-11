@@ -448,6 +448,10 @@ live calculation (Data below).
   shows "Tiebreaks · Tiebreak in match" (unless it already is the best Sets & tiebreaks line), with its rate, count and
   dots like any line; it opens its own box. The same row is on Match analysis → Form (each player's hot lines) and →
   Head to head (`match-analysis-v2.js`); Key factors' compact lists are unchanged.
+- **Record against each style: the two blocks follow the Window chip** (founder 2026-12-11; replaces "both, always",
+  2026-11-27). Last 52 weeks → Last 52 weeks over Career. Last 24 months → Last 24 months over Career. Career →
+  Career alone (never the same block twice). The match list under the card keeps following the chip. **Test:**
+  `test-h2h-r7.mjs` (the three windows' block labels).
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
   and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
