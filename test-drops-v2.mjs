@@ -428,7 +428,7 @@ test('Window = the span the drop is measured over: 12h reads each book\'s price 
   assert.equal(sel[0].bk.Superbet.first, 3.0, 'the recorded rows are never changed');
 });
 test('Dropped at: All / Sharp books / Soft books — a selection where both dropped is in both', () => {
-  assert.equal(M.MVL.map((x) => x[1]).join(' / '), 'All / Sharp books / Soft books');
+  assert.equal(M.MVL.map((x) => x[1]).join(' / '), 'All / Sharp books / Soft books / Prediction markets');
   const c = (sharpDrop, softDown) => ({ sharp: { kind: sharpDrop ? 'drop' : 'flat' }, soft: { down: softDown } });
   assert.ok(M.mvHit(c(true, 2), 'sharp') && M.mvHit(c(true, 2), 'soft') && M.mvHit(c(false, 0), 'all'));
   assert.ok(!M.mvHit(c(false, 1), 'sharp') && !M.mvHit(c(true, 0), 'soft'));
@@ -530,4 +530,13 @@ test('filters are one kind of control: a named menu with its value (founder 2026
   v().sortMenus[0].groups[1].opts[1].onClick(); assert.equal(p.st.S.unit, 'pts');
   const html = p.root.innerHTML;
   for (const loose of ['>Sort by<', '>Drops in<', '>Min drop</span>\n            <div']) assert.ok(!html.includes(loose), 'no loose label row: ' + loose);
+});
+
+test('Dropped at: Prediction markets = Polymarket or Kalshi shortened (founder 2026-12-11)', () => {
+  assert.equal(String(M.MVL.map((m) => m[1])), 'All,Sharp books,Soft books,Prediction markets');
+  const q = (f, n) => ({ first: f, now: n });
+  const down = M.calc({ Pinnacle: q(2, 2), Polymarket: q(2.10, 1.95) }), flat = M.calc({ Pinnacle: q(2, 1.8), Kalshi: q(2, 2.05), bet365: q(2, 1.7) });
+  assert.equal(M.mvHit(down, 'pred'), true); assert.equal(M.mvHit(down, 'sharp'), false);
+  assert.equal(M.mvHit(flat, 'pred'), false); assert.equal(M.mvHit(flat, 'soft'), true);
+  assert.equal(M.mvHit(M.calc({ Polymarket: { first: null, now: 1.9 } }), 'pred'), false);   // one price is not a drop
 });

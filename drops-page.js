@@ -51,8 +51,8 @@
   var MIN = [[0, 'Any'], [5, '5%'], [10, '10%'], [20, '20%'], [30, '30%']];
   // founder 2026-12-11: three plain choices (was five: Sharp and soft / Sharp only / Soft only / No sharp line). Sharp = the
   // sharp line dropped; Soft = at least one soft book dropped; a selection where both dropped is in both.
-  var MVL = [['all', 'All'], ['sharp', 'Sharp books'], ['soft', 'Soft books']];
-  function mvHit(c, k) { return k === 'all' ? true : k === 'sharp' ? c.sharp.kind === 'drop' : k === 'soft' ? c.soft.down > 0 : false; }
+  var MVL = [['all', 'All'], ['sharp', 'Sharp books'], ['soft', 'Soft books'], ['pred', 'Prediction markets']];   // pred: founder 2026-12-11
+  function mvHit(c, k) { return k === 'all' ? true : k === 'sharp' ? c.sharp.kind === 'drop' : k === 'soft' ? c.soft.down > 0 : k === 'pred' ? c.predDown > 0 : false; }
 
   // ─── readings (README `rd` / `calc`) ────────────────────────────────────────
   // half away from zero on the decimal value (4.075 -> 4.08, never the float's 4.0749… -> 4.07)
@@ -93,6 +93,7 @@
     qn.forEach(function (b) { if (r2(bk[b].now) > r2(bk[best].now)) best = b; });
     return {
       sharp: sharpOf(bk),
+      predDown: PRED_BOOKS.filter(function (b) { var q = bk[b[0]]; return q && q.first != null && r2(q.now) < r2(q.first); }).length,
       soft: { quotes: sq.length, two: two.length, down: two.filter(function (b) { return r2(bk[b].now) < r2(bk[b].first); }).length,
         lead: two.length === 1 ? two[0] : 'avg', r: two.length ? rd(avg('first'), avg('now')) : { kind: sq.length ? 'one' : 'none' } },
       best: qn.length ? { n: qn.length, book: best, price: r2(bk[best].now) } : null,
