@@ -251,6 +251,17 @@ test('Return chart: each line spans that player\'s own matches (cChartModel), A 
   const all = h.call(h.marketVals, X, X, {}), one = h.call(h.marketVals, X, X, { mBand: core.bandOf(3.0) });
   assert.equal(all.ser[0].length, 5); assert.equal(one.ser[0].length, 3); assert.equal(one.ser[0][2].c, 100);
   assert.match(text(h.call(h.marketCard, { market: one, a: X, b: X })), /Priced 3\.00–3\.99 All bands/);
+  // founder 2026-12-11: a band chosen on ONE player's table draws the other player in the OPPOSITE rung of the ladder
+  // (the prices he gets when the first is priced there), never the same band
+  const Y = playerWith(rowsOf([[20, 1.10, true], [30, 1.10, true], [40, 3.0, false], [50, 3.0, true], [60, 1.45, true]]), 'Y. Other');
+  const b3 = core.bandOf(3.0), opp = core.BANDS.length - 1 - b3;
+  const mir = h.call(h.marketVals, X, Y, { mBand: b3, mBandSide: 0 });
+  assert.equal(String(mir.bandBy), String([b3, opp])); assert.equal(opp, core.bandOf(1.45), '3.00–3.99 sits against 1.36–1.50');
+  assert.equal(mir.ser[0].length, 3, 'the chosen player: his two matches at 3.00');
+  assert.equal(mir.ser[1].length, 2, 'the other player: his one match at 1.45, not his two at 3.00');
+  const flip = h.call(h.marketVals, X, Y, { mBand: b3, mBandSide: 1 });
+  assert.equal(String(flip.bandBy), String([opp, b3])); assert.equal(flip.ser[0].length, 0, 'X has no match at 1.36–1.50');
+  assert.match(text(h.call(h.marketCard, { market: mir, a: X, b: Y })), /3\.00–3\.99 · Y\. Other 1\.36–1\.50 All bands/);
 });
 
 // ════════════════════════════════════════ Record against each style ════════════════════════════════════════

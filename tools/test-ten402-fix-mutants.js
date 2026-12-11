@@ -354,7 +354,7 @@ const MUTANTS = [
   ["2026-11-19: the never-met card back on the AI sentence", "' never played each other.'", "' never met on record. There is no head-to-head to show — the rest of the page compares them indirectly.'"],
   ["2026-11-19: the group best result loses its event", "t.grp && A.best.ev ? evName(A.best.ev) + ' ' + A.best.year : String(A.best.year)", "String(A.best.year)"],
   ["2026-11-19: the group band back on one comma list", "${I.events.map(ev => `<span class=\"seg x-evchip\"", "${[].map(ev => `<span class=\"seg x-evchip\""],
-  ["2026-11-19: a band row no longer opens his matches", "data-hid=\"${bindH(() => setState({ meBox: { i, k: bd.i }, mBand: bd.i }))}\"", "data-hid=\"${bindH(() => setState({ mBand: bd.i }))}\""],
+  ["2026-11-19: a band row no longer opens his matches", "data-hid=\"${bindH(() => setState({ meBox: { i, k: bd.i }, mBand: bd.i, mBandSide: i }))}\"", "data-hid=\"${bindH(() => setState({ mBand: bd.i, mBandSide: i }))}\""],
   ["2026-11-19: the medical time-outs left out of the news", "if (MT && MT.matches) {", "if (false) {"],
   ["2026-11-19: the news avatars ringed again", "${xAv(p, it.side, 34, { title: it.who, noRing: true })}", "${xAv(p, it.side, 34, { title: it.who })}"],
   ["2026-11-19: a medical time-out filed as an article", "    if (n.kind === 'mto') return 'injuries';\n", ""],
