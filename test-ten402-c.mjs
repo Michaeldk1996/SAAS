@@ -398,7 +398,7 @@ test('career-match card: the design\'s grid, six rows then "Show N more matches"
   // the price column head: the player's initials, 24px, 1px 14% edge (20 Nov §8), no ring, never a photo (DF L559; founder ruling 10)
   assert.match(c, /<span class="x-avmini" title="J\. Sinner’s closing price" style="justify-self:end; width:24px; height:24px; border-radius:50%; border:1px solid color-mix\(in srgb, var\(--h2h-white\) 14%, transparent\);[^"]*font-size:9\.5px;[^"]*">JS<\/span>/);
   // the card head (founder 2026-11-19, replaces ruling 10 here): the player's avatar, photo when stored, NO blue / white ring
-  assert.match(c, /<span class="x-av"  style="[^"]*width:38px; height:38px; border-radius:50%; background:var\(--h2h-raised\); box-shadow:none;[^"]*"><span class="x-av__i"[^>]*font-size:13px;[^>]*>JS<\/span>(<img[^>]*>)?<\/span><div[^>]*><span[^>]*>J\. Sinner<\/span><span[^>]*>Career matches against/);
+  assert.match(c, /<span class="x-av"  style="[^"]*width:38px; height:38px; border-radius:50%; background:var\(--h2h-raised\); box-shadow:none;[^"]*"><span class="x-av__i"[^>]*font-size:13px;[^>]*>JS<\/span>(<img[^>]*>)?<\/span><div[^>]*><span[^>]*>J\. Sinner<\/span><span[^>]*>(Career matches|Last 52 weeks, matches|Last 24 months, matches) against/);
   assert.match(text(c), /Shanghai Masters Hard · Masters 1000/, 'the group header prints the one event name (sfEventName)');
   assert.ok(!/>Shanghai</.test(c), 'never the raw key');
   assert.deepEqual(ringOf(c).slice(0, 2), [BLUE, WHITE], 'card A ring blue, card B ring white');

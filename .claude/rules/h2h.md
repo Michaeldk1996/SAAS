@@ -450,7 +450,8 @@ live calculation (Data below).
   Head to head (`match-analysis-v2.js`); Key factors' compact lists are unchanged.
 - **Record against each style: the two blocks follow the Window chip** (founder 2026-12-11; replaces "both, always",
   2026-11-27). Last 52 weeks → Last 52 weeks over Career. Last 24 months → Last 24 months over Career. Career →
-  Career alone (never the same block twice). The match list under the card keeps following the chip. **Test:**
+  Career alone (never the same block twice). The match list under the card keeps following the chip. Its title names the
+  chip's window ("Last 24 months, matches against …"), never "Career matches" over a shorter window. **Test:**
   `test-h2h-r7.mjs` (the three windows' block labels).
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
