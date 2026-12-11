@@ -165,7 +165,7 @@ test('H6: BSP Intel / ASAP items join under their own key; nothing for either pl
   const h = page();
   const v = { a: SIN, b: ALC, news: { empty: true, feed: [] } };
   const card = h.call(h.newsCard, v);
-  assert.match(text(card), /^Latest news Both players · last 7 days All Match reports Quotes Injuries Articles No news for J\. Sinner or C\. Alcaraz in the last 7 days\.$/);
+  assert.match(text(card), /^Latest news Both players · last 7 days All Match reports Quotes Injuries Articles Last 7 days No news for J\. Sinner or C\. Alcaraz in the last 7 days\.$/);
   assert.ok(!/data-h2h-news=/.test(card), 'no row');
   // a filter with nothing: the sentence names the filter; the category comes from the site's own fields
   h.state.newsCat = 'quotes';

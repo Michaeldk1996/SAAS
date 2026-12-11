@@ -532,3 +532,7 @@ live calculation (Data below).
   3.00–3.99, 1.51–1.70 v 2.50–2.99, 1.71–1.94 v 1.95–2.49) — the prices he gets when his opponent is priced there. The
   highlighted row on each table and the chart chip ("Zverev 2.50–2.99 · Medvedev 1.51–1.70") name each player's own
   band. **Test:** `test-ten402-c.mjs` (`bandBy`, both series).
+- **Latest news carries the News page's Window filter** (founder 2026-12-11): Last 6h · Last 24h · Last 48h · Last 7 days ·
+  All time (`NEWS_WINDOWS`, the News page's own list), default Last 7 days, as a chip beside the category track. The
+  sub-line and the empty line name the chosen window; All time reads every tournament file of the ticker, as the News
+  page does. The card still shows its newest 6 items. **Test:** `test-ten402-a.mjs` (the chip on the card).
