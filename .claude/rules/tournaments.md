@@ -289,3 +289,10 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
 - **Opponent report:** head to head and last five from `H2HCore` over career-history shards; record against his archetype
   from `playing-styles.json` + style-meetings; the win chance is the Stennisfy chance (above); every warning a dash.
 - *Open (not ruled):* played bracket matches carry no closing-price hover.
+
+## Money is % of bankroll, never units (founder 2026-12-11)
+- **The Backing favourites / Backing underdogs box prints every return as % of bankroll at a flat 1% stake**, the
+  Player Profile's scale (`player-profile.md` "Backing him = % of bankroll"): the Profit tile ("+3.25%" over "N bets ·
+  flat 1% stake"), the sub-line ("Flat 1% stake on every favourite · +3.25% of bankroll over N matches"), each row's
+  Return (a win at 1.13 = +0.13%, a loss −1.00%) and Best winner. The Yield tile is unchanged. **Test:** no "unit" or
+  "units" anywhere in the box or its hover texts; the rows' returns sum to the Profit tile.
