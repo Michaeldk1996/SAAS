@@ -28205,7 +28205,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), mid = Math.abs(c) < 0.2, side = i === 1 || i === 4, out = (c > 0) !== side;
       const lp = (((side ? (c > 0 ? 365 : 55) : CX + (RR + 12) * c) - 55) / 310 * 100).toFixed(2);
       const tp = ((side ? 52 : CY + (RR + 12) * sn + (sn < -0.9 ? -4 : sn > 0.5 ? 6 : 0)) / 270 * 100).toFixed(2);
-      const tx = `translate(${mid ? '-50%' : out ? '0' : '-100%'}, ${sn < -0.9 ? '-80%' : '-50%'})`;
+      const tx = `translate(${mid ? '-50%' : out ? '0' : '-100%'}, ${sn < -0.9 ? (D.ref ? '-92%' : '-80%') : '-50%'})`;   // with the avg line the top label sits a little higher, clear of the shape's tip
       const val = x => E(x ? _dnaFmt(x.raw, ax.dp) : '—');
       return `<span data-h2h-axis="${ax.key}" style="position:absolute; left:${lp}%; top:${tp}%; transform:${tx}; display:flex; flex-direction:column; align-items:center; gap:3px; pointer-events:none;"><span style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; font-weight:600; color:var(--h2h-grey); white-space:nowrap;">${E(LBL[ax.key] || ax.label)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; white-space:nowrap;"><span style="color:var(--h2h-blue);">${val(D.a.vals[i])}</span><span style="color:var(--h2h-grey); font-weight:400;"> · </span><span style="color:var(--h2h-text);">${val(D.b.vals[i])}</span></span>${D.ref && D.ref[ax.key] ? `<span data-h2h-axisavg style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--h2h-grey); white-space:nowrap;">avg ${E(_dnaFmt(D.ref[ax.key].avg, ax.dp))}</span>` : ''}</span>`;
     }).join('');
