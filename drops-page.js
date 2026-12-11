@@ -1120,7 +1120,7 @@
         return o;
       }
       var n = {}; n[k + 'Has'] = false; n[k + 'No'] = true; n[k + 'At'] = ''; n[k + 'Amt'] = ''; n[k + 'Mv'] = ''; n[k + 'Title'] = '';
-      n[k + 'Note'] = rdg.kind === 'none' ? 'no line' : rdg.kind === 'one' ? 'one price so far' : 'no real move';
+      n[k + 'Note'] = rdg.kind === 'none' ? 'no line' : rdg.kind === 'one' ? 'one price so far' : rdg.kind === 'up' ? 'price went up, no drop' : 'no real move';   // founder 2026-12-11: a 26% rise read "no real move"
       return n;
     };
     var pinStep = sk ? bigStep(bk[sk].series) : null;
