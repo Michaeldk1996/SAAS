@@ -26618,7 +26618,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       hAChange: bindH(() => { setState({ aOpen: true, aQuery: '', bOpen: false }); focusInput('a'); }),
       hBChange: bindH(() => { setState({ bOpen: true, bQuery: '', aOpen: false }); focusInput('b'); }),
       hSwap: bindH(() => { setState({ aSel: S.bSel, bSel: S.aSel, aOpen: false, bOpen: false }); load(); }),
-      emptyTitle: (!a && !b) ? 'Pick two players to compare' : 'Pick one more player',
+      emptyTitle: (!a && !b) ? 'Pick two players' : 'Pick one more player',
       // TEN-402 Data 7 / L-default H5: real pairs from this week's draws (suggestionPairs), each chip names its event.
       suggestions: suggestionPairs().map(pr => ({
         // TEN-402 r2: the chip prints the event's ONE name (sfEventName: "Shanghai" → Shanghai Masters); pr[2] stays the board's word.
@@ -28073,7 +28073,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       </span>
       <div style="display:flex; flex-direction:column; gap:8px; max-width:440px;">
         <span style="font-size:18px; font-weight:700;">${E(v.emptyTitle)}</span>
-        <span style="font-size:13.5px; line-height:1.6; color:var(--h2h-grey); text-wrap:pretty;">Every block on this page is mirrored — record, form, serve, return, pressure, style, market and model — so pick both players to see where the gap actually is.</span>
+        <span style="font-size:13.5px; line-height:1.6; color:var(--h2h-grey); text-wrap:pretty;">${/one more/.test(v.emptyTitle || '') ? 'Choose a second player above and the page fills in.' : 'Choose two players above. You will see their meetings, playing styles, tournament record, market edge and our model price, side by side.'}</span>
       </div>
       ${v.suggestions.length ? `<div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; font-weight:600; color:var(--h2h-grey);">Suggested matchups</span>

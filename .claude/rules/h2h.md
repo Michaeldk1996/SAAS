@@ -421,6 +421,10 @@ live calculation (Data below).
   `test-ten402-lead.mjs`.
 - **Box tiles share the profile's look:** figure 20px, a 9% ring, radius 11 (meetings box, band box, hot-line box).
 - **A player under no flag gets no country chip** in the picker card, never a lone dash.
+- **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
+  players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
+  and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
+  page fills in." **Test:** the empty state holds no "—" and no "–", and names only cards the page really draws.
 
 ## Backing him shows its yield (founder 2026-12-11)
 - **The Tournament card's "Backing him" tile prints the yield under the figure**, as the Player Profile does
