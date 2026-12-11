@@ -411,8 +411,10 @@ test('ruling 5: a long Tournament list shows its newest 6 rows, then "Show N mor
   assert.match(text(c), /Show 4 more matches/);
   runH(h, /data-tr-more="a" data-hid="(\d+)"/.exec(c)[1]);
   const all = h.call(h.tourneyCard, view);
-  assert.equal(rowsIn(all), 10, 'all ten');
-  assert.match(text(all), /Show fewer/);
+  // founder 2026-12-11: the toggle opens the full list in a box on top; the card keeps its six rows
+  assert.equal(rowsIn(all), 16, 'the card\'s six + all ten in the box');
+  assert.match(all, /data-h2h-listbox="tour"/);
+  assert.doesNotMatch(text(all), /Show fewer/);
   // control: a short list draws no toggle
   const agg5 = h.call(h.xTrAgg, [{ ev: { name: 'Basel', surface: 'Hard', speed: 'Fast' }, P: { eds: [{ year: '2025', rows: rows.slice(0, 5) }] } }], null, true);
   h.state.trAAll = false;

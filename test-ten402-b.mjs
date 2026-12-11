@@ -739,21 +739,21 @@ test('the meetings box: the design grid, newest first by year ("2025 1–0 · 1 
   const rows = boxRows(box);
   assert.equal(rows.length, 4);
   rows.forEach(r => assert.equal(r.cols, '48px 12px minmax(0,1.8fr) 36px 40px minmax(0,1.1fr) 46px 46px', 'the design meetings grid (round 7)'));
-  assert.deepEqual(rows.map(r => r.text.slice(0, 9)), ['25.10. Sw', '07.08. Ci', '25.10. Sw', '25.10. Sw'], 'newest first (2025-10, 2025-08, 2024, 2023)');
+  assert.deepEqual(rows.map(r => r.text.slice(0, 9)), ['25.10. W ', '07.08. W ', '25.10. L ', '25.10. W '], 'newest first (2025-10, 2025-08, 2024, 2023), each with its W / L letter (founder 2026-12-11)');
   assert.match(text(box), /2025 2–0 · 2 meetings/);
   assert.match(text(box), /2024 0–1 · 1 meeting/);
   // round 7: Sets and tiebreaks counts finished sets only — the retirement's unfinished 5–0 set is out, and the hover says so
   assert.match(text(box), /Sets and tiebreaks Sets 5–3 Tiebreaks 2–1 · Sinner first/);
   assert.match(box, /<div title="Finished sets only in 1 meeting \(retirement\)" style="[^"]*"><span[^>]*>Sets and tiebreaks</);
   const ret = rows.find(r => /ret\./.test(r.text));
-  assert.match(ret.text, /^07\.08\. Cincinnati Open Hard F — 5–0 ret\. /, 'a retirement: sets "—", the score en-dashed with "ret."');
+  assert.match(ret.text, /^07\.08\. W Cincinnati Open Hard F — 5–0 ret\. /, 'a retirement: sets "—", the score en-dashed with "ret."');
   assert.match(rows[0].text, / 2–1 7-6, 6-7, 6-4 /, 'Sets "pS–oS" (en dash, no spaces); set scores in the site\'s "7-6" form');
-  assert.match(rows[3].text, /^25\.10\. Swiss Indoors Hard · indoor F 2–0 /, 'the 2023 win, under the event\'s one name; round 7: the event cell\'s second line = xEvSub');
+  assert.match(rows[3].text, /^25\.10\. W Swiss Indoors Hard · indoor F 2–0 /, 'the 2023 win, under the event\'s one name; round 7: the event cell\'s second line = xEvSub');
   assert.match(rows[3].html, /<span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:12\.5px;[^"]*">Swiss Indoors<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var\(--h2h-grey\); white-space:nowrap;">Hard · indoor<\/span><\/span>/, 'two lines, the event over its surface');
   rows.forEach(r => { const s = /<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var\(--h2h-grey\);([^"]*)">[^<]*<\/span>\s*<span title=/.exec(r.html); assert.ok(s, 'score cell'); assert.match(s[1], /white-space:normal;/); assert.doesNotMatch(s[1], /ellipsis|nowrap|overflow:hidden/); });
   // the result square: A's win --h2h-up, a loss --h2h-down (from A's side)
-  assert.match(rows[2].html, /border-radius:2px; background:var\(--h2h-down\);/, 'the 2024 loss');
-  assert.match(rows[0].html, /border-radius:2px; background:var\(--h2h-up\);/);
+  assert.match(rows[2].html, /data-h2h-wl title="Lost"[^>]*color:var\(--h2h-down\);">L</, 'the 2024 loss: a red L (founder 2026-12-11), never a dot');
+  assert.match(rows[0].html, /data-h2h-wl title="Won"[^>]*color:var\(--h2h-up\);">W</);
   // a row opens the shared sheet and stays selected (raised + 16% ring) while the box is open
   runH(h, rows[2].hid);
   assert.deepEqual(h.sheets, [rows[2].mid]);
@@ -792,12 +792,12 @@ test('the meetings box tiles: Total points won from the box scores over k of n m
   // founder ruling 9 (2026-11-18) + 20 Nov: the sub is the other player's share only; the meetings counted move to the hover
   assert.match(t, /Total points won 52\.3% Alcaraz 47\.7% Went to a deciding set/, '115 of 220 points from the two box scores on file; the third meeting has none');
   // round 7 (final design "MODAL TILES = FOUR ONLY"): Total points won · Went to a deciding set · Sets and tiebreaks · Favourite won
-  assert.deepEqual([...h.call(h.h2hBoxHTML, h.view()).matchAll(/<span style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\);">([^<]+)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:23px;/g)].map(m => m[1]),
+  assert.deepEqual([...h.call(h.h2hBoxHTML, h.view()).matchAll(/<span style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\);">([^<]+)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:20px;/g)].map(m => m[1]),
     ['Total points won', 'Went to a deciding set', 'Sets and tiebreaks', 'Favourite won'], 'the four tiles in order; no "On <surface>" tile');
   assert.doesNotMatch(t, /On hard|On clay/);
   // Sets and tiebreaks: finished sets from A's side (6-4 6-3 · 4-6 7-6 3-6 · 7-6 6-7 6-4 = 5–3), tiebreaks = the 7–6 sets (2–1)
   assert.match(t, /Sets and tiebreaks Sets 5–3 Tiebreaks 2–1 · Sinner first/);
-  assert.match(h.call(h.h2hBoxHTML, h.view()), /<div title="Sinner leads on points over 2 of 3 meetings with a box score" style="flex:1 1 180px; min-width:max-content;[^"]*border:1px solid color-mix\(in srgb, var\(--h2h-white\) 6%, transparent\);[^"]*"><span[^>]*>Total points won</, 'the counted meetings on the tile hover; a flex tile, 6% edge');
+  assert.match(h.call(h.h2hBoxHTML, h.view()), /<div title="Sinner leads on points over 2 of 3 meetings with a box score" style="flex:1 1 180px; min-width:max-content;[^"]*border:1px solid color-mix\(in srgb, var\(--h2h-white\) 9%, transparent\);[^"]*"><span[^>]*>Total points won</, 'the counted meetings on the tile hover; a flex tile, 9% edge (founder 2026-12-11)');
   assert.equal((h.call(h.h2hBoxHTML, h.view()).match(/<div class="x-boxtiles" style="display:flex; flex-wrap:wrap; gap:10px;">/g) || []).length, 1, 'the tiles are a wrapping flex row');
   assert.match(t, /Went to a deciding set 2 of 3 Sinner won 1, Alcaraz won 1/);
   assert.match(t, /Favourite won 1 of 2 Sinner won as underdog at Swiss Indoors 2025 Meetings /, 'an exact tie is no favourite; the underdog win is named — the sentence ends there');

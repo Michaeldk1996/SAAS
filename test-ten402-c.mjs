@@ -48,7 +48,7 @@ const DB_ONLY = { rows: DB_BASE.rows, names: DB_NAMES.names, meta: DB_BASE.meta 
 
 // The design's values (reference/Head to Head.dc.html, read through the page's --h2h-* tokens).
 const SEC = 'background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:16px; padding:24px;';   // 20 Nov §8
-const LEDGER_COLS = '52px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px';   // DF career + tournament rows
+const LEDGER_COLS = '52px 12px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px';   // DF career + tournament rows
 const BAND_COLS = 'minmax(0,1.1fr) 46px minmax(0,1fr) 54px 60px 8px';              // DF price-band rows
 const BLUE = 'var(--h2h-blue)', WHITE = 'var(--h2h-text)';
 const re = s => s.replace(/[()]/g, '\\$&');
