@@ -713,7 +713,7 @@ test('a hot line opens its meetings (newest first) with Covered / Last five / av
   const open = h.call(h.h2hCard, h.view());
   // founder 2026-11-17: under the rate floor (3 meetings) the Covered tile prints the count as its figure and names the
   // meetings it covered — Sinner −1.5 sets covered only the 2023 Swiss Indoors final
-  assert.match(text(open), /Covered 1 of 3 At Swiss Indoors 2023 Last five 1 of 3 most recent meetings Average/);
+  assert.match(text(open), /Covered 1 of 3 At Swiss Indoors 2023 (› )?As favourite .*?(› )?As underdog .*?Average/);
   const det = [...open.matchAll(/<div class="seg x-row" data-hid="(\d+)" title="Open the match statistics" style="display:grid; grid-template-columns:62px minmax\(0,1\.9fr\) minmax\(0,1fr\) 96px 84px 8px;[^>]*>([\s\S]*?)<\/div>/g)];
   assert.ok(det.length >= 1, 'round 7: the detail grid 62px 1.9fr 1fr 96px 84px 8px');
   assert.match(text(det[0][2]), /^25\.10\.25 /, 'newest first');

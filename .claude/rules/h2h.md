@@ -433,6 +433,14 @@ live calculation (Data below).
   population); the hover states n. Computed from the loaded file, never typed. On Career there is no reference line
   (no career population is loaded on this page). **Test:** the reference line's figures equal the mean and the maximum
   of that population, and its hover names n.
+- **Hot-line box tiles: Covered · As favourite · As underdog · the line's average** (founder 2026-12-11; "Last five"
+  is removed). A role tile = the line's cover rate over the meetings where the line's own player (player A on a line
+  that names neither) was the favourite / the underdog by the meeting's closing prices, with "<player> · c of n
+  meetings" under it; unpriced and level-priced meetings are in neither role. It is clickable, as on the profile: the
+  list shows only those meetings, the tile is marked on with its `›` turned down, a second click brings every meeting
+  back; the other tiles keep the whole selection. A role with no priced meeting is a dash and not clickable. Opening
+  another line clears the role. **Test:** with "As favourite" on, every listed meeting has that player at the shorter
+  price and the row count equals the tile's n.
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
   and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
