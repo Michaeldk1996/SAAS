@@ -545,4 +545,6 @@ live calculation (Data below).
   last52 `sample.matches` >= 10 on the surface), plain mean and highest value, a player with no value left out of that
   rate; follows Surface; none on Career; one decimal with "%". Reference, All surfaces, file of 11 Dec 2026: 62.3 / 71.7,
   71.6 / 81.0, 50.8 / 58.3, 79.4 / 93.3, 19.6 / 33.0.
+- **The "tour avg X · best Y" line sits UNDER the bar** (founder 2026-12-11, "keep it under"): each of the ten rows reads
+  name, then the bar, then the tour line. Never between the name and the bar. The app must match.
 
