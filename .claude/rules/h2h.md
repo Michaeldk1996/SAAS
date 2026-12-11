@@ -517,3 +517,10 @@ live calculation (Data below).
   pick): row 1 = the count tile, the name over "N tournaments", and Surface / Court speed at the right; row 2 = the
   tournament chips across the full width under a 6% hairline. **Test:** the chips never share a row with the filters
   (`data-h2h-grpevs` is a child of the box, after the head row); a picked tournament keeps its one-row box.
+- **The Market edge band box is the profile's band box** (founder 2026-12-11): its own filter chips (Surface · Format ·
+  Court speed · Opponent style · Opponent level, each option with its count; they change the box only, never the page;
+  "n of N matches" + Clear while one is set; the Window stays the page's scope tab) and the profile's four tiles —
+  Win rate (W–L · n matches) · Market expected (mean of 1 / his closing price; "±x.xpp actual vs implied") · Backing him
+  (% of bankroll at a flat 1% stake, yield · n priced under it) · Losses ("expected x.x · shortest p"). Under the sample
+  gate: Record in place of Win rate, no yield. No match under the filters = "No match in this band with these filters",
+  no tiles. **Test:** `test-ten402-c.mjs` "a band row and a tile open his matches".

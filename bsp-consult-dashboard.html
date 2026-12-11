@@ -28570,19 +28570,42 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const core = m.core, M = m.MM[B.i]; if (!M || M.state !== 'ready') return '';
     const p = B.i ? v.b : v.a, sd = B.i ? 'b' : 'a';
     const bands = typeof B.k === 'number' ? [M.bands[B.k]] : M.bands.filter(b => b.gk === B.k);
-    const rows = bands.flatMap(b => b.rows || []).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
-    if (!rows.length) return '';
+    const rowsAll = bands.flatMap(b => b.rows || []).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+    if (!rowsAll.length) return '';
+    // founder 2026-12-11: the profile's band box — its own filters (the box only, never the page) and its four tiles
+    const BF = B.f || {}, bf = k => (BF[k] == null ? 'all' : BF[k]);
+    const archOf = r => { const st = typeof ppStyleFor === 'function' ? ppStyleFor(r.opp || '', r.oppKey) : null; return st ? st.archetype_label || null : null; };
+    const lvlOf = r => { const rk = typeof window.pp2OppEloRank === 'function' ? window.pp2OppEloRank(r.opp || '', r.date) : null; return rk == null ? null : rk <= 10 ? 't10' : rk <= 50 ? 't50' : rk <= 100 ? 't100' : 'out'; };
+    if (bf('lvl') !== 'all' && typeof window.pp2EloNeed === 'function' && !(window.pp2EloReady && window.pp2EloReady())) { window.pp2EloNeed(); setTimeout(() => { if (state.meBox) render(); }, 1500); }
+    if (bf('spd') !== 'all' && typeof loadPp2SpeedMap === 'function' && !window.courtSpeedMap) loadPp2SpeedMap(null).then(() => render());
+    const boxRows = f => xStyleFilter(rowsAll.map(r => Object.assign({ tournament: r.tourn }, r)), { psRecWin: 'career', psRecSurf: f.surf || 'all', psRecFmt: f.fmt == null ? 'all' : f.fmt, psSpeed: f.spd || 'all' }).rows
+      .filter(r => (!f.arch || f.arch === 'all' || archOf(r) === f.arch) && (!f.lvl || f.lvl === 'all' || lvlOf(r) === f.lvl));
+    const rows = boxRows(BF), filtered = Object.keys(BF).some(k => bf(k) !== 'all');
+    const setF = (k, x) => setState({ meBox: Object.assign({}, B, { f: Object.assign({}, BF, { [k]: x }) }) });
+    const withN = (k, opts) => opts.map(o => [o[0], o[1], boxRows(Object.assign({}, BF, { [k]: o[0] })).length]);
+    const archs = [...new Set(rowsAll.map(archOf).filter(Boolean))].sort();
+    const bChips = xChips('mebox', [
+      { label: 'Surface', cur: bf('surf'), opts: withN('surf', X_SURFS), pick: x => setF('surf', x) },
+      { label: 'Format', cur: bf('fmt'), opts: withN('fmt', X_FMTS), pick: x => setF('fmt', x) },
+      { label: 'Court speed', cur: bf('spd'), opts: withN('spd', X_SPDS), pick: x => setF('spd', x) },
+      { label: 'Opponent style', cur: bf('arch'), opts: withN('arch', [['all', 'All styles']].concat(archs.map(a => [a, a]))), pick: x => setF('arch', x) },
+      { label: 'Opponent level', cur: bf('lvl'), opts: withN('lvl', [['all', 'All ranks'], ['t10', 'Top 10'], ['t50', 'Top 11–50'], ['t100', 'Top 51–100'], ['out', 'Outside 100']]), pick: x => setF('lvl', x) },
+    ]);
     const sg = (val, d, u) => (val > 0 ? '+' : val < 0 ? '−' : '') + Math.abs(val).toFixed(d) + (u || '');
-    const n = rows.length, w = rows.filter(r => r.won).length, needs = bands.reduce((t, b) => t + (b.n && b.needs != null ? b.n * b.needs : 0), 0) / n;
+    const n = rows.length, w = rows.filter(r => r.won).length;
+    const impl = n ? rows.reduce((t, r) => t + (r.price ? 1 / r.price : 0), 0) / n * 100 : 0;   // what his closing prices implied (the profile's "Market expected")
     const units = rows.reduce((t, r) => t + core.plCents(r), 0) / 100, gm = maGate(n).mode, rated = gm === 'full' || gm === 'small';
-    const edge = rated ? (w / n - needs) * 100 : null;
     const title = typeof B.k === 'number' ? xBandName(B.k, core) + ' · ' + core.BANDS[B.k].label.replace(/\s/g, '') : B.k === 'fav' ? 'As favourite' : 'As underdog';
     const close = bindH(() => setState({ meBox: null }));
     const tile = (k, val, col, sub) => `<div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 9%, transparent); border-radius:11px; padding:14px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; min-width:0;"><span style="font-size:11.5px; font-weight:600; color:${X_G};">${E(k)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; line-height:1; color:${col}; white-space:nowrap;">${E(val)}</span><span style="font-size:11px; color:${X_G};">${E(sub)}</span></div>`;
-    const tiles = [tile('Record', w + '–' + (n - w), X_WH, n + (n === 1 ? ' priced match' : ' priced matches')),
-      tile('Win rate', rated ? (w / n * 100).toFixed(1) + '%' : '—', rated ? X_WH : X_G, 'break even ' + (needs * 100).toFixed(1) + '%'),
-      tile('Edge', edge == null ? '—' : sg(edge, 1, ' pts'), edge == null ? X_G : edge >= 0 ? X_UP : X_DN, 'win rate − break even'),
-      tile('Return', sg(units, 1, '%'), units >= 0 ? X_UP : X_DN, 'flat 1% stake')].join('');
+    const losses = rows.filter(r => !r.won), shortest = losses.slice().sort((x, y) => x.price - y.price)[0];
+    const ppS = x => sg(Math.round(x * 10) / 10 || 0, 1, 'pp');
+    const tiles = !n ? '' : [
+      rated ? tile('Win rate', (w / n * 100).toFixed(1) + '%', X_WH, w + '–' + (n - w) + ' · ' + n + (n === 1 ? ' match' : ' matches'))
+        : tile('Record', w + '–' + (n - w), X_WH, n + (n === 1 ? ' priced match' : ' priced matches')),
+      tile('Market expected', (rated ? impl.toFixed(1) : Math.round(impl)) + '%', X_WH, rated ? ppS(w / n * 100 - impl) + ' actual vs implied' : 'implied by his closing price'),
+      tile('Backing him', sg(units, 2, '%'), units > 0 ? X_UP : units < 0 ? X_DN : X_G, rated ? sg(units / n * 100, 1, '%') + ' yield · ' + n + ' priced' : n + ' priced · too few for a yield'),
+      tile('Losses', String(n - w), n - w ? X_WH : X_G, 'expected ' + (n * (1 - impl / 100)).toFixed(1) + (shortest ? ' · shortest ' + fhOdd(shortest.price) : ''))].join('');
     const COLS = '58px 12px minmax(0,1fr) minmax(0,1.2fr) 34px minmax(0,1fr) 44px 44px 58px';
     const list = rows.map(r => {
       const pl = core.plCents(r) / 100, rc = r.won ? X_UP : X_DN, sc = (r.sets || []).map(q => q[0] + '-' + q[1]).join(', ') || '—';
@@ -28601,8 +28624,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     // founder 2026-12-11: the box "?" is the page's own help box (short lines, opens on hover), never one long hover sentence
     const help = { id: 'mebox', title: 'About this box', right: true, rows: [
       ['Matches', 'His matches at closing odds in ' + (typeof B.k === 'number' ? 'this band' : 'every ' + (B.k === 'fav' ? 'favourite' : 'underdog') + ' band') + ', ' + m.scopeLbl.toLowerCase() + ', newest first.'],
-      ['Edge', 'Win rate minus break even, in points. Break even = the win rate he needs at the average price.'],
-      ['Return', 'Backing him with 1% of the bankroll on every match.'],
+      ['Expected', 'The win rate his closing prices implied.'],
+      ['Backing him', '1% of the bankroll on him in every match. The yield sits under it.'],
+      ['Filters', 'They change this box only, never the page.'],
       ['Grey', 'Small sample (5–9 matches). Under 5 matches, no rate.'],
       ['Prices', 'Closing odds: Pinnacle, else Bet365.' + (core.RET_SETTLE_NOTE ? ' ' + core.RET_SETTLE_NOTE : '')],
       ['Click', 'A match opens its statistics.'],
@@ -28611,8 +28635,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       <div data-hid="${close}" style="position:absolute; inset:0;"></div>
       <div style="position:relative; box-sizing:content-box; width:100%; max-width:860px; background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:14px; padding:28px 30px 26px; display:flex; flex-direction:column; gap:20px; font-family:'Hanken Grotesk',sans-serif; color:var(--h2h-text);">
         <div data-h2h-pophead style="display:flex; align-items:center; gap:14px; min-width:0; position:sticky; top:-40px; z-index:5; background:var(--h2h-card); margin:-28px -30px -8px; padding:28px 70px 8px 30px; border-radius:13px 13px 0 0;"><span class="seg x-close" data-hid="${close}" title="Close" style="position:absolute; top:14px; right:14px; width:30px; height:30px; border-radius:50%; border:1px solid color-mix(in srgb, var(--h2h-white) 12%, transparent); color:${X_G}; font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer;">✕</span>${xAv(p, sd, 44, { noRing: true })}<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;"><span style="font-size:17px; font-weight:800; letter-spacing:-0.01em;">${E(p.short)} · ${E(title)}</span><span style="font-size:12.5px; color:${X_G};">${E(m.scopeLbl)} · closing odds</span></div>${xHelp(help)}</div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px;">${tiles}</div>
-        <div style="border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; overflow:clip; background:var(--h2h-card);">
+        <div data-h2h-mebox-filters style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; z-index:6;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:${X_G}; white-space:nowrap;">${filtered ? n + ' of ' + rowsAll.length : rowsAll.length} ${rowsAll.length === 1 ? 'match' : 'matches'}</span>${filtered ? `<span class="seg" data-hid="${bindH(() => setState({ meBox: { i: B.i, k: B.k } }))}" style="font-size:12px; font-weight:600; color:var(--h2h-blue); cursor:pointer;">Clear</span>` : ''}${bChips}</div>
+        ${n ? `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px;">${tiles}</div>` : `<div style="padding:26px 0; text-align:center; font-size:13px; color:${X_G};">No match in this band with these filters</div>`}
+        <div style="${n ? '' : 'display:none; '}border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; overflow:clip; background:var(--h2h-card);">
           <div style="display:grid; grid-template-columns:${COLS}; gap:0 10px; align-items:center; padding:8px 16px 7px; border-bottom:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);">${head}</div>
           <div style="padding:4px 8px 6px; display:flex; flex-direction:column;">${list}</div>
         </div>

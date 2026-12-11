@@ -139,7 +139,7 @@ test('Market edge gate: under 5 matches the band\'s Return dashes with Won and E
   assert.match(text(bandRows(marketOf(h, A, A).html)[0]), /^1\.01 – 1\.20 Heavy favourite — 2–1 — ›$/);
 });
 
-test('Market edge (founder 2026-11-19): a band row and a tile open his matches in that band — Record, Win rate / break even, Edge, Return, then every priced match newest first', () => {
+test('Market edge (founder 2026-11-19): a band row and a tile open his matches in that band — its own filters, Win rate, Market expected, Backing him, Losses, then every priced match newest first', () => {
   const h = page();
   const L = playerWith(rowsOf(Array.from({ length: 12 }, (_, i) => [10 + i, 1.5, i < 9])), 'L. Large');
   const { m, html: card } = marketOf(h, L, L);
@@ -150,7 +150,15 @@ test('Market edge (founder 2026-11-19): a band row and a tile open his matches i
   const pop = h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, {}), showBody: true });
   const t = text(pop);
   assert.match(t, /L\. Large · Favourite · 1\.36–1\.50 Last 52 weeks · closing odds/);
-  assert.match(t, /Record 9–3 12 priced matches Win rate 75\.0% break even 66\.7% Edge \+8\.3 pts win rate − break even Return \+[\d.]+% flat 1% stake/);
+  // founder 2026-12-11: the profile's band box — its own filters, then Win rate · Market expected · Backing him · Losses
+  assert.match(t, /12 matches All surfaces All formats All speeds All styles All ranks/, 'the box carries its own filters');
+  assert.match(t, /Win rate 75\.0% 9–3 · 12 matches Market expected 66\.7% \+8\.3pp actual vs implied Backing him \+1\.50% \+12\.5% yield · 12 priced Losses 3 expected 4\.0 · shortest 1\.50/);
+  h.state.meBox = { i: 0, k: bi, f: { fmt: 5 } };   // none of his 12 is a best-of-five
+  const none = text(h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, {}), showBody: true }));
+  assert.match(none, /0 of 12 matches Clear /, 'a filter counts against the whole band and offers Clear');
+  assert.match(none, /No match in this band with these filters/);
+  assert.doesNotMatch(none, /Win rate|Backing him/, 'no tiles over an empty list');
+  h.state.meBox = { i: 0, k: bi };
   assert.equal((pop.match(/class="seg x-row" data-hid/g) || []).length, 12, 'every priced match is a row');
   assert.doesNotMatch(pop, /box-shadow:0 0 0 2px/, 'no ring around his avatar');
   // a tile opens its group / band too
