@@ -684,7 +684,9 @@
     const out = [];
     if (all) FH_HOT_FAM.forEach(f => { const ls = sc.scored.filter(x => fhFamOf(x.L.g) === f[0]); if (!ls.length) return;
       out.push('<span style="font-size:12.5px; font-weight:700; color:var(--ma2-text); padding:12px 18px 8px; border-top:1px solid ' + W(6) + ';">' + f[1] + '</span>'); ls.forEach(x => out.push(line(x, ''))); });
-    else FH_HOT_FAM.forEach(f => { const b = sc.scored.find(x => fhFamOf(x.L.g) === f[0]); if (b) out.push(line(b, f[1])); });
+    else { const best = [];
+      FH_HOT_FAM.forEach(f => { const b = sc.scored.find(x => fhFamOf(x.L.g) === f[0]); if (b) { best.push(b); out.push(line(b, f[1])); } });
+      const tb = sc.scored.find(x => x.L.name === 'Tiebreak in match'); if (tb && best.indexOf(tb) < 0) out.push(line(tb, 'Tiebreaks')); }
     const shown = all ? sc.scored.length : out.length, more = sc.scored.length > shown || all;
     return pbox(head + '<div style="' + GR + ' padding:9px 18px; border-top:1px solid ' + W(6) + ';"><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Line</span><span style="font-size:11.5px; font-weight:600; color:var(--ma2-grey);">Covered</span><div style="display:grid; grid-template-columns:' + cols + ';">' + heads + '</div></div>'
       + out.join('') + (more ? '<div style="display:flex; justify-content:center; padding:12px 18px 16px; border-top:1px solid ' + W(6) + ';">' + btn(all ? 'Best line per family' : 'Show all lines (' + sc.scored.length + ')', "fhFormToggle('hotAll'," + P.idx + ')') + '</div>' : ''), ' overflow-x:auto;');
@@ -1005,7 +1007,9 @@
     const out = [];
     if (S.allLines || results) FH_HOT_FAM.forEach(f => { const ls = sc.scored.filter(x => fhFamOf(x.L.g) === f[0]); if (!ls.length) return;
       out.push('<span style="font-size:12.5px; font-weight:700; color:var(--ma2-text); margin:0 -18px; padding:12px 18px 8px; border-top:1px solid ' + W(6) + ';">' + f[1] + '</span>'); ls.forEach(x => out.push(line(x, ''))); });
-    else FH_HOT_FAM.forEach(f => { const b = sc.scored.find(x => fhFamOf(x.L.g) === f[0]); if (b) out.push(line(b, f[1])); });
+    else { const best = [];
+      FH_HOT_FAM.forEach(f => { const b = sc.scored.find(x => fhFamOf(x.L.g) === f[0]); if (b) { best.push(b); out.push(line(b, f[1])); } });
+      const tb = sc.scored.find(x => x.L.name === 'Tiebreak in match'); if (tb && best.indexOf(tb) < 0) out.push(line(tb, 'Tiebreaks')); }
     const shown = S.allLines || results ? sc.scored.length : out.length, more = !results && (sc.scored.length > shown || S.allLines);
     return head('<div style="background:var(--ma2-inner); border:1px solid ' + W(6) + '; border-radius:12px; padding:0 18px; display:flex; flex-direction:column; overflow:hidden;">'
       + '<div class="h2hg" style="' + GR + ' margin:0 -18px; padding:9px 18px;">' + hd('Line') + hd('Today', '" title="Today\'s price for this line') + hd('Covered') + '<div style="display:grid; grid-template-columns:' + cols + ';">' + meets + '</div><span></span></div>' + out.join('') + '</div>'
