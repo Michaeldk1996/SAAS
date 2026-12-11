@@ -28781,7 +28781,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         const last = tile('Last played', A.last ? String(A.last.year) : '—', A.last ? Wc : D, lr ? (lr.won ? 'won ' : 'lost ') + (lr.round || '') + ' v ' + fhSurname(lr.opp || '—') : '');
         const np = A.priced.length, u = A.units;
         // flat 1% stake (CHANGES 2026-11-17 §4: every return reads in %, never u); retirements on Pinnacle rules
-        const back = tile('Backing him', np ? meSg(u, 1, '%') : '—', np ? (u > 0 ? 'var(--h2h-up)' : u < 0 ? 'var(--h2h-down)' : Wc) : D, np ? np + (np === 1 ? ' bet' : ' bets') + ' · 1% stake' : 'none priced');
+        const back = tile('Backing him', np ? meSg(u, 1, '%') : '—', np ? (u > 0 ? 'var(--h2h-up)' : u < 0 ? 'var(--h2h-down)' : Wc) : D, np ? meSg(u / np * 100, 1, '%') + ' yield · ' + np + (np === 1 ? ' bet' : ' bets') : 'none priced');   // founder 2026-12-11: the yield under Backing him, as on the profile
         tiles = `<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0 18px 16px;">${best}${sets}${last}${back}</div>`;
         // Founder ruling 5 (2026-11-18): a long list (group mode runs to ~100 matches) shows its newest H2H_TOUR_SHOWN rows,
         // then the page's own "Show N more matches" / "Show fewer" (the career-matches pattern, DF L579).

@@ -395,6 +395,13 @@ live calculation (Data below).
 - **Hot lines "Show all lines (N)"**: N = the lines with an eligible meeting in the CURRENT scope (Sections → Hot lines).
   No line prices on this page (it is tied to no match).
 
+## Backing him shows its yield (founder 2026-12-11)
+- **The Tournament card's "Backing him" tile prints the yield under the figure**, as the Player Profile does
+  (`player-profile.md` "Backing him = % of bankroll"): the figure is % of bankroll at a flat 1% stake, the line under it
+  "+2.6% yield · 32 bets" (yield = that figure ÷ priced bets). No priced bet = "—" over "none priced". **Test:** the
+  line under the figure reads "<yield> yield · N bets", and yield × N ÷ 100 = the figure (`test-ten402-c.mjs`
+  "ruling 2026-10-08").
+
 ## Founder round 1 (2026-10-09) — fixes 1, 2, 5, 6 (builder X)
 - **Tournament "Last played" = the player's OWN last row in that event's ledger** (`trLastPlayed`): the newest edition
   that has a row, by its year (never its list position), and that edition's top row — year and row from the SAME edition.
