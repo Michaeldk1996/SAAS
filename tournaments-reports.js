@@ -425,7 +425,7 @@
       const canAdd = shown.length < pool.length;
       const add = canAdd ? `<span class="tt-rp-addwrap"><span class="tt-rp-add" data-act="add-toggle" data-s="${which}"><span class="tt-rp-addplus">+</span> Add player</span>${addOpen ? `<div class="tt-rp-menu tt-rp-addmenu"><input class="tt-rp-search" data-s="${which}" value="${esc(q || '')}" placeholder="Search players…"><div class="tt-rp-mlist">${options.map(p => `<div class="tt-rp-mopt" data-act="add" data-s="${which}" data-p="${esc(p.name)}">${avatar(p, 22, 10, 8)}${qTag(M, p.q)}<span class="tt-rp-mon">${esc(p.last)}</span><span class="tt-rp-mor">${esc(M.reachedLabel(p))}</span></div>`).join('')}${options.length ? '' : `<div class="tt-rp-mempty">${esc(emptyNote)}</div>`}</div></div>` : ''}</span>` : '';
       filter += ROW('Players', shown.map(p => chipHtml(M, p, isPP && S.ppFocus === p.name, which)).join('') + add
-        + (shown.length < pool.length ? `<span class="tt-rp-link" data-act="show-all" data-s="${which}">Show all</span>` : ''), { start: true });
+        + (shown.length < pool.length ? `<span class="tt-rp-link tt-rp-more" data-act="show-all" data-s="${which}">Show all</span>` : ''), { start: true });
       filter += ROW('Metrics', metrics.html, { start: true });
     } else {
       const order = h2hOrder(M), [A, B] = h2hPair(M);
@@ -632,6 +632,7 @@ ${P} .tt-rp-add{ display:inline-flex; align-items:center; gap:7px; border:1px da
 ${P} .tt-rp-add:hover{ border-color:${W(22)}; color:var(--tt-text); }
 ${P} .tt-rp-addplus{ font-family:${MONO}; font-size:14px; line-height:1; }
 ${P} .tt-rp-link{ font-size:12px; font-weight:600; color:var(--tt-blue); padding:7px 6px; cursor:pointer; }
+${P} .tt-rp-link.tt-rp-more{ display:inline-flex; align-items:center; height:34px; box-sizing:border-box; padding:0 14px; border-radius:9px; background:var(--tt-lifted); border:1px solid color-mix(in srgb, var(--tt-white) 14%, transparent); font-size:12.5px; color:var(--tt-text); white-space:nowrap; }
 ${P} .tt-rp-menu{ position:absolute; top:calc(100% + 6px); z-index:30; background:var(--tt-inset); border:1px solid ${W(16)}; border-radius:12px; padding:5px; box-shadow:var(--tt-shadow-menu); }
 ${P} .tt-rp-addmenu{ left:0; width:260px; }
 ${P} .tt-rp-search{ width:100%; ${lifted} border-radius:8px; padding:7px 10px; outline:none; color:var(--tt-text); font-size:12.5px; font-family:inherit; margin-bottom:6px; }

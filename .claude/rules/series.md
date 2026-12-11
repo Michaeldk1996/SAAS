@@ -202,7 +202,7 @@ match-winner closes (Home / Away) beside the games figure.
   `scores[].score_first/second` ("7.7" / "6.5"); `pointbypoint` is no fallback (its tiebreak game holds one empty
   point " - "). The feed omits them for whole events (measured 11 Oct: ATP Tokyo + Beijing 3–6 Oct, 8 sets; Challenger
   Villena 4–9 Oct, 19 sets, Jingshan 3–4 Oct, 2), so those rows print "7–6" — never invented (founder round 3 item 3).
-- **Colour:** green / red only on the sheet's W / L marks; `--link` only on Clear; nothing blue in the sheet; no blue fills, rings or
+- **Colour:** green / red only on the sheet's W / L marks; `--link` only on Clear ("Show all levels" is the site's white "show more" button, founder 2026-12-11); nothing blue in the sheet; no blue fills, rings or
   outlines; surfaces neutral.
 
 ## Outcomes ledger (`series-outcomes.json`) — judged on the run as it stood at the start

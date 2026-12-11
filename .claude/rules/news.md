@@ -145,3 +145,6 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   the ready Publish `--news-blue`; green / red only on "Won" and a dominance ratio by value. Avatars: initials over the
   player's photo where we hold one (`playerPhotoImg`, `player-photos.md`; the export draws initials only). The page sits
   in the portal ("embedded"): no ground of its own. **Test:** "Colour".
+- **Read more / Show less / Show N more topics = the site's white "show more" button** (founder 2026-12-11,
+  `foundation.md` "Show more is one button"): 34px, radius 9, `--news-lifted`, a 14% white edge, 12.5 / 600 in
+  `--news-text`; never blue link text. **Test:** `.nx-more` has no `--news-blue`.
