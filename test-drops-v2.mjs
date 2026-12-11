@@ -449,6 +449,6 @@ test('the card colours a soft-book drop like a sharp drop', async () => {
   const rows = p.st.lastV.rows, sharp = rows.find((r) => r.sh.deco === 'line-through'), soft = rows.find((r) => r.so.deco === 'line-through');
   assert.ok(sharp && soft, 'control: the fixture holds a sharp drop and a soft drop');
   assert.equal(soft.so.c, sharp.sh.c, 'one colour for a drop');
-  const up = rows.find((r) => /^\+/.test(r.so.big)); if (up) assert.notEqual(up.so.c, sharp.sh.c, 'a soft rise is not red');
+  const up = rows.find((r) => /^\+/.test(r.so.big)); assert.ok(up, 'control: the fixture holds a soft rise'); assert.equal(up.so.c, 'var(--do3-green)', 'a price that went up is green');
 });
 
