@@ -28710,7 +28710,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         </div>`;
       const card = `<div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 14%, transparent); border-radius:12px; padding:20px 20px 18px; display:flex; flex-direction:column; gap:16px; min-width:0;">
         <div style="display:flex; align-items:center; justify-content:center; gap:12px; min-width:0;">${xAv(p, sd, 38)}<div style="min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; letter-spacing:-0.01em; white-space:normal; overflow-wrap:anywhere;">${E(who)}</span><span style="font-size:12.5px; color:var(--h2h-grey); white-space:normal; overflow-wrap:anywhere;">against ${E(vs)}</span></div></div>
-        <div style="display:flex; flex-direction:column; gap:16px;">${block('Last 52 weeks', statOf('w52'))}<div style="height:1px; background:color-mix(in srgb, var(--h2h-white) 6%, transparent);"></div>${block('Career', statOf('career'))}</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">${RW === 'career' ? block('Career', statOf('career')) : block(RW === 'm24' ? 'Last 24 months' : 'Last 52 weeks', statOf(RW)) + `<div style="height:1px; background:color-mix(in srgb, var(--h2h-white) 6%, transparent);"></div>` + block('Career', statOf('career'))}</div>
       </div>`;
       // the career match card
       const all = !!(i ? S.styleBAll : S.styleAAll);
