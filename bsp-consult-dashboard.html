@@ -27906,6 +27906,8 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   // a pick, an outside click (the catcher) and Escape (the page's esc layer). A fixed chip (Tournament record, a tournament
   // picked) is grey on a 6% edge, no caret, not clickable, "… set by the tournament".
   const X_ALLT = { Surface: 'All surfaces', 'Court speed': 'All speeds' };
+  // a score wraps between sets only: each set is one unbroken piece ("6-7(4)" never splits)
+  const xSetsH = sc => { const ps = String(sc == null ? '' : sc).split(', '); return ps.map((x, i) => `<span style="white-space:nowrap;">${E(x)}${i < ps.length - 1 ? ',' : ''}</span>`).join(' '); };
   function xChips(box, groups) {
     const W = p2 => `color-mix(in srgb, var(--h2h-white) ${p2}%, transparent)`;
     return `<div data-frow="${box}" style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:6px; margin-left:auto;">${groups.map(g => {
@@ -28625,7 +28627,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         <span style="font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${E(r.opp || '')}">${E(r.opp || '—')}</span>
         <span style="font-size:12px; color:var(--h2h-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${E(r.tourn || '')}">${E(r.tourn || '—')}</span>
         <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G};">${E(r.round || '—')}</span>
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G}; white-space:normal;">${E(sc)}</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G}; white-space:normal;">${xSetsH(sc)}</span>
         <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-text); text-align:right;">${E(r.price == null ? '—' : fhOdd(r.price))}</span>
         <span title="${E(h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G}; text-align:right;">${E(r.oppPrice == null ? '—' : fhOdd(r.oppPrice))}</span>
         <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; text-align:right; color:${pl >= 0 ? X_UP : X_DN};">${E(sg(pl, 2, '%'))}</span>
@@ -28765,9 +28767,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
           ent.push(`<div class="seg x-row" data-hid="${bindH(() => xOpenStyleRow(p, r, q, m))}" title="Open the match statistics" style="display:grid; grid-template-columns:52px 12px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px; gap:0 10px; align-items:center; margin:0 10px 2px; padding:8px; border-radius:8px; cursor:pointer;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-grey);">${E(psFmtMeetDate(r.date))}</span>
             <span data-h2h-wl title="${r.won ? 'Won' : 'Lost'}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:var(${r.won ? '--h2h-up' : '--h2h-down'});">${r.won ? 'W' : 'L'}</span>
-            <span title="${E(r.opponent)}" style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${E(xSurOf(r.opponent))}</span>
+            <span title="${E(r.opponent)}" style="font-size:13px; font-weight:600; line-height:1.3; white-space:normal; overflow-wrap:break-word;">${E(xSurOf(r.opponent))}</span>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--h2h-grey);">${E(psRoundAbbr(r.round) || '—')}</span>
-            <span title="${E(scores)}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-soft); white-space:normal;">${E(scores)}</span>
+            <span title="${E(scores)}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-soft); white-space:normal;">${xSetsH(scores)}</span>
             <span style="justify-self:center; font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:${m.ret ? 'var(--h2h-grey)' : r.won ? 'var(--h2h-up)' : 'var(--h2h-down)'}; background:color-mix(in srgb, var(--h2h-white) 5%, transparent); border-radius:999px; padding:2px 9px; white-space:nowrap;">${E(sets)}</span>
             <span title="${E(h2hPriceTitle(q))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-text); text-align:right;">${E(q.price == null ? '—' : fhOdd(q.price))}</span>
             <span title="${E(h2hPriceTitle(q))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-grey); text-align:right;">${E(q.oppPrice == null ? '—' : fhOdd(q.oppPrice))}</span>
@@ -28923,9 +28925,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
             ent.push(`<div class="seg x-row" data-hid="${bindH(() => xOpenTourRow(p, r))}" title="Open the match statistics" style="display:grid; grid-template-columns:52px 12px minmax(0,1fr) 34px minmax(0,1.1fr) 56px 44px 44px 8px; gap:0 10px; align-items:center; padding:8px; border-radius:8px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); cursor:pointer;">
               <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-grey);">${E(d.date || '—')}</span>
               <span data-h2h-wl title="${d.won == null ? '' : d.won ? 'Won' : 'Lost'}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:var(${d.won ? '--h2h-up' : '--h2h-down'});">${d.won == null ? '' : d.won ? 'W' : 'L'}</span>
-              <span title="${E(d.oppTitle || d.opp || '')}" style="font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${E(d.opp || '—')}</span>
+              <span title="${E(d.oppTitle || d.opp || '')}" style="font-size:13px; font-weight:600; line-height:1.3; white-space:normal; overflow-wrap:break-word;">${E(d.opp || '—')}</span>
               <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--h2h-grey);">${E(d.rd || '—')}</span>
-              <span title="${E(d.scoresTitle || d.scores || '')}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-soft); white-space:normal;">${E(d.scores || '—')}</span>
+              <span title="${E(d.scoresTitle || d.scores || '')}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-soft); white-space:normal;">${xSetsH(d.scores || '—')}</span>
               <span style="justify-self:center; font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:${d.sets === '—' || d.sets == null ? 'var(--h2h-grey)' : d.won ? 'var(--h2h-up)' : 'var(--h2h-down)'}; background:color-mix(in srgb, var(--h2h-white) 5%, transparent); border-radius:999px; padding:2px 9px; white-space:nowrap;">${E(d.sets == null ? '—' : d.sets)}</span>
               <span title="${E(d.h === '' ? (d.hTitle || '') : h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-text); text-align:right;">${E(d.h)}</span>
               <span title="${E(d.a === '' ? (d.aTitle || '') : h2hPriceTitle(r))}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--h2h-grey); text-align:right;">${E(d.a)}</span>
@@ -28940,7 +28942,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       } else if (ready || c.state === 'none') empty = nm + (t.grp ? ' has no matches ' + where : ' has not played ' + I.name) + winTxt + '.';
       else empty = c.state === 'failed' ? 'Prices and set scores did not load. Reopen the page to retry.' : 'Loading…';
       return `<div style="background:var(--h2h-card); border:1px solid ${W9}; border-radius:12px; display:flex; flex-direction:column; min-width:0; overflow:hidden;">
-        <div style="display:flex; align-items:center; gap:12px; padding:16px 18px 14px; min-width:0;">${xIni(p, sd, 38, 13)}<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; letter-spacing:-0.01em; white-space:normal; overflow-wrap:anywhere;">${E(nm)}</span><span style="font-size:12px; color:${G};">${E(sub)}</span></div><div style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; line-height:1;">${E(wl)}</span><span style="font-size:12.5px; font-weight:700; color:${pct ? 'var(--h2h-text)' : G};">${E(pct || (ready ? 'no matches' : ''))}</span></div></div>
+        <div style="display:flex; align-items:center; gap:12px; padding:16px 18px 14px; min-width:0;">${xAv(p, sd, 38, { fs: 13, noRing: true })}<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;"><span style="font-size:15px; font-weight:800; letter-spacing:-0.01em; white-space:normal; overflow-wrap:anywhere;">${E(nm)}</span><span style="font-size:12px; color:${G};">${E(sub)}</span></div><div style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; line-height:1;">${E(wl)}</span><span style="font-size:12.5px; font-weight:700; color:${pct ? 'var(--h2h-text)' : G};">${E(pct || (ready ? 'no matches' : ''))}</span></div></div>
         ${tiles}${rowsH}
         ${empty ? `<div style="padding:22px; text-align:center; font-size:12.5px; color:${G}; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);">${E(empty)}</div>` : ''}
       </div>`;

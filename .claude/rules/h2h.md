@@ -536,3 +536,7 @@ live calculation (Data below).
   All time (`NEWS_WINDOWS`, the News page's own list), default Last 7 days, as a chip beside the category track. The
   sub-line and the empty line name the chosen window; All time reads every tournament file of the ticker, as the News
   page does. The card still shows its newest 6 items. **Test:** `test-ten402-a.mjs` (the chip on the card).
+- **Whole-page polish (founder 2026-12-11).** (1) A set score never breaks inside a set: every list's score cell (career
+  matches against a style, Tournament record, the odds-band box) wraps between sets only (`xSetsH`). (2) The Tournament
+  record cards show the player's photo over his initials (`xAv`, no ring), like the style and Market edge cards.
+  (3) An opponent's name in those lists is never cut with dots: it wraps between words.
