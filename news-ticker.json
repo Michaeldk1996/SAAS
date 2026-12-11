@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T22:20:59.673Z",
+ "generatedAt": "2026-12-11T22:38:08.528Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,8 @@
     "fact": 4,
     "report": 12
    },
-   "latestTimestamp": "2026-12-11T22:10:51.979Z",
-   "updatedAt": "2026-12-11T22:20:59.673Z"
+   "latestTimestamp": "2026-12-11T22:28:15.485Z",
+   "updatedAt": "2026-12-11T22:38:08.528Z"
   },
   {
    "key": "tour",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T22:10:51.979Z",
+   "timestamp": "2026-12-11T22:28:15.485Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "dde05e595d2547d7",
+   "sourceHash": "ee2012eff7dcd5b1",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T22:20:59.673Z",
-   "revision": 24,
+   "revisedAt": "2026-12-11T22:38:08.528Z",
+   "revision": 25,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -233,7 +233,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T22:10:51.979Z",
+   "timestamp": "2026-12-11T22:28:15.485Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -248,10 +248,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "7c479074dcf79fd4",
+   "sourceHash": "43e71520a39f932d",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T22:20:59.673Z",
-   "revision": 25,
+   "revisedAt": "2026-12-11T22:38:08.528Z",
+   "revision": 26,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -261,7 +261,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T22:10:51.979Z",
+   "timestamp": "2026-12-11T22:28:15.485Z",
    "timestampKind": "observed (last match of the day)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -304,10 +304,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "7cb766da2a64bdaf",
+   "sourceHash": "cfca6d4c4e5d920c",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T22:20:59.673Z",
-   "revision": 24,
+   "revisedAt": "2026-12-11T22:38:08.528Z",
+   "revision": 25,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -329,7 +329,7 @@
     "endedAt": "2026-12-11T22:08:29.785Z"
    },
    "category": "Statistics",
-   "text": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.\n\nBlanch: W: 26 / UE: 20 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
+   "text": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.\n\nBlanch: W: 26 / UE: 22 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
    "ms": {
     "a": "Dar. Blanch",
     "b": "J. J. Schwaerzler",
@@ -378,7 +378,7 @@
      ],
      [
       "Ratio W/UE",
-      1.3,
+      1.18,
       0.61,
       "2"
      ],
@@ -390,7 +390,7 @@
      ],
      [
       "Unforced / point",
-      0.14,
+      0.15,
       0.22,
       "2",
       1
@@ -399,7 +399,7 @@
    },
    "baseText": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.",
    "rating": [
-    "Blanch: W: 26 / UE: 20 | DR: 2.09",
+    "Blanch: W: 26 / UE: 22 | DR: 2.09",
     "Schwaerzler: W: 19 / UE: 31 | DR: 0.48"
    ],
    "fields": {
@@ -423,7 +423,7 @@
     "winner": {
      "aces": 12,
      "winners": 26,
-     "unforcedErrors": 20,
+     "unforcedErrors": 22,
      "breakPointsSaved": 0,
      "breakPointsFaced": 1,
      "breakPointsSource": "box score"
@@ -441,8 +441,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "4844859b8bc13476",
+   "sourceHash": "d34e5c0192cb8078",
    "publishedAt": "2026-12-11T22:20:59.673Z",
+   "revisedAt": "2026-12-11T22:38:08.528Z",
+   "revision": 1,
    "file": "news-ticker/2793-2026.json"
   },
   {
