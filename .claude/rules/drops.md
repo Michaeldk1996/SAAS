@@ -312,3 +312,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   read "no real move"). The column shows the largest single DROP; a reading that went up says "price went up, no drop",
   a flat one "no real move", one price "one price so far", none "no line".
 
+
+## Markets (founder 2026-12-11, "implement all markets")
+- **Markets = the six we record at Bet105:** Match winner · Set 1 winner · Set handicap · Deciding set · Total games · Games handicap; "All markets" = their sum. The five line markets come from `line_prices_current` (the feed's `lineMarkets`: Bet105, upcoming matches only), joined to a listed Match winner selection by BOTH players' keys. **Sharp only** (Bet105 ÷ 0.9956, as Match winner): no soft book records them, so the soft side reads "No soft line". Deciding set = total sets 2.5 only (best-of-three).
+- **Total games and Games handicap read the fair line, never one line's price** (the book moves the line, not the price). Fair line = where the side is 50/50 once the margin is removed (power method per rung, straight line between rungs; `ladderOf` / `fairX`). Opening ladder = the rungs first priced within 45 min of the market's first price; a ladder needs two rungs. The card prints "fair line 22.0 → 23.0 games"; its drop = the side's no-margin price now AT THE OPENING fair line against 2.00 (`fairMove`), so every filter, sort and colour works unchanged. No fair line (one rung, or the opening line more than 1.5 games outside today's ladder) = no card, never a guess.
+- **Test:** `test-drops-v2.mjs` "fair line" and "line markets" (a ladder shifted one game reads as a drop on the Over and a rise on the Under; a started match and an unjoined player give nothing).
