@@ -265,7 +265,7 @@ test('Tournament record (round 7): a picked tournament FIXES Surface / Court spe
   assert.match(slow, /J\. Sinner On slow courts · since 2025 0–1 .* C\. Alcaraz has no matches on slow courts\.$/);
   // a condition nothing fits: "0 tournaments · none on record"; a stale window state is ignored (no Window filter)
   const grass = text(h.call(h.tourneyCard, { a, b, tourney: h.call(h.tourneyVals, a, b, { tourSel: 'Basel', tourPick: false, trSurf: 'Grass', trWin: 'w52' }) }));
-  assert.match(grass, / 0 Grass courts 0 tournaments none on record /);
+  assert.match(grass, / 0 Grass courts 0 tournaments Surface Grass Court speed All none on record /);
   assert.match(grass, /J\. Sinner has no matches on grass courts\./);
 });
 
