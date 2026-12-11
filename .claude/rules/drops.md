@@ -306,8 +306,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   reach the founder by Telegram (the watchdog). **Test:** `test-drops-v2.mjs` "no Feed disconnected banner" (stale: rows
   stay, no banner words; unreachable: no banner words).
 - **A soft-book drop is red, like a sharp drop** (founder 2026-12-11: in white it read as a different kind of figure): the
-  card's Soft books figure, the box's Soft tile and the archive's soft side. A soft rise stays grey, "No move" stays soft
-  white. **Test:** `test-drops-v2.mjs` (the soft cell's colour on a drop).
+  card's Soft books figure, the box's Soft tile and the archive's soft side. A price that went UP is green (`--do3-green`), sharp or soft (founder 2026-12-11, the site's
+  signed-value rule: down red, up green); "No move" stays soft white. **Test:** `test-drops-v2.mjs` (the soft cell's colour on a drop).
 - **"Biggest move" never calls a rise "no real move"** (founder 2026-12-11: Basile's soft books rose 26% and the card
   read "no real move"). The column shows the largest single DROP; a reading that went up says "price went up, no drop",
   a flat one "no real move", one price "one price so far", none "no line".

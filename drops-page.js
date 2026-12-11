@@ -1082,7 +1082,7 @@
     return { hasP: p, noP: !p, lead: p ? lead : '', leadD: p && lead ? 'inline' : 'none', open: p ? f2(r.o) : '', now: p ? f2(r.n) : '',
       deco: r.kind === 'drop' ? 'line-through' : 'none',
       big: r.kind === 'drop' ? r.d.toFixed(1) : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) : r.kind === 'flat' ? 'No move' : '—', pct: moved ? '%' : '',
-      c: r.kind === 'drop' ? dropC : r.kind === 'flat' ? T.text2 : T.grey,
+      c: r.kind === 'drop' ? dropC : r.kind === 'up' ? T.green : r.kind === 'flat' ? T.text2 : T.grey,   // founder 2026-12-11: a price that went up is green (the site's signed-value rule)
       fs: (r.kind === 'flat' ? Math.round(big * 0.72) : big) + 'px',
       fsM: (r.kind === 'flat' ? 15 : 21) + 'px',
       impl: moved ? sg1(r.pts) + ' pts implied' : '', implShort: moved ? r.io.toFixed(1) + '% → ' + r.inn.toFixed(1) + '%' : '',
