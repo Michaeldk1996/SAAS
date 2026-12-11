@@ -446,7 +446,8 @@ live calculation (Data below).
   fit. **Test:** with 23 meetings at 1512 no dot column sits outside the box.
 - **Tiebreaks always have their own Hot lines row** (founder 2026-12-11): after the best line per market the card
   shows "Tiebreaks · Tiebreak in match" (unless it already is the best Sets & tiebreaks line), with its rate, count and
-  dots like any line; it opens its own box. Head to Head page only; Match analysis keeps its list.
+  dots like any line; it opens its own box. The same row is on Match analysis → Form (each player's hot lines) and →
+  Head to head (`match-analysis-v2.js`); Key factors' compact lists are unchanged.
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
   and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
