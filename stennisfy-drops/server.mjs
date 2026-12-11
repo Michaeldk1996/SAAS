@@ -128,7 +128,8 @@ export function createDropsService({ readSnapshot, enrich = null, now = () => Da
       // lines: every recorded book quoting each flagged line (the pop-up); an older snapshot without it -> []
       // enrich: each row's match status and the live cut (drops.md) — rows/lines are served ONLY enriched
       const fed = enrich ? await enrich(snap) : { rows: snap.rows, lines: Array.isArray(snap.lines) ? snap.lines : [] };
-      const body = Buffer.from(JSON.stringify({ schema: 1, windowHours: snap.windowHours ?? null, rows: fed.rows, lines: fed.lines }));
+      const body = Buffer.from(JSON.stringify({ schema: 1, windowHours: snap.windowHours ?? null, rows: fed.rows, lines: fed.lines,
+        lineMarkets: Array.isArray(snap.lineMarkets) ? snap.lineMarkets : [] }));   // 2026-12-11: the Bet105 line markets, upcoming matches
       const etag = '"' + crypto.createHash('sha1').update(body).digest('base64url') + '"';
       if (etag !== state.rowsEtag) {
         state.rowsBody = body;
@@ -242,7 +243,14 @@ async function main() {
   // an idle client the server drops emits 'error' on the pool; unhandled, it would kill the process and the cache
   pool.on('error', (e) => console.log(new Date().toISOString(), `pool error (${errorCode(e)}): ${e.message}`));
   // 72 h: founder card 518c56f0 Q4 (Completed goes back 72 h)
-  const readSnapshot = async () => (await pool.query('select drops_api.snapshot($1) as j', [WINDOW_HOURS])).rows[0].j;
+  // the line markets ride the same read (founder 2026-12-11). A failed read of them never costs the snapshot: none served.
+  const LINE_SQL = `select event_key, market, side, line, price, status, open_price, open_ts, inserted_on, start_ts
+    from public.line_prices_current where book = 'bet105' and start_ts > now()`;
+  const readSnapshot = async () => {
+    const j = (await pool.query('select drops_api.snapshot($1) as j', [WINDOW_HOURS])).rows[0].j;
+    try { if (j) j.lineMarkets = (await pool.query(LINE_SQL)).rows; } catch (e) { console.log(new Date().toISOString(), `line markets read failed (${errorCode(e)})`); }
+    return j;
+  };
   const origins = (process.env.ALLOWED_ORIGINS || DEFAULT_ORIGINS.join(',')).split(',').map((s) => s.trim()).filter(Boolean);
   const log = (m) => console.log(new Date().toISOString(), m);
   // the api-tennis key comes from the Fly secret only, and is never logged (status.mjs reports codes)

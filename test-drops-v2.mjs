@@ -452,3 +452,65 @@ test('the card colours a soft-book drop like a sharp drop', async () => {
   const up = rows.find((r) => /^\+/.test(r.so.big)); assert.ok(up, 'control: the fixture holds a soft rise'); assert.equal(up.so.c, 'var(--do3-green)', 'a price that went up is green');
 });
 
+
+// ---- line markets (founder 2026-12-11: "implement all markets" + the fair line for totals / games handicap) ----
+test('fair line: the 50/50 line is read off the ladder, and a shifted line reads as a dropped price', () => {
+  // Under 21.5 at 2.20 / Over 1.70, Under 22.5 at 1.70 / Over 2.20 -> the fair line sits exactly between: 22.0
+  const open = M.ladderOf([{ x: 21.5, a: 2.20, b: 1.70 }, { x: 22.5, a: 1.70, b: 2.20 }]);
+  assert.equal(M.fairX(open).toFixed(2), '22.00');
+  // the book moves the whole ladder one game down: lines 20.5 / 21.5 with the same prices -> fair line 21.0
+  const now = M.ladderOf([{ x: 20.5, a: 2.20, b: 1.70 }, { x: 21.5, a: 1.70, b: 2.20 }]);
+  const fm = M.fairMove(open, now);
+  assert.equal(fm.x0.toFixed(1), '22.0'); assert.equal(fm.x1.toFixed(1), '21.0');
+  assert.equal(fm.first, 2);
+  assert.ok(fm.now < 2, 'the Under at the opening line is now shorter than 2.00: ' + fm.now);
+  // nothing moved -> no drop; one rung only -> no fair line (a dash, never a guess)
+  assert.equal(M.fairMove(open, open).now.toFixed(3), '2.000');
+  assert.equal(M.fairX(M.ladderOf([{ x: 21.5, a: 1.9, b: 1.9 }])), null);
+  assert.equal(M.fairMove(M.ladderOf([{ x: 21.5, a: 1.9, b: 1.9 }]), now), null);
+  // the opening line far outside today's ladder is not extrapolated
+  assert.equal(M.fairMove(open, M.ladderOf([{ x: 14.5, a: 2.2, b: 1.7 }, { x: 15.5, a: 1.7, b: 2.2 }])), null);
+});
+test('line markets: every market gets its selections, joined by player key, pre-match only', () => {
+  const now = Date.parse('2026-12-11T10:00:00Z'), st = '2026-12-11T18:00:00Z', t0 = '2026-12-11T06:00:00Z', t1 = '2026-12-11T09:00:00Z';
+  const base = [{ id: 'a|b|a', mk: 'mw', side: 'Al Pha', opp: 'Be Ta', playerA: 'Al Pha', playerB: 'Be Ta', tier: 'ATP', bk: {} },
+    { id: 'a|b|b', mk: 'mw', side: 'Be Ta', opp: 'Al Pha', playerA: 'Al Pha', playerB: 'Be Ta', tier: 'ATP', bk: {} }];
+  const keyOf = (n) => ({ 'Al Pha': '11', 'Be Ta': '22' })[n] || null;
+  const R = (market, side, line, open, price, extra) => Object.assign({ event_key: 9, market, side, line, open_price: open, price, status: 'ok', open_ts: t0, inserted_on: t1, start_ts: st }, extra);
+  const rows = [
+    R('ml1', '11', 0, 1.80, 1.60), R('ml1', '22', 0, 2.00, 2.30),
+    R('sh', '11', -1.5, 2.60, 2.40), R('sh', '22', 1.5, 1.50, 1.55),
+    R('ts', 'over', 2.5, 2.50, 2.30), R('ts', 'under', 2.5, 1.50, 1.58), R('ts', 'over', 3.5, 2.0, 1.9),
+    R('tg', 'under', 21.5, 2.20, null, { status: 'withdrawn' }), R('tg', 'over', 21.5, 1.70, null, { status: 'withdrawn' }),
+    R('tg', 'under', 22.5, 1.70, 2.20), R('tg', 'over', 22.5, 2.20, 1.70),
+    R('tg', 'under', 23.5, null, 1.70, { open_ts: null }), R('tg', 'over', 23.5, null, 2.20, { open_ts: null }),
+    R('gh', '11', -3.5, 2.10, 1.80), R('gh', '22', 3.5, 1.75, 2.05), R('gh', '11', -2.5, 1.75, 1.55), R('gh', '22', 2.5, 2.10, 2.45),
+  ];
+  const out = M.marketSels(rows, base, keyOf, now), by = (k) => out.filter((s) => s.mk === k);
+  assert.equal(String(Object.keys(M.MK)), 'mw,s1,sh,ds,tg,gh');
+  assert.equal(by('s1').length, 2); assert.equal(by('sh').length, 2); assert.equal(by('ds').length, 2);
+  assert.equal(by('tg').length, 2); assert.equal(by('gh').length, 2);
+  const s1 = by('s1').find((s) => s.side === 'Al Pha');
+  assert.equal(s1.mkTitle, 'Al Pha to win set 1');
+  assert.ok(Math.abs(s1.bk.Pinnacle.first - 1.80 / 0.9956) < 1e-9 && Math.abs(s1.bk.Pinnacle.now - 1.60 / 0.9956) < 1e-9, 'Bet105 / 0.9956, as Match winner');
+  assert.equal(by('ds').map((s) => s.mkTitle).sort().join('|'), 'Deciding set: no|Deciding set: yes');   // the 3.5 line is not a deciding set
+  // Total games: the ladder opened 21.5 / 22.5 (fair 22.0) and now stands 22.5 / 23.5 (fair 23.0) -> Over shortened
+  const ov = by('tg').find((s) => /over/.test(s.mkTitle)), un = by('tg').find((s) => /under/.test(s.mkTitle));
+  assert.match(ov.flTxt, /^fair line 22\.0 → 23\.0 games$/);
+  assert.ok(ov.bk.Pinnacle.now < ov.bk.Pinnacle.first && un.bk.Pinnacle.now > un.bk.Pinnacle.first, 'the Over dropped, the Under rose');
+  assert.equal(ov.matchLevel, 'Al Pha v Be Ta');
+  // Games handicap: Al Pha's fair handicap moved towards him (he needs fewer games)
+  const gh = by('gh').find((s) => s.side === 'Al Pha');
+  assert.match(gh.flTxt, /^fair line −\d\.\d → −\d\.\d games$/);
+  assert.ok(gh.bk.Pinnacle.now < gh.bk.Pinnacle.first);
+  // a started match, or a match whose players are not both listed, gives nothing
+  assert.equal(M.marketSels(rows.map((r) => Object.assign({}, r, { start_ts: '2026-12-11T09:00:00Z' })), base, keyOf, now).length, 0);
+  assert.equal(M.marketSels(rows, base.slice(0, 1), keyOf, now).length, 0);
+  assert.equal(M.marketSels(rows, base, () => null, now).length, 0);
+});
+test('line markets: the feed service serves them and the page reads them', () => {
+  const srv = fs.readFileSync(new URL('./stennisfy-drops/server.mjs', import.meta.url), 'utf8');
+  assert.match(srv, /lineMarkets: Array\.isArray\(snap\.lineMarkets\)/);
+  assert.match(srv, /from public\.line_prices_current where book = 'bet105' and start_ts > now\(\)/);
+  assert.match(SRC, /st\.lineRows = Array\.isArray\(x\[1\]\.json\.lineMarkets\)/);
+});
