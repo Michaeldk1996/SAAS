@@ -110,7 +110,7 @@ test('r4 fix 3: the meetings box — Sets "pS–oS", a retirement "—"', () => 
   const F = [mk(0, 2), mk(3, 1), mk(1, 0, { ret: true }), mk(null, null)];
   h.state.h2hBox = true;
   const box = h.call(h.h2hBoxHTML, { a: A, b: B, h2h: { F, all: F, surf: 'all', aS: 'Sinner', bS: 'Alcaraz', aName: 'J. Sinner', bName: 'C. Alcaraz' } });
-  const sets = [...box.matchAll(/<span style="font-family:'IBM Plex Mono',monospace; font-size:11\.5px; font-weight:700; color:[^;]+;">([^<]*)<\/span>/g)].map(m => m[1]);
+  const sets = [...box.matchAll(/<span data-h2h-setpill [^>]*>([^<]*)<\/span>/g)].map(m => m[1]);
   assert.deepEqual(sets.sort(), ['0–2', '3–1', '—', '—'].sort());
   assert.ok(!sets.some(x => / |-/.test(x)), 'no space, no hyphen');
 });

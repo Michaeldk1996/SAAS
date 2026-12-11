@@ -199,7 +199,7 @@ test('the record box: four tiles in the design\'s order, the head avatars are ph
   assert.equal((box.match(/class="sf-ph" data-k="1980"/g) || []).length >= 1, true);
   assert.equal((box.match(/class="sf-ph" data-k="2072"/g) || []).length >= 1, true);
   assert.match(t, /Meetings \? 4 on record/);
-  assert.match(box, /grid-template-columns:48px 12px minmax\(0,1\.8fr\) 36px 40px minmax\(0,1\.1fr\) 46px 46px/);
+  assert.match(box, /grid-template-columns:52px 12px minmax\(0,1\.3fr\) 36px 56px minmax\(0,1\.5fr\) 46px 46px/);
 });
 
 test('fix 4: a player under the 10-match floor in the last 52 weeks reads the same file\'s since-March-2024 window, labelled in the "?"', () => {
