@@ -719,7 +719,7 @@ test('a hot line opens its meetings (newest first) with Covered / Last five / av
   assert.match(text(det[0][2]), /^25\.10\.25 /, 'newest first');
   // round 7: the event cell is two lines — the event · round over "<surface> · indoor" (xEvSub, + the season's speed)
   assert.match(det[0][2], /<span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:13px; font-weight:600;[^"]*">Swiss Indoors · F<\/span><span style="font-size:11\.5px; color:var\(--h2h-grey\); white-space:nowrap;">Hard · indoor<\/span><\/span>/);
-  assert.match(text(open), /Best of 3 only · newest first · click a meeting for its statistics/, 'the detail head names the line\'s basis');
+  assert.match(text(open), /Sinner v Alcaraz · Best of 3 only · newest first/, 'the box head names the pair and the line\'s basis');
   runH(h, det[0][1]);
   assert.equal(h.sheets.length, 1, 'the row opened the shared sheet (fhOpenSheet)');
   assert.equal(h.sheets[0], h.view().h2h.F[2].mid);

@@ -68,9 +68,11 @@ test('fix 3 + TEN-437: a Bet365 meeting row carries the tab\'s "B" marker and th
   assert.match(b, /<span title="Bet365 closing odds, Pinnacle not available" style="[^"]*">2\.00<sup/, 'A\'s price carries the hover naming the book (founder 2026-10-16, TEN-437)');
   assert.match(b, /<span title="Bet365 closing odds, Pinnacle not available" style="[^"]*">1\.80<\/span>/, 'and B\'s price');
   // the "?" states the rule the old ledger footnote carried (no footnotes on this page): the books, the B mark when a row carries it
-  assert.match(b, /class="x-help" title="Newest first\. The result is shown from Alcaraz&#39;s side\. The two columns under the avatars are each player&#39;s closing price \(Pinnacle, else Bet365; a B marks a Bet365 price\)\. Hover a price for its source\. Click a meeting for its statistics\."/);
+  assert.match(b, /data-h2hq="help:meetings"/, 'the list "?" is the page help box (founder 2026-12-11)');
+  h.state.frOpen = 'help:meetings'; const bH = boxOf(h, [meeting({ date: '2026-04-12', book: 'B' }), meeting({ date: '2025-11-16', book: 'P' })]); h.state.frOpen = null;
+  assert.match(bH.replace(/<[^>]+>/g, '|'), /\|Result\|+Shown from Alcaraz&#39;s side\. Newest first\.\|[\s\S]*\|Prices\|+The two columns under the avatars are each player&#39;s closing price \(Pinnacle, else Bet365; a B marks a Bet365 price\)\. Hover a price for its source\.\|[\s\S]*\|Click\|+A meeting opens its statistics\.\|/);
   // a Pinnacle (approx.) price is named with its count in the same "?" (the old h2hPxNote disclosure)
-  const bA = boxOf(h, [meeting({ date: '2026-04-12', book: 'A', src: 'at' }), meeting({ date: '2025-11-16', book: 'P' })]);
+  h.state.frOpen = 'help:meetings'; const bA = boxOf(h, [meeting({ date: '2026-04-12', book: 'A', src: 'at' }), meeting({ date: '2025-11-16', book: 'P' })]); h.state.frOpen = null;
   assert.match(bA, /Pinnacle \(approx\.\) on 1: a snapshot, not a confirmed close/);
   // control: the shared Match analysis renderer still draws a mark for a host that asks for one (Match analysis keeps its B)
   const mr = new Function(`${slice('escapeHtml')}\nconst MA_ROW_COLS = '1fr', MA_ROW_GAP = '0';\n${slice('maMatchRowsHtml')}\nreturn maMatchRowsHtml;`)();

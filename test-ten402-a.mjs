@@ -245,14 +245,13 @@ test('Model: any pair gets a price — p from the engine file, plus the margin: 
   // owner 2026-11-30: the "?" opens a box of short plain lines on a click (as on the player profile); closed, the card
   // carries no explanation at all (founder 2026-11-20: never in the card body), and no hover block
   assert.doesNotMatch(html2, /Win chance|Elo base|model layers|Elo only|Elo alone|Elo-only|data-h2h-help/, 'closed: no explanation in the card');
-  assert.match(html2, /<span class="x-help" data-hid="\d+" title="About this box"/, 'the "?" is a click target');
+  assert.match(html2, /<span class="x-help" data-h2hq="help:model" data-hid="\d+" title="About this box"/, 'the "?" opens on hover (data-h2hq) and pins on a click');
   h.state.frOpen = 'help:model';
   const box = (/<span data-h2h-help="model"[\s\S]*?<\/span>\s*<\/span><\/div>/.exec(h.modelCard({ model: v })) || [''])[0].replace(/<[^>]+>/g, '|');
   h.state.frOpen = null;
-  assert.match(box, /\|Price\|+The price we expect a bookmaker to open at\. For hard courts, best of 3\.\|/, 'Price, with the context of the chips');
-  assert.match(box, /\|Range\|+From ratings only, Elo \(A\. One 2\.79 · B\. Two 1\.48\) to our full model \(A\. One 2\.90 · B\. Two 1\.45\)\.\|/, 'the range is explained (founder fix 1, 2026-11-26)');
+  assert.match(box, /\|Price\|+The price we expect a bookmaker to open at: from Elo ratings alone to our full model\. Hard courts, best of 3, 3\.4% margin included\.\|/, 'ONE Price line: the range, the chips\' context and the margin (founder 2026-12-11)');
   assert.match(box, /\|Win chance\|+A\. One 33% · B\. Two 67%, from the full model\.\|/, 'each player’s win chance');
-  assert.match(box, /\|Margin\|+The price includes a typical bookmaker margin of 3\.4%\.\|/, 'the margin');
+  assert.doesNotMatch(box, /\|Range\||\|Margin\|/, 'no Range / Margin rows: key lines only');
 });
 test('Model: a context the engine could not price, a player outside the file, a failed load — a reason, never a price', async () => {
   const h = await modelHarness(FILES); h.modelVals(A, B, {}); await h.settle();
@@ -339,11 +338,11 @@ test('Playing style radar (20 Nov §3, design 1a): round rings + 6% spokes on vi
   assert.doesNotMatch(text(c), /Playing style|Since Mar 2024|x-sw|\?/);
   assert.doesNotMatch(c, /class="x-sw|x-help/);
   { const hp = h.call(h.dnaHelp, dnaView());   // owner 2026-11-30: short plain lines for the "?" box — Shape, Rows, Window
-    assert.deepEqual(Array.from(hp.rows, r => r[0]), ['Shape', 'Serve', 'Return', 'Pressure', 'Dominance', 'Rows', 'Window']);
+    assert.deepEqual(Array.from(hp.rows, r => r[0]), ['Shape', 'Ratings', 'Rows', 'Window']);
     assert.equal(hp.rows[0][1], 'Where each player stands against the tour on five ratings. Blue is J. Sinner, white is C. Alcaraz.');
-    assert.equal(hp.rows[5][1], 'The figure in the middle is the gap between the two players. The bar points to the better one. Level means equal.');
-    assert.equal(hp.rows[4][1], 'Return points won % ÷ serve points lost %.');
-    assert.equal(hp.rows[6][1], 'Last 52 weeks. Elo is this week’s on hard.'); }
+    assert.equal(hp.rows[2][1], 'The figure in the middle is the gap between the two players. The bar points to the better one. Level means equal.');
+    assert.equal(hp.rows[1][1], 'Serve, Return, Under pressure and Dominance ratio are built from his match statistics. Higher is better.');
+    assert.equal(hp.rows[3][1], 'Last 52 weeks. Elo is this week’s on hard.'); }
   assert.deepEqual([...c.matchAll(/class="x-av"[^>]*box-shadow:0 0 0 2px ([^;]+);/g)].map(m => m[1]), ['var(--h2h-blue)', 'var(--h2h-text)'], 'A ring blue, B ring white');
 });
 test('founder ruling 1 (2026-11-16) + 20 Nov §1 order: the face-to-face rows print the better figure white 800 and the other grey 500 (H2H_FTF_LEAD_EMPHASIS); a tie and a dash mark neither; the lean bar goes toward the better player', () => {

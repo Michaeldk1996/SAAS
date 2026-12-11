@@ -395,6 +395,21 @@ live calculation (Data below).
 - **Hot lines "Show all lines (N)"**: N = the lines with an eligible meeting in the CURRENT scope (Sections → Hot lines).
   No line prices on this page (it is tied to no match).
 
+## Profile polish applied to this page, pass 1 (founder 2026-12-11: "the same rules")
+- **Every "?" opens on hover and closes when the pointer leaves** the icon and its box (180 ms); a click pins it until
+  closed (×, a click outside, Esc). One box look everywhere: the section "?"s and the "?" inside the meetings box and
+  the band box (short label · text lines, never one long hover sentence). Supersedes "opens on a click, no hover
+  block" (2026-11-30). **Test:** hover the Model "?", move away: no help box is left on screen.
+- **A "?" carries the key lines only.** Model: Price (one line: the range, the chips' context, the margin) · Win
+  chance · Shape · Ratings (one line, no formulas) · Rows · Window, plus a thin-sample note when one applies. Market
+  edge: Edge · Line · Return · Grey · Prices · Click. **Test:** the Model help box is under 420px tall at 1512
+  (`test-ten402-a.mjs`, `test-h2h-1117.mjs`).
+- **A hot line opens a box on top, never a drop-down under its row** (the band box's shell: title, "A v B · basis ·
+  newest first", the three tiles, the meetings list). The row keeps no open state and no turned chevron. **Test:** click
+  a line: `[data-h2h-hotbox]` covers the page and nothing is inserted under the row (`test-ten402-b.mjs`).
+- **The band box marks each match W or L** (mono 11.5 / 700, `--h2h-up` / `--h2h-down`), never a bare coloured dot.
+- **Esc closes an open box** (meetings, band, hot line), after the match sheet on top of it.
+
 ## Backing him shows its yield (founder 2026-12-11)
 - **The Tournament card's "Backing him" tile prints the yield under the figure**, as the Player Profile does
   (`player-profile.md` "Backing him = % of bankroll"): the figure is % of bankroll at a flat 1% stake, the line under it
