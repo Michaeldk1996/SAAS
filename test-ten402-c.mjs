@@ -149,15 +149,25 @@ test('Market edge (founder 2026-11-19): a band row and a tile open his matches i
   assert.equal(h.state.mBand, bi, 'and still filters the return chart to it (the design)');
   const pop = h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, {}), showBody: true });
   const t = text(pop);
-  assert.match(t, /L\. Large · Favourite · 1\.36–1\.50 Last 52 weeks · closing odds/);
+  assert.match(t, /L\. Large · Favourite · 1\.36–1\.50 \? Last 52 weeks · closing odds/);
   // founder 2026-12-11: the profile's band box — its own filters, then Win rate · Market expected · Backing him · Losses
-  assert.match(t, /12 matches All surfaces All formats All speeds All styles All ranks/, 'the box carries its own filters');
+  assert.match(t, /12 matches Last 52 weeks All surfaces All formats All speeds All styles All ranks/, 'the box carries its own filters');
   assert.match(t, /Win rate 75\.0% 9–3 · 12 matches Market expected 66\.7% \+8\.3pp actual vs implied Backing him \+1\.50% \+12\.5% yield · 12 priced Losses 3 expected 4\.0 · shortest 1\.50/);
-  h.state.meBox = { i: 0, k: bi, f: { fmt: 5 } };   // none of his 12 is a best-of-five
+  h.state.meBox = { i: 0, k: bi, f: { meFmt: 5 } };   // none of his 12 is a best-of-five
   const none = text(h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, {}), showBody: true }));
-  assert.match(none, /0 of 12 matches Clear /, 'a filter counts against the whole band and offers Clear');
+  assert.match(none, /0 matches Reset /, 'a box filter away from the page\'s offers Reset');
   assert.match(none, /No match in this band with these filters/);
   assert.doesNotMatch(none, /Win rate|Backing him/, 'no tiles over an empty list');
+  h.state.meBox = { i: 0, k: bi };
+  // the box opens on the page's own picks: the page on Career -> the box on Career, with nothing to reset
+  const car = text(h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, { mScope: 'career' }), showBody: true }));
+  assert.match(car, /Career · closing odds 12 matches Career All surfaces/);
+  assert.doesNotMatch(car, / Reset /, 'the page\'s picks are the box\'s defaults, not a change');
+  // ...and a Window picked in the box changes the box only
+  h.state.meBox = { i: 0, k: bi, f: { mScope: 'career' } };
+  const own = text(h.call(h.meBoxHTML, { a: L, b: L, market: h.call(h.marketVals, L, L, {}), showBody: true }));
+  assert.match(own, /Career · closing odds 12 matches Reset Career /);
+  assert.notEqual(h.state.mScope, 'career', 'the page keeps its own window');
   h.state.meBox = { i: 0, k: bi };
   assert.equal((pop.match(/class="seg x-row" data-hid/g) || []).length, 12, 'every priced match is a row');
   assert.doesNotMatch(pop, /box-shadow:0 0 0 2px/, 'no ring around his avatar');
