@@ -153,4 +153,8 @@ founder-accepted 12a map (TEN-376 document `plan` §2, Q2), is how an old value 
   `match-analysis-v2.js`): 34px high, padding 0 14, radius 9, the page's lifted tone, 1px 14% white edge, 12.5 / 600 in
   primary text, centred in its foot on a 6% hairline. Never blue link text. Applied on Match analysis, Head to Head
   (career matches against a style, Tournament record, Hot lines) and the Database line boxes (`.db3-more`).
+  Also (same day, "put those other show links on the same button too"): Player Profile → Recent form "See all N
+  results" / "Show the last N"; Tournaments → Reports "Show all"; News "Read more" / "Show less" / "Show N more
+  topics"; Series "Show all levels (N)" (Series has no 14% edge token:
+  `--edge-16`).
   **Test:** no "Show … more matches" on the site is drawn in a link blue; each has a 34px box with a 14% edge.

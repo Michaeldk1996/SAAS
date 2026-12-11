@@ -1798,9 +1798,9 @@
       // (an affordance promises content). N = every form row in the window under the current filters.
       if (ordered.length > LEDGER_CAP) {
         foot = '<div style="display:flex;justify-content:center;padding-top:16px;">' +
-          '<span data-pp2="ledger-more" style="display:flex;align-items:center;gap:9px;font-size:13px;' +
-            'font-weight:700;color:' + (state.ledgerExpanded ? 'var(--text)' : 'var(--link)') + ';' +
-            'padding:10px 18px;border:1.25px solid var(--line);border-radius:11px;cursor:pointer;">' +
+          '<span data-pp2="ledger-more" style="display:inline-flex;align-items:center;height:34px;box-sizing:border-box;font-size:12.5px;' +
+            'font-weight:600;color:var(--text);background:var(--pp-x-lifted);white-space:nowrap;' +
+            'padding:0 14px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);border-radius:9px;cursor:pointer;">' +   // founder 2026-12-11: the site's one "show more" button
             (state.ledgerExpanded ? 'Show the last ' + LEDGER_CAP : 'See all ' + ordered.length + ' results') +
           '</span></div>';
       }

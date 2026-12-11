@@ -916,7 +916,7 @@ test('Colour (series-v2): no blue in the sheet; links only on Clear; green / red
   const rule = sel => { const i = CSS.indexOf('\n' + sel + ' {'); assert.ok(i >= 0, sel); return CSS.slice(i, CSS.indexOf('}', i)); };
   assert.ok(!/--bar\b|--viz-lead|--hot-dot|--open-card|--pro\b|--link\)[^]*sr-ov/.test(CSS.replace(/\[data-page="series"\] \.sr-clear[^}]*\}/, '')), 'a blue token is used');
   const links = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--link\)/g)].map(m => m[1].trim());
-  assert.deepEqual(links, ['[data-page="series"] .sr-clear, [data-page="series"] .sr-alllevels'], 'links: ' + JSON.stringify(links));   // owner 2026-12-01: + Show all levels
+  assert.deepEqual(links, ['[data-page="series"] .sr-clear'], 'links: ' + JSON.stringify(links));   // founder 2026-12-11: Show all levels is the white button, no longer a link
   const signed = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--(pos|neg)\)/g)].map(m => m[1].trim());
   assert.deepEqual(signed, ['.sr-ov .sr-mrow .sr-mres.sr-w', '.sr-ov .sr-mrow .sr-mres.sr-l'], 'green / red outside the result marks: ' + JSON.stringify(signed));
   const card = rule('[data-page="series"] .sr-card');

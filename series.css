@@ -118,11 +118,18 @@
   background: var(--card); box-shadow: var(--top-light); border-radius: 16px; padding: 28px 24px;
   display: flex; align-items: baseline; gap: 12px; font-size: 13.5px; color: var(--text-soft);
 }
-[data-page="series"] .sr-clear, [data-page="series"] .sr-alllevels {
+[data-page="series"] .sr-clear {
   background: none; border: 0; padding: 0; cursor: pointer;
   font-family: var(--font-words); font-size: 13.5px; font-weight: 600; color: var(--link);
 }
-[data-page="series"] .sr-clear:hover, [data-page="series"] .sr-alllevels:hover { text-decoration: underline; }
+[data-page="series"] .sr-clear:hover { text-decoration: underline; }
+/* founder 2026-12-11: "Show all levels" is the site's one "show more" button, never link text */
+[data-page="series"] .sr-alllevels {
+  display: inline-flex; align-items: center; height: 34px; box-sizing: border-box; padding: 0 14px; border-radius: 9px;
+  background: var(--inner); border: 1px solid var(--edge-16); cursor: pointer; white-space: nowrap;
+  font-family: var(--font-words); font-size: 12.5px; font-weight: 600; color: var(--text);
+}
+[data-page="series"] .sr-alllevels:hover { border-color: var(--edge-24); }
 
 /* ── 5 · match sheet (series-v2, README §5): Count-tile header, one row grammar, a bare foot. Tokens: the design tiles
  * tiles = --inner (layer rule: no child darker than its card), 5% = --line, 6% = --edge-6, 7% = --edge-7, 9% = --edge-10,
