@@ -441,6 +441,12 @@ live calculation (Data below).
   back; the other tiles keep the whole selection. A role with no priced meeting is a dash and not clickable. Opening
   another line clears the role. **Test:** with "As favourite" on, every listed meeting has that player at the shorter
   price and the row count equals the tile's n.
+- **The all-lines box holds its table** (founder 2026-12-11: "the content goes outside the boxes"): the box widens
+  with the number of meetings (860 to 1240px) and the table scrolls sideways inside its card when it still does not
+  fit. **Test:** with 23 meetings at 1512 no dot column sits outside the box.
+- **Tiebreaks always have their own Hot lines row** (founder 2026-12-11): after the best line per market the card
+  shows "Tiebreaks · Tiebreak in match" (unless it already is the best Sets & tiebreaks line), with its rate, count and
+  dots like any line; it opens its own box. Head to Head page only; Match analysis keeps its list.
 - **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
   players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
   and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
