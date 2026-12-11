@@ -21,6 +21,7 @@
   var POLL_MS = 30000;               // the endpoint's own read cadence; polling faster reads nothing new
   var AMBER_AFTER_S = 90;            // 3x the read interval (drops.md)
   var DISCONNECTED_AFTER_S = 300;    // 5 min (drops.md): the "Feed disconnected" banner
+  var PIN_RECHECK_MS = 15 * 60e3;   // founder 2026-12-11: an open tab re-asks a card's shard while it has no Pinnacle line
   var QUOTING_MS = 24 * 3600e3;      // an endpoint book not seen for 24 h is not quoting (drops.md)
   var CHART_MS = 24 * 3600e3;        // the chart is "Last 24 hours"
   var H = 3600e3;
@@ -1685,7 +1686,8 @@
     var b = board(), ni = 0, np = 0;
     try { ni = typeof playerIndex !== 'undefined' && playerIndex ? playerIndex.length : 0; } catch (e) { ni = 0; }           // eslint-disable-line no-undef
     try { np = typeof ppRosterMap === 'function' ? Object.keys(ppRosterMap()).length : (typeof playerProfiles !== 'undefined' && playerProfiles ? Object.keys(playerProfiles).length : 0); } catch (e) { np = 0; }   // eslint-disable-line no-undef
-    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + st.shardTick + '|' + ni + '|' + np;   // names follow the roster as it loads
+    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + st.shardTick + '|' + ni + '|' + np   // names follow the roster as it loads
+      + '|' + Math.floor(Date.now() / PIN_RECHECK_MS);   // and a card without Pinnacle is asked again every PIN_RECHECK_MS
     if (st.metaSig === sig) return;
     st.metaSig = sig;
     st.sels.forEach(function (s) {
@@ -1698,8 +1700,13 @@
       s.round = m.card && typeof roundBadgeText === 'function' && m.card.tournamentRound ? roundBadgeText(m.card.tournamentRound) : null;   // eslint-disable-line no-undef
       if (s.pin105) s.bk.Pinnacle = s.pin105; else delete s.bk.Pinnacle;   // Bet105 / 0.9956 until a card's own Pinnacle line replaces it
       if (m.card) {
+        // founder 2026-12-11: no Pinnacle line yet -> ask the card's shard again, at most every PIN_RECHECK_MS
+        if (m.card._oddsLoaded && !pinnacleOf(m.card.oddsMovement && m.card.oddsMovement.chart, m.cardSide, null)
+            && Date.now() - (m.card._doShardAt || 0) >= PIN_RECHECK_MS && typeof forgetOddsShard === 'function') {   // eslint-disable-line no-undef
+          forgetOddsShard(m.card); m.card._doShardAsked = false;   // eslint-disable-line no-undef
+        }
         if (!m.card._oddsLoaded && !m.card._doShardAsked && typeof ensureOddsMovement === 'function') {   // eslint-disable-line no-undef
-          m.card._doShardAsked = true;
+          m.card._doShardAsked = true; m.card._doShardAt = Date.now();
           ensureOddsMovement(m.card).then(function () { st.shardTick = (st.shardTick || 0) + 1; render(); }).catch(function () {});   // eslint-disable-line no-undef
         }
         var chart = m.card._oddsLoaded && m.card.oddsMovement ? m.card.oddsMovement.chart : null;

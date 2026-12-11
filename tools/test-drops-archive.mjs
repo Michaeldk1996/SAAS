@@ -95,5 +95,20 @@ await t('the SQL: insert-only, decided matches only (no walkover), one api-tenni
   assert.match(read('stennisfy-drops/Dockerfile'), /COPY server\.mjs status\.mjs archive\.mjs/);
 });
 
+await t('founder 2026-12-11: the sharp reading is Pinnacle\'s own Oddspapi series when captured (its real opener at its real time); one price or none -> Bet105 / 0.9956', () => {
+  const withPin = { ...REC, pin: [[at(-2), 2.20], [at(2), 1.95], [at(8), 1.70]] };
+  const r = summarise(withPin, null);
+  assert.equal(r.sharp.src, 'Pinnacle'); assert.equal(r.sharp.o, 2.2); assert.equal(r.sharp.oAt, at(-2), 'the opener at Pinnacle\'s own first tick');
+  assert.equal(r.sharp.c, 1.7, 'its close is Pinnacle\'s last pre-start price, never Bet105\'s');
+  assert.equal(JSON.stringify(r.sharp.line.map((p) => p[1])), '[2.2,1.95,1.7]', 'one source: no Bet105 point spliced in');
+  for (const pin of [null, [], [[at(1), 2.0]]]) {
+    const b = summarise({ ...REC, pin }, null);
+    assert.equal(b.sharp.src, 'Bet105'); assert.equal(b.sharp.o, 2.11, 'the Bet105 / 0.9956 stand-in');
+  }
+  const sql = read('tools/drops-archive.sql');
+  assert.match(sql, /function drops_archive\.pin\(/); assert.match(sql, /'pin', drops_archive\.pin\(r\.event_key, r\.side, r\.start_at\)/, 'read() adds each record\'s series, cut at its verified start');
+  assert.match(sql, /label = 'Pinnacle \+30s'/);
+});
+
 console.log(`test-drops-archive: ${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

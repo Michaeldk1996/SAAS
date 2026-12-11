@@ -32,14 +32,14 @@ const CARD = { id: 'upcoming-999', p1: 'A. Alpha', p2: 'B. Beta', p1Key: 11, p2K
 const CHART = { books: { 'Pinnacle +30s': { p1: [[iso(22), 2.12], [iso(8), 1.9], [iso(4), 1.46]], p2: [[iso(22), 1.8], [iso(4), 2.85]] } },
   meta: { 'Pinnacle +30s': { source: 'Oddspapi', checkedAt: iso(0.2) } } };
 
-function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null } = {}) {
+function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null, clock = null, shard = null } = {}) {
   const mk = () => { const o = { _h: '', _l: {}, addEventListener(t, f) { (o._l[t] = o._l[t] || []).push(f); }, contains: () => false, querySelectorAll: () => [], querySelector: () => null,
     closest: () => ({ classList: { contains: () => true } }) }; Object.defineProperty(o, 'innerHTML', { get: () => o._h, set: (v) => { o._h = v; } }); return o; };
   const root = mk(), ov = mk(); ov.remove = () => { mounted = false; };
   let mounted = false; const timers = []; const winL = {};
   const status = { generatedAt: new Date(NOW - ageS * 1000).toISOString(), serverNow: new Date(NOW).toISOString(), ageS };
   const res = (b) => ({ status: 200, ok: true, headers: { get: () => '"e"' }, json: async () => b });
-  class FD extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } }
+  class FD extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return clock ? clock() : NOW; } }
   const sb = {
     document: { readyState: 'complete', activeElement: null, querySelector: () => null, addEventListener() {}, head: { appendChild() {} },
       getElementById: (id) => (id === 'dropsRoot' ? root : id === 'do3Overlay' ? (mounted ? ov : null) : id === 'dropsTabBtn' ? { style: {} } : null),
@@ -49,7 +49,8 @@ function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP
     cardStartMs: () => NOW + 6 * H, openAnalysisModal: (id) => { sb._opened = id; }, requestAnimationFrame: (f) => f(), innerWidth: width, scrollTo() {},
     newsPlayerName: (k, n) => ({ 11: 'A. Alpha-Profile', 22: 'B. Beta-Profile' }[k] || n), sfEventName: (raw) => (raw === 'ATP Testville' ? 'Testville Open' : raw),
     playerPhotoImg: (k, n) => '<img class="sf-ph" data-key="' + k + '" alt="' + n + '">',
-    ensureOddsMovement: async (m) => { m._oddsLoaded = true; m.oddsMovement = { chart: CHART }; },
+    ensureOddsMovement: async (m) => { m._oddsLoaded = true; m.oddsMovement = { chart: shard ? shard.chart() : CHART }; if (shard) shard.asks++; },
+    forgetOddsShard: shard ? (m) => { shard.forgets++; m._oddsLoaded = false; } : undefined,
     fetch: async (u) => { if (!reachable) throw new Error('down'); if (String(u).endsWith('/archive.json')) { if (!archive) throw new Error('no archive'); return res(archive); }
       return res(String(u).endsWith('/status.json') ? status : { schema: 1, windowHours: 72, rows, lines }); },
     setTimeout: (f, ms) => { timers.push(ms); return timers.length; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
@@ -328,6 +329,24 @@ test('colour: the design\'s colours read through tokens only; red only on drop f
   assert.ok((SRC.match(/var\(--do2-red\)/g) || []).length >= 1);
   assert.match(read('tokens.css'), /--do3-edge-5: rgba\(255, 255, 255, 0\.05\);/);
   assert.match(CSS, /\[data-page="drops"\] \.do3-wrap \*, \.do3-ov, \.do3-ov \* \{ box-sizing: content-box; \}/, 'the design is drawn on the browser\'s default box model');
+});
+
+test('founder 2026-12-11: an open tab asks a card\'s shard again every 15 min while it has no Pinnacle line, then shows Pinnacle\'s own opener', async () => {
+  let t = NOW, chart = { books: {}, meta: {} };
+  const shard = { asks: 0, forgets: 0, chart: () => chart };
+  const p = boot({ clock: () => t, shard, board: [{ ...CARD, _oddsLoaded: false, oddsMovement: null, _doShardAsked: false }] }); await p.start();
+  const alpha = () => sel(p.st, /Alpha/);
+  assert.equal(alpha().bk.Pinnacle.source, undefined, 'no Pinnacle line yet: the Bet105 stand-in');
+  const asked = shard.asks;
+  t = NOW + 5 * 60e3; p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 0, 'not asked again inside 15 min'); assert.equal(shard.asks, asked);
+  chart = CHART;                      // Pinnacle opens; the published shard now carries its series
+  t = NOW + 16 * 60e3; p.D.setActive(true); await p.flush(); p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 1, 'asked again once the 15 min passed, with no reload'); assert.equal(shard.asks, asked + 1);
+  assert.equal(alpha().bk.Pinnacle.source, 'Pinnacle +30s', 'the card now reads Pinnacle\'s own line');
+  assert.equal(alpha().bk.Pinnacle.series[0].v, 2.12, 'its opener is Pinnacle\'s first recorded price');
+  t = NOW + 40 * 60e3; p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 1, 'a card that has its Pinnacle line is never asked again');
 });
 
 test('wiring: published with tokens; the module loads in node; the Arbitrage view stays retired', () => {

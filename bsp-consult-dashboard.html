@@ -13601,6 +13601,16 @@ function ensureOddsMovement(m){
     return m;
   });
 }
+// Dropping Odds (founder 2026-12-11): an open tab asks a card's shard again while it carries no Pinnacle line, so
+// Pinnacle's real opener replaces the Bet105 stand-in without a reload. Drops the memo for this card; the index is
+// re-read at most every 5 min (a new match is not in a stale index).
+let _oddsIndexAt = 0;
+function forgetOddsShard(m){
+  const ek = String(eventKeyOfMatch(m) || '');
+  delete _oddsShards[ek]; delete _oddsShardPromises[ek];
+  if (Date.now() - _oddsIndexAt >= 5 * 60e3) { _oddsIndexAt = Date.now(); _oddsIndex = null; _oddsIndexPromise = null; }
+  if (m) m._oddsLoaded = false;
+}
 
 // ── MARKET SIZE shards ────────────────────────────────────────────────────
 // Per-match prediction-market traded-notional, written by fetch-market-size.js

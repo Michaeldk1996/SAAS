@@ -209,6 +209,10 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   the legend and the chart note all say Pinnacle; it is not offered as the compared line while it is the sharp one. Soft = the average of the soft books with two
   prices; prediction markets are never soft or sharp, only their own line, row and the best price. **Test:** the README's
   2.12 → 1.46 = 31.1%, +21.3 pts; own 2.10 / other 1.80 → 2.1667; never the soft figure in the sharp slot.
+- **An open tab finds Pinnacle's opener without a reload** (founder 2026-12-11): while a card's shard carries no Pinnacle
+  line, the page asks for it again every 15 min (`PIN_RECHECK_MS`, `forgetOddsShard` in the dashboard), and a card that has
+  its line is never asked again. **Test:** an open tab whose card gains a Pinnacle +30s series reads Pinnacle's first tick
+  as its opener within 15 min, with no reload (`test-drops-v2.mjs` "founder 2026-12-11"; red on the pre-fix page).
 - **Meaningful only and the Sharp move chip** (the file's `isMean`): the sharp reading — Pinnacle, or Bet105 without its
   margin (founder 2026-11-28) — moved 5 pts implied or more ("Strong sharp move"), or 2 pts or more with at least half of
   the soft books following ("Sharp move"). The chip's title names the source. **Test:** both thresholds, the soft-follow
@@ -239,8 +243,13 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
   Retired with a winner; a walkover never). `drops_archive.collect()` (pg_cron `drops-archive-collect`, :07 / :37) stores its
   recorded series cut before the verified start (`live_flip_log_current`), insert-only, 90 days (`tools/drops-archive.sql`);
   the endpoint's `/archive.json` computes the figures (`stennisfy-drops/archive.mjs`) and adds each match's set score from
-  api-tennis. Sharp = Pinnacle = Bet105 / 0.9956 (the store holds no Pinnacle; owner 2026-12-07), named so wherever the file
-  says Pinnacle. **A close only at a verified start**: without one the Closed cell is a
+  api-tennis. **Sharp = Pinnacle's own Oddspapi series where we captured one, else Bet105 / 0.9956** (founder 2026-12-11,
+  "fix everything", replacing owner 2026-12-07's Bet105-only archive): `drops_archive.read()` adds each record's
+  `Pinnacle +30s` ticks from our capture (`capture_tick`, the side by the card's names in `capture_card`, cut before the
+  verified start; read at read time, so older records get it too), and `archive.mjs` reads the whole sharp line from it
+  when it holds two prices or more — one source, never spliced with Bet105. **Test:** is the archive's sharp opener, for a
+  match whose Pinnacle +30s series we hold, Pinnacle's own first tick at its own time? It must be (`tools/test-drops-archive.mjs`
+  "founder 2026-12-11", `tools/test-drops-archive-sql.py` "read(): Alpha = card p2"). Named Pinnacle wherever the file says Pinnacle. **A close only at a verified start**: without one the Closed cell is a
   dash and the drop reads to the last recorded price. A rise is not a move (only drops are listed). Yield = 1u at the price
   right after the biggest sharp move, shown from 5 moves. Opened from the header link; back and Escape return.
   **Test:** `tools/test-drops-archive.mjs` (the reader; Bet105 no-margin = the page's rule point for point), `tools/test-drops-archive-sql.py`
