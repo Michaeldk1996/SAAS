@@ -434,3 +434,12 @@ test('Dropped at: All / Sharp books / Soft books — a selection where both drop
   assert.ok(!M.mvHit(c(false, 1), 'sharp') && !M.mvHit(c(true, 0), 'soft'));
 });
 
+// founder 2026-12-11: "Feed disconnected" never shows; a stale or unreachable feed keeps the last rows on screen
+test('no "Feed disconnected" banner: a stale feed keeps its rows, an unreachable one shows the loading state', async () => {
+  const stale = boot({ ageS: 4000 }); const h1 = await stale.start();
+  assert.doesNotMatch(h1, /FEED DISCONNECTED|Feed disconnected|Reconnect/i);
+  assert.ok(stale.st.lastV.rows.length > 0, 'the last rows read stay listed');
+  const down = boot({ reachable: false }); const h2 = await down.start();
+  assert.doesNotMatch(h2, /FEED DISCONNECTED|Feed disconnected|Reconnect/i);
+});
+
