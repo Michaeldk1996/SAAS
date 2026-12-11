@@ -17069,7 +17069,7 @@
           '<span style="font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;">' + esc(hbPairLabel(r.bucket)) + '</span>' +
           '<span style="' + SUB + '">' + esc(hbPairSub(r.sub, mode)) + '</span></span>';
         var all = gm
-          ? '<span data-hb="all" style="' + CELL + 'align-items:center;background:color-mix(in srgb, var(--text) 3%, transparent);border:1px solid color-mix(in srgb, var(--text) 7%, transparent);">' +
+          ? '<span data-hb="all" style="' + CELL + 'align-items:center;background:color-mix(in srgb, var(--text) 3%, transparent);border:1px solid color-mix(in srgb, var(--text) 4%, transparent);">' +
             '<span style="' + LT_MONO + 'font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;">' + esc(r.gPct) + '</span><span style="' + SUB + '">' + gm[1] + ' of ' + gm[2] + '</span></span>'
           : '<span data-hb="all" style="' + CELL + 'align-items:center;border:1px solid var(--line);"><span style="' + LT_MONO + 'font-size:12px;color:' + LT_GREY50 + ';">' + DASH + '</span></span>';
         var sets = r.cells.map(function (c, j) {
@@ -17079,13 +17079,13 @@
           if (!n) return '<span data-pp2="hb-cell" data-tier="none" title="' + esc(tipHead + ' ' + MIDDOT + ' no games') + '" style="' + CELL + 'align-items:center;border:1px solid var(--line);">' +
             '<span style="' + LT_MONO + 'font-size:12px;color:' + LT_GREY50 + ';">' + DASH + '</span></span>';
           if (n < MIN) return '<span data-pp2="hb-cell" data-tier="count" title="' + esc(tipHead + ' ' + MIDDOT + ' under ' + MIN + ' games: count only') + '" style="' + CELL +
-            'align-items:center;border:1px solid color-mix(in srgb, var(--text) 7%, transparent);"><span style="' + LT_MONO + 'font-size:12px;font-weight:500;color:var(--text-label);white-space:nowrap;">' +
+            'align-items:center;border:1px solid color-mix(in srgb, var(--text) 4%, transparent);"><span style="' + LT_MONO + 'font-size:12px;font-weight:500;color:var(--text-label);white-space:nowrap;">' +
             w + ' of ' + n + '</span></span>';
           var hue = c.tag === 'up' ? 'var(--pos)' : c.tag === 'down' ? 'var(--neg)' : null;
           var gapTxt = E.gapText ? E.gapText(c.gap) : '';
           return '<span data-pp2="hb-cell" data-tier="full" data-tag="' + esc(c.tag || 'even') + '" title="' + esc(tipHead + ' ' + MIDDOT + ' ' + gapTxt + ' vs the same game across all sets') + '" style="' + CELL +
             'align-items:center;background:' + (hue ? 'color-mix(in srgb, ' + hue + ' 16%, transparent)' : 'color-mix(in srgb, var(--text) 3%, transparent)') + ';' +
-            'border:1px solid ' + (hue ? 'color-mix(in srgb, ' + hue + ' 40%, transparent)' : 'color-mix(in srgb, var(--text) 7%, transparent)') + ';">' +
+            'border:1px solid ' + (hue ? 'color-mix(in srgb, ' + hue + ' 26%, transparent)' : 'color-mix(in srgb, var(--text) 4%, transparent)') + ';">' +
             '<span style="' + LT_MONO + 'font-size:14px;font-weight:700;color:' + (hue || 'var(--text)') + ';white-space:nowrap;">' + Math.round(100 * w / n) + '%</span>' +
             '<span style="' + SUB + '">' + w + ' of ' + n + '</span></span>';
         }).join('');
@@ -17093,8 +17093,8 @@
       }).join('');
       var sw = function (bg, bd) { return '<span style="width:12px;height:12px;border-radius:3px;box-sizing:border-box;' + (bg ? 'background:' + bg + ';' : '') + 'border:1px solid ' + bd + ';"></span>'; };
       var legend = '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--text-label);">' +
-        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--pos) 16%, transparent)', 'color-mix(in srgb, var(--pos) 40%, transparent)') + '4+ points above the same game across all sets</span>' +
-        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--neg) 16%, transparent)', 'color-mix(in srgb, var(--neg) 40%, transparent)') + '4+ points below</span>' +
+        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--pos) 16%, transparent)', 'color-mix(in srgb, var(--pos) 26%, transparent)') + '4+ points above the same game across all sets</span>' +
+        '<span style="display:flex;align-items:center;gap:7px;">' + sw('color-mix(in srgb, var(--neg) 16%, transparent)', 'color-mix(in srgb, var(--neg) 26%, transparent)') + '4+ points below</span>' +
         '<span style="display:flex;align-items:center;gap:7px;">' + sw(null, 'var(--edge-10)') + 'Under ' + MIN + ' games: count only</span></div>';
       body = tiles + '<div class="pp2-hb-grid" style="display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:6px;align-items:stretch;">' + heads + cells + '</div>' + legend;
     }

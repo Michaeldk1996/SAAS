@@ -881,6 +881,9 @@ An archetype he has not faced in the window is left out of the table (founder 20
     Return games broken · Best game · Weakest game. Legend: "4+ points above the same game across all sets" · "4+
     points below" · "Under 10 games: count only". The hover on the grey line prints the count with its thousands
     separator and dates as "18 Dec 2024". The colour rule is unchanged (TEN-417).
+    *Grid (founder 2026-12-11):* the grid stays as built (every cell boxed, rate over "w of n", no gap printed in the
+    cell); only its edges are lighter (plain 4%, coloured 26%). A redraw with outline-free cells and the gap in the cell
+    was rejected the same day: do not bring it back.
   - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
     Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
   - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
