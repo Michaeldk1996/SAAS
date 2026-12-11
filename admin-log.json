@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-10T23:49:57.266Z",
+ "updated": "2026-12-11T00:08:21.654Z",
  "runs": [
-  {
-   "ts": "2026-11-03T15:52:20.878Z",
-   "run": "41662854612",
-   "priced": 60,
-   "logged": 1507,
-   "flagged": 51,
-   "newlyLogged": 1,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-03T16:35:51.758Z",
    "run": "41667939730",
@@ -18001,6 +17992,15 @@
    "flagged": 6,
    "newlyLogged": 0,
    "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-11T00:08:21.654Z",
+   "run": "48676107378",
+   "priced": 9,
+   "logged": 1597,
+   "flagged": 8,
+   "newlyLogged": 0,
+   "newlyFrozen": 2
   }
  ],
  "flags": {
@@ -41222,7 +41222,7 @@
    "status": "finished",
    "finalScore": "2-4, 2-4, 4-1, 4-3(9), 4-3(7)",
    "modelFairLast": 0.7694,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185243": {
    "key": "12185243",
@@ -41243,7 +41243,7 @@
    "status": "finished",
    "finalScore": "1-4, 1-4, 1-4",
    "modelFairLast": 0.5836,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185245": {
    "key": "12185245",
@@ -41264,7 +41264,7 @@
    "status": "finished",
    "finalScore": "4-1, 4-2, 4-2",
    "modelFairLast": 0.6562,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185247": {
    "key": "12185247",
@@ -41285,7 +41285,7 @@
    "status": "finished",
    "finalScore": "3-4(5), 3-4(5), 4-2, 1-4",
    "modelFairLast": 0.6629,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185248": {
    "key": "12185248",
@@ -41295,12 +41295,18 @@
    "surface": "hard",
    "tour": "ATP Next Gen Finals - Jeddah",
    "modelFairEntry": 0.3459,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.4188,
+    "fairP2": 0.5812,
+    "edgeVsPinnacleP1": -0.0812,
+    "edgeVsPinnacleP2": 0.0812,
+    "ts": "2026-12-10T23:51:48.003Z"
+   },
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.3561,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "modelFairLast": 0.4188,
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185249": {
    "key": "12185249",
@@ -41321,7 +41327,7 @@
    "status": "finished",
    "finalScore": "0-4, 1-4, 2-4",
    "modelFairLast": 0.4494,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185250": {
    "key": "12185250",
@@ -41331,12 +41337,18 @@
    "surface": "hard",
    "tour": "ATP Next Gen Finals - Jeddah",
    "modelFairEntry": 0.8554,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.8947,
+    "fairP2": 0.1053,
+    "edgeVsPinnacleP1": 0.0792,
+    "edgeVsPinnacleP2": -0.0792,
+    "ts": "2026-12-10T23:51:48.003Z"
+   },
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.9523,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "modelFairLast": 0.8947,
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185251": {
    "key": "12185251",
@@ -41350,8 +41362,8 @@
    "firstSeen": "2026-12-09T05:33:23.048Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.551,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "modelFairLast": 0.558,
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "12185253": {
    "key": "12185253",
@@ -41372,7 +41384,7 @@
    "status": "finished",
    "finalScore": "4-3(2), 4-2, 4-1",
    "modelFairLast": 0.7699,
-   "lastSeen": "2026-12-10T23:49:57.266Z"
+   "lastSeen": "2026-12-11T00:08:21.654Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
