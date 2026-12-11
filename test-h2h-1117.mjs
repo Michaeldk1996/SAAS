@@ -251,7 +251,7 @@ test('Tournament record (round 7): a picked tournament FIXES Surface / Court spe
   assert.match(text(cg), /^Tournament record Back to Swiss Indoors › Hard All speeds /, '"Back to" after the title; the chips are live (Surface Hard, Court speed All)');
   assert.doesNotMatch(text(cg), /Clear tournament/);
   assert.ok(/data-frchip="Surface" class="seg frc" data-hid=/.test(cg), 'a live chip in group mode');
-  assert.match(text(cg), / 1 Hard courts 1 tournament Swiss Indoors Surface Hard Court speed All /, 'the row names the condition, its events as chips (founder 2026-11-19); Monte Carlo (clay) is out');
+  assert.match(text(cg), / 1 Hard courts 1 tournament Surface Hard Court speed All Swiss Indoors /, 'the row names the condition, its events as chips (founder 2026-11-19); Monte Carlo (clay) is out');
   assert.match(cg, /class="seg x-evchip"/, 'each event is a chip that opens it');
   assert.match(text(cg), /Best result QF Swiss Indoors 2024/, 'the best result names its event (founder 2026-11-19)');
   assert.match(text(cg), /J\. Sinner On hard courts · since 2025 1–0 /);
@@ -261,7 +261,7 @@ test('Tournament record (round 7): a picked tournament FIXES Surface / Court spe
   assert.deepEqual([h.state.tourPick, h.state.trSurf, h.state.trSpeed], [true, 'all', 'all']);
   // Court speed Slow: Monte Carlo (its one rating reads Slow); Alcaraz never played it
   const slow = text(h.call(h.tourneyCard, { a, b, tourney: h.call(h.tourneyVals, a, b, { tourSel: 'Basel', tourPick: false, trSpeed: 'Slow' }) }));
-  assert.match(slow, / 1 Slow courts 1 tournament Monte-Carlo Masters Surface All Court speed Slow /);
+  assert.match(slow, / 1 Slow courts 1 tournament Surface All Court speed Slow Monte-Carlo Masters /);
   assert.match(slow, /J\. Sinner On slow courts · since 2025 0–1 .* C\. Alcaraz has no matches on slow courts\.$/);
   // a condition nothing fits: "0 tournaments · none on record"; a stale window state is ignored (no Window filter)
   const grass = text(h.call(h.tourneyCard, { a, b, tourney: h.call(h.tourneyVals, a, b, { tourSel: 'Basel', tourPick: false, trSurf: 'Grass', trWin: 'w52' }) }));

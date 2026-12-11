@@ -513,3 +513,7 @@ live calculation (Data below).
 - **Suggested matchups = this week's events**: the date window AND the match's event in `tourxThisWeekEvents()` (the
   Entry list's rule, called — the shard row's `city` matches the board's "ATP {city}"); not live yet → no chips, one
   `EntryListsTab.load()`. **Test:** `test-ten402-a.mjs` "fix 6".
+- **A court group's info box is two rows** (founder 2026-12-11; Tournament record on a surface or a Slow / Medium / Fast
+  pick): row 1 = the count tile, the name over "N tournaments", and Surface / Court speed at the right; row 2 = the
+  tournament chips across the full width under a 6% hairline. **Test:** the chips never share a row with the filters
+  (`data-h2h-grpevs` is a child of the box, after the head row); a picked tournament keeps its one-row box.
