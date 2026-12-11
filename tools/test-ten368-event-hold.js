@@ -64,7 +64,7 @@ check('the committed archive: Tokyo carries its 2024 and 2025 editions with n = 
   const fs = require('fs'), zlib = require('zlib');
   const dir = path.join(__dirname, '..', 'boxscore-archive');
   if (!fs.existsSync(dir)) { console.log('  (skipped: no boxscore-archive/ in this checkout)'); return; }
-  const weeks = fs.readdirSync(dir).filter(f => /^265-\d{4}-(09|10)-\d{2}\.json\.gz$/.test(f)).sort()
+  const weeks = fs.readdirSync(dir).filter(f => /^265-(2024|2025)-(09|10)-\d{2}\.json\.gz$/.test(f)).sort()
     .map(f => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f))).toString('utf8')));
   const out = B.buildEventHold(weeks), e = out.events[out.byName.tokyo];
   assert.ok(e, 'Tokyo is in the archive');
@@ -87,7 +87,7 @@ check('the committed archive: Almaty is main draw only — 54 matches with the f
   const fs = require('fs'), zlib = require('zlib');
   const dir = path.join(__dirname, '..', 'boxscore-archive'), qf = path.join(__dirname, '..', 'boxscore-qualifying.json');
   if (!fs.existsSync(dir) || !fs.existsSync(qf)) { console.log('  (skipped: no boxscore-archive/ or boxscore-qualifying.json in this checkout)'); return; }
-  const weeks = fs.readdirSync(dir).filter(f => /^265-\d{4}-(09|10)-\d{2}\.json\.gz$/.test(f)).sort()
+  const weeks = fs.readdirSync(dir).filter(f => /^265-(2024|2025)-(09|10)-\d{2}\.json\.gz$/.test(f)).sort()
     .map(f => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f))).toString('utf8')));
   const flags = JSON.parse(fs.readFileSync(qf, 'utf8')).q;
   const all = B.buildEventHold(weeks, null).events['11851'], main = B.buildEventHold(weeks, flags).events['11851'];

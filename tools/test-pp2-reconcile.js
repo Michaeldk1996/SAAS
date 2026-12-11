@@ -3313,8 +3313,8 @@ checkCareer('items 5,12,17-21,25,27-29 · the v2 controls, chart, table and dril
   const fb = I.FB_BUILD.styles(subject, open.axis.label);
   assert(fb && fb.tiles.length === 5, 'the drill box has no five tiles');
   assert.deepStrictEqual(fb.tiles.map(t => t.label), ['Win rate', 'Backing him', 'As favourite', 'As underdog', 'Deciding sets']);
-  // founder 2026-11-14 ("use units"): the headline money figure is units; the yield % rides in the sub line.
-  assert(/^[+−]\d+\.\d\du$/.test(fb.tiles[1].fig), 'Backing him is not in units');
+  // founder 2026-12-10: the headline money figure is % of bankroll at a flat 1% stake (was units); the yield rides in the sub line.
+  assert(/^[+−]\d+\.\d\d%$/.test(fb.tiles[1].fig), 'Backing him is not in % of bankroll');
   assert(/ priced · [+−]\d+\.\d% yield$/.test(fb.tiles[1].sub), 'the backing tile does not state its priced count and yield');
   console.log(`        ${subject.name}: v2 structure + ${open.axis.label} drill box`);
 });
