@@ -27083,6 +27083,18 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   function bindDocClose() {
     if (_docBound || typeof document === 'undefined') return;
     _docBound = true;
+    // founder 2026-12-11 (the profile's rule): a "?" opens on hover and closes 180 ms after the pointer has left the
+    // icon and its box; one opened by a click stays until closed.
+    let helpT = null;
+    document.addEventListener('mouseover', e => {
+      const t = e.target && e.target.closest ? e.target : null, root = rootEl();
+      if (!t || !root || !root.offsetParent) return;
+      const mk = t.closest('#h2hRoot [data-h2hq]'), id = mk && mk.getAttribute('data-h2hq');
+      if (id && state.frOpen !== id) { clearTimeout(helpT); helpT = null; state.helpHover = id; setState({ frOpen: id }); return; }
+      if (!state.helpHover || state.frOpen !== state.helpHover) return;
+      if (id === state.helpHover || t.closest('#h2hRoot [data-h2h-help]')) { clearTimeout(helpT); helpT = null; return; }
+      if (!helpT) helpT = setTimeout(() => { helpT = null; if (state.helpHover && state.frOpen === state.helpHover) { state.helpHover = null; setState({ frOpen: null }); } }, 180);
+    });
     document.addEventListener('click', e => {
       if (!state.aOpen && !state.bOpen) return;
       const t = e.target && e.target.closest ? e.target : null;
@@ -27092,6 +27104,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       if (state.bOpen && !inB) { state.bOpen = false; state.bQuery = ''; ch = true; }
       if (ch && !(t && t.closest('#h2hRoot [data-hid]'))) render();
     }, true);
+    (globalThis.sfEscLayers = globalThis.sfEscLayers || []).push({ id: 'h2h-box', z: 60, isOpen: () => !!(state.h2hBox || state.meBox || state.hotOpen) && !!(rootEl() && rootEl().offsetParent), close: () => setState({ h2hBox: false, boxSel: null, meBox: null, hotOpen: null }) });
     (globalThis.sfEscLayers = globalThis.sfEscLayers || []).push({ id: 'h2h-picker', z: 90, isOpen: () => { if (!state.aOpen && !state.bOpen) return false; const root = rootEl(); return !!(root && root.offsetParent); }, close: () => setState({ aOpen: false, bOpen: false, aQuery: '', bQuery: '' }) });   // Esc: esc-nav.js
   }
 
@@ -27847,10 +27860,11 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   function xHelp(title) {
     if (title && typeof title === 'object') {
       const id = 'help:' + title.id, open = state.frOpen === id, W = p2 => `color-mix(in srgb, var(--h2h-white) ${p2}%, transparent)`;
-      const mark = `<span class="x-help" data-hid="${bindH(() => setState({ frOpen: open ? null : id }))}" title="About this box" style="flex:none; width:16px; height:16px; border-radius:50%; border:1px solid ${W(open ? 40 : 22)}; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(${open ? '--h2h-text' : '--h2h-grey'}); cursor:pointer; user-select:none;">?</span>`;
+      const hov = open && state.helpHover === id;   // founder 2026-12-11: the "?" opens on hover and closes when the pointer leaves; a click pins it
+      const mark = `<span class="x-help" data-h2hq="${E(id)}" data-hid="${bindH(() => { if (hov) { state.helpHover = null; render(); } else { state.helpHover = null; setState({ frOpen: open ? null : id }); } })}" title="About this box" style="flex:none; width:16px; height:16px; border-radius:50%; border:1px solid ${W(open ? 40 : 22)}; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(${open ? '--h2h-text' : '--h2h-grey'}); cursor:pointer; user-select:none;">?</span>`;
       if (!open) return `<span style="position:relative; display:flex;">${mark}</span>`;
       const off = bindH(() => setState({ frOpen: null }));
-      return `<span style="position:relative; display:flex;">${mark}<span data-hid="${off}" style="position:fixed; inset:0; z-index:40;"></span><span data-h2h-help="${E(title.id)}" style="animation:h2hFrIn 120ms ease; position:absolute; top:24px; left:0; z-index:41; width:420px; max-width:calc(calc(100vw / var(--sf-z, 1)) - 48px); box-sizing:border-box; background:var(--h2h-raised); border:1px solid ${W(14)}; border-radius:14px; padding:14px 16px 16px; box-shadow:var(--h2h-shadow-chip); display:flex; flex-direction:column; font-family:'Hanken Grotesk',sans-serif; font-weight:400; letter-spacing:normal; text-align:left; cursor:default;">
+      return `<span style="position:relative; display:flex;">${mark}${hov ? '' : `<span data-hid="${off}" style="position:fixed; inset:0; z-index:40;"></span>`}<span data-h2h-help="${E(title.id)}" style="animation:h2hFrIn 120ms ease; position:absolute; top:24px; ${title.right ? 'right:0' : 'left:0'}; z-index:41; width:420px; max-width:calc(calc(100vw / var(--sf-z, 1)) - 48px); box-sizing:border-box; background:var(--h2h-raised); border:1px solid ${W(14)}; border-radius:14px; padding:14px 16px 16px; box-shadow:var(--h2h-shadow-chip); display:flex; flex-direction:column; font-family:'Hanken Grotesk',sans-serif; font-weight:400; letter-spacing:normal; text-align:left; cursor:default;">
         <span style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:8px;"><span style="font-size:13px; font-weight:700; color:var(--h2h-text);">${E(title.title)}</span><span data-hid="${off}" title="Close" style="flex:none; width:24px; height:24px; border-radius:7px; border:1px solid ${W(10)}; box-sizing:border-box; color:var(--h2h-grey); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1;">×</span></span>
         ${title.rows.map(r => `<span style="display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; padding:7px 0; border-top:1px solid ${W(8)};"><span style="font-size:12px; font-weight:700; color:var(--h2h-text); line-height:1.45;">${E(r[0])}</span><span style="font-size:12px; color:var(--h2h-grey); line-height:1.45; text-wrap:pretty;">${E(r[1])}</span></span>`).join('')}
         ${(title.notes || []).map(t => `<span style="font-size:12px; color:var(--h2h-grey); line-height:1.5; padding-top:7px; border-top:1px solid ${W(8)}; text-wrap:pretty;">${E(t)}</span>`).join('')}
@@ -28090,10 +28104,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     // owner 2026-11-30: the "?" opens a box of short plain lines on a click (as on the player profile), no hover block.
     const f = m.foot, D = v.dna, rows = [];
     if (m.priced && f) {
-      rows.push(['Price', 'The price we expect a bookmaker to open at. For ' + (f.surface === 'all surfaces' ? f.surface : f.surface.toLowerCase() + ' courts') + ', best of ' + f.bestOf + '.']);
-      if (m.aBase && m.bBase) rows.push(['Range', 'From ratings only, Elo (' + m.aName + ' ' + m.aBase + ' · ' + m.bName + ' ' + m.bBase + ') to our full model (' + m.aName + ' ' + m.aPrice + ' · ' + m.bName + ' ' + m.bPrice + ').']);
+      // founder 2026-12-11: the "?" carries the key information only (the profile's rule) — one Price line, no Range / Margin rows
+      rows.push(['Price', 'The price we expect a bookmaker to open at' + (m.aBase && m.bBase ? ': from Elo ratings alone to our full model' : '') + '. ' + (f.surface === 'all surfaces' ? 'All surfaces' : f.surface + ' courts') + ', best of ' + f.bestOf + ', ' + f.margin + '% margin included.']);
       rows.push(['Win chance', f.aShort + ' ' + f.aPct + '% · ' + f.bShort + ' ' + f.bPct + '%, from the full model.']);
-      rows.push(['Margin', 'The price includes a typical bookmaker margin of ' + f.margin + '%.']);
     }
     const sh = D ? dnaHelp(v) : { rows: [], notes: [] };
     const fullHelp = { id: 'model', title: 'Model and playing style', rows: rows.concat(sh.rows), notes: sh.notes };
@@ -28139,10 +28152,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     return { rows: [
       ['Shape', 'Where each player stands against the tour on five ratings. Blue is ' + D.a.name + ', white is ' + D.b.name + '.'],
       // owner 2026-11-30: what each rating is made of (the locked formulas of dna-apitennis-ratings.js / surface-ratings.js)
-      ['Serve', '1st serve in + 1st serve points won + 2nd serve points won + service games held (all in %), plus aces and minus double faults per match.'],
-      ['Return', '1st serve return points won + 2nd serve return points won + return games won + break points converted (all in %).'],
-      ['Pressure', 'Break points saved + break points converted + tiebreaks won + deciding sets won (all in %).'],
-      ['Dominance', 'Return points won % ÷ serve points lost %.'],
+      ['Ratings', 'Serve, Return, Under pressure and Dominance ratio are built from his match statistics. Higher is better.'],
       ['Rows', 'The figure in the middle is the gap between the two players. The bar points to the better one. Level means equal.'],
       ['Window', D.W.career ? 'Career: ratings from 2010 to now. Elo is each player’s highest ever.' : 'Last 52 weeks. Elo is this week’s' + (D.surface === 'All' ? '' : ' on ' + surfLc) + '.'],
     ], notes: [why(D.a), why(D.b)].map(x => x.trim()).filter(Boolean) };
@@ -28274,6 +28284,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   // The label under every count (design: which meetings the line counts): Bo3 only / Bo5 only / all n / last 5.
   function xHotBasis(L, HW, n) { return L.bo === 5 ? 'Best of 5 only' : L.bo3 ? 'Best of 3 only' : HW === 'l5' ? 'last ' + n + (n === 1 ? ' meeting' : ' meetings') : 'all ' + n + (n === 1 ? ' meeting' : ' meetings'); }
   function xHotHTML(h, F, HW) {
+    let xHotPop = '';   // the open line's box: built with its row, drawn after the card (position:fixed, so its place in the markup does not matter)
     const HM = F.length < H2H_HOT_MIN_MEETINGS ? { mode: 'none', note: 'Not enough meetings to rank lines (n=' + F.length + ')' }
       : { mode: 'rank', sc: fhScoreLines(F, fhH2hLineDefs(h.aS, h.bS).concat(H2H_BO5_LINES), { min: H2H_HOT_MIN_LINE }) };
     const wrap = inner => `<div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; padding:6px 18px 10px; display:flex; flex-direction:column; gap:10px;">${inner}</div>`;
@@ -28293,12 +28304,12 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         return `<span style="display:flex; justify-content:center;"><span title="${E(tip)}" style="width:${e ? 10 : 6}px; height:${e ? 10 : 6}px; border-radius:50%; background:${!e ? 'color-mix(in srgb, var(--h2h-white) 8%, transparent)' : c ? X_BL : 'transparent'}; border:1.5px solid ${!e ? 'transparent' : X_BL}; box-sizing:border-box; flex:none;"></span></span>`; }).join('');
       const gm = maGate(x.n).mode, rated = !results && (gm === 'full' || gm === 'small');
       const pct = rated ? Math.round(x.c / x.n * 100) + '%' : '—';
-      const row = `<div class="seg x-hl" data-hid="${bindH(() => setState({ hotOpen: op ? null : L.name }))}" style="display:grid; grid-template-columns:${GRID}; align-items:center; gap:12px; padding:11px 12px; margin:0 -12px; border-radius:10px; background:${isTop || op ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${isTop || op ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'}; cursor:pointer;">
+      const row = `<div class="seg x-hl" data-hid="${bindH(() => setState({ hotOpen: op ? null : L.name }))}" style="display:grid; grid-template-columns:${GRID}; align-items:center; gap:12px; padding:11px 12px; margin:0 -12px; border-radius:10px; background:${isTop ? 'var(--h2h-raised)' : 'transparent'}; box-shadow:inset 0 0 0 1px ${isTop ? 'color-mix(in srgb, var(--h2h-white) 14%, transparent)' : 'transparent'}; cursor:pointer;">
         <span style="display:flex; flex-direction:column; gap:3px; min-width:0;">${famLbl ? `<span style="${X_CAP}">${E(famLbl)}</span>` : ''}<span style="font-size:13.5px; font-weight:700;">${E(L.name)}</span>${isTop ? `<span style="align-self:flex-start; font-size:11px; font-weight:700; color:var(--h2h-text); background:color-mix(in srgb, var(--h2h-white) 7%, transparent); border-radius:999px; padding:2px 9px; margin-top:2px; white-space:nowrap;">Most covered</span>` : ''}</span>
         <span title="${E(!rated ? x.n + ' eligible: too few for a rate' : gm === 'small' ? 'Small sample · n=' + x.n : x.c + ' of ' + x.n + ' eligible')}" style="font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:700; color:${rated && gm !== 'small' ? X_WH : X_G};">${E(pct)}</span>
         <span style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600; color:var(--h2h-soft); white-space:nowrap;">${x.c} of ${x.n}</span><span data-hotbasis style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:${X_G}; white-space:nowrap;">${E(basis)}</span></span>
         <span style="display:grid; grid-template-columns:${cols}; align-items:center;">${dots}</span>
-        <span style="color:${X_BL}; font-size:15px; font-weight:700; display:inline-block; transition:transform .2s; transform:${op ? 'rotate(90deg)' : 'none'};">›</span>
+        <span style="color:${X_BL}; font-size:15px; font-weight:700;">›</span>
       </div>`;
       if (!op) return row;
       const nl = elig.slice().reverse(), l5 = nl.slice(0, 5);
@@ -28318,16 +28329,21 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
           <span style="justify-self:end; font-size:11.5px; font-weight:700; color:${c ? X_UP : X_DN}; background:${c ? 'color-mix(in srgb, var(--h2h-up) 12%, transparent)' : 'color-mix(in srgb, var(--h2h-down) 12%, transparent)'}; border-radius:999px; padding:3px 10px; white-space:nowrap;">${c ? 'Covered' : 'Missed'}</span>
           <span style="color:${X_BL}; font-size:14px; font-weight:700;">›</span>
         </div>`; }).join('');
-      return row + `<div style="margin:8px -12px 12px; background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; overflow:hidden; min-width:0;">
-        <div style="display:flex; align-items:center; gap:12px; padding:16px 18px 14px;">
-          <div style="min-width:0; display:flex; flex-direction:column; gap:3px;"><span style="font-size:15px; font-weight:800; letter-spacing:-0.01em;">${E(L.name)}</span><span style="font-size:12.5px; color:${X_G};">${E(basis + ' · newest first · click a meeting for its statistics')}</span></div>
-          <span style="flex:1;"></span>
-          <span class="seg x-close" data-hid="${bindH(() => setState({ hotOpen: null }))}" title="Close" style="flex:none; width:28px; height:28px; border-radius:50%; border:1px solid color-mix(in srgb, var(--h2h-white) 12%, transparent); color:${X_G}; font-size:12px; display:flex; align-items:center; justify-content:center;">✕</span>
+      // founder 2026-12-11: a line opens a BOX on top (the band box's shell), never a drop-down under its row
+      const close = bindH(() => setState({ hotOpen: null }));
+      xHotPop = `<div class="h2hx-pop" data-h2h-hotbox style="position:fixed; inset:0; z-index:80; background:var(--h2h-overlay); display:flex; align-items:flex-start; justify-content:center; padding:40px 24px; overflow-y:auto;">
+      <div data-hid="${close}" style="position:absolute; inset:0;"></div>
+      <div style="position:relative; box-sizing:content-box; width:100%; max-width:860px; background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:14px; padding:28px 30px 26px; display:flex; flex-direction:column; gap:20px; font-family:'Hanken Grotesk',sans-serif; color:var(--h2h-text);">
+        <div data-h2h-pophead style="display:flex; align-items:center; gap:14px; min-width:0; position:sticky; top:-40px; z-index:5; background:var(--h2h-card); margin:-28px -30px -8px; padding:28px 70px 8px 30px; border-radius:13px 13px 0 0;"><span class="seg x-close" data-hid="${close}" title="Close" style="position:absolute; top:14px; right:14px; width:30px; height:30px; border-radius:50%; border:1px solid color-mix(in srgb, var(--h2h-white) 12%, transparent); color:${X_G}; font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer;">✕</span>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;"><span style="font-size:17px; font-weight:800; letter-spacing:-0.01em;">${E(L.name)}</span><span style="font-size:12.5px; color:${X_G};">${E(h.aS + ' v ' + h.bS + ' · ' + basis + ' · newest first')}</span></div></div>
+        <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">${tiles.map(t => `<div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; padding:14px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; min-width:0;"><span style="font-size:11.5px; font-weight:600; color:${X_G};">${E(t.k)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; line-height:1; color:${t.c}; white-space:nowrap;">${E(t.v)}</span><span style="font-size:11px; color:${X_G};">${E(t.s)}</span></div>`).join('')}</div>
+        <div style="border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:12px; overflow:clip; background:var(--h2h-card);">
+          <div style="display:grid; grid-template-columns:62px minmax(0,1.9fr) minmax(0,1fr) 96px 84px 8px; gap:0 12px; padding:9px 18px 8px; border-bottom:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); ${X_CAP}"><span>Date</span><span>Meeting</span><span>Score</span><span>On this line</span><span style="text-align:right;">Result</span><span></span></div>
+          <div style="padding:4px 10px 8px;">${det}</div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 18px 16px;">${tiles.map(t => `<div style="background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-radius:10px; padding:13px 12px 14px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; min-width:0;"><span style="font-size:12px; font-weight:600; color:${X_G};">${E(t.k)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:19px; font-weight:700; line-height:1; color:${t.c}; white-space:nowrap;">${E(t.v)}</span><span style="font-size:11.5px; color:${X_G};">${E(t.s)}</span></div>`).join('')}</div>
-        <div style="display:grid; grid-template-columns:62px minmax(0,1.9fr) minmax(0,1fr) 96px 84px 8px; gap:0 12px; padding:9px 18px 8px; background:var(--h2h-card); border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); border-bottom:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent); ${X_CAP}"><span>Date</span><span>Meeting</span><span>Score</span><span>On this line</span><span style="text-align:right;">Result</span><span></span></div>
-        <div style="padding:4px 10px 8px;">${det}</div>
-      </div>`;
+      </div>
+    </div>`;
+      return row;
     };
     const out = [], showAll = !!state.h2hAllLines || results;
     if (showAll) FH_HOT_FAM.forEach(f => { const ls = scored.filter(x => fhFamOf(x.L.g) === f[0]); if (!ls.length) return;
@@ -28342,7 +28358,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:8px; border-top:1px solid color-mix(in srgb, var(--h2h-white) 6%, transparent);">
         <span style="font-size:11.5px; color:${X_G};">One dot per meeting, oldest → newest · filled = covered · empty = not covered · small grey = not eligible</span>
         ${hasMore ? `<span class="seg" data-hid="${bindH(() => setState(s2 => ({ h2hAllLines: !s2.h2hAllLines, hotOpen: null })))}" style="font-size:12.5px; font-weight:600; color:${X_BL}; cursor:pointer; white-space:nowrap;">${state.h2hAllLines ? 'Best line per market' : 'Show all lines (' + scored.length + ')'}</span>` : ''}
-      </div>`);
+      </div>`) + xHotPop;
   }
   function h2hCard(v) {
     const h = v.h2h || { loading: true };
@@ -28477,8 +28493,13 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         </div>`; }).join('')}</div>`).join('');
     const pmini = (p, s, nm) => xMini(p, 26, 10, nm + "'s closing price");   // ruling 10: initials, never a photo
     const na = F.filter(r => r.price != null && r.book === 'A' && r.src !== 'oth').length, no = F.filter(r => r.price != null && r.book === 'A' && r.src === 'oth').length;
-    const help = 'Newest first. The result is shown from ' + h.aS + "'s side. The two columns under the avatars are each player's closing price (Pinnacle, else Bet365" + (F.some(r => r.price != null && r.book === 'B') ? '; a B marks a Bet365 price' : '') + ')'
-      + (na ? '; Pinnacle (approx.) on ' + na + ': a snapshot, not a confirmed close' : '') + (no ? '; another book, margin removed, on ' + no + ': not a confirmed close' : '') + '. Hover a price for its source. Click a meeting for its statistics.';
+    // founder 2026-12-11: the list "?" is the page's help box (short lines, opens on hover), never one long hover sentence
+    const help = { id: 'meetings', title: 'Meetings', rows: [
+      ['Result', 'Shown from ' + h.aS + "'s side. Newest first."],
+      ['Prices', "The two columns under the avatars are each player's closing price (Pinnacle, else Bet365" + (F.some(r => r.price != null && r.book === 'B') ? '; a B marks a Bet365 price' : '') + ')'
+        + (na ? '; Pinnacle (approx.) on ' + na + ': a snapshot, not a confirmed close' : '') + (no ? '; another book, margin removed, on ' + no + ': not a confirmed close' : '') + '. Hover a price for its source.'],
+      ['Click', 'A meeting opens its statistics.'],
+    ] };
     return `<div class="h2hx-pop" style="position:fixed; inset:0; z-index:80; background:var(--h2h-overlay); display:flex; align-items:flex-start; justify-content:center; padding:40px 24px; overflow-y:auto;">
       <div data-hid="${bindH(() => setState({ h2hBox: false, boxSel: null }))}" style="position:absolute; inset:0;"></div>
       <div style="position:relative; box-sizing:content-box; width:100%; max-width:860px; background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:14px; padding:30px 30px 28px; display:flex; flex-direction:column; gap:24px; font-family:'Hanken Grotesk',sans-serif; color:${X_WH}; line-height:normal;">
@@ -28518,12 +28539,12 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       tile('Win rate', rated ? (w / n * 100).toFixed(1) + '%' : '—', rated ? X_WH : X_G, 'break even ' + (needs * 100).toFixed(1) + '%'),
       tile('Edge', edge == null ? '—' : sg(edge, 1, ' pts'), edge == null ? X_G : edge >= 0 ? X_UP : X_DN, 'win rate − break even'),
       tile('Return', sg(units, 1, '%'), units >= 0 ? X_UP : X_DN, 'flat 1% stake')].join('');
-    const COLS = '58px 10px minmax(0,1fr) minmax(0,1.2fr) 34px minmax(0,1fr) 44px 44px 58px';
+    const COLS = '58px 12px minmax(0,1fr) minmax(0,1.2fr) 34px minmax(0,1fr) 44px 44px 58px';
     const list = rows.map(r => {
       const pl = core.plCents(r) / 100, rc = r.won ? X_UP : X_DN, sc = (r.sets || []).map(q => q[0] + '-' + q[1]).join(', ') || '—';
       return `<div class="seg x-row" data-hid="${bindH(() => xOpenStyleRow(p, { date: r.date, tournament: r.tourn, round: r.round, opponent: r.opp, won: !!r.won, surface: r.surface, eventKey: r.ek }, { price: r.price, oppPrice: r.oppPrice, book: r.book }, { setsArr: r.sets }))}" title="Open the match statistics" style="display:grid; grid-template-columns:${COLS}; gap:0 10px; align-items:center; padding:7px 8px; border-radius:6px; cursor:pointer;">
         <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G};">${E(meDMY(r.date))}</span>
-        <span style="width:8px; height:8px; border-radius:2px; background:${rc};"></span>
+        <span data-h2h-wl title="${r.won ? 'Won' : 'Lost'}" style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:${rc};">${r.won ? 'W' : 'L'}</span>
         <span style="font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${E(r.opp || '')}">${E(r.opp || '—')}</span>
         <span style="font-size:12px; color:var(--h2h-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${E(r.tourn || '')}">${E(r.tourn || '—')}</span>
         <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:${X_G};">${E(r.round || '—')}</span>
@@ -28533,7 +28554,15 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
         <span style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; text-align:right; color:${pl >= 0 ? X_UP : X_DN};">${E(sg(pl, 2, '%'))}</span>
       </div>`; }).join('');
     const head = ['Date', '', 'Opponent', 'Event', 'Rd', 'Score', 'Price', 'Opp.', 'Return'].map((h, j) => `<span style="${X_CAP}${j >= 6 ? ' text-align:right;' : ''}">${h}</span>`).join('');
-    const help = 'His matches at closing odds in ' + (typeof B.k === 'number' ? 'this band' : 'every ' + (B.k === 'fav' ? 'favourite' : 'underdog') + ' band') + ' (Pinnacle, else Bet365), ' + m.scopeLbl.toLowerCase() + ', newest first. Break even = the win rate he needs at the average price; edge = win rate minus break even, in points. Return = backing him with 1% of bankroll on every match. Grey = small sample (5–9 matches); under 5, no rate. ' + (core.RET_SETTLE_NOTE || '') + ' Click a match for its statistics.';
+    // founder 2026-12-11: the box "?" is the page's own help box (short lines, opens on hover), never one long hover sentence
+    const help = { id: 'mebox', title: 'About this box', right: true, rows: [
+      ['Matches', 'His matches at closing odds in ' + (typeof B.k === 'number' ? 'this band' : 'every ' + (B.k === 'fav' ? 'favourite' : 'underdog') + ' band') + ', ' + m.scopeLbl.toLowerCase() + ', newest first.'],
+      ['Edge', 'Win rate minus break even, in points. Break even = the win rate he needs at the average price.'],
+      ['Return', 'Backing him with 1% of the bankroll on every match.'],
+      ['Grey', 'Small sample (5–9 matches). Under 5 matches, no rate.'],
+      ['Prices', 'Pinnacle closing odds, else Bet365.' + (core.RET_SETTLE_NOTE ? ' ' + core.RET_SETTLE_NOTE : '')],
+      ['Click', 'A match opens its statistics.'],
+    ] };
     return `<div class="h2hx-pop" style="position:fixed; inset:0; z-index:80; background:var(--h2h-overlay); display:flex; align-items:flex-start; justify-content:center; padding:40px 24px; overflow-y:auto;">
       <div data-hid="${close}" style="position:absolute; inset:0;"></div>
       <div style="position:relative; box-sizing:content-box; width:100%; max-width:860px; background:var(--h2h-card); border:1px solid color-mix(in srgb, var(--h2h-white) 10%, transparent); border-radius:14px; padding:28px 30px 26px; display:flex; flex-direction:column; gap:20px; font-family:'Hanken Grotesk',sans-serif; color:var(--h2h-text);">
@@ -28906,12 +28935,11 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const bandBox = { id: 'market', title: 'Market edge', rows: [
       ['Edge', 'His win rate at closing odds in the band, minus the win rate he needs to break even at the band’s average price. In points.'],
       ['Line', 'Green to the right: above break even. Red to the left: below. The chip on it is the edge.'],
-      ['Tiles', 'The edge as favourite, as underdog, and in his best and worst band.'],
-      ['Record', 'His wins and losses in the band.'],
       ['Return', 'Profit from backing him with 1% of the bankroll on every match in the band.'],
       ['Grey', 'Small sample (5–9 matches). Under 5 matches, no rate.'],
       ['Prices', 'Pinnacle closing odds, else Bet365.' + (core ? ' ' + core.RET_SETTLE_NOTE : '')],
-    ], notes: ['Click a band to filter the chart below. ' + m.scopeLbl + '.'] };
+      ['Click', 'A band or a tile opens its matches.'],
+    ] };
     const head = xBoxHead('Market edge', bandBox, xChips('market', m.chips));
     const sec = inner => `<div id="h2h-market" class="x-sec" style="${X_SEC} gap:16px;">${head}${inner}</div>`;
     const none = m.MM.every(M => M.state === 'none' || M.state === 'failed');

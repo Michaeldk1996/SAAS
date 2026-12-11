@@ -35,7 +35,7 @@ test('fix 1: the likely opening price is a range from the Elo-only price to the 
   const prices = [...card.matchAll(/data-h2h-price[^>]*>([^<]*)</g)].map(x => x[1]);
   assert.deepEqual(prices, ['4.11 – 6.45', '1.14 – 1.26']);
   h.state.frOpen = 'help:model';   // owner 2026-11-30: the explanation is a click box
-  assert.match(h.call(h.modelCard, { a: ZV, b: SN, model: m, dna: null }), /From ratings only, Elo \(A\. Zverev 4\.11 · J\. Sinner 1\.26\) to our full model \(A\. Zverev 6\.45 · J\. Sinner 1\.14\)\./);
+  assert.match(h.call(h.modelCard, { a: ZV, b: SN, model: m, dna: null }), /The price we expect a bookmaker to open at: from Elo ratings alone to our full model\./);
   h.state.frOpen = null;
   // equal ends print one price
   const one = modelPage({ H3: [5000, 5000, 9] });

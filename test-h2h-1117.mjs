@@ -99,7 +99,7 @@ test('hot line panel (founder 2026-11-17): under the rate floor the Covered tile
   const h = await pairPage(M3);
   h.state.hotOpen = 'Sinner −1.5 sets';
   const c = h.call(h.h2hCard, h.view());
-  const tile = /<span style="font-size:12px; font-weight:600; color:[^"]*">Covered<\/span><span style="([^"]*)">([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/.exec(c);
+  const tile = /<span style="font-size:11\.5px; font-weight:600; color:[^"]*">Covered<\/span><span style="([^"]*)">([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/.exec(c);
   assert.ok(tile, 'the Covered tile');
   assert.deepEqual([tile[2], tile[3]], ['2 of 3', 'At Swiss Indoors 2025, Swiss Indoors 2023'], 'the count, never "—"; the covered meetings, newest first');
   assert.match(tile[1], /color:var\(--h2h-text\)/, 'the count in white');
@@ -152,13 +152,12 @@ test('Stennisfy Model (founder fix 1, 2026-11-26; replaces 20 Nov): each box sho
   assert.deepEqual([...card.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aRange, m.bRange], 'the boxes print the ranges');
   // owner 2026-11-30: the "?" opens a box on a click; its Range line names both ends
   h.state.frOpen = 'help:model'; const tip = h.call(h.modelCard, { model: m, a: A, b: B }); h.state.frOpen = null;
-  const last = />Range<\/span><span [^>]*>From ratings only, Elo \(A\. One (\S+) · B\. Two (\S+)\) to our full model \(A\. One (\S+) · B\. Two (\S+)\)\.</.exec(tip);
+  const last = />Price<\/span><span [^>]*>The price we expect a bookmaker to open at: from Elo ratings alone to our full model\./.exec(tip);   // founder 2026-12-11: one Price line, no Range row
   assert.ok(last, 'the help box names both ends of the range');
-  assert.deepEqual(last.slice(1), [m.aBase, m.bBase, m.aPrice, m.bPrice]);
   // control: no base price → the model price alone, no range sentence
   const m0 = Object.assign({}, m, { aBase: null, bBase: null, aRange: null, bRange: null });
   h.state.frOpen = 'help:model'; const c0 = h.call(h.modelCard, { model: m0, a: A, b: B }); h.state.frOpen = null;
-  assert.match(c0, />Price</); assert.doesNotMatch(c0, />Range</);
+  assert.match(c0, />Price</); assert.doesNotMatch(c0, /from Elo ratings alone/);
   assert.deepEqual([...c0.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aPrice, m.bPrice]);
   // control: the same price both ways reads as one price, never "2.90 – 2.90"
   const hs = HX.load({ html }); const ps = hs.X.__eval('_pairPx');
@@ -488,7 +487,7 @@ test('ruling 2: the return chart draws the loss shading and the vertical month l
   assert.match(band, /His win rate at closing odds in the band, minus the win rate he needs to break even at the band’s average price\. In points\./, 'the edge = the gap between them');
   assert.match(band, /Pinnacle closing odds, else Bet365\. Retirements settle on Pinnacle rules for all rows\./, 'his book rule and RET_SETTLE_NOTE');
   assert.match(band, /Small sample \(5–9 matches\)\. Under 5 matches, no rate\./, 'his sample rule');
-  assert.match(band, /Click a band to filter the chart below\. Last 52 weeks\./, 'the window, last');
+  assert.match(band, /A band or a tile opens its matches\./, 'the click line, last');
   assert.doesNotMatch(band, /Bar = |tick = /, 'nothing names the removed bar or tick');
 });
 
