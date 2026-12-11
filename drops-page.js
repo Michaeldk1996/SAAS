@@ -1164,7 +1164,7 @@
     var v = timing(s, c, now);
     var x = { id: s.id, shLbl: shName,
       sh: cell3(c.sharp, 23, T.red, '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line'),
-      so: cell3(so.r, 18, T.text, so.lead === 'avg' ? 'avg' : so.lead, so.quotes === 1 ? '1 soft book quoting, 1 price recorded' : so.quotes + ' soft books quoting, 1 price recorded each', 'No soft line'),
+      so: cell3(so.r, 18, T.red, so.lead === 'avg' ? 'avg' : so.lead, so.quotes === 1 ? '1 soft book quoting, 1 price recorded' : so.quotes + ' soft books quoting, 1 price recorded each', 'No soft line'),
       hasCount: so.two > 0, softCount: so.down + ' of ' + so.quotes + ' ' + bw + ' down',
       softLbl: so.two > 1 ? 'Soft books · average of ' + so.two : so.two === 1 ? 'Soft books · ' + so.lead : 'Soft books',
       bestPrice: c.best ? f2(c.best.price) : '—', bestBook: c.best ? c.best.book : '', bestLbl: c.best && c.best.n > 1 ? 'Best now' : 'Now',
@@ -1581,7 +1581,7 @@
     return { ini: RAW(esc(inits(name))), name: name + ' to win', meta: ['vs ' + HELP.shortName(R.opp), R.event ? HELP.eventName(R.event) : '', archDay(Date.parse(R.scheduledAt || R.startAt))].filter(Boolean).join(' · '),
       hasBadge: !!(sh && sh.pts >= 2), bLbl: strong ? 'Strong sharp move' : 'Sharp move', bW: strong ? 700 : 600, bC: strong ? T.white : T.text2, bBg: strong ? T.chipStrong : T.lift, bBd: strong ? T.e22 : T.e14,
       res: R.won ? 'Won' : 'Lost', resC: R.won ? T.text : T.grey, resSq: R.won ? T.green : T.red, score: R.score || '—', sharpName: ARCH_SHARP,
-      sharp: sideV(sh, 'Sharp · ' + ARCH_SHARP, T.blue, T.red), soft: sideV(so, so && so.book !== 'avg' ? 'Soft · ' + so.book : 'Soft · average', T.text2, T.text),
+      sharp: sideV(sh, 'Sharp · ' + ARCH_SHARP, T.blue, T.red), soft: sideV(so, so && so.book !== 'avg' ? 'Soft · ' + so.book : 'Soft · average', T.text2, T.red),
       lead: R.lagMin != null ? 'soft books followed ' + R.lagMin + 'm later' : 'the soft books did not follow it',
       pl: pl == null ? '—' : (pl < 0 ? '−' : '+') + Math.abs(pl).toFixed(2) + 'u', plC: pl == null ? T.grey : pl >= 0 ? T.green : T.red, backPx: mv ? f2(mv.to) : '—',
       plNote: '1u at the sharp price right after the biggest move · ' + (R.won ? 'won' : 'lost'), tip: tip,
