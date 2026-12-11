@@ -103,9 +103,9 @@ test('H5: no fixture this week → no suggestions (the chips row is not drawn)',
   assert.deepEqual(suggest([M(1, 2, '2026-09-30')], PL)(NOW), []);
   assert.deepEqual(suggest([], PL)(NOW), []);
   const h = page();
-  const none = h.call(h.emptyState, { emptyTitle: 'Pick two players to compare', suggestions: [] });
+  const none = h.call(h.emptyState, { emptyTitle: 'Pick two players', suggestions: [] });
   assert.ok(!/Suggested matchups/.test(none), 'no pair → no chips row');
-  const one = h.call(h.emptyState, { emptyTitle: 'Pick two players to compare', suggestions: [{ label: 'J. Sinner vs C. Alcaraz', event: 'Shanghai Masters', hid: 3 }] });
+  const one = h.call(h.emptyState, { emptyTitle: 'Pick two players', suggestions: [{ label: 'J. Sinner vs C. Alcaraz', event: 'Shanghai Masters', hid: 3 }] });
   assert.match(one, /Suggested matchups/);
   assert.match(one, /<span class="seg x-sugg" data-hid="3" title="Shanghai Masters" style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\); background:var\(--h2h-layer\); border:1px solid color-mix\(in srgb, var\(--h2h-white\) 6%, transparent\); border-radius:9px; padding:8px 13px;">J\. Sinner vs C\. Alcaraz<\/span>/, 'the design chip, the event on its hover');
 });
