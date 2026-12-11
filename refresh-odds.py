@@ -100,6 +100,13 @@ MISS_AUDIT_KEEP = 400          # rolling per-run audit records inside the map fi
 # metered-spend-guard.py before deciding to run this script again.
 SPEND_MARKER_FILE = os.path.join(HERE, '.metered-spend-marker')
 
+# --map-only: run fixture_map() alone (founder 2026-12-11). The 27 Oct switch-off of the bet365
+# leg also stopped the map's only writer, so the free 15-min sweep skipped every new match.
+# Cost: 1 /v4/fixtures unit only on a run where a board match is unmapped or its miss is over
+# MAP_MISS_TTL_H old. Measured on the map's own audit (Oct 2026): 171 billed runs of 400 over
+# 18.6 days = ~9 units/day (~280/month); ceiling ~26/day (the 55-min spend guard).
+MAP_ONLY = '--map-only' in sys.argv
+
 _spec = importlib.util.spec_from_file_location(
     'bsp_odds_history', os.path.join(HERE, 'refresh-odds-history.py'))
 _hist = importlib.util.module_from_spec(_spec)
@@ -336,7 +343,27 @@ def _record_miss_audit(mp, now_iso, n_upcoming, causes, spent, open_misses):
               f'mapping itself is unaffected.')
 
 
-def fixture_map(upcoming, matches, key, now):
+def _budget_allows(units=1):
+    """The shared 150/day cap (oddspapi_budget.py, ruling 6b) for the map-only leg.
+
+    Asked only right before a billable /v4/fixtures call. Fails closed: anything but an
+    explicit allowed=true from the gate means no call (a map miss waits a tick; a frozen
+    budget does not).
+    """
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile('r', suffix='.out') as out:
+        env = dict(os.environ, GITHUB_OUTPUT=out.name)
+        try:
+            subprocess.run([sys.executable, os.path.join(HERE, 'oddspapi_budget.py'), 'preflight',
+                            '--job', 'odds-now-map', '--plan', str(units)],
+                           env=env, timeout=120, check=False)
+        except Exception as e:
+            print(f'::warning::budget gate could not run ({e}) — no /v4/fixtures call.')
+            return False
+        return 'allowed=true' in open(out.name).read().split()
+
+
+def fixture_map(upcoming, matches, key, now, allow_spend=None):
     """Resolve every upcoming match to (fixtureId, tournamentId, orient), spending
     a billable /v4/fixtures call ONLY when the cache cannot answer.
 
@@ -374,6 +401,10 @@ def fixture_map(upcoming, matches, key, now):
                       if k in upcoming_keys and not r.get('fixtureId'))
 
     spent = 0
+    if stale and allow_spend is not None and not allow_spend():
+        print(f'{len(stale)} upcoming match(es) unmapped, but the daily budget gate said no '
+              f'— 0 units spent; the next tick asks again.')
+        stale = []
     if stale:
         start = min(m['date'] for m in stale)
         stop = max(m['date'] for m in stale)
@@ -482,7 +513,14 @@ def main():
     _mark_spend(at=now_iso, usedBefore=used_before, status='attempted', delta=None,
                 run=os.environ.get('GITHUB_RUN_ID', 'local'))
 
-    joined, _mp, spent = fixture_map(upcoming, matches, key, now)
+    joined, _mp, spent = fixture_map(upcoming, matches, key, now,
+                                     allow_spend=_budget_allows if MAP_ONLY else None)
+    if MAP_ONLY:
+        # --map-only (founder 2026-12-11): keep odds-fixture-map.json current for the free
+        # 15-min Pinnacle sweep; the bet365 /v4/odds-by-tournaments call stays off (27 Oct).
+        print(f'Map-only run: {len(joined)} of {len(upcoming)} upcoming match(es) mapped; '
+              f'{spent} /v4/fixtures unit(s) spent; no odds call made.')
+        return
     matched_tids = sorted({r['tournamentId'] for r in joined.values()
                            if r.get('tournamentId') is not None})
     if not matched_tids:
