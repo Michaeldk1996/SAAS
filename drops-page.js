@@ -41,7 +41,9 @@
   var SOFT_NAMES = BOOKS.filter(function (b) { return b[1] === 'soft'; }).map(function (b) { return b[0]; });
   // Pinnacle on a board card's chart shard: Oddspapi first, the api-tennis copy only without it (one source, never spliced)
   var PIN_SOURCES = ['Pinnacle +30s', 'Pinnacle (api-tennis)'];
-  var MK = { mw: 'Match winner' };
+  // founder 2026-12-11 ("implement all markets"): the five Bet105 line markets the stream records beside Match winner
+  // (line_prices.py MARKETS: ml1, sh, ts, tg, gh). Sharp reading only: no soft book records them.
+  var MK = { mw: 'Match winner', s1: 'Set 1 winner', sh: 'Set handicap', ds: 'Deciding set', tg: 'Total games', gh: 'Games handicap' };
   var TIERS = ['ATP', 'Challenger', 'ITF'];
   var WINDOWS = [['open', 'Since open'], ['12h', '12h'], ['24h', '24h'], ['48h', '48h']];
   var WIN_H = { open: 1e9, '12h': 12, '24h': 24, '48h': 48 };
@@ -371,6 +373,111 @@
     }
     return null;
   }
+  // ---- line markets (founder 2026-12-11) ------------------------------------------------------------------------------
+  // A ladder = [{ x: line, p: no-vig chance that THIS side wins at that line }], p rising with x (an easier line).
+  // pAt reads the chance at any line by straight-line interpolation between rungs (one rung: only that exact line; beyond
+  // the ends: the nearest two rungs' slope, at most FL_REACH away). fairX = the line where the chance is 50%.
+  var FL_REACH = 1.5, FL_OPEN_MS = 45 * 60e3;
+  function ladderOf(pairs) {   // pairs: [{ x, a: this side's price, b: the other side's }]
+    var out = [];
+    (pairs || []).forEach(function (q) {
+      var f = DV && q.a >= 1.01 && q.b >= 1.01 ? DV.fairPair(q.a, q.b) : null;
+      if (f && isFinite(q.x)) out.push({ x: +q.x, p: f[0] });
+    });
+    out.sort(function (m, n) { return m.x - n.x; });
+    return out.filter(function (r, i) { return !i || r.x !== out[i - 1].x; });
+  }
+  function pAt(lad, x) {
+    if (!lad || !lad.length || !isFinite(x)) return null;
+    if (lad.length === 1) return Math.abs(lad[0].x - x) < 1e-9 ? lad[0].p : null;
+    var i = 1; while (i < lad.length - 1 && lad[i].x < x) i++;
+    var a = lad[i - 1], b = lad[i];
+    if (x < lad[0].x - FL_REACH || x > lad[lad.length - 1].x + FL_REACH) return null;
+    var p = a.p + (b.p - a.p) * (x - a.x) / (b.x - a.x);
+    return Math.max(0.02, Math.min(0.98, p));
+  }
+  function fairX(lad) {
+    if (!lad || lad.length < 2) return null;
+    var i = 1; while (i < lad.length - 1 && lad[i].p < 0.5) i++;
+    var a = lad[i - 1], b = lad[i];
+    if (!(b.p > a.p)) return null;
+    var x = a.x + (0.5 - a.p) * (b.x - a.x) / (b.p - a.p);
+    return x < lad[0].x - FL_REACH || x > lad[lad.length - 1].x + FL_REACH ? null : x;
+  }
+  // One fair-line reading: the line where the side was 50/50 at the open (x0), where it is now (x1), and the side's price
+  // now AT THE OPENING LINE (2.00 at the open by definition). So a line that moved reads as a price that dropped, and
+  // every filter, sort and colour on the page works on it unchanged.
+  function fairMove(openLad, nowLad) {
+    var x0 = fairX(openLad), x1 = fairX(nowLad), p = x0 == null ? null : pAt(nowLad, x0);
+    if (x0 == null || p == null) return null;
+    return { x0: x0, x1: x1, first: 2, now: 1 / (2 * p) * 2 };
+  }
+  // the feed's line rows (line_prices_current shape) -> selections, joined to the Match winner selections by player key
+  function marketSels(rows, mlSels, keyOf, now) {
+    var byEv = {}, out = [];
+    (rows || []).forEach(function (r) {
+      if (!r || r.event_key == null) return;
+      var st = Date.parse(r.start_ts); if (isFinite(st) && now != null && st <= now) return;   // pre-match only
+      (byEv[r.event_key] = byEv[r.event_key] || []).push(r);
+    });
+    var base = {};
+    (mlSels || []).forEach(function (m) { if (m.mk !== 'mw') return; var k = keyOf(m.side); if (k != null) base[String(k)] = m; });
+    var K = PIN_LIVE, px = function (v) { v = num(v); return v != null && v >= 1.01 ? v : null; };
+    var ok = function (r) { return r.status === 'ok' && px(r.price) != null; };
+    var book = function (o, n, ot, nt) {   // a two-point series: the open and the price now
+      o = o != null ? o * K : null; n = n * K;
+      var t1 = Date.parse(nt), t0 = Date.parse(ot); if (!isFinite(t1)) t1 = now; if (!isFinite(t0)) t0 = t1;
+      var se = o != null && o !== n ? [{ t: Math.min(t0, t1), v: o }, { t: t1, v: n }] : [{ t: t1, v: n }];
+      return { first: o, now: n, series: se, firstT: se[0].t, moveT: se.length > 1 ? t1 : null, seen: now };
+    };
+    var mk = function (b, id, key, title, extra) {
+      var c = {}; Object.keys(b).forEach(function (k) { c[k] = b[k]; });
+      c.id = b.id + '|' + id; c.mk = key; c.mkTitle = title; c.base = b.id; c.pin105 = null; c.bk = {};
+      Object.keys(extra || {}).forEach(function (k) { c[k] = extra[k]; });
+      return c;
+    };
+    var sg = function (x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1); };
+    Object.keys(byEv).forEach(function (ek) {
+      var rs = byEv[ek], keys = {};
+      rs.forEach(function (r) { if (/^\d+$/.test(String(r.side))) keys[String(r.side)] = 1; });
+      var ks = Object.keys(keys).filter(function (k) { return base[k]; });
+      if (ks.length !== 2 || base[ks[0]].opp !== base[ks[1]].side) return;   // both players, one match, already listed
+      var of = function (m, side, line) { return rs.filter(function (r) { return r.market === m && String(r.side) === String(side) && (line == null || +r.line === line); }); };
+      var openT = function (m) { var t = rs.filter(function (r) { return r.market === m && px(r.open_price) != null; }).map(function (r) { return Date.parse(r.open_ts); }).filter(isFinite); return t.length ? Math.min.apply(null, t) : null; };
+      var isOpen = function (r, t0) { var t = Date.parse(r.open_ts); return px(r.open_price) != null && t0 != null && isFinite(t) && t - t0 <= FL_OPEN_MS; };
+      ks.forEach(function (k, i) {
+        var b = base[k], other = ks[1 - i], nm = b.dSide || b.side;
+        // Set 1 winner
+        var s1 = of('ml1', k)[0];
+        if (s1 && ok(s1)) { var c1 = mk(b, 's1', 's1', nm + ' to win set 1'); c1.bk.Pinnacle = book(px(s1.open_price), px(s1.price), s1.open_ts, s1.inserted_on); out.push(c1); }
+        // Set handicap: each of his lines is its own selection
+        of('sh', k).filter(ok).forEach(function (r) {
+          var c2 = mk(b, 'sh' + r.line, 'sh', nm + ' ' + (r.line > 0 ? '+' : '−') + Math.abs(r.line) + ' sets');
+          c2.bk.Pinnacle = book(px(r.open_price), px(r.price), r.open_ts, r.inserted_on); out.push(c2);
+        });
+        // Games handicap: his fair handicap (the line where he covers half the time)
+        var t0 = openT('gh');
+        var pairs = function (pick, val) { return of('gh', k).filter(pick).map(function (r) { var o = of('gh', other, -r.line).filter(pick)[0]; return o ? { x: +r.line, a: val(r), b: val(o) } : null; }).filter(Boolean); };
+        var fm = fairMove(ladderOf(pairs(function (r) { return isOpen(r, t0); }, function (r) { return px(r.open_price); })), ladderOf(pairs(ok, function (r) { return px(r.price); })));
+        if (fm) { var c3 = mk(b, 'gh', 'gh', nm + ' games handicap', { fl: fm, flTxt: 'fair line ' + sg(fm.x0) + (fm.x1 != null ? ' → ' + sg(fm.x1) : '') + ' games' });
+          c3.bk.Pinnacle = book(fm.first / K, fm.now / K, t0 != null ? new Date(t0).toISOString() : null, null); out.push(c3); }
+      });
+      // Total games and Deciding set belong to the match, not a player: one selection per side of the line
+      var b0 = base[ks[0]], pair = (b0.dA || b0.playerA) + ' v ' + (b0.dB || b0.playerB);
+      [['under', 'over'], ['over', 'under']].forEach(function (w) {
+        var t0 = openT('tg'), sign = w[0] === 'under' ? 1 : -1;   // an Under gets easier as the line rises; mirror the Over
+        var pairs = function (pick, val) { return of('tg', w[0]).filter(pick).map(function (r) { var o = of('tg', w[1], +r.line).filter(pick)[0]; return o ? { x: sign * r.line, a: val(r), b: val(o) } : null; }).filter(Boolean); };
+        var fm = fairMove(ladderOf(pairs(function (r) { return isOpen(r, t0); }, function (r) { return px(r.open_price); })), ladderOf(pairs(ok, function (r) { return px(r.price); })));
+        if (fm) { var c4 = mk(b0, 'tg' + w[0], 'tg', 'Total games: ' + w[0], { matchLevel: pair, fl: fm,
+            flTxt: 'fair line ' + (sign * fm.x0).toFixed(1) + (fm.x1 != null ? ' → ' + (sign * fm.x1).toFixed(1) : '') + ' games' });
+          c4.bk.Pinnacle = book(fm.first / K, fm.now / K, t0 != null ? new Date(t0).toISOString() : null, null); out.push(c4); }
+        var d = of('ts', w[0], 2.5).filter(ok)[0];   // 2.5 sets = a deciding set in best-of-three only (a best-of-five ladder is left out)
+        if (d) { var c5 = mk(b0, 'ds' + w[0], 'ds', 'Deciding set: ' + (w[0] === 'over' ? 'yes' : 'no'), { matchLevel: pair });
+          c5.bk.Pinnacle = book(px(d.open_price), px(d.price), d.open_ts, d.inserted_on); out.push(c5); }
+      });
+    });
+    return out;
+  }
   // the selection's last move (any quoting book) — else its first record; hours before `now`
   function movedAtOf(s) {
     var mv = null, first = null;
@@ -655,7 +762,7 @@
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${(v.rows||[]).map((r)=>`
             <div data-docard data-dc-click="${H(r.onClick)}" title="Show the price history" style="display:flex; flex-direction:column; border-radius:16px; background:var(--do2-inner); border:1px solid var(--do3-edge-5); overflow:hidden; cursor:pointer; transition:border-color .14s ease;" class="dxh17">
-              <div style="display:flex; align-items:center; gap:14px; padding:16px 22px 14px;"><span style="width:40px; height:40px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span><div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 10px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; max-width:100%; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">vs ${E(r.oName)}${E(r.evSep)}</span></div><span style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap;"><span style="display:flex; align-items:baseline; gap:7px; font-size:12.5px; color:var(--do2-grey);">Starts<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; color:var(--do2-text2);">${E(r.start)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.cd)}</span></span><svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;"><path d="M3.5 2 6.5 5 3.5 8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--do2-dim)"></path></svg></div>
+              <div style="display:flex; align-items:center; gap:14px; padding:16px 22px 14px;"><span style="width:40px; height:40px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span><div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 10px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; max-width:100%; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.vs)}${E(r.evSep)}${r.flTxt ? ' · ' + E(r.flTxt) : ''}</span></div><span style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap;"><span style="display:flex; align-items:baseline; gap:7px; font-size:12.5px; color:var(--do2-grey);">Starts<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; color:var(--do2-text2);">${E(r.start)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.cd)}</span></span><svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;"><path d="M3.5 2 6.5 5 3.5 8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--do2-dim)"></path></svg></div>
               <div style="display:grid; grid-template-columns:${E(v.deckCols)}; gap:16px 20px; margin:0 22px; padding:14px 0 16px; border-top:1px solid var(--do2-edge-7);">
                 <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.shLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-meter-trk); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.dropW)}; background:var(--do2-meter); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.sh.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.sh.c)};">${E(r.sh.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.sh.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.sh.impl)}</span></span>${r.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.sh.leadD)};">${E(r.sh.lead)}</span><span style="text-decoration:${E(r.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(r.sh.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text);">${E(r.sh.now)}</span></span>`:''}${r.sh.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.sh.note)}</span>`:''}</span></span></div>
                 <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.softLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-edge-8); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.softW)}; background:var(--do2-meter); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.so.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.so.c)};">${E(r.so.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.so.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.so.shift)}</span></span>${r.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.so.leadD)};">${E(r.so.lead)}</span><span style="text-decoration:${E(r.so.deco)}; text-decoration-color:var(--do2-strike);">${E(r.so.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text2);">${E(r.so.now)}</span></span>`:''}${r.so.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.so.note)}</span>`:''}</span></span></div>
@@ -725,7 +832,7 @@
               <span style="width:36px; height:36px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-10); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span>
               <div style="min-width:0; display:flex; flex-direction:column; gap:4px;">
                 <span style="display:flex; align-items:center; gap:4px 8px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; display:flex; align-items:center; gap:6px; max-width:100%; box-sizing:border-box; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span>
-                <span style="font-size:11.5px; color:var(--do2-grey); line-height:1.45;">${E(r.mk)} · vs ${E(r.oName)}${E(r.evSep)} · <span style="white-space:nowrap;">first recorded <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text2);">${E(r.openAt)}</span></span></span>
+                <span style="font-size:11.5px; color:var(--do2-grey); line-height:1.45;">${E(r.mk)} · ${E(r.vs)}${E(r.evSep)}${r.flTxt ? ' · ' + E(r.flTxt) : ''} · <span style="white-space:nowrap;">first recorded <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text2);">${E(r.openAt)}</span></span></span>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start;">
@@ -1172,7 +1279,8 @@
       dropW: c.sharp.kind === 'drop' ? Math.min(100, Math.max(8, c.sharp.d / 40 * 100)).toFixed(0) + '%' : '0%',
       oName: s.dOpp || s.opp, ev: s.event || '', evSep: s.event ? ' · ' + s.event : '', rd: s.round || '', start: startLbl(t, now), cd: countdown(t, now),
       moved: (mv.moved ? 'moved ' : 'first recorded ') + agoShort(now - mv.t), movedLbl: agoShort(now - mv.t),
-      ini: avIn(s), mk: MK[s.mk] || 'Match winner', line: (s.dSide || s.side) + ' to win',
+      ini: avIn(s), mk: MK[s.mk] || 'Match winner', line: s.mkTitle || (s.dSide || s.side) + ' to win',
+      vs: s.matchLevel ? s.matchLevel : 'vs ' + (s.dOpp || s.opp), flTxt: s.flTxt || '',
       onClick: function () { set({ drawer: s.id, drBook: null, drPick: false, drPredOpen: false, drHov: null, menu: null, tip: false }); } };
     Object.keys(v).forEach(function (k) { x[k] = v[k]; });
     return x;
@@ -1344,7 +1452,7 @@
         : 'Down at ' + cnt(dn) + ' of ' + qd.length + ' quoting this line (' + [['sharp', 'sharp', 'no sharp line'], ['soft', 'soft', 'no soft line'], ['pred', 'prediction markets', 'no prediction market quoting']].map(function (k) {
           var q = cnt(function (b) { return b.cls === k[0]; }); return q ? cnt(function (b) { return dn(b) && b.cls === k[0]; }) + ' of ' + q + ' ' + k[1] : k[2]; }).join(', ') + ').',
       colA: groups.filter(function (g) { return g.key !== 'soft'; }), colB: groups.filter(function (g) { return g.key === 'soft'; }),
-      sub: [v.mk, 'vs ' + v.oName, v.ev, v.rd].filter(Boolean).join(' · '), movedShort: v.movedLbl,
+      sub: [v.mk, v.vs, v.ev, v.rd, v.flTxt].filter(Boolean).join(' · '), movedShort: v.movedLbl,
       shOpening: v.pinOpenPx ? v.pinOpenPx + ' · ' + v.pinOpenAt : '—', soOpening: v.softOpenPx ? v.softOpenPx + ' · ' + v.softOpenAt : '—',
       softCountShort: c.soft.down + ' of ' + c.soft.quotes,
       predNote: predNames.length ? '' : 'No prediction market quotes this selection, so the chart has no prediction market line.',
@@ -1386,7 +1494,7 @@
       var hasAtp = st.sels.some(function (x) { return x.tier === 'ATP' && isUpcoming(x, now); }), want = hasAtp ? ['ATP'] : TIERS.slice();
       if (S.tiers.join('|') !== want.join('|')) { var nS = {}; Object.keys(S).forEach(function (k) { nS[k] = S[k]; }); nS.tiers = want; S = st.S = nS; }
     }
-    var v = view(winSels(st.sels, S.win, now), S, now), list = st.everLoaded ? v.list : [];
+    var v = view(winSels(allSels(), S.win, now), S, now), list = st.everLoaded ? v.list : [];
     var seg = function (label, on, onClick) { return { label: label, on: on, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
     var opt = function (label, on, onClick) { return { label: label, onClick: onClick, c: on ? T.text : T.grey, boxBg: on ? T.lift : T.track, boxBd: on ? T.e22 : T.e14, tick: on ? '✓' : '' }; };
     var togl = function (arr, x) { var i = arr.indexOf(x); if (i >= 0) return arr.length === 1 ? arr : arr.filter(function (y) { return y !== x; }); return arr.concat([x]); };
@@ -1408,7 +1516,7 @@
       onClear: function (e) { e.stopPropagation(); setS({ books: BOOK_NAMES3() }); set({ menu: null }); } }];
     var MV = S.mv || 'all';
     var nActive = [!S.tierAuto && S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
-    var mkTot = v.mkN.mw || 0;
+    var mkTot = Object.keys(MK).reduce(function (t, k) { return t + (v.mkN[k] || 0); }, 0);
     var tabOf = function (label, on, n, onClick) { return { label: label, n: String(n), onClick: onClick, ul: on ? T.text : 'transparent', c: on ? T.text : T.grey }; };
     var minL = MIN.filter(function (x) { return x[0] === S.min; })[0][1], winL = WIN_TXT[S.win];
     var loading = !st.everLoaded;   // 2026-12-11: before the first read the list is the loading state, reachable or not (never a banner, never blank)
@@ -1666,7 +1774,8 @@
     lineKey: lineKey, tierOf: tierOf, boardKeyFor: boardKeyFor, photoKeyFor: photoKeyFor, kiblSame: kiblSame,
     rowMeta: rowMeta, nameIndex: nameIndex, indexHit: indexHit, shortName: shortName, canonToks: canonToks,
     dayBands: dayBands, ENDPOINT: ENDPOINT, AMBER_AFTER_S: AMBER_AFTER_S, DISCONNECTED_AFTER_S: DISCONNECTED_AFTER_S,
-    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit };
+    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit,
+    MK: MK, ladderOf: ladderOf, pAt: pAt, fairX: fairX, fairMove: fairMove, marketSels: marketSels };
   if (typeof module === 'object' && module.exports) module.exports = PURE;
   // the Kibl name rule, shared with the Live page's in-play price join (founder 2026-11-26)
   if (typeof window === 'object' && window) window.KiblJoin = { same: kiblSame };
@@ -1684,7 +1793,7 @@
   if (!enabled) return;
 
   var st = {
-    S: defaults(), sels: [], feedRows: null, lines: null, status: null, statusAt: 0, reachable: true, everLoaded: false,
+    S: defaults(), sels: [], mSels: [], lineRows: [], feedRows: null, lines: null, status: null, statusAt: 0, reachable: true, everLoaded: false,
     refreshing: false, menu: null, tip: false, drawer: null, drBook: null, drPick: false, active: false, timer: null, ticker: null, etag: null,
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1717,7 +1826,7 @@
     var b = board(), ni = 0, np = 0;
     try { ni = typeof playerIndex !== 'undefined' && playerIndex ? playerIndex.length : 0; } catch (e) { ni = 0; }           // eslint-disable-line no-undef
     try { np = typeof ppRosterMap === 'function' ? Object.keys(ppRosterMap()).length : (typeof playerProfiles !== 'undefined' && playerProfiles ? Object.keys(playerProfiles).length : 0); } catch (e) { np = 0; }   // eslint-disable-line no-undef
-    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + st.shardTick + '|' + ni + '|' + np   // names follow the roster as it loads
+    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + (st.lineRows || []).length + '|' + st.shardTick + '|' + ni + '|' + np   // names follow the roster as it loads
       + '|' + Math.floor(Date.now() / PIN_RECHECK_MS);   // and a card without Pinnacle is asked again every PIN_RECHECK_MS
     if (st.metaSig === sig) return;
     st.metaSig = sig;
@@ -1746,7 +1855,9 @@
         if (pin && !(pin.seen != null && dataNow() - pin.seen > QUOTING_MS)) s.bk.Pinnacle = pin;
       }
     });
+    st.mSels = marketSels(st.lineRows, st.sels, HELP.keyOf, dataNow());
   }
+  function allSels() { return st.sels.concat(st.mSels || []); }
 
   function fetchJson(path, etag) {
     var h = {};
@@ -1762,6 +1873,7 @@
       st.status = x[0].json; st.statusAt = Date.now(); st.reachable = true;
       if (!x[1].notModified) {
         st.feedRows = x[1].json.rows || []; st.lines = Array.isArray(x[1].json.lines) ? x[1].json.lines : [];
+        st.lineRows = Array.isArray(x[1].json.lineMarkets) ? x[1].json.lineMarkets : [];   // 2026-12-11: the Bet105 line markets (absent on an older feed -> none)
         st.etag = x[1].etag; st.metaSig = null;
         st.sels = buildSelections(st.lines, st.feedRows, dataNow());
       }
@@ -1817,7 +1929,7 @@
   // the price history box: the design's drawer (a centred panel; a bottom sheet under 820 px)
   function renderModal() {
     var ov = document.getElementById('do3Overlay');
-    var s = st.drawer && winSels(st.sels, st.S.win, dataNow()).filter(function (x) { return x.id === st.drawer; })[0];
+    var s = st.drawer && winSels(allSels(), st.S.win, dataNow()).filter(function (x) { return x.id === st.drawer; })[0];
     if (!s) { if (ov) ov.remove(); REG.box = null; return; }
     if (!ov) { ov = document.createElement('div'); ov.id = 'do3Overlay'; ov.className = 'do3-ov'; document.body.appendChild(ov); wire(ov, 'box'); }
     hoverCss();
