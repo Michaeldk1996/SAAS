@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-11T20:02:09.739Z",
+ "updatedAt": "2026-12-11T20:23:24.004Z",
  "items": [
   {
    "id": "conditions-2793-2026-12-11",
@@ -11,17 +11,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T19:47:34.380Z",
+   "timestamp": "2026-12-11T20:09:36.065Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals - Jeddah after 10 matches: service games held 79% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 11.7 aces a match, 0 of 34 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 11 matches: service games held 79% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 11.6 aces a match, 0 of 37 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "a71a95144920ce2b",
+   "sourceHash": "44a858ab275e353c",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T20:02:09.739Z",
-   "revision": 17
+   "revisedAt": "2026-12-11T20:23:24.004Z",
+   "revision": 18
   },
   {
    "id": "fact-2793-2026-aces-38839",
@@ -30,7 +30,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T19:47:34.380Z",
+   "timestamp": "2026-12-11T20:09:36.065Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -45,10 +45,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "f36f90386b317796",
+   "sourceHash": "1a6eb14ffa5a2210",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T20:02:09.739Z",
-   "revision": 17
+   "revisedAt": "2026-12-11T20:23:24.004Z",
+   "revision": 18
   },
   {
    "id": "fact-2793-2026-unbroken-38839",
@@ -57,7 +57,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T19:47:34.380Z",
+   "timestamp": "2026-12-11T20:09:36.065Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -72,10 +72,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "771a56d6476b189b",
+   "sourceHash": "06dae1faf5c62e83",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T20:02:09.739Z",
-   "revision": 18
+   "revisedAt": "2026-12-11T20:23:24.004Z",
+   "revision": 19
   },
   {
    "id": "holds-2793-2026-12-11",
@@ -84,7 +84,7 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T19:47:34.380Z",
+   "timestamp": "2026-12-11T20:09:36.065Z",
    "timestampKind": "observed (last match of the day)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -122,15 +122,150 @@
      "name": "Basile"
     }
    ],
-   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 17/18, Dar. Blanch 17/20, Sakamoto 20/25, Cina 19/24, Kouame 21/30, Schwaerzler 13/19, Basile 19/29 (the field 79%).",
+   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 23/23, Landaluce 24/26, Dar. Blanch 17/20, Sakamoto 20/25, Cina 24/32, Kouame 21/30, Schwaerzler 13/19, Basile 19/29 (the field 79%).",
    "basis": "our box scores this week",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "16e9b5f3be8fc428",
+   "sourceHash": "262ee749e2b79f79",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T20:02:09.739Z",
-   "revision": 17
+   "revisedAt": "2026-12-11T20:23:24.004Z",
+   "revision": 18
+  },
+  {
+   "id": "report-12185251",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "38264",
+   "player": "M. Landaluce",
+   "opponent": "F. Cina",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": null,
+   "eventKey": "12185251",
+   "timestamp": "2026-12-11T20:02:35.224Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-11T20:02:35.224Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Cina in their first meeting, 4-3, 4-0, 4-3.\n\nLandaluce: W: 25 / UE: 23 | DR: 1.39\n\nCina: W: 20 / UE: 23 | DR: 0.72",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "F. Cina",
+    "sets": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.39,
+      0.72,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      67,
+      60,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      75,
+      61,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      60,
+      54,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      1.09,
+      0.87,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.21,
+      0.17,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.19,
+      0.19,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Cina in their first meeting, 4-3, 4-0, 4-3.",
+   "rating": [
+    "Landaluce: W: 25 / UE: 23 | DR: 1.39",
+    "Cina: W: 20 / UE: 23 | DR: 0.72"
+   ],
+   "fields": {
+    "score": "4-3, 4-0, 4-3",
+    "round": null,
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 39,
+      "won": 14,
+      "total": 36,
+      "baseline": 24,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 19
+     }
+    ],
+    "winner": {
+     "aces": 8,
+     "winners": 25,
+     "unforcedErrors": 23,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 3,
+     "winners": 20,
+     "unforcedErrors": 23,
+     "breakPointsSaved": 4,
+     "breakPointsFaced": 7,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12185251.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "ca3d2e64ec2055f4",
+   "publishedAt": "2026-12-11T20:23:24.004Z"
   },
   {
    "id": "report-12185248",
@@ -151,7 +286,7 @@
     "endedAt": "2026-12-11T15:21:38.921Z"
    },
    "category": "Statistics",
-   "text": "Sakamoto beat Kouame in their first meeting, 4-3, 4-2, 4-1.\n\nSakamoto: W: 15 / UE: 17 | DR: 1.85\n\nKouame: W: 10 / UE: 22 | DR: 0.54",
+   "text": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here.\n\nSakamoto: W: 15 / UE: 17 | DR: 1.85\n\nKouame: W: 10 / UE: 22 | DR: 0.54",
    "ms": {
     "a": "R. Sakamoto",
     "b": "M. Kouame",
@@ -215,11 +350,27 @@
      ]
     ]
    },
-   "baseText": "Sakamoto beat Kouame in their first meeting, 4-3, 4-2, 4-1.",
+   "baseText": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here.",
    "rating": [
     "Sakamoto: W: 15 / UE: 17 | DR: 1.85",
     "Kouame: W: 10 / UE: 22 | DR: 0.54"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-11T14:15:00.000Z",
+    "sheetHash": "d296d87ce886a11e",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 18818,
+     "output": 2619,
+     "calls": 1
+    },
+    "body": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here."
+   },
    "fields": {
     "score": "4-3, 4-2, 4-1",
     "round": null,
@@ -259,10 +410,10 @@
    "sourceUrl": "pbp/12185248.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "0d3a75568b0fa490",
+   "sourceHash": "f5bb40da9868429d",
    "publishedAt": "2026-12-11T15:38:25.274Z",
-   "revisedAt": "2026-12-11T15:56:22.277Z",
-   "revision": 1
+   "revisedAt": "2026-12-11T20:23:24.004Z",
+   "revision": 2
   },
   {
    "id": "report-12185250",
