@@ -1,32 +1,30 @@
 {
- "generatedAt": "2026-12-12T18:29:34.757Z",
+ "generatedAt": "2026-12-12T20:33:09.653Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "ec81bc4ffe1cfe784a88dc3dc62deccfeebfa8d6",
-  "at": "2026-12-12T17:42:07Z"
+  "commit": "1d52d65ad93000d8f8cf6860c57415bc7c6fddcd",
+  "at": "2026-12-12T18:54:02Z"
  },
- "commitsScanned": 7357,
+ "commitsScanned": 7359,
  "lastRun": {
-  "from": "2026-12-12T02:07:05Z",
-  "snapshots": 19,
+  "from": "2026-12-12T17:42:07Z",
+  "snapshots": 3,
   "added": 1,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
   "series": 14,
-  "kept": 13,
+  "kept": 14,
   "bySource": {
-   "bet105-switch": 7,
+   "bet105-switch": 8,
    "oddspapi": 4,
    "first-point": 2
   },
   "byBook": {
-   "Pinnacle +30s": 13
+   "Pinnacle +30s": 14
   },
-  "dropped": {
-   "noStart": 1
-  }
+  "dropped": {}
  },
  "stats": {
   "series": 467,
@@ -17027,6 +17025,28 @@
    "oAt": "2026-12-10T22:59:08.408Z",
    "winner": "p1",
    "seenAt": "2026-12-11T08:50:58.000Z"
+  },
+  {
+   "eventKey": 12186216,
+   "date": "2026-12-12",
+   "p1Key": 38839,
+   "p2Key": 17463,
+   "p1Name": "J. Kumstat",
+   "p2Name": "Dar. Blanch",
+   "p1": 1.314,
+   "p2": 3.72,
+   "at": "2026-12-12T16:10:39.332Z",
+   "trueStart": "2026-12-12T20:08:07.000Z",
+   "startSource": "bet105-switch",
+   "book": "Pinnacle +30s",
+   "round": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
+   "qualifying": false,
+   "event": "ATP Next Gen Finals",
+   "o1": 1.645,
+   "o2": 2.37,
+   "oAt": "2026-12-12T06:59:21.755Z",
+   "winner": null,
+   "seenAt": "2026-12-12T17:41:53.000Z"
   },
   {
    "eventKey": 12186217,
