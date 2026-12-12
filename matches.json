@@ -15,7 +15,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:36.411Z"
+      "seenAt": "2026-12-12T10:48:21.209Z"
     },
     "bestOdds": {
       "p1": {
@@ -23,10 +23,10 @@
         "bookmaker": "bet365"
       },
       "p2": {
-        "price": 3.48,
+        "price": 3.6,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:36.411Z"
+      "seenAt": "2026-12-12T10:48:21.209Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -2552,6 +2552,14 @@
               [
                 "2026-12-12T09:53:43.905Z",
                 3.2
+              ],
+              [
+                "2026-12-12T10:59:45.102Z",
+                3.25
+              ],
+              [
+                "2026-12-12T11:13:34.455Z",
+                3.2
               ]
             ]
           },
@@ -2747,19 +2755,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T10:59:59.367Z"
+            "checkedAt": "2026-12-12T11:14:59.844Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T10:59:59.367Z"
+            "checkedAt": "2026-12-12T11:14:59.844Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2026-12-12T10:52:38.000Z"
+            "checkedAt": "2026-12-12T11:11:49.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -2828,7 +2836,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2026-12-12T10:48:36.000Z"
+            "checkedAt": "2026-12-12T11:15:00.000Z"
           }
         }
       }
@@ -2873,71 +2881,71 @@
         "seenAt": "2026-12-12T03:11:27.747Z"
       },
       "Pncl": {
-        "p1": 1.34,
-        "p2": 3.48,
-        "seenAt": "2026-12-12T10:09:02.089Z"
+        "p1": 1.32,
+        "p2": 3.6,
+        "seenAt": "2026-12-12T10:48:39.767Z"
       },
       "WilliamHill": {
         "p1": 1.33,
         "p2": 3.3,
-        "seenAt": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z"
       }
     },
     "bookNow": {
       "Marathon": {
         "p1": 1.32,
         "p2": 3.34,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "1xBet": {
         "p1": 1.33,
         "p2": 3.32,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "Betfair": {
         "p1": 1.33,
         "p2": 3.25,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "bet365": {
         "p1": 1.36,
         "p2": 3,
-        "seenAt": "2026-12-12T10:09:02.089Z",
+        "seenAt": "2026-12-12T10:48:39.767Z",
         "since": "2026-12-12T03:11:27.747Z"
       },
       "Sbo": {
         "p1": 1.28,
         "p2": 3.12,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "Betano": {
         "p1": 1.35,
         "p2": 3.2,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "Pncl": {
-        "p1": 1.34,
-        "p2": 3.48,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.32,
+        "p2": 3.6,
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       },
       "WilliamHill": {
         "p1": 1.33,
         "p2": 3.3,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.767Z",
+        "since": "2026-12-12T10:48:39.767Z"
       }
     },
     "pinnacleOpen": {
-      "p1": 1.34,
-      "p2": 3.48,
-      "ts": "2026-12-12T10:09:02.089Z",
-      "vfP1": 0.722
+      "p1": 1.32,
+      "p2": 3.6,
+      "ts": "2026-12-12T10:48:39.767Z",
+      "vfP1": 0.7317
     }
   },
   {
@@ -2953,21 +2961,21 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": 1.57,
-      "p2": 2.25,
+      "p1": 1.5,
+      "p2": 2.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:36.411Z"
+      "seenAt": "2026-12-12T10:48:21.209Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 1.57,
+        "price": 1.5,
         "bookmaker": "bet365"
       },
       "p2": {
-        "price": 2.84,
+        "price": 2.98,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:36.411Z"
+      "seenAt": "2026-12-12T10:48:21.209Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -5632,19 +5640,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T10:59:59.367Z"
+            "checkedAt": "2026-12-12T11:14:59.844Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T10:59:59.367Z"
+            "checkedAt": "2026-12-12T11:14:59.844Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2026-12-12T10:52:38.000Z"
+            "checkedAt": "2026-12-12T11:11:49.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -5713,7 +5721,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2026-12-12T10:48:36.000Z"
+            "checkedAt": "2026-12-12T11:15:00.000Z"
           }
         }
       }
@@ -5758,78 +5766,78 @@
         "seenAt": "2026-12-12T03:11:27.747Z"
       },
       "Pncl": {
-        "p1": 1.47,
-        "p2": 2.84,
-        "seenAt": "2026-12-12T10:09:02.089Z"
+        "p1": 1.43,
+        "p2": 2.98,
+        "seenAt": "2026-12-12T10:48:39.768Z"
       },
       "WilliamHill": {
         "p1": 1.5,
         "p2": 2.6,
-        "seenAt": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.768Z"
       }
     },
     "bookNow": {
       "Marathon": {
-        "p1": 1.46,
-        "p2": 2.69,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.43,
+        "p2": 2.8,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "1xBet": {
-        "p1": 1.47,
-        "p2": 2.68,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.44,
+        "p2": 2.79,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "bet365": {
-        "p1": 1.57,
-        "p2": 2.25,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T03:11:27.747Z"
+        "p1": 1.5,
+        "p2": 2.5,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "Betfair": {
-        "p1": 1.5,
-        "p2": 2.63,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.44,
+        "p2": 2.75,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "Betano": {
-        "p1": 1.53,
-        "p2": 2.52,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.47,
+        "p2": 2.67,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "Sbo": {
         "p1": 1.4,
         "p2": 2.61,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "Pncl": {
-        "p1": 1.47,
-        "p2": 2.84,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "p1": 1.43,
+        "p2": 2.98,
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       },
       "WilliamHill": {
         "p1": 1.5,
         "p2": 2.6,
-        "seenAt": "2026-12-12T10:09:02.089Z",
-        "since": "2026-12-12T10:09:02.089Z"
+        "seenAt": "2026-12-12T10:48:39.768Z",
+        "since": "2026-12-12T10:48:39.768Z"
       }
     },
     "pinnacleOpen": {
-      "p1": 1.47,
-      "p2": 2.84,
-      "ts": "2026-12-12T10:09:02.089Z",
-      "vfP1": 0.6589
+      "p1": 1.43,
+      "p2": 2.98,
+      "ts": "2026-12-12T10:48:39.768Z",
+      "vfP1": 0.6757
     },
     "valueSnapshot": {
-      "fairP1": 0.5283,
-      "fairP2": 0.4717,
-      "edgeVsPinnacleP1": -0.1306,
-      "edgeVsPinnacleP2": 0.1306,
-      "ts": "2026-12-12T10:09:02.005Z"
+      "fairP1": 0.5336,
+      "fairP2": 0.4664,
+      "edgeVsPinnacleP1": -0.1421,
+      "edgeVsPinnacleP2": 0.1421,
+      "ts": "2026-12-12T10:48:39.677Z"
     }
   },
   {
@@ -5850,7 +5858,7 @@
       "p1": 1.16,
       "p2": 4.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "bestOdds": {
       "p1": {
@@ -5861,7 +5869,7 @@
         "price": 5.2,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -9124,7 +9132,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.214,
@@ -9180,7 +9188,7 @@
       "p1": 1.53,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "bestOdds": {
       "p1": {
@@ -9191,7 +9199,7 @@
         "price": 2.47,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -12443,7 +12451,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.632,
@@ -12499,7 +12507,7 @@
       "p1": 1.83,
       "p2": 1.83,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "bestOdds": {
       "p1": {
@@ -12510,7 +12518,7 @@
         "price": 2.01,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -15901,7 +15909,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 2.02,
@@ -15950,7 +15958,7 @@
       "p1": 1.44,
       "p2": 2.62,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "bestOdds": {
       "p1": {
@@ -15961,7 +15969,7 @@
         "price": 2.74,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2026-12-12T10:08:42.671Z"
+      "seenAt": "2026-12-12T10:48:25.722Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -19334,7 +19342,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.507,
@@ -19390,7 +19398,7 @@
       "p1": 1.53,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "bestOdds": {
       "p1": {
@@ -19401,7 +19409,7 @@
         "price": 2.69,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -22670,7 +22678,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.485,
@@ -22726,7 +22734,7 @@
       "p1": 2,
       "p2": 1.72,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "bestOdds": {
       "p1": {
@@ -22737,7 +22745,7 @@
         "price": 1.81,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -25348,7 +25356,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.8,
@@ -25387,7 +25395,7 @@
       "p1": 1.5,
       "p2": 2.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "bestOdds": {
       "p1": {
@@ -25398,7 +25406,7 @@
         "price": 2.65,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -28717,7 +28725,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.5,
@@ -28766,7 +28774,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "bestOdds": {
       "p1": {
@@ -28777,7 +28785,7 @@
         "price": 3.15,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-12T10:08:50.099Z"
+      "seenAt": "2026-12-12T10:48:30.876Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -31866,7 +31874,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.446,
@@ -31916,7 +31924,7 @@
       "p1": 1.57,
       "p2": 2.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "bestOdds": {
       "p1": {
@@ -31927,7 +31935,7 @@
         "price": 2.52,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -35192,7 +35200,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.595,
@@ -35241,7 +35249,7 @@
       "p1": 2.1,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "bestOdds": {
       "p1": {
@@ -35252,7 +35260,7 @@
         "price": 1.75,
         "bookmaker": "Sbo"
       },
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -38599,7 +38607,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 2.07,
@@ -38644,7 +38652,7 @@
       "p1": 1.14,
       "p2": 5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "bestOdds": {
       "p1": {
@@ -38655,7 +38663,7 @@
         "price": 5.8,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -41961,7 +41969,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.18,
@@ -42017,7 +42025,7 @@
       "p1": 1.33,
       "p2": 3.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "bestOdds": {
       "p1": {
@@ -42028,7 +42036,7 @@
         "price": 3.84,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-12T10:08:55.958Z"
+      "seenAt": "2026-12-12T10:48:35.084Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -45401,7 +45409,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-12T10:09:02.089Z"
+      "seenAt": "2026-12-12T10:48:39.768Z"
     },
     "pinClose": {
       "p1": 1.296,
