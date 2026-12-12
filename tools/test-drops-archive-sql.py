@@ -98,7 +98,7 @@ try:
     q("insert into public.capture_card values (1, 'x', 'B. Beta', 'A. Alpha', now())")
     q("insert into public.capture_tick values (1, 'Pinnacle +30s', 'p2', '" + iso(9) + "', 2.2), (1, 'Pinnacle +30s', 'p2', '" + iso(6) + "', 1.9),"
       " (1, 'Pinnacle +30s', 'p2', '" + iso(3) + "', 1.5), (1, 'Pinnacle +30s', 'p1', '" + iso(9) + "', 1.7), (1, 'Bet105', 'p2', '" + iso(9) + "', 9)")
-    rc, out = q("select r->>'key', jsonb_array_length(r->'pin'), r->'pin'->0->>1 from jsonb_array_elements(drops_archive.read(90)) r order by 1")
+    rc, out = q("select r->>'key', case when jsonb_typeof(r->'pin') = 'array' then jsonb_array_length(r->'pin') end, r->'pin'->0->>1 from jsonb_array_elements(drops_archive.read(90)) r order by 1")
     check('read(): Alpha = card p2, its Pinnacle ticks before the verified start only; Beta = p1; no card -> no series',
           out.split('\n') == ['1|alpha|2|2.2', '1|beta|1|1.7', '2|gamma||'], out)
     rc, out = q("select jsonb_array_length(drops_archive.read(90))", 'drops_reader'); check('drops_reader still reads it', rc == 0 and out == '3', out)
