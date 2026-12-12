@@ -1022,6 +1022,7 @@
                 <line x1="${E(v.dr.ch.dayX)}" y1="0" x2="${E(v.dr.ch.dayX)}" y2="300" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" style="stroke:var(--do2-edge-10)"></line>
               `:''}
               <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.prdC)}"></polyline>
+              <polyline data-dob105 points="${E(v.dr.ch.b105Points)}" fill="none" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.b105C)}"></polyline>
               <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.pinC)}"></polyline>
               <polyline points="${E(v.dr.ch.points)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.selC)}"></polyline>
             </svg>
@@ -1339,12 +1340,12 @@
   }
 
   function drawerVals(s, S, now, set, mobile) {
-    // founder 2026-12-12 ("own row + own line"): in the box Bet105 is its own sharp book with its real prices; Pinnacle is listed
-    // only where it is Pinnacle's own price (a board card's line), never the Bet105-derived one the cards read.
+    // founder 2026-12-12: Pinnacle stays the sharp line in the price history (as the cards read it); Bet105 is added beside it
+    // with its real prices — its own row and its own DASHED line, never in Pinnacle's place.
     var v = rowVals3(s, now, set), c = calc(s.bk), bk = {};
-    Object.keys(s.bk).forEach(function (k) { if (!(k === 'Pinnacle' && s.pin105 && s.bk.Pinnacle === s.pin105)) bk[k] = s.bk[k]; });
+    Object.keys(s.bk).forEach(function (k) { bk[k] = s.bk[k]; });
     if (s.b105) bk.Bet105 = s.b105;
-    var sk = bk.Pinnacle ? 'Pinnacle' : bk.Bet105 ? 'Bet105' : null, sharpBook = sk || null;
+    var sk = sharpKey(bk), sharpBook = sk || null;
     var BOOKSd = [['Bet105', 'sharp']].concat(BOOKS3), ALLd = BOOKSd.map(function (b) { return b[0]; }), CLSd = function (b) { return b === 'Bet105' ? 'sharp' : CLS3[b]; };
     var sharpName = sk || 'Pinnacle';
     var quotedN = ALLd.filter(function (b) { return bk[b]; });
@@ -1352,7 +1353,7 @@
     var softPin = nonPin.filter(function (b) { return CLSd(b) !== 'sharp'; });   // the compared line defaults to a soft book, never Bet105
     var defBook = softPin[0]; softPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
     if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';   // owner 2026-12-09: bet365 is the soft reference line on the chart (follows the sharp money most)
-    var selName = S.drBook && bk[S.drBook] && CLSd(S.drBook) !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
+    var selName = S.drBook && bk[S.drBook] && CLSd(S.drBook) !== 'pred' && S.drBook !== sharpBook && S.drBook !== 'Bet105' ? S.drBook : defBook || null;
     var pinOn = !!sk, t0 = now - CHART_MS;
     var predNames = quotedN.filter(function (b) { return CLSd(b) === 'pred'; });
     var prName = S.drPred === 'off' ? null : (S.drPred && predNames.indexOf(S.drPred) >= 0 ? S.drPred : predNames[0]) || null;
@@ -1369,8 +1370,9 @@
     var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };
     var selC = brandC(selName, T.text), BLUE = brandC(sk, T.blue), AMB = brandC(prName, T.amber);
     var lgOff = S.drOff || {};
+    var pB = bk.Bet105 && sk !== 'Bet105' ? shapeSeries(bk.Bet105.series, t0, now) : { pts: [], carried: false }, vB = lgOff.b105 ? [] : pB.pts, B5 = brandC('Bet105', T.text2);
     var vPts = lgOff.sel ? [] : pS.pts, vPin = lgOff.pin ? [] : pP.pts, vPrd = lgOff.prd ? [] : pR.pts;
-    var vs = pS.pts.concat(pP.pts, pR.pts).map(function (p) { return p.v; });   // the scale does not rescale when a line is hidden
+    var vs = pS.pts.concat(pP.pts, pR.pts, pB.pts).map(function (p) { return p.v; });   // the scale does not rescale when a line is hidden
     var lo = vs.length ? Math.min.apply(null, vs) : 1, hi = vs.length ? Math.max.apply(null, vs) : 2;
     if (hi - lo < 0.1) { lo -= 0.1; hi += 0.1; }
     var pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
@@ -1407,11 +1409,11 @@
       ticks: [0, 0.25, 0.5, 0.75, 1].map(function (f) { return { label: hm(t0 + f * CHART_MS), x: (f * 1000).toFixed(1), left: (f * 100) + '%', tf: f === 0 ? 'none' : f === 1 ? 'translateX(-100%)' : 'translateX(-50%)' }; }),
       hasDaySplit: db.splits.length > 0, dayX: db.splits.length ? db.splits[0] : '0',
       dayBands: db.bands.map(function (b) { return { w: b.w, label: parseFloat(b.w) < 14 ? '' : b.label }; }),
-      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), selC: selC, pinC: BLUE, prdC: AMB,
+      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), b105Points: vB.map(cxy).join(' '), b105C: B5, selC: selC, pinC: BLUE, prdC: AMB,
       opens: opens,
       dots: dotsOf(vPrd, pR.carried, AMB).concat(dotsOf(vPin, pP.carried, BLUE), dotsOf(vPts, pS.carried, selC)),
       ends: (function () {
-        var e = [[vPin, BLUE], [vPts, selC], [vPrd, AMB]].filter(function (x) { return x[0].length; })
+        var e = [[vPin, BLUE], [vPts, selC], [vPrd, AMB], [vB, B5]].filter(function (x) { return x[0].length; })
           .map(function (x) { var a = x[0]; return { t: pY(a[a.length - 1].v) * 100, c: x[1], label: f2(a[a.length - 1].v) }; })
           .sort(function (x, y) { return x.t - y.t; });
         for (var i = 1; i < e.length; i++) if (e[i].t - e[i - 1].t < 8) e[i].t = e[i - 1].t + 8;
@@ -1426,7 +1428,7 @@
           if (k === a.length - 1) return a[k].v;
           var p = a[k], q = a[k + 1]; return q.fr === p.fr ? q.v : p.v + (q.v - p.v) * (fr - p.fr) / (q.fr - p.fr);
         };
-        var L = [[vPin, BLUE, pinOn ? sharpName : ''], [vPts, selC, selName], [vPrd, AMB, prName]].filter(function (x) { return x[0].length; })
+        var L = [[vPin, BLUE, pinOn ? sharpName : ''], [vB, B5, 'Bet105'], [vPts, selC, selName], [vPrd, AMB, prName]].filter(function (x) { return x[0].length; })
           .map(function (x) { return { c: x[1], name: x[2], v: at(x[0]) }; });
         return { on: true, left: (fr * 100).toFixed(2) + '%', tf: fr > 0.6 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)', time: hm(t0 + fr * CHART_MS),
           rows: L.map(function (x) { return { c: x.c, name: x.name, v: x.v == null ? '—' : f2(x.v) }; }),
@@ -1434,11 +1436,11 @@
       })(),
       onMove: function (e) { var b = e.currentTarget.getBoundingClientRect(), fr = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); set({ drHov: Math.round(fr * 200) / 200 }, true); },
       onLeave: function () { set({ drHov: null }, true); },
-      legend: (pinOn ? [sk] : []).concat(selName ? [selName] : [], prName ? [prName] : []).map(function (nm) {
-        var r = rd(bk[nm].first, bk[nm].now), lk = nm === prName ? 'prd' : nm === sk && pinOn ? 'pin' : 'sel', isOff = !!lgOff[lk], lbl = labelOf(nm);
+      legend: (pinOn ? [sk] : []).concat(pB.pts.length ? ['Bet105'] : [], selName ? [selName] : [], prName ? [prName] : []).map(function (nm) {
+        var r = rd(bk[nm].first, bk[nm].now), lk = nm === prName ? 'prd' : nm === sk && pinOn ? 'pin' : nm === 'Bet105' ? 'b105' : 'sel', isOff = !!lgOff[lk], lbl = labelOf(nm);
         return { onClick: function () { var o = {}; Object.keys(S.drOff || {}).forEach(function (k) { o[k] = S.drOff[k]; }); o[lk] = !o[lk]; set({ drOff: o }, true); },
           bg: isOff ? 'transparent' : T.lift, bd: isOff ? T.e8 : T.e14, op: isOff ? 0.5 : 1, tip: (isOff ? 'Show ' : 'Hide ') + lbl + ' on the chart',
-          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : selC,
+          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : nm === 'Bet105' ? B5 : selC,
           d: r.kind === 'drop' ? r.d.toFixed(1) + '%' : r.kind === 'flat' ? 'No move' : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) + '%' : '',
           dc: r.kind === 'drop' ? T.red : T.grey };
       }),
@@ -1446,7 +1448,7 @@
     var best = c.best ? c.best.price : null;
     var books = BOOKSd.map(function (b) {
       var name = b[0], cls = b[1], p = bk[name], sel = name === selName, r = p ? rd(p.first, p.now) : { kind: 'none' };
-      var onChart = sel || name === prName || (name === sharpBook && pinOn);
+      var onChart = sel || name === prName || (name === sharpBook && pinOn) || (name === 'Bet105' && pB.pts.length > 0);
       return { book: name, bName: name, cls: cls, r: r, quoted: !!p, open: r.o != null ? f2(r.o) : '—', now: p ? f2(r.n) : '—',
         nv: p && p.nv ? f2(p.nv) : '—', nvTip: p && p.nv ? name + "'s price with its margin removed (both sides, power method). Its real price now: " + f2(r.n) : 'Needs both sides quoted at ' + name,
         nc: p ? T.text : T.grey, ncol: p ? T.text : T.dim2,
@@ -1458,7 +1460,7 @@
         mv: r.kind === 'none' || r.kind === 'one' ? '' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         sub: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price recorded' : r.kind === 'flat' ? 'Implied unchanged' : 'Implied ' + sg1(r.pts) + ' pts',
         cur: p ? 'pointer' : 'default',
-        onPick: !p ? null : cls === 'pred' ? function () { set({ drPred: name }, true); } : name === sharpBook ? null : function () { set({ drBook: name }, true); } };
+        onPick: !p ? null : cls === 'pred' ? function () { set({ drPred: name }, true); } : name === sharpBook || name === 'Bet105' ? null : function () { set({ drBook: name }, true); } };
     });
     var qd = books.filter(function (b) { return b.quoted; }), cnt = function (f) { return qd.filter(f).length; }, dn = function (b) { return b.r.kind === 'drop'; };
     var groups = [['Sharp books', 'sharp'], ['Soft books', 'soft'], ['Prediction markets', 'pred']].map(function (g) {
