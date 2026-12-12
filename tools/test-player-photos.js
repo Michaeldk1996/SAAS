@@ -49,7 +49,8 @@ check(`player-atp-aliases.json: ${Object.keys(aliases).length} IDs, every code p
 check('manifest carries no code the map no longer uses (regenerated with the map)',
   Object.keys(manifest.photos).every((c) => Object.values(aliases).includes(c)), Object.keys(manifest.photos).filter((c) => !Object.values(aliases).includes(c)).join(', '));
 check('profiles present for the birth-year check (skip is reported, never a silent pass)', !!profiles, 'player-profiles.json missing: birth-year limb did not run');
-check('ruling 3: the silhouette aliases are gone (1307 A. Hernandez, 2672 S. Travaglia)', !('1307' in aliases) && !('2672' in aliases));
+// 2672 S. Travaglia is back since 2026-12-12 (owner): his photo is ATP's full-length one, cropped (FULL_LENGTH in fetch-headshots.mjs)
+check('ruling 3: the silhouette alias is gone (1307 A. Hernandez); 2672 maps to TA12 only with a real (non-silhouette) probe', !('1307' in aliases) && (!('2672' in aliases) || (aliases['2672'] === 'TA12' && manifest.photos.TA12 && manifest.photos.TA12.sha1_16 !== manifest.placeholders[0].sha1_16)));
 check('ruling 4: 1317 M. Damm is Martin Damm b. 2003 (D0DT), not his father (D214)', aliases['1317'] === 'D0DT' && manifest.photos.D0DT && manifest.photos.D0DT.atpBirth.startsWith('2003'));
 
 // controls: the same check against manufactured bad maps must FAIL
@@ -78,7 +79,7 @@ check(`playerPhotoUrl(ID) = OUR stored copy, small by default and large on reque
   ctx.playerPhotoUrl(anyKey) === `player-photos/s/${anyKey}.webp?v=${PI.players[anyKey].s}` && ctx.playerPhotoUrl(anyKey, 'l') === `player-photos/l/${anyKey}.webp?v=${PI.players[anyKey].l}`
   && ctx.playerPhotoUrl(Number(anyKey)) === ctx.playerPhotoUrl(anyKey));
 check('playerPhotoUrl: an ID without an alias, null, empty, or a NAME = null (a monogram, never a guess)',
-  [999999999, null, '', 'J. Sinner', 'Jannik Sinner', '1307', '2672'].every((k) => ctx.playerPhotoUrl(k) === null));
+  [999999999, null, '', 'J. Sinner', 'Jannik Sinner', '1307'].every((k) => ctx.playerPhotoUrl(k) === null));
 const img = ctx.playerPhotoImg(anyKey, `O'Brien <x>`);
 check('playerPhotoImg: one shared layer — class sf-ph, lazy, decoding async, alt = the escaped name, failed load removes itself',
   /^<img class="sf-ph" /.test(img) && /loading="lazy"/.test(img) && /decoding="async"/.test(img) && /alt="O&#39;Brien &lt;x&gt;"/.test(img) && /onload="this\.classList\.add\('sf-on'\)"/.test(img) && /onerror="this\.remove\(\)"/.test(img));

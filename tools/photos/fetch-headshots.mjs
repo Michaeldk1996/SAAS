@@ -19,7 +19,7 @@
 //   - every write is atomic (tmp + rename).
 //
 // Usage: node tools/photos/fetch-headshots.mjs [--repo <dir>] [--only <id,id>] [--headless]
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,6 +34,9 @@ const INDEX = path.join(DIR, 'index.json');
 const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SIZES = { s: 96, l: 256 };
 const QUALITY = 0.82;
+// ATP has no square headshot for these codes (the headshot is the grey silhouette), only its full-length photo: we crop
+// the head from it, [x, y, size] in that photo's pixels. Keep in step with tools/atp-photo-probe.browser.js.
+export const FULL_LENGTH = { TA12: [75, 0, 230] };   // S. Travaglia (owner 2026-12-12)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const writeAtomic = (f, buf) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.tmp', buf); fs.renameSync(f + '.tmp', f); };
 const sha = (buf) => crypto.createHash('sha1').update(buf).digest('hex');
@@ -49,10 +52,12 @@ const aliasHash = sha(fs.readFileSync(path.join(ROOT, 'player-atp-aliases.json')
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'stennisfy-photos-'));
 const port = 9500 + Math.floor(Math.random() * 400);
 const chromeArgs = [`--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
-  '--window-size=420,420', '--window-position=40,40', 'about:blank'];
+  '--window-size=420,420', '--window-position=-3000,0', 'about:blank'];
 if (process.argv.includes('--headless')) chromeArgs.unshift('--headless=new');   // kept for diagnosis only: Cloudflare challenges it
-const chrome = spawn(CHROME, chromeArgs, { stdio: 'ignore' });
-const cleanup = () => { try { chrome.kill(); } catch {} setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} }, 300); };
+// owner 2026-12-12: the window must never take focus. `open -g` starts Chrome in the background, placed off-screen.
+const APP = CHROME.replace(/\.app\/.*$/, '.app');
+const chrome = spawn('open', ['-g', '-n', '-a', APP, '--args', ...chromeArgs], { stdio: 'ignore' });
+const cleanup = () => { try { execFileSync('pkill', ['-f', profile]); } catch {} setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} }, 300); };
 process.on('exit', cleanup);
 let ws;
 for (let i = 0; i < 80 && !ws; i++) { try { const l = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); ws = (l.find((t) => t.type === 'page') || {}).webSocketDebuggerUrl; } catch {} if (!ws) await sleep(250); }
@@ -77,7 +82,7 @@ let reclears = 0;
 
 // one photo -> { status, srcSha1, s: base64, l: base64 }, made in the browser
 const grab = (code) => ev(`(async () => {
-  const r = await fetch('/-/media/alias/player-headshot/${code}', { cache: 'reload' });
+  const r = await fetch('/-/media/alias/${FULL_LENGTH[code] ? 'player-gladiator-headshot/' + code.toLowerCase() : 'player-headshot/' + code}', { cache: 'reload' });
   const ct = r.headers.get('content-type') || '';
   if (!r.ok || !/^image\\//.test(ct)) return { status: r.status, ct };
   const buf = await r.arrayBuffer();
@@ -86,7 +91,7 @@ const grab = (code) => ev(`(async () => {
   const out = { status: r.status, srcSha1: h, srcBytes: buf.byteLength, srcW: bm.width, srcH: bm.height };
   for (const [k, px] of ${JSON.stringify(Object.entries(SIZES))}) {
     const c = new OffscreenCanvas(px, px); const x = c.getContext('2d');
-    x.imageSmoothingQuality = 'high'; x.drawImage(bm, 0, 0, px, px);
+    x.imageSmoothingQuality = 'high'; x.drawImage(bm, ${(FULL_LENGTH[code] || []).length ? FULL_LENGTH[code].concat(FULL_LENGTH[code][2]).join(', ') + ', ' : ''}0, 0, px, px);
     const b = await c.convertToBlob({ type: 'image/webp', quality: ${QUALITY} });
     if (b.type !== 'image/webp') return { status: 'no-webp', ct: b.type };
     const a = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000));
