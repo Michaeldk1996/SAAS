@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T00:45:36.240Z",
+ "generatedAt": "2026-12-12T01:04:54.654Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,8 @@
     "fact": 4,
     "report": 12
    },
-   "latestTimestamp": "2026-12-12T00:35:11.676Z",
-   "updatedAt": "2026-12-12T00:45:36.240Z"
+   "latestTimestamp": "2026-12-12T00:52:11.484Z",
+   "updatedAt": "2026-12-12T01:04:54.654Z"
   },
   {
    "key": "tour",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-12T00:35:11.676Z",
+   "timestamp": "2026-12-12T00:52:11.484Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "884a6a26e042b9cc",
+   "sourceHash": "73db067f65ac74fb",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-12T00:45:36.240Z",
-   "revision": 31,
+   "revisedAt": "2026-12-12T01:04:54.654Z",
+   "revision": 32,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -233,7 +233,7 @@
    "tournament": "Next Gen Finals",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-12T00:35:11.676Z",
+   "timestamp": "2026-12-12T00:52:11.484Z",
    "timestampKind": "observed (his last match)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -248,10 +248,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "f50696770db92126",
+   "sourceHash": "7e8a57aaa6dfa39c",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-12T00:45:36.240Z",
-   "revision": 32,
+   "revisedAt": "2026-12-12T01:04:54.654Z",
+   "revision": 33,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -261,7 +261,7 @@
    "tournament": "Next Gen Finals",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-12T00:35:11.676Z",
+   "timestamp": "2026-12-12T00:52:11.484Z",
    "timestampKind": "observed (last match of the day)",
    "player": "Kumstat",
    "playerId": "38839",
@@ -304,10 +304,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "567571abc08a05c6",
+   "sourceHash": "c05b35d158e9b604",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-12T00:45:36.240Z",
-   "revision": 31,
+   "revisedAt": "2026-12-12T01:04:54.654Z",
+   "revision": 32,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -494,7 +494,7 @@
     "endedAt": "2026-12-11T20:02:35.224Z"
    },
    "category": "Statistics",
-   "text": "Landaluce beat Cina in their first meeting, 4-3, 4-0, 4-3.\n\nLandaluce: W: 25 / UE: 23 | DR: 1.39\n\nCina: W: 20 / UE: 23 | DR: 0.72",
+   "text": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more.\n\nLandaluce: W: 25 / UE: 23 | DR: 1.39\n\nCina: W: 20 / UE: 23 | DR: 0.72",
    "ms": {
     "a": "M. Landaluce",
     "b": "F. Cina",
@@ -558,11 +558,27 @@
      ]
     ]
    },
-   "baseText": "Landaluce beat Cina in their first meeting, 4-3, 4-0, 4-3.",
+   "baseText": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more.",
    "rating": [
     "Landaluce: W: 25 / UE: 23 | DR: 1.39",
     "Cina: W: 20 / UE: 23 | DR: 0.72"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-11T18:40:00.000Z",
+    "sheetHash": "068afe031ce8c4aa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 18668,
+     "output": 2036,
+     "calls": 1
+    },
+    "body": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more."
+   },
    "fields": {
     "score": "4-3, 4-0, 4-3",
     "round": null,
@@ -607,10 +623,10 @@
    "sourceUrl": "pbp/12185251.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "e4a1b3d22c4ffd3a",
+   "sourceHash": "f9c218b42d4f3896",
    "publishedAt": "2026-12-11T20:23:24.004Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 2,
+   "revisedAt": "2026-12-12T01:04:54.654Z",
+   "revision": 3,
    "file": "news-ticker/2793-2026.json"
   },
   {
