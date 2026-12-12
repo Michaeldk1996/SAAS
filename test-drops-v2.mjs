@@ -243,8 +243,8 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.equal(dr.maD, 'flex'); dr.openMA(); assert.equal(p.sb._opened, 'upcoming-999'); assert.equal(p.st.drawer, null);
   p.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
   const d = p.st.lastDr;
-  assert.equal(d.shLbl, 'Sharp · Pinnacle'); assert.match(d.shOpening, /^2\.12 · \w{3} \d\d:\d\d$/); assert.equal(d.quoting, '2 of 5');   // Bet105 is the Pinnacle row (owner 2026-12-07)
-  assert.equal(d.summary, 'Down at 2 of 2 quoting this line (1 of 1 sharp, 1 of 1 soft, no prediction market quoting).');
+  assert.equal(d.shLbl, 'Sharp · Pinnacle'); assert.match(d.shOpening, /^2\.12 · \w{3} \d\d:\d\d$/); assert.equal(d.quoting, '3 of 6');   // founder 2026-12-12: Bet105 is its own row in the box, beside the card's own Pinnacle line
+  assert.equal(d.summary, 'Down at 3 of 3 quoting this line (2 of 2 sharp, 1 of 1 soft, no prediction market quoting).');
   assert.equal(d.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|Superbet', 'default compared = highest price outside Pinnacle');
   assert.equal(d.predNote, 'No prediction market quotes this selection, so the chart has no prediction market line.');
   assert.equal(d.ch.opens.length, 2, 'one opening box per line on the chart (owner 2026-12-09)');
@@ -261,7 +261,7 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   d.ch.legend[0].onClick(); assert.equal(p.st.lastDr.ch.pinPoints, '', 'a legend pill hides its line');
   assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale');
   p.st.lastDr.ch.legend[0].onClick();
-  assert.equal(p.st.lastDr.colA[0].rows.map((r) => r.book).join('|'), 'Pinnacle', 'one sharp row: Bet105 is shown as Pinnacle (owner 2026-12-07)');
+  assert.equal(p.st.lastDr.colA[0].rows.map((r) => r.book).join('|'), 'Bet105|Pinnacle', 'founder 2026-12-12: Bet105 its own sharp row beside the card\'s own Pinnacle (replaces 2026-12-07)');
   const ch = sel(p.st, /Villanueva/); p.st.drawer = ch.id; p.D.setActive(true); await p.flush();
   assert.equal(p.st.lastDr.maD, 'none', 'no board card, no link');
   assert.equal(p.st.lastDr.pinNote, 'Pinnacle has no line on this selection, so the chart has no sharp overlay.');
@@ -574,4 +574,20 @@ test('page polish (founder 2026-12-12): header values sit under their own caps t
   assert.ok(!/align-items:flex-end/.test(h), 'no right-aligned stat column');
   for (const t of ['>Drops<', '>Biggest drop<', '>Updated<']) assert.ok(h.includes(t), t);
   assert.ok((SRC.match(/font-size:10\.5px; font-weight:700; letter-spacing:0\.10em; text-transform:uppercase; color:var\(--do2-grey\);/g) || []).length >= 11);
+});
+
+test('box: Bet105 is its own sharp row and line with its real prices; Pinnacle only where it is Pinnacle\'s own (founder 2026-12-12)', async () => {
+  // a selection with no board card: the card reads Pinnacle (Bet105 / 0.9956), the box shows Bet105 itself and no Pinnacle row
+  const p = boot({ board: [] }); await p.start();
+  const r = p.st.lastV.rows.find((x) => /Alpha/.test(x.line)); r.onClick();
+  const d = p.st.lastDr, s = p.st.sels.find((x) => x.id === p.st.drawer);
+  assert.ok(s.b105 && s.pin105, 'the selection keeps Bet105\'s own prices beside the Pinnacle-equivalent');
+  assert.ok(Math.abs(s.pin105.now - s.b105.now / 0.9956) < 1e-9);
+  const rows = d.colA[0].rows;
+  assert.equal(rows.filter((x) => x.quoted).map((x) => x.book).join('|'), 'Bet105', 'no derived Pinnacle row in the box');
+  assert.equal(d.ch.legend[0].name, 'Bet105', 'the sharp line on the chart is Bet105');
+  // with a board card's own Pinnacle line: both rows, Pinnacle the sharp line, Bet105 still listed
+  const q = boot(); await q.start(); q.st.lastV.rows.find((x) => /Alpha/.test(x.line)).onClick();
+  assert.equal(q.st.lastDr.colA[0].rows.filter((x) => x.quoted).map((x) => x.book).join('|'), 'Bet105|Pinnacle');
+  assert.equal(q.st.lastDr.ch.legend[0].name, 'Pinnacle');
 });

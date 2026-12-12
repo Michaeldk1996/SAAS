@@ -361,20 +361,25 @@
       [['side', sideName, oppName], ['other', oppName, sideName]].forEach(function (w) {
         var key = mk + '|' + nk(w[1]);
         if (out[key] && w[0] === 'other') return;           // the side's own line wins
-        var bk = {};
+        var bk = {}, b105 = null;
         Object.keys(l.books || {}).forEach(function (feedName) {
           var name = FEED_NAME[feedName] || feedName;
           if (!BOOK_CLS[name]) return;
-          var B = l.books[feedName] || {};
-          if (feedName === PIN_LIVE_FEED) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
+          var B = l.books[feedName] || {}, raw = feedName === PIN_LIVE_FEED ? B : null;
+          if (raw) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
           var seen = Date.parse(B.lastSeen);
           if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;
           var mine = pts(B[w[0]], isFinite(cut) ? cut : null), oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
           var o = bookOf(trimJunk(mine, oth));
           if (o && oth.length && DV) { var fp = DV.fairPair(o.now, oth[oth.length - 1].v); o.nv = fp ? 1 / fp[0] : null; }
           if (o) { o.seen = isFinite(seen) ? seen : null; bk[name] = o; }
+          if (o && raw) {   // founder 2026-12-12: Bet105's own prices, for its own row and line in the odds-movement box
+            var rm = pts(raw[w[0]], isFinite(cut) ? cut : null), ro = pts(raw[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null), r5 = bookOf(trimJunk(rm, ro));
+            if (r5 && ro.length && DV) { var f5 = DV.fairPair(r5.now, ro[ro.length - 1].v); r5.nv = f5 ? 1 / f5[0] : null; }
+            if (r5) { r5.seen = o.seen; b105 = r5; }
+          }
         });
-        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk, pin105: bk.Pinnacle || null,
+        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk, pin105: bk.Pinnacle || null, b105: b105,
           tier: tierOf(m.tier), tierRaw: m.tier, start: m.scheduledStart || null, eventKey: (m.match && m.match.eventKey) || null,
           status: (m.match && m.match.status) || 'unknown', liveAt: (m.match && m.match.liveAt) || null, cutAt: (m.match && m.match.cutAt) || null };
       });
@@ -1334,15 +1339,22 @@
   }
 
   function drawerVals(s, S, now, set, mobile) {
-    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk || null;
+    // founder 2026-12-12 ("own row + own line"): in the box Bet105 is its own sharp book with its real prices; Pinnacle is listed
+    // only where it is Pinnacle's own price (a board card's line), never the Bet105-derived one the cards read.
+    var v = rowVals3(s, now, set), c = calc(s.bk), bk = {};
+    Object.keys(s.bk).forEach(function (k) { if (!(k === 'Pinnacle' && s.pin105 && s.bk.Pinnacle === s.pin105)) bk[k] = s.bk[k]; });
+    if (s.b105) bk.Bet105 = s.b105;
+    var sk = bk.Pinnacle ? 'Pinnacle' : bk.Bet105 ? 'Bet105' : null, sharpBook = sk || null;
+    var BOOKSd = [['Bet105', 'sharp']].concat(BOOKS3), ALLd = BOOKSd.map(function (b) { return b[0]; }), CLSd = function (b) { return b === 'Bet105' ? 'sharp' : CLS3[b]; };
     var sharpName = sk || 'Pinnacle';
-    var quotedN = ALL3.filter(function (b) { return bk[b]; });
-    var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLS3[b] !== 'pred'; });
-    var defBook = nonPin[0]; nonPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
+    var quotedN = ALLd.filter(function (b) { return bk[b]; });
+    var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLSd(b) !== 'pred'; });
+    var softPin = nonPin.filter(function (b) { return CLSd(b) !== 'sharp'; });   // the compared line defaults to a soft book, never Bet105
+    var defBook = softPin[0]; softPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
     if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';   // owner 2026-12-09: bet365 is the soft reference line on the chart (follows the sharp money most)
-    var selName = S.drBook && bk[S.drBook] && CLS3[S.drBook] !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
+    var selName = S.drBook && bk[S.drBook] && CLSd(S.drBook) !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
     var pinOn = !!sk, t0 = now - CHART_MS;
-    var predNames = quotedN.filter(function (b) { return CLS3[b] === 'pred'; });
+    var predNames = quotedN.filter(function (b) { return CLSd(b) === 'pred'; });
     var prName = S.drPred === 'off' ? null : (S.drPred && predNames.indexOf(S.drPred) >= 0 ? S.drPred : predNames[0]) || null;
     var sh = function (name) { return name ? shapeSeries(bk[name].series, t0, now) : { pts: [], carried: false }; };
     var prSer = prName ? smoothMed(bk[prName].series, now) : null;
@@ -1350,7 +1362,8 @@
     var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box and its line; other books keep the default colours
       Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
       bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
-      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' }
+      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' },
+      Bet105: { logo: '', lw: '0', edge: 'var(--do2-text2)', ink: 'var(--do2-text2)' }   // founder 2026-12-12: its own line, off Polymarket's blue; logo once the official file is in assets/books
     };
     var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };
     var selC = brandC(selName, T.text), BLUE = brandC(sk, T.blue), AMB = brandC(prName, T.amber);
@@ -1430,7 +1443,7 @@
       }),
     };
     var best = c.best ? c.best.price : null;
-    var books = BOOKS3.map(function (b) {
+    var books = BOOKSd.map(function (b) {
       var name = b[0], cls = b[1], p = bk[name], sel = name === selName, r = p ? rd(p.first, p.now) : { kind: 'none' };
       var onChart = sel || name === prName || (name === sharpBook && pinOn);
       return { book: name, bName: name, cls: cls, r: r, quoted: !!p, open: r.o != null ? f2(r.o) : '—', now: p ? f2(r.n) : '—',
@@ -1482,7 +1495,7 @@
         return { head: g[0], opts: opts.map(function (b) {
           var on = b.book === selName; return { label: b.book, now: b.now, c: on ? T.text : T.text2, bg: on ? T.hover : 'transparent', onClick: function () { set({ drBook: b.book, drPick: false }, true); } }; }) };
       }).filter(function (g) { return g.opts.length; }),
-      quoting: quotedN.length + ' of ' + ALL3.length, lineLbl: nonPin.length < 2 ? '' : bk.Pinnacle ? 'Compare with Pinnacle' : 'Bookmaker', lineD: nonPin.length < 2 ? 'none' : 'flex',
+      quoting: quotedN.length + ' of ' + ALLd.length, lineLbl: nonPin.length < 2 ? '' : bk.Pinnacle ? 'Compare with Pinnacle' : 'Bookmaker', lineD: nonPin.length < 2 ? 'none' : 'flex',
       maD: !mobile && card ? 'flex' : 'none',
       openMA: function () { set({ drawer: null }); if (card && typeof openAnalysisModal === 'function') openAnalysisModal(card.id); },   // eslint-disable-line no-undef
       pad: mobile ? '16px 14px 20px' : '20px 24px 24px', headPad: mobile ? '14px' : '18px 24px',
