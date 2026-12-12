@@ -266,6 +266,25 @@ test('snapshot SQL: live bot alerts only, security definer with a pinned search_
   assert.doesNotMatch(sql, /net\.http_|http_(get|post)|insert into|update ten2|delete from/i);
 });
 
+test('founder 2026-12-12: drops_reader reads public.line_prices_current (SELECT only); a re-install keeps it, and the install checks nothing else was granted', () => {
+  const sql = read('tools/ten294-drops-api.sql').replace(/--.*$/gm, '');
+  assert.match(sql, /grant select on public\.line_prices_current to drops_reader/);
+  // that grant is the only table privilege drops_reader is given anywhere in the repo's SQL
+  const all = fs.readdirSync(path.join(ROOT, 'tools')).filter((f) => f.endsWith('.sql'))
+    .map((f) => read('tools/' + f).replace(/--.*$/gm, '')).join('\n');
+  const tableGrants = [...all.matchAll(/grant\s+([^;']*?)\s+on\s+(?!function|schema|all functions)([\w.]+)\s+to\s+drops_reader/gi)].map((m) => m[1].toLowerCase() + ' ' + m[2]);
+  assert.deepEqual(tableGrants, ['select public.line_prices_current']);
+  // the install's required step goes red unless exactly that one table privilege is held
+  const steps = JSON.parse(read('tools/ten294-steps-install.json'));
+  const names = steps.map((x) => x.name);
+  const g = steps.find((x) => x.name === 'line_grant');
+  assert.ok(g && g.required === true, 'line_grant is a required step');
+  assert.ok(names.indexOf('line_grant') > names.indexOf('install'), 'checked after the install');
+  assert.match(g.sql, /grantee = 'drops_reader'/);
+  assert.match(g.sql, /is distinct from 'public\.line_prices_current:SELECT' then raise exception/);
+  assert.match(read('stennisfy-drops/server.mjs'), /from public\.line_prices_current where book = 'bet105'/);
+});
+
 test('snapshot SQL is cheap at 2 reads/min: no bot loader calls (they full-scan), started time-gated, watermarks on indexes', () => {
   const sql = read('tools/ten294-drops-api.sql').replace(/--.*$/gm, '');
   assert.doesNotMatch(sql, /load_ticks\s*\(/, 'a bot loader full-scans kibl_line_observations + kibl_now_history');
