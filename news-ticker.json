@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-12T12:25:50.533Z",
+ "generatedAt": "2026-12-12T20:21:36.106Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
    "name": "Next Gen Finals",
    "file": "news-ticker/2793-2026.json",
-   "items": 18,
+   "items": 20,
    "byType": {
-    "conditions": 2,
-    "fact": 4,
-    "report": 12
+    "conditions": 3,
+    "report": 13,
+    "fact": 4
    },
-   "latestTimestamp": "2026-12-11T23:26:11.481Z",
-   "updatedAt": "2026-12-12T03:57:08.472Z"
+   "latestTimestamp": "2026-12-12T20:06:47.134Z",
+   "updatedAt": "2026-12-12T20:21:36.106Z"
   },
   {
    "key": "mto",
@@ -206,6 +206,188 @@
   }
  ],
  "latest": [
+  {
+   "id": "conditions-2793-2026-12-12",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-12T20:06:47.134Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals after 13 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.2 aces a match, 0 of 45 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "6c5367125b236d4c",
+   "publishedAt": "2026-12-12T20:21:36.106Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "report-12186217",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "37897",
+   "player": "M. Landaluce",
+   "opponent": "R. Sakamoto",
+   "tournament": "Next Gen Finals",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12186217",
+   "timestamp": "2026-12-12T19:50:19.094Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-12T19:50:19.094Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.\n\nLandaluce: W: 18 / UE: 21 | DR: 1.44\n\nSakamoto: W: 18 / UE: 30 | DR: 0.69",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "R. Sakamoto",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.44,
+      0.69,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      72,
+      65,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      80,
+      71,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      60,
+      50,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.86,
+      0.6,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.13,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.15,
+      0.21,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.",
+   "rating": [
+    "Landaluce: W: 18 / UE: 21 | DR: 1.44",
+    "Sakamoto: W: 18 / UE: 30 | DR: 0.69"
+   ],
+   "fields": {
+    "score": "4-0, 3-4, 4-2, 4-3",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 72,
+      "baseline": 63,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 21
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 80,
+      "won": 41,
+      "total": 51,
+      "baseline": 72,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 21
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 18,
+      "unforcedErrors": 30
+     }
+    ],
+    "winner": {
+     "aces": 8,
+     "winners": 18,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 18,
+     "unforcedErrors": 30,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186217.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "95af0e97a09d869a",
+   "publishedAt": "2026-12-12T20:21:36.106Z",
+   "file": "news-ticker/2793-2026.json"
+  },
   {
    "id": "conditions-2793-2026-12-11",
    "type": "conditions",
@@ -3775,308 +3957,6 @@
    "publishedAt": "2026-12-09T17:05:48.075Z",
    "revisedAt": "2026-12-11T23:18:47.331Z",
    "revision": 3,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-5e7c6c479cef54",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T16:15:09.395Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I play because I still want to win",
-   "originalText": "Ich spiele, weil ich immer noch gewinnen will",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Sportschau (ARD)",
-   "sourceUrl": "https://www.sportschau.de/tennis/was-djokovic-auch-mit-39-jahre-noch-antreibt,novak-djokovic-australian-open-karriere-100.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On why he keeps playing at 39",
-   "settingTried": true,
-   "sourceHash": "e06edbd366cd0f08",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185242",
-   "type": "report",
-   "playerId": "68751",
-   "opponentId": "69812",
-   "player": "M. Kouame",
-   "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185242",
-   "timestamp": "2026-12-09T15:26:29.066Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T15:26:29.066Z"
-   },
-   "category": "Statistics",
-   "text": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.\n\nKouame: performance rating 7.2 | W: 34 / UE: 36 | DR: 1.10\n\nBasile: performance rating 7.0 | W: 20 / UE: 27 | DR: 0.91",
-   "ms": {
-    "a": "M. Kouame",
-    "b": "P. Basile",
-    "sets": [
-     [
-      2,
-      4
-     ],
-     [
-      2,
-      4
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      4,
-      3
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.1,
-      0.91,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8,
-      8.1,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      34,
-      23,
-      "%"
-     ],
-     [
-      "1st serve in",
-      63,
-      66,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      81,
-      70,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      50,
-      61,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.7,
-      6.2,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      48,
-      46,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      0.94,
-      0.74,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.18,
-      0.11,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.2,
-      0.15,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.",
-   "rating": [
-    "Kouame: performance rating 7.2 | W: 34 / UE: 36 | DR: 1.10",
-    "Basile: performance rating 7.0 | W: 20 / UE: 27 | DR: 0.91"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.2,
-     "serveQuality": 8,
-     "unreturnedPct": 34,
-     "firstInPct": 63,
-     "firstWonPct": 81,
-     "secondWonPct": 50,
-     "secondSpeed": 166,
-     "returnQuality": 6.7,
-     "fhWinners": 17,
-     "bhWinners": 6,
-     "fhUnforced": 17,
-     "bhUnforced": 19,
-     "forcedErrors": 20,
-     "baselineWon": 48,
-     "under9Won": 87,
-     "over9Won": 8,
-     "bpWon": [
-      2,
-      4
-     ],
-     "netWon": [
-      9,
-      13
-     ]
-    },
-    "p2": {
-     "performance": 7,
-     "serveQuality": 8.1,
-     "unreturnedPct": 23,
-     "firstInPct": 66,
-     "firstWonPct": 70,
-     "secondWonPct": 61,
-     "secondSpeed": 160,
-     "returnQuality": 6.2,
-     "fhWinners": 12,
-     "bhWinners": 6,
-     "fhUnforced": 17,
-     "bhUnforced": 13,
-     "forcedErrors": 30,
-     "baselineWon": 46,
-     "under9Won": 81,
-     "over9Won": 8,
-     "bpWon": [
-      3,
-      8
-     ],
-     "netWon": [
-      11,
-      18
-     ]
-    },
-    "postedAt": "2026-12-09T16:53:59.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2130707544884810074",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 7
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-09T13:10:00.000Z",
-    "sheetHash": "9f5b1666d299db43",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 37591,
-     "output": 4185,
-     "calls": 2
-    },
-    "retryWhy": [
-     "score \"3-3\" is not on the sheet",
-     "\"never broken\" without the serving performance it belongs to"
-    ],
-    "body": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match."
-   },
-   "fields": {
-    "score": "2-4, 2-4, 4-1, 4-3, 4-3",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "fromSetDown": true
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 81,
-      "won": 48,
-      "total": 59,
-      "baseline": 69,
-      "scope": "last52",
-      "surface": "All",
-      "n": 16
-     },
-     {
-      "player": "winner",
-      "tone": null,
-      "metric": "breakPoints",
-      "saved": 5,
-      "faced": 8
-     },
-     {
-      "player": "winner",
-      "tone": "bad",
-      "metric": "winnersErrors",
-      "winners": 34,
-      "unforcedErrors": 36
-     }
-    ],
-    "winner": {
-     "aces": 11,
-     "winners": 34,
-     "unforcedErrors": 36,
-     "breakPointsSaved": 5,
-     "breakPointsFaced": 8,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 7,
-     "winners": 20,
-     "unforcedErrors": 27,
-     "breakPointsSaved": 2,
-     "breakPointsFaced": 4,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185242.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "cf91515159c084e9",
-   "publishedAt": "2026-12-09T15:56:00.858Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   }
  ]

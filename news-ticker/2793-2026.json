@@ -2,8 +2,188 @@
  "tournament": "Next Gen Finals",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-12T03:57:08.472Z",
+ "updatedAt": "2026-12-12T20:21:36.106Z",
  "items": [
+  {
+   "id": "conditions-2793-2026-12-12",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-12T20:06:47.134Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals after 13 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.2 aces a match, 0 of 45 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "6c5367125b236d4c",
+   "publishedAt": "2026-12-12T20:21:36.106Z"
+  },
+  {
+   "id": "report-12186217",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "37897",
+   "player": "M. Landaluce",
+   "opponent": "R. Sakamoto",
+   "tournament": "Next Gen Finals",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12186217",
+   "timestamp": "2026-12-12T19:50:19.094Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-12T19:50:19.094Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.\n\nLandaluce: W: 18 / UE: 21 | DR: 1.44\n\nSakamoto: W: 18 / UE: 30 | DR: 0.69",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "R. Sakamoto",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.44,
+      0.69,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      72,
+      65,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      80,
+      71,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      60,
+      50,
+      "%"
+     ],
+     [
+      "Ratio W/UE",
+      0.86,
+      0.6,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.13,
+      0.13,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.15,
+      0.21,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.",
+   "rating": [
+    "Landaluce: W: 18 / UE: 21 | DR: 1.44",
+    "Sakamoto: W: 18 / UE: 30 | DR: 0.69"
+   ],
+   "fields": {
+    "score": "4-0, 3-4, 4-2, 4-3",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 72,
+      "baseline": 63,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 21
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 80,
+      "won": 41,
+      "total": 51,
+      "baseline": 72,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 21
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     },
+     {
+      "player": "loser",
+      "tone": "bad",
+      "metric": "winnersErrors",
+      "winners": 18,
+      "unforcedErrors": 30
+     }
+    ],
+    "winner": {
+     "aces": 8,
+     "winners": 18,
+     "unforcedErrors": 21,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 18,
+     "unforcedErrors": 30,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186217.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "95af0e97a09d869a",
+   "publishedAt": "2026-12-12T20:21:36.106Z"
+  },
   {
    "id": "conditions-2793-2026-12-11",
    "type": "conditions",
