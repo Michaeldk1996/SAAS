@@ -5472,6 +5472,22 @@ window.EntryListsTab = (function(){
   .sm-sw{ display:inline-flex; gap:2px; background:var(--sm-inner); border:1px solid color-mix(in srgb, var(--sm-white) 8%, transparent); border-radius:10px; padding:3px; }
   .sm-sw-t{ text-align:start; padding:6px 16px; border-radius:7px; font-size:13px; font-weight:600; color:var(--sm-muted); background:transparent; box-shadow:inset 0 0 0 1px transparent; white-space:nowrap; border:0; font-family:'Hanken Grotesk', sans-serif; }
   .sm-sw-t:hover{ color:var(--sm-text); }
+  .sm-cols.lists .sm-rail{ display:none; }
+  .sm-ls-t{ font-size:17px; font-weight:700; margin-bottom:3px; }
+  .sm-ls-rec{ font-size:12.5px; color:var(--sm-muted); } .sm-ls-rec b{ color:var(--sm-text); font-weight:600; }
+  .sm-ls{ border:1px solid color-mix(in srgb, var(--sm-white) 9%, transparent); border-radius:10px; overflow:hidden; }
+  .sm-ls-h, .sm-ls-r{ display:grid; align-items:center; gap:14px; padding:10px 16px; }
+  .sm-ls.c .sm-ls-h, .sm-ls.c .sm-ls-r{ grid-template-columns:minmax(220px,1.5fr) minmax(180px,1.2fr) 80px 80px 150px; }
+  .sm-ls.v .sm-ls-h, .sm-ls.v .sm-ls-r{ grid-template-columns:minmax(220px,1.5fr) minmax(180px,1.2fr) 96px 80px 110px 150px; }
+  .sm-ls-h{ font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--sm-muted); }
+  .sm-ls-r{ border-top:1px solid color-mix(in srgb, var(--sm-white) 6%, transparent); font-size:14px; cursor:pointer; }
+  .sm-ls-r:hover{ background:var(--sm-raised); }
+  .sm-ls .r{ text-align:right; justify-self:end; }
+  .sm-ls-p{ display:flex; align-items:center; gap:10px; min-width:0; font-weight:600; }
+  .sm-ls-p .v, .sm-ls-m, .sm-ls-b{ color:var(--sm-muted); font-weight:400; font-size:12.5px; }
+  .sm-ls-val{ display:inline-flex; align-items:center; gap:8px; }
+  .sm-ls-val .sm-ep{ padding:4px 9px; }
+  .sm-ls-strong{ border:1px solid color-mix(in srgb, var(--sm-pos) 45%, transparent); color:var(--sm-pos); border-radius:999px; padding:2px 9px; font-size:11.5px; }
   .sm-sw-t.on{ font-weight:700; color:var(--sm-text); background:var(--sm-raised); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sm-white) 16%, transparent); }
   .sm-mk .sm-cs, .sm-mk .sm-row{ grid-template-columns:minmax(0,1fr) 76px 56px minmax(104px,190px) 56px 76px minmax(0,1fr); }
   .sm-mk .sm-row{ padding:12px 14px; background:transparent; }
@@ -5635,9 +5651,10 @@ window.EntryListsTab = (function(){
         <h1 class="sm-title">Stennisfy Model</h1>
         <p class="sm-sub">Our fair price for every match, set against the market.</p>
       </div>
+      <div class="sm-sw" id="edgeViewSw" role="tablist"></div>
       <span class="sm-q" id="edgeHeadQ">?</span>
     </div>
-    <div class="sm-cols">
+    <div class="sm-cols" id="edgeCols">
       <aside class="sm-rail" id="edgeRail"></aside>
       <div class="sm-main" id="edgeBody"></div>
     </div>
@@ -12162,6 +12179,7 @@ function edgeCap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 // Open the Model page for a specific match — reached from Match analysis (Key factors → Stennisfy Model) or a rail
 // row. This is a deliberate choice, so it becomes the sticky selection.
 function openEdgeModel(id){
+  edgeView = 'match';
   edgeCurrentId = id;
   edgeUserPicked = true;
   document.querySelectorAll('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === 'edge'));
@@ -12179,6 +12197,8 @@ function openEdgeModelTab(keepScope){
   const id = (edgeUserPicked && edgeCurrentId && ids.indexOf(edgeCurrentId) !== -1) ? edgeCurrentId
            : (ids.find(hasOutput) || ids[0]);
   window.scrollTo(0, 0);
+  edgeDrawView();
+  if (edgeView === 'lists'){ edgeSetHeader(null); const lb = document.getElementById('edgeBody'); if (lb) lb.innerHTML = edgeListsHtml(); return; }
   if (!id){
     edgeRenderRail();
     edgeSetHeader(null);
@@ -12668,6 +12688,58 @@ function edgeRenderRail(){
   el.innerHTML = `<div class="sm-rail-head"><span><span class="sm-rail-t">Matches</span><span class="sm-rail-n">${nTxt}</span></span></div>
     <div class="sm-dd-w"><div class="sm-dd${edgeRailOpen ? ' open' : ''}" id="edgeRailDd"><button type="button" class="sm-dd-t sm-seg" aria-haspopup="listbox" aria-expanded="${edgeRailOpen}" onclick="edgeRailToggle(event)"><span class="sm-dd-l">${edgeEsc(cur.l)}</span><span class="sm-dd-c">›</span></button>${menu}</div></div>
     <div class="sm-rail-list">${list}</div>`;
+}
+
+// ── Lists (owner 2026-12-12, "Agree" on option 4: a Match / Lists switch in the page head) ────────────────────────
+// Confidence = the shown fair chance ≥ 70% AND the sharp no-vig chance ≥ 70% (the replay's "raw 75%" picks, one for one).
+// Value = the run's own Sharp Value flag (stage3.flags, never recomputed: the match page's verdict), Strong at ≥ 5 pts.
+// No sharp price in the run = on neither list. Singles only; team events out. Track records: the 12 Dec 2026 replay.
+const EDGE_LIST = { model: 0.70, market: 0.70, strong: 0.05 };
+const EDGE_LIST_SKIP = /davis|next gen|laver|united/i;
+const EDGE_LIST_REC = { conf: 'Past results of this rule: <b>132 picks · 81.1% won · average price 1.22</b>',
+  val: 'Past results of this rule: <b>326 picks</b> · the sharp price moved <b>0.41 pts</b> toward them by the start' };
+function edgeListPick(items){
+  const conf = [], val = [];
+  (items || []).forEach(({ m, e }) => {
+    const st3 = e && e.ok && e.stage3, sh = st3 && st3.sharp, fair = st3 && st3.fair;
+    if (!m || !sh || !fair || !sh.vigFreeProb || !sh.price) return;
+    if (/\//.test(String(m.p1) + String(m.p2)) || EDGE_LIST_SKIP.test(m.tour || '')) return;
+    ['p1', 'p2'].forEach(s => {
+      const p = fair[s] && fair[s].prob, mk = sh.vigFreeProb[s];
+      if (!(p > 0) || !(mk > 0)) return;
+      if (p >= EDGE_LIST.model && mk >= EDGE_LIST.market) conf.push({ m, e, s, model: p, market: mk, price: sh.price[s], book: sh.source });
+      const f = (st3.flags || []).find(x => x.side === s && /sharp/i.test(x.type));
+      if (f) val.push({ m, e, s, model: p, market: mk, price: f.price, book: f.book, edge: f.edge, strong: f.edge >= EDGE_LIST.strong, fav: mk >= 0.5 });
+    });
+  });
+  conf.sort((a, b) => b.model - a.model); val.sort((a, b) => b.edge - a.edge);
+  return { conf, val };
+}
+let edgeView = 'match';
+function edgeSetView(v){ edgeView = v === 'lists' ? 'lists' : 'match'; openEdgeModelTab(true); }
+function edgeDrawView(){
+  const sw = document.getElementById('edgeViewSw'), cols = document.getElementById('edgeCols');
+  if (cols) cols.classList.toggle('lists', edgeView === 'lists');
+  if (sw) sw.innerHTML = [['match', 'Match', 'One match at a time, with its prices and layers'], ['lists', 'Lists', 'Confidence and Value picks across the upcoming matches']]
+    .map(([v, l, tip]) => `<button type="button" class="sm-sw-t sm-seg${edgeView === v ? ' on' : ''}" role="tab" title="${tip}" onclick="edgeSetView('${v}')">${l}</button>`).join('');
+}
+function edgeListsHtml(){
+  const now = Date.now();
+  const items = edgeUpcomingAll().filter(m => { const st = (typeof aOddsStartMs === 'function') ? aOddsStartMs(m) : NaN; return !m.live && !m.finalScore && !(isFinite(st) && st <= now); })
+    .map(m => ({ m, e: modelOutput.matches && modelOutput.matches[m.id] }));
+  const L = edgeListPick(items), pct = v => (v * 100).toFixed(1) + '%';
+  const who = r => { const o = r.s === 'p1' ? 'p2' : 'p1';
+    return `<span class="sm-ls-p">${smAv(edgePlayerName(r.m, r.e, r.s), edgePlayerKey(r.m, r.e, r.s), 24, true)}<span>${edgeEsc(edgePlayerName(r.m, r.e, r.s))} <span class="v">v ${edgeEsc(edgePlayerName(r.m, r.e, o))}</span></span></span>`; };
+  const where = r => `<span class="sm-ls-m">${[edgeEventName(r.m.tour), edgeRoundCode(r.m, null), edgeWhenLabel(r.m)].filter(Boolean).map(edgeEsc).join(' · ')}</span>`;
+  const row = (r, cells) => `<div class="sm-ls-r" role="button" tabindex="0" onclick="openEdgeModel('${edgeJs(r.m.id)}')" onkeydown="if(event.key==='Enter')openEdgeModel('${edgeJs(r.m.id)}')">${who(r)}${where(r)}${cells}</div>`;
+  const best = r => { const b = edgeBestSoft(r.m, r.s); return b && b.price > r.price ? { price: b.price, name: b.name } : { price: r.price, name: edgeBookName(r.book) }; };
+  const card = (title, sub, rec, cls, head, rows, none) => `<div class="sm-card"><div><div class="sm-ls-t">${title}</div><div class="sm-ls-rec">${sub} · ${rec}</div></div>${rows.length
+    ? `<div class="sm-ls ${cls}"><div class="sm-ls-h">${head}</div>${rows.join('')}</div>` : `<span class="sm-empty">${none}</span>`}</div>`;
+  const conf = L.conf.map(r => { const b = best(r); return row(r, `<span class="r sm-mono">${pct(r.model)}</span><span class="r sm-mono">${pct(r.market)}</span><span class="r"><span class="sm-mono">${mxOddsTxt(b.price)}</span> <span class="sm-ls-b">${edgeEsc(b.name)}</span></span>`); });
+  const val = L.val.map(r => row(r, `<span><span class="sm-tag">${r.fav ? 'Favourite' : 'Underdog'}</span></span><span class="r sm-mono">${pct(r.model)}</span><span class="r"><span class="sm-mono">${mxOddsTxt(r.price)}</span> <span class="sm-ls-b">${edgeEsc(edgeBookName(r.book))}</span></span><span class="r sm-ls-val">${r.strong ? '<span class="sm-ls-strong">Strong</span>' : ''}<span class="sm-ep pos">+${(r.edge * 100).toFixed(1)} pts</span></span>`));
+  return card('Confidence', 'Most likely winners among the upcoming matches', EDGE_LIST_REC.conf, 'c', '<span>Player</span><span>Match</span><span class="r">Model</span><span class="r">Market</span><span class="r">Best price</span>', conf, 'No match meets the rule right now: model 70% or more and sharp market 70% or more.')
+    + card('Value', 'The model rates them at least 3 pts above the sharp price', EDGE_LIST_REC.val, 'v', '<span>Player</span><span>Match</span><span>Role</span><span class="r">Model</span><span class="r">Sharp price</span><span class="r">Value</span>', val, 'No match carries a sharp value flag right now.')
+    + '<span class="sm-ls-rec">18+ · Bet responsibly · Past results do not promise future results.</span>';
 }
 
 // ── Cards ──────────────────────────────────────────────────────────────────
@@ -13160,6 +13232,8 @@ let edgePredAsked = 0;
 function renderEdgeModel(id){
   const body = document.getElementById('edgeBody');
   if (!body) return;
+  edgeDrawView();
+  if (edgeView === 'lists'){ body.innerHTML = edgeListsHtml(); return; }
   edgeRenderRail();
   // Prediction market rows (founder 2026-11-20): the Market Signal's per-minute table, read once a minute at most.
   if (typeof loadMarketLive === 'function' && Date.now() - edgePredAsked > 60e3){

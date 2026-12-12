@@ -148,6 +148,21 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   empty state + Generate; a failed generate keeps the empty state with "Couldn't generate the analysis. Try again." Free
   sees the Players paragraph and the shared Upgrade button only (no Regenerate, no stamp, nothing when none is cached).
 
+## Lists (owner 2026-12-12, "Agree" on a Before / After picture: a Match / Lists switch in the page head)
+- **Switch** `#edgeViewSw` (`.sm-sw`, the Market context switch's look) in the head card: **Match** = the page as it was;
+  **Lists** hides the rail (`.sm-cols.lists`) and draws two full-width cards. A row click opens that match in Match.
+- **Confidence** = the shown fair chance ≥ 70% **and** the run's sharp no-vig chance ≥ 70% (`EDGE_LIST`), highest first;
+  Best price = the higher of the sharp price and the page's Best soft. In the 12 Dec 2026 replay these are, one for one,
+  the "unsoftened 75%" picks: 132 picks, 81.1% won, average price 1.22 (about break-even: a list of likely winners).
+- **Value** = the run's own Sharp Value flag (`stage3.flags`, never recomputed, so a row always agrees with the match's
+  verdict pill), biggest first; **Strong** from 5 pts; Role = favourite / underdog by the sharp price. Replay: 326 picks,
+  the sharp price moved 0.41 pts toward them by the start.
+- **Off both lists:** no sharp price in the run (no flag at that stage), no model run, a started or finished match,
+  doubles, team events (Davis Cup, Next Gen, Laver Cup, United Cup). No value flag against a soft book.
+- The two track-record lines are fixed text from that replay (`EDGE_LIST_REC`); change them only with a new measurement.
+  The view ends with "18+ · Bet responsibly · Past results do not promise future results."
+- **Test:** `tools/test-model-lists.mjs` (the pick rule, read from the page's source).
+
 ## Pro gating
 - Free = the rail's own lock (`.is-locked`, set by `sfPlanLocks`); the page adds no rail code. Free sees the whole page,
   the layer breakdown included (founder card 283aa920: not gated for now), with no Upgrade button (removed by the client in the 2026-11-16 handoff). Generate = the avatar menu's
