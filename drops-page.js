@@ -1022,7 +1022,7 @@
                 <line x1="${E(v.dr.ch.dayX)}" y1="0" x2="${E(v.dr.ch.dayX)}" y2="300" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" style="stroke:var(--do2-edge-10)"></line>
               `:''}
               <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.prdC)}"></polyline>
-              <polyline data-dob105 points="${E(v.dr.ch.b105Points)}" fill="none" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.b105C)}"></polyline>
+              <polyline data-dob105 points="${E(v.dr.ch.b105Points)}" fill="none" stroke-width="1.8" stroke-dasharray="0.5 4.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.b105C)}"></polyline>
               <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.pinC)}"></polyline>
               <polyline points="${E(v.dr.ch.points)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.selC)}"></polyline>
             </svg>
@@ -1364,7 +1364,7 @@
       Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
       bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
       Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' },
-      Bet105: { logo: 'assets/books/bet105.png', lw: '50px',   /* 200x64 at the box's 16px height, never cropped */ edge: 'var(--do2-text2)', ink: 'var(--do2-text2)' },   // founder 2026-12-12: its own line, off Polymarket's blue; logo = the founder's file
+      Bet105: { logo: 'assets/books/bet105.png', lw: '50px',   /* 200x64 at the box's 16px height, never cropped */ edge: 'var(--do2-grey)', ink: 'var(--do2-grey)' },   // founder 2026-12-12: its own line, off Polymarket's blue; logo = the founder's file
       Kalshi: { logo: 'assets/books/kalshi.png', lw: '16px', edge: 'var(--do2-edge-14)', ink: 'var(--do2-text)' }   // founder 2026-12-12: the founder's file
     };
     var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };

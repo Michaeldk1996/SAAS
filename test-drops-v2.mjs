@@ -587,6 +587,6 @@ test('box: Pinnacle stays the sharp line; Bet105 is its own row and a dashed lin
   assert.equal(d.colA[0].rows.filter((x) => x.quoted).map((x) => x.book).join('|'), 'Bet105|Pinnacle');
   assert.equal(d.ch.legend.map((l) => l.name).slice(0, 2).join('|'), 'Pinnacle|Bet105', 'Pinnacle is the sharp line, Bet105 next to it');
   assert.ok(d.ch.pinPoints && d.ch.b105Points, 'both lines drawn');
-  assert.match(p.ov.innerHTML, /data-dob105 points="[^"]+" fill="none" stroke-width="1\.6" stroke-dasharray="5 4"/, 'the Bet105 line is dashed');
+  assert.match(p.ov.innerHTML, /data-dob105 points="[^"]+" fill="none" stroke-width="1\.8" stroke-dasharray="0\.5 4\.5"/, 'the Bet105 line is dotted, light grey');
   d.ch.legend[1].onClick(); assert.equal(p.st.lastDr.ch.b105Points, '', 'its legend pill hides it');
 });
