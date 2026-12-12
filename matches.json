@@ -2156,6 +2156,10 @@
               [
                 "2026-12-12T12:07:27.812Z",
                 1.32
+              ],
+              [
+                "2026-12-12T14:14:43.529Z",
+                1.319
               ]
             ],
             "p2": [
@@ -2799,19 +2803,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T14:00:05.886Z"
+            "checkedAt": "2026-12-12T14:15:06.381Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T14:00:05.886Z"
+            "checkedAt": "2026-12-12T14:15:06.381Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2026-12-12T13:58:12.000Z"
+            "checkedAt": "2026-12-12T14:13:22.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -2880,7 +2884,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2026-12-12T14:00:00.000Z"
+            "checkedAt": "2026-12-12T14:15:01.000Z"
           }
         }
       }
@@ -5355,6 +5359,10 @@
               [
                 "2026-12-12T13:25:37.563Z",
                 1.4
+              ],
+              [
+                "2026-12-12T14:09:22.822Z",
+                1.39
               ]
             ],
             "p2": [
@@ -5437,6 +5445,10 @@
               [
                 "2026-12-12T13:56:35.052Z",
                 2.77
+              ],
+              [
+                "2026-12-12T14:09:22.822Z",
+                2.8
               ]
             ]
           },
@@ -5597,6 +5609,10 @@
               [
                 "2026-12-12T13:33:28.569Z",
                 1.407
+              ],
+              [
+                "2026-12-12T14:00:24.869Z",
+                1.402
               ]
             ],
             "p2": [
@@ -5747,6 +5763,10 @@
               [
                 "2026-12-12T13:33:28.559Z",
                 3.05
+              ],
+              [
+                "2026-12-12T14:00:24.860Z",
+                3.08
               ]
             ]
           }
@@ -5756,19 +5776,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T14:00:05.886Z"
+            "checkedAt": "2026-12-12T14:15:06.381Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T14:00:05.886Z"
+            "checkedAt": "2026-12-12T14:15:06.381Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2026-12-12T13:58:12.000Z"
+            "checkedAt": "2026-12-12T14:13:22.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -5837,7 +5857,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2026-12-12T14:00:00.000Z"
+            "checkedAt": "2026-12-12T14:15:01.000Z"
           }
         }
       }
