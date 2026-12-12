@@ -540,3 +540,21 @@ test('Dropped at: Prediction markets = Polymarket or Kalshi shortened (founder 2
   assert.equal(M.mvHit(flat, 'pred'), false); assert.equal(M.mvHit(flat, 'soft'), true);
   assert.equal(M.mvHit(M.calc({ Polymarket: { first: null, now: 1.9 } }), 'pred'), false);   // one price is not a drop
 });
+
+test('a market that is not a real two-sided price yet is not an opening price (founder 2026-12-12, M. Jones)', () => {
+  const P = (t, v) => ({ t, v });
+  // both sides 1.05, then 1.47 / 1.43, then a real pair 2.94 / 1.205
+  const side = [P(1, 1.053), P(2, 1.471), P(3, 2.941), P(4, 3.03)], other = [P(1, 1.053), P(2, 1.429), P(3, 1.205)];
+  assert.equal(String(M.trimJunk(side, other).map((p) => p.v)), '2.941,3.03');
+  assert.equal(String(M.trimJunk(other, side).map((p) => p.v)), '1.205');
+  // a normal book is untouched; a series with no other side is untouched; a series that never becomes real keeps its last point
+  const ok = [P(1, 1.9), P(2, 1.8)];
+  assert.equal(M.trimJunk(ok, [P(1, 2.0)]).length, 2);
+  assert.equal(M.trimJunk(ok, []).length, 2);
+  assert.equal(String(M.trimJunk([P(1, 1.05), P(2, 1.06)], [P(1, 1.05)]).map((p) => p.v)), '1.06');
+});
+test('odds-movement box: a ? that explains the terms, and one structure for the three top boxes', () => {
+  assert.match(SRC, /data-dohelp2 data-dc-click="\$\{H\(v\.dr\.tipToggle\)\}"/);
+  for (const t of ['Drop %', 'Pts (implied chance)', 'No-vig price', 'Sharp and soft books', 'Opening', 'Prediction markets']) assert.ok(SRC.includes("['" + t + "', '"), t);
+  assert.match(SRC, /'Best price now' : 'Price now'/);
+});
