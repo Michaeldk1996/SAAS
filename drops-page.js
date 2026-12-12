@@ -313,6 +313,27 @@
       .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01 && !(cut != null && p.t >= cut); })
       .sort(function (a, b) { return a.t - b.t; });
   }
+  // founder 2026-12-12 (M. Jones, Polymarket "opened" 1.05 on BOTH sides): a market that is not a real two-sided price yet is
+  // not an opening price. Leading points are dropped while the pair's overround is above 20% (odds.md's suspended-market
+  // guard), read against the other side's price at that time. Nothing after the first real pair is touched.
+  // founder 2026-12-12: the "?" in the odds-movement box, the most important terms in plain words
+  var HELP_ITEMS = [
+    ['Drop %', 'How far the price fell since we first recorded it. 2.00 → 1.80 is a 10% drop.'],
+    ['Pts (implied chance)', 'A price implies a chance of winning: 1 divided by the price. 2.00 is 50%, 1.80 is 55.6%, so that move is +5.6 pts. It shows how much the market changed its mind.'],
+    ['No-vig price', 'A bookmaker builds a margin into both prices. The no-vig price is the same price with that margin taken out: what the book really thinks the chance is.'],
+    ['Sharp and soft books', 'Sharp books (Pinnacle) take big bets from winning players, so their price is the best guide. Soft books follow later and limit winners.'],
+    ['Opening', 'The first price we recorded, not always the first the book offered. A market that was not a real two-sided price yet is left out.'],
+    ['Prediction markets', 'Polymarket and Kalshi are exchanges where people trade against each other. Shown as prices, on their own chart line.']];
+  var JUNK_OVERROUND = 1.2;
+  function trimJunk(a, b) {
+    if (!a.length || !b.length) return a;
+    var i = 0, j = 0;
+    for (; i < a.length; i++) {
+      while (j + 1 < b.length && b[j + 1].t <= a[i].t) j++;
+      if (1 / a[i].v + 1 / b[j].v <= JUNK_OVERROUND) break;
+    }
+    return i === a.length ? a.slice(-1) : a.slice(i);
+  }
   // a book from its change series: first = the first recorded price (null when only one is recorded), now = the last,
   // moveT = the time of its last change (null when it never moved), firstT = its first record
   function bookOf(series) {
@@ -348,8 +369,8 @@
           if (feedName === PIN_LIVE_FEED) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
           var seen = Date.parse(B.lastSeen);
           if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;
-          var o = bookOf(pts(B[w[0]], isFinite(cut) ? cut : null));
-          var oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
+          var mine = pts(B[w[0]], isFinite(cut) ? cut : null), oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
+          var o = bookOf(trimJunk(mine, oth));
           if (o && oth.length && DV) { var fp = DV.fairPair(o.now, oth[oth.length - 1].v); o.nv = fp ? 1 / fp[0] : null; }
           if (o) { o.seen = isFinite(seen) ? seen : null; bk[name] = o; }
         });
@@ -880,46 +901,51 @@
           <span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; line-height:1.2;">${E(v.dr.line)}</span>
           <span style="font-size:12.5px; color:var(--do2-grey); line-height:1.45; text-wrap:pretty;">${E(v.dr.sub)}</span>
         </div>
+        <span data-dohelp2 data-dc-click="${H(v.dr.tipToggle)}" title="How to read this box" style="flex:none; width:30px; height:30px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; border-radius:50%; background:${E(v.dr.tipBg)}; border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:700; color:var(--do2-text); cursor:pointer;" class="dxh20">?</span>
         <a role="button" tabindex="0" data-dc-click="${H(v.dr.openMA)}" style="flex:none; height:30px; display:${E(v.dr.maD)}; align-items:center; padding:0 12px; border-radius:8px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); white-space:nowrap;" class="dxh19">Match analysis</a>
         <span data-dc-click="${H(v.closeDrawer)}" style="flex:none; height:30px; display:flex; align-items:center; width:30px; justify-content:center; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12px; font-weight:600; color:var(--do2-text2); cursor:pointer; transition:background .14s ease, color .14s ease;" title="Close" class="dxh20">✕</span>
       </div>
     <div data-dc-scroll style="flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain; display:flex; flex-direction:column; gap:18px; padding:${E(v.dr.pad)};">
 
+      ${v.dr.tip?`<div data-dohelp2-panel style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,250px),1fr)); gap:14px 22px; padding:16px 18px; border-radius:14px; background:var(--do2-lift); border:1px solid var(--do2-edge-14);">
+        ${(v.dr.help||[]).map((h)=>`<span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">${E(h[0])}</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">${E(h[1])}</span></span>`).join('')}
+      </div>`:''}
+
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,230px),1fr)); gap:12px;">
-        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-lift); border:1px solid var(--do2-edge-10);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.shLbl)}</span>
+        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do2-edge-14);">
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.shLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:${E(v.dr.sh.c)};">${E(v.dr.sh.big)}${E(v.dr.sh.pct)}</span>
             ${v.dr.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:13px; color:var(--do2-grey); display:${E(v.dr.sh.leadD)};">${E(v.dr.sh.lead)}</span><span style="font-size:13px; color:var(--do2-grey); text-decoration:${E(v.dr.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(v.dr.sh.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:16px; font-weight:700; color:var(--do2-text);">${E(v.dr.sh.now)}</span></span>`:''}
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             ${v.dr.sh.noP?`<span>${E(v.dr.sh.note)}</span>`:''}
             ${v.dr.sh.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Opening</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.shOpening)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Implied</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.sh.implShort)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Shift</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.sh.shift)}</span></span>`:''}
             ${v.dr.sh.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Last move</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.movedShort)}</span></span>`:''}
           </span>
         </div>
         <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.softLbl)}</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.softLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:${E(v.dr.so.c)};">${E(v.dr.so.big)}${E(v.dr.so.pct)}</span>
             ${v.dr.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:13px; color:var(--do2-grey); display:${E(v.dr.so.leadD)};">${E(v.dr.so.lead)}</span><span style="font-size:13px; color:var(--do2-grey); text-decoration:${E(v.dr.so.deco)}; text-decoration-color:var(--do2-strike);">${E(v.dr.so.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:16px; font-weight:700; color:var(--do2-text2);">${E(v.dr.so.now)}</span></span>`:''}
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             ${v.dr.so.noP?`<span>${E(v.dr.so.note)}</span>`:''}
             ${v.dr.so.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Opening</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.soOpening)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Implied</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.so.implShort)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Shift</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.so.shift)}</span></span>`:''}
             ${v.dr.hasCount?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Books down</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.softCountShort)}</span></span>`:''}
           </span>
         </div>
         <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.bestLbl)}</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.bestLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:var(--do2-text);">${E(v.dr.bestPrice)}</span>
             <span style="font-size:13px; font-weight:700; color:var(--do2-text);">${E(v.dr.bestBook)}</span>
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Quoting</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.quoting)}</span></span>
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Starts</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.start)}</span></span>
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Countdown</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.cd)}</span></span>
@@ -1259,7 +1285,7 @@
       so: cell3(so.r, 18, T.red, so.lead === 'avg' ? 'avg' : so.lead, so.quotes === 1 ? '1 soft book quoting, 1 price recorded' : so.quotes + ' soft books quoting, 1 price recorded each', 'No soft line'),
       hasCount: so.two > 0, softCount: so.down + ' of ' + so.quotes + ' ' + bw + ' down',
       softLbl: so.two > 1 ? 'Soft books · average of ' + so.two : so.two === 1 ? 'Soft books · ' + so.lead : 'Soft books',
-      bestPrice: c.best ? f2(c.best.price) : '—', bestBook: c.best ? c.best.book : '', bestLbl: c.best && c.best.n > 1 ? 'Best now' : 'Now',
+      bestPrice: c.best ? f2(c.best.price) : '—', bestBook: c.best ? c.best.book : '', bestLbl: c.best && c.best.n > 1 ? 'Best price now' : 'Price now',
       softW: so.r.kind === 'drop' ? Math.min(100, Math.max(8, so.r.d / 40 * 100)).toFixed(0) + '%' : '0%',
       dropW: c.sharp.kind === 'drop' ? Math.min(100, Math.max(8, c.sharp.d / 40 * 100)).toFixed(0) + '%' : '0%',
       oName: s.dOpp || s.opp, ev: s.event || '', evSep: s.event ? ' · ' + s.event : '', rd: s.round || '', start: startLbl(t, now), cd: countdown(t, now),
@@ -1430,6 +1456,7 @@
     var card = s.card && s.card.id != null ? s.card : null;
     var dr = v;
     var extra = {
+      tip: !!st.drTip, tipBg: st.drTip ? T.hover : T.lift, tipToggle: function () { set({ drTip: !st.drTip }, true); }, help: HELP_ITEMS,
       ch: ch, shLbl: v.shLbl,   // a RAW label when the page has the Pinnacle logo (bookLogoHtml): never .replace on it
       chartNote: selSingle ? 'One price recorded at ' + selName + ' so far. Its line appears once a second snapshot arrives.' : '',
       pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.' : '',
@@ -1779,7 +1806,7 @@
     lineKey: lineKey, tierOf: tierOf, boardKeyFor: boardKeyFor, photoKeyFor: photoKeyFor, kiblSame: kiblSame,
     rowMeta: rowMeta, nameIndex: nameIndex, indexHit: indexHit, shortName: shortName, canonToks: canonToks,
     dayBands: dayBands, ENDPOINT: ENDPOINT, AMBER_AFTER_S: AMBER_AFTER_S, DISCONNECTED_AFTER_S: DISCONNECTED_AFTER_S,
-    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit,
+    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit, trimJunk: trimJunk,
     MK: MK, ladderOf: ladderOf, pAt: pAt, fairX: fairX, fairMove: fairMove, marketSels: marketSels };
   if (typeof module === 'object' && module.exports) module.exports = PURE;
   // the Kibl name rule, shared with the Live page's in-play price join (founder 2026-11-26)

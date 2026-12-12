@@ -320,3 +320,8 @@ files `drops-page.js`, `drops-page.css`. Suite `test-drops-v2.mjs` (a frozen sli
 
 ## Filters are one kind of control (founder 2026-12-11)
 - **Test:** every filter is the Bookmaker menu's control — a grey name, its white value, a chevron — in the search row, in this order: Tier · Window · Min drop · Dropped at · Bookmaker. Dropped at = All · Sharp books · Soft books · Prediction markets (Polymarket or Kalshi shortened on the 2 dp prices; a selection can be in several). No row of loose words where a filter's name looks like an option. "Strong moves only" sits inside Min drop. Sort is one menu on the tabs row (Biggest sharp drop · Biggest soft drop · Latest move · Starting soonest), with "Show drops in" (Drop % · Pts implied) inside it. A single-choice pick closes its menu; a changed filter shows × to clear. `test-drops-v2.mjs` "filters are one kind of control".
+
+## Odds-movement box (founder 2026-12-12)
+- **A market that is not a real two-sided price yet is not an opening price.** Leading points of a book's series are dropped while the pair's overround (this side + the other side's price at that time) is above 20% — odds.md's suspended-market guard (`trimJunk`). Polymarket "opening" 1.05 on both sides (M. Jones v Purcell, 11 Dec) is left out; the series starts at its first real pair. Nothing after that point is touched. **Test:** `test-drops-v2.mjs` "not a real two-sided price".
+- **The three top boxes share one structure:** caps title, the headline figure, a hairline, then label / value rows. Third box title "Best price now" (one quoting book: "Price now").
+- **A "?" in the box header** opens six plain-word notes: Drop %, Pts, No-vig price, Sharp and soft books, Opening, Prediction markets (`HELP_ITEMS`).
