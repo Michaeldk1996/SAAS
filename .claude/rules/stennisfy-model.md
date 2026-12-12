@@ -20,8 +20,16 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   Market context head prints "Pinnacle (api-tennis) · read HH:MM" (`bookNow.Pncl.seenAt`, age on hover). Stale gate:
   `EDGE_PIN_STALE_MIN` = **120** (founder 2026-11-01): a read more than 120 min old dashes the model price with "Pinnacle
   quote stale (Xh)" (120 exactly still prices; measured 30 Oct: the live build carries a read ~56 min old the moment it
-  publishes); the bet105 row stays live beside it. **The model never falls back to the bet105 line as its anchor**
-  (founder 2026-11-01: ruled no) — a stale or missing api-tennis quote is a dash, never the derived line. **Test:**
+  publishes); the bet105 row stays live beside it. **No Pinnacle quote (owner 2026-12-12, "Do 1 and 2"; replaces the
+  1 Nov 2026 "never the bet105 line as anchor" ruling for the base only):** the base anchors 50/50 on Bet105's first
+  pre-match chart price, else Bet365's first sighting (`bookOpens.bet365`), = state 1 (`marketAnchorBooks.bet105Chart` /
+  `firstSeen`); no book at all = state 3, Elo-only. **A run that is not state 2 carries no value flag and no verdict**
+  (`value.flagsNeedPinnacle`; `stage3.noPinnacle.flagsDropped`; both sides read "No Pinnacle line yet"); the scope line
+  reads "base anchored on Bet105's first price, no Pinnacle line yet". State 2, the sharp reference and Sharp Value stay
+  the api-tennis Pinnacle quote only. Measured: the first price at Bet365 first seen lost 9.2% on 294 bets; on 479 early
+  prices a 50/50 blend scored 0.6349 v 0.6541; on the last run before the start (110 matches, replay) no difference
+  (0.6256 v 0.6268). **Layer log:** `build-admin-log.js` stores `modelLast` {state, book, base, adjusted, layers
+  [[id, shift]]} per match, refreshed each run (`tools/test-admin-log-layers.mjs`). **Test:**
   `tools/test-model-anchor-pncl.js` (+ mutants: bet105 standing in, no h2h-model file reading it),
   `test-ten418-model.mjs` "anchor label" / "stale gate" (120 / 121 min; the bet105 row live, no model price). Layers = `stage2.adjustments`, summed into `totalDeltaP1`; adjusted fair =
   `stage3.fair`.

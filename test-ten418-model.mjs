@@ -363,6 +363,12 @@ test('never hidden: a stale Pinnacle read, an Elo-only base and a started match 
   t = text(boot({ e: e3 }).api.render());
   assert.ok(secs(t), 'Elo-only base: every section');
   assert.match(t, /against each book · Elo-only base, no Pinnacle line yet/);
+  // owner 2026-12-12: no Pinnacle quote but a first book price = state 1, named; no value verdict at state 1 or 3
+  const e1s = JSON.parse(JSON.stringify(FIX.e1)); e1s.stage1.baseState.state = 1; e1s.stage1.baseState.anchorBook = 'Bet105';
+  e1s.stage3.flags = [{ type: 'Soft Book Value', side: 'p1' }];
+  const b1 = boot({ e: e1s });
+  assert.match(text(b1.api.render()), /against each book · base anchored on Bet105’s first price, no Pinnacle line yet/);
+  assert.deepEqual(JSON.parse(JSON.stringify(b1.api.edgeVerdicts(e1s))), { p1: { t: 'No Pinnacle line yet', c: '' }, p2: { t: 'No Pinnacle line yet', c: '' } });
   const started = JSON.parse(JSON.stringify(FIX.m1)); started.date = '2026-10-09';
   t = text(boot({ m: started }).api.render());
   assert.ok(secs(t), 'started: every section');

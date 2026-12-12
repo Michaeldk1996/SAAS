@@ -50,11 +50,12 @@ module.exports = {
   // opening preferred), else State 1 if any alternative book has a clean
   // pre-match line, else State 3 (Elo-only).
   baseState: {
-    state1: { blendedElo: 0.30, surfaceElo: 0.30, market: 0.40 }, // alt-book anchor
+    // state 1 = the first-book anchor (owner 2026-12-12): on 479 early prices 50/50 beat 60/40, log-loss 0.6349 v 0.6377
+    state1: { blendedElo: 0.25, surfaceElo: 0.25, market: 0.50 },
     state2: { blendedElo: 0.25, surfaceElo: 0.25, market: 0.50 }, // Pinnacle confirmed
     state3: { blendedElo: 0.50, surfaceElo: 0.50, market: 0.00 }, // Elo-only
     flags: {
-      1: '⚠️ Temporary base — alternative book anchor, awaiting Pinnacle line',
+      1: '⚠️ Temporary base — first book price as anchor, awaiting Pinnacle line. No value flag at this stage.',
       2: '✅ Full blended base active — Pinnacle anchor confirmed',
       3: '⚠️ Elo-only base — no market anchor available. Treat with caution.',
     },
@@ -69,6 +70,12 @@ module.exports = {
   marketAnchorBooks: {
     pinnacle: 'Pinnacle',
     alternatives: ['bet365', 'William Hill', '1xBet', 'Betano', 'Betsson'],
+    // Owner 2026-12-12 (replaces the 1 Nov 2026 "never the Bet105 line" ruling for the BASE only): with no Pinnacle
+    // quote the base anchors on Bet105's first pre-match chart price (its no-vig line tracks Pinnacle's, median 0.00pp),
+    // else on the first sighting of these api-tennis books (bookOpens). Before: Elo-only, the model's weakest stage
+    // (first price at Bet365 first seen: -9.2% on 294 bets). The sharp reference and Sharp Value stay Pinnacle only.
+    bet105Chart: 'Bet105',
+    firstSeen: [['bet365', 'Bet365']],
   },
 
   // ---- Stage 2 dampening by base state (Model v2.0 STEP 3) ----
@@ -500,6 +507,8 @@ module.exports = {
     // Founder 2026-11-27: on a match the rank-tier ceiling capped, the underdog gets no value flag (model.js) — his chance
     // there is the ceiling's leftover, not a measurement (A. Fery 4.80 v A. Zverev 1.26, 26 Nov, flagged at 11.00).
     noCappedUnderdogFlag: true,
+    // Owner 2026-12-12: a run with no Pinnacle anchor (state 1 or 3) carries no value flag at all.
+    flagsNeedPinnacle: true,
   },
 
   // ---- Stage 4: AI match summary (Claude) ----------------------------

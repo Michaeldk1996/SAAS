@@ -12997,6 +12997,8 @@ function edgePredEdge(m, prob, s){
 }
 function edgeVerdicts(e, m){
   const st3 = e.stage3 || {}, flags = st3.flags || [], fair = st3.fair || {};
+  // Owner 2026-12-12: a run with no Pinnacle anchor carries no value verdict at all (the engine drops its flags too).
+  if (e.stage1 && e.stage1.baseState && e.stage1.baseState.state !== 2) return { p1: { t: 'No Pinnacle line yet', c: '' }, p2: { t: 'No Pinnacle line yet', c: '' } };
   // Founder 2026-11-27: on a match the rank-tier ceiling capped, the underdog carries no value verdict (the model drops
   // its flags too — h2h-model config value.noCappedUnderdogFlag).
   const s2 = e.stage2 || {}, dog = s2.rankCeil && s2.rankCeil.clamped && s2.adjustedP1 != null ? (s2.adjustedP1 >= 0.5 ? 'p2' : 'p1') : null;
@@ -13256,7 +13258,10 @@ function renderEdgeModel(id){
   const pinAt = edgePinRead(m);
   const notes = [];
   if (Number.isFinite(startMsGate) && startMsGate <= Date.now()) notes.push('pre-match price, the match has started');
-  if (gateState !== 2) notes.push('Elo-only base, no Pinnacle line yet');
+  // Owner 2026-12-12: with no Pinnacle quote the base anchors on Bet105's, else Bet365's, first price (state 1).
+  const anchorBook = e.stage1 && e.stage1.baseState && e.stage1.baseState.anchorBook;
+  if (gateState === 1 && anchorBook) notes.push('base anchored on ' + anchorBook + '’s first price, no Pinnacle line yet');
+  else if (gateState !== 2) notes.push('Elo-only base, no Pinnacle line yet');
   else if (EDGE_PIN_STALE_MIN != null && pinAt && Date.now() - Date.parse(pinAt) > EDGE_PIN_STALE_MIN * 60000) notes.push('Pinnacle read ' + edgeAgeText(Date.now() - Date.parse(pinAt)) + ' ago');
   edgeSetHeader(e);
   const names = { p1: edgePlayerName(m, e, 'p1'), p2: edgePlayerName(m, e, 'p2') };

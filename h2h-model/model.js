@@ -23,7 +23,7 @@ const config = require('./config');
 const data = require('./data');
 const { baseProbability } = require('./elo');
 const { runAll, clamp } = require('./adjustments');
-const { priceAndValue, vigFree, pinnacleSeries, bookSeries } = require('./price');
+const { priceAndValue, vigFree, pinnacleSeries, bookSeries, chartSeries, preMatchCutoffMs, saneTwoWay } = require('./price');
 
 // Layers that read a real match (its date, venue, weather, market or a manual note), so a pair estimate never runs them.
 const PAIR_SKIP_LAYERS = ['subjective', 'fatigue', 'weather', 'oddsMovement'];
@@ -170,6 +170,10 @@ function runModel(match, opts = {}) {
     const dog = adjustedP1 >= 0.5 ? 'p2' : 'p1';
     const dropped = pricing.flags.filter(f => f.side === dog);
     if (dropped.length) { pricing.flags = pricing.flags.filter(f => f.side !== dog); pricing.cappedUnderdog = { side: dog, flagsDropped: dropped.map(f => f.type) }; }
+  }
+  if (anchor.state !== 2 && config.value && config.value.flagsNeedPinnacle === true && pricing.flags.length) {
+    pricing.noPinnacle = { flagsDropped: pricing.flags.map(f => f.type) };
+    pricing.flags = [];
   }
   const formatConversion = conv
     ? { applied: true, bestOf: 5, bo3: { baseP1: round4(baseP1), adjustedP1: round4(adjustedP1), fairP1: round4(cal.p1) },
@@ -333,6 +337,23 @@ function selectMarketAnchor(match) {
       anchorPrice: { p1: pin.p1, p2: pin.p2, ts: pin.ts },
       frozen: pin.frozen, flag: flags[2],
     };
+  }
+  const b105 = cfg.bet105Chart ? chartSeries(match, cfg.bet105Chart) : null;
+  if (b105 && b105.opening && b105.opening.vfP1 != null) {
+    return {
+      state: 1, market: b105.opening.vfP1, book: cfg.bet105Chart,
+      anchorPrice: { p1: b105.opening.p1, p2: b105.opening.p2, ts: b105.opening.ts ? new Date(b105.opening.ts).toISOString() : null },
+      frozen: false, flag: flags[1],
+    };
+  }
+  const cutoff = preMatchCutoffMs(match);
+  for (const [key, name] of cfg.firstSeen || []) {
+    const q = match.bookOpens && match.bookOpens[key];
+    if (!q || !saneTwoWay(q.p1, q.p2)) continue;
+    const ts = q.seenAt && Date.parse(q.seenAt);
+    if (cutoff != null && ts && ts > cutoff) continue;   // a first sighting after the pre-match cut is not an opening price
+    const vf = vigFree(q.p1, q.p2);
+    if (vf) return { state: 1, market: vf.p1, book: name, anchorPrice: { p1: q.p1, p2: q.p2, ts: q.seenAt || null }, frozen: false, flag: flags[1] };
   }
   for (const book of cfg.alternatives) {
     const s = bookSeries(match, book);

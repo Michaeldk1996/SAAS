@@ -99,6 +99,14 @@ try {
   b105.bookOpens = { Bet105: bq, bet105: bq }; b105.bookNow = { Bet105: bq, bet105: bq };
   b105.oddsMovement = { chart: { books: { Bet105: { p1: [[T_OPEN, 2.92]], p2: [[T_OPEN, 1.44]] } } } };
   assert.notStrictEqual(selectMarketAnchor(b105).state, 2, 'a bet105 quote never confirms State 2');
+  const a1 = selectMarketAnchor(b105);
+  assert.deepStrictEqual([a1.state, a1.book, a1.anchorPrice.p1, a1.anchorPrice.p2], [1, 'Bet105', 2.92, 1.44], 'owner 2026-12-12: no Pinnacle quote = State 1 on Bet105\'s first chart price');
+  const b365 = base(); b365.bookOpens = { bet365: { p1: 2.75, p2: 1.44, seenAt: T_OPEN } };
+  const a2 = selectMarketAnchor(b365);
+  assert.deepStrictEqual([a2.state, a2.book, a2.anchorPrice.p1, a2.anchorPrice.ts], [1, 'Bet365', 2.75, T_OPEN], 'no Bet105 either = State 1 on Bet365\'s first sighting');
+  const late = base(); late.bookOpens = { bet365: { p1: 2.75, p2: 1.44, seenAt: '2026-10-30T18:30:00.000Z' } };
+  assert.strictEqual(selectMarketAnchor(late).state, 3, 'a first sighting after the pre-match cut is not an anchor');
+  assert.strictEqual(selectMarketAnchor(base()).state, 3, 'no book at all = State 3');
   console.log('  PASS  model: State 2 on the api-tennis quote (anchor = first sighting + its time), never on the old field, bestOdds or bet105');
 } catch (e) { modelFail = 1; console.log('  FAIL  model: ' + e.message.split('\n')[0]); }
 
@@ -113,7 +121,10 @@ const b105Reads = fs.readdirSync(modelDir).filter(f => /\.js$/.test(f) && !/^tes
   .flatMap(f => fs.readFileSync(path.join(modelDir, f), 'utf8').split('\n').filter(l => /bet105|kibl|EDGE_B105|margin removed/i.test(l) && !/^\s*(\/\/|\*)/.test(l))
     // founder 2026-11-20 ("we have bet105 so base yourself on that"): the odds movement layer's lead book is the ONE
     // allowed Bet105 read (config oddsMovement.lead → chartSeries); the anchor and every price reader stay Bet105-free.
-    .filter(l => !(f === 'config.js' && /^\s*lead: 'Bet105',/.test(l))).map(l => f + ': ' + l.trim()));
+    .filter(l => !(f === 'config.js' && /^\s*lead: 'Bet105',/.test(l)))
+    // owner 2026-12-12 (replaces the 1 Nov ruling for the BASE only): with no Pinnacle quote the base may anchor on
+    // Bet105's first chart price (config marketAnchorBooks.bet105Chart → model.js selectMarketAnchor). Still never State 2.
+    .filter(l => !((f === 'config.js' || f === 'model.js') && /bet105Chart/.test(l))).map(l => f + ': ' + l.trim()));
 priceReads.push(...b105Reads);
 const staticOk = pipeReads.length === 0 && priceReads.length === 0;
 console.log((staticOk ? '  PASS  ' : '  FAIL  ') + 'no code line in bsp-pipeline.js, or in price.js\'s Pinnacle reader, reads oddsMovement.books.Pinnacle / bestOdds / sharpBooks' + (staticOk ? '' : ' :: ' + pipeReads.concat(priceReads).join(' | ')));
