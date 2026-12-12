@@ -174,12 +174,19 @@ test('verdicts: the model’s own flags (live thresholds), one per side; a typed
   assert.equal(no[dec].c, 'neg', 'no flag: red "No value" on the side with the larger edge');
   assert.equal(no[dec === 'p1' ? 'p2' : 'p1'].c, '', 'grey on the other');
   const sharp = JSON.parse(JSON.stringify(E)); sharp.stage3.flags = [{ type: 'Sharp Value', side: 'p2' }, { type: 'Soft Book Value', side: 'p2' }];
-  assert.deepEqual(f(sharp), { p1: { t: 'Market side', c: '' }, p2: { t: 'Sharp value', c: 'pos' } });
+  sharp.stage3.sharp = { edge: { p1: -0.05, p2: 0.05 } }; sharp.stage3.soft = { edge: { p1: -0.2, p2: 0.2 } };
+  assert.deepEqual(f(sharp), { p1: { t: 'No value', c: '' }, p2: { t: 'Value', c: 'pos' } }, 'one badge; the gap read is Pinnacle’s (5.0), not the soft book’s (20.0)');
+  // owner 2026-12-12: 8.0 points or more as printed = Strong value
+  const strong = JSON.parse(JSON.stringify(sharp)); strong.stage3.sharp.edge.p2 = 0.0795;
+  assert.deepEqual(f(strong).p2, { t: 'Strong value', c: 'pos strong' }, '7.95 prints 8.0');
+  strong.stage3.sharp.edge.p2 = 0.0794;
+  assert.deepEqual(f(strong).p2, { t: 'Value', c: 'pos' }, '7.94 prints 7.9');
   const soft = JSON.parse(JSON.stringify(E)); soft.stage3.flags = [{ type: 'Soft Book Value', side: 'p1' }];
-  assert.deepEqual(f(soft), { p1: { t: 'Soft book value', c: 'pos' }, p2: { t: 'Market side', c: '' } });
+  soft.stage3.soft = { edge: { p1: 0.09, p2: -0.09 } };
+  assert.deepEqual(f(soft), { p1: { t: 'Strong value', c: 'pos strong' }, p2: { t: 'No value', c: '' } });
   const b = boot({ e: sharp }); b.api.render();
   b.api.edgeOddInput({ value: '9.99' }, 'upcoming-12169478', 'pin', 'p1');
-  assert.match(text(b.api.render()), /S\. Tsitsipas Sharp value/, 'typed odds change gaps only');
+  assert.match(text(b.api.render()), /S\. Tsitsipas Value/, 'typed odds change gaps only');
   assert.ok(!/stage3\.flags\s*=|flags\.push/.test(BLOCK), 'the page never writes a flag');
 });
 test('fair price: no step line between base and adjusted fair (founder 2026-11-16: follow the design)', () => {

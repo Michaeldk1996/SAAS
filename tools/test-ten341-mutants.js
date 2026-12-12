@@ -66,7 +66,7 @@ const MUTANTS = [
   ['model: the best-soft gap dashed (the retired Q11 rule)', MA2, 'sg = kfPP(soft ? edgeGapOf(prob, soft.price) : null)', 'sg = kfPP(null)'],
   ['model: the box stops linking to the Model page', MA2, "go: \"openEdgeModelFromMatch('\" + idA + \"')\"", "go: \"aGoTab('odds')\""],
   ['model: the run\'s net adjustment ignored', MA2, 'net = ok && e.stage2 && e.stage2.totalDeltaP1 != null ? e.stage2.totalDeltaP1 * 100 : null', 'net = null'],
-  ['model: the prediction-market verdict dropped', PAGE, "return f.find(x => /sharp/i.test(x.type)) ? 'Sharp value' : pred(s) ? 'Prediction market value' :", "return f.find(x => /sharp/i.test(x.type)) ? 'Sharp value' : false ? 'Prediction market value' :"],
+  ['model: the prediction-market verdict dropped', PAGE, "? { g: edgeOf('sharp', s) } : pred(s) ? {", "? { g: edgeOf('sharp', s) } : false ? {"],
   // Market edge
   ['market edge: the tiles read another band than today\'s', MA2, 'b = ready && M.tb >= 0 ? M.bands[M.tb] : null', 'b = ready && M.tb >= 0 ? M.bands[0] : null'],
   ['market edge: the gate dropped (a stake beside two dashes)', MA2, "return { t: R.txt, c: R.mode === 'full' || (ret && R.mode === 'small') ? c : meGrey }; };", 'return { t: txt || DASH, c }; };'],

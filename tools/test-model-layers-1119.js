@@ -154,20 +154,22 @@ ok('prediction market: Polymarket else Kalshi, ask as decimal odds, open = first
   const e = (flags) => ({ stage3: { fair: { p1: { prob: 0.60 }, p2: { prob: 0.40 } }, flags, sharp: { edge: { p1: 0.01, p2: -0.01 } } } });
   const pm = (a, b) => ({ name: 'Polymarket', now: { p1: a, p2: b } });   // 2.00 / 2.00 → 50% no-vig
   let v = mk(pm(2, 2))(e([]), {});
-  assert.strictEqual(v.p1.t, 'Prediction market value', '60% fair vs 50% no-vig = +10pp ≥ 3pp');
-  assert.strictEqual(v.p2.t, 'Market side');
+  assert.strictEqual(v.p1.t, 'Strong value', '60% fair vs 50% no-vig = +10pp ≥ 3pp, and ≥ 8');
+  assert.strictEqual(v.p2.t, 'No value');
+  v = mk(pm(1.8, 2.25))(e([]), {});                                        // 1/1.8=.556 1/2.25=.444 → p1 55.6%: +4.4pp
+  assert.strictEqual(v.p1.t, 'Value', 'over the 3pp line, under 8');
   v = mk(pm(1.70, 2.40))(e([]), {});                                       // 1/1.7=.588 1/2.4=.417 → p1 58.5%: +1.5pp
   assert.strictEqual(v.p1.t, 'No value', 'under the 3pp line');
   v = mk(pm(2, 2))(e([{ side: 'p1', type: 'Sharp Value' }]), {});
-  assert.strictEqual(v.p1.t, 'Sharp value', 'a Pinnacle flag reads first');
+  assert.strictEqual(v.p1.t, 'Value', 'a Pinnacle flag reads first: its 1.0 gap, not the market’s 10');
   v = mk(null)(e([]), {});
   assert.strictEqual(v.p1.t, 'No value', 'no prediction market = the bookmaker verdict alone');
   // founder 2026-11-27: a ceiling-capped match gives its underdog no prediction-market verdict (p2 is the dog here)
   const capE = Object.assign(e([]), { stage2: { adjustedP1: 0.85, rankCeil: { clamped: true } } });
   capE.stage3.fair = { p1: { prob: 0.40 }, p2: { prob: 0.60 } };          // p2 beats the market by 10pp, but he is the capped dog
-  assert.notStrictEqual(mk(pm(2, 2))(capE, {}).p2.t, 'Prediction market value', 'capped underdog: no verdict');
+  assert.strictEqual(mk(pm(2, 2))(capE, {}).p2.t, 'No value', 'capped underdog: no verdict');
   capE.stage2.rankCeil.clamped = false;
-  assert.strictEqual(mk(pm(2, 2))(capE, {}).p2.t, 'Prediction market value', 'control: not capped, the verdict stands');
+  assert.strictEqual(mk(pm(2, 2))(capE, {}).p2.t, 'Strong value', 'control: not capped, the verdict stands');
   // Key factors (rebuild 2026-11-23, brief item a): the Model box prints the Model page's own verdict words (edgeVerdicts),
   // so "Prediction market value" reaches it through the function checked above.
   const ma = require('fs').readFileSync(path.join(ROOT, 'match-analysis-v2.js'), 'utf8');

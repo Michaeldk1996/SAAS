@@ -218,7 +218,11 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
 - **Verdict pills = the model's own flags** (`stage3.flags`, never recomputed) **plus the prediction market** (founder
   2026-11-21, "Also prediction markets!"): Prediction market value = adjusted fair probability − the prediction market's
   no-vig probability (`edgePredOf`, Polymarket else Kalshi, live) ≥ 5pp (`EDGE_PRED_EDGE` = `value.sharpEdge`); order
-  Sharp value → Prediction market value → Soft book value (green) on the flagged side, Market side (grey) on the other; no flag = No value, red on the side with the larger engine edge,
+  Sharp value → Prediction market value → Soft book value decides WHICH book gives the value. **One badge family (owner
+  2026-12-12, as in the phone app):** the flagged side reads **Value** (green), or **Strong value** (filled green) when
+  that book's gap is 8.0 points or more as printed (`EDGE_STRONG_TENTHS`); the other side reads No value (grey). The words
+  Sharp value / Prediction market value / Soft book value / Market side are no longer printed. No flag on either side =
+  No value, red on the side with the larger engine edge,
   grey on the other (the prediction edge counts in that comparison). A typed odd moves only its own gap. **Test:**
   `tools/test-model-layers-1119.js` "value verdict".
 - **Biggest movers share** = the three largest shifts over the summed shifts of every layer that moved (absolute values).
