@@ -59,10 +59,13 @@ export function kalshiEvents(markets) {
 export function kalshiRow(ek, ev, pair, books, readAt) {
   const liqs = (books || []).map(bookDollars);
   const liquidity = liqs.length === 2 && liqs.every((x) => x != null) ? Math.round((liqs[0] + liqs[1]) * 100) / 100 : null;
-  const outcomes = pair.map((m) => {
+  // liq (founder 2026-12-12, "the total liquidity per player at the closing"): the resting dollars on THIS player's own
+  // market, both sides of its book. Polymarket has one book for both players, so its rows carry the whole figure only.
+  const outcomes = pair.map((m, i) => {
     const bid = num(m.yes_bid_dollars), ask = num(m.yes_ask_dollars);
     const ok = (x) => x != null && x > 0 && x < 1;
-    return { name: m.yes_sub_title, bid: ok(bid) ? bid : null, ask: ok(ask) ? ask : null, mid: ok(bid) && ok(ask) ? mid(bid, ask) : null };
+    return { name: m.yes_sub_title, bid: ok(bid) ? bid : null, ask: ok(ask) ? ask : null, mid: ok(bid) && ok(ask) ? mid(bid, ask) : null,
+      liq: liqs.length === 2 && liqs[i] != null ? liqs[i] : null };
   });
   return { event_key: ek, venue: 'kalshi', ref: ev, liquidity, outcomes, status: 'open', read_at: readAt };
 }

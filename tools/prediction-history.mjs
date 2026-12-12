@@ -13,13 +13,15 @@
 //   res    each price's own bucket width in seconds. The venues thin old history (Polymarket: 5-min for 60 days,
 //          30-min for 90, then 3 h / 12 h), so a reader must filter on it; a 12-hour "close" is not a close.
 //   money  Polymarket: the match-winner market's total traded, dollars (includes in-play); Kalshi: contracts traded.
+//          tradedByPlayer: dollars traded on each player up to the start, from every trade (the recorder's rule,
+//          market-live-backfill.mjs); null when the trade history could not be read whole.
 //          Resting liquidity at the start is not in either venue's history; only the live recorder can keep it.
 // The other player's price is 1 − this one (a mid, not a quote to bet at).
 // Args: --days N (default 60) --board admin-log.json --out prediction-history.json
 import fs from 'node:fs';
 import { polyMatches, joinBoard, cardStartMs, ATP_SERIES } from './polymarket-volume.mjs';
 import { kalshiMatches, KALSHI, SERIES } from './kalshi-volume.mjs';
-import { polyHistory, kalshiPoint, getJson, LOOKBACK_S } from './market-live-backfill.mjs';
+import { polyHistory, kalshiPoint, getJson, rebuild, LOOKBACK_S } from './market-live-backfill.mjs';
 
 const GAMMA = 'https://gamma-api.polymarket.com';
 export const HOLD = 0.03, SEED = 0.015, JUMP = 0.05, SEED_WAIT_S = 3600, MAX_SPREAD = 0.10, RANGE_S = 14 * 86400;
@@ -46,6 +48,10 @@ export function closeAt(pts, startS) {
 }
 const side = (o, a, b) => (o ? { at: iso(o.t), [a]: r4(o.p), [b]: r4(1 - o.p), res: o.res, ...(o.seedSkipped ? { seedSkipped: true } : {}) } : null);
 
+const flowOf = async (row, startS, get) => {
+  try { const f = (await rebuild({ venue: row.venue, ref: row.ref, started_at: iso(startS) }, get)).flow; return f ? f.byName : null; } catch { return null; }
+};
+
 export async function polyRows(board, startOf, cutoffMs, get = getJson) {
   const events = [];
   for (let off = 0; off < 8000; off += 100) {
@@ -67,6 +73,7 @@ export async function polyRows(board, startOf, cutoffMs, get = getJson) {
       const from = Math.max(Math.floor(Date.parse(mk.createdAt || e.createdAt || '') / 1000) || 0, startS - RANGE_S);
       const pts = await polyHistory(tok, from, startS, get);
       Object.assign(row, { start: iso(startS), open: side(realOpen(pts), a, b), close: side(closeAt(pts, startS), a, b), points: pts.length });
+      row.tradedByPlayer = await flowOf(row, startS, get);
     } catch (err) { row.why = String(err.message || err).slice(0, 120); }
     rows.push(row);
   }
@@ -105,6 +112,7 @@ export async function kalshiRows(board, startOf, cutoffMs, get = getJson) {
       try { fine = kalshiPoint((await get(`${KALSHI}/series/${SERIES}/markets/${tk}/candlesticks?start_ts=${startS - LOOKBACK_S}&end_ts=${startS}&period_interval=1`)).candlesticks, startS); } catch { fine = null; }
       const close = fine && fine.ask - fine.bid <= MAX_SPREAD ? { t: fine.t, p: fine.mid, res: 60 } : closeAt(pts, startS);
       Object.assign(row, { start: iso(startS), open: side(realOpen(pts), a, b), close: side(close, a, b), points: pts.length });
+      row.tradedByPlayer = await flowOf(row, startS, get);
     } catch (err) { row.why = String(err.message || err).slice(0, 120); }
     rows.push(row);
   }

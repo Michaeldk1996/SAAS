@@ -38,7 +38,10 @@ test('polyRows (fixed answers): joined card → real open, close before the star
     urls.push(u);
     if (u.includes('/events?')) return [{ slug: 'atp-batalla-meza-2026-12-11', title: 'Rio: Oriol Roca Batalla vs Alvaro Guillen Meza', volume: 51829, startDate: '2026-12-10T22:05:18Z', closed: true,
       markets: [{ question: 'Rio: Oriol Roca Batalla vs Alvaro Guillen Meza', outcomes: '["Oriol Roca Batalla", "Alvaro Guillen Meza"]', clobTokenIds: '["11","22"]',
-        gameStartTime: '2026-12-11 17:30:00+00', createdAt: '2026-12-10T22:05:05Z', volumeNum: 51546 }] }];
+        gameStartTime: '2026-12-11 17:30:00+00', createdAt: '2026-12-10T22:05:05Z', volumeNum: 51546, conditionId: '0xc' }] }];
+    if (u.includes('/v2/trades')) return { data: [{ outcome: 'Oriol Roca Batalla', side: 'BUY', size: 100, price: 0.7, timestamp: START - 60 },
+      { outcome: 'Alvaro Guillen Meza', side: 'BUY', size: 10, price: 0.3, timestamp: START - 60 },
+      { outcome: 'Oriol Roca Batalla', side: 'BUY', size: 999, price: 0.9, timestamp: START + 60 }], pagination: { has_more: false } };
     return { data: [...P(REAL), { t: START - 600, p: 0.665, res: 300 }, { t: START + 300, p: 0.9, res: 300 }].map((x) => ({ timestamp: x.t, price: x.p, resolution_seconds: x.res })), pagination: { has_more: false } };
   };
   const { rows } = await polyRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get);
@@ -47,6 +50,7 @@ test('polyRows (fixed answers): joined card → real open, close before the star
   assert.deepEqual([r.event_key, r.venue, r.ref, r.traded], ['k1', 'polymarket', 'atp-batalla-meza-2026-12-11', 51546]);
   assert.deepEqual(r.open, { at: new Date((T + 900) * 1000).toISOString(), 'Oriol Roca Batalla': 0.685, 'Alvaro Guillen Meza': 0.315, res: 300, seedSkipped: true });
   assert.deepEqual([r.close['Oriol Roca Batalla'], r.close.at], [0.665, new Date((START - 600) * 1000).toISOString()]);
+  assert.deepEqual(r.tradedByPlayer, { 'Oriol Roca Batalla': 70, 'Alvaro Guillen Meza': 3 }, 'per player, the in-play trade left out');
   assert.ok(urls.filter((u) => u.includes('prices-history')).every((u) => u.includes(`end=${START + 1}`)), 'nothing past the start is asked for');
 });
 test('kalshiRows (fixed answers): a wide or one-sided hour is not a price; the 1-min candle before the start is the close', async () => {
