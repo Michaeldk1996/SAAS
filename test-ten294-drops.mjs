@@ -285,6 +285,19 @@ test('founder 2026-12-12: drops_reader reads public.line_prices_current (SELECT 
   assert.match(read('stennisfy-drops/server.mjs'), /from public\.line_prices_current where book = 'bet105'/);
 });
 
+test('founder 2026-12-12: the table has row-level security, so drops_reader gets its own read rule (SELECT, using true) and nothing wider', () => {
+  const sql = read('tools/ten294-drops-api.sql').replace(/--.*$/gm, '');
+  assert.match(sql, /create policy line_prices_current_drops_read on public\.line_prices_current for select to drops_reader using \(true\)/);
+  assert.match(sql, /drop policy if exists line_prices_current_drops_read on public\.line_prices_current/, 're-runnable');
+  const all = fs.readdirSync(path.join(ROOT, 'tools')).filter((f) => f.endsWith('.sql'))
+    .map((f) => read('tools/' + f).replace(/--.*$/gm, '')).join('\n');
+  const pols = [...all.matchAll(/create policy\s+(\w+)\s+on\s+([\w.]+)\s+for\s+(\w+)\s+to\s+([^\s]+)/gi)].filter((m) => /drops_reader/.test(m[4]));
+  assert.deepEqual(pols.map((m) => m.slice(1).join(' ')), ['line_prices_current_drops_read public.line_prices_current select drops_reader']);
+  const g = JSON.parse(read('tools/ten294-steps-install.json')).find((x) => x.name === 'line_grant');
+  assert.match(g.sql, /from pg_policies where schemaname = 'public' and tablename = 'line_prices_current'/);
+  assert.match(g.sql, /is distinct from 'line_prices_current_drops_read:SELECT:drops_reader:true' then raise exception/);
+});
+
 test('snapshot SQL is cheap at 2 reads/min: no bot loader calls (they full-scan), started time-gated, watermarks on indexes', () => {
   const sql = read('tools/ten294-drops-api.sql').replace(/--.*$/gm, '');
   assert.doesNotMatch(sql, /load_ticks\s*\(/, 'a bot loader full-scans kibl_line_observations + kibl_now_history');

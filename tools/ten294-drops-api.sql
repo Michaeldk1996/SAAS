@@ -208,5 +208,8 @@ grant execute on function drops_api.snapshot(integer) to drops_reader;
 do $$ begin
   if to_regclass('public.line_prices_current') is not null then
     execute 'grant select on public.line_prices_current to drops_reader';
+    -- founder 2026-12-12 ("Yes, allow it"): the table has row-level security; this read rule lets drops_reader see rows
+    execute 'drop policy if exists line_prices_current_drops_read on public.line_prices_current';
+    execute 'create policy line_prices_current_drops_read on public.line_prices_current for select to drops_reader using (true)';
   end if;
 end $$;
