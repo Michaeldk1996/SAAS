@@ -912,7 +912,7 @@
       </div>`:''}
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,230px),1fr)); gap:12px;">
-        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do2-edge-14);">
+        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
           <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.shLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:${E(v.dr.sh.c)};">${E(v.dr.sh.big)}${E(v.dr.sh.pct)}</span>
@@ -1376,7 +1376,8 @@
     var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName, prSer]]
       .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
       .map(function (x) {
-        var a = x[0], b = bk[x[3]], o0 = (x[4] || b.series)[0].v, fr = x[1] ? 0 : a[0].fr, edge = fr < 0.16;
+        var a = x[0], b = bk[x[3]], o0 = b.first != null ? b.first : (x[4] || b.series)[0].v, fr =   /* the table's Opened, so the box and the table never differ */
+           x[1] ? 0 : a[0].fr, edge = fr < 0.16;
         var br = BRAND[x[3]] || { logo: '', lw: '0', edge: 'var(--do2-edge-14)', ink: x[2] };
         return { fr: fr, top: pY(a[0].v) * 100, c: x[2], logo: br.logo, lw: br.lw, edge: br.edge, ink: br.ink,
           px: f2(o0), when: '· ' + stamp(b.firstT, now), label: 'Opening ' + f2(o0) + ' · ' + stamp(b.firstT, now),
@@ -1438,7 +1439,7 @@
         dropLbl: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         dotC: sel ? selC : (name === sharpBook && pinOn ? BLUE : name === prName ? AMB : 'transparent'),
         tip: !p ? name + ' has no line on this selection' : onChart ? name + ' is on the chart' : 'Show ' + name + ' on the chart',
-        dc: r.kind === 'drop' ? T.red : T.grey, dotD: onChart ? 'block' : 'none',
+        dc: r.kind === 'drop' ? T.red : r.kind === 'up' ? T.green : T.grey, dotD: onChart ? 'block' : 'none',
         rowBg: onChart ? T.lift : 'transparent', rowHov: p ? T.hover : 'transparent',
         mv: r.kind === 'none' || r.kind === 'one' ? '' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         sub: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price recorded' : r.kind === 'flat' ? 'Implied unchanged' : 'Implied ' + sg1(r.pts) + ' pts',
@@ -1447,7 +1448,8 @@
     });
     var qd = books.filter(function (b) { return b.quoted; }), cnt = function (f) { return qd.filter(f).length; }, dn = function (b) { return b.r.kind === 'drop'; };
     var groups = [['Sharp books', 'sharp'], ['Soft books', 'soft'], ['Prediction markets', 'pred']].map(function (g) {
-      var rows = books.filter(function (b) { return b.cls === g[1]; }), qn = rows.filter(function (b) { return b.quoted; }).length, nl = rows.length - qn, u = g[1] === 'pred' ? 'market' : 'book';
+      var rows = books.filter(function (b) { return b.cls === g[1] && (g[1] !== 'pred' || b.quoted); }), qn =   /* 2026-12-12: a prediction market with no market for this match is not listed (Kalshi on a Challenger) */
+         rows.filter(function (b) { return b.quoted; }).length, nl = rows.length - qn, u = g[1] === 'pred' ? 'market' : 'book';
       return { key: g[1], label: g[0], colLbl: g[1] === 'pred' ? 'Market' : 'Bookmaker',
         desc: { sharp: 'Low margin, first to move', soft: 'Higher margin, slower to move', pred: 'Traded prices, shown as decimal odds' }[g[1]], rows: rows,
         meta: (qn ? rows.filter(dn).length + ' of ' + qn + ' quoting ' + u + (qn === 1 ? '' : 's') + ' down' : 'No ' + u + ' quoting') + (nl && qn ? ' · ' + nl + ' with no line' : '') };

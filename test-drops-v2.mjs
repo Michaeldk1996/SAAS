@@ -558,3 +558,12 @@ test('odds-movement box: a ? that explains the terms, and one structure for the 
   for (const t of ['Drop %', 'Pts (implied chance)', 'No-vig price', 'Sharp and soft books', 'Opening', 'Prediction markets']) assert.ok(SRC.includes("['" + t + "', '"), t);
   assert.match(SRC, /'Best price now' : 'Price now'/);
 });
+
+test('odds-movement box polish (founder 2026-12-12): the three top boxes are one surface, a rise is green, an unlisted prediction market is not a row', () => {
+  const i = SRC.indexOf('function dcDrawer('), top = SRC.slice(i, SRC.indexOf('Price history', i));
+  const boxes = top.match(/padding:16px 18px; border-radius:14px; background:var\(--do2-inner\); border:1px solid var\(--do3-edge-5\);/g) || [];
+  assert.equal(boxes.length, 3, 'sharp, soft and best-price boxes share one surface and edge: none looks clickable');
+  assert.match(SRC, /dc: r\.kind === 'drop' \? T\.red : r\.kind === 'up' \? T\.green : T\.grey/);
+  assert.match(SRC, /b\.cls === g\[1\] && \(g\[1\] !== 'pred' \|\| b\.quoted\)/);
+  assert.match(SRC, /o0 = b\.first != null \? b\.first :/);
+});
