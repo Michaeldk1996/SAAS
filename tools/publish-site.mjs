@@ -21,7 +21,7 @@ export const CODE_REQUIRED = ['index.html', 'bsp-consult-dashboard.html', 'auth.
   'auth.js', 'analytics.js', 'house-ratings.js', 'live-tab.js', 'live-moments.js', 'kibl-now-stream.js', 'price-history-box.js', 'line-prices.js', 'holdbreak-heatmap.js',
   'player-profile-v2.js', 'settlement.js', 'market-edge-core.js', 'devig.js', 'tournament-identity.js', 'h2h-core.js', 'wue-sheet.js', 'draw-view.js', 'esc-nav.js', 'pbp-integrity.js', 'series.js', 'series.css', 'tokens.css', 'theme.js',
   'drops-page.js', 'drops-page.css', 'picks-core.js', 'picks-store.js', 'picks-page.js', 'picks-drawer.js', 'picks-shell.js', 'picks-page.css', 'sharp-drops-core.js', 'sharp-drops-page.js', 'sharp-drops-page.css', 'bettracker-math.js', 'bettracker-store.js', 'bettracker-page.js', 'bettracker-page.css', 'bettracker-import.js', 'bettracker-cloud.js', 'bettracker-seed.js',
-  'assets/logo-dark-transparent.png', 'assets/ring-transparent.png', 'assets/books/pinnacle.svg', 'assets/books/bet365.svg', 'assets/books/polymarket.png', 'assets/fonts/hankengrotesk_v12_ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2'];
+  'assets/logo-dark-transparent.png', 'assets/ring-transparent.png', 'assets/books/pinnacle.svg', 'assets/books/bet365.svg', 'assets/books/polymarket.png', 'assets/books/bet105.png', 'assets/books/kalshi.png', 'assets/fonts/hankengrotesk_v12_ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2'];
 const DASH = ['index.html', 'bsp-consult-dashboard.html'];
 const ANCHOR = '<meta charset="UTF-8">';
 

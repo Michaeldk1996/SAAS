@@ -1363,7 +1363,8 @@
       Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
       bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
       Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' },
-      Bet105: { logo: '', lw: '0', edge: 'var(--do2-text2)', ink: 'var(--do2-text2)' }   // founder 2026-12-12: its own line, off Polymarket's blue; logo once the official file is in assets/books
+      Bet105: { logo: 'assets/books/bet105.png', lw: '50px',   /* 200x64 at the box's 16px height, never cropped */ edge: 'var(--do2-text2)', ink: 'var(--do2-text2)' },   // founder 2026-12-12: its own line, off Polymarket's blue; logo = the founder's file
+      Kalshi: { logo: 'assets/books/kalshi.png', lw: '16px', edge: 'var(--do2-edge-14)', ink: 'var(--do2-text)' }   // founder 2026-12-12: the founder's file
     };
     var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };
     var selC = brandC(selName, T.text), BLUE = brandC(sk, T.blue), AMB = brandC(prName, T.amber);
