@@ -240,6 +240,22 @@ try:
     q("insert into public.live_flip_log values ('17', '2026-11-06T17:02:00Z', null)")
     q("select public.market_live_push_ctl4('[]'::jsonb)")
     check('CONTROL: dropping on no lower bound loses the pre-start read', liq('17').startswith('null|'), liq('17'))
+    # founder 2026-12-12: a frozen row is copied to the keep-forever table on its 9th day and survives the 10-day drop
+    arch = lambda k: q(f"select coalesce(liquidity::text,'null')||'|'||(first is not null)::text||'|'||(started_at is not null)::text from public.market_live_archive where event_key='{k}'")[1]
+    rc, out = q("select count(*) from public.market_live_archive"); check('nothing is archived before the 9th day', rc == 0 and out == '0', out)
+    q("update public.market_live_current set read_at = now() - interval '9 days 1 hour'")
+    rc, cnt = q("select (count(*) filter (where started_at is not null))::text||'|'||(count(*) filter (where started_at is null) > 0)::text from public.market_live_current")
+    frozen = cnt.split('|')[0]
+    check('fixture: frozen rows and rows that never started both exist', frozen not in ('', '0') and cnt.endswith('|true'), cnt)
+    push([])
+    check('a frozen row is archived on its 9th day with its liquidity and first read', arch('5') == '800|true|true', arch('5'))
+    rc, out = q("select count(*) from public.market_live_archive"); check('only the frozen rows are archived, never one that did not start', out == frozen, out + ' vs ' + frozen)
+    q("update public.market_live_current set read_at = now() - interval '11 days', liquidity = 1 where event_key = '5'")
+    push([])
+    rc, out = q("select count(*) from public.market_live_current where event_key='5'"); check('the 10-day drop still removes it from the live table', out == '0', out)
+    check('... and the archived copy stays, unchanged', arch('5') == '800|true|true', arch('5'))
+    for role in ('anon', 'authenticated'):
+        rc, out = q('select count(*) from public.market_live_archive', role); check(f'{role} cannot read the archive', rc != 0, out)
 finally:
     pg.close()
 print(f'test-market-live-sql: {passed} passed, {failed} failed')

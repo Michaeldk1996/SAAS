@@ -42,6 +42,27 @@ alter table public.market_live_current add column if not exists cut text;
 -- once and never moved — the site's "Open" = the first price Stennisfy recorded. A row older than this column takes its
 -- current read as its first on its next write.
 alter table public.market_live_current add column if not exists first jsonb;
+-- The keep-forever copy (founder 2026-12-12: "we really need accurate prices of opening and close ... keeping also the
+-- liquidity"). market_live_current drops a row 10 days after its last read; a FROZEN row (play seen) is copied here on
+-- its 9th day, after any backfill has had its turn, and never changed or deleted: the first read, the last read before
+-- the start, the resting liquidity and the traded money. Service role only; the page does not read it.
+create table if not exists public.market_live_archive (
+  event_key   text        not null,
+  venue       text        not null,
+  ref         text,
+  first       jsonb,
+  outcomes    jsonb,
+  liquidity   numeric,
+  flow        jsonb,
+  read_at     timestamptz,
+  started_at  timestamptz not null,
+  cut         text,
+  backfill    jsonb,
+  archived_at timestamptz not null default now(),
+  primary key (event_key, venue)
+);
+alter table public.market_live_archive enable row level security;
+revoke all on public.market_live_archive from anon, authenticated;
 create table if not exists public.market_live_beat (
   id       int         primary key default 1 check (id = 1),
   beat_at  timestamptz not null,
@@ -135,6 +156,10 @@ begin
 
   insert into public.market_live_beat (id, beat_at, note) values (1, now(), coalesce(p_note, '{}'::jsonb))
   on conflict (id) do update set beat_at = excluded.beat_at, note = excluded.note;
+  insert into public.market_live_archive (event_key, venue, ref, first, outcomes, liquidity, flow, read_at, started_at, cut, backfill)
+  select event_key, venue, ref, first, outcomes, liquidity, flow, read_at, started_at, cut, backfill
+    from public.market_live_current where started_at is not null and read_at < now() - interval '9 days'
+  on conflict (event_key, venue) do nothing;
   delete from public.market_live_current where read_at < now() - interval '10 days';
   return jsonb_build_object('written', w, 'frozen', f);
 end $$;

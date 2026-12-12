@@ -8,7 +8,7 @@
 //   Kalshi      per player market: the last one-minute candlestick ending at or before the start (yes bid / ask close →
 //               the recorder's mid); traded money = every trade created at or before the start, the recorder's rule
 //               (taker yes on A = money on A at the yes price, taker no on A = money on the other at the no price).
-//   Polymarket  per outcome token: the last /prices-history point at or before the start (the midpoint the recorder reads
+//   Polymarket  per outcome token: the last data-api /v2/prices-history point at or before the start (the midpoint the recorder reads
 //               as outcomePrices); bid / ask are not in the history → null. Traded money = every trade at or before the
 //               start (BUY X = money on X, SELL X = money on the other, size × price).
 // Resting liquidity at the start is not in either venue's history: it stays null (the page shows no resting line).
@@ -22,7 +22,7 @@
 // Env: SUPABASE_URL, and SUPABASE_SECRET_KEY for --write (reads use SUPABASE_PUBLISHABLE_KEY when given, else the secret).
 import { KALSHI, SERIES } from './kalshi-volume.mjs';
 
-const GAMMA = 'https://gamma-api.polymarket.com', CLOB = 'https://clob.polymarket.com', DATA = 'https://data-api.polymarket.com';
+const GAMMA = 'https://gamma-api.polymarket.com', DATA = 'https://data-api.polymarket.com';
 export const LOOKBACK_S = 30 * 60;
 export const MAX_PAGES = 40;
 const num = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
@@ -31,7 +31,7 @@ const usd2 = (x) => Math.round(x * 100) / 100;
 const in01 = (x) => x != null && x > 0 && x < 1;
 const iso = (s) => new Date(s * 1000).toISOString();
 
-async function getJson(url) {
+export async function getJson(url) {
   for (let i = 0; i < 4; i++) {
     let r;
     try { r = await fetch(url, { signal: AbortSignal.timeout(30e3), headers: { 'User-Agent': 'stennisfy-market-live-backfill' } }); }
@@ -88,6 +88,22 @@ export function polyFlowOf(names, trades, lbIso) {
   return { byName, trades: n, at: lbIso };
 }
 
+// One outcome token's prices from `from` to `to` (epoch s, both included) → [{t, p, res}], oldest first.
+// clob.polymarket.com/prices-history was retired (HTTP 410, measured 12 Dec 2026); this is the address it names.
+// No bucket width is sent: the venue then answers with the finest series it still keeps (its docs: 1-min at least
+// 7 days, 5-min 60 days, 30-min 90 days, 3 h / 12 h for good). A range is at most 15 days; `end` is exclusive.
+export async function polyHistory(token, from, to, get = getJson) {
+  const out = []; let cursor = '';
+  for (let i = 0; i < MAX_PAGES; i++) {
+    const pg = await get(`${DATA}/v2/prices-history?token_id=${token}&start=${from}&end=${to + 1}&limit=1000${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+    if (!pg || !Array.isArray(pg.data)) throw new Error('price history unreadable');
+    for (const x of pg.data) out.push({ t: num(x.timestamp), p: num(x.price), res: num(x.resolution_seconds) });
+    cursor = pg.pagination && pg.pagination.has_more ? pg.pagination.next_cursor : '';
+    if (!cursor) break;
+  }
+  return out;
+}
+
 async function kalshiRebuild(ref, lbIso, get) {
   const lb = Math.floor(Date.parse(lbIso) / 1000);
   const ms = ((await get(`${KALSHI}/markets?event_ticker=${encodeURIComponent(ref)}`)).markets || []).filter((m) => m && m.ticker && m.yes_sub_title);
@@ -120,7 +136,7 @@ async function polyRebuild(ref, lbIso, get) {
   let names, toks; try { names = JSON.parse(mk.outcomes); toks = JSON.parse(mk.clobTokenIds); } catch { return { why: 'no match-winner market' }; }
   if (names.length !== 2 || toks.length !== 2 || !mk.conditionId) return { why: 'no two-outcome market' };
   const pts = [];
-  for (const tk of toks) pts.push(polyPoint((await get(`${CLOB}/prices-history?market=${tk}&startTs=${lb - LOOKBACK_S}&endTs=${lb}&fidelity=1`)).history, lb));
+  for (const tk of toks) pts.push(polyPoint(await polyHistory(tk, lb - LOOKBACK_S, lb, get), lb));
   const trades = []; let cursor = '', done = false;
   for (let i = 0; i < MAX_PAGES; i++) {
     const pg = await get(`${DATA}/v2/trades?condition=${mk.conditionId}&limit=500${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);

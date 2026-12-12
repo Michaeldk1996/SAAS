@@ -1,0 +1,37 @@
+name: Prediction-market open and close (rebuild, read-only)
+
+# Founder 2026-12-12 ("we really need accurate prices of opening and close ... keeping also the liquidity"):
+# tools/prediction-history.mjs rebuilds, for every finished card in admin-log.json of the last N days, the REAL open and
+# the close on Polymarket and Kalshi from the venues' own public history (no key), plus the money traded.
+# Read-only: no secret, no database write, nothing published — the result is the run's artifact
+# (prediction-history.json), for the model's price tests. Dispatch only.
+# The venues thin old history (Polymarket: 5-min prices for 60 days), so a late run gets coarser closes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days back (5-min prices exist for about 60)'
+        default: '60'
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Rebuild
+        env:
+          DAYS: ${{ inputs.days }}
+        run: node tools/prediction-history.mjs --days "${DAYS:-60}" --out prediction-history.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prediction-history
+          path: prediction-history.json
+          retention-days: 90
