@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T03:21:45.829Z",
+ "generatedAt": "2026-12-12T03:40:02.749Z",
  "tournaments": [
   {
    "key": "2793",
@@ -13,7 +13,19 @@
     "report": 12
    },
    "latestTimestamp": "2026-12-11T23:26:11.481Z",
-   "updatedAt": "2026-12-12T03:21:45.829Z"
+   "updatedAt": "2026-12-12T03:40:02.749Z"
+  },
+  {
+   "key": "mto",
+   "season": "2026",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2026.json",
+   "items": 8,
+   "byType": {
+    "status": 8
+   },
+   "latestTimestamp": "2026-12-11T20:40:13+00:00",
+   "updatedAt": "2026-12-12T03:40:02.749Z"
   },
   {
    "key": "tour",
@@ -39,18 +51,6 @@
    },
    "latestTimestamp": "2026-12-10T16:35:46.000Z",
    "updatedAt": "2026-12-11T05:09:06.504Z"
-  },
-  {
-   "key": "mto",
-   "season": "2026",
-   "name": "Medical timeouts",
-   "file": "news-ticker/mto-2026.json",
-   "items": 7,
-   "byType": {
-    "status": 7
-   },
-   "latestTimestamp": "2026-12-10T15:17:33+00:00",
-   "updatedAt": "2026-12-10T15:19:26.046Z"
   },
   {
    "key": "instagram",
@@ -402,6 +402,12 @@
     "Blanch: W: 26 / UE: 22 | DR: 2.09",
     "Schwaerzler: W: 19 / UE: 31 | DR: 0.48"
    ],
+   "mto": [
+    "Physically, it is something to follow.",
+    "Schwaerzler took a medical timeout at 0–0 in the second set.",
+    "We do not know the reason.",
+    "Maybe something to follow up for the next tournaments of Schwaerzler."
+   ],
    "composed": {
     "version": 4,
     "rules": 8,
@@ -460,10 +466,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "c083bf0a6ae59cf8",
+   "sourceHash": "11ba6906dec0fa77",
    "publishedAt": "2026-12-11T22:20:59.673Z",
-   "revisedAt": "2026-12-12T03:21:45.829Z",
-   "revision": 4,
+   "revisedAt": "2026-12-12T03:40:02.749Z",
+   "revision": 5,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -493,6 +499,30 @@
    "revisedAt": "2026-12-11T22:01:26.282Z",
    "revision": 23,
    "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "mto-day-2026-12-11",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-11T20:40:13+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Schwaerzler",
+   "playerId": "32558",
+   "players": [
+    {
+     "key": "32558",
+     "name": "Schwaerzler"
+    }
+   ],
+   "text": "Medical timeouts on 11 Dec: Schwaerzler, 0–0 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "a0e643a4165fba54",
+   "publishedAt": "2026-12-12T03:40:02.749Z",
+   "file": "news-ticker/mto-2026.json"
   },
   {
    "id": "report-12185251",
@@ -3526,38 +3556,6 @@
    "revisedAt": "2026-12-11T23:18:47.331Z",
    "revision": 6,
    "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-987cf6c42ca6c4",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T09:09:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "So I'm just wishing him all the best for the new season and I'm excited, really excited for me, you know, to go to Sao Paulo, playing against Guto, … Such a great tennis player, really young, young Brazilian star that I had the chance to practice in the ATP Finals. Great guy, great team, great player. So excited to play him in front of the Brazilian crowd in Sao Paulo. So don't miss it. See you there.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/theres-nothing-to-worry-about-joao-fonseca-addresses-injury-fears-as-carlos-alcaraz-sends-message",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On facing Guto Miguel in Sao Paulo exhibition",
-   "setting": "in a video message to fans before his Sao Paulo exhibition",
-   "sourceHash": "7909c1412f4ef248",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }

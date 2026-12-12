@@ -2,8 +2,31 @@
  "tournament": "Medical timeouts",
  "tournamentKey": "mto",
  "season": "2026",
- "updatedAt": "2026-12-10T15:19:26.046Z",
+ "updatedAt": "2026-12-12T03:40:02.749Z",
  "items": [
+  {
+   "id": "mto-day-2026-12-11",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-11T20:40:13+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Schwaerzler",
+   "playerId": "32558",
+   "players": [
+    {
+     "key": "32558",
+     "name": "Schwaerzler"
+    }
+   ],
+   "text": "Medical timeouts on 11 Dec: Schwaerzler, 0–0 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "a0e643a4165fba54",
+   "publishedAt": "2026-12-12T03:40:02.749Z"
+  },
   {
    "id": "mto-day-2026-12-10",
    "type": "status",
