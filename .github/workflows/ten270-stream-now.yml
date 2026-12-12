@@ -67,6 +67,7 @@ jobs:
           # Stored in Vault as gh_postmatch_dispatch_pat; never printed.
           POSTMATCH_DISPATCH_PAT: ${{ secrets.POSTMATCH_DISPATCH_PAT }}
           TELEGRAM_PIPELINE_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID }}
+          PIPELINE_TELEGRAM_BOT_TOKEN: ${{ secrets.PIPELINE_TELEGRAM_BOT_TOKEN }}
         run: |
           python3 - <<'PY'
           import json, os, sys, urllib.parse, urllib.request, urllib.error
@@ -151,6 +152,17 @@ jobs:
                   if st >= 400: print(f"::warning::pipeline chat not stored in Vault (HTTP {st}); alerts keep the drop-bot chat")
               else:
                   print("TELEGRAM_PIPELINE_CHAT_ID not set: health alerts keep their current chat")
+              # Pipeline bot (owner 2026-12-09): the pipeline chat's own bot key; only written when the secret is set.
+              pt = (os.environ.get("PIPELINE_TELEGRAM_BOT_TOKEN") or "").strip()
+              if pt:
+                  lit = "'" + pt.replace("'", "''") + "'"
+                  st, r = sql("delete from vault.secrets where name = 'pipeline_telegram_bot_token'; "
+                              f"select vault.create_secret({lit}, 'pipeline_telegram_bot_token', "
+                              "'Stennisfy Pipeline bot key (pipeline alert chat)');")
+                  print(f"vault pipeline_telegram_bot_token store -> HTTP {st}")
+                  if st >= 400: print(f"::warning::pipeline bot key not stored in Vault (HTTP {st}); alerts keep the drop-bot key")
+              else:
+                  print("PIPELINE_TELEGRAM_BOT_TOKEN not set: pipeline chat alerts keep the drop-bot key")
               st, r = sql(open("oddspapi-postmatch-pinger.sql").read())
               print(f"oddspapi-postmatch-pinger.sql apply HTTP {st}")
               if st >= 400: print(f"::warning::oddspapi-postmatch-pinger.sql not applied (HTTP {st})")

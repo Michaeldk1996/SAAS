@@ -15,6 +15,11 @@ except where a ruling below says otherwise. Colours are foundation tokens (`foun
   rejected), Completed `Settled · Tournaments · Upsets · Updated`; each value **centred under its label**
   (`.sfh__stats--c`, the component's centred variant); Matches/Settled = cards rendered; Upsets = the Upsets-tile rule (`mcUpsetRows`); Updated = newest odds observation among the prices shown (`mxOddsUpdatedAt`, the same set and clock as the oldest bound), HH:MM, `--text-soft`;
   no clock → grey `—`. **Test:** `test-ten403-header.mjs` (live column + tail), `test-ten225-header-clock.mjs` (oldest on the face, Updated never older), `test-ten377-todays-matches.mjs` (stats).
+- **Owner 2026-12-01 (design pass in chat, approved from a Before / After picture):** the header clock is 24-hour
+  ("11:19:20", `headerClockFmt` with `en-GB` / `hour12:false`; was the device's own format, "11:19:20 AM"), as every other
+  time in the app. The standard Upcoming track is **`minmax(400px, 1fr)`** (was 360): three per row from 1440 up as before,
+  two per row on a narrower screen, so the tournament name in the card head is no longer cut to one letter at 1280
+  ("Hard S…"). The move view and a light day keep their 480px track. The odds movement pop-up's head prints "Bet365" (owner 2026-12-01: "Bet365" app-wide; the data key stays "bet365"; `price-history-box.js`, **Test:** `test-ten270-price-history-box.mjs`). **Test:** `test-todays-matches-1111.mjs` "B2".
 - **Date bar zone label (CHANGES_2026-11-11 A2 / C1):** right after the ›, `margin-left:6px`, on both views: the short offset
   of the zone the cards are printed in (`newsTz()` — the member's setting, else the browser's Intl zone), "GMT+8", "GMT−3"
   (true minus), "GMT+5:30" (minutes only when non-zero), the full IANA name on hover; Plex 11 / 500 `--text-label`, nowrap,
@@ -190,7 +195,11 @@ except where a ruling below says otherwise. Colours are foundation tokens (`foun
   days:** Upcoming `Today · +1 · +2` (Today leftmost), Completed `−2 · −1 · Today` (Today rightmost); ‹ › page one day at a
   time through every rail slot (−3 … +3), the window sliding to keep the selected day on screen (`mxRailWindow`). **A day
   the feed holds no fixture for** (Today and later) reads "Order of play for <Sat 31 Oct> isn’t published yet." and its
-  header Updated and Live · loaded show the last pipeline run (`build-info.json` `data.builtAt`), never a dash. **Move
+  header Updated and Live · loaded show the last pipeline run (`build-info.json` `data.builtAt`), never a dash. **Owner
+  2026-12-01 (approved from a Before / After picture):** when the board holds no upcoming match on ANY day (every row is
+  finished, e.g. between seasons) the box reads "No upcoming matches on the board right now. The latest results are under
+  Completed." with Completed a link (`setMatchesView('completed')`); the founder's sentence stays whenever another day
+  holds a fixture. **Test:** `test-matches-day-tabs.mjs` "empty board". **Move
   view head:** one line — surface · event · round, then OPEN / NOW / MOVE over their columns — with no start time (a live
   card keeps its LIVE word); the default head is unchanged. **Test:** `test-matches-day-tabs.mjs` (a 00:30-local start
   lands on the next day's tab; mutants: feed-date rule, no preview, the four-day rail, a wrapping head).

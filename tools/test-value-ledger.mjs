@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import Devig from '../devig.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const L = await import(pathToFileURL(path.join(ROOT, 'tools/value-ledger.mjs')).href);
@@ -56,11 +57,11 @@ check('alt-anchor (state 1) is its own kind, never "full"', L.priceKindOf(1) ===
 // ── key marks ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 console.log('key marks');
 const S0 = (id, side, ts, prob, b, o) => ({ id, event_key: 9, side, snapshot_ts: ts, model_prob: prob, b105_price: b, b105_opp_price: o, edge_b105: L.edgeOf(prob, b) });
-// no-vig 2.0 | 1.9: implied .5 + .5263 → share .4872 → 2.0526. prob .49: quoted −2.0%, no-vig +0.6% (the basis decides)
+// no-vig 2.0 | 1.9 (power method, devig.js) → 2.0547. prob .49: quoted −2.0%, no-vig +0.7% (the basis decides)
 const sn = [S0(1, 'p1', '2026-11-01T01:00:00Z', 0.45, 2.0, 1.9), S0(2, 'p1', '2026-11-01T02:00:00Z', 0.49, 2.0, 1.9),
   S0(3, 'p1', '2026-11-01T03:00:00Z', 0.55, 2.0, 1.9), S0(4, 'p2', '2026-11-01T03:00:00Z', 0.6, 1.9, null)];
-check('no-vig price of one side of a pair; a missing side gives none', near(L.noVig(2.0, 1.9), 2.052632) && L.noVig(2.0, null) === null);
-check('edge basis: no-vig (the config default) vs as quoted', CFG.edgeBasis === 'b105-novig' && near(L.edgeFor(sn[1]), 0.49 * 2.052632 - 1) && near(L.edgeFor(sn[1], 'b105'), -0.02));
+check('no-vig price of one side of a pair; a missing side gives none', near(L.noVig(2.0, 1.9), 2.054737) && L.noVig(2.0, null) === null);
+check('edge basis: no-vig (the config default) vs as quoted', CFG.edgeBasis === 'b105-novig' && near(L.edgeFor(sn[1]), 0.49 * 2.054737 - 1) && near(L.edgeFor(sn[1], 'b105'), -0.02));
 const fe = L.firstEdgeMarks(sn, []);
 check('first edge = the earliest positive no-vig edge (any size), one per side; no opposite price → no edge, no mark', fe.length === 1 && fe[0].snapshot_id === 2 && fe[0].kind === 'first_edge' && fe[0].detail.basis === 'b105-novig');
 check('an existing first_edge mark is never replaced', L.firstEdgeMarks(sn, [{ event_key: 9, side: 'p1', kind: 'first_edge' }]).length === 0);
@@ -84,7 +85,7 @@ check('a close whose keys are not this match\'s players is no close', L.closeFor
 const mk = { event_key: 300, side: 'p1', kind: 'last_pre_start' };
 const start = '2026-11-01T11:05:00Z', later = Date.parse(start) + 3600e3;
 const w = L.settlementFor({ mark: mk, snap: { id: 7, b105_price: 1.7 }, m: fin({ winner: 'p1', sets: [{ p1: 6, p2: 3 }, { p1: 6, p2: 4 }] }), close: c, startIso: start, nowMs: later });
-check('a win: profit = price − 1 at the bet105 price; CLV = price × no-vig close − 1', w.result === 'won' && near(w.profit, 0.7) && near(w.clv, 1.7 * ((1 / 1.6) / (1 / 1.6 + 1 / 2.5)) - 1));
+check('a win: profit = price − 1 at the bet105 price; CLV = price × no-vig close − 1', w.result === 'won' && near(w.profit, 0.7) && near(w.clv, 1.7 * Devig.fairChance(1.6, 2.5) - 1));
 const l = L.settlementFor({ mark: mk, snap: { id: 7, b105_price: 1.7 }, m: fin({ winner: 'p2', sets: [{ p1: 3, p2: 6 }] }), close: c, startIso: start, nowMs: later });
 check('a loss: −1', l.result === 'lost' && l.profit === -1);
 const rs = L.settlementFor({ mark: mk, snap: { id: 7, b105_price: 1.7 }, m: fin({ winner: 'p2', sets: [{ p1: 6, p2: 4 }, { p1: 1, p2: 2 }] }, { retired: true }), close: c, startIso: start, nowMs: later });
@@ -104,7 +105,7 @@ check('an unfinished match is not settled', L.settlementFor({ mark: mk, snap: { 
 console.log('export');
 const snaps = [], marks = [], settles = [];
 for (let i = 1; i <= 40; i++) {
-  // prob .5 at bet105 2.0 | 1.9 → no-vig edge +2.6% (Value); as quoted 0.0% (untagged)
+  // prob .5 at bet105 2.0 | 1.9 → no-vig edge +2.7% (Value); as quoted 0.0% (untagged)
   snaps.push({ id: i, event_key: 1000 + i, side: 'p1', snapshot_ts: '2026-11-01T00:00:00Z', price_kind: i <= 35 ? 'full' : 'elo-only', model_prob: 0.5, b105_price: 2, b105_opp_price: 1.9, edge_b105: 0 });
   marks.push({ id: i, event_key: 1000 + i, side: 'p1', kind: 'last_pre_start', snapshot_id: i });
   settles.push({ id: i, event_key: 1000 + i, side: 'p1', mark_kind: 'last_pre_start', result: i % 2 ? 'won' : 'lost', close_price: 2.1, close_opp_price: 1.8, close_gap_s: i === 1 ? 7200 : 600 });
@@ -115,7 +116,7 @@ const sum = L.summarise(X.keyRows);
 const full = sum.find(s => s.key_snapshot === 'last_pre_start' && s.price_kind === 'full' && s.tier === 'Value');
 const elo = sum.find(s => s.key_snapshot === 'last_pre_start' && s.price_kind === 'elo-only' && s.tier === 'Value');
 check('35 full-model Value bets: rates shown, each with its count; profit at the price as quoted (2.0 → +1 / −1)', full.bets === 35 && near(full.win_rate, 18 / 35) && near(full.roi, 1 / 35) && full.clv_n === 34);
-const clvX = 2 * ((1 / 2.1) / (1 / 2.1 + 1 / 1.8)) - 1;
+const clvX = 2 * Devig.fairChance(2.1, 1.8) - 1;
 check('CLV only from a close seen ≤ 60 min before the start (the 2-hour-old one is left out, counted); CLV = quoted × no-vig close − 1', full.clv_n === 34 && near(full.avg_clv, clvX));
 check('Elo-only rows never mixed in: their own row; 5 bets < 30 → count shown, rates a dash', elo.bets === 5 && elo.win_rate === null && elo.roi === null && elo.avg_clv === null && elo.profit != null);
 check('each side lists its first-edge and last-pre-start rows (here the same snapshot); an unmarked snapshot is listed but not in the summary', X.keyRows.length === 80 && X.rows.length === 81 && X.rows[80].snapshot_id === 99);

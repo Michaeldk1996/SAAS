@@ -40,7 +40,7 @@
   color: var(--text-label); background: transparent; border: 1px solid transparent; white-space: nowrap; }
 [data-page="picks"] .pk-per.on { color: var(--text); background: var(--selected); border-color: var(--edge-10); }
 [data-page="picks"] .pk-recstats { cursor: pointer; display: flex; gap: 26px; align-items: flex-end; padding: 2px 10px 2px 0; margin-right: -10px; border-radius: 8px; }
-[data-page="picks"] .pk-recstats:hover { background: var(--wash-4); }
+[data-page="picks"] .pk-recstats:hover { /* lift (sf-lift) */  }
 [data-page="picks"] .pk-recstats:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--edge-16); }
 [data-page="picks"] .pk-settled { color: var(--text-label); }
 [data-page="picks"] .pk-settled.is-thin { color: var(--amber); }
@@ -75,7 +75,7 @@
 [data-page="picks"] .pk-card.is-routed { cursor: pointer; }
 [data-page="picks"] .pk-hd { display: flex; align-items: center; gap: 6px 8px; padding: 11px 16px; border-bottom: 1px solid var(--edge-6); white-space: nowrap; }
 [data-page="picks"] .pk-star { cursor: pointer; width: 24px; height: 24px; margin: -4px 0 -4px -6px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex: none; }
-[data-page="picks"] .pk-star:hover { background: var(--inner); }
+[data-page="picks"] .pk-star:hover { /* lift (sf-lift) */  }
 [data-page="picks"] .pk-star svg { fill: none; stroke: var(--text-label); }
 [data-page="picks"] .pk-star.is-on svg { fill: var(--text); stroke: var(--text); }
 [data-page="picks"] .pk-surf { flex: none; font-size: 11px; font-weight: 600; color: var(--text-label); }
@@ -167,7 +167,7 @@
 [data-page="picks"] .pk-lh.on { color: var(--text); }
 [data-page="picks"] .pk-arrow { font-size: 9px; color: var(--link); }
 [data-page="picks"] .pk-lr { height: 38px; border-bottom: 1px solid var(--line); }
-[data-page="picks"] .pk-lr:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+[data-page="picks"] .pk-lr:hover { /* lift (sf-lift) */  }
 [data-page="picks"] .pk-lr .r, [data-page="picks"] .pk-lt .r { text-align: right; }
 [data-page="picks"] .pk-ld { font-family: var(--font-nums); font-size: 11.5px; color: var(--text-label); white-space: nowrap; }
 [data-page="picks"] .pk-l2 { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -216,7 +216,7 @@
 .pkd-mono { font-family: var(--font-nums); }
 .pkd-caps { font-family: var(--font-words); font-size: 10.5px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-label); }
 .pkd-caps10 { font-size: 10px; flex: none; }
-.pkd-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 22px 14px; border-bottom: 1px solid var(--edge-6); }
+.pkd-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 22px 14px; border-bottom: 1px solid var(--edge-6); position: sticky; top: 0; z-index: 5; background: var(--card); }
 .pkd-hd-l { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pkd-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
 .pkd-meta { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; }
@@ -248,7 +248,7 @@
 .pkd-sinput input::placeholder, .pkd-ov input::placeholder, .pkd-ov textarea::placeholder { color: var(--text-label); }
 .pkd-hit { display: grid; grid-template-columns: minmax(0, 1fr) 40px 40px; gap: 0 10px; align-items: center; height: 46px; padding: 0 12px; cursor: pointer; border-bottom: 1px solid transparent; }
 .pkd-hit.is-ruled { border-bottom-color: var(--line); }
-.pkd-hit:hover, .pkd-hit.on { background: var(--inner); }
+.pkd-hit.on { background: var(--inner); }   /* hover = the lift (sf-lift) */
 .pkd-hit-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pkd-hit-n { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pkd-hit-s { font-size: 11px; color: var(--text-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -328,6 +328,28 @@
   font-size: 12.5px; color: var(--text-label); }
 .pkd-foot { font-size: 11.5px; line-height: 1.45; color: var(--text-label); text-wrap: pretty; }
 .pkd-err { font-size: 12px; color: var(--neg); }
+/* owner 2026-12-05: three bet types as tabs (the Picks tabs' look), labelled typing boxes, "You post" + Post pinned at the bottom */
+.pkd-ov { color-scheme: dark; }   /* the day and time pickers */
+.pkd-seg { display: flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--inner); }
+.pkd-segb { appearance: none; margin: 0; cursor: pointer; flex: 1; padding: 8px 6px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+  font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-label); white-space: nowrap; }
+.pkd-segb:hover { color: var(--text); }
+.pkd-segb.on { background: var(--selected); border-color: var(--edge-10); color: var(--text); font-weight: 700; }
+.pkd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 8px; }
+.pkd-f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pkd-f.is-wide { grid-column: 1 / -1; }
+.pkd-f .pkd-in { width: 100%; }
+.pkd-fl { font-size: 11.5px; font-weight: 600; color: var(--text-soft); }
+.pkd-fl i { font-style: normal; font-weight: 400; color: var(--text-label); }
+.pkd-in:focus { border-color: color-mix(in srgb, var(--text) 26%, transparent); }
+.pkd-bookblk.is-first { margin-top: 0; }
+.pkd-bar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-direction: column; gap: 8px; padding: 12px 22px 16px; background: var(--card); border-top: 1px solid var(--edge-6); }
+.pkd-bar .pkd-sum { white-space: normal; align-items: baseline; }   /* a long outright line wraps: the price is never cut */
+.pkd-bar .pkd-acts { padding-top: 0; }
+.pkd-miss { font-size: 11.5px; color: var(--text-label); }
+.pkd-res { padding-top: 0; }
+.pkd-res .pkd-secondary { flex: 1; }
+.pkd-res .pkd-secondary.on { background: var(--selected); cursor: default; }
 
 #acctAvatar { position: relative; }
 #acctAvatar .pk-admin { position: absolute; right: -3px; bottom: -3px; width: 15px; height: 15px; border-radius: 50%; background: var(--badge-fill); box-shadow: 0 0 0 2px var(--sidebar);
@@ -394,7 +416,7 @@
 [data-page="picks"] .pk-hday-m { font-size: 11.5px; color: var(--text-label); }
 [data-page="picks"] .pk-hday-pl { margin-left: auto; font-family: var(--font-nums); font-size: 12px; font-weight: 800; }
 [data-page="picks"] .pk-hr { cursor: pointer; height: 50px; border-bottom: 1px solid color-mix(in srgb, var(--text) 5%, transparent); }
-[data-page="picks"] .pk-hr:hover, [data-page="picks"] .pk-hr:focus-visible { background: color-mix(in srgb, var(--text) 3%, transparent); outline: none; }
+[data-page="picks"] .pk-hr:hover, [data-page="picks"] .pk-hr:focus-visible { /* lift (sf-lift) */  outline: none; }
 [data-page="picks"] .pk-hr .pk-tag { justify-self: start; }
 [data-page="picks"] .pk-hr-bet { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 [data-page="picks"] .pk-hr-t { font-size: 13.5px; font-weight: 700; color: var(--tracker-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

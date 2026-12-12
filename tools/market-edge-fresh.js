@@ -14,7 +14,7 @@ function freshMarketEdge() {
   const R = path.join(__dirname, '..');
   const t = fs.mkdtempSync(path.join(os.tmpdir(), 'market-edge-fresh-'));
   process.on('exit', () => fs.rmSync(t, { recursive: true, force: true }));
-  for (const f of ['build-market-edge.js', 'build-odds-performance.js', 'settlement.js', 'market-edge-core.js', 'build-database-yield.js', 'td-identity.js', 'player-profiles.json']) fs.copyFileSync(path.join(R, f), path.join(t, f));
+  for (const f of ['build-market-edge.js', 'build-odds-performance.js', 'settlement.js', 'devig.js', 'market-edge-core.js', 'build-database-yield.js', 'td-identity.js', 'player-profiles.json']) fs.copyFileSync(path.join(R, f), path.join(t, f));
   for (const f of ['odds-archive', 'court-speed-map.json', 'playing-styles.json']) if (fs.existsSync(path.join(R, f))) fs.symlinkSync(path.join(R, f), path.join(t, f));
   fs.cpSync(path.join(R, 'market-edge'), path.join(t, 'market-edge'), { recursive: true });
   execFileSync(process.execPath, [path.join(t, 'build-database-yield.js')], { stdio: 'pipe' });

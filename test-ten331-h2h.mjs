@@ -224,7 +224,8 @@ test('meetings: grouped by year with an Event column, the level in every tag, ea
   assert.ok(list.includes('>Event<'), 'the Event column');
   // the level is never dropped (ruling 2026-09-24): it sits in every row's event tag, after the surface; no Elo word (Q5)
   assert.match(list, /<span class="h2hide" style="[^"]*">Clay · ATP<\/span>/);
-  assert.ok(list.includes('<span style="white-space:nowrap;">6-7(4),</span> <span style="white-space:nowrap;">2-1 ret.</span>'), 'tiebreak points and " ret." (N2), wrapping only between sets');
+  // owner 2026-12-06: scores are written without commas ("6-7(4) 2-1 ret.")
+  assert.ok(list.includes('<span style="white-space:nowrap;">6-7(4)</span> <span style="white-space:nowrap;">2-1 ret.</span>'), 'tiebreak points and " ret." (N2), no comma, wrapping only between sets');
   assert.ok(list.includes('title="J. Sinner’s closing price"') && list.includes('title="C. Alcaraz’s closing price"'), 'one price column per player');
   assert.equal(S.fhH2hSetScores({ sets: [[7, 6, 4], [6, 4, null]], ret: false }), '7-6(4), 6-4');
 });
@@ -234,7 +235,7 @@ test('stat tiles open their meetings, each opening the sheet; an empty panel say
   const sets = build(m, { stat: 'sets' });
   assert.ok(text(sets).includes('Sets won 3 meetings · newest first') && sets.includes('onclick="fhH2h({stat:null})"'), 'the opened panel and its Close');
   assert.equal((sets.match(/class="seg ma2-row" role="button" tabindex="0" onclick="fhOpenSheet\(/g) || []).length, 3);
-  assert.ok(sets.includes('3-6, 1-2 ret.'), 'a retirement is marked');
+  assert.ok(sets.includes('3-6 1-2 ret.') && !sets.includes('3-6, 1-2'), 'a retirement is marked (owner 2026-12-06: no comma between sets)');
   const tb = build(m, { stat: 'tb' });
   assert.ok(text(tb).includes('No tiebreak in these meetings.'));
   const dec = build(m, { stat: 'dec' });
@@ -283,43 +284,46 @@ test('TEN-380: an open tile and the selected surface segment lift (tone + edge),
 // TEN-380: a single meeting keeps the full layout with its n=1 marks; 0 meetings = the empty-state card on panel edges.
 test('TEN-380: the 1-meeting and 0-meeting states', () => {
   const one = build(nMeet(1, () => true));
-  assert.ok(text(one).includes('1 meeting · small sample') && text(one).includes('1 of 1'), 'one meeting: its results (founder 2026-10-26)');
+  // owner 2026-12-06: Hot lines only from 3 comparable meetings — one meeting keeps the record, Price range and Meetings, no Hot lines
+  assert.ok(text(one).includes('1 meeting · small sample') && one.includes('>Price range<') && !one.includes('>Hot lines<') && !text(one).includes('1 of 1'), 'one meeting: the full layout, no Hot lines card (owner 2026-12-06)');
   assert.match(text(one), /Meetings 1 on record · Sinner leads 1–0/);
   const zero = build(fixture([]));
   assert.equal((zero.match(new RegExp('background:var\\(--ma2-inner\\); border:1px solid ' + W6.replace(/[()]/g, '\\$&') + '; border-radius:11px;', 'g')) || []).length, 2, 'the two style tiles on the panel edge');
 });
 
-// Founder ruling 2026-10-26 · Hot lines from ONE meeting, format first. Mutations named per check (tools/test-ten331-mutants.js):
-//   'hot: results mode off' (1–2 meetings ranked/rated as before), 'hot: format lock off' (other-format meetings count).
-test('hot lines from 1 meeting: 1–2 comparable meetings show counts, never a rate or a ranking (mutant: hot: results mode off)', () => {
+// Founder ruling 2026-10-26 (Hot lines from ONE meeting, format first), superseded in part by owner 2026-12-06: "Hot lines show
+// only from 3 comparable meetings" — with 1–2 comparable meetings the Hot lines card is not drawn at all (h2Hot returns '' unless
+// the model ranks). Format first is kept: only meetings in the match's format are comparable; set-1 lines count every meeting.
+// Mutants (tools/test-ten331-mutants.js): 'hot: results mode off' (1–2 meetings drawn again), 'hot: format lock off'.
+test('hot lines need 3 comparable meetings: with 1–2 the Hot lines card is not drawn, nothing rated or ranked (mutant: hot: results mode off)', () => {
   for (const k of [1, 2]) {
     const h = build(nMeet(k, () => true), { allLines: false });
     const t = text(h);
-    assert.ok(t.includes(k + ' of ' + k), k + ' meeting(s): each line reads "' + k + ' of ' + k + '"');
-    const hot = hotOf(h);
-    assert.ok(hot.length > 100 && !/\d%/.test(text(hot)), k + ': no percentage anywhere in Hot lines');
-    assert.ok(!hot.includes('Most covered'), k + ': nothing is ranked');
-    assert.ok(!/best[- ]covered/i.test(t), k + ': no "best-covered" wording');
-    assert.match(hot, /data-ma-gate="nopct" title="Results only: fewer than 3 comparable meetings"/, k + ': the rate cell is the results-only dash');
-    assert.ok(t.includes('too few to rate or rank'), k + ': the subtitle says why');
+    assert.ok(!h.includes('>Hot lines<'), k + ' meeting(s): no Hot lines card');
+    assert.ok(!t.includes(k + ' of ' + k) && !h.includes('ma2-row h2hg'), k + ': no line row, no "' + k + ' of ' + k + '"');
+    assert.ok(!h.includes('data-ma-gate='), k + ': no rate cell anywhere');
+    assert.ok(!h.includes('Most covered'), k + ': nothing is ranked');
+    assert.ok(!/best[- ]covered/i.test(t) && !t.includes('too few to rate or rank'), k + ': no Hot lines wording left behind');
+    assert.ok(h.includes('>Price range<') && h.includes('id="fhH2hList"'), k + ': control — the rest of the tab is drawn');
   }
   const three = build(nMeet(3, () => true));
-  assert.ok(three.includes('Most covered') && text(three).includes('Best covered line'), 'control: 3 meetings rank as before');
+  assert.ok(three.includes('>Hot lines<') && three.includes('Most covered') && text(three).includes('Best covered line'), 'control: 3 meetings rank as before');
 });
 test('hot lines format first: a best-of-3 match whose only meetings are best of 5 has 0 comparable meetings (mutant: hot: format lock off)', () => {
-  const B5 = [[6, 3], [6, 4], [6, 2]];
-  const slam = fixture([[d(1), true, B5, { t: 'Wimbledon' }], [d(2), false, [[3, 6], [4, 6], [2, 6]], { t: 'Australian Open' }]]);
-  const t = text(build(slam));
-  assert.ok(t.includes('No best-of-3 meetings'), 'the plain note: ' + t.slice(t.indexOf('Hot lines'), t.indexOf('Hot lines') + 120));
-  assert.ok(!/best[- ]covered/i.test(t) && t.includes('Only best-of-3 meetings count'), 'no "best-covered" wording over an empty table');
-  assert.ok(!/\d of \d/.test(t.slice(t.indexOf('Hot lines'), t.indexOf('Hot lines') + 400)), 'no line reads a best-of-5 meeting');
-  const mixed = build(fixture([[d(1), true, B5, { t: 'Wimbledon' }], [d(2), true, W2]]));
+  const B5 = [[6, 3], [6, 4], [6, 2]], L5 = [[3, 6], [4, 6], [2, 6]];
+  // three best-of-5 meetings would be enough to rank if they counted: they do not, so no Hot lines card and no line read from them
+  const slam = build(fixture([[d(1), true, B5, { t: 'Wimbledon' }], [d(2), false, L5, { t: 'Australian Open' }], [d(3), true, B5, { t: 'US Open' }]]));
+  const t = text(slam);
+  assert.ok(!slam.includes('>Hot lines<') && !slam.includes('ma2-row h2hg'), 'three Bo5 meetings: 0 comparable, no Hot lines card');
+  assert.ok(!/best[- ]covered/i.test(t) && !slam.includes('Most covered') && !slam.includes('data-ma-gate='), 'no "best-covered" wording, nothing rated or ranked');
+  assert.ok(t.includes('3 meetings · small sample') && slam.includes('id="fhH2hList"'), 'control: the three meetings are on the record card and in the list');
+  // three Bo3 + one Bo5: three comparable meetings — the card is drawn, format-locked lines read 3 meetings, set-1 lines all 4
+  const mixed = build(fixture([[d(1), true, B5, { t: 'Wimbledon' }], [d(2), true, W2], [d(3), true, W2], [d(4), true, W2]]), { allLines: true });
   const mh = text(hotOf(mixed));
-  assert.ok(mh.includes('1 of 1') && text(mixed).includes('one comparable meeting'),
-    'one Bo3 + one Bo5: one comparable meeting: ' + mh.slice(0, 200));
+  assert.ok(mixed.includes('>Hot lines<') && mh.includes('3 of 3'), 'three Bo3 + one Bo5: three comparable meetings: ' + mh.slice(0, 200));
   const games = mh.slice(0, mh.indexOf('Sets & tiebreaks'));
-  assert.ok(!games.includes('of 2'), 'no games / set-handicap line counts the Bo5 meeting');
+  assert.ok(games.length > 50 && / of 3 /.test(games) && !games.includes('of 4'), 'no games / set-handicap line counts the Bo5 meeting');
   // founder 2026-10-26 item 8 (reverted until ruled): the set-1 winners count EVERY meeting (mutant: hot: set-1 lines format-locked)
-  assert.match(mh, /Match goes to a deciding set (— )*\d of 1 /, 'the deciding set counts the Bo3 meeting only (mutant: hot: format lock off)');
-  assert.match(mh, /Sinner wins set 1 (— )*2 of 2/, 'set 1 counts both meetings, Bo5 included: ' + mh.slice(mh.indexOf('Sets & tiebreaks'), mh.indexOf('Sets & tiebreaks') + 160));
+  assert.match(mh, /Match goes to a deciding set (— )*\d of 3 /, 'the deciding set counts the Bo3 meetings only (mutant: hot: format lock off)');
+  assert.match(mh, /Sinner wins set 1 (Most covered )?(\d+% |— )*4 of 4/, 'set 1 counts all four meetings, Bo5 included: ' + mh.slice(mh.indexOf('Sets & tiebreaks'), mh.indexOf('Sets & tiebreaks') + 160));
 });

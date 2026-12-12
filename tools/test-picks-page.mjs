@@ -152,7 +152,7 @@ async function browser() {
       const out = { heads: [...document.querySelectorAll('#picksRoot .pk-bands-hd')].map(t), p1: t(document.querySelector('#picksRoot [data-sheet="p1"] .pk-b3-s')), p9: t(document.querySelector('#picksRoot [data-sheet="p9"] .pk-b3-s')), tsub: t(document.querySelector('#picksRoot .pk-tsub')) };
       PicksPage._inject(${FIXTURE}); return out; })()`);
     check('1a over two days: one group "Open · 6 bets", line 2 names the day (Today / Wed 28; the design demo calendar reads Tue), sub "Today and the next 1 day"',
-      two.heads.length === 1 && two.heads[0] === 'Open · 6 betsall at bet105 · click a bet for the analysis'
+      two.heads.length === 1 && two.heads[0] === 'Open · 6 betsall at Pinnacle · click a bet for the analysis'
       && /^posted 09:41 · Today · Vienna Open R32 · 20:30$/.test(two.p1) && /^posted 18:20 · Wed 28 · Paris Masters R64 · 11:00$/.test(two.p9) && two.tsub === 'Today and the next 1 day', JSON.stringify(two));
     // what auth.js syncActiveTimezone does on a late auth-state change: write the DEVICE zone into stennisfy.tz. With the
     // device zone pinned to Brussels the fixture still reads 09:41 (control: a UTC device reads 08:41 — the gate's red)
@@ -165,10 +165,10 @@ async function browser() {
     check('Close ink: white 1.78 on the band and in the sheet (board 1a closeC), grey dash with none', ci.band === 'rgb(231, 233, 238)' && ci.none === 'rgb(163, 170, 190)' && ci.sheet.length > 0 && ci.sheet.every(c => c === 'rgb(231, 233, 238)'), JSON.stringify(ci));
     check('1a header copy', a.title === 'Picks' && a.sub === 'Hand-picked daily from the Stennisfy model and strategy.', JSON.stringify(a).slice(0, 300));
     check('1a header stats Bets today · Match · Outright · Staked · If all land', a.stats.join(' | ') === 'BETS TODAY 5 | MATCH 3 | OUTRIGHT 2 | STAKED 5% | IF ALL LAND +6.4%' || a.stats.join(' | ') === 'Bets today 5 | Match 3 | Outright 2 | Staked 5% | If all land +6.4%', a.stats.join(' | '));
-    check('1a five bands, head "Open · 5 bets" + "all at bet105 · click a bet for the analysis"', a.bands.length === 5 && a.head === 'Open · 5 bets all at bet105 · click a bet for the analysis', JSON.stringify([a.bands, a.head]));
+    check('1a five bands, head "Open · 5 bets" + "all at Pinnacle · click a bet for the analysis"', a.bands.length === 5 && a.head === 'Open · 5 bets all at Pinnacle · click a bet for the analysis', JSON.stringify([a.bands, a.head]));
     check('1a two tabs, sub "Today"; no dates, day chips, tournaments, search or cards', a.tabs.join('|') === 'Upcoming|Completed' && a.tsub === 'Today' && a.old === 0, JSON.stringify(a));
     check('1a Pro: nothing blurred', a.blur === 0, a.blur);
-    check('1a band: tag · players · bet line @ price bet105 · posted time · stake · trail · CLV', /^WINNER MB M\. Berrettini TE T\. M\. Etcheverry FAV Berrettini to win @ 2\.02 bet105 posted 09:41 · Vienna Open R32 · 20:30 Stake 1% 1\.95 2\.02 2\.10 — Open Posted Now Close CLV —$/.test(a.p1), a.p1);
+    check('1a band: tag · players · bet line @ price Pinnacle · posted time · stake · trail · CLV', /^WINNER MB M\. Berrettini TE T\. M\. Etcheverry FAV Berrettini to win @ 2\.02 Pinnacle posted 09:41 · Vienna Open R32 · 20:30 Stake 1% 1\.95 2\.02 2\.10 — Open Posted Now Close CLV —$/.test(a.p1), a.p1);
     check('1a FAV on the lower current price (Etcheverry)', /Etcheverry/.test(a.fav), a.fav);
     check('1a live band labels Now as Last', a.p2tl.join('|') === 'Open|Posted|Last|Close', a.p2tl.join('|'));
     check('1a outright band: "Open position" + settles line, no trail', a.o1 === 'Open position Settles 16 Nov · no open / now / close for outrights', a.o1);
@@ -177,8 +177,8 @@ async function browser() {
     // band + controls = the reference's values (CHANGES_2026-10-30 §1 / SPEC §3), with a negative control
     const REFV = `const want = {
         'band': ['.pk-band', { backgroundColor: 'rgb(14, 16, 25)', borderTopWidth: '1px', borderRadius: '14px', paddingTop: '12px', paddingLeft: '18px', columnGap: '18px', cursor: 'pointer' }],
-        'tabs track': ['.pk-tabs', { backgroundColor: 'rgb(23, 27, 40)', borderTopWidth: '0px', borderRadius: '10px', paddingTop: '3px', columnGap: '3px' }],
-        'tab on': ['.pk-tab.on', { backgroundColor: 'rgb(27, 32, 49)', borderTopColor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', paddingTop: '7px', paddingLeft: '14px', fontSize: '12.5px', fontWeight: '700' }],
+        'tabs track': ['.pk-tabs', { backgroundColor: 'rgb(20, 24, 35)', borderTopWidth: '0px', borderRadius: '10px', paddingTop: '3px', columnGap: '3px' }],
+        'tab on': ['.pk-tab.on', { backgroundColor: 'rgb(25, 30, 45)', borderTopColor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', paddingTop: '7px', paddingLeft: '14px', fontSize: '12.5px', fontWeight: '700' }],
         'tab off': ['.pk-tab:not(.on)', { backgroundColor: 'rgba(0, 0, 0, 0)', color: 'rgb(163, 170, 190)', fontWeight: '600' }],
         'tab sub': ['.pk-tsub', { fontSize: '12.5px', color: 'rgb(163, 170, 190)' }],
         'type tag': ['.pk-band .pk-tag', { height: '20px', paddingLeft: '8px', borderRadius: '6px', fontSize: '10px', fontWeight: '700' }] };
@@ -266,7 +266,7 @@ async function browser() {
     check('1e total row repeats the thin strip (dashes, with the count)', e.total === 'Total 4 settled · Last 30 d — — —', e.total);
     const so = await R(`q('.pk-lh:nth-child(6)').click(); const a1 = qa('.pk-lr .pk-lclv').map(txt); const on = txt(q('.pk-lh.on')); q('.pk-lh:nth-child(6)').click(); const a2 = qa('.pk-lr .pk-lclv').map(txt);
       q('.pk-back').click(); return { a1, a2, on, back: !!q('.pk-ctrl') };`);
-    check('1e sort: a new head sorts descending, the same head flips', so.on === 'CLV ▼' && so.a1.join(' ') === '+1.9% +0.3% −1.8% −11.5%' && so.a2.join(' ') === '−11.5% −1.8% +0.3% +1.9%', JSON.stringify(so));
+    check('1e sort: a new head sorts descending, the same head flips', so.on === 'CLV ▼' && so.a1.join(' ') === '+2.3% +1.1% −2.3% −13.5%' && so.a2.join(' ') === '−13.5% −2.3% +1.1% +2.3%', JSON.stringify(so));
     check('1e back to picks restores the controls', so.back);
     const hov = await R(`set({}); return qa('.pk-per').map(b => b.title);`);
     check('period hover: Season = "1 January to today"', hov[2] === '1 January to today' && /30 days/.test(hov[0]) && /90 days/.test(hov[1]), JSON.stringify(hov));
@@ -285,7 +285,7 @@ async function browser() {
     await E(`(() => { const t = Date.now() + 3 * 3600e3;
       window.__pkMatch = { id: 'upcoming-999001', date: new Date(t).toISOString().slice(0, 10), time: '20:30', startTs: new Date(t).toISOString(), p1: 'M. Berrettini', p2: 'T. M. Etcheverry',
         p1Key: 111, p2Key: 222, tour: 'ATP Vienna', tournamentRound: 'ATP Vienna - 1/16-finals', surface: 'hard', valueSnapshot: { fairP1: 0.58, fairP2: 0.42, ts: new Date().toISOString() } };
-      matches.push(window.__pkMatch); window.__pkCalls = []; window.__pkAdminWas = window.isBspAdmin; window.isBspAdmin = () => true;
+      matches.push(window.__pkMatch); window.__pkCalls = []; window.__pkAdminWas = window.isStennisfyAdmin; window.isStennisfyAdmin = () => true;
       PicksStore.post = (pick, opts) => { window.__pkCalls.push(['post', pick, opts]); return Promise.resolve('id1'); };
       PicksStore.edit = (id, patch) => { window.__pkCalls.push(['edit', id, patch]); return Promise.resolve(); };
       PicksStore.voidPick = (id, why) => { window.__pkCalls.push(['void', id, why]); return Promise.resolve(); };
@@ -303,16 +303,16 @@ async function browser() {
     check('"+ Post a pick": admin only, last in the tabs row on both tabs, #007AFF 38 px r10, opens the drawer on its match search',
       pp.member === 0 && pp.done === 1 && pp.admin === 'Post a pick' && pp.last && pp.bg === 'rgb(0, 122, 255)' && pp.h === '38px' && pp.r === '10px' && pp.title === 'Post a pick' && pp.search, JSON.stringify(pp));
     const d1 = await DR(`PicksDrawer.openNew(window.__pkMatch); const a = { title: txt(q('.pkd-title')), meta: txt(q('.pkd-meta')), sels: qa('.pkd-selrow').length, on: txt(q('.pkd-selrow.on .pkd-seln')),
-        typed: !!q('#pkdPrice'), manual: txt(q('.pkd-manual')), postOff: dis('[data-pkd="post"]'), chips: qa('[data-pkd="market"]').map(txt),
+        typed: !!q('#pkdPrice'), manual: txt(q('.pkd-manual')), postOff: dis('[data-pkd="post"]'), chips: qa('[data-pkd="market"]').map(txt), tabs: qa('[data-pkd="type"]').map(txt),
         ac: [q('#pkdPrice').getAttribute('autocomplete'), q('#pkdStake').getAttribute('autocomplete')] };
       type('#pkdPrice', '2.10'); type('#pkdStake', '1'); type('#pkdNote', 'Indoor serve edge.');
       a.hint = txt(q('.pkd-shint')); a.postOn = !dis('[data-pkd="post"]'); a.sum = txt(q('.pkd-sum-t')); a.pick = PicksDrawer._buildPick(); return a;`);
     check('1f drawer opens on the match: title, meta, two selection rows, the first player selected', d1.title === 'Post a pick' && /Hard Vienna Open R32/.test(d1.meta) && d1.sels === 2 && d1.on === 'M. Berrettini', JSON.stringify(d1).slice(0, 400));
-    check('1f eleven market chips (CHANGES 10-29 §6)', d1.chips.length === 11, JSON.stringify(d1.chips));
+    check('1f ten market chips; Outright is a bet-type tab, not a chip (owner 2026-12-05)', d1.chips.length === 10 && d1.chips.indexOf('Outright') < 0 && d1.tabs.join('|') === 'Today’s matches|Other match|Outright', JSON.stringify([d1.chips, d1.tabs]));
     check('1f price + stake boxes are autocomplete="off" in the rendered drawer', d1.ac.join(',') === 'off,off', JSON.stringify(d1.ac));
     check('1f2 no feed price → a typed price tagged MANUAL; Post off until it is valid', d1.typed && d1.manual === 'MANUAL' && d1.postOff, JSON.stringify(d1).slice(0, 300));
     check('stake helper: "Wins → +1.1% · loses → −1% · at 2.10"; Post on', d1.hint === 'Wins → +1.1% · loses → −1% · at 2.10' && d1.postOn, d1.hint);
-    check('"You post" summary', d1.sum === 'M. Berrettini to win @ 2.10 bet105 · 1%', d1.sum);
+    check('"You post" summary', d1.sum === 'M. Berrettini to win @ 2.10 Pinnacle · 1%', d1.sum);
     const pk = d1.pick;
     check('the posted pick carries the match identity read from the board (event key + both player ids)', pk.kind === 'match' && pk.match_id === 999001 && pk.player_a.id === 111 && pk.player_b.id === 222
       && pk.player_a.name === 'M. Berrettini' && pk.tournament === 'Vienna Open' && pk.round === 'R32' && pk.surface === 'Hard' && /T/.test(pk.scheduled_at), JSON.stringify(pk));
@@ -331,15 +331,26 @@ async function browser() {
     const d2 = await DR(`PicksDrawer.openNew(window.__pkMatch); type('#pkdPrice', '2.10'); type('#pkdStake', '1'); click('[data-pkd="post"]'); return new Promise(r => setTimeout(() => r({ calls: window.__pkCalls.map(c => [c[0], c[2]]), open: PicksDrawer.isOpen() }), 50));`);
     check('Post pick → PicksStore.post(pick, not a draft) → the drawer closes', d2.calls.length === 1 && d2.calls[0][0] === 'post' && d2.calls[0][1].draft === false && !d2.open, JSON.stringify(d2));
     const d3 = await DR(`PicksDrawer.openNew(window.__pkMatch); type('#pkdStake', '12'); const bad = { hint: txt(q('.pkd-shint')), off: dis('[data-pkd="post"]') };
-      [...document.querySelectorAll('#pkdOv [data-pkd="market"]')].find(b => b.textContent === 'Outright').click();
+      click('[data-pkd="type"][data-k="outright"]');
       const o = { sels: qa('.pkd-selrow').length, inputs: qa('.pkd-or input').length };
       type('#pkdStake', '2'); type('#pkdPrice', '3.50'); o.offNoEvent = dis('[data-pkd="post"]');
-      type('#pkdOrEvent', 'Nitto ATP Finals · Turin'); type('#pkdOrSel', 'J. Sinner'); type('#pkdOrSettles', '16 Nov'); type('#pkdOrMarket', 'To win the tournament');
+      type('#pkdOrEvent', 'Nitto ATP Finals · Turin'); type('#pkdOrSel', 'J. Sinner'); type('#pkdOrSettles', new Date().getUTCFullYear() + '-11-16'); type('#pkdOrMarket', 'To win the tournament');
       o.on = !dis('[data-pkd="post"]'); o.pick = PicksDrawer._buildPick(); PicksDrawer.close(); return { bad, o };`);
     check('stake outside 0.1–10 → "Stake is % of bankroll, 0.1 to 10", Post off', d3.bad.hint === 'Stake is % of bankroll, 0.1 to 10' && d3.bad.off, JSON.stringify(d3.bad));
     check('1f3 Outright: no match, no players; four typed fields; Post only with event + selection', d3.o.sels === 0 && d3.o.inputs === 4 && d3.o.offNoEvent && d3.o.on, JSON.stringify(d3.o).slice(0, 300));
     check('1f3 outright pick: event, what wins, settles 16 Nov, typed price', d3.o.pick.kind === 'outright' && d3.o.pick.event === 'Nitto ATP Finals · Turin' && d3.o.pick.market_text === 'To win the tournament'
       && /^\d{4}-11-16$/.test(d3.o.pick.settles_at) && d3.o.pick.posted_price === 3.5 && d3.o.pick.player_b === null && d3.o.pick.price_source === 'manual', JSON.stringify(d3.o.pick));
+    // owner 2026-12-05: a match that is not on today's list is typed by hand ("Other match"). Stored as a match with no
+    // event key and no player ids (never joined to a feed), price typed.
+    const dm = await DR(`PicksDrawer.openNew(); const o = { search: !!q('#pkdQ') }; click('[data-pkd="type"][data-k="manual"]'); o.noSearch = !q('#pkdQ'); o.sels = qa('.pkd-selrow').length;
+      type('#pkdMp1', 'A. Sample'); type('#pkdMEvent', 'Sample Open'); type('#pkdMDay', '2030-01-09'); type('#pkdPrice', '2.10'); type('#pkdStake', '1');
+      o.offNoOpp = dis('[data-pkd="post"]'); o.miss = txt(q('.pkd-miss')); type('#pkdMp2', 'B. Example'); o.on = !dis('[data-pkd="post"]'); o.sum = txt(q('.pkd-sum-t'));
+      o.pick = PicksDrawer._buildPick(); type('#pkdMTime', '14:00'); o.timed = PicksDrawer._buildPick().scheduled_at;
+      click('[data-pkd="type"][data-k="today"]'); o.back = !!q('#pkdQ'); PicksDrawer.close(); return o;`);
+    check('Other match: opens on the search, the tab swaps it for typed boxes; Post only with player + opponent + tournament + day', dm.search && dm.noSearch && dm.sels === 0 && dm.offNoOpp && dm.miss === 'Still needed: the opponent' && dm.on && dm.back, JSON.stringify(dm).slice(0, 400));
+    check('typed match pick: a match with no event key and no player ids, manual price, the day alone when no time is typed', dm.pick.kind === 'match' && dm.pick.match_id === null && dm.pick.player_a.id === null && dm.pick.player_b.id === null
+      && dm.pick.player_a.name === 'A. Sample' && dm.pick.player_b.name === 'B. Example' && dm.pick.tournament === 'Sample Open' && dm.pick.date === '2030-01-09' && dm.pick.scheduled_at === null
+      && dm.pick.selection === 'a' && dm.pick.price_source === 'manual' && dm.pick.posted_price === 2.1 && dm.sum === 'A. Sample to win @ 2.10 Pinnacle · 1%' && /^2030-01-0[89]T/.test(dm.timed), JSON.stringify([dm.pick, dm.sum, dm.timed]));
     const d4 = await DR(`const p = { id: 'pk1', kind: 'match', status: 'posted', posted_at: new Date(Date.now() - 3 * 60000).toISOString(), posted_price: 2.02, stake: 1, note: 'n', book: 'bet105',
         selection: 'a', market: 'Match winner', line: null, tournament: 'Vienna Open', round: 'R32', surface: 'Hard', scheduled_at: new Date(Date.now() + 3600e3).toISOString(),
         player_a: { name: 'M. Berrettini', initials: 'MB' }, player_b: { name: 'T. M. Etcheverry', initials: 'TE' } };
@@ -351,6 +362,19 @@ async function browser() {
     check('1g edit (founder 2026-10-30): "Edit pick", no time window in the banner, Void + Delete offered, selection locked', d4.e.title === 'Edit pick' && /note and stake/.test(d4.e.ban) && !/editable for|minute/.test(d4.e.ban) && /Void pick…/.test(d4.e.ban) && /Delete pick…/.test(d4.e.ban) && d4.e.selOff, JSON.stringify(d4.e));
     check('1g Save changes → PicksStore.edit(id, { stake, note }) only', d4.save[0] === 'edit' && d4.save[1] === 'pk1' && JSON.stringify(Object.keys(d4.save[2]).sort()) === '["note","stake"]' && d4.save[2].stake === 1.5, JSON.stringify(d4.save));
     check('1g Void pick… needs a reason → PicksStore.voidPick(id, reason)', d4.e.voidOff && d4.v[0] === 'void' && d4.v[1] === 'pk1' && d4.v[2] === 'Wrong line posted', JSON.stringify(d4.v));
+    // owner 2026-12-05: a bet no feed settles (outright, typed match) is marked won / lost by hand from "Edit pick";
+    // a board match (event key) gets no such buttons. An outright's day becomes the day it was settled.
+    const ds = await DR(`PicksStore.settle = (id, r, day) => { window.__pkCalls.push(['settle', id, r, day]); return Promise.resolve(); };
+      const base = { status: 'posted', posted_at: new Date(Date.now() - 5 * 86400e3).toISOString(), posted_price: 6.5, stake: 1, note: 'n', book: 'bet105', selection: 'a', date: '2026-10-20' };
+      PicksDrawer.openEdit(Object.assign({ id: 'bm', kind: 'match', match_id: 999001, market: 'Match winner', player_a: { name: 'A. Sample' }, player_b: { name: 'B. Example' } }, base));
+      const o = { board: qa('[data-pkd="settleask"]').length };
+      PicksDrawer.openEdit(Object.assign({ id: 'bo', kind: 'match', match_id: 999001, market: 'Other', market_text: 'Tiebreak', player_a: { name: 'A. Sample' }, player_b: { name: 'B. Example' } }, base)); o.other = qa('[data-pkd="settleask"]').length;
+      PicksDrawer.openEdit(Object.assign({ id: 'tm', kind: 'match', match_id: null, market: 'Match winner', player_a: { name: 'A. Sample' }, player_b: { name: 'B. Example' } }, base)); o.typed = qa('[data-pkd="settleask"]').map(txt);
+      PicksDrawer.openEdit(Object.assign({ id: 'or', kind: 'outright', match_id: null, market: 'Outright', event: 'Sample Open', market_text: 'To win the tournament', player_a: { name: 'A. Sample' }, player_b: null }, base));
+      o.or = qa('[data-pkd="settleask"]').length; const n = window.__pkCalls.length; click('[data-pkd="settleask"][data-k="won"]'); o.asked = window.__pkCalls.length === n && txt(q('[data-pkd="dosettle"]'));
+      click('[data-pkd="dosettle"]'); return new Promise(r => setTimeout(() => { o.call = window.__pkCalls.slice(-1)[0]; o.open = PicksDrawer.isOpen(); r(o); }, 50));`);
+    check('Mark as won / lost: offered on a typed match, an outright and a typed market; never on a board match winner', ds.board === 0 && ds.other === 2 && ds.typed.join('|') === 'Mark as won|Mark as lost' && ds.or === 2, JSON.stringify(ds));
+    check('...it asks first, then PicksStore.settle(id, "won", the settle day for an outright) and the drawer closes', ds.asked === 'Mark as won' && ds.call[0] === 'settle' && ds.call[1] === 'or' && ds.call[2] === 'won' && /^\d{4}-\d{2}-\d{2}$/.test(ds.call[3]) && !ds.open, JSON.stringify(ds));
     const d5 = await DR(`PicksDrawer.openEdit({ id: 'pk2', kind: 'match', status: 'won', posted_at: new Date(Date.now() - 2 * 86400e3).toISOString(), posted_price: 2.02, stake: 1, note: 'n',
         selection: 'b', market: 'Other', market_text: 'Tiebreak', player_a: { name: 'B. Vacherot' }, player_b: { name: 'A. Michelsen' } });
       const f = { title: txt(q('.pkd-title')), stakeOff: q('#pkdStake').disabled, save: !!q('[data-pkd="save"]'), body: txt(document.getElementById('pkdOv')),
@@ -370,7 +394,7 @@ async function browser() {
     const mutSrc = drawerSrc.replace("selection: D.market === 'Total games' && !D.marketCustom ?", "selection: D.market === 'Total games' ?");
     check('MUTANT caught: a typed market stored on the Total games side', mutSrc !== drawerSrc && await (async () => {
       await E(`(0, eval)(${JSON.stringify(mutSrc)}); 1`); const m = await DR(TM); await E(`(0, eval)(${JSON.stringify(drawerSrc)}); 1`); return m.pick.selection !== 'b'; })());
-    await E(`(() => { window.isBspAdmin = window.__pkAdminWas; matches.splice(matches.indexOf(window.__pkMatch), 1); })()`);
+    await E(`(() => { window.isStennisfyAdmin = window.__pkAdminWas; matches.splice(matches.indexOf(window.__pkMatch), 1); })()`);
 
     // 1j · mobile 390: the mobile card
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });

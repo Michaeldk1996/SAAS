@@ -5,7 +5,7 @@
 //   splits    Level & round: 1300px drawer, 1170 content, equal value columns per view, every head + value centred,
 //             short heads with the full name on hover, cards paired by length
 //   matchup   Match-up record: head = the title only; the site toolbar (Window then Surface, 12.5 pills, 16% edge);
-//             grid minmax(290px,2.6fr); list heads not caps; the Best / Toughest badge directly after the name
+//             grid minmax(340px,2.6fr); list heads not caps; the Best / Toughest badge directly after the name
 //   styles    Playing styles tab: label column 176, rows 54, opened-card list head not caps, average edge mono 24
 //   live      Record by situation: ONE grid 190px · situation · 4 × 88px, heads Group … vs tour, the four figure columns
 //             centred; spot box third tile "Favourite · underdog" = the real split by closing price
@@ -50,7 +50,7 @@ function splitsMutant(pairs) {
 }
 const splitsOk = X => {
   assert.strictEqual(X.MODAL_WIDTH.splits, 1300, 'drawer width');
-  const want = { results: ['W–L', 'Win %', 'vs avg', 'vs tour'], sets: ['TB won', 'TB / m', 'Games', 'Sets', 'vs avg', 'vs tour'], service: ['Aces', 'DF', 'Hold', 'Break', 'vs avg', 'vs tour'] };
+  const want = { results: ['W–L', 'Win %', 'vs his avg', 'vs tour'], sets: ['TB won', 'TB / m', 'Games', 'Sets', 'vs his avg', 'vs tour'], service: ['Aces', 'DF', 'Hold', 'Break', 'vs his avg', 'vs tour'] };
   const cols = { results: 'repeat(4,81px)', sets: 'repeat(6,70px)', service: 'repeat(6,68px)' };
   const order = { results: ['By round', 'Extra stats', 'Level', 'Opponent rank'], sets: ['By round', 'Level', 'Opponent rank', 'Extra stats'] };
   Object.keys(want).forEach(v => {
@@ -70,7 +70,7 @@ const splitsOk = X => {
 H.check('splits · 1300 / 1170, equal centred columns, short heads with hover names, cards paired by length', () => splitsOk(loadSplits(path.join(__dirname, '..', 'player-profile-v2.js'))));
 H.mustFail('CONTROL · the pre-ruling Level & round (1180, right-aligned long heads) fails', () => splitsOk(splitsMutant([
   ["splits: 1300, market", "splits: 1180, market"],
-  ["results: [['W' + ENDASH + 'L'], ['Win %'], ['vs avg', 0, 'Win rate vs his average']", "results: [['W' + ENDASH + 'L'], ['Win %'], ['vs his avg', 0, 'Win rate vs his average']"]])));
+  ["results: [['W' + ENDASH + 'L'], ['Win %'], ['vs his avg', 0, 'Win rate vs his average']", "results: [['W' + ENDASH + 'L'], ['Win %'], ['vs avg', 0, 'Win rate vs his average']"]])));
 H.mustFail('CONTROL · the old pairing (By round, Level, Opponent rank, Extra stats in every view) fails', () => splitsOk(splitsMutant([
   ["(view === 'results' ? ['By round', 'Extra stats', 'Level', 'Opponent rank'] : ['By round', 'Level', 'Opponent rank', 'Extra stats'])", "['By round', 'Level', 'Opponent rank', 'Extra stats']"]])));
 
@@ -84,12 +84,12 @@ const matchupOk = X => {
   assert(!/data-v="l24"/.test(h), 'a Last 24 months pill');
   assert(/data-pp2="sty-win"[^>]*aria-pressed="true"[^>]*style="[^"]*font-size:12\.5px;[^"]*border:1px solid var\(--edge-16\)/.test(h), 'the picked pill has no 16% edge');
   assert(!/% win rate/.test(t) && !/>backing him</.test(h), 'record / win rate / yield are back in the head');
-  assert(/grid-template-columns:minmax\(290px,2\.6fr\) minmax\(48px,1fr\)/.test(h), 'table grid');
+  assert(/grid-template-columns:minmax\(340px,2\.6fr\) minmax\(48px,1fr\)/.test(h), 'table grid');
   assert(!/data-pp2="sty-sort"[^>]*style="[^"]*text-transform:uppercase/.test(h), 'caps list heads');
   // the badge sits in the name's own inline-flex (gap 8), never pushed right (the fixture has no archetype file: read the source)
   assert(/\(mk \? '<span data-pp2-stymark title="' \+ esc\(mk\.tip\) \+ '" style="flex:none;align-self:center;'/.test(X.__src || SRC), 'the badge is not directly after the name');
 };
-H.check('matchup · title-only head, site toolbar Window then Surface, 290px name column, badge after the name', () => matchupOk(I));
+H.check('matchup · title-only head, site toolbar Window then Surface, 340px name column, badge after the name', () => matchupOk(I));
 H.mustFail('CONTROL · the pre-ruling head (record + win rate + backing) fails', () => matchupOk(mutant([
   ["'<span style=\"font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);\">' + esc(title) + '</span></div>' +   // final 2026-11-26: the title only",
     "'<span style=\"font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text);\">' + esc(title) + '</span><span>50% win rate</span></div>' +"]])));
@@ -101,12 +101,13 @@ H.mustFail('CONTROL · Surface before Window fails', () => matchupOk(mutant([
 const stylesOk = src => {
   assert(/var GRID = 'display:grid;grid-template-columns:176px repeat\(/.test(src), 'label column 176');
   assert(/return '<div style="' \+ GRID \+ 'align-items:center;min-height:54px;/.test(src), 'rows 54');
-  assert(/listHead\('Against ' \+ MIDDOT \+ ' best to worst'\)/.test(src), 'list head caps');
-  assert(/' \+ M \+ 'font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:' \+ ec/.test(src), 'average edge mono 24');
+  // founder 2026-12-10: a card opens THE box (the shared float box), the drop-down under the card is gone
+  assert(/data-pp2="fb-open" data-box="psarch" data-v="' \+ a\.i/.test(src) && !/"ps-open"|state\.psOpen\b/.test(src), 'a card does not open the box');
+  assert(/FB_BUILD\.psarch = function/.test(src) && /lcline\|psarch\)\$/.test(src), 'no archetype box on the shared box');
   assert(/\.pp2-psarch:hover\{border-color:var\(--edge-16\)/.test(src), 'card hover 16%');
 };
-H.check('styles · grid label 176 / rows 54, opened list head Hanken not caps, average edge 24, hover 16%', () => stylesOk(SRC));
-H.mustFail('CONTROL · the pre-ruling caps list head fails', () => stylesOk(SRC.replace("listHead('Against ' + MIDDOT + ' best to worst')", "recCaps('Against ' + MIDDOT + ' best to worst')")));
+H.check('styles · grid label 176 / rows 54, a card opens the box, hover 16%', () => stylesOk(SRC));
+H.mustFail('CONTROL · the drop-down back fails', () => stylesOk(SRC.replace('data-pp2="fb-open" data-box="psarch"', 'data-pp2="ps-open"')));
 
 // ── live ────────────────────────────────────────────────────────────────────────────────────────────────────
 const liveOk = X => {
@@ -116,8 +117,13 @@ const liveOk = X => {
   assert(head && /grid-template-columns:190px minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px/.test(head[1]), 'head grid');
   const hs = [...head[2].matchAll(/text-align:(\w+);">([^<]*)</g)].map(x => [x[2], x[1]]);
   assert.deepStrictEqual(hs, [['Group', 'left'], ['Situation', 'left'], ['Record', 'center'], ['Rate', 'center'], ['vs his norm', 'center'], ['vs tour', 'center']], 'heads');
-  const row = /data-lt-row="[^"]+" style="display:grid;grid-template-columns:minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px;[^"]*height:50px/.exec(h);
+  const row = /data-lt-row="[^"]+"[^>]*style="[^"]*display:grid;grid-template-columns:minmax\(0,1fr\) repeat\(4,88px\);gap:0 16px;[^"]*height:46px/.exec(h);
   assert(row, 'value rows do not share the grid');
+  // founder 2026-12-10: every row that holds a record is a button that opens its box; its hover padding is cancelled by an equal negative margin, so the columns stay on the head's
+  const held = [].concat(...M.groups.map(g => g.rows)).filter(r => r.held);
+  assert(held.length && held.every(r => new RegExp('data-lt-row="' + r.id + '" data-pp2="lt-row" data-v="' + r.id + '" role="button"').test(h)), 'a held row is not clickable');
+  assert(/margin:3px -13px;padding:0 12px;[^"]*border:1px solid var\(--edge-7\)/.test(h), 'a row is not a tile, or its padding moves the columns off the head');
+  assert(!/pp2-ltrow:hover[^}]*background/.test(fs.readFileSync(path.join(__dirname, '..', 'player-profile-v2.js'), 'utf8').match(/\.pp2-ltrow:hover[^}]*}/)[0]), 'a row lights its background on hover');
   assert(!/data-lt-row[\s\S]*?text-align:right/.test(h.slice(h.indexOf('data-lt-row'), h.indexOf('data-lt-row') + 1200)), 'a right-aligned value');
 };
 H.check('live · Record by situation: one grid 190 · situation · 4 × 88, heads Group … vs tour, figures centred', () => liveOk(I));
@@ -136,12 +142,18 @@ const spotOk = X => {
   assert.strictEqual(fd.sub, f[0] + ' of ' + f[1] + ' · ' + d[0] + ' of ' + d[1]);
   X.state.ltBox = r.id;
   const box = X.ltSpotBoxHtml(p, M), t = T(box);
-  assert(/Favourite · underdog/.test(t) && !/Vs his norm/i.test(t), 'tile caption');
+  // founder 2026-12-10: Record + Rate are one tile; As favourite and As underdog are their own tiles, clickable filters of the list
+  assert(/As favourite/.test(t) && /As underdog/.test(t) && !/Favourite · underdog/.test(t) && !/Vs his norm/i.test(t), 'tile captions');
+  assert(!/>Record<\/span><span[^>]*font-size:21px/.test(box) && (box.match(/data-pp2="lt-spotrole"/g) || []).length === 2, 'Record is still its own tile, or a role tile is not clickable');
+  X.state.ltSpotRole = 'dog';
+  const picked = X.ltSpotBoxHtml(p, M);
+  X.state.ltSpotRole = null;
+  assert(/data-lt-rolenote/.test(picked) && new RegExp(d[1] + ' match(es)? as underdog').test(T(picked)), 'no note line under a picked role tile');
   const pbp = [].concat(...M.groups.map(g => g.rows)).find(x => x.src === 'pbp');
   if (pbp) assert.strictEqual(X.ltSpotRoles(M, pbp).value, '— · —', 'a point-by-point row claims a split');
 };
-H.check('live · spot box third tile = Favourite · underdog, the real split by closing price (5 floor), no Vs his norm tile', () => spotOk(I));
-H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["tile('Favourite ' + MIDDOT + ' underdog', FD.value, FD.sub) +", "tile('Vs his norm', r.N.txt, '') +"]])));
+H.check('live · spot box tiles = Rate · As favourite · As underdog · Vs tour, the real split by closing price (5 floor), role tiles filter the list', () => spotOk(I));
+H.mustFail('CONTROL · the pre-ruling Vs his norm tile fails', () => spotOk(mutant([["roleTile('As favourite', 'fav') + roleTile('As underdog', 'dog'));", "tile('Vs his norm', r.N.txt, ''));"]])));
 
 // ── results ─────────────────────────────────────────────────────────────────────────────────────────────────
 const resultsOk = X => {
@@ -200,8 +212,8 @@ const calOk = X => {
   assert(key, 'no calendar cell');
   X.state.fmOpen = null; X.state.calCellV2 = key;
   const b = X.renderSeasonModalV2(p), t = T(b);
-  assert(/max-width:680px/.test(b), 'box width');
-  ['Record', 'Win rate', 'Yield', 'Profit at 1u flat'].forEach(w => assert(t.includes(w), 'tile ' + w));
+  assert(/max-width:740px/.test(b), 'box width (founder 2026-12-10: 740, was 680)');
+  ['Win rate', 'Backing him', 'As favourite', 'As underdog'].forEach(w => assert(t.includes(w), 'tile ' + w));
   assert(/data-pp2-calhead="1"[\s\S]*Opponent[\s\S]*Rd[\s\S]*Score[\s\S]*Sets[\s\S]*Opp\.[\s\S]*P&amp;L/.test(b), 'list head');
   assert(/data-pp2-calgrp="1"/.test(b) && /data-evsp="1"/.test(b), 'tournament list boxes with the speed chip');
   assert(/data-pp2-calsets="1"/.test(b), 'no Sets pill');
@@ -232,8 +244,8 @@ const toolbarOk = X => {
   assert(/data-pp2-tournbar="1" style="[^"]*padding:12px 14px 12px 18px;/.test(t), 'tournament bar');
   assert(/width:210px;height:34px;/.test(t), 'search 34px');
   assert(/data-pp2-tournshown="1"/.test(t), 'no count after the "?"');
-  assert.strictEqual(X.tournShownText([{ won: 10, lost: 2 }, { won: 4, lost: 3 }]), '2 tournaments · 14–5');
-  assert.strictEqual(X.tournShownText([{ won: 1, lost: 0 }]), '1 tournament · 1–0');
+  assert.strictEqual(X.tournShownText([{ won: 10, lost: 2 }, { won: 4, lost: 3 }]), '2 ATP tournaments · 14–5');
+  assert.strictEqual(X.tournShownText([{ won: 1, lost: 0 }]), '1 ATP tournament · 1–0');
   reset(X, { modal: 'tourn', tourLevel: 'ITF', tourSurf: 'Grass', tournQuery: 'zzzz' });
   const e = T(X.renderTournModal(p));
   assert(/No tournaments match these filters/.test(e) && /Back to ATP · all surfaces/.test(e), 'the empty state');
@@ -241,7 +253,7 @@ const toolbarOk = X => {
   const c = X.calHeadRow(p, '');
   assert(/data-pp2-calbar="1" style="[^"]*padding:10px 12px;[^"]*border-radius:12px;/.test(c) && /padding:6px 13px;border-radius:8px;font-size:12px;/.test(c), 'calendar bar');
   const cr = X.careerTabsHtml();
-  assert(/padding:6px 13px;border-radius:8px;font-size:11\.5px;/.test(cr) && /padding:20px 24px;gap:8px;/.test(cr), 'career band');
+  assert(/padding:6px 13px;border-radius:8px;font-size:12px;/.test(cr) && /padding:14px 24px;gap:8px;/.test(cr) && />Career</.test(cr) && !/All time/.test(cr), 'career band (founder 2026-12-10: 12px pills, 14/24 band, "Career")');
 };
 H.check('toolbar · compact bars (Court speed, Record per tournament, Calendar, Career record), the count and the reset', () => toolbarOk(I));
 H.mustFail('CONTROL · the pre-ruling tall Court speed bar fails', () => toolbarOk(mutant([["data-pp2-spdbar=\"1\" style=\"display:flex;align-items:center;gap:12px 10px;flex-wrap:wrap;margin-bottom:12px;padding:12px 14px;",
@@ -254,7 +266,8 @@ const lcOk = X => {
   assert.deepStrictEqual(labels.map(x => x[2]), ['All matches', 'As favourite', 'As underdog'], 'role labels');
   labels.forEach(x => assert(/font-size:13px;font-weight:700;/.test(x[1]) && !/uppercase/.test(x[1]), 'a caps role label'));
   const meta = /data-pp2-lcmeta="1"[^>]*>([^<]*)</.exec(h);
-  assert(meta && /^\d+ matches( · \d+ retired, not counted)?$/.test(meta[1]), 'the table meta carries scope words: ' + (meta && meta[1]));
+  // founder 2026-12-10 (the app's list): never the match count again (the All matches tile has it) — the filters in force and the retired count
+  assert(meta && !/\d+ matches/.test(meta[1]) && /^(\d+ retired, not counted)?$/.test(meta[1]), 'the table meta repeats the count or carries a filter with none on: ' + (meta && meta[1]));
   reset(X, { modal: 'market', marketTab: 'lines', info: 'ln1' });
   assert(/best of 3 · career · \d+ matches/.test(T(X.renderLinesTabV2(p))), 'the scope is not in the "?" chip');
   const rows = [].concat(...X.lineCoverage(p, 'bo3', 'all', { win: 'career', tier: 'all' }).groups.map(g => g.rows)).filter(r => r.n >= 5);
@@ -271,7 +284,7 @@ H.mustFail('CONTROL · caps role labels fail', () => lcOk(mutant([[
   "'<span data-pp2-lcrole-label=\"1\" style=\"font-family:\\'Hanken Grotesk\\',sans-serif;font-size:13px;font-weight:700;",
   "'<span data-pp2-lcrole-label=\"1\" style=\"font-family:\\'Hanken Grotesk\\',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;"]])));
 const mkOk = src => assert(/data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;/.test(src), 'the chart sub line is not on the title line');
-H.check('market · "Cumulative return" and its sub line share one baseline (gap 12)', () => mkOk(SRC));
+H.check('market · "Running yield" and its sub line share one baseline (gap 12)', () => mkOk(SRC));
 H.mustFail('CONTROL · the stacked chart head fails', () => mkOk(SRC.replace('data-mk-charthead="1" style="display:inline-flex;align-items:baseline;gap:12px;', 'data-mk-charthead="1" style="display:flex;flex-direction:column;gap:5px;')));
 // ── narrow widths (README "known and not fixed in the design", Michael 2026-11-28: fix them) ─────────────────
 const narrowOk = X => {

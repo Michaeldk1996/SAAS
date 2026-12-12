@@ -226,10 +226,12 @@ test('2: the rendered chrome reads the tokens (Night and Day): nav selected, mod
     ['.modal-analysis .asidenav-item', 'color', 'text-label'],
     ['#aSectionOdds', 'color', 'text'], ['.modal-analysis .ahead2 .close', 'color', 'text-label'], ['.modal-analysis .asidenav-download', 'border-top-color', 'line'],
     ['.modal-analysis .asidenav-download', 'color', 'link'], ['.modal-analysis .apname', 'color', 'text'], ['.modal-analysis .apname.b', 'color', 'text'],
-    ['.aox-row:not(.aox-nodata):not(.aox-on):hover', 'background', 'text@3'],
   ];
   for (const [sel, prop, t] of want) assert.equal(mixOf(applied(HTML, sel, prop)), t, `${sel} ${prop}`);
   assert.equal(applied(HTML, '.aox-row:not(.aox-nodata):not(.aox-on):hover', 'border-color'), null, 'TEN-380: the row hover draws no edge');
+  // founder 2026-12-10 ("lift it everywhere"): the Per-book row hover is the shared lift, no 3% wash
+  assert.ok(!/\.aox-row:not\(\.aox-nodata\):not\(\.aox-on\):hover\s*\{[^}]*background/.test(HTML) &&
+    HTML.slice(HTML.indexOf('sf-lift:start'), HTML.indexOf('sf-lift:end')).includes('.aox-row:not(.aox-nodata):not(.aox-on):hover,'), 'the Per-book row is not on the lift');
   assert.equal(applied(HTML, '.modal-analysis .asidenav-item.active', 'box-shadow'), 'inset 0 0 0 1px var(--edge-10)', 'the active ring');
   assert.equal(applied(HTML, '.modal-analysis .asidenav-item:hover', 'background'), null, 'no hover tint on the rail');
   assert.equal(applied(HTML, '#analysisModal', 'backdrop-filter'), 'blur(3px)', 'the scrim blurs (U5)');

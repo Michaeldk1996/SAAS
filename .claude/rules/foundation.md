@@ -17,6 +17,20 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
 
 ## Tests
 
+- **Hover = the lift, site-wide (founder 2026-12-10: "lift it everywhere on the website, since we want uniformity").**
+  A clickable row, tile or card rises 1px and shows a thin ring, and presses on click; **no hover fill**. This
+  SUPERSEDES every "hover = `--inner` / `--tile-hover` / 3% wash" in this file and the page rules for rows, tiles and
+  cards (the Players card's colour step, the clickable tile's `--tile-hover`, ledger and list row washes). One rule:
+  the `sf-lift` block in `bsp-consult-dashboard.html` — rows get a 16% `--text` ring, tiles and cards keep the edge
+  their own rule brightens; the Player Profile carries the same lift in `player-profile-v2.js` (`liftCss`).
+  **Drop-down menu options, star buttons and close buttons lift too** (founder 2026-12-10, "Lift", chosen after
+  trying Fill and Lift with a switch); a selected option keeps its own highlight while hovered (the lift never sets a
+  background). *Not on the lift (unchanged):* segmented controls (their hover only brightens the text), text links,
+  the rail and its avatar menu, the match card's own 2px head / row lift, and Dropping Odds (its compiled hover
+  classes are a separate pass). **Test:** a clickable row / tile / card added to a page is named in one of the two `sf-lift` lists
+  and its own `:hover` rule carries no `background`; `test-ten384-landing.mjs`, `test-ten314-components.mjs`,
+  `test-ten303-colours.mjs`.
+
 - **One colour file.** `tools/lint-raw-colours.mjs` (first step of `npm test`) finds **zero** raw colours (hex,
   rgb/rgba, hsl/hsla — comments included) in every page, stylesheet and script `pipeline.yml` publishes. Colours are
   `var(--token)` or `color-mix(in srgb, var(--token) N%, transparent)`; JS reads a token with `getComputedStyle`.
@@ -48,7 +62,7 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
   `#F2F3F7` measured for text or an icon on the reference is a 15a leftover → `--text` (S5); `--pro-text` is only the
   text on a `--pro` button (Upgrade, auth / verify primary).
 - **Blue `#007AFF` is a fill, never text.** Bars, the Live player-A series, the one primary-tier fill, the rail's Live count badge (the only blue on navigation). Blue text is
-  `--link` #6A9AF8 on real links only ("View all news →", "Compare all →", Back, ledger links, the "Most covered"
+  `--link` #5B9BFF (one palette, founder 2026-11-28; was #6A9AF8) on real links only ("View all news →", "Compare all →", Back, ledger links, the "Most covered"
   label). **Names are white everywhere** (favourite, winner, player A — Q2.3). **Selection is lift (tone + edge),
   never blue**: tabs / segmented / chip rows are the darker track (track `--card` + `--edge-6`, selected `--inner` +
   `--edge-10`, white 700 text). Toggle words (Show… / Hide… / ↓ ▾) are white.
@@ -120,7 +134,11 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
   Auto switch is the exception: it changes the theme and leaves the modal open.
 - **Provider marks** (U4) are the providers' own files in `assets/brand/`, unmodified, shown as `<img>`; the buttons
   around them are site-style (`--inner`, no edge, 16% on hover, white label).
-- **Type** (README §7): two families — Hanken Grotesk 400–800 for words, IBM Plex Mono 400–800 (tabular) for every
+- **Night only** (founder 2026-11-28): the app has one theme. The Night / Day / Auto switch is out of the avatar menu,
+  `theme.js` always resolves to night and ignores a saved Day / Auto. The Day tokens stay in `tokens.css`, unused; do not
+  build or restore a light theme unless the founder asks.
+- **Type** (README §7; founder 2026-11-28: the words font **stays Hanken Grotesk** — Geist, the stennisfy.com text font,
+  was tried app-wide and reverted the same day as too common on AI-built sites; do not re-propose it or Inter): two families — Hanken Grotesk 400–800 for words, IBM Plex Mono 400–800 (tabular) for every
   aligned digit — loaded with `display=block` (no fallback flash). Caps labels are Hanken 10.5 / 700 / 0.10em /
   `--text-label`, never mono caps. True minus `−`, en dash in records, odds 2 decimals.
 - **No native `<select>`.** Every dropdown is the custom menu (README §5.5).
@@ -129,3 +147,14 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
 
 `tokens.css` (night `:root`, day `[data-theme="day"]`). The handoff's `tokens.json → legacyColourMap`, extended by the
 founder-accepted 12a map (TEN-376 document `plan` §2, Q2), is how an old value found in a design source is read.
+
+## "Show more" is one button, site-wide (founder 2026-12-11)
+- **Every "Show N more matches" / "Show all lines (N)" is the Match analysis white button** (`btn` in
+  `match-analysis-v2.js`): 34px high, padding 0 14, radius 9, the page's lifted tone, 1px 14% white edge, 12.5 / 600 in
+  primary text, centred in its foot on a 6% hairline. Never blue link text. Applied on Match analysis, Head to Head
+  (career matches against a style, Tournament record, Hot lines) and the Database line boxes (`.db3-more`).
+  Also (same day, "put those other show links on the same button too"): Player Profile → Recent form "See all N
+  results" / "Show the last N"; Tournaments → Reports "Show all"; News "Read more" / "Show less" / "Show N more
+  topics"; Series "Show all levels (N)" (Series has no 14% edge token:
+  `--edge-16`).
+  **Test:** no "Show … more matches" on the site is drawn in a link blue; each has a 34px box with a 14% edge.

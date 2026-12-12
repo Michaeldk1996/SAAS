@@ -29,8 +29,9 @@ export function fixture({ now = Date.now(), withAt = false, superbetChecked = no
   const put = (k, meta, p1, p2) => { chart.books[k] = { p1, p2 }; chart.meta[k] = meta; };
   put('Pinnacle +30s', { source: 'Oddspapi', group: 'sharp', clock: 'book tick', checkedAt: iso(now - 4 * 60e3) },
     [[iso(now - 20 * H), 2.5], [iso(now - 2 * H), 2.35]], [[iso(now - 20 * H), 1.578], [iso(now - 2 * H), 1.657]]);
-  // Kibl stores one side per row: never the same timestamp
-  put('Bet105', { source: 'Kibl', group: 'sharp', clock: 'Kibl insert', checkedAt: iso(now - 3 * 60e3) },
+  // Kibl stores one side per row: never the same timestamp. (A second live book; since 2026-12-07 Bet105 itself is only the
+  // Pinnacle row's last source, so the fixture's own-row book is 1xBet.)
+  put('1xBet', { source: 'Kibl', group: 'soft', clock: 'Kibl insert', checkedAt: iso(now - 3 * 60e3) },
     [[iso(now - 10 * H), 2.4], [iso(now - 3 * H), 2.3]], [[iso(now - 10 * H + 60e3), 1.62], [iso(now - 3 * H + 90e3), 1.66]]);
   put('Superbet', { source: 'odds-api.io', group: 'soft', clock: 'vendor updatedAt', checkedAt: iso(superbetChecked) },
     [[iso(now - 8 * H), 2.6]], [[iso(now - 8 * H), 1.5]]);
@@ -104,7 +105,7 @@ test('§6.1 a stale book: NOW "—", no move figure, never green, outside STEAM 
   assert.deepEqual(rowsOf(h).filter(r => [GREEN, RED].includes(nowCol(rowHtml(h, r.book), 'a'))), [], 'no green / red NOW');
   const D = A.aOddsRowsOf(m, { nowMs: now });
   assert.ok(!D.rows.find(r => r.name === 'Superbet').aBest);
-  assert.equal(D.N, 4, 'N = the 4 live books with an open and a now (Pinnacle, Bet105, Betfair Exchange, Betano), never the stale Superbet');
+  assert.equal(D.N, 4, 'N = the 4 live books with an open and a now (Pinnacle, 1xBet, Betfair Exchange, Betano), never the stale Superbet');
   const m2 = fixture({ now, superbetChecked: now - 2 * H });
   m2.oddsMovement.chart.books['Betfair Exchange (recorded by us)'].p1.push([iso(now - 30 * 60e3), 2.2]);
   m2.oddsMovement.chart.books['Superbet'].p1.push([iso(now - 7 * H), 2.1]);         // the stale book shortened too
@@ -145,6 +146,12 @@ test('§6.2 no row mixes two sources: Pinnacle in both feeds draws only Pinnacle
   delete m.oddsMovement.chart.books['Pinnacle +30s'];
   const p2 = A.aOddsRowsOf(m, { nowMs: now }).rows.find(r => r.name === 'Pinnacle');
   assert.equal(p2.key, 'Pinnacle (api-tennis)'); assert.equal(p2.alt, null);
+  // owner 2026-12-07: Bet105 (/ 0.9956 at load) is the Pinnacle row's last source, never a row of its own
+  m.oddsMovement.chart.books['Bet105'] = { p1: [[iso(now - 3 * H), 2.3]], p2: [[iso(now - 3 * H), 1.66]] }; m.oddsMovement.chart.meta['Bet105'] = { source: 'Kibl', group: 'sharp', checkedAt: iso(now - 60e3) };
+  const D3 = A.aOddsRowsOf(m, { nowMs: now });
+  assert.equal(D3.rows.find(r => r.name === 'Pinnacle').alt, 'Bet105');
+  assert.ok(!D3.rows.some(r => /Bet105/.test(r.name)), 'no Bet105 row');
+  delete m.oddsMovement.chart.books['Bet105'];
   assert.deepEqual([p2.aOpen, p2.aNow], [2.45, 2.45]);
 });
 
@@ -175,7 +182,7 @@ test('§6.3 No-vig: both players sum to 100% on every row with a matched pair; n
   assert.equal(nowTxt(betano, 'a'), '\u2014', 'no matched pair -> no no-vig price');
   assert.equal(nowTxt(betano, 'b'), '\u2014');
   assert.ok(h.includes('>Margin removed<') && />Match Winner \u00b7 \d+ books? \u00b7 no-vig</.test(h), 'the card scope names the price mode');
-  const b105 = D.rows.find(r => r.name === 'Bet105');
+  const b105 = D.rows.find(r => r.name === '1xBet');
   assert.deepEqual(b105.ticks.map(t => t.pair), [false, true, true, true]);
   const Dm = A.aOddsRowsOf(m, { nowMs: now });
   assert.equal((Dm.rows.find(r => r.name === 'Pinnacle').margin * 100).toFixed(1), '2.9');
@@ -248,8 +255,8 @@ test('rows: one per bookmaker with odds, plain names, SHARP then SOFT, live firs
   const h = A.buildOddsSection(m);
   assert.deepEqual([...h.matchAll(/class="ma2-group" data-group="([^"]*)"/g)].map(x => x[1]), ['sharp', 'soft']);
   const rows = rowsOf(h);
-  assert.deepEqual(rows.map(r => r.book), ['Pinnacle', 'Betfair Exchange', 'Bet105', 'Betano', 'bet365', 'Superbet']);
-  assert.equal(rows.find(r => r.book === 'bet365').src, 'bet365 (Oddspapi, capture ended 26 Sep)', 'bet365 falls back to the legacy capture');
+  assert.deepEqual(rows.map(r => r.book), ['Pinnacle', 'Betfair Exchange', 'Betano', '1xBet', 'Bet365', 'Superbet']);
+  assert.equal(rows.find(r => r.book === 'Bet365').src, 'bet365 (Oddspapi, capture ended 26 Sep)', 'bet365 falls back to the legacy capture');
   for (const r of rows) { const rh = rowHtml(h, r.book); assert.ok(!/Oddspapi|api-tennis|\+30s|seen by us|not in feed|Kibl/.test(rh.replace(/data-aotip="[^"]*"/g, '').replace(/data-src="[^"]*"/g, '')), r.book); }
   assert.ok(!h.includes('\u2197') && !h.includes('Chart lines') && !h.includes('Sources (Match Winner)') && !h.includes('SAMPLE DATA') && !h.includes('>Sample<'));
   // every book row carries its source on the shared tooltip (data-aotip), never a native title
@@ -268,12 +275,12 @@ test('Q23 — the Market / No-vig hints are the shared tooltip (data-aotip), nev
   }
 });
 
-test('a group is config: moving Bet105 to SOFT is one edit to AODDS_BOOKS', () => {
+test('a group is config: moving Betfair Exchange to SOFT is one edit to AODDS_BOOKS', () => {
   const cfg = constSrc('AODDS_BOOKS').replace(/^\nconst AODDS_BOOKS = /, '').replace(/;$/, '')
-    .replace("{ name: 'Bet105', group: 'sharp'", "{ name: 'Bet105', group: 'soft'");
+    .replace("{ name: 'Betfair Exchange', group: 'sharp'", "{ name: 'Betfair Exchange', group: 'soft'");
   const A = build(undefined, { AODDS_BOOKS: cfg });
   const m = fixture(); A.open(m);
-  assert.equal(rowsOf(A.buildOddsSection(m)).find(r => r.book === 'Bet105').group, 'soft');
+  assert.equal(rowsOf(A.buildOddsSection(m)).find(r => r.book === 'Betfair Exchange').group, 'soft');
 });
 
 test('a completed or started match never reads "no recent data"', () => {
@@ -303,12 +310,12 @@ test('no carry-forward past checkedAt: the line ends at the last check, not the 
 test('no line: the book is not listed — never a dash row, never a zero; no book at all → one line', () => {
   const A = build();
   const m = fixture();
-  delete m.oddsMovement.chart.books['Bet105'];
+  delete m.oddsMovement.chart.books['1xBet'];
   m.oddsMovement.chart.meta['Superbet'].note = 'not recorded — our recording began 26 Sep';
   delete m.oddsMovement.chart.books['Superbet'];
   A.open(m);
   const h = A.buildOddsSection(m);
-  for (const book of ['Bet105', 'Superbet']) assert.ok(!new RegExp('data-book="' + book + '"').test(h), book + ' (no line) is not listed');
+  for (const book of ['1xBet', 'Superbet']) assert.ok(!new RegExp('data-book="' + book + '"').test(h), book + ' (no line) is not listed');
   assert.ok(!/>0\.00</.test(h), 'never a zero');
   // nothing at all -> one line, no rows (the locked design keeps its cards with dashes: no separate reduced view)
   const h0 = A.buildOddsSection({ id: 'x', p1: 'A. B', p2: 'C. D', date: '2026-10-01', time: '10:00', oddsMovement: null, _oddsLoaded: true });
@@ -355,7 +362,7 @@ test('start time: in-play points never draw (the page start is aOddsStartMs)', (
   A.open(m);
   const h = A.buildOddsSection(m);
   assert.ok(!/>9\.50</.test(h) && !/>1\.05</.test(h), 'the 13:00Z in-play tick is not shown');
-  assert.equal(nowTxt(rowHtml(h, 'bet365'), 'a'), '2.00');
+  assert.equal(nowTxt(rowHtml(h, 'Bet365'), 'a'), '2.00');
 });
 
 test('pop-up: real window, tiles from the real series (earliest on ties), book tabs in table order', () => {
@@ -418,14 +425,14 @@ test('the clicked book row is the only marked row (lifted), cleared on close', (
 
 test('STEAM follows the configured threshold; it reads the as-quoted move in both modes', () => {
   const now = Date.now();
-  const m = fixture({ now });          // Pinnacle and Bet105 shortened on p1: 2 books
+  const m = fixture({ now });          // Pinnacle and 1xBet shortened on p1: 2 books
   assert.equal(build(undefined, { AODDS_STEAM: '{ minBooks: 3, minShareOfN: 0, minMovePct: 0 }' }).aOddsRowsOf(m, { nowMs: now }).steam, null);
   assert.equal(build(undefined, { AODDS_STEAM: '{ minBooks: 2, minShareOfN: 0, minMovePct: 0 }' }).aOddsRowsOf(m, { nowMs: now }).steam.text, '2 of 4 books shortened on J. Sinner');
   assert.equal(build(undefined, { AODDS_STEAM: '{ minBooks: 2, minShareOfN: 0.6, minMovePct: 0 }' }).aOddsRowsOf(m, { nowMs: now }).steam, null, '2 < 60% of 4');
   const A = build(undefined, { AODDS_STEAM: '{ minBooks: 2, minShareOfN: 0, minMovePct: 0 }' });
   assert.equal(A.aOddsRowsOf(m, { nowMs: now, novig: true }).steam.text, '2 of 4 books shortened on J. Sinner', 'same in No-vig');
   const m1 = fixture({ now });
-  for (const k of ['Bet105', 'Superbet', 'Betfair Exchange (recorded by us)']) { delete m1.oddsMovement.chart.books[k]; }
+  for (const k of ['1xBet', 'Superbet', 'Betfair Exchange (recorded by us)']) { delete m1.oddsMovement.chart.books[k]; }
   delete m1.oddsMovement.books;
   m1.oddsMovement.chart.books['Pinnacle +30s'] = { p1: [[iso(now - 20 * H), 2.5], [iso(now - 2 * H), 2.5]], p2: [[iso(now - 20 * H), 1.578], [iso(now - 2 * H), 1.5]] };
   const B = build(undefined, { AODDS_STEAM: '{ minBooks: 1, minShareOfN: 0, minMovePct: 0 }' });
@@ -449,7 +456,7 @@ test('a legacy "<Book> (Oddspapi)" key joins that book\'s row as its last fallba
   const m = fixture({ now });
   m.oddsMovement.books.Pinnacle = { p1: [[iso(now - 40 * H), 2.2]], p2: [[iso(now - 40 * H), 1.7]] };
   A.open(m);
-  assert.equal(rowsOf(A.buildOddsSection(m)).filter(r => /Pinnacle/.test(r.book)).length, 1);
+  assert.equal(rowsOf(A.buildOddsSection(m)).filter(r => /^Pinnacle( \(|$)/.test(r.book)).length, 1);
   const pin = A.aOddsRowsOf(m, { nowMs: now }).rows.find(r => r.name === 'Pinnacle');
   assert.equal(pin.key, 'Pinnacle +30s (Oddspapi)');
   delete m.oddsMovement.chart.books['Pinnacle +30s'];
@@ -635,7 +642,7 @@ test('Q10: the Match Winner row is the card book (Now, and the move vs the same 
   assert.deepEqual([nowTxt(t, 'a'), nowTxt(t, 'b')], ['2.30', '1.70']);
   assert.deepEqual([mvTxt(t, 'a'), mvCol(t, 'a')], ['\u22124.2%', RED]);
   assert.deepEqual([mvTxt(t, 'b'), mvCol(t, 'b')], ['+4.9%', GREEN]);
-  assert.ok(t.includes('>bet105<'), 'the row names its book');
+  assert.ok(t.includes('>Pinnacle<'), 'the row names its book');
   const live = A.aOddsRowsOf(m, { nowMs: now }).rows.filter(r => !r.noData && !r.stale).length;
   assert.ok(new RegExp(`>Match Winner \\u00b7 ${live} books \\u00b7 as quoted<`).test(h), 'the Best price scope: N = the books quoting now');
   // the Kibl stream, where newer, is the card's Now (same book)
@@ -662,23 +669,22 @@ test('review item 4: Key factors Odds box = the card book (Open + Now as the til
   assert.ok(before && !/bet105/i.test(before.name), 'no card state: the box picks by its own order (control)');
   m.__testOcs = { book: 'bet105', label: 'Bet105', p1: { open: 2.40, now: 2.30, close: null }, p2: { open: 1.62, now: 1.70, close: null } };
   let r = A.kfOddsBook(m).row;
-  assert.deepEqual([r.name, r.aOpen, r.aNow, r.bOpen, r.bNow], ['Bet105', 2.40, 2.30, 1.62, 1.70], 'the card book, its own Open and Now');
+  assert.deepEqual([r.name, r.aOpen, r.aNow, r.bOpen, r.bNow], ['Pinnacle', 2.40, 2.30, 1.62, 1.70], 'the card book, its own Open and Now');
   m.__testStream = { p1: 2.26, p2: 1.72, book: 'bet105' };
   r = A.kfOddsBook(m).row;
   assert.deepEqual([r.aNow, r.bNow], [2.26, 1.72], 'the newer stream tick, as the tile and the match card');
-  const row = A.aOddsRowsOf(m, { nowMs: now }).rows.find(x => x.name === 'Bet105');
+  const row = A.aOddsRowsOf(m, { nowMs: now }).rows.find(x => x.name === 'Pinnacle');
   assert.deepEqual([row.aNow, row.bNow, row.stale], [2.26, 1.72, false], 'the table row = the card pair');
-  const pin = A.aOddsRowsOf(m, { nowMs: now }).rows.find(x => x.name === 'Pinnacle');
-  assert.ok(pin && pin.aNow !== 2.26, 'another book never takes the card stream');
+  assert.equal(A.aOddsRowsOf(m, { nowMs: now }).rows.filter(x => x.name === 'Pinnacle').length, 1, 'one Pinnacle row: the card book (Bet105 / 0.9956) is that row, never a second one (owner 2026-12-07)');
   delete m.__testStream;
-  const r2 = A.aOddsRowsOf(m, { nowMs: now }).rows.find(x => x.name === 'Bet105');
+  const r2 = A.aOddsRowsOf(m, { nowMs: now }).rows.find(x => x.name === 'Pinnacle');
   assert.deepEqual([r2.aNow, r2.bNow, r2.stale], [2.30, 1.70, false], 'the card state Now on the table row');
   const k = A.kfOddsBook(m).row, ov = 1 / 2.30 + 1 / 1.70;
   assert.deepEqual([+k.nv.a[0][1].toFixed(4), +k.nv.b[0][1].toFixed(4)], [+(2.30 * ov).toFixed(4), +(1.70 * ov).toFixed(4)], 'Key factors Fair = the vig-free price of the pair it prints');
   const done = Object.assign({}, m, { finalScore: { sets: [], winner: 'p1' }, __testOcs: { book: 'bet105', p1: { open: 2.40, now: 2.30, close: 2.18 }, p2: { open: 1.62, now: 1.70, close: 1.79 } } });
-  const r3 = A.aOddsRowsOf(done, { nowMs: now }).rows.find(x => x.name === 'Bet105');
+  const r3 = A.aOddsRowsOf(done, { nowMs: now }).rows.find(x => x.name === 'Pinnacle');
   assert.deepEqual([r3.aNow, r3.bNow], [2.18, 1.79], 'the card close, not the last tick');
-  delete m.__testOcs; m.__testNowPair = { p1: 2.20, p2: 1.75, book: 'bet105', bookName: 'Bet105' };
+  delete m.__testOcs; m.__testNowPair = { p1: 2.20, p2: 1.75, book: 'bet105', bookName: 'Pinnacle' };
   const D = A.aOddsRowsOf(m, { nowMs: now });
   assert.deepEqual(A.aOddsCardTile(m, D).now, [2.20, 1.75], 'tile = the card pair');
   assert.deepEqual([A.kfOddsBook(m).row.aNow, A.kfOddsBook(m).row.bNow], [2.20, 1.75], 'Key factors = the card pair');
@@ -734,8 +740,8 @@ test('pop-up: the shared opened-box shell, closed by its Close button and an out
     assert.match(h, /class="ma2-pop-ov ma-pop-overlay" onclick="if\(event\.target===this\)\{aOddsCloseMv\(\)\}" style="position:fixed; inset:0 0 0 var\(--sf-side, 0px\);/);
     assert.match(h, /class="ma2-pop" style="width:100%; max-width:980px;/, 'the 980 shell');
     assert.match(h, /class="seg ma2-btn ma-pop-x" role="button" tabindex="0" onclick="aOddsCloseMv\(\)"[^>]*>Close</);
-    A.aOddsOpenMv('Bet105');
-    assert.ok(/>Bet105 price movement</.test(A.section()), 'a book-tab switch');
+    A.aOddsOpenMv('1xBet');
+    assert.ok(/>1xBet price movement</.test(A.section()), 'a book-tab switch');
     A.aOddsCloseMv(); assert.ok(!A.section().includes('ma2-pop-ov'), 'closed');
   });
 });

@@ -38,8 +38,8 @@ TEN-151 / TEN-192 rulings that still stand.
 - **Avatars (founder 2026-10-22, deliberately overrides TEN-421's "no photos"):** the player's photo by player ID (`playerPhotoImg(row.key)`, `player-photos.md`) over the initials (`fhIni`), `--inner`, 1px `--edge-10`, white 700, 32px. No ID or no photo = the initials alone. **Test:** `test-ten421-trading.mjs` Data 4 (mutant: photo gone).
 - **Time** = `cardFmtStart` (the card's time, member zone); a live row takes its card's time when the match has today's card (founder R3), else the fixture's Berlin date + time read the same way. Note: the deployed matches.json leaves out matches while they are in play (they return with their final score), so an in-play match usually has no card — no price ("—") and the feed's time.
 - **Price** = the player's Today's Matches card: `_mcNowPair(m)` (the card's Now and book ladder), 2 dp, book named as
-  the card names it (`MC_BOOK_NAMES` → "Bet105", else `mxBookLabel`: "Pinnacle", "bet365"). **The column = the card face, exactly (founder R3):** no Now pair → `—`, including a match that has started and whose book has gone quiet (the card face prints `—` there too; its "last price before the off" lives only in the move view). A live row's card = today's unfinished card of the pair, else a card matches.json flags live — never another day's meeting. A live fixture without such a card → `—`. On 10 Oct 2026 every card was Bet105 (odds-card-state: 815 of 815 rows). **Book casing = the site house style**
-  (TEN-384: "bet365", "Pinnacle", "Bet105"), not the brief's "Bet365" (founder card bafab40e).
+  the card names it (`MC_BOOK_NAMES` → "Bet105", else `mxBookLabel`: "Pinnacle", "Bet365"). **The column = the card face, exactly (founder R3):** no Now pair → `—`, including a match that has started and whose book has gone quiet (the card face prints `—` there too; its "last price before the off" lives only in the move view). A live row's card = today's unfinished card of the pair, else a card matches.json flags live — never another day's meeting. A live fixture without such a card → `—`. On 10 Oct 2026 every card was Bet105 (odds-card-state: 815 of 815 rows). **Book casing = the site house style**
+  (TEN-384: "Pinnacle", "Bet105"; **owner 2026-12-01: "Bet365" with a capital everywhere a member reads it**, which replaces the lowercase "bet365" of TEN-384 and founder card bafab40e. Data keys stay `bet365`.)
 - **Tag** = the tier the figures read (picked per surface, see Splits): TOUR (ATP main tour, qualifying included) or CHAL (Challenger, qualifying
   included) — one tag; tiers are never blended.
 
@@ -105,6 +105,20 @@ red, flipped on inverted metrics; the cell colour, the filter-menu counts and th
   filters held per tab per column; Escape / document click close menus; day switch resets Surface and sort; search =
   case-insensitive substring before sorting. The Tournament drop-down lists the slate's events (canonical names)
   after "All tournaments" and filters the rows (and the field).
+
+- **Owner 2026-12-01 (design pass in chat, each approved from a Before / After picture; newer than the lines above they
+  touch):**
+  - The match-count head reads **"Matches"** (was "n") and its column is **70px** (was 36): one grid
+    `52px 250px 56px 70px 8px repeat(var(--tr-n), 1fr)`.
+  - **The explanation is a "?" at the right end of the control bar** (`.tr-q`, `data-a="help"`, state `S.help`): a click
+    opens "How to read this" (`.tr-qbox`, 380px, one sentence per line); a document click or Escape closes it, and the page
+    never repaints while it is open. **There is no paragraph under the rows any more** (`.tr-foot` is gone; replaces "The
+    footnote says all of this in one paragraph"). The words are the old footnote's, unchanged, plus one line: "TOUR or
+    CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying
+    included."
+  - **A player with no country code shows nothing in front of his name** (was a grey dash).
+  **Test:** `test-ten421-trading.mjs` "Data 1 + copy" (the box's sentences, no `.tr-foot`) and the row check (no `tr-cc`
+  span without a code); `tools/test-trading-colour-directions.js` (the 70px grid).
 
 ## Display (night)
 - Cards (control bar, table head, rows, empty state) = `--card` + `--top-light`, no outline, radius 16. Dividers:

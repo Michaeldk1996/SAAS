@@ -414,8 +414,10 @@ test('ruling 2026-10-16: exact price ties ride BEHIND A FLAG — tieRows / tieNa
 // ---------------------------------------------------------------- the match-stats sheet (shared with Match analysis)
 // the site's lower-is-better list (MATCH_STAT_ORDER) + its reader, sliced with fhSheetBetter (review 2, item 6)
 const LOWER_SRC = `${/\nconst MATCH_STAT_ORDER = \[[\s\S]*?\n\];/.exec(html)[0]}\n${slice('fhLowerIsBetter')}`;
+// owner 2026-12-06: a ratio row draws a bar on a fixed scale, so fhStatBarWidth reads the page's FH_RATIO_SCALE (sliced, never restated)
+const RATIO_SCALE_SRC = /\nconst FH_RATIO_SCALE = [^\n;]*;/.exec(html)[0];
 const rowHtml = tone => new Function('FH_MONO', 'MA_GREY', 'FH_DASH', 'fhEsc', 'FH_BAR_CAP', 'fhSheetTone',
-  `${LOWER_SRC}; ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(
+  `${LOWER_SRC}; ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(
   "font-family:'IBM Plex Mono',monospace;", 'var(--text-label)', 'var(--text-label)', s => String(s), 90, () => tone);
 const cell = (v, txt) => ({ v, txt: txt || String(v), sub: '', title: '' });
 const figs = h => [...h.matchAll(/font-size:15px; font-weight:(\d+); color:([^;]+);">([^<]*)</g)].map(m => [m[3], +m[1], m[2]]);
@@ -461,10 +463,14 @@ test('the H2H page sheet is the Match analysis sheet: the ma2 frame and tone eve
 // The H2H-only branch of the shared sheet must leave Match analysis byte-identical. The outputs below were computed from
 // origin/main BEFORE the rebuild (bsp-consult-dashboard.html at 7bd4e930c = the merge base 40b31f1f8, unchanged) on the
 // same inputs: tone null (Match analysis, Match Stats tab) and 'pp2' (the profile) — sha256 prefix : length.
-const MA_FROZEN = { 'row|null': '2d6497f50f495bb1:6423', 'seg|null': 'baad2201a13f5e45:2880', 'dr|null': '40f154e2dddb0589:717',
-  'row|pp2': '6d0ff9a59d0c66c6:6424', 'seg|pp2': 'baad2201a13f5e45:2880', 'dr|pp2': '40f154e2dddb0589:717', head: '7ea58da2eeb468c1:13766',
+// owner 2026-12-06 ("Match stats — LOCKED"): the rows and the Dominance card were re-frozen on the locked design. Checked
+// against origin/main on the same inputs, the ONLY differences are the lock's: bar ends 1.5px (were 3px), the ratio row
+// draws its bar on FH_RATIO_SCALE (1.15 → 51.7%, 0.87 → 39.1%), and the Dominance card carries that bar inside the box
+// (so 'dr' now differs by tone in its bar colours only). seg / head / frame are origin/main's, unchanged.
+const MA_FROZEN = { 'row|null': 'aefc664a2a572a26:7032', 'seg|null': 'baad2201a13f5e45:2880', 'dr|null': '2d8393560504e295:1325',
+  'row|pp2': 'c10bac37cad56041:7033', 'seg|pp2': 'baad2201a13f5e45:2880', 'dr|pp2': 'becb273009290707:1325', head: '7ea58da2eeb468c1:13766',
   // founder 2026-11-24: a sheet opened outside the modal ('x', on the body) is the locked Match analysis sheet now; the profile's is unchanged
-  frame: '64c313f7c0377c6e:1624' };
+  frame: '57840dd126701d2b:1978' };
 function maOutputs(src) {
   const sl = name => { const start = src.indexOf(`function ${name}(`); assert.ok(start > 0, name); let d = 0, i = src.indexOf('{', start); for (; i < src.length; i++) { if (src[i] === '{') d++; else if (src[i] === '}' && --d === 0) break; } return src.slice(start, i + 1); };
   const cst = name => { const a = src.indexOf(`\nconst ${name} = `) + 1; assert.ok(a > 0, name); let d = 0, i = a; for (; i < src.length; i++) { const c = src[i]; if ('{[('.includes(c)) d++; else if ('}])'.includes(c)) d--; else if (c === ';' && d === 0) break; } return src.slice(a, i + 1); };
@@ -475,6 +481,7 @@ function maOutputs(src) {
     ${cst('FH_BOOK')}${cst('FH_SRC')}${cst('FH_B365_HOVER')}${cst('FH_B365_APPROX_HOVER')}
     ${/\nconst MATCH_STAT_ORDER = \[[\s\S]*?\n\];/.exec(src)[0]}
     ${cst('MA_SEG')}
+    ${cst('FH_RATIO_SCALE')}
     ${['fhLowerIsBetter', 'fhStatBarWidth', 'fhSheetBetter', 'fhSheetRowHtml', 'fhDDMM', 'fhB365Approx', 'fhPxMark', 'fhSrcTitle', 'fhB365Tag', 'fhB365Meta', 'fhSheetHeadHtml', 'maSeg'].map(sl).join('\n')}
     const fhSheetSectionHead = t => '<h4>' + t + '</h4>', maSheetNaNote = () => '', maSheetGateNote = () => '';
     function fhSheetModel(){ return { dr: [{ txt: '1.15', title: 'a' }, { txt: '0.87', title: 'b' }], sections: [], partial: false, gated: false }; }
@@ -511,10 +518,14 @@ const sha = s => createHash('sha256').update(s).digest('hex').slice(0, 16) + ':'
 test('rule 4: Match analysis is unchanged by the H2H sheet branch — with the tone null (and the profile\'s pp2), the rows, the sheet head, maSeg(\'sheet\' | \'pbp\'), the Dominance card and the frame equal origin/main\'s', () => {
   const got = Object.fromEntries(Object.entries(maOutputs(html)).map(([k, v]) => [k, sha(v)]));
   assert.deepEqual(got, MA_FROZEN);
+  // the lock's own test: a ratio of 1.00 fills 45% of its half (FH_RATIO_SCALE 2.00 = FH_BAR_CAP 90%), whatever the other side is
+  const ratioW = (a, b) => [...rowHtml(null)({ label: 'Dominance ratio', kind: 'ratio', a: cell(a), b: cell(b) }).matchAll(/class="fh-sbar" style="height:6px; width:([\d.]+)%/g)].map(x => x[1]);
+  assert.deepEqual(ratioW(1, 0.5), ['45.0', '22.5']); assert.deepEqual(ratioW(1, 3), ['45.0', '90.0'], 'fixed scale, capped at 90%');
+  assert.match(rowHtml(null)({ label: 'Dominance ratio', kind: 'ratio', a: cell(1), b: cell(1) }), /border-radius:1\.5px 0 0 1\.5px;[^]*border-radius:0 1\.5px 1\.5px 0;/, 'bar ends 1.5px');
   const fr = maOutputs(html).frame; assert.equal((fr.match(/class="ma2-sheet"/g) || []).length, 1, 'the body sheet is the locked one, the profile\'s is not');
   // control: the same generator sees the H2H branch — with the tone on 'h2h' the rows differ from the frozen ones
-  const h2hRows = new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => 'h2h');
-  assert.notEqual(h2hRows({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }), new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => null)({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }));
+  const h2hRows = new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => 'h2h');
+  assert.notEqual(h2hRows({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }), new Function('fhSheetTone', `${LOWER_SRC}; const FH_MONO = '', MA_GREY = '', FH_DASH = '', FH_BAR_CAP = 90; const fhEsc = s => String(s); ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')}; ${slice('fhSheetBetter')}; ${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(() => null)({ label: 'Aces', kind: 'count', k: 30, a: cell(9), b: cell(3) }));
 });
 
 // Review 2 item 2: the Player Profile's hand-off (window.pp2OpenMatchSheet) never reuses the Head to Head page's sheet
@@ -702,13 +713,13 @@ test('a hot line opens its meetings (newest first) with Covered / Last five / av
   const open = h.call(h.h2hCard, h.view());
   // founder 2026-11-17: under the rate floor (3 meetings) the Covered tile prints the count as its figure and names the
   // meetings it covered — Sinner −1.5 sets covered only the 2023 Swiss Indoors final
-  assert.match(text(open), /Covered 1 of 3 At Swiss Indoors 2023 Last five 1 of 3 most recent meetings Average/);
+  assert.match(text(open), /Covered 1 of 3 At Swiss Indoors 2023 (› )?As favourite .*?(› )?As underdog .*?Average/);
   const det = [...open.matchAll(/<div class="seg x-row" data-hid="(\d+)" title="Open the match statistics" style="display:grid; grid-template-columns:62px minmax\(0,1\.9fr\) minmax\(0,1fr\) 96px 84px 8px;[^>]*>([\s\S]*?)<\/div>/g)];
   assert.ok(det.length >= 1, 'round 7: the detail grid 62px 1.9fr 1fr 96px 84px 8px');
   assert.match(text(det[0][2]), /^25\.10\.25 /, 'newest first');
   // round 7: the event cell is two lines — the event · round over "<surface> · indoor" (xEvSub, + the season's speed)
   assert.match(det[0][2], /<span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:13px; font-weight:600;[^"]*">Swiss Indoors · F<\/span><span style="font-size:11\.5px; color:var\(--h2h-grey\); white-space:nowrap;">Hard · indoor<\/span><\/span>/);
-  assert.match(text(open), /Bo3 only · newest first · click a meeting for its statistics/, 'the detail head names the line\'s basis');
+  assert.match(text(open), /Sinner v Alcaraz · Best of 3 only · newest first/, 'the box head names the pair and the line\'s basis');
   runH(h, det[0][1]);
   assert.equal(h.sheets.length, 1, 'the row opened the shared sheet (fhOpenSheet)');
   assert.equal(h.sheets[0], h.view().h2h.F[2].mid);
@@ -727,22 +738,22 @@ test('the meetings box: the design grid, newest first by year ("2025 1–0 · 1 
   const box = h.call(h.h2hBoxHTML, h.view());
   const rows = boxRows(box);
   assert.equal(rows.length, 4);
-  rows.forEach(r => assert.equal(r.cols, '48px 12px minmax(0,1.8fr) 36px 40px minmax(0,1.1fr) 46px 46px', 'the design meetings grid (round 7)'));
-  assert.deepEqual(rows.map(r => r.text.slice(0, 9)), ['25.10. Sw', '07.08. Ci', '25.10. Sw', '25.10. Sw'], 'newest first (2025-10, 2025-08, 2024, 2023)');
+  rows.forEach(r => assert.equal(r.cols, '52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr) 46px 46px', 'the design meetings grid (round 7)'));
+  assert.deepEqual(rows.map(r => r.text.slice(0, 9)), ['25.10. W ', '07.08. W ', '25.10. L ', '25.10. W '], 'newest first (2025-10, 2025-08, 2024, 2023), each with its W / L letter (founder 2026-12-11)');
   assert.match(text(box), /2025 2–0 · 2 meetings/);
   assert.match(text(box), /2024 0–1 · 1 meeting/);
   // round 7: Sets and tiebreaks counts finished sets only — the retirement's unfinished 5–0 set is out, and the hover says so
   assert.match(text(box), /Sets and tiebreaks Sets 5–3 Tiebreaks 2–1 · Sinner first/);
   assert.match(box, /<div title="Finished sets only in 1 meeting \(retirement\)" style="[^"]*"><span[^>]*>Sets and tiebreaks</);
   const ret = rows.find(r => /ret\./.test(r.text));
-  assert.match(ret.text, /^07\.08\. Cincinnati Open Hard F — 5–0 ret\. /, 'a retirement: sets "—", the score en-dashed with "ret."');
+  assert.match(ret.text, /^07\.08\. W Cincinnati Open Hard F — 5–0 ret\. /, 'a retirement: sets "—", the score en-dashed with "ret."');
   assert.match(rows[0].text, / 2–1 7-6, 6-7, 6-4 /, 'Sets "pS–oS" (en dash, no spaces); set scores in the site\'s "7-6" form');
-  assert.match(rows[3].text, /^25\.10\. Swiss Indoors Hard · indoor F 2–0 /, 'the 2023 win, under the event\'s one name; round 7: the event cell\'s second line = xEvSub');
+  assert.match(rows[3].text, /^25\.10\. W Swiss Indoors Hard · indoor F 2–0 /, 'the 2023 win, under the event\'s one name; round 7: the event cell\'s second line = xEvSub');
   assert.match(rows[3].html, /<span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:12\.5px;[^"]*">Swiss Indoors<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var\(--h2h-grey\); white-space:nowrap;">Hard · indoor<\/span><\/span>/, 'two lines, the event over its surface');
   rows.forEach(r => { const s = /<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var\(--h2h-grey\);([^"]*)">[^<]*<\/span>\s*<span title=/.exec(r.html); assert.ok(s, 'score cell'); assert.match(s[1], /white-space:normal;/); assert.doesNotMatch(s[1], /ellipsis|nowrap|overflow:hidden/); });
   // the result square: A's win --h2h-up, a loss --h2h-down (from A's side)
-  assert.match(rows[2].html, /border-radius:2px; background:var\(--h2h-down\);/, 'the 2024 loss');
-  assert.match(rows[0].html, /border-radius:2px; background:var\(--h2h-up\);/);
+  assert.match(rows[2].html, /data-h2h-wl title="Lost"[^>]*color:var\(--h2h-down\);">L</, 'the 2024 loss: a red L (founder 2026-12-11), never a dot');
+  assert.match(rows[0].html, /data-h2h-wl title="Won"[^>]*color:var\(--h2h-up\);">W</);
   // a row opens the shared sheet and stays selected (raised + 16% ring) while the box is open
   runH(h, rows[2].hid);
   assert.deepEqual(h.sheets, [rows[2].mid]);
@@ -781,12 +792,12 @@ test('the meetings box tiles: Total points won from the box scores over k of n m
   // founder ruling 9 (2026-11-18) + 20 Nov: the sub is the other player's share only; the meetings counted move to the hover
   assert.match(t, /Total points won 52\.3% Alcaraz 47\.7% Went to a deciding set/, '115 of 220 points from the two box scores on file; the third meeting has none');
   // round 7 (final design "MODAL TILES = FOUR ONLY"): Total points won · Went to a deciding set · Sets and tiebreaks · Favourite won
-  assert.deepEqual([...h.call(h.h2hBoxHTML, h.view()).matchAll(/<span style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\);">([^<]+)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:23px;/g)].map(m => m[1]),
+  assert.deepEqual([...h.call(h.h2hBoxHTML, h.view()).matchAll(/<span style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\);">([^<]+)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:20px;/g)].map(m => m[1]),
     ['Total points won', 'Went to a deciding set', 'Sets and tiebreaks', 'Favourite won'], 'the four tiles in order; no "On <surface>" tile');
   assert.doesNotMatch(t, /On hard|On clay/);
   // Sets and tiebreaks: finished sets from A's side (6-4 6-3 · 4-6 7-6 3-6 · 7-6 6-7 6-4 = 5–3), tiebreaks = the 7–6 sets (2–1)
   assert.match(t, /Sets and tiebreaks Sets 5–3 Tiebreaks 2–1 · Sinner first/);
-  assert.match(h.call(h.h2hBoxHTML, h.view()), /<div title="Sinner leads on points over 2 of 3 meetings with a box score" style="flex:1 1 180px; min-width:max-content;[^"]*border:1px solid color-mix\(in srgb, var\(--h2h-white\) 6%, transparent\);[^"]*"><span[^>]*>Total points won</, 'the counted meetings on the tile hover; a flex tile, 6% edge');
+  assert.match(h.call(h.h2hBoxHTML, h.view()), /<div title="Sinner leads on points over 2 of 3 meetings with a box score" style="flex:1 1 180px; min-width:max-content;[^"]*border:1px solid color-mix\(in srgb, var\(--h2h-white\) 9%, transparent\);[^"]*"><span[^>]*>Total points won</, 'the counted meetings on the tile hover; a flex tile, 9% edge (founder 2026-12-11)');
   assert.equal((h.call(h.h2hBoxHTML, h.view()).match(/<div class="x-boxtiles" style="display:flex; flex-wrap:wrap; gap:10px;">/g) || []).length, 1, 'the tiles are a wrapping flex row');
   assert.match(t, /Went to a deciding set 2 of 3 Sinner won 1, Alcaraz won 1/);
   assert.match(t, /Favourite won 1 of 2 Sinner won as underdog at Swiss Indoors 2025 Meetings /, 'an exact tie is no favourite; the underdog win is named — the sentence ends there');
@@ -927,6 +938,7 @@ test('fix 6: a blank round at the season finals is the round robin ("RR"); Davis
 const drHtml = (tone, dr) => new Function('fhSheetModel', 'fhSheetTone', 'fhSheetBetter',
   `const FH_MONO = "font-family:'IBM Plex Mono',monospace;", FH_DASH = 'var(--text-label)', FH_DASHC = '—';
    const fhEsc = s => String(s), fhSheetSectionHead = t => t, fhSheetRowHtml = () => '', maSheetNaNote = () => '', maSheetGateNote = () => '';
+   const FH_BAR_CAP = 90; ${RATIO_SCALE_SRC} ${slice('fhStatBarWidth')};   // owner 2026-12-06: the Dominance card draws its ratio bars
    ${slice('fhSheetStatsHtml')}; return fhSheetStatsHtml;`)(
   () => ({ dr, sections: [], partial: false, gated: false }), () => tone, new Function(`${LOWER_SRC}; ${slice('fhSheetBetter')}; return fhSheetBetter;`)())({ own: {}, opp: {} });
 const drFigs = h => ['a', 'b'].map(s => { const m = new RegExp(`class="fh-dr-${s}"[^>]*font-size:24px; font-weight:(\\d+); color:([^;]+);[^>]*>([^<]*)<`).exec(h); return m && [m[3], +m[1], m[2]]; });
@@ -990,25 +1002,26 @@ test('round 7: Hot lines — Last 5 · All track, the population line, a basis u
   const h = await pairPage(ms);
   h.state.h2hAllLines = true;
   const c = h.call(h.h2hCard, h.view());
-  assert.match(c, /<span data-hotpop [^>]*>Best line per family · all meetings · 6 meetings<\/span>/);
+  assert.match(c, /<span data-hotpop [^>]*>Best line per market · all 6 meetings<\/span>/);
   const win = c.slice(c.indexOf('data-hotwin'));
   assert.match(win, /font-weight:700; color:var\(--h2h-text\);[^>]*>All<\/span>/, 'All is the default');
   const rows = hotRows(c);
   const basis = rows.map(r => (/data-hotbasis[^>]*>([^<]+)</.exec(r.html) || [])[1]);
   assert.ok(basis.every(Boolean), 'a basis under every count');
-  assert.ok(basis.includes('all 6 meetings') && basis.includes('Bo3 only'), basis.join(' | '));
+  assert.ok(basis.includes('all 6 meetings') && basis.includes('Best of 3 only'), basis.join(' | '));
   const o35 = rows.find(r => /Over 3\.5 sets/.test(r.text));
   assert.ok(o35, 'Over 3.5 sets shows: one best-of-5 meeting');
-  assert.match(o35.text, /1 of 1 Bo5 only/, 'the US Open QF went four sets');
+  assert.match(o35.text, /1 of 1 Best of 5 only/, 'the US Open QF went four sets');
   assert.ok(!rows.some(r => /Over 4\.5 sets/.test(r.text)), 'Over 4.5 sets hidden until a meeting covered it');
+  assert.doesNotMatch(c, /Over 4\.5 sets/, 'nor in the all-lines box (founder 2026-12-11: the full list lives in a box)');
   // Last 5: the window drops the oldest meeting, the population line and the basis follow
   runH(h, hidOf(win, '>Last 5<'));
   assert.equal(h.state.hotWin, 'l5');
   const c5 = h.call(h.h2hCard, h.view());
-  assert.match(c5, /data-hotpop [^>]*>Best line per family · last 5 meetings · 5 meetings</);
+  assert.match(c5, /data-hotpop [^>]*>Best line per market · last 5 meetings</);
   assert.ok(hotRows(c5).map(r => (/data-hotbasis[^>]*>([^<]+)</.exec(r.html) || [])[1]).includes('last 5 meetings'));
   // a five-set meeting shows Over 4.5 sets
   const h5 = await pairPage(ms.concat([{ date: '2025-09-05', won: false, sets: [[6, 4], [3, 6], [6, 3], [2, 6], [4, 6]], t: 'US Open', round: 'F' }]));
   h5.state.h2hAllLines = true;
-  assert.match(hotRows(h5.call(h5.h2hCard, h5.view())).map(r => r.text).join(' | '), /Over 4\.5 sets[^|]*1 of 2 Bo5 only/);
+  assert.match(hotRows(h5.call(h5.h2hCard, h5.view())).map(r => r.text).join(' | '), /Over 4\.5 sets[^|]*1 of 2 Best of 5 only/);
 });

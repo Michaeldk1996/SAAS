@@ -264,7 +264,7 @@
     const field = mean(all), alone = cand.length < 2;
     const dec = m.kind === 'rating' ? 0 : m.kind === 'pct' ? 1 : 2;
     const g = Number((ld.a - field).toFixed(dec)), better = lower ? g < 0 : g > 0;
-    const gapT = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(dec) + (m.kind === 'pct' ? 'pp' : '');
+    const gapT = (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(dec) + (m.kind === 'pct' ? ' pts' : '');   // owner 2026-11-30: "pts", not "pp"
     const gapC = alone || g === 0 ? 'var(--tt-muted)' : better ? 'var(--tt-green)' : 'var(--tt-red)';
     const cap = (lower ? 'Lowest' : 'Best') + ' over the week';
     const why = `${cap}: the best average of ${m.label.toLowerCase()} across the players and rounds shown, among players with at least ${LEAD_MIN} matches with this measure (${elig.length} of ${cand.length}). Field = the mean of every value shown (${all.length}).`;
@@ -425,7 +425,7 @@
       const canAdd = shown.length < pool.length;
       const add = canAdd ? `<span class="tt-rp-addwrap"><span class="tt-rp-add" data-act="add-toggle" data-s="${which}"><span class="tt-rp-addplus">+</span> Add player</span>${addOpen ? `<div class="tt-rp-menu tt-rp-addmenu"><input class="tt-rp-search" data-s="${which}" value="${esc(q || '')}" placeholder="Search players…"><div class="tt-rp-mlist">${options.map(p => `<div class="tt-rp-mopt" data-act="add" data-s="${which}" data-p="${esc(p.name)}">${avatar(p, 22, 10, 8)}${qTag(M, p.q)}<span class="tt-rp-mon">${esc(p.last)}</span><span class="tt-rp-mor">${esc(M.reachedLabel(p))}</span></div>`).join('')}${options.length ? '' : `<div class="tt-rp-mempty">${esc(emptyNote)}</div>`}</div></div>` : ''}</span>` : '';
       filter += ROW('Players', shown.map(p => chipHtml(M, p, isPP && S.ppFocus === p.name, which)).join('') + add
-        + (shown.length < pool.length ? `<span class="tt-rp-link" data-act="show-all" data-s="${which}">Show all</span>` : ''), { start: true });
+        + (shown.length < pool.length ? `<span class="tt-rp-link tt-rp-more" data-act="show-all" data-s="${which}">Show all</span>` : ''), { start: true });
       filter += ROW('Metrics', metrics.html, { start: true });
     } else {
       const order = h2hOrder(M), [A, B] = h2hPair(M);
@@ -632,12 +632,13 @@ ${P} .tt-rp-add{ display:inline-flex; align-items:center; gap:7px; border:1px da
 ${P} .tt-rp-add:hover{ border-color:${W(22)}; color:var(--tt-text); }
 ${P} .tt-rp-addplus{ font-family:${MONO}; font-size:14px; line-height:1; }
 ${P} .tt-rp-link{ font-size:12px; font-weight:600; color:var(--tt-blue); padding:7px 6px; cursor:pointer; }
+${P} .tt-rp-link.tt-rp-more{ display:inline-flex; align-items:center; height:34px; box-sizing:border-box; padding:0 14px; border-radius:9px; background:var(--tt-lifted); border:1px solid color-mix(in srgb, var(--tt-white) 14%, transparent); font-size:12.5px; color:var(--tt-text); white-space:nowrap; }
 ${P} .tt-rp-menu{ position:absolute; top:calc(100% + 6px); z-index:30; background:var(--tt-inset); border:1px solid ${W(16)}; border-radius:12px; padding:5px; box-shadow:var(--tt-shadow-menu); }
 ${P} .tt-rp-addmenu{ left:0; width:260px; }
 ${P} .tt-rp-search{ width:100%; ${lifted} border-radius:8px; padding:7px 10px; outline:none; color:var(--tt-text); font-size:12.5px; font-family:inherit; margin-bottom:6px; }
 ${P} .tt-rp-mlist{ max-height:212px; overflow:auto; scrollbar-width:thin; display:flex; flex-direction:column; }
 ${P} .tt-rp-mopt{ display:flex; align-items:center; gap:10px; padding:6px 9px; border-radius:7px; cursor:pointer; }
-${P} .tt-rp-mopt:hover{ background:var(--tt-hover); }
+${P} .tt-rp-mopt:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-mon{ flex:1; font-size:12.5px; font-weight:600; color:var(--tt-text); }
 ${P} .tt-rp-mor{ flex:none; font-size:10px; color:var(--tt-muted); }
 ${P} .tt-rp-hopt .tt-rp-mor{ font-size:11px; }
@@ -654,7 +655,7 @@ ${P} .tt-rp-preach{ flex:none; font-size:12px; color:var(--tt-muted); white-spac
 ${P} .tt-rp-chev{ flex:none; display:inline-flex; color:var(--tt-muted); transition:transform 0.15s; }
 ${P} .tt-rp-hmenu{ left:0; right:0; max-height:280px; overflow:auto; }
 ${P} .tt-rp-hopt{ display:flex; align-items:center; gap:10px; padding:7px 9px; border-radius:7px; background:transparent; cursor:pointer; }
-${P} .tt-rp-hopt:hover{ background:var(--tt-hover); }
+${P} .tt-rp-hopt:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-hopt.on{ background:var(--tt-lifted); }
 ${P} .tt-rp-hopt.off{ opacity:0.35; }
 ${P} .tt-rp-hon{ flex:1; min-width:0; font-size:12.5px; font-weight:600; color:var(--tt-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -667,6 +668,8 @@ ${P} .tt-rp-rcgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(3
 ${P} .tt-rp-mcard{ border:1px solid ${W(6)}; border-radius:12px; background:var(--tt-inset); padding:16px 16px 14px; min-width:0; }
 ${P} .tt-rp-mhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid ${W(6)}; min-width:0; }
 ${P} .tt-rp-mlabel{ font-size:14px; font-weight:700; color:var(--tt-white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+${P} .tt-rp-mlabel .tt-rp-msub{ display:block; margin-top:2px; }
+${P} .tt-rp-mhead{ min-height:37px; box-sizing:content-box; }   /* every card's head fits the two-line title, so the rows line up */
 ${P} .tt-rp-msub{ font-size:12px; font-weight:500; color:var(--tt-muted); }
 ${P} .tt-rp-ravgl{ font-size:11.5px; color:var(--tt-muted); flex:none; white-space:nowrap; }
 ${P} .tt-rp-ravgl b{ font-family:${MONO}; font-weight:700; color:var(--tt-white); }
@@ -714,7 +717,7 @@ ${P} .tt-rp-hsur.focus{ font-weight:700; }
 ${P} .tt-rp-hcell{ position:relative; display:flex; align-items:center; justify-content:center; height:28px; border-radius:6px; font-family:${MONO}; font-size:10.5px; font-weight:400; color:var(--tt-a3); background:${W(3)}; }
 ${P} .tt-rp-hcell.lead{ background:${W(15)}; box-shadow:inset 0 0 0 1px ${W(18)}; font-weight:700; color:var(--tt-white); }
 ${P} .tt-rp-hcell.live{ cursor:pointer; }
-${P} .tt-rp-hcell.live:hover{ background:${W(18)}; }
+${P} .tt-rp-hcell.live:hover{ /* lift (sf-lift) */  }
 ${P} .tt-rp-hcell.none{ background:transparent; font-size:11px; color:var(--tt-muted); border-radius:0; }
 ${P} .tt-rp-havg{ display:flex; align-items:baseline; justify-content:flex-end; gap:2px; height:28px; border-left:1px solid ${W(6)}; padding-left:4px; }
 ${P} .tt-rp-havg span{ align-self:center; font-family:${MONO}; font-weight:700; font-size:10.5px; color:var(--tt-text); font-variant-numeric:tabular-nums; }

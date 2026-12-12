@@ -30,7 +30,9 @@ function fn(src, name) {
 const HELPERS = ['pbpParseScore', 'pbpSplitSet', 'fhPbpSetModel', 'fhPbpMatchCtx', 'formIni', 'fhIni'].map(n => fn(HTML, n)).join('\n')
   + '\nconst FH_DASHC = "\\u2014"; function fhEsc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c])); }'
   + '\n' + fn(HTML, 'fhSheetSectionHead').replace(/function fhSheetSectionHead/, 'function fhSheetSectionHead') + '\n' + fn(HTML, 'fhSheetPbpHtmlMa2')
-  + '\nlet _fhSheetToneNow = null; function fhSheetTone(){ return _fhSheetToneNow; }';
+  + '\nlet _fhSheetToneNow = null; function fhSheetTone(){ return _fhSheetToneNow; }'
+  // owner 2026-12-06: the Live stats bars follow the Match Stats bar rules, so the renderer reads the shared bar helpers
+  + (() => { const a = HTML.indexOf('\nconst FH_BAR_FLOOR ='), f = HTML.indexOf('\nfunction fhStatBarWidth('); return HTML.slice(a, HTML.indexOf('\n}\n', f) + 2); })();
 
 function boot(block = BLOCK, opts = {}) {
   const els = {};
@@ -279,10 +281,10 @@ test('Stats bars: a side with no figure never hands the other a full bar; untrac
   const row = (player_key, name, won, total, value) => ({ player_key, stat_period: 'match', stat_type: 'Service', ['stat' + '_name']: name, stat_won: won, stat_total: total, stat_value: value });
   const mk = (w, tp) => [row(k1, 'Winners', null, null, String(w)), row(k2, 'Winners', null, null, String(w)), row(k1, 'Unforced errors', null, null, String(w)), row(k2, 'Unforced errors', null, null, String(w)),
     row(k1, 'Total Points Won', 5, tp, '50%'), row(k2, 'Total Points Won', 5, tp, '50%'), row(k1, 'Break Points Saved', 2, 4, '50%')];
-  await both('one-sided bar', s => s.replace("(aNull || bNull || tot <= 0 || !v) ? '0%'", "(isNull || tot <= 0 || !v) ? '0%'"), src => {
+  await both('one-sided bar', s => s.replace("(aNull || bNull) ? '0%'", "(v == null) ? '0%'"), src => {
     const c = boot(src); const m = c.LivePage._vm(Object.assign(JSON.parse(JSON.stringify(f)), { statistics: mk(0, 138) }), 0); c.LivePage._S.scope = 'MATCH';
     const h = c.LivePage._html.stats(m), bps = h.slice(h.indexOf('Break points saved'), h.indexOf('Points per service game'));
-    assert.ok(!/width:100\.0%/.test(bps), 'Break points saved 2/4 v nothing: no full bar');
+    assert.ok(!/width:(?!0%)[\d.]+%/.test(bps), 'Break points saved 2/4 v nothing: no bar on either side (owner 2026-12-06: a bar is its own figure, so the old full bar is now a 50% one)');
     const w = h.slice(h.indexOf('>Winners<') - 600, h.indexOf('>Winners<'));
     assert.match(w, />—</, 'all 0 over 138 points: not tracked');
   });
@@ -301,7 +303,7 @@ test('hover boxes close when the pointer moves anywhere else (the body re-render
 
 // founder 2026-11-26: the in-play price = Bet105 (kibl_live_ml), pushed, shown whatever the feed's delay; a closed market
 // reads "Suspended" as on Bet105; only a stream worker that stopped writing leaves the price out
-test('in-play price: Bet105, each player placed by Kibl\'s name order; Suspended as Bet105 shows it; no guess between fixtures', async () => {
+test('in-play price: Pinnacle (Bet105 / 0.9956), each player placed by Kibl\'s name order; Suspended as the book shows it; no guess between fixtures', async () => {
   const T = Date.now(), iso = ms => new Date(ms).toISOString();
   const state = (o = {}) => ({ now: iso(T), pos: { ins: iso(T - 1000 - (o.lag || 0) - (o.dead || 0)), rcv: iso(T - 900 - (o.dead || 0)) },
     fx: [{ id: 5, name: '777 Lorenzo Musetti vs Yibing Zhou', league: 19, start: '2026-10-09T08:00:00Z',
@@ -311,14 +313,14 @@ test('in-play price: Bet105, each player placed by Kibl\'s name order; Suspended
   const run = (src, o) => { const c = boot(src); c.LivePage._lp.apply(state(o)); c.LivePage._lp.LP.readAt = T; return c; };
   await both('players swapped', s => s.replace('hits.push({ f, a: hi, b: lo })', 'hits.push({ f, a: lo, b: hi })'), src => {
     const c = run(src), m = c.LivePage._vm(board()[0], 0);        // Y. Zhou v L. Musetti: Kibl lists Musetti first
-    assert.equal(JSON.stringify(m.lp.v), '[2.9,1.4]', 'a side unchanged for 20 min is still Bet105\'s price');
+    assert.equal(JSON.stringify(m.lp.v.map(x => +x.toFixed(4))), '[2.9128,1.4062]', 'a side unchanged for 20 min is still the price: Pinnacle = Bet105 / 0.9956 (owner 2026-12-07)');
     const h = c.LivePage._html.card({ m, sig: c.LivePage._sig(m) });
-    assert.match(h, />2\.90</); assert.match(h, />1\.40</); assert.match(h, /Bet105 in-play/);
-    const mh = c.LivePage._html.modalHead(m); assert.match(mh, />2\.90</); assert.match(mh, />1\.40</);
+    assert.match(h, />2\.91</); assert.match(h, />1\.41</); assert.match(h, /Pinnacle in-play/); assert.doesNotMatch(h, /Bet105/);
+    const mh = c.LivePage._html.modalHead(m); assert.match(mh, />2\.91</); assert.match(mh, />1\.41</);
   });
   await both('delay gate back', s => s.replace('return lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;', 'return rcv - ins <= 5000 && lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;'), src => {
     const m = run(src, { lag: 60000 }).LivePage._vm(board()[0], 0);
-    assert.equal(JSON.stringify(m.lp.v), '[2.9,1.4]', 'a worker a minute behind Kibl still shows Bet105\'s price');
+    assert.equal(JSON.stringify(m.lp.v.map(x => +x.toFixed(4))), '[2.9128,1.4062]', 'a worker a minute behind Kibl still shows the price');
   });
   await both('stopped worker ignored', s => s.replace('return lpNow() - rcv <= LIVE_CONST.LP_DEAD_MS;', 'return true;'), src => {
     const m = run(src, { dead: 180000 }).LivePage._vm(board()[0], 0);

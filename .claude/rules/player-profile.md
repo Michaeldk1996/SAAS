@@ -93,7 +93,7 @@ Where a ruling below reverses an older one in this file, the older one is supers
     estimated or missing axis — sit in the DNA (?)); the DNA draws two continuous lines: tour a solid `--text-label` 1.25
     line, the player a 2px `--bar` line over the export's top-down fill (34% → 6%) with ringed vertex dots; no dash.
   - **Colours = the export as drawn, inside the profile only:** `tokens.css` names the export's values apart from the
-    foundation (`--pp-x-*`: card #0E1019, inner #0C0E16, selected #131623, text-soft #C6CCDB, label #8B96B5, pos #3DD68C,
+    foundation (`--pp-x-*`: card #0E1019, inner #0C0E16, selected #131623, text-soft #DDE0EA, label #A3AABE (one palette, founder 2026-11-28; were #C6CCDB / #8B96B5), pos #3DD68C,
     neg #E0616F, link #5B9BFF — the foundation tokens themselves are untouched, `test-ten286-layout.mjs` locks them); the
     profile mount carries `.pp2-x` and its own `PP2_PALETTE_CSS` maps them onto its surfaces (night only). Removing that
     one mapping returns the profile to the foundation palette. Drawer icons are `--link`. Tile strips sit on `--inner`.
@@ -661,3 +661,316 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
 - **Level & round "?" (kept over the export):** the scope chip keeps "Career · W–L · rate · N matches" — the Q1 ruling
   (the baseline is printed so the gap is reproducible, locked by `tools/test-pp2-reconcile.js` Q1/Q2); the export's
   "… by round, level and opponent · click a row for its matches" is not used.
+
+## Drawer usability rulings (founder 2026-11-28) — these post-date the export and win over it
+- **The drawer head stays in view.** Title, page switch and Close are `position:sticky` at the top of the scrolling scrim
+  (`data-pp2-mhead`; the card clips with `overflow:clip`, never a scroll container). All eight drawers share it. The card
+  is `role="dialog" aria-modal="true"` with the drawer title as its label.
+- **Career record figures turn `--link` under the pointer** on top of the hover fill. Keyboard support (Tab / Enter, focus ring) was built on 28 Nov and removed on 29 Nov 2026 at the founder's request: do not add it back.
+- **"Surface not known" is no column.** The seasons that have such a match are listed in one line under Record by
+  season ("Surface not known, counted in Total only: 2026 1–0"), each figure still opening its matches. The line is
+  absent for a player with none. Every season still sums to its total with that line (TEN-449 kept).
+- **One record format:** the en dash everywhere in the drawer (`recordText`), the season table included (was `70/19`).
+- **"Career" once.** The surface section is titled "Record by surface" with the period in its sub-line
+  ("All time · All tiers · 985 matches" / "Last 52 weeks · …"); the period pill reads "All time" (was "Career").
+
+
+- **Founder rulings 2026-12-10 (profile polish).**
+  - **Event names in Recent form, the ledger and every drill group:** a tour-level match prints the site's one event name
+    (`sfEventName`: ATP Finals, Vienna Open, Shanghai Masters); a Challenger / ITF row keeps its own (a Challenger in
+    Rome is never "Italian Open"). Supersedes h2h.md's "not yet renamed: the profile's per-match event labels".
+    A blank round at the ATP Finals / Next Gen Finals reads **RR** (the Head to Head rule); Davis Cup stays a dash.
+    A ledger group with no surface leaves the segment out ("Davis Cup - World Group · 1–0"). **Test:**
+    `tools/test-pp-ledger-names.js`.
+  - **A (?) message opened by hover closes when the pointer leaves** the icon and the message (180 ms), or the profile;
+    one opened by a click stays until closed. **Test:** hover the icon, move away: no message is left on screen.
+  - **Drill box (the box behind a Career record figure):** each tile's support line is ONE line. The list note (shown /
+    walkovers / what the two price columns are) is never loose text under the list: it sits behind a (?) beside the
+    subtitle. Set counts read "2–0".
+  - **Drill tiles carry the needed win rate:** Win rate, As favourite and As underdog read "W–L · needs X%". Needs = the
+    mean of 1 / his closing price over the tile's priced rows (the average win chance the prices implied). *Not* the
+    Market edge band rule (n ÷ Σ price), which holds inside one band only: across mixed prices it read 58.4% for Zverev
+    on hard against 69.1% won and −10.8u. The tile's hover states the priced count and his rate on those matches.
+    **Test:** `tools/test-pp5-r1.js` (needs 59.5% over prices 1.50, 2.40, 1.90, 1.30).
+  - **A tournament named in a profile box opens its Tournaments page** (the Record per tournament link: `tournLinkHtml`,
+    `data-pp2="tourn-page"`, white, underline on hover): the Recent form ledger groups, every drill box's groups, and the
+    event cell / header of the Level & round, Match-up, Market edge, Court speed and Calendar match lists. Only a
+    tour-level event the Tournaments registry holds links; a Challenger / ITF event, Davis Cup and any name the registry
+    lacks stay plain text. Clicking the name never opens the match sheet. **Test:** click a linked name: the
+    Tournaments page opens on that event (`tourxState.tsSel` = its registry key).
+  - **Profile box hover (founder 2026-12-10): the lift, box by box.** The founder picked the **lift** over the gliding
+    light, and the boxes move to it one at a time on his word. **Career record = lift** (`CAREER_HOVER = 'lift'`): a
+    hairline white ring fades in tight round the number (Record by season figures, year labels, the Career row) or round
+    the row (Record by surface) and it rises 1px; it presses down on click. No fill, no blue, no light. The box behind a
+    figure follows it: its two clickable tiles (As favourite / As underdog) and every match row that opens the match
+    stats lift the same way (each row is one subgrid wrapper, `.pp2-dlrow`, so the columns keep the head's). **Every other
+    box keeps the gliding white light for now** (`GLIDE_SEL`: one faint `--text` 7% light that slides to the hovered row,
+    tile or Calendar cell) until he moves it. Neither hover fills a row's own background. **Test:** hover "20–4" in
+    Career record: a ring about 16px wider than the number, `translateY(-1px)`, and no glide element lit.
+  - **Career record filter band (founder 2026-12-10, filter polish).** The window pills read **Last 52 weeks · Career**
+    ("All time" is retired: every other box, the box behind a figure and the Record by surface sub-line say "Career");
+    pills are 12px like the other boxes' filters; the band is 14px top and bottom, 24px from the left so the pills start
+    on the content's edge (supersedes the export careerBand's 11.5px pills and 20/24 band). An idle pill lifts 1px with
+    a brighter edge on hover and presses on click. The tile on the profile keeps "all-time" in its support line.
+    **Test:** `tools/test-pp7.js` "career band".
+  - **Ratings tab stat names (founder 2026-12-10, Ratings polish).** One spelling per stat: the Serve tiles read
+    "1st serve in · 1st serve points won · 2nd serve points won", as the Return tiles and the site's metric names do
+    (the export's "First / Second" on Serve only is retired); "Tiebreaks won"; the Raw rating table is sentence case
+    ("Under pressure", "Dominance ratio", "Elo rating"), the radar prints the same names in caps. **Test:** the tab's
+    text holds no "First serve", "Second serve", "Tie breaks" or "Under Pressure".
+  - **Ratings tab, "Double faults per match" (founder 2026-12-10: "Keep green").** Its difference to the ATP average is
+    coloured by whether it is BETTER, not by its sign: fewer double faults than average is green with a minus ("−0.5"),
+    more is red with a plus. The one place on the profile where a green figure carries a minus; every other difference
+    keeps green = plus, red = minus. **Test:** the tile is `lower: true` in `DNA_TILES.serve`; do not "fix" its colour.
+  - **Calendar record: every tile opens its matches (founder 2026-12-10).** The four tiles above the grid (Best surface ·
+    Best / Worst swing by win rate · Swing opener; in Month view Best / Worst month · Round 1 record) are clickable when
+    they hold a match and open the swing / month match box (`calDrawerV2`, key `tile|<i>`) on exactly the matches the
+    tile's figure is made of, every season, newest edition first, one list per edition ("Roland Garros 2026"). Title =
+    "tile name · pick" ("Best surface · Clay"); the box's Record, Win rate, Yield and priced count equal the tile's.
+    Walkovers are not listed in a tile's box (they are in the season cell's). The match box is 740px with the score
+    track wider than the opponent's (a five-set score was cut at 680). The Swing opener / Round 1 line reads "rest of
+    the swing: 71% · +3.3% yield" (no "win rate": it was cut). **Hover = the lift** (founder 2026-12-10, chosen after trying light and lift side by side): tiles and season cells rise 1px inside a 24% ring, the match rows of the opened box inside a 16% ring; the gliding light is off inside this box (`.pp2-callift`).
+    **Test:** `tools/test-pp6.js` "every calendar tile with matches opens its own matches" (box record = tile record;
+    an unknown tile key opens nothing).
+  - **Calendar match box tiles (founder 2026-12-10; replaces Record · Win rate · Yield · Profit).** Four tiles:
+    **Win rate** (one decimal) over "W–L · N matches"; **Profit at 1u flat** over "yield ±x% · N priced" (under 5
+    priced: "N priced · yield needs 5", profit a dash at 0); **As favourite** and **As underdog**: his win rate in that
+    role over "W–L · needs X%" (needs = mean of 1 / his closing price, as the Career box; role = the row's own closing
+    prices, a tie is neither; priced rows only; none = "No priced matches", not clickable). A role tile is clickable:
+    the list shows only those matches, the tile is marked on, the line under the title says "N matches as favourite ·
+    click the tile again for all matches"; the four tiles keep the whole selection. A role picked in one box never
+    filters another (`state.calRole.key`). **Test:** `tools/test-pp6.js` "As favourite / As underdog are clickable".
+  - **Record per tournament history box (founder 2026-12-10, polish).** Every tile's line under the figure is ONE line
+    (never wrapped): "82% · main draw", "77% · 4 majors", "27 of 53 went over", "66/122 · here −3.2pp" (this major's
+    over-3.5 rate minus the other majors'), "+8.2pt vs market", "N priced · needs 5". An edition with no speed reading
+    carries no Speed chip (was "Speed —"). The loose foot line is gone: "N matches, grouped by edition, newest first.
+    Click a match for its stats." and the price-column legend sit behind the "?" after "Grand Slam · Clay · Career";
+    only the stored-record disagreement line stays visible (a data disclosure). Tile padding stays the design's 13/12.
+    **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15 + "the list note is not behind the ?".
+  - **Profile hover = the lift, everywhere (founder 2026-12-10: "lift it everywhere on the website, since we want
+    uniformity"; supersedes "the lift, box by box" and the gliding light).** Every clickable row, tile and cell of the
+    profile rises 1px inside a thin ring and presses on click: rows a 16% ring (radius 10, their hairline gives way),
+    tiles and cells a 24% ring on their own corners. One rule (`liftCss`, `LIFT_ROWS` / `LIFT_TILES`); the gliding
+    light is off (`PROFILE_HOVER = 'lift'`; `'light'` restores it). No hover fill anywhere. The other pages of the
+    site move to the same lift page by page. **Test:** `tools/test-pp2-reconcile.js` "the profile is not on the lift hover".
+  - **Record per tournament: every edition shows its court speed (founder 2026-12-10).** In the history box, each
+    edition header ("Roland Garros 2026 · Won · 7–0") carries the Speed chip for THAT edition: the venue's reading for
+    the edition's year against that year's surface average, signed, two decimals (the Court speed record's own figure,
+    `spdEditionGap`; Roland Garros 2026 +0.14, 2025 −0.05). The lookup is by the tournament and the edition's year —
+    never by a match row, which carries no event name (that lookup found no venue and every chip read a dash). An
+    event with no rated venue (Davis Cup, Laver Cup, United Cup, ATP Cup, the Olympics, a discontinued event) carries
+    no chip, never "Speed —". **Test:** on a rated event every edition header holds a `data-evsp` chip; the 2026 chip
+    equals the Calendar box's chip for the same event and year.
+  - **Record per tournament history box, non-Slam tiles (founder 2026-12-10; replaces W–L record · Best result · Sets
+    won · Last played · Backing him here).** Five tiles: **W–L record** (the record over "72% · best W 2025": his rate
+    and the best result with its year; no best result on record = the rate alone) · **Sets won** · **As favourite** ·
+    **As underdog** · **Backing him here**. Last played / "N editions listed" is removed. A role tile = his win rate
+    in that role (one decimal) over "W–L · needs X%" (needs = mean of 1 / his closing price, as the Career box). Role =
+    the row's own closing prices on the one Database join; a tie is neither; a walkover and a void / unreadable
+    retirement are out. No priced match = a dash over "no priced matches"; prices loading / failed follow the Backing
+    tile's words. The Slam tiles are unchanged. **Test:** `tools/test-pp2-reconcile.js` §5.3 item 15.
+  - **As favourite / As underdog: one rule everywhere (founder 2026-12-10: "that should be the rule everywhere").**
+    Wherever a box shows As favourite and As underdog tiles above a match list, each tile is his win rate in that role
+    (one decimal) over "W–L · needs X%" (needs = mean of 1 / his closing price), and it is clickable: the list shows only
+    his matches in that role, the tile is marked on, a second click brings every match back; the other tiles keep the
+    whole selection. A role picked in one box never filters another. Applied in: the Career record's box behind a
+    figure (`drill-role`), the Calendar match box (`cal-role`), the Record per tournament history box, non-Slam
+    (`tourn-role`), and the Court speed band (`spd-listrole`). Already a role switch of their own (unchanged): Market
+    edge role cards, Derived lines cards, the Database, Match analysis → Market edge. A role with no priced match is a
+    dash and not clickable. **Test:** `tools/test-pp6.js` (Calendar), `tools/test-pp5-r1.js` (Career).
+    **A clickable role tile shows the site's `›` in its top-right corner** (founder 2026-12-10; grey, turned down and
+    white while its filter is on; out of the flow, so the tile's size and one-line text do not change); a dash tile shows
+    none. **Test:** every `.pp2-drillrole` / `.pp2-calrole` tile's `::after` content is `›`, and a role tile without
+    that class has no `data-pp2`.
+    **Court speed band box: Deciding sets is a filter tile too** (founder 2026-12-10, "Deciding sets also!"): clicking it
+    lists only the matches that went the distance (the tile's own W–L), same `›`, on state and second-click-clears as the
+    role tiles (`spd-listrole`, `data-v="dec"`); no deciders = a dash, not clickable. **Test:** with the tile on, every
+    listed match is a 3-setter (5 at a Slam) and the count equals the tile's W + L.
+    **Versus playing styles archetype box follows the same rule** (founder 2026-12-10: "Split Favourite · underdog into
+    two clickable tiles too … just one sentence under the value so we have uniformity"; supersedes v4 §7's four tiles
+    with tail lines): five tiles — Win rate · Backing him · As favourite · As underdog · Deciding sets — each with ONE
+    line under its figure and no tail; As favourite / As underdog are the win rate over "W–L · needs X%"; those two and
+    Deciding sets filter the list (`fb-role`, `data-v` fav / dog / dec, held on `state.fb.role`, gone when the box
+    closes); an empty set is a dash, not clickable. **Test:** `tools/test-pp4-styles.js` (five labels, no tile has a
+    tail), `tools/test-pp2-reconcile.js`; with a tile on, the list length equals that tile's W + L.
+  - **Match-up record → Record tab polish (founder 2026-12-10).** A dot at the top of the chart carries its label
+    UNDER it (above, "1–0" on a 100% dot ran into the card's title) — only a label that would really leave the chart's
+    top; a Best / Toughest chip stays ABOVE its dot and never sits on the average line; in every Window × Surface combination no chart
+    label touches another label, a dot or the title, and nothing is cut off. With a filter tile on, the archetype box
+    prints the note line of every other filter box ("7 matches as underdog · click the tile again for all matches").
+An archetype he has not faced in the window is left out of the table (founder 2026-12-10: "Yes, hide them"; the
+    Level & round rule), kept only when the whole table would be empty. **Test:** Last 52 weeks · Grass lists only
+    archetypes with at least one match.
+    The title band stays the title only (final 2026-11-26). **Test:** `tools/test-pp4-styles.js` (note line); by eye /
+    script: the ten Last 52 weeks · Career × surface states have no overlapping chart text.
+  - **Match-up record: every "?" carries the key information only (founder 2026-12-10: "takes the whole page").**
+    Record tab: one sentence, the scope chip ("Career · N matches · by the opponent's playing style"), the coverage
+    line and five lines (Dot · Under 5 · vs his avg · Backing him · Click). Playing styles tab: the first sentence of
+    the grid note and at most four lines (Large figure · Small figure · Dash · Small sample); the colours are the
+    legend's. **Test:** neither box is taller than the chart / grid behind it at 1512.
+  - **Match-up record → Playing styles tab polish (founder 2026-12-10).** The drawer's own "?" (it describes the
+    Record tab) is not drawn on this tab — the grid card's "?" is the only one. The open card's average edge follows
+    the grid's band: green above +2, red below −2, white within. "Eight archetypes" carries "Click a style for its
+    match-ups and players".
+**A card opens THE box** (founder 2026-12-10, "Ok do it"; the drop-down under the card is gone): the shared
+    float box (`FB_BUILD.psarch`) — tiles His record against it (the Record tab's own figure for this player, in its
+    window) · Average edge · Best match-up · Worst match-up; one note line; the list Against · bar from the even line ·
+    Matches · Win % · Edge best to worst, rows are NOT links (founder: "why do you make other archetypes clickable"); then the example players by Elo
+    ("they need to be better", same day). Best / Worst are the list's own best and worst, small-sample styles
+    INCLUDED (founder 2026-12-10: "Include them!"; no note line). The four lines on each card follow the same rule: the list's two best
+    and two worst, small-sample styles included ("Yes, include them"). **The eight archetype descriptions are plain
+    sentences with no dash** (founder 2026-12-10: "make sure the text is humanized"; `PS_ARCHETYPES` in the
+    dashboard — this replaces the reference's texts). **Test:** no " — " in any text of the tab. **Test:** `tools/test-pp7.js` "a card opens the box" (control: the drop-down back).
+    Each card row is ONE line ("Strong against  SLB  bar  +16": the word in a fixed 92px track, then the code), so
+    the eight cards are the same height and no taller than their text. The grid's hover box says "2 points under an
+    even split", never "−2 points under".
+  - **Market edge: one hover shape (founder 2026-12-10: "rounded or square but not both").** The All matches · As
+    favourite · As underdog tiles (Match winner and Derived lines) lift with a ROUNDED ring (radius 10), as the
+    odds-band rows under them; no square ring anywhere in the box. **Test:** hover an unpicked role tile: its ring has
+    round corners.
+  - **Backing him = % of bankroll, with the yield under it; never units (founder 2026-12-10: "use % instead of U",
+    "should have been 0.13%", "show both"; replaces "money in units", 2026-11-14).** One scale: a flat 1% of bankroll
+    per match, so a win at 1.13 is +0.13%, a loss −1.00%, and a tile's figure is the sum of its rows (the old units
+    number with a % sign). The yield (profit per bet) sits in the line under the figure wherever a tile has one:
+    "+4.38%" over "+2.6% yield · +3.7pp vs tour". Where there is room for one figure only (a table column, the
+    tournament Backing column) it is the % of bankroll. On: the Market edge role tiles ("yield +2.7% · tour −3.96%"
+    under the figure), the odds-band box and its match list, Level & round, Court speed, Match-up record, Record per
+    tournament, the Calendar tournament box ("Backing him", was "Profit at 1u flat"). Wording says "flat 1% stake" or
+    "flat stake", never "1u". **The Market edge chart is "Running yield"** (founder: "Running yield %"): his yield
+    after each match, axis and total in %; with 40 or more matches the line starts at the 20th (`MK_RUN_FROM`).
+    **Test:** no "+N.Nu" in any profile box; the rows of a box sum to its Backing him tile
+    (`tools/test-draw-record-drill.js` C2, `tools/test-pp4-market.js`, `tools/test-pp4-page.js`).
+  - **Market edge → Derived lines polish (founder 2026-12-10).** The "?" is five lines (Colour · Dot · Push · Retired ·
+    Click a line); it never prints "under undefined matches" (the floor is written as 5). A role tile with no match
+    reads "none in this filter", never "0% of 4". The heat chips, the panel and the thin-sample dimming are unchanged.
+  - **Market edge, the app's list for the website (founder 2026-12-10, from the app's HANDOVER.md).**
+    (1) The Cover rate card's sub-line never repeats the match count: the filters in force, then "N retired, not
+    counted". (2) Surfaces read Hard · Clay · Grass · Indoors on both tabs. (3) The Derived lines subtitle is "Cover
+    rate on each line". (4) Line box tiles: **Cover rate · Expected cover rate ·
+    Last 20 · Reliability** — the first two are a pair: his rate ("459–253 · +10.7pp vs expected") and the field's rate
+    on the same line ("the field on this line"). No "Among his lines" tile (founder: "it's noise"). (5) The line box and the odds-band box carry a **Filters button**: the page's groups
+    (line: Window · Surface · Court speed · Level · His price · Opponent style, no Format; band: Window · Surface ·
+    Format · Court speed · Opponent style · Opponent level; Window = Career · Last 24 months · Last 52 weeks, founder
+    2026-12-10: "add last 52 weeks, last 24 months and career there too"), pre-set to the page's filters, changing ONLY the box (`state.fb.f`); the count
+    beside a choice is this line's / band's matches; a filter that leaves none says "No match in this band with these
+    filters"; Reset returns to all. **Test:** pick a filter in the box, close it: the page's tiles and filters are as
+    before. `tools/test-pp6.js` (the tile, the button), `tools/test-pp7.js` (the meta line).
+    *Not followed:* the panel beside the chips keeps its family caption ("Total games" over "Over 20"): on the website
+    it sits beside all three families, not under one.
+  - **Every Filters menu carries the window (founder 2026-12-10: "Yes, add it").** The page menus of Market edge
+    (Match winner, Derived lines: Career · Last 24 months · Last 52 weeks), Court speed and Calendar (Career · Last 52
+    weeks) open with a "Window" group first; it is the same setting as the window buttons beside the menu, so picking
+    one moves the other, and each choice shows the matches it leaves. The two pop-up menus carry it too (above).
+    **Test:** pick Last 52 weeks in the menu: the buttons read Last 52 weeks; pick Career: they read Career.
+  - **Live trading polish (founder 2026-12-10).** Its Filters button opens the site's ONE Filters menu (rows with a
+    tick and a count, "Reset filters"), no longer its own chip popover with Clear all / Done; groups Window (Career ·
+    Last 24 months · Last 52 weeks, the same setting as the buttons; it never lights "Filters · n", since this page
+    always has a window) · Price role · Format · Level · Opponent style. The surface reads "Indoors". The "?" of Record
+    by situation is four lines. **Test:** `tools/test-situational-render.js` "Filters".
+  - **Live trading situation box (founder 2026-12-10).** Tiles: Rate (the rate over "w of n": Record and Rate are one
+    tile) · Vs tour · As favourite · As underdog. Every Record by situation row that holds a record is a button that
+    opens this box; a dashed row is not. Each row is its own tile (`--card` + 1px `--edge-7`, radius 10, a chevron at
+    its end, columns unmoved); hover changes the edge to `--edge-16` only, never the background. The box's tiles are the
+    other boxes' tiles (sentence-case label, 20px figure, `--pp-x-edge-9` ring, radius 11). On a row that keeps a match list, each role tile is a button that
+    shows only those matches, with a line under the tiles saying so; clicking it again shows all. A point-by-point row
+    keeps no list, so its role tiles are not clickable; with no role split it shows Rate and Vs tour only.
+    **Test:** `tools/test-pp7.js` "spot box tiles", `tools/test-situational-roles.js`.
+  - **Hold / break heatmap box polish (founder 2026-12-10).** Head = the other boxes': title ("Holds of serve by game" /
+    "Breaks of serve by game", following the Hold | Break switch) over ONE grey line (window · surface · matches ·
+    games; no caps line above the title, no second sentence). Tiles = the other boxes' tiles: Service games held /
+    Return games broken · Best game · Weakest game. Legend: "4+ points above the same game across all sets" · "4+
+    points below" · "Under 10 games: count only". The hover on the grey line prints the count with its thousands
+    separator and dates as "18 Dec 2024". The colour rule is unchanged (TEN-417).
+    *Grid (founder 2026-12-11):* the grid stays as built (every cell boxed, rate over "w of n", no gap printed in the
+    cell); only its edges are lighter (plain 4%, coloured 26%). A redraw with outline-free cells and the gap in the cell
+    was rejected the same day: do not bring it back.
+  - **Main page polish (founder 2026-12-11).** Every box's support line fits ONE row at 1512 wide. Live trading reads
+    "66–8 up a set · 4–11 down a set · +6.1pp vs tour · 2026" (was "after set 1" / "from a set down" / "2026 season").
+    Market edge's line opens by naming the figure: "yield · overall 2.65% · +6.6pp vs tour · fav 1.0%". The header's meta
+    line leaves the playing hand out when unknown (a bare dash with no label says nothing).
+    **Test:** `tools/test-match-panel.js` box 8, `tools/test-pp2-reconcile.js` "market box headline", "fix 8".
+  - **Odds-band box (founder 2026-12-10).** Tiles in this order: Win rate · Market expected · Backing him · Losses.
+    Losses carries "expected N.N" (matches × (1 − implied)) so it compares as Win rate does with Market expected.
+  - **An opponent's playing style is read from the styles file as loaded NOW** (2026-12-10): the name → style table is
+    rebuilt when `window.playingStyles` changes; built once before the file landed it left every opponent unlabelled
+    (Match-up record all 0–0) for the session. **Test:** open a profile before `playing-styles.json` answers, then the
+    Match-up record after it has: the archetype rows carry matches.
+  - **Court speed record hovers (founder 2026-12-10: "rounded and not squared … as how it is in record by
+    tournament"; "use the tile instead of the white background color when you go on a match").** A Fast / Medium / Slow
+    row hovers as a tournament row does: radius 10, 16% ring, 1px up (`LIFT_ROWS`). A match row of the band box takes
+    the same lift — a rounded 16% ring 8px outside its text, 1px up, its hairline hidden — and NO hover fill. With a
+    filter tile on, one grey line under the tiles says which and how to clear it ("61 matches as underdog · click the
+    tile again for all matches"), as the tournament history box. **Test:** `.pp2-spdhead` is in `LIFT_ROWS`, not
+    `LIFT_TILES`; no `.pp2-spdrow:hover` rule sets a background; the note line exists iff a filter tile is on.
+  - **Level & round follows the app's list (founder 2026-12-10, "Level & round: what the app changed, for the
+    website").** No figure on the page changes.
+    - *The "?":* seven lines only — Round · Rank · Vs his avg · Vs tour · Highlights · Backing · Source — under the
+      heading "Level & round"; no opening sentence, no scope chip, no Group / Win % / Tiebreaks / Hold / Break / Window
+      lines. Backing reads in units (the site's stake), not the app's 1%. The best-split note stays (Q1: the tile and
+      the box agree). It stays the site's popover; the app's "opens in place" is not copied.
+    - *Highlights:* "Best level" / "Worst level" (picked by the gap vs tour, so never "by win rate"); each box opens
+      its row's matches. "Worst level" keeps its name even when its gap is above the tour (founder
+      2026-12-10: "Keep Worst level"); it is not renamed "Smallest edge" as on Sets & games.
+    - *The match box behind a row (Results):* its own Last 52 weeks · Career switch in the head (`fb-win`; opens on the
+      page's window, never changes the page, clears the role filter); four tiles, one line each: Win rate · Backing him
+      ("±x.x% yield · N priced") · As favourite · As underdog (the one rule: win rate over "W–L · needs X%", filters,
+      note line). A match is on a side only with both closing prices, not a walkover, and the bet standing. No Tour
+      average, no Last 10 here, no Over 3.5 sets tile. List columns: Date · Opponent · Event · Rd · Score · his price ·
+      Opp · Sets ("3–1", white); no per-match P&L.
+    - *Sets & games:* "Tiebreaks won" with "17–6 · 0.43 played per match" (highlight box and row-box tile).
+    - *Tiebreak record box:* the same window switch; columns end Set · TB ("7–6(4)", white) — no Won / Lost word (the
+      square says it); every tile one line ("26–18 · 44 played").
+    - *Tiebreaks won is a filter (founder 2026-12-10):* in the Tiebreak record box the tile lists the tiebreaks he WON
+      (a second click = all; the same state as the All · Won · Lost pills). In a row's Sets & games box the tile lists
+      that row's tiebreaks, one line per tiebreak, with the pills: the W / L square is the TIEBREAK's result, so the
+      opponent column says who he won it against and who he lost it to. **Test:** `test-draw-record-drill.js` C11
+      (won filter = green squares only; the row box lists W + L tiebreaks, green squares = tiebreaks won).
+    - *One line under every value (founder 2026-12-10: "Yes cut them, one line under every value"):* no tile of a
+      row's box carries a second line, on Results, Sets & games and Service alike. Match shape reads
+      "75–10 straight · 25–14 deciding". **Test:** C11 — no tile of the box has a `tail` on any of the three pages.
+    - *Foot:* "18+. Bet responsibly." under the tables.
+    - *Polish pass (founder 2026-12-10: "clean, refine and polish … results, sets & games and service"):* (1) no
+      highlight box line is cut off at 1512 (its bottom line is mono 10.5); (2) a box's meta line never repeats the
+      window — the switch says it once; (3) on the Service page a row's box lists serve figures per match: Aces · DF ·
+      Held ("11/11") · Broke ("1/11"), a dash where the file holds no serve counts; (4) the foot line has 6 / 10px of
+      air. **Test:** C5 (no window word in the meta), C11 (Service columns; a Held figure for every match with counts).
+  - **A match row of every drill box lifts, never fills (founder 2026-12-10, the Court speed ruling applied to the
+    shared box).** In the shared float box (Level & round rows, Tiebreak record, Versus playing styles, Market edge
+    bands) a clickable match row rises 1px inside a rounded 16% ring 8px outside its text; a walkover row does nothing.
+    **Test:** no `.pp2-fbrow` hover rule sets a background; the row's columns start at the same x as the head's.
+    **Its list head is the Court speed band box's head** (founder 2026-12-10: "just implement what you've implemented
+    in court speed record the header there"): caps 10.5 / 700, padding 10 / 9, NO underline of its own (so no stub of
+    line left of "Date" over the empty result column); each row carries ONE unbroken hairline on the row itself, never a
+    border per cell broken at the column gaps. **Test:** a head cell's bottom border is 0; a row's top border is 1px
+    and its cells' is 0.
+    **Test:** `tools/test-draw-record-drill.js` C2, C3, C6, C11, F1, F3, F6–F8 (+ `-mutants`, 22 caught).
+  - **Market edge boxes follow the other boxes (founder 2026-12-10: "clean, refine and polish Market edge").** The two
+    pages (Match winner, Derived lines) are unchanged. The box behind a price band and the box behind a derived line
+    carry centred tiles with ONE line under each figure (supersedes the caps tiles with tail lines, export lock
+    2026-11-26, for these two boxes). Band box: Win rate ("215–30 · −1.4pp vs tour") · **Backing him** (was "On the
+    price"; "−1.9% yield · −1.0pp vs tour") · Market expected ("−1.5pp actual vs implied") · Losses ("shortest 1.07 ·
+    M. Jaziri"); without a tour figure the line ends in the match / priced count. Line box: Cover rate ("459–253 ·
+    +10.7pp vs the field") · Last 20 ("16–4 · +15.5pp vs his rate") · Expected cover rate ("the field on this line") ·
+    Reliability ("reliable · longest miss streak 5"). A rounded zero gap prints "+0.0pp", never "−0.0pp". Rows and
+    list head are the shared box's (lift hover, Court speed head). **Test:** `tools/test-pp6.js` (line box: four
+    labels, no tile has a tail).
+  - **The Filters menu, every box (founder 2026-12-10: "refine polish and clean the filter … when they open").** In an
+    open Filters menu every option row keeps a 10px slot for the tick, shown or not, so (1) the counts of a column
+    sit on one right edge and (2) the tick never leaves its row; no option row is wider than its column (Market edge
+    and Derived lines menus are 580px; the Opponent level "all" option reads "All ranks"); an option lifts on hover
+    (1px up, 16% ring), no hover fill — the selected option keeps its `--selected` ground. **Test:** in each open
+    menu (Market edge, Court speed, Calendar) no row's scrollWidth exceeds its clientWidth and each column has one
+    count right edge.
+    **A group heading starts exactly above its options' text** (founder 2026-12-10: the headings "look a bit more to
+    the left as the values under"). **Test:** in every open menu, the left edge of the heading text equals the left
+    edge of its first option's label (0px).
+  - **The price-column avatar sits level with the list headings (founder 2026-12-10).** In every match-list head the
+    20px initials avatar is centred on the heading text (Date · Opponent · Sets · Opp); every sticky list head carries
+    3px top padding so its top is never cut. **Test:** the avatar's centre is within 0.5px of the "Opp" text's centre,
+    and its top is not above its scroller's top.
+  - **Court speed record: a band opens in a box (founder 2026-12-10, "a box that opens"; supersedes the in-page
+    accordion).** Clicking Fast / Medium / Slow opens that band's matches in a box on top, the tournament history's
+    shell (820 wide, title "Fast courts", the record pill, "72% · 220 matches · speed −0.15 to +0.60", a "?" holding the
+    count note, an X): the four tiles, then the list scrolling under them. The three rows stay rows (no open state, no
+    turned chevron). Every tile is ONE line under its figure: "ROI +4% · 303 priced", "61% won · 111–36 straight sets". The X, Esc and a click outside close it; a click inside never does. One band at a time; all
+    closed by default; a thin band never opens. **Test:** `tools/test-pp4-speed.js` 6–7.

@@ -28,6 +28,16 @@
 - **Until the secret exists every alert keeps its current chat — never dropped.** **Test:** `tools/test-telegram-routing.mjs`
   (controls: the old chat alone, and the pipeline chat with no fallback, are both caught).
 
+## Pipeline bot (owner 2026-12-09)
+- Every message to the pipeline chat is sent by its own bot, "Stennisfy Pipeline" (repo secret `PIPELINE_TELEGRAM_BOT_TOKEN`,
+  Vault `pipeline_telegram_bot_token`), never the Dropping odds bot. Rule: **pipeline chat -> pipeline bot key if set, else the
+  old key** (`TELEGRAM_BOT_TOKEN` / Vault `ten287_telegram_bot_token`); an alert still falling back to its old chat keeps the old key.
+- Workflows: `TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}`
+  beside every pipeline-chat route (also the values copied into Vault `data_alarms_*`, `stale_watch_*`, `ten294_*`). pg_cron senders
+  (`oddspapi-postmatch-pinger.sql`, `ten216-collector-watchdog.sql`) read Vault `pipeline_telegram_bot_token` only when the
+  pipeline chat is used; `ten270-stream-now.yml` action `schema` stores it only when the repo secret is set.
+  Other chats (drops, arbitrage, MTO) keep their keys. **Test:** `tools/test-telegram-routing.mjs`.
+
 ## MTO chat = medical timeouts only (founder brief 2026-11-11)
 - The drops chat stays drops-only: a medical-timeout post goes to its own chat (Vault `mto_telegram_chat_id`) and nowhere else; the
   MTO bot's failure alert goes to the pipeline chat. Rules and test: `.claude/rules/mto.md`.

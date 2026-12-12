@@ -67,8 +67,8 @@ test('H2H ledger: a retirement row shows sets "—" and an en-dash score ("5–0
   const box = h.call(h.h2hBoxHTML, { a: A, b: B, h2h: { F, all: F, surf: 'all', aS: 'Sinner', bS: 'Alcaraz', aName: 'J. Sinner', bName: 'C. Alcaraz', aKey: '1', bKey: '2' } });
   const rows = [...box.matchAll(/data-fh-mid="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)].map(m => text(m[2]));
   assert.equal(rows.length, 2);
-  assert.match(rows[0], /^18\.08\. Cincinnati Open Hard F — 5–0 ret\. — —$/, 'the retirement: sets "—", "5–0 ret."');
-  assert.match(rows[1], /^18\.08\. Cincinnati Open Hard F 2–0 6-4, 7-5 — —$/, 'control: a completed meeting keeps its sets "2–0"');
+  assert.match(rows[0], /^18\.08\. W Cincinnati Open Hard F — 5–0 ret\. — —$/, 'the retirement: sets "—", "5–0 ret."');
+  assert.match(rows[1], /^18\.08\. W Cincinnati Open Hard F 2–0 6-4, 7-5 — —$/, 'control: a completed meeting keeps its sets "2–0"');
 });
 test('R1 review: the Playing styles ledger shows a retirement as the meetings ledger does (sets —, "5–0 ret.")', () => {
   const h = HX.load({ html: SRC, globals: { _careerHistoryShards: {}, _sfDbJoinSt: 'loading', _sfDbJoinP: new Promise(() => {}) } });
@@ -78,8 +78,8 @@ test('R1 review: the Playing styles ledger shows a retirement as the meetings le
   h.state.psRecWin = 'career';   // dated fixture rows: the Career window (round 7 opens the box on Last 52 weeks)
   const card = h.call(h.stylesCard, v);
   const led = [...card.matchAll(/<div class="seg x-row"[^>]*grid-template-columns:52px[^>]*>([\s\S]*?)<\/div>/g)].map(m => text(m[1]));
-  assert.match(led[0], /^07\.08\. Alcaraz F 6–4, 5–0 ret\. — — — ›$/, 'a retirement after a set won: sets "—", never "1–0"');
-  assert.match(led[1], /^21\.10\. Alcaraz F 6-4, 7-5 2–0 — — ›$/, 'control: a completed row keeps "2–0"');
+  assert.match(led[0], /^07\.08\. W Alcaraz F 6–4, 5–0 ret\. — — — ›$/, 'a retirement after a set won: sets "—", never "1–0"');
+  assert.match(led[1], /^21\.10\. W Alcaraz F 6-4, 7-5 2–0 — — ›$/, 'control: a completed row keeps "2–0"');
 });
 
 // R1 review (2026-10-09): four fixes, each pinned to its line (mutants in tools/test-ten402-fix-mutants.js).

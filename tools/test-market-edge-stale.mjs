@@ -27,7 +27,7 @@ const f1 = floorFaults(join(ROOT, 'market-edge'), join(ROOT, 'market-edge-index.
 ok(f1.length === 0, `committed floor: 0 faults (${shardNames(join(ROOT, 'market-edge')).length} shards)` + (f1.length ? ' — ' + f1.slice(0, 3).join('; ') : ''));
 
 // 2 · forced failure, twice
-const DEPS = ['build-market-edge.js', 'build-odds-performance.js', 'market-edge-core.js', 'settlement.js', 'td-identity.js', 'player-profiles.json'];
+const DEPS = ['build-market-edge.js', 'build-odds-performance.js', 'devig.js', 'market-edge-core.js', 'settlement.js', 'td-identity.js', 'player-profiles.json'];
 for (const [label, master] of [['master missing', null], ['master corrupt', '{"meta": {"cols": [']]) {
   const d = mkdtempSync(join(tmpdir(), 'me-stale-'));
   try {

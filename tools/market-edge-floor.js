@@ -41,7 +41,7 @@ function floorFaults(dir = DIR, index = INDEX) {
 function rebuild() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'me-floor-'));
   try {
-    for (const f of ['build-market-edge.js', 'build-odds-performance.js', 'market-edge-core.js', 'settlement.js', 'td-identity.js', 'player-profiles.json']) fs.copyFileSync(path.join(ROOT, f), path.join(d, f));
+    for (const f of ['build-market-edge.js', 'build-odds-performance.js', 'devig.js', 'market-edge-core.js', 'settlement.js', 'td-identity.js', 'player-profiles.json']) fs.copyFileSync(path.join(ROOT, f), path.join(d, f));
     fs.cpSync(DIR, path.join(d, 'market-edge'), { recursive: true });
     // the empty master: the builder's own columns, no row
     fs.writeFileSync(path.join(d, 'database-yield-master.json'), JSON.stringify({ meta: { schema: 1, cols: ['date', 'tournament', 'series', 'surface', 'court',

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
-const FILES = ['bsp-consult-dashboard.html', 'match-analysis-v2.js', 'build-database-yield.js', 'settlement.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js',
+const FILES = ['bsp-consult-dashboard.html', 'match-analysis-v2.js', 'build-database-yield.js', 'settlement.js', 'devig.js', 'td-identity.js', 'build-odds-performance.js', 'market-edge-core.js',
   'build-market-edge.js', 'tools/pinarch.py'];
 const MUTANTS = [
   ['tools/pinarch.py', 'the export drops the cut', "            out[-1]['closeCut'] = fc\n", '            pass\n'],

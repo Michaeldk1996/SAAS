@@ -7,7 +7,6 @@ const html = fs.readFileSync(path.join(ROOT, 'bsp-consult-dashboard.html'), 'utf
 const MUTANTS = [
   ["N1: H2H opens on today's surface", "      h2h: { surf: 'all', allLines: false, stat: null },", "      h2h: { surf: fhSurfName(m.surface) || 'all', allLines: false, stat: null },"],
   ['hot lines: a line with fewer than 3 eligible meetings appears', "  }).filter(x => x.n >= min);", "  }).filter(x => x.n > 0);"],
-  ['hot: results mode off', "  const results = N < FH_HOT_MIN_ELIGIBLE;", "  const results = false;"],
   ['hot: format lock off', "  if (def.bo && def.need !== 'set1' && r.bo !== def.bo) return false;", "  if (false) return false;"],
   ['hot: set-1 lines format-locked', "  if (def.bo && def.need !== 'set1' && r.bo !== def.bo) return false;", "  if (def.bo && r.bo !== def.bo) return false;"],
   ['hot lines: the surface map coloured again', "const FH_SURF = { Hard: 'var(--text-soft)', Clay: 'var(--text-soft)', Grass: 'var(--text-soft)' };", "const FH_SURF = { Hard: 'var(--text-soft)', Clay: 'var(--amber)', Grass: 'var(--text-soft)' };"],
@@ -44,7 +43,12 @@ const MA2_MUTANTS = [
   ['meetings: one group per meeting again', "if (!years.length || years[years.length - 1].y !== y) years.push({ y, rs: [] });", "years.push({ y, rs: [] });"],
   ['rows: a row stops opening the sheet', "(r.wo ? '' : ' onclick=\"fhOpenSheet(\\'' + esc(r.mid) + '\\')\" title=\"Open the match stats\"')", "''"],
   ['drawer: an empty panel opens nothing', "if (S.stat && F.length) {", "if (S.stat && F.length && rowsP.length) {"],
-  ['drawer: sets rows lose " ret."', "r.sets ? r.sets.map(fhSetTxt).join(', ') + (r.ret ? ' ret.' : '') : 'Set scores not on record'", "r.sets ? r.sets.map(fhSetTxt).join(', ') : 'Set scores not on record'"],
+  ['drawer: sets rows lose " ret."', "r.sets ? r.sets.map(fhSetTxt).join(' ') + (r.ret ? ' ret.' : '') : 'Set scores not on record'", "r.sets ? r.sets.map(fhSetTxt).join(' ') : 'Set scores not on record'"],
+  // owner 2026-12-06 (scores without commas): the comma back between sets in the sets panel
+  ['drawer: sets rows joined with a comma again', "r.sets ? r.sets.map(fhSetTxt).join(' ') + (r.ret ? ' ret.' : '') : 'Set scores not on record'", "r.sets ? r.sets.map(fhSetTxt).join(', ') + (r.ret ? ' ret.' : '') : 'Set scores not on record'"],
+  // owner 2026-12-06: Hot lines only from 3 comparable meetings. The tab no longer draws the 1–2 meeting "results" mode, so
+  // the page-side mutant (results = false in fhHotModel) cannot be seen here any more; this one draws 1–2 meetings again.
+  ['hot: results mode off', "    if (HM.mode !== 'rank') return '';   // owner 2026-12-06", "    if (false) return '';   // owner 2026-12-06"],
 ];
 const SUITES = ['test-ten331-h2h.mjs'];
 // Control: the unmutated page must pass, or every "caught" below means nothing.

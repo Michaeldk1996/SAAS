@@ -25,8 +25,8 @@ const SHA = 'a'.repeat(40), OTHER = 'b'.repeat(40);
 // ── unit ──
 const dash = readFileSync(join(ROOT, 'bsp-consult-dashboard.html'), 'utf8');
 const st = stripAuth(dash);
-ok(st.stripped === 2 && !/BSP\.require(Verified|Auth)\(/.test(st.html), 'the shipped dashboard: both sign-in redirect calls removed, nothing else', st.stripped);
-ok(st.html.length - dash.length === 2 * ('/* post-deploy check: sign-in redirect removed */'.length) - "BSP.requireVerified('auth.html?mode=signin', 'verify.html');".length - "BSP.requireAuth('auth.html?mode=signin');".length,
+ok(st.stripped === 2 && !/Stennisfy\.require(Verified|Auth)\(/.test(st.html), 'the shipped dashboard: both sign-in redirect calls removed, nothing else', st.stripped);
+ok(st.html.length - dash.length === 2 * ('/* post-deploy check: sign-in redirect removed */'.length) - "Stennisfy.requireVerified('auth.html?mode=signin', 'verify.html');".length - "Stennisfy.requireAuth('auth.html?mode=signin');".length,
   'the strip changes only those two calls (byte count)');
 ok(metaShas(`<meta charset="UTF-8">\n<meta name="build-sha" content="${SHA}">`).join() === SHA && metaShas('<p>').length === 0, 'build-sha meta read like publish-site.mjs writes it');
 const G = Object.fromEntries(Object.entries(GLOBALS));
@@ -112,8 +112,8 @@ const y = readFileSync(join(ROOT, '.github/workflows/post-deploy-check.yml'), 'u
 ok(/workflow_run:\n\s+workflows: \['Publish site'\]\n\s+types: \[completed\]/.test(y), 'triggers on "Publish site" completing');
 ok(/if: github\.event_name == 'workflow_dispatch' \|\| github\.event\.workflow_run\.conclusion == 'success'/.test(y), 'only after a successful publish (or by hand)');
 ok(/ref: main/.test(y), 'runs the checker from main');
-ok(/node tools\/post-deploy-check\.mjs --alert --expect-run/.test(y) && /TELEGRAM_BOT_TOKEN: \$\{\{ secrets\.TELEGRAM_BOT_TOKEN \}\}/.test(y) && /TELEGRAM_CHAT_ID: \$\{\{ secrets\.TELEGRAM_PIPELINE_CHAT_ID \|\| secrets\.TELEGRAM_CHAT_ID \}\}/.test(y),
-  'the checker with --alert, the publish run id, and the existing Telegram secrets');
+ok(/node tools\/post-deploy-check\.mjs --alert --expect-run/.test(y) && /TELEGRAM_BOT_TOKEN: \$\{\{ \(secrets\.TELEGRAM_PIPELINE_CHAT_ID && secrets\.PIPELINE_TELEGRAM_BOT_TOKEN\) \|\| secrets\.TELEGRAM_BOT_TOKEN \}\}/.test(y) && /TELEGRAM_CHAT_ID: \$\{\{ secrets\.TELEGRAM_PIPELINE_CHAT_ID \|\| secrets\.TELEGRAM_CHAT_ID \}\}/.test(y),
+  'the checker with --alert, the publish run id, and the Pipeline bot (old bot until its key is set)');
 ok(/CHROME_BIN: google-chrome/.test(y) && !/continue-on-error/.test(y) && !/\|\|\s*true/.test(y), 'Chrome on the runner; a failure fails the job (no continue-on-error)');
 console.log(`\ntest-post-deploy-check: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

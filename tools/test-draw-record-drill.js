@@ -210,26 +210,26 @@ H.check('C1 · header: the row\'s name and group, its W–L and win % in the met
   assert.strictEqual(fb.name, 'Semi-finals'); assert.strictEqual(fb.code, 'By round');
   assert(fb.meta.startsWith('44–46 · 48.9% · 90 matches'), fb.meta);
 });
-H.check('C2 · On the price = Σ flat 1u over the counted priced rows, with its priced denominator', () => {
+H.check('C2 · Backing him = Σ flat 1u over the counted priced rows, with its priced denominator', () => {
   const { I } = load();
   const fb = box(I, 'By round|Semi-finals');
-  const t = fb.tiles.find(x => x.label === 'On the price');
+  const t = fb.tiles.find(x => x.label === 'Backing him');
   const S = I.splModel(P), rows = S.groups['By round'].find(x => x.label === 'Semi-finals').rows.filter(r => !r.sc.wo);
   const pr = rows.filter(r => r.cents != null), sum = pr.reduce((a, r) => a + r.cents, 0);
-  const want = (sum < 0 ? '−' : '+') + (Math.abs(sum) / 100).toFixed(2) + 'u';
-  // founder 2026-11-14 ("use units"): the units are the figure, the yield and the priced count the sub line
-  assert(t.fig === want && t.sub.includes('on ' + pr.length + ' of 90 priced'), t.fig + ' / ' + t.sub + ' vs ' + want);
+  const want = (sum < 0 ? '−' : '+') + (Math.abs(sum) / 100).toFixed(2) + '%';
+  // founder 2026-12-10 ("show both"): % of bankroll at a flat 1% stake is the figure, the yield and the priced count the sub line
+  assert(t.fig === want && t.sub.endsWith(' yield · ' + pr.length + ' priced'), t.fig + ' / ' + t.sub + ' vs ' + want);
   return t.fig + ' · ' + t.sub;
 });
 H.check('C3 · prices pending → the tile and the price cells are blank (never 0, never —); failed → "prices unavailable"', () => {
   let I = load({ join: stubJoin('pending') }).I;
   let fb = box(I, 'By round|Semi-finals');
-  const t = fb.tiles.find(x => x.label === 'On the price');
+  const t = fb.tiles.find(x => x.label === 'Backing him');
   assert(/data-pp2-pending="spl-pl"/.test(t.fig), 'pending fig');
-  assert(fb.rows.filter(r => !/wo-row/.test(r.attr || '')).every(r => r.cells[6].html === '' && r.cells[8].html === ''), 'pending price cells not blank');
+  assert(fb.rows.filter(r => !/wo-row/.test(r.attr || '')).every(r => r.cells[6].html === '' && r.cells[7].html === ''), 'pending price cells not blank');
   I = load({ join: stubJoin('failed') }).I;
   fb = box(I, 'By round|Semi-finals');
-  assert.strictEqual(fb.tiles.find(x => x.label === 'On the price').sub, 'prices unavailable');
+  assert.strictEqual(fb.tiles.find(x => x.label === 'Backing him').sub, 'prices unavailable');
 });
 H.check('C4 · newest first, every match of the row listed (no paging)', () => {
   const { I } = load();
@@ -246,14 +246,14 @@ H.check('C5 · Last 52: the box lists that window only (= the Last 52 row)', () 
   const S = I.splModel(P);
   assert(S.rows.every(r => r.m.d >= FX.file.cutoff52), 'a row before the cutoff');
   const a = FX.splits.last52['Best of 3'], fb = box(I, 'Extra stats|Best of 3');
-  assert(fb.meta.startsWith(a.W + '–' + a.L + ' ') && /last 52 weeks$/.test(fb.meta), fb.meta);
+  assert(fb.meta.startsWith(a.W + '–' + a.L + ' ') && fb.win === 'last52' && !/last 52 weeks|career/i.test(fb.meta), fb.meta);   // the window is said once, by the box's switch
 });
 H.check('C6 · a walkover is listed (no sheet hook, no price, no P&L) and is in no W–L', () => {
   const { I } = load();
   const fb = box(I, 'By round|Quarter-finals');
   const wo = fb.rows.filter(r => /data-pp2-wo-row="1"/.test(r.attr || ''));
   assert.strictEqual(wo.length, 2, 'Vienna 2025 v Griekspoor + Acapulco 2021 v Ruud');
-  wo.forEach(r => { assert.strictEqual(r.hook, ''); assert.strictEqual(r.cells[5].html, 'WO'); assert.strictEqual(r.cells[8].html, '—'); });
+  wo.forEach(r => { assert.strictEqual(r.hook, ''); assert.strictEqual(r.cells[5].html, 'WO'); assert.strictEqual(r.cells[8].html, '', 'a walkover has no sets figure'); assert.strictEqual(r.cells[6].html, '—', 'a walkover carries no price'); });
   assert(fb.rows.filter(r => !/wo-row/.test(r.attr || '')).every(r => /data-pp2="draw-sheet"/.test(r.hook)), 'a played row without its sheet');
   const a = FX.splits.career['Quarter-finals'];
   assert(fb.meta.startsWith(a.W + '–' + a.L + ' '), fb.meta);
@@ -300,8 +300,27 @@ H.check('C11 · the tiebreak box: every 7–6 set of the counted matches, Won / 
   assert(fb.meta.includes(n + ' tiebreaks'), fb.meta);
   I.state.lcDrillRes = 'lost';
   fb = box(I, '', 'spltb');
-  assert(fb.rows.every(r => r.cells[8].html === 'Lost') && fb.rows.length < n, 'Lost filter');
+  assert(fb.rows.every(r => r.cells.length === 8 && /var\(--neg\)/.test(r.cells[0].html) && /^[67]–[67](\(\d+\))?$/.test(r.cells[7].html)) && fb.rows.length < n, 'Lost filter; the set score at the right, no Won / Lost words');
+  assert(fb.tiles.every(t => !t.tail), 'one line under every figure');
+  // founder 2026-12-10: the Tiebreaks won tile is a filter (won tiebreaks; a second click = all)
   I.state.lcDrillRes = null;
+  fb = box(I, '', 'spltb');
+  assert(fb.tiles[0].role && fb.tiles[0].hook === 'lc-drill-res' && fb.tiles[0].v === 'won' && !fb.tiles[0].on, 'the tile is not a filter');
+  I.state.lcDrillRes = 'won';
+  fb = box(I, '', 'spltb');
+  assert(fb.tiles[0].on && fb.tiles[0].v === 'all' && fb.rows.length > 0 && fb.rows.every(r => /var\(--pos\)/.test(r.cells[0].html)), 'won filter');
+  I.state.lcDrillRes = null;
+  // … and in a row's Sets & games box it lists that row's tiebreaks (the square = the tiebreak)
+  I.state.splView = 'sets'; I.state.fb = { box: 'spl', v: 'Level|Grand Slams', role: 'tb' };
+  fb = I.FB_BUILD.spl(P, 'Level|Grand Slams');
+  const gs = S.groups.Level.find(x => x.label === 'Grand Slams').s;
+  assert(fb.rows.length === gs.tw + gs.tl && fb.rows.length > 0 && fb.pills.length === 3 && fb.tiles[1].on === true, 'the row box does not list its tiebreaks: ' + fb.rows.length + ' vs ' + (gs.tw + gs.tl));
+  assert.strictEqual(fb.rows.filter(r => /var\(--pos\)/.test(r.cells[0].html)).length, gs.tw, 'squares = tiebreaks won');
+  I.state.splView = 'service'; I.state.fb = null;
+  { const sv = box(I, 'Level|Grand Slams'); assert.deepStrictEqual(sv.head.slice(-4).map(h => h.label), ['Aces', 'DF', 'Held', 'Broke']); const sm = I.splModel(P).groups.Level.find(x => x.label === 'Grand Slams'); const withS = sm.rows.filter(r => !r.sc.wo && Array.isArray(r.m.s) && r.m.s.length >= 9 && r.m.s[3] > 0 && r.m.s[6] > 0).length;
+    assert(sv.rows.every(r => r.cells.length === 10), 'ten cells a row'); assert.strictEqual(sv.rows.filter(r => /^\d+\/\d+$/.test(r.cells[8].html)).length, withS, 'a Held figure for every match with serve counts (' + withS + ')'); }
+  ['sets', 'service'].forEach(v => { I.state.splView = v; I.state.fb = null; assert(box(I, 'Level|Grand Slams').tiles.every(t => !t.tail), v + ': a second line under a figure'); });
+  I.state.splView = 'results'; I.state.fb = null;
   return n + ' tiebreaks';
 });
 
@@ -393,17 +412,17 @@ const boxesOf = h => (h.match(/data-pp2-splbox="[^"]+"/g) || []).map(x => x.slic
 H.check('F1 · final 2026-11-26: 1300 drawer, head card 22/24, boxes (4 · 4 · 3), four blocks in two columns, 44px rows, the export\'s column heads', () => {
   const { I } = load();
   assert.strictEqual(I.MODAL_WIDTH.splits, 1300, 'drawer width');
-  const want = { results: ['Strongest level', 'Weakest level', 'Best round', 'vs Top 10'], sets: ['Tiebreaks', 'Sets won', 'Strongest situation', 'Weakest situation'],
-    service: ['Hold', 'Return games won', 'Aces'] };
-  const heads = { results: 'W–L Win % vs avg vs tour', sets: 'TB won TB / m Games Sets vs avg vs tour',
-    service: 'Aces DF Hold Break vs avg vs tour' };
+  const want = { results: ['Best level', 'Worst level', 'Best round', 'Opponent rank'], sets: ['Tiebreaks won', 'Sets won', 'Strongest situation', 'Weakest situation'],
+    service: ['Hold', 'Return games won', 'Aces', 'Double faults'] };   // founder 2026-11-30: a fourth tile
+  const heads = { results: 'W–L Win % vs his avg vs tour', sets: 'TB won TB / m Games Sets vs his avg vs tour',
+    service: 'Aces DF Hold Break vs his avg vs tour' };
   Object.keys(want).forEach(v => {
     I.state.splView = v;
     const h = I.renderSplitsModal(P);
     assert(/data-pp2-band="v5" style="[^"]*padding:22px 24px;/.test(h), 'head card padding ' + v);
     assert.deepStrictEqual(boxesOf(h), want[v], 'boxes ' + v);
     assert.strictEqual((h.match(/data-pp2-splsec=/g) || []).length, 4, 'four blocks ' + v);
-    assert(/grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:12px;/.test(h), '2-column grid ' + v);
+    assert(/grid-template-columns:repeat\(2,minmax\(0,1fr\)\);grid-auto-rows:1fr;gap:12px;/.test(h), '2-column grid, four equal cards ' + v);
     assert(T(h).includes(heads[v]), 'column heads ' + v);
     assert(/class="pp2-splrow pp2-v5row" style="[^"]*min-height:42px;/.test(h), '42px rows ' + v);
   });
@@ -430,7 +449,7 @@ H.check('F3 · the tour figure = Σ wins ÷ Σ matches of every tracked player i
   // the boxes: largest gap among rows with ≥ MINB matches and a tour figure
   const t = T(h);
   // v5 §0.8: the blue › alone, no "Matches ›" text
-  assert(/Strongest level\s+›\s+Masters 1000/.test(t) && /Weakest level\s+›\s+Grand Slams/.test(t), t.slice(0, 400));
+  assert(/Best level\s+›\s+Masters 1000/.test(t) && /Worst level\s+›\s+Grand Slams/.test(t), t.slice(0, 400));
   assert(/Best round\s+›\s+Quarter-finals/.test(t) && /tour 50\.0%/.test(t) && /tour 30\.0%/.test(t), 'best round / vs Top 10 tour');
   m.I.state.splitScope = 'last52';
   const h2 = m.I.renderSplitsModal(P);
@@ -450,11 +469,11 @@ H.check('F4 · v5 §0.7: vs tour and vs his avg are 12.5 mono 700 (final 2026-11
   assert(gsC.length === 2 && gsC.every(c => /var\(--(pos|neg)\)/.test(c)), 'Grand Slams: vs his avg and vs tour coloured (' + gsC + ')');
   m.I.state.splitScope = 'career';
 });
-H.check('F5 · a zero-match row shows dashes, a grey label, and opens nothing', () => {
+H.check('F5 · a zero-match row is left out of its table (founder 2026-11-29: no row of dashes); played rows stay', () => {
   const { I } = load();
-  const c = cellsOf(I.renderSplitsModal(P), 'Challenger');
-  assert(c.cells.every(x => x === '—'), c.cells.join(' '));
-  assert(!/data-pp2="fb-open"/.test(c.row) && /cursor:default/.test(c.row) && /color:var\(--text-label\)/.test(c.row));
+  const h = I.renderSplitsModal(P);
+  assert(!/data-pp2-splrow="Challenger"/.test(h), 'the zero-match Challenger row is still drawn');
+  assert(/data-pp2-splrow="Grand Slams"/.test(h), 'a played Level row went missing');
 });
 H.check('F6 · §0.1 a box bar is neutral until clicked; the last box clicked stays blue after its match box closes', () => {
   const m = load(); m.W.careerSplitsTour = POOL;
@@ -469,7 +488,7 @@ H.check('F6 · §0.1 a box bar is neutral until clicked; the last box clicked st
   m.I.state.fb = null;
   h = m.I.renderSplitsModal(P);
   assert.strictEqual(bar(h, 'Best round'), 'var(--pp-x-link)', 'still blue after close');
-  assert.strictEqual(bar(h, 'Strongest level'), 'var(--pp-x-bar-neutral)', 'the others stay neutral');
+  assert.strictEqual(bar(h, 'Best level'), 'var(--pp-x-bar-neutral)', 'the others stay neutral');
 });
 H.check('F7 · Sets & games: no tour sets figure exists, so the situation boxes rank nothing (dash + reason); the overall boxes open All matches', () => {
   const m = load(); m.W.careerSplitsTour = POOL; m.I.state.splView = 'sets';
@@ -478,18 +497,32 @@ H.check('F7 · Sets & games: no tour sets figure exists, so the situation boxes 
   const v = /data-box="splbox" data-v="([^"]+)" data-pp2-splbox="Sets won"/.exec(h)[1];
   const fb = m.I.FB_BUILD.splbox(P, v);
   assert.strictEqual(fb.name, 'All matches'); assert.strictEqual(fb.rows.length, m.I.splModel(P).rows.length);
-  const tb = /data-box="splbox" data-v="([^"]+)" data-pp2-splbox="Tiebreaks"/.exec(h)[1];
+  const tb = /data-box="splbox" data-v="([^"]+)" data-pp2-splbox="Tiebreaks won"/.exec(h)[1];
   assert.strictEqual(m.I.FB_BUILD.splbox(P, tb).name, 'Tiebreak record');
   m.I.state.splView = 'results';
 });
-H.check('F8 · match box: Grand Slams 4th tile = Over 3.5 sets; Tour average = the pool, else 50% (founder 2026-11-14: follow design); Service tiles renamed', () => {
-  const m = load(); m.W.careerSplitsTour = POOL;
+H.check('F8 · match box (founder 2026-12-10): Win rate · Backing him · As favourite · As underdog, one line each; the role tiles filter; its own window; Service tiles renamed', () => {
+  // every third match priced with him as the underdog (the default fixture prices him the favourite everywhere)
+  const m = load({ join: (k, n, rows) => { rows.forEach((r, i) => { if (/W\/O/.test(r.m.sc)) return; r.price = i % 3 ? 1.5 : 2.6; r.oppPrice = i % 3 ? 2.6 : 1.5; r.book = 'P'; }); return 'ready'; } }); m.W.careerSplitsTour = POOL;
   let fb = box(m.I, 'Level|Grand Slams');
-  const o35 = m.I.splModel(P).groups['Extra stats'].find(x => x.label === 'Over 3.5 sets').s;
-  assert.strictEqual(fb.tiles[3].label, 'Over 3.5 sets'); assert.strictEqual(fb.tiles[3].fig, o35.w + '–' + o35.l);
-  assert.strictEqual(fb.tiles[1].fig, '50.0%', 'tour = the pool');
-  fb = box(m.I, 'Level|ATP 250');
-  assert.strictEqual(fb.tiles[1].fig, '50.0%', 'no pooled figure: the reference\'s 50%'); assert.strictEqual(fb.tiles[3].label, 'Last 10 here');
+  assert.deepStrictEqual(fb.tiles.map(t => t.label), ['Win rate', 'Backing him', 'As favourite', 'As underdog']);
+  assert(fb.tiles.every(t => !t.tail), 'a second line under a figure');
+  const S = m.I.splModel(P), rows = S.groups.Level.find(x => x.label === 'Grand Slams').rows.filter(r => !r.sc.wo && r.cents != null && r.oppPrice != null);
+  const dog = rows.filter(r => +r.price > +r.oppPrice), w = dog.filter(r => r.won).length;
+  assert(dog.length > 0, 'vacuous: no underdog match in the fixture');
+  const need = 100 * dog.reduce((a, r) => a + 1 / +r.price, 0) / dog.length;
+  assert.strictEqual(fb.tiles[3].fig, (100 * w / dog.length).toFixed(1) + '%');
+  assert.strictEqual(fb.tiles[3].sub, w + '–' + (dog.length - w) + ' · needs ' + need.toFixed(1) + '%');
+  const all = fb.rows.length;
+  m.I.state.fb = { box: 'spl', v: 'Level|Grand Slams', role: 'dog' };
+  fb = m.I.FB_BUILD.spl(P, 'Level|Grand Slams');
+  assert(fb.rows.length === dog.length && dog.length < all && fb.tiles[3].on === true && /as underdog/.test(fb.foot), 'the underdog tile does not filter the list');
+  // its own window: opens on the page's, a switch changes the box only
+  assert.strictEqual(fb.win, 'career');
+  m.I.state.fb = { box: 'spl', v: 'Level|Grand Slams', win: 'last52' };
+  fb = m.I.FB_BUILD.spl(P, 'Level|Grand Slams');
+  assert(fb.win === 'last52' && fb.rows.length < all && m.I.state.splitScope !== 'last52', 'the box window');
+  m.I.state.fb = null;
   m.I.state.splView = 'service';
   fb = box(m.I, 'Level|Grand Slams');
   assert.deepStrictEqual(fb.tiles.slice(0, 2).map(x => x.label), ['Service games held', 'Return games won']);

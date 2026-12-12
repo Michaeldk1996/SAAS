@@ -41,6 +41,22 @@ this file wins.
    Odds Market / No-vig hints (founder Q23), the Weather day cards (Q22) and the H2H "+N" style hints.
    **Test:** a grep finds no tab-local row renderer in the dashboard; every row's onclick opens the sheet; Esc on an
    opened box leaves the modal open.
+   **Owner 2026-12-01 (design pass in chat, approved from Before / After pictures: "I agree on all"; newer than the
+   native-`title` line above and than every "pp" / "pt" wording in the modal rules):**
+   (1) every "?" (`help()`, class `ma2-q`) opens the click box "How to read this", one sentence per line — the page's
+   one handler and box (`.sm-q, .ma2-q` → `.sm-qbox`, z-index 110 so it sits above the modal; it opens rightwards from
+   the mark); the `title` stays as the text source and is taken off on hover; a click anywhere or a scroll closes it.
+   (2) a member reads " pts", never "pp" or "pt": Edge (Market edge row, band tiles, Key factors tile — there "pts"
+   sits small beside the figure on one line), "Against all", the Model box gaps and net adjustment, "x.x pts vs tour
+   avg" / "x.x pts tour", the Tournament Backing tile "+Y.Y pts vs market"; the Market edge Edge column is 68px.
+   (3) nothing cut off: a Key factors hot-line label and the Tournament tiles' sub-line wrap instead of ending in "…";
+   the Recent form Hot lines block sits under the stats (not pushed to the bottom) so both players' lists start level.
+   (4) the opponent's price column is headed "Opp." everywhere in the modal (never "Opp"); the Key factors Odds box
+   writes the book "Bet365" also for the match's own stored price; the Key factors DNA row's native hover breaks its
+   lines (never a literal "<br>" or "&gt;").
+   **Test:** the `helps()` readers in `test-ten310` / `test-ten336` find the help only with `class="ma2-q"`; the "pts"
+   pins in `test-ten314-gate`, `test-ten332`, `test-ten336`, `test-ten341`. Not changed: the profile's own wording
+   (`player-profile-v2.js`, "+Y.Ypt vs market").
 
 - **Undrawn states** (TEN-312 `design-gaps`) never block a tab: use the nearest existing pattern in the design file, mark
   the code `// DESIGN GAP Gn`, and list it in the tab report. Never invent a new visual pattern. The TEN-312
@@ -170,7 +186,7 @@ this file wins.
   server lost.
 
 ## Metrics with no formula before TEN-312 (D6)
-- **Per-tournament "+Y.Ypt vs market"** = the player-scope rule (`build-market-edge.js` `summarise`: actual win %
+- **Per-tournament "+Y.Y pts vs market"** (worded "pts" in the modal, owner 2026-12-01; the figure is unchanged) = the player-scope rule (`build-market-edge.js` `summarise`: actual win %
   − mean de-vigged implied %) applied to that player's rows at the event, **n ≥ 5**, prices from the **one Database
   join** (`trModelOf`, `bsp-consult-dashboard.html` — the rows the Backing tile sums: Pinnacle closing, else Bet365
   closing, per match, the source-by-period rule in `odds.md` "Pinnacle closing source by period"; founder F6,
@@ -397,5 +413,12 @@ this file wins.
 - **`point-by-point-cache.json` is irreplaceable:** api-tennis no longer returns tiebreak point rows for past
   matches. A from-scratch rebuild must not drop stored tiebreak points. **Test:** a rebuild over a cache holding
   tiebreak points fails if any stored tiebreak point row disappears.
+- **The point-by-point archive keeps growing, weekly** (founder 2026-12-11). `boxscore-archive/` (one gzipped file per
+  tier-week, ATP 265 + Challenger 281, TEN-323) is the permanent store of every finished match's point log; the Actions
+  cache is not. `boxscore-archive.yml` (Mon + Wed) runs `tools/tier-page-sweep.js`: every settled whole week without a
+  file is fetched and committed; an existing file is never rewritten; a week still missing after the run fails it (Telegram
+  via `job-fail-alert.yml`); an empty week is re-asked for 21 days before it is stored as `{}`. The tiebreak floor stays the
+  protected copy of tiebreak rows. **Test:** `tools/test-ten323-tier-sweep.js` 11–13 (grace, missing list, the real tool
+  on a fake feed: a failed page exits 1, a recent empty week is not written).
 - **`dna-apitennis-ratings.json` is rebuilt on a schedule from the current roster** (no absolute paths, never the
   committed July `player-profiles.json`). Playing style does not ship before this lands.

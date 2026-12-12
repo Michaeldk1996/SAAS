@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <!-- TEN-376 foundation: theme first (sets data-theme before paint), then the one colour file. -->
 <script src="./theme.js"></script>
 <link rel="stylesheet" href="./tokens.css">
@@ -110,17 +111,6 @@
   .sf-item:focus-visible, .sf-userchip:focus-visible, .sf-menu a:focus-visible, .sf-menu button:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
   .sf-menu-who{ display:flex; align-items:center; gap:11px; }
   .sf-menu-who .sf-userinfo{ display:flex; }
-  .sf-menu-theme{ display:flex; flex-direction:column; gap:6px; }
-  .sf-menu-cap{ font-family:var(--font-words); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-label); }
-  /* Night · Day · Auto = the darker track (theme.js renders it into [data-sf-theme-switch]) */
-  .sf-theme-seg{ display:flex; gap:2px; padding:3px; background:var(--card); border:1px solid var(--edge-6); border-radius:10px; }
-  .sf-theme-opt{ flex:1; height:30px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px; padding:0;
-    border:1px solid transparent; border-radius:8px; background:transparent; color:var(--text-label);
-    font-family:var(--font-words); font-size:11.5px; font-weight:700; cursor:pointer; }
-  .sf-theme-opt svg{ width:14px; height:14px; flex:none; stroke:currentColor; stroke-width:1.6; }
-  .sf-theme-opt:hover{ color:var(--text); }
-  .sf-theme-opt.on{ background:var(--inner); border-color:var(--edge-10); color:var(--text); }
-  .sf-theme-note{ margin:6px 2px 0; font-family:var(--font-words); font-size:10.5px; color:var(--text-label); }
   .sf-upgrade, .sf-upgrade:hover{ display:flex; align-items:center; justify-content:center; height:36px; border-radius:10px;
     background:var(--pro); color:var(--pro-text); font-family:var(--font-words); font-size:12.5px; font-weight:700;
     white-space:nowrap; text-decoration:none; cursor:pointer; }
@@ -145,16 +135,22 @@
     .sf-sidebar:hover .sf-chev, .sf-sidebar:has(:focus-visible) .sf-chev{ display:block; }
     .sf-sidebar:hover .sf-userinfo, .sf-sidebar:has(:focus-visible) .sf-userinfo{ display:flex; }
   }
-  /* mobile: the rail is a static block above the page, laid out open; overlays cover the full width */
+  /* mobile (founder 2026-11-28): the rail is one compact bar above the page: logo, the pages in a row that swipes sideways
+     (icons, the open page also shows its name), avatar. The open block it replaces filled the whole first phone screen.
+     The avatar menu opens downwards from the bar; overlays cover the full width. */
   @media (max-width:900px){
     :root{ --sf-side:0px; }
-    .sf-sidebar{ position:static; width:auto; padding:0; }
-    .sf-panel{ border-radius:26px; }
-    .sf-nav{ gap:10px; overflow:visible; }
-    .sf-item{ height:42px; }
-    .sf-glabel, .sf-lbl, .sf-chev{ display:block; }
-    .sf-userinfo{ display:flex; }
-    .sf-menu{ left:0; bottom:calc(100% + 8px); }
+    .sf-sidebar{ position:static; width:auto; padding:10px 10px 0; }
+    .sf-panel{ flex-direction:row; align-items:center; gap:4px; padding:6px 8px; border-radius:20px; }
+    .sf-brand{ align-self:center; }
+    .sf-logo{ width:28px; height:28px; margin:0 6px 0 4px; }
+    .sf-nav{ flex:1; flex-direction:row; gap:2px; padding:9px 0 0; margin-top:-9px; overflow-x:auto; overflow-y:hidden; }   /* 9px: room for the count / lock badges */
+    .sf-group{ flex-direction:row; gap:2px; flex:none; }
+    .sf-item{ width:auto; height:40px; gap:8px; padding:0 11px; }
+    .sf-item.active .sf-lbl{ display:block; }
+    .sf-foot{ margin:0; padding:0; }
+    .sf-userchip{ height:40px; padding:0 2px; }
+    .sf-menu{ left:auto; right:0; bottom:auto; top:calc(100% + 10px); }
   }
   /* sf-rail:end */
 
@@ -245,6 +241,7 @@
   .dd-check{ width:16px; height:16px; border-radius:4px; border:1px solid var(--edge-6); flex:none; display:grid; place-items:center; color:var(--text); }
   .dd-check svg{ width:11px; height:11px; stroke:currentColor; stroke-width:2.4; fill:none; opacity:0; }
   .dd-opt.sel .dd-check{ background:var(--bar); border-color:var(--edge-16); }
+  .dd-logo{ width:16px; height:16px; border-radius:4px; flex:none; margin-right:-3px; }
   .dd-opt.sel .dd-check svg{ opacity:1; }
   select.dd-btn{ -webkit-appearance:none; appearance:none; padding-right:34px; background-image:none; }
   .tz-wrap{ position:relative; }
@@ -295,6 +292,11 @@
   .pw-grid input:focus{ border-color:var(--sf-brand-line); }
   .warn{ font-size:13px; color:var(--sf-neg); background:color-mix(in srgb, var(--neg) 7%, transparent); border:1px solid color-mix(in srgb, var(--neg) 30%, transparent);
     border-radius:9px; padding:12px 14px; max-width:520px; }
+  /* dropping odds alerts (owner 2026-12-07) */
+  .drop-code{ font-family:var(--sf-font-mono); font-size:12.5px; color:var(--text); background:var(--inner);
+    border:1px solid var(--edge-6); border-radius:8px; padding:9px 13px; user-select:all; }
+  .drop-size{ width:64px; min-width:0; box-sizing:border-box; text-align:right; cursor:text; }
+  .drop-unit{ font-size:12.5px; color:var(--text-label); }
   .msg{ font-size:12.5px; margin-top:10px; min-height:15px; }
   .msg.ok{ color:var(--text-soft); } .msg.err{ color:var(--text); }   /* status is words, not green/red (TEN-376) */
   .flag{ font-family:var(--sf-font-ui); font-size:12px; color:var(--text-label); }
@@ -318,25 +320,34 @@
 <!-- ===== GLOBAL SIDEBAR (Stennisfy app shell) ===== -->
 <aside class="sf-sidebar">
   <div class="sf-panel">
-  <a class="sf-brand" href="bsp-consult-dashboard.html">
+  <a class="sf-brand" href="./">
     <img class="sf-logo" src="assets/ring-transparent.png" alt="Stennisfy" width="34" height="34">
   </a>
   <nav class="sf-nav">
     <div class="sf-group" role="group" aria-label="Analyse">
       <div class="sf-glabel">Analyse</div>
-      <a class="sf-item" href="bsp-consult-dashboard.html#matches" aria-label="Matches"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h14M3 10h14M3 13.5h14"/></svg></span><span class="sf-lbl">Matches</span></a>
-      <a class="sf-item" href="bsp-consult-dashboard.html#picks" aria-label="Picks"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13ZM7.3 10.2l1.9 1.9 3.6-4"/></svg></span><span class="sf-lbl">Picks</span></a>
+      <a class="sf-item" href="./?open=matches" aria-label="Matches"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h14M3 10h14M3 13.5h14"/></svg></span><span class="sf-lbl">Matches</span></a>
+      <a class="sf-item" href="./?open=live" aria-label="Live"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3M6.8 6.8a4.5 4.5 0 000 6.4M13.2 6.8a4.5 4.5 0 010 6.4M4.6 4.6a7.6 7.6 0 000 10.8M15.4 4.6a7.6 7.6 0 010 10.8"/></svg></span><span class="sf-lbl">Live</span></a>
+      <a class="sf-item" href="./?open=trading" aria-label="Trading Report"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5 7 10l3 2.5 4-7M13 3.5h3.5V7"/></svg></span><span class="sf-lbl">Trading Report</span></a>
+      <a class="sf-item" href="./?open=drops" aria-label="Dropping Odds"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5 8 10l3-2.5 5.5 6M16.5 9.5v4h-4"/></svg></span><span class="sf-lbl">Dropping Odds</span></a>
+      <a class="sf-item" href="./?open=series" aria-label="Series"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5c2.5 0 3.2-3.4 5-3.4s2.3 2.2 4 2.2 2.6-4.8 5-4.8"/></svg></span><span class="sf-lbl">Series</span></a>
     </div>
     <div class="sf-group" role="group" aria-label="Research">
       <div class="sf-glabel">Research</div>
-      <a class="sf-item" href="bsp-consult-dashboard.html#players" aria-label="Players"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10a3 3 0 100-6 3 3 0 000 6ZM4.5 16a5.5 5.5 0 0111 0"/></svg></span><span class="sf-lbl">Players</span></a>
-      <a class="sf-item" href="bsp-consult-dashboard.html#tournaments" aria-label="Tournaments"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8v3a4 4 0 01-8 0V4ZM10 11v3M7.5 16.5h5"/></svg></span><span class="sf-lbl">Tournaments</span></a>
+      <a class="sf-item" href="./?open=players" aria-label="Players"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10a3 3 0 100-6 3 3 0 000 6ZM4.5 16a5.5 5.5 0 0111 0"/></svg></span><span class="sf-lbl">Players</span></a>
+      <a class="sf-item" href="./?open=h2h" aria-label="Head to Head"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12M13 4v12M3.5 8.5h3M13.5 11.5h3"/></svg></span><span class="sf-lbl">Head to Head</span></a>
+      <a class="sf-item" href="./?open=tournaments" aria-label="Tournaments"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8v3a4 4 0 01-8 0V4ZM10 11v3M7.5 16.5h5"/></svg></span><span class="sf-lbl">Tournaments</span></a>
+      <a class="sf-item" href="./?open=database" aria-label="Database"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.4c3 0 5.4.8 5.4 1.9v9.4c0 1.1-2.4 1.9-5.4 1.9s-5.4-.8-5.4-1.9V5.3c0-1.1 2.4-1.9 5.4-1.9ZM4.6 5.3c0 1.1 2.4 1.9 5.4 1.9s5.4-.8 5.4-1.9M4.6 10c0 1.1 2.4 1.9 5.4 1.9s5.4-.8 5.4-1.9"/></svg></span><span class="sf-lbl">Database</span></a>
     </div>
     <div class="sf-group" role="group" aria-label="Insights">
       <div class="sf-glabel">Insights</div>
-      <a class="sf-item" href="bsp-consult-dashboard.html#edge" aria-label="Stennisfy Model"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.9 3.9 4.3.6-3.1 3 .7 4.3L10 16.8 6.3 18.8l.7-4.3-3.1-3 4.3-.6z"/></svg></span><span class="sf-lbl">Stennisfy Model</span></a>
-      <a class="sf-item" href="bsp-consult-dashboard.html#styles" aria-label="Playing Styles"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V9M8 15V5M12 15v-4M16 15V7"/></svg></span><span class="sf-lbl">Playing Styles</span></a>
-      <a class="sf-item" href="bsp-consult-dashboard.html#news" aria-label="News"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v10H4zM13 8h3v5.5a1.5 1.5 0 01-3 0zM6 8h5M6 11h5"/></svg></span><span class="sf-lbl">News</span></a>
+      <a class="sf-item" href="./?open=edge" aria-label="Stennisfy Model"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.9 3.9 4.3.6-3.1 3 .7 4.3L10 16.8 6.3 18.8l.7-4.3-3.1-3 4.3-.6z"/></svg></span><span class="sf-lbl">Stennisfy Model</span></a>
+      <a class="sf-item" href="./?open=news" aria-label="News"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v10H4zM13 8h3v5.5a1.5 1.5 0 01-3 0zM6 8h5M6 11h5"/></svg></span><span class="sf-lbl">News</span></a>
+    </div>
+    <div class="sf-group" role="group" aria-label="Betting">
+      <div class="sf-glabel">Betting</div>
+      <a class="sf-item" href="./?open=picks" aria-label="Picks"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13ZM7.3 10.2l1.9 1.9 3.6-4"/></svg></span><span class="sf-lbl">Picks</span></a>
+      <a class="sf-item" href="./?open=tracker" aria-label="Bet Tracker" data-short="Tracker"><span class="sf-ico"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13v9h-13zM3.5 9h13M6.5 12h3M13 5.5v9"/></svg></span><span class="sf-lbl">Bet Tracker</span></a>
     </div>
   </nav>
   <div class="sf-foot">
@@ -351,7 +362,6 @@
     </a>
     <div class="sf-menu" id="sfMenu" role="menu" aria-label="Account">
       <div class="sf-menu-who"><span class="sf-userav" data-sf-acct="initials"></span><span class="sf-userinfo"><span class="sf-username" data-sf-acct="name"></span><span class="sf-userplan" data-sf-acct="plan"></span></span></div>
-      <div class="sf-menu-theme"><span class="sf-menu-cap">Theme</span><div data-sf-theme-switch></div></div>
       <a class="sf-upgrade" href="account.html" role="menuitem">Upgrade to Pro</a>
       <div class="sf-menu-links">
         <a class="sf-menu-row" href="account.html" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17.5c.9-2.9 3.4-4.5 6.5-4.5s5.6 1.6 6.5 4.5"/></svg>Account settings</a>
@@ -366,7 +376,7 @@
 /* sf-menu:start — TEN-403 avatar menu (identical on bsp-consult-dashboard.html and account.html). The avatar row toggles
    the menu; a click outside it or Escape closes it. Signed out (.sf-out) the row is a plain link to sign-in and there
    is no menu. The menu's name · plan · initials are read from the row paintAcct / paintChip already painted.
-   Sign out = BSP.signOut(), then the sign-in page (the account page's own sign-out path). */
+   Sign out = Stennisfy.signOut(), then the sign-in page (the account page's own sign-out path). */
 (function () {
   var chip = document.getElementById('acctMain'), menu = document.getElementById('sfMenu');
   if (!chip || !menu) return;
@@ -402,7 +412,7 @@
   });
   var out = document.getElementById('acctSignout');
   if (out) out.addEventListener('click', function () {
-    if (window.BSP && BSP.signOut) BSP.signOut().then(function () { location.href = 'auth.html'; });
+    if (window.Stennisfy && Stennisfy.signOut) Stennisfy.signOut().then(function () { location.href = 'auth.html'; });
   });
   window.sfAcctMenu = set;
 })();
@@ -411,7 +421,7 @@
 // Pro unlocks both. The paint paths call sfPlanLocks(u) on every auth change. Visual only: navigation is NOT gated —
 // clicking a locked row still opens the page. A row is found by data-tab (dashboard) or its #tab link (account.html).
 window.sfNavLock = function (tab, on) {
-  var b = document.querySelector('.sf-nav [data-tab="' + tab + '"], .sf-nav a.sf-item[href$="#' + tab + '"]'); if (!b) return;
+  var b = document.querySelector('.sf-nav [data-tab="' + tab + '"], .sf-nav a.sf-item[href$="=' + tab + '"]'); if (!b) return;
   var ico = b.querySelector('.sf-ico'), lock = ico.querySelector('.sf-lock');
   b.classList.toggle('is-locked', !!on);
   if (on && !lock) ico.insertAdjacentHTML('beforeend', '<span class="sf-lock" aria-label="Pro"><svg viewBox="0 0 20 20" fill="none" stroke-linejoin="round"><path d="M5 9h10v8H5zM7 9V6a3 3 0 016 0v3"/></svg></span>');
@@ -431,7 +441,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
 <!-- ===== CONTENT COLUMN ===== -->
 <main class="ac-main" id="acMain" style="display:none;">
-  <a class="ac-back" href="bsp-consult-dashboard.html">‹ Back to matches</a>
+  <a class="ac-back" href="./">‹ Back to matches</a>
   <h1 class="ac-h1">Account settings</h1>
   <p class="ac-sub">Manage your profile, plan, preferences and notifications.</p>
 
@@ -481,6 +491,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           <span class="seg" data-fmt="fractional"><span class="sl">Fractional</span><span class="se">7/10</span></span>
           <span class="seg" data-fmt="american"><span class="sl">American</span><span class="se">&#8722;143</span></span>
         </div>
+        <button class="btn neutral" id="oddsSave" disabled>Save</button>
       </div>
     </div>
     <div class="row">
@@ -524,6 +535,20 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <div class="card-h">Notifications</div>
     <div id="notifList"></div>
     <div class="msg" id="notifMsg"></div>
+  </section>
+
+  <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp+ — the member's bookmakers and drop size, sent to his Telegram -->
+  <section class="card hoverable" id="dropCard">
+    <div class="card-h">Dropping odds alerts</div>
+    <div id="dropBody"></div>
+    <div class="msg" id="dropMsg"></div>
+  </section>
+
+  <!-- MTO ALERTS (owner 2026-12-07): Sharp+ — each medical timeout for the tours the member ticks, sent by the same bot -->
+  <section class="card hoverable" id="mtoCard">
+    <div class="card-h">MTO alerts</div>
+    <div id="mtoBody"></div>
+    <div class="msg" id="mtoMsg"></div>
   </section>
 
   <!-- SECURITY -->
@@ -594,6 +619,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
+<script src="sharp-drops-core.js"></script>
 <script src="auth.js"></script>
 <script>
 (function(){
@@ -663,9 +689,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function saveProfile(){
     var name=$('inName').value.trim(), email=$('inEmail').value.trim();
     if(!name){ setMsg('profMsg','Please enter your full name.',false); return; }
-    if(!BSP.isValidEmail(email)){ setMsg('profMsg','Please enter a valid email address.',false); return; }
+    if(!Stennisfy.isValidEmail(email)){ setMsg('profMsg','Please enter a valid email address.',false); return; }
     setMsg('profMsg','Saving…',true);
-    BSP.updateProfile({ name:name, email:email }).then(function(u){
+    Stennisfy.updateProfile({ name:name, email:email }).then(function(u){
       user=u; renderProfile(); paintChip(); openEdit(false); toast('Profile saved');
     }).catch(function(err){ setMsg('profMsg', err.message||'Could not save.', false); });
   }
@@ -682,15 +708,21 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   }
 
   /* ---------- odds format (segmented) ---------- */
+  // owner 2026-12-09: a click only picks the format; Save applies it (account, this device, the dashboard)
+  var oddsPick=null, ODDS_NAME={ decimal:'Decimal', fractional:'Fractional', american:'American' };
   function renderOdds(){
+    var saved=user.oddsFormat||'decimal', shown=oddsPick||saved;
     document.querySelectorAll('#segwrap .seg').forEach(function(s){
-      s.classList.toggle('active', s.getAttribute('data-fmt') === (user.oddsFormat||'decimal'));
+      s.classList.toggle('active', s.getAttribute('data-fmt') === shown);
     });
+    $('oddsSave').disabled = shown === saved;
   }
-  function setOdds(fmt){
-    var prev=user.oddsFormat; user.oddsFormat=fmt; renderOdds();
-    BSP.setOddsFormat(fmt).then(function(u){ user=u; renderOdds(); toast('Odds format updated'); })
-      .catch(function(err){ user.oddsFormat=prev; renderOdds(); toast(err.message||'Could not save.'); });
+  function pickOdds(fmt){ oddsPick=fmt; renderOdds(); }
+  function saveOdds(){
+    var fmt=oddsPick; if(!fmt || fmt===(user.oddsFormat||'decimal')) return;
+    var b=$('oddsSave'); b.disabled=true; b.textContent='Saving…';
+    Stennisfy.setOddsFormat(fmt).then(function(u){ user=u; oddsPick=null; b.textContent='Save'; renderOdds(); toast('Saved. Prices now show in '+ODDS_NAME[fmt]+'.'); })
+      .catch(function(err){ b.textContent='Save'; renderOdds(); toast(err.message||'Could not save.'); });
   }
 
   /* ---------- favourite bookmakers ---------- */
@@ -716,7 +748,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(i>=0) sel.splice(i,1); else sel.push(key);
     var prev = user.favouriteBookmakers;
     user.favouriteBookmakers = sel; renderBookMenu();
-    BSP.updateProfile({ favouriteBookmakers: sel }).then(function(u){ user=u; renderBookMenu(); })
+    Stennisfy.updateProfile({ favouriteBookmakers: sel }).then(function(u){ user=u; renderBookMenu(); })
       .catch(function(err){ user.favouriteBookmakers=prev; renderBookMenu(); toast(err.message||'Could not save.'); });
   }
 
@@ -726,10 +758,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   var _hiZone = null;          // zone currently highlighted in the list (for hover preview)
 
   function zoneDisplay(z){ return String(z||'').replace(/_/g,' '); }
-  function offParen(z){ var o = BSP.tzOffsetLabel(z); return o ? '('+o+')' : ''; }
+  function offParen(z){ var o = Stennisfy.tzOffsetLabel(z); return o ? '('+o+')' : ''; }
 
   function renderTz(){
-    var r = BSP.resolveTimezone();          // { zone, mode }
+    var r = Stennisfy.resolveTimezone();          // { zone, mode }
     var zone = r.zone || '';
     $('tzZone').textContent = zone ? zoneDisplay(zone) : 'Unknown';
     $('tzOff').textContent = offParen(zone);
@@ -775,13 +807,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function closeList(){ $('tzList').classList.remove('open'); $('tzSearch').setAttribute('aria-expanded','false'); _hiZone=null; }
 
   function chooseZone(z){
-    if (!BSP.isValidTimezone(z)) { toast('That is not a valid timezone.'); return; }
+    if (!Stennisfy.isValidTimezone(z)) { toast('That is not a valid timezone.'); return; }
     closeList();
-    BSP.setTimezone(z).then(function(u){ if(u) user=u; renderTz(); toast('Timezone set to '+zoneDisplay(z)); })
+    Stennisfy.setTimezone(z).then(function(u){ if(u) user=u; renderTz(); toast('Timezone set to '+zoneDisplay(z)); })
       .catch(function(err){ renderTz(); toast(err.message||'Could not save.'); });
   }
   function useAutomatic(){
-    BSP.clearTimezone().then(function(u){ if(u) user=u; renderTz(); toast('Following your device automatically'); })
+    Stennisfy.clearTimezone().then(function(u){ if(u) user=u; renderTz(); toast('Following your device automatically'); })
       .catch(function(err){ renderTz(); toast(err.message||'Could not save.'); });
   }
 
@@ -800,7 +832,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var next = !(user.notifications && user.notifications[key]);
     sw.classList.toggle('on', next);
     var patch={}; patch[key]=next;
-    BSP.setNotifications(patch).then(function(u){ user=u; })
+    Stennisfy.setNotifications(patch).then(function(u){ user=u; })
       .catch(function(err){ sw.classList.toggle('on', !next); setMsg('notifMsg', err.message||'Could not save.', false); });
   }
 
@@ -811,7 +843,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(nw.length<8){ setMsg('pwMsg','New password must be at least 8 characters.',false); return; }
     if(nw!==cf){ setMsg('pwMsg','New passwords do not match.',false); return; }
     setMsg('pwMsg','Updating…',true);
-    BSP.changePassword(cur,nw).then(function(){
+    Stennisfy.changePassword(cur,nw).then(function(){
       $('pwCur').value=''; $('pwNew').value=''; $('pwConf').value='';
       setMsg('pwMsg','',true); $('pwReveal').classList.remove('open'); toast('Password updated');
     }).catch(function(err){ setMsg('pwMsg', err.message||'Could not update password.', false); });
@@ -821,7 +853,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('editBtn').onclick = function(){ openEdit(!$('editFields').classList.contains('open')); };
   $('cancelBtn').onclick = function(){ renderProfile(); openEdit(false); };
   $('saveBtn').onclick = saveProfile;
-  document.querySelectorAll('#segwrap .seg').forEach(function(s){ s.onclick=function(){ setOdds(s.getAttribute('data-fmt')); }; });
+  document.querySelectorAll('#segwrap .seg').forEach(function(s){ s.onclick=function(){ pickOdds(s.getAttribute('data-fmt')); }; });
+  $('oddsSave').onclick=saveOdds;
   $('tzSearch').oninput = function(){ renderList(this.value); };
   $('tzSearch').onfocus = function(){ renderList(this.value); };
   $('tzSearch').onblur  = function(){ setTimeout(function(){ closeList(); }, 120); };
@@ -831,12 +864,127 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   document.addEventListener('click', function(){ $('bookMenu').classList.remove('open'); });
   $('pwToggle').onclick = function(){ $('pwReveal').classList.toggle('open'); };
   $('pwSave').onclick = updatePassword;
-  $('signOutBtn').onclick = function(){ BSP.signOut().then(function(){ location.href='auth.html'; }); };
+  $('signOutBtn').onclick = function(){ Stennisfy.signOut().then(function(){ location.href='auth.html'; }); };
   $('deleteBtn').onclick = function(){ $('delReveal').classList.toggle('open'); };
   $('delCancel').onclick = function(){ $('delReveal').classList.remove('open'); };
 
+  /* ---------- dropping odds alerts (owner 2026-12-07) ----------
+     Sharp+ and admins: Telegram link code, on/off, bookmakers, drop size, levels. Every change saves at once, cleaned by
+     the one core (sharp-drops-core.js); the bot follows within 10 minutes (the member sync). */
+  var DC = window.SharpDropsCore, dropTg = null, mtoTg = null;
+  function dropAllowed(){
+    var cfg = window.ADMIN_CONFIG || {};
+    return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
+  }
+  function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
+  function dropCode(){ return (user.sharpDrops && user.sharpDrops.linkCode) || null; }
+  function dropZone(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch(e){ return 'UTC'; } }
+  function dropSave(next, open){   // open = the id of a menu to leave open after the save
+    setMsg('dropMsg', 'Saving…', true);
+    return Stennisfy.updateProfile({ sharpDrops: { dropAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+      .then(function(u){ user = u; renderDrop(open); setMsg('dropMsg', 'Saved. The bot follows within 10 minutes.', true); })
+      .catch(function(err){ renderDrop(open); setMsg('dropMsg', (err && err.message) || 'Could not save.', false); });
+  }
+  // the books' logos, as on the drops chart (owner 2026-12-09); a book without one shows its name only
+  var DROP_LOGO = { Bet105: 'assets/books/pinnacle.svg', Polymarket: 'assets/books/polymarket.png' };
+  function dropMenu(id, label, all, sel, names){
+    var nm = function(x){ return (names && names[x]) || x; };
+    return '<div class="dd"><div class="dd-btn" data-drop-open="'+id+'"><span>'+(sel.length ? esc(sel.map(nm).join(', ')) : '—')+'</span><span class="dd-caret">▾</span></div>'
+      + '<div class="dd-menu" id="'+id+'" aria-label="'+esc(label)+'">' + all.map(function(x){
+          var logo = !names ? '' : DROP_LOGO[x] ? '<img class="dd-logo" src="'+DROP_LOGO[x]+'" alt="">' : '<span class="dd-logo"></span>';   // no logo: same space, names line up
+          return '<div class="dd-opt'+(sel.indexOf(x)>=0?' sel':'')+'" data-drop-opt="'+esc(x)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+logo+esc(nm(x))+'</div>';
+        }).join('') + '</div></div>';
+  }
+  // one tap: Telegram opens the bot with "/start <code>" ready, the member taps Start (the bot reads it as the code)
+  // two bots (owner 2026-12-09): Dropping odds alerts + Sharp drops from @StennisfyBot, MTO alerts from @StennisfyMTOBot
+  var ALERTS_BOT = 'StennisfyBot', MTO_BOT = 'StennisfyMTOBot';
+  function tgOpen(c, bot){ return c ? '<a class="btn" href="https://t.me/'+(bot || ALERTS_BOT)+'?start='+encodeURIComponent(c)+'" target="_blank" rel="noopener">Open in Telegram</a>' : ''; }
+  function dropRow(l, sub, r){ return '<div class="row"><div class="row-l"><div class="rl">'+l+'</div><div class="rs">'+sub+'</div></div><div class="row-r">'+r+'</div></div>'; }
+  function renderDrop(open){
+    if(!DC){ $('dropCard').style.display='none'; return; }
+    if(!dropAllowed()){
+      $('dropBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time the odds drop at the bookmakers you choose.',
+        '<a class="btn" href="funnel.html">See plans</a>');
+      return;
+    }
+    var st = dropSet(), c = dropCode();
+    if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
+    var tg = dropTg || {};
+    var state = tg.linked ? (tg.paused ? 'Paused: send /start to @'+ALERTS_BOT+' to resume.' : 'Linked to @'+ALERTS_BOT+'. Send /stop to the bot to pause.')
+                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes about a minute.';
+    $('dropBody').innerHTML =
+        dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+                                                    + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
+      + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" id="dropTog"><span class="knob"></span></span>')
+      + dropRow('Bookmakers', 'Pinnacle is on by default. Add prediction markets to get their drops too.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books, DC.DROP_BOOK_LABEL))
+      + dropRow('Drop size', 'How far the price must fall within 10 minutes.',
+                '<input class="dd-btn drop-size" id="dropSize" type="number" min="1" max="50" step="0.5" value="'+st.minDrop+'" aria-label="Drop size in percent"><span class="drop-unit">% or more</span>')
+      + dropRow('Levels', 'Tournament levels you want alerts for.', dropMenu('dropTiers', 'Levels', DC.DROP_TIERS, st.tiers));
+    if(open && $(open)) $(open).classList.add('open');
+    $('dropTog').onclick = function(){ var n = dropSet(); n.enabled = !n.enabled; dropSave(n); };
+    $('dropSize').onchange = function(){ var n = dropSet(); n.minDrop = this.value; dropSave(n); };
+    if($('dropCopy')) $('dropCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('dropMsg','Copied.',true); }); };
+    $('dropBody').querySelectorAll('[data-drop-open]').forEach(function(b){
+      b.onclick = function(e){ e.stopPropagation(); var m = $(b.getAttribute('data-drop-open')), was = m.classList.contains('open');
+        $('dropBody').querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); m.classList.toggle('open', !was); };
+    });
+    $('dropBody').querySelectorAll('.dd-menu').forEach(function(m){
+      var key = m.id === 'dropBooks' ? 'books' : 'tiers';
+      m.querySelectorAll('.dd-opt').forEach(function(o){
+        o.onclick = function(e){ e.stopPropagation();
+          var n = dropSet(), v = o.getAttribute('data-drop-opt'), i = n[key].indexOf(v);
+          if(i >= 0) n[key].splice(i, 1); else n[key].push(v);
+          dropSave(n, m.id);
+        };
+      });
+    });
+    // the first visit makes the link code (the same code the Sharp drops page uses)
+    if(!c && !renderDrop._making){ renderDrop._making = true; dropSave(st).then(function(){ renderDrop._making = false; renderMto(); }); }
+  }
+  document.addEventListener('click', function(){ ['dropBody', 'mtoBody'].forEach(function(id){ var b = $(id); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); }); });
+
+  /* ---------- MTO alerts (owner 2026-12-07) ----------
+     Sharp+ and admins: on/off and the tours (ATP, Challenger; men's singles), saved through the one core like the card
+     above. Their own bot, @StennisfyMTOBot (owner 2026-12-09), with the same link code; the bot follows within 5 minutes. */
+  function mtoSet(){ return DC.normalizeMtoAlerts(user.sharpDrops && user.sharpDrops.mtoAlerts); }
+  function mtoSave(next, open){
+    setMsg('mtoMsg', 'Saving…', true);
+    return Stennisfy.updateProfile({ sharpDrops: { mtoAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+      .then(function(u){ user = u; renderMto(open); setMsg('mtoMsg', 'Saved. The bot follows within 5 minutes.', true); })
+      .catch(function(err){ renderMto(open); setMsg('mtoMsg', (err && err.message) || 'Could not save.', false); });
+  }
+  function renderMto(open){
+    if(!DC || !DC.normalizeMtoAlerts){ $('mtoCard').style.display='none'; return; }
+    if(!dropAllowed()){
+      $('mtoBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time a medical timeout is called.',
+        '<a class="btn" href="funnel.html">See plans</a>');
+      return;
+    }
+    if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
+    var st = mtoSet(), tg = mtoTg || {}, c = dropCode();
+    // the same layout as the Dropping odds card (owner: uniform cards), its own bot
+    $('mtoBody').innerHTML =
+        dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to @'+MTO_BOT+' to resume.' : 'Linked to @'+MTO_BOT+'. Send /stop to the bot to pause.')
+                                      : 'Tap Open in Telegram, then Start. Or send this message to @'+MTO_BOT+'. Linking takes about a minute.',
+                tg.linked ? '' : '<code class="drop-code">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+                                 + (c ? '<button type="button" class="btn" id="mtoCopy">Copy</button>' : '') + tgOpen(c, MTO_BOT))
+      + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
+      + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
+    if(open && $(open)) $(open).classList.add('open');
+    $('mtoTog').onclick = function(){ var n = mtoSet(); n.enabled = !n.enabled; mtoSave(n); };
+    if($('mtoCopy')) $('mtoCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('mtoMsg','Copied.',true); }); };
+    $('mtoBody').querySelector('[data-drop-open]').onclick = function(e){ e.stopPropagation(); $('mtoTours').classList.toggle('open'); };
+    $('mtoTours').querySelectorAll('.dd-opt').forEach(function(o){
+      o.onclick = function(e){ e.stopPropagation();
+        var n = mtoSet(), v = o.getAttribute('data-drop-opt'), i = n.tours.indexOf(v);
+        if(i >= 0) n.tours.splice(i, 1); else n.tours.push(v);
+        mtoSave(n, 'mtoTours');
+      };
+    });
+  }
+
   /* ---------- boot (protected route) ---------- */
-  BSP.requireAuth('auth.html').then(function(u){
+  Stennisfy.requireAuth('auth.html').then(function(u){
     if(!u) return;
     user = u;
     $('loadwrap').style.display='none';
@@ -848,6 +996,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     renderBookMenu();
     renderTz();
     renderNotif();
+    renderDrop();
+    renderMto();
     // Password last-changed: Firebase exposes no password-change timestamp, so
     // the sublabel renders an em dash (never the export's standby "3 months ago").
   });

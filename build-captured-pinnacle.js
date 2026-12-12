@@ -210,7 +210,7 @@ function checkEarlierCut(o, best, start) {
   const sides = V.cs && V.cs.book === 'bet105' && V.cs.sides;
   const c1 = sides && sides[ocsNameKey(o.p1)], c2 = sides && sides[ocsNameKey(o.p2)];
   if (c1 && c2 && c1.close >= 1.01 && c2.close >= 1.01) {
-    const nv = (x, y) => (1 / x) / (1 / x + 1 / y) * 100;
+    const nv = (x, y) => require('./devig.js').fairChance(x, y) * 100;
     b105GapPP = Math.round((nv(best.a[1], best.b[1]) - nv(c1.close, c2.close)) * 100) / 100;
     if (Math.abs(b105GapPP) > EARLIER_CUT_B105_PP) failed.push('Bet105 close more than 1.5pp away');
   }

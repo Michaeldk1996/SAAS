@@ -175,6 +175,14 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
 - **Rail** = `tourxOverviewEvents()` (the 64 court-conditions events + the unrated catalog rows: Brussels, Lyon (France) …)
   in `TOURNAMENT_CATALOG` order, never sorted by speed; "This week" (`tourxActiveWeekNames()`) and "Season" heads always
   drawn; search filters both. **Test:** `tools/test-tt-overview.mjs` "rail".
+- **Owner 2026-11-30 (design pass in chat, each approved from a Before / After picture; newer than the locked export):**
+  with no event on and no search typed, "This week" is followed by the line "No tournament this week"
+  (`.tt-ov-offwk`); the "Season" head carries "Court speed" at its right end, above the rail figures; the Betting market
+  gaps read "+1.9 pts" (not "pp"), as the Head to Head page writes them. **Test:** `tools/test-tt-overview.mjs` "rail".
+  Compare all's switch reads "Speed index · Court Pace Index" (spelled out); the trend card's small "CPI" button keeps
+  its short name and carries the `CPI_CREDIT` hover. Reports' metric cards: the note under a title ("lower is better") sits
+  on its own line and every card head has one height (`.tt-rp-mhead` min-height), so the rows line up.
+  Reports' "vs field" gap reads "+7.3 pts" too: no "pp" is left on this page.
 - **Order:** court speed card (figure, track with marker and tour-median tick, "Compare all", then Altitude ·
   1st serve points won · Service hold) · speed by year · Conditions read beside What players say · Betting market with
   From / To native year selects (2020–2026) · three tiles Backing favourites · Backing underdogs · Favourite reliability.
@@ -222,9 +230,15 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
 - **Dashes:** a count we never fetched is "—" (a real 0 stays 0; a never-fetched list mints no zero); a missing country
   "—"; a missing rank "—". **Test:** `tools/test-tt-entry.mjs` (structure, dashes, search, identity; 17 mutants),
   `test-ten242-rulings.mjs` "ruling 3".
+- **Owner 2026-11-30 (approved from a Before / After picture; newer than the locked export's "ATP only"):** until the
+  visitor clicks a level himself (`S.lvPicked`), a week with no ATP event opens on the first level that has events
+  (Challenger, else ITF) instead of the empty state; a week with ATP events still opens ATP only; ATP picked by hand on
+  such a week keeps the empty state. **Test:** `tools/test-tt-entry.mjs` "levels".
 - *Open (not ruled):* names ellipsise in the design's row, against the site's never-truncate rule.
 
 ## Draw (`tournaments-draw.js`)
+- **Owner 2026-11-30 (approved from a Before / After picture):** the figure on the Statistics view button says what it is,
+  "14.4 aces" (hover "Aces per match at this event"); "aces a match" wrapped the round buttons at 1280px, so the short form.
 - **Positions come only from `draws.json`** (the ATP Supervisor's sheet). A result is placed by its two players' own draw
   slots (meet round = highest differing bit of (p−1) XOR (q−1), `DrawView.meetRound`); quarters are positions only; an
   undecided slot is empty, never a guessed name. Results from `tournament-progression.json` (`drawResults` once an event
@@ -275,3 +289,10 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
 - **Opponent report:** head to head and last five from `H2HCore` over career-history shards; record against his archetype
   from `playing-styles.json` + style-meetings; the win chance is the Stennisfy chance (above); every warning a dash.
 - *Open (not ruled):* played bracket matches carry no closing-price hover.
+
+## Money is % of bankroll, never units (founder 2026-12-11)
+- **The Backing favourites / Backing underdogs box prints every return as % of bankroll at a flat 1% stake**, the
+  Player Profile's scale (`player-profile.md` "Backing him = % of bankroll"): the Profit tile ("+3.25%" over "N bets ·
+  flat 1% stake"), the sub-line ("Flat 1% stake on every favourite · +3.25% of bankroll over N matches"), each row's
+  Return (a win at 1.13 = +0.13%, a loss −1.00%) and Best winner. The Yield tile is unchanged. **Test:** no "unit" or
+  "units" anywhere in the box or its hover texts; the rows' returns sum to the Profit tile.

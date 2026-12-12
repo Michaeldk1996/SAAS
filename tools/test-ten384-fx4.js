@@ -199,14 +199,15 @@ H.check('4 · Calendar while the shard loads: no "no priced matches", no "None o
   const t = T(cal(I, p));
   assert(!/no priced matches/i.test(t), 'Career yield tile claims "no priced matches"');
   assert(!/carries a closing price|carry no closing price|None of these/i.test(t), 'the footnote claims no closing price');
-  assert(!/no month clears|of [\d,]+ matches · flat 1u/.test(t), 'a priced count or month claim while loading');
+  // founder 2026-12-10: % of bankroll at a flat 1% stake — the By swing head reads "N of M matches · flat stake" (was "flat 1u")
+  assert(!/no month clears|of [\d,]+ matches · flat (1u|stake)/.test(t), 'a priced count or month claim while loading');
   assert(!/Career yield —/.test(t), 'Career yield prints a dash while loading');
   assert(!/SWING (HARD|CLAY|GRASS|INDOORS)/i.test(t), 'the Swing row names a surface off a partial court column');
   // the shard lands: the same tab paints its figures
   W.marketEdge[FX.key] = FX.marketEdge; delete W.marketEdgePending[FX.key];
   const t2 = T(cal(I, p));
-  assert(/of [\d,]+ matches · flat 1u/.test(t2) && /BEST SWING (?!—)/i.test(t2), 'the landed tab has no priced figures: ' + t2.slice(0, 200));
-  return 'pending: no claim → landed: "' + (/[\d,]+ of [\d,]+ matches · flat 1u/.exec(t2) || [''])[0] + '"';
+  assert(/[\d,]+ of [\d,]+ matches · flat stake/.test(t2) && /BEST SWING (?!—)/i.test(t2), 'the landed tab has no priced figures: ' + t2.slice(0, 200));
+  return 'pending: no claim → landed: "' + (/[\d,]+ of [\d,]+ matches · flat stake/.exec(t2) || [''])[0] + '"';
 });
 H.check('4 · the Calendar drill while the shard loads prints no "no priced match in this month" and no price dashes', () => {
   const { I, p } = fxModule({ noShard: true, extra: PENDING() });
@@ -215,13 +216,13 @@ H.check('4 · the Calendar drill while the shard loads prints no "no priced matc
   assert(/data-pp2-cal-drill="1"/.test(h), 'the drawer did not render');
   const t = T(h.slice(h.indexOf('data-pp2-drawer="cal"')));
   assert(!/no priced match|0 priced|— yield/.test(t), 'the drawer claims a priced figure while loading: ' + t.slice(0, 200));
-  assert(!/[+−]\d+\.\d\du/.test(t), 'a units figure while loading');
+  assert(!/[+−]\d+\.\d\d[u%]/.test(t), 'a P&L figure while loading');   // founder 2026-12-10: % of bankroll, not units
 });
 H.check('4 · Court speed while the shard loads: no units and no H / A dashes', () => {
   const { I, W, p } = fxModule({ noShard: true, extra: PENDING() });
   const h = withState(I, { key: p.key, speedSurf: 'all', speedBand: null }, () => I.renderSpeedModal(p));
   const t = T(h);
-  assert(!/[+−]\d+\.\du\b/.test(t), 'a units figure while loading');
+  assert(!/[+−]\d+\.\d(u\b|%)/.test(t), 'a Backing figure while loading');   // founder 2026-12-10: % of bankroll, not units
   assert(!/on \d+ priced/.test(t), 'a priced count while loading');
   assert(!/matches · —/.test(t) && !/(Slow|Medium|Fast) —/.test(t), 'a units dash while loading: ' + t.slice(0, 300));
   assert(!/ — — /.test(t), 'an unpriced H / A pair dashes while loading');
@@ -229,8 +230,8 @@ H.check('4 · Court speed while the shard loads: no units and no H / A dashes', 
   assert(!/[+−]\d+\.\d%/.test(t), 'a yield figure while loading');
   W.marketEdge[FX.key] = FX.marketEdge; delete W.marketEdgePending[FX.key];
   const t2 = T(withState(I, { key: p.key, speedSurf: 'all', speedBand: null }, () => I.renderSpeedModal(p)));
-  // v5 (2026-11-19): the landed modal prints units on the price (+ ROI in the open row's tile)
-  assert(/[+−]\d+\.\du\b/.test(t2), 'the landed modal prints no units');
+  // founder 2026-12-10: % of bankroll, not units — the hero reads "+10.4% backing him" and each band row its own figure
+  assert(/[+−]\d+\.\d% backing him/.test(t2) && /matches \d+% [+−]\d+\.\dpp [+−]\d+\.\d% ›/.test(t2), 'the landed modal prints no Backing figure: ' + t2.slice(0, 400));
 });
 H.check('4 · Matchup Backing while the shard loads: no units, no "0 priced"', () => {
   const styles = { players: [] };
@@ -241,12 +242,12 @@ H.check('4 · Matchup Backing while the shard loads: no units, no "0 priced"', (
   const t = T(withState(I, open, () => I.renderStylesModal(p)));
   assert(/Attacking Baseliner/.test(t), 'no archetype row rendered — the check would be vacuous');
   // while loading: no money figure at all (units or yield)
-  assert(!/[+−]\d+\.\d\du\b/.test(t), 'a Backing figure while loading');
-  assert(!/[+−]\d+\.\d%/.test(t), 'a yield figure while loading');
+  assert(!/[+−]\d+\.\d\d?(u\b|%)/.test(t), 'a Backing or yield figure while loading');   // founder 2026-12-10: % of bankroll (2 dp), not units
   assert(!/0 priced/.test(t), 'the drill claims 0 priced while loading');
   W.marketEdge[FX.key] = FX.marketEdge; delete W.marketEdgePending[FX.key];
   const t2 = T(withState(I, open, () => I.renderStylesModal(p)));
-  assert(/[+−]\d+\.\d\du/.test(t2) && !/backing him/.test(t2), 'the landed modal prints no units in its Backing column (founder 2026-11-14: units; the head carries none since the final lock 2026-11-26)');
+  // founder 2026-12-10: % of bankroll, not units — the column head is "Backing him", the row prints "+10.78%"
+  assert(/Backing him/.test(t2) && /pp [+−]\d+\.\d\d% ›/.test(t2) && !/[+−]\d+\.\d\du\b/.test(t2), 'the landed modal prints no Backing figure in its Backing column: ' + t2.slice(-200));
 });
 H.check('4 · the ledger while the shard loads: an unpriced H / A cell is blank, not a dash', () => {
   const { I, p } = fxModule({ noShard: true, extra: PENDING() });

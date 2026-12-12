@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import Devig from '../devig.js';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,8 +44,8 @@ const r6 = x => (x == null ? null : Math.round(x * 1e6) / 1e6);
 export function eventKeyOf(m) { const x = /(\d+)$/.exec(String((m && m.id) || '')); return x ? Number(x[1]) : null; }
 // Edge = probability × decimal odds − 1 (the brief's definition). Null when either is missing.
 export function edgeOf(prob, price) { const p = num(prob), o = px(price); return p == null || o == null ? null : r6(p * o - 1); }
-// The no-vig decimal price of one side of a two-way pair (1 / its share of the summed implied), or null.
-export function noVig(price, opp) { const a = px(price), b = px(opp); return a == null || b == null ? null : r6(1 / ((1 / a) / (1 / a + 1 / b))); }
+// The no-vig decimal price of one side of a two-way pair (power method, devig.js), or null.
+export function noVig(price, opp) { const a = px(price), b = px(opp); return a == null || b == null ? null : r6(1 / Devig.fairChance(a, b)); }
 // A snapshot's edge on the configured basis: vs the no-vig bet105 price (default) or vs the price as quoted.
 export function edgeFor(s, basis = CFG.edgeBasis) {
   return basis === 'b105' ? num(s.edge_b105) : edgeOf(s.model_prob, noVig(s.b105_price, s.b105_opp_price));

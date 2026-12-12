@@ -50,7 +50,7 @@
     R + '.tt-entry-ev{ align-items:center; min-height:60px; box-sizing:border-box; padding:10px; border-top:1px solid ' + W(6) + '; transition:background .12s ease; cursor:default; }',
     R + '.tt-entry-wrap.open .tt-entry-ev{ border-top-color:transparent; }',
     R + '.tt-entry-ev.can{ cursor:pointer; }',
-    R + '.tt-entry-ev:hover{ background:var(--tt-hover); border-radius:10px; }',
+    R + '.tt-entry-ev:hover{ /* lift (sf-lift) */  border-radius:10px; }',
     R + '.tt-entry-evleft{ min-width:0; display:flex; align-items:center; gap:12px; }',
     R + '.tt-entry-logo{ position:relative; flex:none; width:32px; height:32px; border-radius:9px; background:var(--tt-lifted); box-shadow:inset 0 0 0 1px ' + W(14) + '; display:flex; align-items:center; justify-content:center; font-family:' + M + '; font-size:10px; font-weight:700; color:var(--tt-soft); overflow:hidden; }',
     R + '.tt-entry-logo img{ position:absolute; inset:5px; width:22px; height:22px; object-fit:contain; background:var(--tt-lifted); }',
@@ -72,7 +72,7 @@
     R + '.tt-entry-secnote{ font-size:12px; color:var(--tt-muted); white-space:nowrap; }',
     R + '.tt-entry-cols{ columns:300px 2; column-gap:36px; }',
     R + '.tt-entry-prow{ break-inside:avoid; display:grid; grid-template-columns:22px 26px minmax(0,1fr) 34px 48px; gap:0 10px; align-items:center; height:42px; padding:0 8px; border-top:1px solid ' + W(6) + '; }',
-    R + '.tt-entry-prow:hover{ background:var(--tt-hover); border-radius:8px; }',
+    R + '.tt-entry-prow:hover{ /* lift (sf-lift) */  border-radius:8px; }',
     R + '.tt-entry-pno{ text-align:right; font-family:' + M + '; font-size:11px; font-variant-numeric:tabular-nums; color:var(--tt-muted); }',
     R + '.tt-entry-av{ position:relative; width:26px; height:26px; border-radius:50%; background:var(--tt-lifted); box-shadow:inset 0 0 0 1px ' + W(10) + '; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:700; color:var(--tt-soft); overflow:hidden; }',
     R + '.tt-entry-av.bye{ background:transparent; box-shadow:none; }',
@@ -253,6 +253,13 @@
     if (!S.picked || m.weeks.indexOf(S.week) < 0) S.week = m.defaultWeek;
     var hit = function(p){ return !!p && p.status !== 'BYE' && (fold(p.name).indexOf(q) >= 0 || fold(el.displayName(p)).indexOf(q) >= 0); };
     var inWeek = function(t){ return t.weekStart === S.week; };
+    // owner 2026-11-30: until the visitor picks a level himself, a week with no ATP event opens on the first level that
+    // has events (Challenger, else ITF) instead of the empty state; a week with ATP events stays ATP only
+    if (!S.lvPicked && !searching){
+      var hasLv = function(k){ return m.tournaments.some(function(t){ return inWeek(t) && levelOf(t) === k; }); };
+      var alt = LEVELS.filter(function(l){ return hasLv(l[0]); })[0];
+      S.levels = {}; S.levels[hasLv('atp') || !alt ? 'atp' : alt[0]] = true;
+    }
     var shown;
     if (searching) shown = m.tournaments.filter(function(t){ return m.weeks.indexOf(t.weekStart) >= 0
       && (t.sections || []).some(function(s){ return (s.players || []).some(hit); }); });
@@ -326,6 +333,7 @@
   // ATP · Challenger · ITF: multi-select, at least one stays on; while searching a click clears the search and shows that
   // level only (the design's rule).
   function toggleLevel(k){
+    S.lvPicked = true;
     if (S.q.trim()){ clearQ(); S.levels = {}; S.levels[k] = true; return; }
     var nx = Object.assign({}, S.levels); nx[k] = !nx[k];
     if (LEVELS.some(function(l){ return nx[l[0]]; })) S.levels = nx;

@@ -12,6 +12,7 @@ on:
       - 'News ticker quotes'
       - 'News ticker interviews'
       - 'News ticker match cards'
+      - 'News ticker withdrawals (@EntryLists)'
       - 'BSP daily DNA ratings refresh'
       - 'BSP data pipeline'
       - 'BSP odds capture loop'
@@ -45,6 +46,7 @@ on:
       - 'TEN-225 oddspapi budget'
       - 'TEN-232 kibl archive'
       - 'Tennis Explorer — scheduled import'
+      - 'boxscore-archive'
       - 'draws'
       - 'entry-lists-advance'
       - 'feed-freshness'
@@ -72,6 +74,6 @@ jobs:
       - name: Alert on a failed / cancelled / publish-nothing run (one per streak)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node tools/job-fail-alert.mjs

@@ -7,7 +7,7 @@
  * Today's Matches card, Pinnacle from that card's TEN-295 chart shard. Rules: .claude/rules/drops.md.
  *
  * One row per SELECTION (a player to win a match). Its books come from the endpoint's `lines` (one per match side, each
- * book's change-only series for that side and the opponent) — Bet105 (Kibl), Superbet and Napoleon Sports BE
+ * book's change-only series for that side and the opponent) — Bet105 (Kibl), Superbet and bet365
  * (odds-api.io) — plus Pinnacle (Oddspapi) from the board shard. A book's first price is the first one Stennisfy
  * recorded; its price now is the last one. Every %, implied and pts figure is computed at render from the two prices
  * printed beside it (README `rd` / `calc`), never stored.
@@ -21,14 +21,17 @@
   var POLL_MS = 30000;               // the endpoint's own read cadence; polling faster reads nothing new
   var AMBER_AFTER_S = 90;            // 3x the read interval (drops.md)
   var DISCONNECTED_AFTER_S = 300;    // 5 min (drops.md): the "Feed disconnected" banner
+  var PIN_RECHECK_MS = 15 * 60e3;   // founder 2026-12-11: an open tab re-asks a card's shard while it has no Pinnacle line
   var QUOTING_MS = 24 * 3600e3;      // an endpoint book not seen for 24 h is not quoting (drops.md)
   var CHART_MS = 24 * 3600e3;        // the chart is "Last 24 hours"
   var H = 3600e3;
 
   // The roster: only books this page has a source for (README books are placeholders). Sharp = Pinnacle, Bet105
-  // (Betfair has no source since 8 Nov); Soft = Superbet, Napoleon Sports BE. Prediction markets: none in the feed, so
+  // (Betfair has no source since 8 Nov); Soft = Superbet, bet365 (owner 2026-12-09: bet365 took Napoleon Sports BE's
+  // odds-api.io slot; Napoleon moved with Superbet to the second). Prediction markets: none in the feed, so
   // every prediction-market element stays hidden (no group, no menu, no amber line, no count).
-  var BOOKS = [['Pinnacle', 'sharp'], ['Bet105', 'sharp'], ['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']];
+  var BOOKS = [['Pinnacle', 'sharp'], ['Superbet', 'soft'], ['bet365', 'soft']];
+  var FEED_NAME = { Bet105: 'Pinnacle', Bet365: 'bet365' };   // the endpoint's book name -> the name members read
   // Prediction markets (founder 2026-11-28: "link it"): Polymarket and Kalshi, from our own recorders through the
   // endpoint's lines when it carries them; never a sharp or soft reading, only their own line, row and the best price.
   var PRED_BOOKS = [['Polymarket', 'pred'], ['Kalshi', 'pred']];
@@ -38,19 +41,24 @@
   var SOFT_NAMES = BOOKS.filter(function (b) { return b[1] === 'soft'; }).map(function (b) { return b[0]; });
   // Pinnacle on a board card's chart shard: Oddspapi first, the api-tennis copy only without it (one source, never spliced)
   var PIN_SOURCES = ['Pinnacle +30s', 'Pinnacle (api-tennis)'];
-  var MK = { mw: 'Match winner' };
+  // founder 2026-12-11 ("implement all markets"): the five Bet105 line markets the stream records beside Match winner
+  // (line_prices.py MARKETS: ml1, sh, ts, tg, gh). Sharp reading only: no soft book records them.
+  var MK = { mw: 'Match winner', s1: 'Set 1 winner', sh: 'Set handicap', ds: 'Deciding set', tg: 'Total games', gh: 'Games handicap' };
   var TIERS = ['ATP', 'Challenger', 'ITF'];
   var WINDOWS = [['open', 'Since open'], ['12h', '12h'], ['24h', '24h'], ['48h', '48h']];
   var WIN_H = { open: 1e9, '12h': 12, '24h': 24, '48h': 48 };
   var WIN_TXT = { open: 'since open', '12h': 'last 12h', '24h': 'last 24h', '48h': 'last 48h' };
   var MIN = [[0, 'Any'], [5, '5%'], [10, '10%'], [20, '20%'], [30, '30%']];
-  var MVL = [['all', 'All'], ['both', 'Sharp and soft'], ['sharp', 'Sharp only'], ['soft', 'Soft only'], ['nosharp', 'No sharp line']];
+  // founder 2026-12-11: three plain choices (was five: Sharp and soft / Sharp only / Soft only / No sharp line). Sharp = the
+  // sharp line dropped; Soft = at least one soft book dropped; a selection where both dropped is in both.
+  var MVL = [['all', 'All'], ['sharp', 'Sharp books'], ['soft', 'Soft books'], ['pred', 'Prediction markets']];   // pred: founder 2026-12-11
+  function mvHit(c, k) { return k === 'all' ? true : k === 'sharp' ? c.sharp.kind === 'drop' : k === 'soft' ? c.soft.down > 0 : k === 'pred' ? c.predDown > 0 : false; }
 
   // ─── readings (README `rd` / `calc`) ────────────────────────────────────────
   // half away from zero on the decimal value (4.075 -> 4.08, never the float's 4.0749… -> 4.07)
   function r1(x) { return Math.sign(x) * Math.round(Math.abs(x) * 10 + 1e-9) / 10; }
   function r2(x) { return Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-9) / 100; }
-  function f2(x) { return x.toFixed(2); }
+  function f2(x) { return (typeof sfOdds === 'function' ? sfOdds(x, x.toFixed(2)) : x.toFixed(2)); }   // every f2 here prints a price
   // a reading from a first recorded price o (null = one price recorded) and a price now n (null = no line), on the
   // 2 dp prices the page prints, so every figure follows from what the reader sees
   function rd(o, n) {
@@ -61,14 +69,19 @@
     var io = r1(100 / o), inn = r1(100 / n);
     return { kind: n < o ? 'drop' : n > o ? 'up' : 'flat', o: o, n: n, d: r1((o - n) / o * 100), io: io, inn: inn, pts: r1(inn - io) };
   }
-  // The sharp reading (founder 2026-11-23): Pinnacle; where Pinnacle has no line, Bet105's price with its margin removed
-  // (bk[B105_NM], built from Bet105's two sides). Never a soft book. `src` names which one the figures came from.
-  var B105_NM = '_b105nm';
-  function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : bk[B105_NM] ? B105_NM : null; }
+  // Pinnacle from Bet105 (owner 2026-12-07: "just call it Pinnacle"): Bet105's price / 0.9956 (Bet105 = Pinnacle x 0.9956, measured on 3,489 moments,
+  // 6-31 Oct). It moves ~2 s after Pinnacle; the real Pinnacle feed reaches us 10-25 min late. Members never see "Bet105".
+  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';   // the dashboard's PIN_LIVE_K
+  function pinLiveSeries(list) { return (list || []).map(function (p) { var v = num(p[1]); return [p[0], v != null ? v * PIN_LIVE : p[1]]; }); }
+  // The sharp reading = Pinnacle: Oddspapi's own line on a board card (attached later, it replaces the Bet105 one), else
+  // Bet105 / 0.9956. One row, one name. Never a soft book.
+  // founder 2026-12-07: each book's no-vig price (power method, devig.js) shown beside its real price, never instead of it
+  var DV = typeof window === 'object' && window && window.Devig ? window.Devig : typeof require === 'function' ? require('./devig.js') : null;
+  function sharpKey(bk) { return bk.Pinnacle ? 'Pinnacle' : null; }
   function sharpOf(bk) {
     var k = sharpKey(bk);
     if (!k) return { kind: 'none' };
-    var r = rd(bk[k].first, bk[k].now); r.src = k === 'Pinnacle' ? 'Pinnacle' : 'Bet105';
+    var r = rd(bk[k].first, bk[k].now); r.src = k;
     return r;
   }
   // bk = { book: { first: price | null, now: price, … } }
@@ -80,6 +93,7 @@
     qn.forEach(function (b) { if (r2(bk[b].now) > r2(bk[best].now)) best = b; });
     return {
       sharp: sharpOf(bk),
+      predDown: PRED_BOOKS.filter(function (b) { var q = bk[b[0]]; return q && q.first != null && r2(q.now) < r2(q.first); }).length,
       soft: { quotes: sq.length, two: two.length, down: two.filter(function (b) { return r2(bk[b].now) < r2(bk[b].first); }).length,
         lead: two.length === 1 ? two[0] : 'avg', r: two.length ? rd(avg('first'), avg('now')) : { kind: sq.length ? 'one' : 'none' } },
       best: qn.length ? { n: qn.length, book: best, price: r2(bk[best].now) } : null,
@@ -299,6 +313,27 @@
       .filter(function (p) { return isFinite(p.t) && p.v != null && p.v >= 1.01 && !(cut != null && p.t >= cut); })
       .sort(function (a, b) { return a.t - b.t; });
   }
+  // founder 2026-12-12 (M. Jones, Polymarket "opened" 1.05 on BOTH sides): a market that is not a real two-sided price yet is
+  // not an opening price. Leading points are dropped while the pair's overround is above 20% (odds.md's suspended-market
+  // guard), read against the other side's price at that time. Nothing after the first real pair is touched.
+  // founder 2026-12-12: the "?" in the odds-movement box, the most important terms in plain words
+  var HELP_ITEMS = [
+    ['Drop %', 'How far the price fell since we first recorded it. 2.00 → 1.80 is a 10% drop.'],
+    ['Pts (implied chance)', 'A price implies a chance of winning: 1 divided by the price. 2.00 is 50%, 1.80 is 55.6%, so that move is +5.6 pts. It shows how much the market changed its mind.'],
+    ['No-vig price', 'A bookmaker builds a margin into both prices. The no-vig price is the same price with that margin taken out: what the book really thinks the chance is.'],
+    ['Sharp and soft books', 'Sharp books (Pinnacle) take big bets from winning players, so their price is the best guide. Soft books follow later and limit winners.'],
+    ['Opening', 'The first price we recorded, not always the first the book offered. A market that was not a real two-sided price yet is left out.'],
+    ['Prediction markets', 'Polymarket and Kalshi are exchanges where people trade against each other. Shown as prices, on their own chart line.']];
+  var JUNK_OVERROUND = 1.2;
+  function trimJunk(a, b) {
+    if (!a.length || !b.length) return a;
+    var i = 0, j = 0;
+    for (; i < a.length; i++) {
+      while (j + 1 < b.length && b[j + 1].t <= a[i].t) j++;
+      if (1 / a[i].v + 1 / b[j].v <= JUNK_OVERROUND) break;
+    }
+    return i === a.length ? a.slice(-1) : a.slice(i);
+  }
   // a book from its change series: first = the first recorded price (null when only one is recorded), now = the last,
   // moveT = the time of its last change (null when it never moved), firstT = its first record
   function bookOf(series) {
@@ -326,42 +361,30 @@
       [['side', sideName, oppName], ['other', oppName, sideName]].forEach(function (w) {
         var key = mk + '|' + nk(w[1]);
         if (out[key] && w[0] === 'other') return;           // the side's own line wins
-        var bk = {};
-        Object.keys(l.books || {}).forEach(function (name) {
+        var bk = {}, b105 = null;
+        Object.keys(l.books || {}).forEach(function (feedName) {
+          var name = FEED_NAME[feedName] || feedName;
           if (!BOOK_CLS[name]) return;
-          var B = l.books[name] || {}, seen = Date.parse(B.lastSeen);
+          var B = l.books[feedName] || {}, raw = feedName === PIN_LIVE_FEED ? B : null;
+          if (raw) B = { side: pinLiveSeries(B.side), other: pinLiveSeries(B.other), lastSeen: B.lastSeen };
+          var seen = Date.parse(B.lastSeen);
           if (isFinite(seen) && now != null && now - seen > QUOTING_MS) return;
-          var o = bookOf(pts(B[w[0]], isFinite(cut) ? cut : null));
+          var mine = pts(B[w[0]], isFinite(cut) ? cut : null), oth = pts(B[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null);
+          var o = bookOf(trimJunk(mine, oth));
+          if (o && oth.length && DV) { var fp = DV.fairPair(o.now, oth[oth.length - 1].v); o.nv = fp ? 1 / fp[0] : null; }
           if (o) { o.seen = isFinite(seen) ? seen : null; bk[name] = o; }
+          if (o && raw) {   // founder 2026-12-12: Bet105's own prices, for its own row and line in the odds-movement box
+            var rm = pts(raw[w[0]], isFinite(cut) ? cut : null), ro = pts(raw[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null), r5 = bookOf(trimJunk(rm, ro));
+            if (r5 && ro.length && DV) { var f5 = DV.fairPair(r5.now, ro[ro.length - 1].v); r5.nv = f5 ? 1 / f5[0] : null; }
+            if (r5) { r5.seen = o.seen; b105 = r5; }
+          }
         });
-        var b105 = l.books && l.books.Bet105, b105seen = b105 ? Date.parse(b105.lastSeen) : NaN;
-        if (bk.Bet105 && b105) {
-          var nm = bookOf(noMargin(pts(b105[w[0]], isFinite(cut) ? cut : null), pts(b105[w[0] === 'side' ? 'other' : 'side'], isFinite(cut) ? cut : null)));
-          if (nm) { nm.seen = isFinite(b105seen) ? b105seen : null; bk[B105_NM] = nm; }
-        }
-        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk,
+        out[key] = { id: key, mk: 'mw', playerA: m.playerA, playerB: m.playerB, side: w[1], opp: w[2], bk: bk, pin105: bk.Pinnacle || null, b105: b105,
           tier: tierOf(m.tier), tierRaw: m.tier, start: m.scheduledStart || null, eventKey: (m.match && m.match.eventKey) || null,
           status: (m.match && m.match.status) || 'unknown', liveAt: (m.match && m.match.liveAt) || null, cutAt: (m.match && m.match.cutAt) || null };
       });
     });
     return Object.keys(out).map(function (k) { return out[k]; });
-  }
-  // Bet105 without its margin (founder 2026-11-23): each Bet105 tick on either side is paired with the other side's last
-  // Bet105 price at or before it (one source, the Odds tab's pairing rule); no pair before both sides posted. The fair
-  // price of this side = 1 / (its share of the two implied chances) = 1 + own / other. Same-value re-stamps collapse.
-  function noMargin(own, other) {
-    var ev = own.map(function (p) { return { t: p.t, s: p.v }; }).concat(other.map(function (p) { return { t: p.t, o: p.v }; }))
-      .sort(function (a, b) { return a.t - b.t; });
-    var s = null, o = null, out = [];
-    ev.forEach(function (e) {
-      if (e.s != null) s = e.s; if (e.o != null) o = e.o;
-      if (s == null || o == null) return;
-      var v = 1 + s / o, last = out[out.length - 1];
-      if (last && last.t === e.t) { last.v = v; return; }
-      if (last && r2(last.v) === r2(v)) return;
-      out.push({ t: e.t, v: v });
-    });
-    return out;
   }
   // Pinnacle from a board card's chart shard, for the card's side of this selection: one source, never spliced
   function pinnacleOf(chart, cardSide, cut) {
@@ -377,11 +400,115 @@
     }
     return null;
   }
+  // ---- line markets (founder 2026-12-11) ------------------------------------------------------------------------------
+  // A ladder = [{ x: line, p: no-vig chance that THIS side wins at that line }], p rising with x (an easier line).
+  // pAt reads the chance at any line by straight-line interpolation between rungs (one rung: only that exact line; beyond
+  // the ends: the nearest two rungs' slope, at most FL_REACH away). fairX = the line where the chance is 50%.
+  var FL_REACH = 1.5, FL_OPEN_MS = 45 * 60e3;
+  function ladderOf(pairs) {   // pairs: [{ x, a: this side's price, b: the other side's }]
+    var out = [];
+    (pairs || []).forEach(function (q) {
+      var f = DV && q.a >= 1.01 && q.b >= 1.01 ? DV.fairPair(q.a, q.b) : null;
+      if (f && isFinite(q.x)) out.push({ x: +q.x, p: f[0] });
+    });
+    out.sort(function (m, n) { return m.x - n.x; });
+    return out.filter(function (r, i) { return !i || r.x !== out[i - 1].x; });
+  }
+  function pAt(lad, x) {
+    if (!lad || !lad.length || !isFinite(x)) return null;
+    if (lad.length === 1) return Math.abs(lad[0].x - x) < 1e-9 ? lad[0].p : null;
+    var i = 1; while (i < lad.length - 1 && lad[i].x < x) i++;
+    var a = lad[i - 1], b = lad[i];
+    if (x < lad[0].x - FL_REACH || x > lad[lad.length - 1].x + FL_REACH) return null;
+    var p = a.p + (b.p - a.p) * (x - a.x) / (b.x - a.x);
+    return Math.max(0.02, Math.min(0.98, p));
+  }
+  function fairX(lad) {
+    if (!lad || lad.length < 2) return null;
+    var i = 1; while (i < lad.length - 1 && lad[i].p < 0.5) i++;
+    var a = lad[i - 1], b = lad[i];
+    if (!(b.p > a.p)) return null;
+    var x = a.x + (0.5 - a.p) * (b.x - a.x) / (b.p - a.p);
+    return x < lad[0].x - FL_REACH || x > lad[lad.length - 1].x + FL_REACH ? null : x;
+  }
+  // One fair-line reading: the line where the side was 50/50 at the open (x0), where it is now (x1), and the side's price
+  // now AT THE OPENING LINE (2.00 at the open by definition). So a line that moved reads as a price that dropped, and
+  // every filter, sort and colour on the page works on it unchanged.
+  function fairMove(openLad, nowLad) {
+    var x0 = fairX(openLad), x1 = fairX(nowLad), p = x0 == null ? null : pAt(nowLad, x0);
+    if (x0 == null || p == null) return null;
+    return { x0: x0, x1: x1, first: 2, now: 1 / (2 * p) * 2 };
+  }
+  // the feed's line rows (line_prices_current shape) -> selections, joined to the Match winner selections by player key
+  function marketSels(rows, mlSels, keyOf, now) {
+    var byEv = {}, out = [];
+    (rows || []).forEach(function (r) {
+      if (!r || r.event_key == null) return;
+      var st = Date.parse(r.start_ts); if (isFinite(st) && now != null && st <= now) return;   // pre-match only
+      (byEv[r.event_key] = byEv[r.event_key] || []).push(r);
+    });
+    var base = {};
+    (mlSels || []).forEach(function (m) { if (m.mk !== 'mw') return; var k = keyOf(m.side); if (k != null) base[String(k)] = m; });
+    var K = PIN_LIVE, px = function (v) { v = num(v); return v != null && v >= 1.01 ? v : null; };
+    var ok = function (r) { return r.status === 'ok' && px(r.price) != null; };
+    var book = function (o, n, ot, nt) {   // a two-point series: the open and the price now
+      o = o != null ? o * K : null; n = n * K;
+      var t1 = Date.parse(nt), t0 = Date.parse(ot); if (!isFinite(t1)) t1 = now; if (!isFinite(t0)) t0 = t1;
+      var se = o != null && o !== n ? [{ t: Math.min(t0, t1), v: o }, { t: t1, v: n }] : [{ t: t1, v: n }];
+      return { first: o, now: n, series: se, firstT: se[0].t, moveT: se.length > 1 ? t1 : null, seen: now };
+    };
+    var mk = function (b, id, key, title, extra) {
+      var c = {}; Object.keys(b).forEach(function (k) { c[k] = b[k]; });
+      c.id = b.id + '|' + id; c.mk = key; c.mkTitle = title; c.base = b.id; c.pin105 = null; c.bk = {};
+      Object.keys(extra || {}).forEach(function (k) { c[k] = extra[k]; });
+      return c;
+    };
+    var sg = function (x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1); };
+    Object.keys(byEv).forEach(function (ek) {
+      var rs = byEv[ek], keys = {};
+      rs.forEach(function (r) { if (/^\d+$/.test(String(r.side))) keys[String(r.side)] = 1; });
+      var ks = Object.keys(keys).filter(function (k) { return base[k]; });
+      if (ks.length !== 2 || base[ks[0]].opp !== base[ks[1]].side) return;   // both players, one match, already listed
+      var of = function (m, side, line) { return rs.filter(function (r) { return r.market === m && String(r.side) === String(side) && (line == null || +r.line === line); }); };
+      var openT = function (m) { var t = rs.filter(function (r) { return r.market === m && px(r.open_price) != null; }).map(function (r) { return Date.parse(r.open_ts); }).filter(isFinite); return t.length ? Math.min.apply(null, t) : null; };
+      var isOpen = function (r, t0) { var t = Date.parse(r.open_ts); return px(r.open_price) != null && t0 != null && isFinite(t) && t - t0 <= FL_OPEN_MS; };
+      ks.forEach(function (k, i) {
+        var b = base[k], other = ks[1 - i], nm = b.dSide || b.side;
+        // Set 1 winner
+        var s1 = of('ml1', k)[0];
+        if (s1 && ok(s1)) { var c1 = mk(b, 's1', 's1', nm + ' to win set 1'); c1.bk.Pinnacle = book(px(s1.open_price), px(s1.price), s1.open_ts, s1.inserted_on); out.push(c1); }
+        // Set handicap: each of his lines is its own selection
+        of('sh', k).filter(ok).forEach(function (r) {
+          var c2 = mk(b, 'sh' + r.line, 'sh', nm + ' ' + (r.line > 0 ? '+' : '−') + Math.abs(r.line) + ' sets');
+          c2.bk.Pinnacle = book(px(r.open_price), px(r.price), r.open_ts, r.inserted_on); out.push(c2);
+        });
+        // Games handicap: his fair handicap (the line where he covers half the time)
+        var t0 = openT('gh');
+        var pairs = function (pick, val) { return of('gh', k).filter(pick).map(function (r) { var o = of('gh', other, -r.line).filter(pick)[0]; return o ? { x: +r.line, a: val(r), b: val(o) } : null; }).filter(Boolean); };
+        var fm = fairMove(ladderOf(pairs(function (r) { return isOpen(r, t0); }, function (r) { return px(r.open_price); })), ladderOf(pairs(ok, function (r) { return px(r.price); })));
+        if (fm) { var c3 = mk(b, 'gh', 'gh', nm + ' games handicap', { fl: fm, flTxt: 'fair line ' + sg(fm.x0) + (fm.x1 != null ? ' → ' + sg(fm.x1) : '') + ' games' });
+          c3.bk.Pinnacle = book(fm.first / K, fm.now / K, t0 != null ? new Date(t0).toISOString() : null, null); out.push(c3); }
+      });
+      // Total games and Deciding set belong to the match, not a player: one selection per side of the line
+      var b0 = base[ks[0]], pair = (b0.dA || b0.playerA) + ' v ' + (b0.dB || b0.playerB);
+      [['under', 'over'], ['over', 'under']].forEach(function (w) {
+        var t0 = openT('tg'), sign = w[0] === 'under' ? 1 : -1;   // an Under gets easier as the line rises; mirror the Over
+        var pairs = function (pick, val) { return of('tg', w[0]).filter(pick).map(function (r) { var o = of('tg', w[1], +r.line).filter(pick)[0]; return o ? { x: sign * r.line, a: val(r), b: val(o) } : null; }).filter(Boolean); };
+        var fm = fairMove(ladderOf(pairs(function (r) { return isOpen(r, t0); }, function (r) { return px(r.open_price); })), ladderOf(pairs(ok, function (r) { return px(r.price); })));
+        if (fm) { var c4 = mk(b0, 'tg' + w[0], 'tg', 'Total games: ' + w[0], { matchLevel: pair, fl: fm,
+            flTxt: 'fair line ' + (sign * fm.x0).toFixed(1) + (fm.x1 != null ? ' → ' + (sign * fm.x1).toFixed(1) : '') + ' games' });
+          c4.bk.Pinnacle = book(fm.first / K, fm.now / K, t0 != null ? new Date(t0).toISOString() : null, null); out.push(c4); }
+        var d = of('ts', w[0], 2.5).filter(ok)[0];   // 2.5 sets = a deciding set in best-of-three only (a best-of-five ladder is left out)
+        if (d) { var c5 = mk(b0, 'ds' + w[0], 'ds', 'Deciding set: ' + (w[0] === 'over' ? 'yes' : 'no'), { matchLevel: pair });
+          c5.bk.Pinnacle = book(px(d.open_price), px(d.price), d.open_ts, d.inserted_on); out.push(c5); }
+      });
+    });
+    return out;
+  }
   // the selection's last move (any quoting book) — else its first record; hours before `now`
   function movedAtOf(s) {
     var mv = null, first = null;
     Object.keys(s.bk).forEach(function (b) {
-      if (b === B105_NM) return;   // a derived line, not a book's own move
       var o = s.bk[b];
       if (o.moveT != null && (mv == null || o.moveT > mv)) mv = o.moveT;
       if (first == null || o.firstT < first) first = o.firstT;
@@ -398,12 +525,32 @@
   }
 
   function defaults() {
-    return { tiers: TIERS.slice(), books: BOOK_NAMES3(), win: 'open', min: 0, mv: 'all', sort: 'drop', btype: 'all', unit: 'pct', mean: false, q: '', mkTab: 'all' };
+    return { tiers: TIERS.slice(), tierAuto: true, books: BOOK_NAMES3(), win: 'open', min: 0, mv: 'all', sort: 'drop', btype: 'all', unit: 'pct', mean: false, q: '', mkTab: 'all' };
   }
   // README "Sorting and filtering logic" (the file's rank / minVal / pass)
   // Biggest soft drop ranks on the soft reading only; Biggest sharp drop on the sharp reading, selections without one after
   // it by their soft reading (btype 'all'). Drops in = % or pts implied. A reading that is missing (no line, one price)
   // ranks after every real reading, rises included: no soft line never sits above a soft rise (founder 2026-11-27).
+  // founder 2026-12-11: the Window is the span the drop is MEASURED over. 12h = each book's price 12 hours ago against its
+  // price now (a book first recorded inside the window keeps its own first price). "Since open" = the rows as recorded.
+  // Before, the window only hid rows that had not moved inside it, and every upcoming row had, so nothing changed.
+  function winSels(sels, win, now) {
+    var hrs = WIN_H[win];
+    if (!hrs || win === 'open') return sels;
+    var cut = now - hrs * H;
+    return sels.map(function (s) {
+      var bk = {};
+      Object.keys(s.bk).forEach(function (b) {
+        var o = s.bk[b], se = o.series || [], i = -1;
+        for (var j = 0; j < se.length; j++) { if (se[j].t <= cut) i = j; else break; }
+        if (i < 0 || se.length < 2) { bk[b] = o; return; }
+        var n = {}; Object.keys(o).forEach(function (k) { n[k] = o[k]; });
+        n.first = se[i].v; n.firstT = Math.max(se[i].t, cut); n.moveT = i < se.length - 1 ? o.moveT : null;
+        bk[b] = n;
+      });
+      var c = {}; Object.keys(s).forEach(function (k) { c[k] = s[k]; }); c.bk = bk; return c;
+    });
+  }
   function rankOf(c, btype, unit) {
     var vOf = function (r) { var x = unit === 'pts' ? r.pts : r.d; return x != null ? x : -Infinity; };
     if (btype === 'soft') return vOf(c.soft.r);
@@ -420,7 +567,7 @@
     var mv = movedAtOf(s);
     if (mv.t == null || (now - mv.t) / H > WIN_H[S.win]) return false;
     var c = calc(s.bk);
-    if (!noMv && S.mv !== 'all' && mvOf(c) !== S.mv) return false;
+    if (!noMv && !mvHit(c, S.mv)) return false;
     if (S.mean && !isMean(c)) return false;
     if (S.min > 0 && minValOf(c, S.btype) < S.min) return false;
     var q = String(S.q || '').trim().toLowerCase();
@@ -431,7 +578,7 @@
     var up = sels.filter(function (s) { return isUpcoming(s, now); });
     var list = up.filter(function (s) { return passes(s, S, now); });
     var mvBase = up.filter(function (s) { return passes(s, S, now, true); });
-    var mvN = {}; MVL.forEach(function (x) { mvN[x[0]] = x[0] === 'all' ? mvBase.length : mvBase.filter(function (s) { return mvOf(calc(s.bk)) === x[0]; }).length; });
+    var mvN = {}; MVL.forEach(function (x) { mvN[x[0]] = x[0] === 'all' ? mvBase.length : mvBase.filter(function (s) { return mvHit(calc(s.bk), x[0]); }).length; });
     var mkN = {}; up.forEach(function (s) { if (passes(s, S, now, false, true)) mkN[s.mk] = (mkN[s.mk] || 0) + 1; });
     var key = function (s) {
       if (S.sort === 'recent') return -(movedAtOf(s).t || 0);
@@ -461,7 +608,7 @@
   }
   function meterH(r) { return r.kind === 'drop' ? Math.min(100, Math.max(8, r.d / 40 * 100)).toFixed(0) + '%' : '0%'; }
   function sharpCell(c, big) {
-    return cell(c.sharp, big, c.sharp.src === 'Bet105' ? 'Bet105' : '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line');
+    return cell(c.sharp, big, '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line');
   }
   function softCell(c, big) {
     var so = c.soft;
@@ -495,17 +642,17 @@
           <div style="font-size:13px; color:var(--do2-grey); line-height:1.45; text-wrap:pretty;">Prices that have shortened since we first recorded them. Sharp and soft books are read separately.</div>
           ${v.hasArchive?`<a data-doarchive href="${E(v.archiveHref)}" data-dc-click="${H(v.openArchive)}" style="align-self:flex-start; margin-top:2px; font-size:12.5px; font-weight:600; white-space:nowrap;">Biggest moves of the past days ›</a>`:''}
         </div>
-        <div style="display:flex; gap:30px; flex:none; align-items:flex-end;">
-          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-end;">
-            <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Drops</span>
+        <div data-dohdrstats style="display:flex; gap:34px; flex:none; align-items:flex-start;">
+          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-start; min-width:58px;">
+            <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap;">Drops</span>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; color:var(--do2-text); white-space:nowrap; line-height:1;">${E(v.hdrDrops)}</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-end;">
-            <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Biggest</span>
+          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-start; min-width:58px;">
+            <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap;">Biggest drop</span>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; color:${E(v.hdrBiggestC)}; white-space:nowrap; line-height:1;">${E(v.hdrBiggest)}</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-end;">
-            <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Updated</span>
+          <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-start; min-width:58px;">
+            <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap;">Updated</span>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; color:var(--do2-text); white-space:nowrap; line-height:1;">${E(v.updatedVal)}</span>
           </div>
         </div>
@@ -517,7 +664,7 @@
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke-width="1.7" style="stroke:var(--do2-grey)"></circle><path d="M13.2 13.2 17 17" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
             <input value="${E(v.q)}" data-dc-change="${H(v.onQ)}" placeholder="Search players" style="flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--do2-text); font-family:'Hanken Grotesk',sans-serif; font-size:14px;">
           </div>
-          ${(v.tabMenus||[]).map((m)=>`
+          ${((v.fMenus||[]).concat(v.tabMenus||[])).map((m)=>`
             <div style="position:relative;">
               <span data-dc-click="${H(m.onToggle)}" style="display:flex; align-items:center; gap:7px; height:40px; box-sizing:border-box; padding:0 12px; border-radius:10px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, border-color .14s ease; background:${E(m.bg)}; border:1px solid ${E(m.bd)};" class="dxh2">
                 <span style="color:var(--do2-grey); font-weight:600;">${E(m.label)}</span>
@@ -550,41 +697,6 @@
             <span data-dc-click="${H(v.resetFilters)}" style="height:36px; box-sizing:border-box; display:flex; align-items:center; padding:0 14px; border-radius:10px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); cursor:pointer; white-space:nowrap; transition:background .14s ease;" class="dxh5">Reset filters</span>
           `:''}
         </div>
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px 22px; ">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Tier</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.tierOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh6">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Window</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.winOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh7">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Min drop</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.minOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh8">${E(o.label)}</span>
-              `).join('')}
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Movement</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.mvOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh9">${E(o.label)}</span>
-              `).join('')}
-            </div>
-            <span data-domean data-dc-click="${H(v.mean.onClick)}" title="Pinnacle moved 5 pts implied or more, or 2 pts or more with at least half of the soft books following" style="display:flex; align-items:baseline; gap:7px; padding:4px 9px; border-radius:7px; margin-left:6px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(v.mean.w)}; color:${E(v.mean.c)}; background:${E(v.mean.bg)}; border:1px solid ${E(v.mean.bd)};" class="dxh10">Meaningful only</span>
-          </div>
-        </div>
       </div>
 
       ${v.isDrops?`
@@ -603,17 +715,36 @@
           `).join('')}
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; padding:8px 0 10px;">
-            <div style="display:flex; align-items:center; gap:10px; flex:none;"><span style="font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Sort by</span>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-              ${(v.sortOpts||[]).map((o)=>`
-                <span data-dc-click="${H(o.onClick)}" style="padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh13">${E(o.label)}</span>
-              `).join('')}
-            </div></div>
-            <div style="display:flex; align-items:center; gap:10px; flex:none;"><span style="font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;">Drops in</span>
-            <div data-dounit title="Rank the biggest drops by the price drop in % or by the shift in implied chance in points" style="display:flex; align-items:center; gap:2px;">
-              ${(v.unitOpts||[]).map((o)=>`<span data-dc-click="${H(o.onClick)}" style="padding:4px 9px; border-radius:7px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxh14">${E(o.label)}</span>`).join('')}
-            </div></div>
-            <span data-dohelp style="position:relative; display:flex; margin-left:auto;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; cursor:help; transition:color .14s ease;" class="dxh15"><span style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); flex:none;">?</span></span>${v.tip?`<span style="position:absolute; right:0; top:calc(100% + 8px); width:340px; max-width:calc(100vw - 150px); box-sizing:border-box; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Meaningful only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when Pinnacle has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span></span>`:''}</span>
+            ${(v.sortMenus||[]).map((m)=>`
+            <div style="position:relative;">
+              <span data-dc-click="${H(m.onToggle)}" style="display:flex; align-items:center; gap:7px; height:34px; box-sizing:border-box; padding:0 12px; border-radius:10px; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, border-color .14s ease; background:${E(m.bg)}; border:1px solid ${E(m.bd)};" class="dxh2">
+                <span style="color:var(--do2-grey); font-weight:600;">${E(m.label)}</span>
+                <span style="font-weight:700; color:${E(m.vc)};">${E(m.value)}</span>
+                ${m.active?`
+                  <span data-dc-click="${H(m.onClear)}" title="Clear" style="color:var(--do2-grey); font-size:14px; line-height:1; padding:0 1px;" class="dxh3">×</span>
+                `:''}
+                ${m.idle?`
+                  <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
+                `:''}
+              </span>
+              ${m.open?`
+                <div data-dc-menu data-dc-scroll style="position:absolute; top:calc(100% + 6px); right:0; min-width:220px; z-index:30; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:6px; display:flex; flex-direction:column; box-shadow:0 16px 36px var(--do3-shadow-a50); max-height:300px; overflow:auto; scrollbar-width:thin;">
+                  ${(m.groups||[]).map((g)=>`
+                    ${g.head?`
+                      <div style="font-size:11.5px; font-weight:600; color:var(--do2-grey); padding:8px 10px 4px;">${E(g.head)}</div>
+                    `:''}
+                    ${(g.opts||[]).map((o)=>`
+                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .14s ease; color:${E(o.c)};" class="dxh4">
+                        <span style="width:16px; height:16px; box-sizing:border-box; border-radius:5px; flex:none; display:flex; align-items:center; justify-content:center; background:${E(o.boxBg)}; border:1px solid ${E(o.boxBd)}; color:var(--do2-text); font-size:10px; font-weight:800;">${E(o.tick)}</span>
+                        <span style="flex:1;">${E(o.label)}</span>
+                      </span>
+                    `).join('')}
+                  `).join('')}
+                </div>
+              `:''}
+            </div>
+          `).join('')}
+            <span data-dohelp style="position:relative; display:flex; margin-left:auto;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; cursor:help; transition:color .14s ease;" class="dxh15"><span style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); flex:none;">?</span></span>${v.tip?`<span style="position:absolute; right:0; top:calc(100% + 8px); width:340px; max-width:calc(100vw - 150px); box-sizing:border-box; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Strong moves only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}</span>
           </div>
         </div>
                 <div style="display:flex; flex-direction:column;">
@@ -642,12 +773,12 @@
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${(v.rows||[]).map((r)=>`
             <div data-docard data-dc-click="${H(r.onClick)}" title="Show the price history" style="display:flex; flex-direction:column; border-radius:16px; background:var(--do2-inner); border:1px solid var(--do3-edge-5); overflow:hidden; cursor:pointer; transition:border-color .14s ease;" class="dxh17">
-              <div style="display:flex; align-items:center; gap:14px; padding:16px 22px 14px;"><span style="width:40px; height:40px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span><div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 10px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; max-width:100%; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">vs ${E(r.oName)}${E(r.evSep)}</span></div><span style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap;"><span style="display:flex; align-items:baseline; gap:7px; font-size:12.5px; color:var(--do2-grey);">Starts<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; color:var(--do2-text2);">${E(r.start)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.cd)}</span></span><svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;"><path d="M3.5 2 6.5 5 3.5 8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--do2-dim)"></path></svg></div>
+              <div style="display:flex; align-items:center; gap:14px; padding:16px 22px 14px;"><span style="width:40px; height:40px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span><div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 10px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; max-width:100%; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.vs)}${E(r.evSep)}${r.flTxt ? ' · ' + E(r.flTxt) : ''}</span></div><span style="flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap;"><span style="display:flex; align-items:baseline; gap:7px; font-size:12.5px; color:var(--do2-grey);">Starts<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; color:var(--do2-text2);">${E(r.start)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.cd)}</span></span><svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;"><path d="M3.5 2 6.5 5 3.5 8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--do2-dim)"></path></svg></div>
               <div style="display:grid; grid-template-columns:${E(v.deckCols)}; gap:16px 20px; margin:0 22px; padding:14px 0 16px; border-top:1px solid var(--do2-edge-7);">
-                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.shLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-meter-trk); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.dropW)}; background:var(--do2-meter); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.sh.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.sh.c)};">${E(r.sh.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.sh.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.sh.impl)}</span></span>${r.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.sh.leadD)};">${E(r.sh.lead)}</span><span style="text-decoration:${E(r.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(r.sh.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text);">${E(r.sh.now)}</span></span>`:''}${r.sh.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.sh.note)}</span>`:''}</span></span></div>
-                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.softLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-edge-8); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.softW)}; background:var(--do2-text2); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.so.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.so.c)};">${E(r.so.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.so.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.so.shift)}</span></span>${r.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.so.leadD)};">${E(r.so.lead)}</span><span style="text-decoration:${E(r.so.deco)}; text-decoration-color:var(--do2-strike);">${E(r.so.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text2);">${E(r.so.now)}</span></span>`:''}${r.so.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.so.note)}</span>`:''}</span></span></div>
-                <div style="min-width:0; order:${E(v.timeOrd)}; grid-column:${E(v.timeCol)}; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Opened · biggest move</span><span data-dotime style="display:flex; flex-direction:column; font-size:12.5px; color:var(--do2-grey);"><span style="display:flex; align-items:baseline; gap:14px; padding-bottom:6px;"><span style="flex:none; width:40px;"></span><span title="When the first price was recorded, and that price" style="flex:none; width:116px; font-size:11px; font-weight:600; color:var(--do2-grey);">Opened</span><span title="The largest single move: when it happened, from which price to which, and the drop in %" style=" font-size:11px; font-weight:600; color:var(--do2-grey);">Biggest move</span></span><span style="display:flex; align-items:baseline; gap:14px; padding:7px 0 6px; border-top:1px solid var(--do2-hair);"><span style="flex:none; width:40px; font-weight:600;">Sharp</span><span title="First recorded price and when it was recorded" style="flex:none; width:116px; display:flex; align-items:baseline; gap:8px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinOpenAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinOpenPx)}</span></span><span title="${E(r.pinTitle)}" style="min-width:0; display:flex; align-items:baseline; gap:2px 10px; flex-wrap:wrap;">${r.pinHas?`<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinMv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinAmt)}</span>`:''}${r.pinNo?`<span style="white-space:nowrap;">${E(r.pinNote)}</span>`:''}</span></span><span style="display:flex; align-items:baseline; gap:14px; padding:7px 0 6px; border-top:1px solid var(--do2-hair);"><span style="flex:none; width:40px; font-weight:600;">Soft</span><span title="First recorded price and when it was recorded" style="flex:none; width:116px; display:flex; align-items:baseline; gap:8px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softOpenAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softOpenPx)}</span></span><span title="${E(r.softTitle)}" style="min-width:0; display:flex; align-items:baseline; gap:2px 10px; flex-wrap:wrap;">${r.softHas?`<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softMv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softAmt)}</span>`:''}${r.softNo?`<span style="white-space:nowrap;">${E(r.softNote)}</span>`:''}</span></span></span></div>
-                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Best price now</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:18px; font-weight:700; line-height:24px; color:var(--do2-text);">${E(r.bestPrice)}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.3;">${E(r.bestBook)}</span></div>
+                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.shLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-meter-trk); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.dropW)}; background:var(--do2-meter); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.sh.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.sh.c)};">${E(r.sh.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.sh.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.sh.impl)}</span></span>${r.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.sh.leadD)};">${E(r.sh.lead)}</span><span style="text-decoration:${E(r.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(r.sh.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text);">${E(r.sh.now)}</span></span>`:''}${r.sh.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.sh.note)}</span>`:''}</span></span></div>
+                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.softLbl)}</span><span style="display:flex; align-items:center; gap:13px;"><span style="position:relative; width:4px; height:44px; border-radius:2px; background:var(--do2-edge-8); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.softW)}; background:var(--do2-meter); border-radius:2px;"></span></span><span style="min-width:0; display:flex; flex-direction:column; gap:5px;"><span style="display:flex; align-items:baseline; gap:8px; white-space:nowrap; line-height:24px;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:${E(r.so.fs)}; font-weight:700; letter-spacing:-0.02em; color:${E(r.so.c)};">${E(r.so.big)}<span style="font-size:11.5px; letter-spacing:0;">${E(r.so.pct)}</span></span><span style="font-size:12.5px; color:var(--do2-grey);">${E(r.so.shift)}</span></span>${r.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13px; color:var(--do2-grey); white-space:nowrap;"><span style="display:${E(r.so.leadD)};">${E(r.so.lead)}</span><span style="text-decoration:${E(r.so.deco)}; text-decoration-color:var(--do2-strike);">${E(r.so.open)}</span><span style="font-size:11px;">→</span><span style="font-size:14.5px; font-weight:700; color:var(--do2-text2);">${E(r.so.now)}</span></span>`:''}${r.so.noP?`<span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.so.note)}</span>`:''}</span></span></div>
+                <div style="min-width:0; order:${E(v.timeOrd)}; grid-column:${E(v.timeCol)}; display:flex; flex-direction:column; gap:9px; padding:0;"><span data-dotime style="display:flex; flex-direction:column; font-size:12.5px; color:var(--do2-grey);"><span style="display:flex; align-items:baseline; gap:14px; padding-bottom:6px;"><span style="flex:none; width:40px;"></span><span title="When the first price was recorded, and that price" style="flex:none; width:116px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">Opened</span><span title="The largest single move: when it happened, from which price to which, and the drop in %" style=" font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">Biggest move</span></span><span style="display:flex; align-items:baseline; gap:14px; padding:7px 0 6px; border-top:1px solid var(--do2-hair);"><span style="flex:none; width:40px; font-weight:600;">Sharp</span><span title="First recorded price and when it was recorded" style="flex:none; width:116px; display:flex; align-items:baseline; gap:8px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinOpenAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinOpenPx)}</span></span><span title="${E(r.pinTitle)}" style="min-width:0; display:flex; align-items:baseline; gap:2px 10px; flex-wrap:wrap;">${r.pinHas?`<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.pinMv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinAmt)}</span>`:''}${r.pinNo?`<span style="white-space:nowrap;">${E(r.pinNote)}</span>`:''}</span></span><span style="display:flex; align-items:baseline; gap:14px; padding:7px 0 6px; border-top:1px solid var(--do2-hair);"><span style="flex:none; width:40px; font-weight:600;">Soft</span><span title="First recorded price and when it was recorded" style="flex:none; width:116px; display:flex; align-items:baseline; gap:8px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softOpenAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softOpenPx)}</span></span><span title="${E(r.softTitle)}" style="min-width:0; display:flex; align-items:baseline; gap:2px 10px; flex-wrap:wrap;">${r.softHas?`<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(r.softMv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softAmt)}</span>`:''}${r.softNo?`<span style="white-space:nowrap;">${E(r.softNote)}</span>`:''}</span></span></span></div>
+                <div style="min-width:0; display:flex; flex-direction:column; gap:9px; padding:0;"><span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Best price now</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:18px; font-weight:700; line-height:24px; color:var(--do2-text);">${E(r.bestPrice)}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.3;">${E(r.bestBook)}</span></div>
               </div>
             </div>
           `).join('')}
@@ -657,6 +788,115 @@
       </div>
       `:''}
     </div>`; }
+  function dcMob(v, H, E) { return `<div style="padding:16px 14px 20px; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div style="display:flex; align-items:center; gap:10px;"><h1 style="margin:0; font-size:23px; font-weight:800; letter-spacing:-0.015em;">${E(v.tabName)}</h1></div>
+        
+        ${v.disconnected?`
+          <span style="font-size:12px; color:var(--do2-grey);">Prices updated <span style="font-family:'IBM Plex Mono',monospace;">${E(v.updAgo)}</span> ago</span>
+        `:''}
+      </div>
+      ${v.disconnected?`
+        <div style="display:flex; flex-direction:column; gap:4px; padding:10px 12px; border-radius:11px; background:var(--do2-m-fill); border:1px solid var(--do2-red-35);">
+          <span style="display:flex; justify-content:space-between; align-items:center;"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.14em; color:var(--do2-meter);">FEED DISCONNECTED</span><span data-dc-click="${H(v.reconnect)}" style="font-size:12px; font-weight:700; color:var(--do2-blue); cursor:pointer; padding:6px 0;">Reconnect</span></span>
+          <span style="font-size:12px; color:var(--do2-grey);">Showing prices as of <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text);">${E(v.updatedVal)}</span>.</span>
+        </div>
+      `:''}
+      <div style="display:flex; align-items:center; gap:9px; height:44px; padding:0 12px; border-radius:10px; background:var(--do2-inner); border:1px solid var(--do2-hair);" data-search="1">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke-width="1.7" style="stroke:var(--do2-grey)"></circle><path d="M13.2 13.2 17 17" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
+        <input value="${E(v.q)}" data-dc-change="${H(v.onQ)}" placeholder="Search players" style="flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--do2-text); font-family:'Hanken Grotesk',sans-serif; font-size:14px;">
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span data-dc-click="${H(v.openSheet)}" style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); font-size:13px; font-weight:700; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke-width="1.7" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>Filters${v.nActive?`<span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--do2-blue-ink); background:var(--do2-blue-16); border:1px solid var(--do2-blue-30); border-radius:6px; padding:1px 6px;">${E(v.nActive)}</span>`:''}</span>
+        <span data-dc-click="${H(v.openSheet)}" style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:10px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); font-size:13px; cursor:pointer;"><span style="color:var(--do2-dim); font-weight:600;">Sort</span><span style="font-weight:700;">${E(v.sortLabel)}</span></span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <span data-dc-click="${H(v.tipToggle)}" style="display:flex; align-items:center; gap:8px; min-height:44px; font-size:12.5px; font-weight:600; color:var(--do2-text2); cursor:pointer;"><span data-dc-enter="${H(v.tipOn)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipToggle)}" title="How to read these figures" style=" width:16px; height:16px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; letter-spacing:0; color:var(--do2-text2); cursor:help; flex:none; transition:color .14s ease, border-color .14s ease;" class="dxh18">?</span>How to read these figures</span>
+        ${v.tip?`<span style="position:relative; z-index:15; display:flex; flex-direction:column; gap:12px; text-align:left; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:16px; font-weight:500; letter-spacing:0; text-transform:none; white-space:normal; box-shadow:0 16px 36px var(--do3-shadow-a50);"><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drop %</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">How far the price has fallen since we first recorded it. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12 → 1.46</span> is a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Pts implied</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">A price implies a chance of winning: 1 divided by the price. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2.12</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">47.2%</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">1.46</span> is <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">68.5%</span>, so the market now gives this player <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Why both</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">The same drop can mean very different things. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5.30 → 3.65</span> is also a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">31.1%</span> drop, but only <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">+8.5 pts</span>.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Sharp and soft</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Strong moves only</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Keeps a selection when the sharp line has moved it by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">5 pts</span> implied or more, or by <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text);">2 pts</span> or more with at least half of the soft books following. Soft only moves are left out. These cards carry the Sharp move badge; the brighter badge, Strong sharp move, means 5 pts or more.</span></span><span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">Drops and the list</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">Drops at the top counts the selections whose sharp price has fallen, or the soft price when you sort by the biggest soft drop. The list can hold more: selections that moved only on the other reading.</span></span></span>`:''}
+      </div>
+      <div class="dohs" style="display:flex; gap:6px; overflow-x:auto; margin:0 -14px; padding:0 14px;">
+        ${(v.mkOpts||[]).map((o)=>`
+          <span data-dc-click="${H(o.onClick)}" style="flex:none; height:34px; display:flex; align-items:center; padding:0 12px; border-radius:9px; font-size:12.5px; cursor:pointer; white-space:nowrap; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};">${E(o.label)}</span>
+        `).join('')}
+      </div>
+
+      ${v.loading?`
+        ${(v.skel||[]).map((s)=>`
+          <div style="display:grid; grid-template-columns:54px minmax(0,1fr) 70px; gap:12px; padding:12px; border-radius:12px; background:var(--do2-m-fill); border:1px solid var(--do2-hair);">
+            <span style="height:30px; border-radius:8px; background:var(--do2-hair);"></span>
+            <span style="display:flex; flex-direction:column; gap:7px;"><span style="height:11px; width:${E(s.w1)}; border-radius:4px; background:var(--do2-edge-7);"></span><span style="height:11px; width:${E(s.w2)}; border-radius:4px; background:var(--do2-edge-7);"></span><span style="height:9px; width:70%; border-radius:4px; background:var(--do2-sk-45);"></span></span>
+            <span style="height:16px; border-radius:4px; background:var(--do2-hair);"></span>
+          </div>
+        `).join('')}
+      `:''}
+      ${v.empty?`
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px; padding:40px 16px; border-radius:12px; background:var(--do2-m-fill); border:1px solid var(--do2-edge-9); text-align:center;">
+          <span style="font-size:14px; font-weight:700;">No selections match these filters</span>
+          <span style="font-size:12px; color:var(--do2-dim);">${E(v.emptyDetail)}</span>
+          <span data-dc-click="${H(v.resetFilters)}" style="font-size:12.5px; font-weight:700; color:var(--do2-blue); padding:8px;">Reset filters</span>
+        </div>
+      `:''}
+      ${v.hasRows?`
+        ${(v.rows||[]).map((r)=>`
+          <div data-dc-click="${H(r.onClick)}" style="display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:12px; background:var(--do2-card); border:1px solid var(--do2-hair); cursor:pointer;">
+            <div style="min-width:0; display:flex; align-items:center; gap:12px;">
+              <span style="width:36px; height:36px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-10); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--do2-text); flex:none;">${E(r.ini)}</span>
+              <div style="min-width:0; display:flex; flex-direction:column; gap:4px;">
+                <span style="display:flex; align-items:center; gap:4px 8px; min-width:0; flex-wrap:wrap;"><span style="min-width:0; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${E(r.line)}</span>${r.hasChip?`<span data-dosharp title="${E(r.chipTitle)}" style="flex:none; display:flex; align-items:center; gap:6px; max-width:100%; box-sizing:border-box; padding:1px 8px 1px 7px; border-radius:6px; background:${E(r.chipBg)}; border:1px solid ${E(r.chipBd)}; font-size:11.5px; font-weight:${E(r.chipW)}; color:${E(r.chipC)}; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:${E(r.chipDot)}; flex:none;"></span>${E(r.chipLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:${E(r.chipAgoC)};">${E(r.chipAgo)}</span></span>`:''}</span>
+                <span style="font-size:11.5px; color:var(--do2-grey); line-height:1.45;">${E(r.mk)} · ${E(r.vs)}${E(r.evSep)}${r.flTxt ? ' · ' + E(r.flTxt) : ''} · <span style="white-space:nowrap;">first recorded <span style="font-family:'IBM Plex Mono',monospace; color:var(--do2-text2);">${E(r.openAt)}</span></span></span>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start;">
+              <span style="display:flex; gap:11px; min-width:0;">
+                <span style="position:relative; width:4px; align-self:stretch; border-radius:2px; background:var(--do2-meter-trk-14); overflow:hidden; flex:none;"><span style="position:absolute; left:0; right:0; bottom:0; height:${E(r.dropW)}; background:var(--do2-meter); border-radius:2px;"></span></span>
+                <span style="min-width:0; display:flex; flex-direction:column; gap:6px;">
+                  <span style="font-size:10px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(r.shLbl)}</span>
+                  <span style="display:flex; align-items:baseline; gap:2px 8px; flex-wrap:wrap;"><span style="font-family:'IBM Plex Mono',monospace; font-size:${E(r.sh.fsM)}; font-weight:700; letter-spacing:-0.02em; line-height:1; color:${E(r.sh.c)};">${E(r.sh.big)}<span style="font-size:11px; letter-spacing:0;">${E(r.sh.pct)}</span></span><span style="font-size:11.5px; color:var(--do2-grey);">${E(r.sh.impl)}</span></span>
+                  ${r.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:12.5px; color:var(--do2-grey); display:${E(r.sh.leadD)};">${E(r.sh.lead)}</span><span style="font-size:12.5px; color:var(--do2-grey); text-decoration:${E(r.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(r.sh.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:14px; font-weight:700; color:var(--do2-text);">${E(r.sh.now)}</span></span>`:''}
+                  ${r.sh.noP?`<span style="font-size:12px; color:var(--do2-grey); line-height:1.35;">${E(r.sh.note)}</span>`:''}
+                </span>
+              </span>
+              <span style="min-width:0; display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">Soft books</span>
+                <span style="display:flex; align-items:baseline; gap:2px 8px; flex-wrap:wrap;"><span style="font-family:'IBM Plex Mono',monospace; font-size:${E(r.so.fs)}; font-weight:700; letter-spacing:-0.02em; line-height:1; color:${E(r.so.c)};">${E(r.so.big)}<span style="font-size:11px; letter-spacing:0;">${E(r.so.pct)}</span></span><span style="font-size:11.5px; color:var(--do2-grey);">${E(r.so.impl)}</span></span>
+                  ${r.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:11.5px; color:var(--do2-grey); display:${E(r.so.leadD)};">${E(r.so.lead)}</span><span style="font-size:11.5px; color:var(--do2-grey); text-decoration:${E(r.so.deco)}; text-decoration-color:var(--do2-strike);">${E(r.so.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:11.5px; font-weight:700; color:var(--do2-text2);">${E(r.so.now)}</span></span>`:''}
+                  ${r.so.noP?`<span style="font-size:12px; color:var(--do2-grey); line-height:1.35;">${E(r.so.note)}</span>`:''}
+              </span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--do2-edge-7);">
+              <span style="display:flex; align-items:baseline; gap:7px; font-size:12px; color:var(--do2-grey);">${E(r.bestLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:var(--do2-text);">${E(r.bestPrice)}</span><span>· ${E(r.bestBook)}</span></span>
+              <span style="font-size:11.5px; color:var(--do2-grey);">${E(r.start)} · ${E(r.moved)}</span>
+            </div>
+            <span data-dotime style="display:flex; align-items:baseline; gap:3px 14px; flex-wrap:wrap; font-size:12px; color:var(--do2-grey); line-height:1.35;"><span title="${E(r.pinTitle)}" style="display:flex; align-items:baseline; gap:6px; white-space:nowrap;"><span style="font-weight:600;">Sharp</span>${r.pinHas?`<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-text2);">${E(r.pinAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.pinAmt)}</span>`:''}${r.pinNo?`<span>${E(r.pinNote)}</span>`:''}</span><span title="${E(r.softTitle)}" style="display:flex; align-items:baseline; gap:6px; white-space:nowrap;"><span style="font-weight:600;">Soft</span>${r.softHas?`<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-text2);">${E(r.softAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--do2-text);">${E(r.softAmt)}</span>`:''}${r.softNo?`<span>${E(r.softNote)}</span>`:''}</span></span>
+          </div>
+        `).join('')}
+      `:''}
+    </div>${v.sheetOpen?`
+    <div data-dc-click="${H(v.closeSheet)}" style="position:fixed; inset:0; z-index:40; background:var(--do2-scrim-66);"></div>
+    <div style="position:fixed; left:0; right:0; bottom:0; top:70px; z-index:41; background:var(--do2-m-fill); border-top:1px solid var(--do2-edge-12); border-radius:16px 16px 0 0; display:flex; flex-direction:column;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px;">
+        <span data-dc-click="${H(v.resetFilters)}" style="font-size:13px; font-weight:600; color:var(--do2-blue); padding:8px 0; cursor:pointer;">Reset</span>
+        <span style="font-size:15px; font-weight:800;">Filters</span>
+        <span data-dc-click="${H(v.closeSheet)}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:flex-end; color:var(--do2-grey); font-size:18px; cursor:pointer;">✕</span>
+      </div>
+      <div data-dc-scroll style="flex:1; min-height:0; overflow-y:auto; padding:4px 16px 16px; display:flex; flex-direction:column; gap:16px;">
+        ${(v.sheetGroups||[]).map((g)=>`
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:600; letter-spacing:0.14em; color:var(--do2-dim);">${E(g.title)}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${(g.opts||[]).map((o)=>`
+                <span data-dc-click="${H(o.onClick)}" style="height:38px; display:flex; align-items:center; padding:0 13px; border-radius:9px; font-size:12.5px; cursor:pointer; transition:background .14s ease, color .14s ease, border-color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};">${E(o.label)}</span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+        
+      </div>
+      <div style="padding:12px 16px 18px; border-top:1px solid var(--do2-edge-7);">
+        <span data-dc-click="${H(v.closeSheet)}" style="height:46px; display:flex; align-items:center; justify-content:center; border-radius:11px; background:var(--do2-blue-16); border:1px solid var(--do2-blue-35); color:var(--do2-text); font-size:14px; font-weight:700; cursor:pointer;">${E(v.sheetCta)}</span>
+      </div>
+    </div>
+  `:''}`; }
   function dcDrawer(v, H, E) { return `
   <div data-dc-click="${H(v.closeDrawer)}" style="position:fixed; inset:0; z-index:40; background:var(--do2-scrim);"></div>
   <div style="position:fixed; z-index:41; left:${E(v.dr.left)}; right:${E(v.dr.right)}; bottom:${E(v.dr.bottom)}; top:${E(v.dr.top)}; transform:${E(v.dr.tf)}; width:${E(v.dr.w)}; max-width:${E(v.dr.mw)}; max-height:${E(v.dr.mh)}; border-radius:${E(v.dr.rad)}; background:var(--do2-card); border:1px solid var(--do2-edge-8); box-shadow:0 30px 80px var(--do3-shadow-a55); display:flex; flex-direction:column; overflow:hidden;">
@@ -666,46 +906,51 @@
           <span style="font-size:18px; font-weight:800; letter-spacing:-0.01em; line-height:1.2;">${E(v.dr.line)}</span>
           <span style="font-size:12.5px; color:var(--do2-grey); line-height:1.45; text-wrap:pretty;">${E(v.dr.sub)}</span>
         </div>
-        <a role="button" tabindex="0" data-dc-click="${H(v.dr.openMA)}" style="flex:none; height:30px; display:${E(v.dr.maD)}; align-items:center; padding:0 12px; border-radius:8px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); white-space:nowrap;" class="dxh18">Match analysis</a>
-        <span data-dc-click="${H(v.closeDrawer)}" style="flex:none; height:30px; display:flex; align-items:center; width:30px; justify-content:center; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12px; font-weight:600; color:var(--do2-text2); cursor:pointer; transition:background .14s ease, color .14s ease;" title="Close" class="dxh19">✕</span>
+        <span data-dohelp2 data-dc-click="${H(v.dr.tipToggle)}" title="How to read this box" style="flex:none; width:30px; height:30px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; border-radius:50%; background:${E(v.dr.tipBg)}; border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:700; color:var(--do2-text); cursor:pointer;" class="dxh20">?</span>
+        <a role="button" tabindex="0" data-dc-click="${H(v.dr.openMA)}" style="flex:none; height:30px; display:${E(v.dr.maD)}; align-items:center; padding:0 12px; border-radius:8px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12.5px; font-weight:600; color:var(--do2-text); white-space:nowrap;" class="dxh19">Match analysis</a>
+        <span data-dc-click="${H(v.closeDrawer)}" style="flex:none; height:30px; display:flex; align-items:center; width:30px; justify-content:center; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); font-size:12px; font-weight:600; color:var(--do2-text2); cursor:pointer; transition:background .14s ease, color .14s ease;" title="Close" class="dxh20">✕</span>
       </div>
     <div data-dc-scroll style="flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain; display:flex; flex-direction:column; gap:18px; padding:${E(v.dr.pad)};">
 
+      ${v.dr.tip?`<div data-dohelp2-panel style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,250px),1fr)); gap:14px 22px; padding:16px 18px; border-radius:14px; background:var(--do2-lift); border:1px solid var(--do2-edge-14);">
+        ${(v.dr.help||[]).map((h)=>`<span style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">${E(h[0])}</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.5;">${E(h[1])}</span></span>`).join('')}
+      </div>`:''}
+
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,230px),1fr)); gap:12px;">
-        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-lift); border:1px solid var(--do2-edge-10);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.shLbl)}</span>
+        <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.shLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:${E(v.dr.sh.c)};">${E(v.dr.sh.big)}${E(v.dr.sh.pct)}</span>
             ${v.dr.sh.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:13px; color:var(--do2-grey); display:${E(v.dr.sh.leadD)};">${E(v.dr.sh.lead)}</span><span style="font-size:13px; color:var(--do2-grey); text-decoration:${E(v.dr.sh.deco)}; text-decoration-color:var(--do2-strike);">${E(v.dr.sh.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:16px; font-weight:700; color:var(--do2-text);">${E(v.dr.sh.now)}</span></span>`:''}
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             ${v.dr.sh.noP?`<span>${E(v.dr.sh.note)}</span>`:''}
             ${v.dr.sh.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Opening</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.shOpening)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Implied</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.sh.implShort)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Shift</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.sh.shift)}</span></span>`:''}
             ${v.dr.sh.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Last move</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.movedShort)}</span></span>`:''}
           </span>
         </div>
         <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.softLbl)}</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.softLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:${E(v.dr.so.c)};">${E(v.dr.so.big)}${E(v.dr.so.pct)}</span>
             ${v.dr.so.hasP?`<span style="display:flex; align-items:baseline; gap:7px; font-family:'IBM Plex Mono',monospace; white-space:nowrap;"><span style="font-size:13px; color:var(--do2-grey); display:${E(v.dr.so.leadD)};">${E(v.dr.so.lead)}</span><span style="font-size:13px; color:var(--do2-grey); text-decoration:${E(v.dr.so.deco)}; text-decoration-color:var(--do2-strike);">${E(v.dr.so.open)}</span><span style="font-size:11px; color:var(--do2-grey);">→</span><span style="font-size:16px; font-weight:700; color:var(--do2-text2);">${E(v.dr.so.now)}</span></span>`:''}
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             ${v.dr.so.noP?`<span>${E(v.dr.so.note)}</span>`:''}
             ${v.dr.so.hasImpl?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Opening</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.soOpening)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Implied</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.so.implShort)}</span></span><span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Shift</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.so.shift)}</span></span>`:''}
             ${v.dr.hasCount?`<span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Books down</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.softCountShort)}</span></span>`:''}
           </span>
         </div>
         <div style="min-width:0; display:flex; flex-direction:column; gap:11px; padding:16px 18px; border-radius:14px; background:var(--do2-inner); border:1px solid var(--do3-edge-5);">
-          <span style="font-size:11.5px; font-weight:600; color:var(--do2-grey);">${E(v.dr.bestLbl)}</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--do2-grey);">${E(v.dr.bestLbl)}</span>
           <span style="display:flex; align-items:baseline; justify-content:space-between; gap:6px 12px; flex-wrap:wrap;">
             <span style="font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; color:var(--do2-text);">${E(v.dr.bestPrice)}</span>
             <span style="font-size:13px; font-weight:700; color:var(--do2-text);">${E(v.dr.bestBook)}</span>
           </span>
           
-          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4;">
+          <span style="display:flex; flex-direction:column; gap:7px; font-size:12.5px; color:var(--do2-grey); line-height:1.4; border-top:1px solid var(--do2-hair); padding-top:11px; margin-top:auto;">
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Quoting</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.quoting)}</span></span>
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Starts</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.start)}</span></span>
             <span style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;"><span>Countdown</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--do2-text2); white-space:nowrap;">${E(v.dr.cd)}</span></span>
@@ -718,7 +963,7 @@
           <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-size:14px; font-weight:700;">Price history</span><span style="font-size:12.5px; color:var(--do2-grey);">Last 24 hours · move over the chart to read the price at any time</span></span>
           <div style="display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; margin-right:-8px;">
             <div style="position:relative; display:${E(v.dr.predD)};">
-              <span data-dc-click="${H(v.dr.predToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.predBgM)}; border:1px solid ${E(v.dr.predBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh20">
+              <span data-dc-click="${H(v.dr.predToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.predBgM)}; border:1px solid ${E(v.dr.predBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh21">
                 <span style="color:var(--do2-grey); font-weight:600;">Prediction market</span>
                 <span style="font-weight:700; color:var(--do2-text);">${E(v.dr.predVal)}</span>
                 <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
@@ -727,7 +972,7 @@
                 <div data-dc-click="${H(v.dr.predToggle)}" style="position:fixed; inset:0; z-index:50;"></div>
                 <div style="position:absolute; top:calc(100% + 6px); right:0; min-width:200px; z-index:51; background:var(--do2-lift); border:1px solid var(--do2-edge-14); border-radius:12px; padding:6px; display:flex; flex-direction:column; box-shadow:0 16px 36px var(--do3-shadow-a50);">
                   ${(v.dr.predOpts||[]).map((o)=>`
-                    <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh21">
+                    <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh22">
                       <span style="flex:1;">${E(o.label)}</span>
                       <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-grey);">${E(o.now)}</span>
                     </span>
@@ -736,7 +981,7 @@
               `:''}
             </div>
             <div style="position:relative; display:${E(v.dr.lineD)};">
-              <span data-dc-click="${H(v.dr.pickToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.pickBgM)}; border:1px solid ${E(v.dr.pickBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh22">
+              <span data-dc-click="${H(v.dr.pickToggle)}" style="display:flex; align-items:center; gap:6px; height:28px; box-sizing:border-box; padding:0 8px; border-radius:8px; font-size:12.5px; white-space:nowrap; cursor:pointer; background:${E(v.dr.pickBgM)}; border:1px solid ${E(v.dr.pickBdM)}; transition:background .14s ease, border-color .14s ease;" class="dxh23">
                 <span style="color:var(--do2-grey); font-weight:600;">${E(v.dr.lineLbl)}</span>
                 <span style="font-weight:700; color:var(--do2-text);">${E(v.dr.selName)}</span>
                 <svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" stroke-width="1.4" fill="none" stroke-linecap="round" style="stroke:var(--do2-grey)"></path></svg>
@@ -747,7 +992,7 @@
                   ${(v.dr.pickGroups||[]).map((g)=>`
                     <div style="font-size:11.5px; font-weight:600; color:var(--do2-grey); padding:8px 10px 4px;">${E(g.head)}</div>
                     ${(g.opts||[]).map((o)=>`
-                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh23">
+                      <span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; color:${E(o.c)}; background:${E(o.bg)};" class="dxh24">
                         <span style="flex:1;">${E(o.label)}</span>
                         <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--do2-grey);">${E(o.now)}</span>
                       </span>
@@ -760,7 +1005,7 @@
         </div>
         <div data-dolegend style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           ${(v.dr.ch.legend||[]).map((l)=>`
-            <span data-dc-click="${H(l.onClick)}" title="${E(l.tip)}" style="display:flex; align-items:center; gap:7px; height:28px; box-sizing:border-box; padding:0 10px; border-radius:8px; cursor:pointer; white-space:nowrap; font-size:12.5px; background:${E(l.bg)}; border:1px solid ${E(l.bd)}; opacity:${E(l.op)}; transition:background .14s ease, opacity .14s ease, border-color .14s ease;" class="dxh24"><span style="width:8px; height:8px; border-radius:50%; background:${E(l.c)}; flex:none;"></span><span style="font-weight:700; color:var(--do2-text);">${E(l.name)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--do2-text);">${E(l.n)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:600; color:${E(l.dc)};">${E(l.d)}</span></span>
+            <span data-dc-click="${H(l.onClick)}" title="${E(l.tip)}" style="display:flex; align-items:center; gap:7px; height:28px; box-sizing:border-box; padding:0 10px; border-radius:8px; cursor:pointer; white-space:nowrap; font-size:12.5px; background:${E(l.bg)}; border:1px solid ${E(l.bd)}; opacity:${E(l.op)}; transition:background .14s ease, opacity .14s ease, border-color .14s ease;" class="dxh25"><span style="width:8px; height:8px; border-radius:50%; background:${E(l.c)}; flex:none;"></span><span style="font-weight:700; color:var(--do2-text);">${E(l.name)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:700; color:var(--do2-text);">${E(l.n)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; font-weight:600; color:${E(l.dc)};">${E(l.d)}</span></span>
           `).join('')}
         </div>
         <div style="display:flex; flex-direction:column;">
@@ -776,12 +1021,14 @@
               ${v.dr.ch.hasDaySplit?`
                 <line x1="${E(v.dr.ch.dayX)}" y1="0" x2="${E(v.dr.ch.dayX)}" y2="300" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" style="stroke:var(--do2-edge-10)"></line>
               `:''}
-              <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:var(--do3-amber)"></polyline>
-              <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:var(--do2-blue)"></polyline>
+              <polyline points="${E(v.dr.ch.prdPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.prdC)}"></polyline>
+              <polyline data-dob105 points="${E(v.dr.ch.b105Points)}" fill="none" stroke-width="1.8" stroke-dasharray="0.5 4.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.b105C)}"></polyline>
+              <polyline points="${E(v.dr.ch.pinPoints)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.pinC)}"></polyline>
               <polyline points="${E(v.dr.ch.points)}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke:${E(v.dr.ch.selC)}"></polyline>
             </svg>
             
             ${(v.dr.ch.dots||[]).map((d)=>`<span style="position:absolute; left:${E(d.left)}; top:${E(d.top)}; width:${E(d.s)}; height:${E(d.s)}; transform:translate(-50%,-50%); border-radius:50%; background:${E(d.c)}; box-shadow:0 0 0 2px var(--do2-inner);"></span>`).join('')}
+            ${(v.dr.ch.opens||[]).map((o)=>`<span data-doopen title="First price recorded at this book, and when" aria-label="${E(o.label)}" style="position:absolute; left:${E(o.left)}; top:${E(o.top)}; transform:${E(o.tf)}; z-index:2; pointer-events:none; display:flex; align-items:center; gap:6px; padding:3px 7px 3px 4px; border-radius:7px; background:var(--do2-inner); border:1px solid ${E(o.edge)}; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; line-height:1.4; white-space:nowrap; color:var(--do2-grey);">${o.logo?`<img src="${E(o.logo)}" alt="" style="width:${E(o.lw)}; height:16px; border-radius:4px; object-fit:cover; flex:none;">`:''}<span>Opening</span><b style="color:${E(o.ink)}; font-weight:700;">${E(o.px)}</b><span>${E(o.when)}</span></span>`).join('')}
             ${v.dr.ch.hov.on?`
               <span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:0; bottom:0; width:1px; background:var(--do2-edge-22); pointer-events:none;"></span>
               ${(v.dr.ch.hov.marks||[]).map((k)=>`<span style="position:absolute; left:${E(v.dr.ch.hov.left)}; top:${E(k.top)}; width:9px; height:9px; transform:translate(-50%,-50%); border-radius:50%; background:${E(k.c)}; box-shadow:0 0 0 2px var(--do2-inner); pointer-events:none;"></span>`).join('')}
@@ -822,14 +1069,14 @@
                 <span style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:800;">${E(g.label)}</span><span style="font-size:12.5px; color:var(--do2-grey);">${E(g.desc)}</span></span>
                 <span style="font-size:12.5px; color:var(--do2-grey);">${E(g.meta)}</span>
               </div>
-              <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span title="Each book's own price with its margin removed (both sides, power method). Compare it with Now." style="text-align:center; cursor:help;">No vig</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh25">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
                   </span>
-                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span title="${E(k.nvTip)}" style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-text2);">${E(k.nv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
                 </div>
               `).join('')}
             </div>
@@ -842,14 +1089,14 @@
                 <span style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:800;">${E(g.label)}</span><span style="font-size:12.5px; color:var(--do2-grey);">${E(g.desc)}</span></span>
                 <span style="font-size:12.5px; color:var(--do2-grey);">${E(g.meta)}</span>
               </div>
-              <div style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span style="text-align:center;">Drop</span></div>
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; padding:9px 18px; margin-bottom:4px; border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey);"><span>${E(g.colLbl)}</span><span style="text-align:center;">Opened</span><span style="text-align:center;">Now</span><span title="Each book's own price with its margin removed (both sides, power method). Compare it with Now." style="text-align:center; cursor:help;">No vig</span><span style="text-align:center;">Drop</span></div>
               ${(g.rows||[]).map((k)=>`
-                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 68px 68px 76px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh26">
+                <div data-dc-click="${H(k.onPick)}" title="${E(k.tip)}" style="display:grid; grid-template-columns:minmax(0,1fr) 58px 58px 62px 62px; gap:8px; align-items:center; min-height:42px; box-sizing:border-box; margin:0 8px; padding:4px 10px; border-radius:9px; background:${E(k.rowBg)}; cursor:${E(k.cur)}; transition:background .14s ease;" class="dxh27">
                   <span style="min-width:0; display:flex; flex-direction:column; gap:3px;">
                     <span style="display:flex; align-items:center; gap:8px; min-width:0;"><span style="display:${E(k.dotD)}; width:8px; height:8px; border-radius:50%; flex:none; background:${E(k.dotC)};"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.nc)};">${E(k.bName)}</span></span>
                     <span style="font-size:11.5px; color:var(--do2-grey); white-space:nowrap;">${E(k.sub)}</span>
                   </span>
-                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-grey);">${E(k.open)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:15px; font-weight:700; color:${E(k.ncol)};">${E(k.now)}</span><span title="${E(k.nvTip)}" style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--do2-text2);">${E(k.nv)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; font-size:12.5px; font-weight:600; color:${E(k.dc)};">${E(k.mv)}</span>
                 </div>
               `).join('')}
             </div>
@@ -861,7 +1108,7 @@
     </div>
   </div>
 `; }
-  var DC_HOVER_CSS = ".dxh1:hover{border-color:var(--do2-edge-14) !important}\n.dxh2:hover{background:var(--do2-hover) !important}\n.dxh3:hover{color:var(--do2-text) !important}\n.dxh4:hover{background:var(--do2-hover) !important}\n.dxh5:hover{background:var(--do2-hover) !important}\n.dxh6:hover{color:var(--do2-text) !important}\n.dxh7:hover{color:var(--do2-text) !important}\n.dxh8:hover{color:var(--do2-text) !important}\n.dxh9:hover{color:var(--do2-text) !important}\n.dxh10:hover{color:var(--do2-text) !important}\n.dxh11:hover{background:var(--do2-hover) !important}\n.dxh12:hover{color:var(--do2-text) !important}\n.dxh13:hover{color:var(--do2-text) !important}\n.dxh14:hover{color:var(--do2-text) !important}\n.dxh15:hover{color:var(--do2-text) !important}\n.dxh16:hover{background:var(--do2-hover) !important}\n.dxh17:hover{border-color:var(--do3-edge-16) !important}\n.dxh18:hover{background:var(--do2-hover) !important}\n.dxh19:hover{background:var(--do2-hover) !important;color:var(--do3-white) !important}\n.dxh20:hover{background:var(--do2-lift) !important}\n.dxh21:hover{background:var(--do2-hover) !important}\n.dxh22:hover{background:var(--do2-lift) !important}\n.dxh23:hover{background:var(--do2-hover) !important}\n.dxh24:hover{background:var(--do2-hover) !important}\n.dxh25:hover{background:{{ k.rowHov }} !important}\n.dxh26:hover{background:{{ k.rowHov }} !important}";
+  var DC_HOVER_CSS = ".dxh1:hover{border-color:var(--do2-edge-14) !important}\n.dxh2:hover{background:var(--do2-hover) !important}\n.dxh3:hover{color:var(--do2-text) !important}\n.dxh4:hover{background:var(--do2-hover) !important}\n.dxh5:hover{background:var(--do2-hover) !important}\n.dxh6:hover{color:var(--do2-text) !important}\n.dxh7:hover{color:var(--do2-text) !important}\n.dxh8:hover{color:var(--do2-text) !important}\n.dxh9:hover{color:var(--do2-text) !important}\n.dxh10:hover{color:var(--do2-text) !important}\n.dxh11:hover{background:var(--do2-hover) !important}\n.dxh12:hover{color:var(--do2-text) !important}\n.dxh13:hover{color:var(--do2-text) !important}\n.dxh14:hover{color:var(--do2-text) !important}\n.dxh15:hover{color:var(--do2-text) !important}\n.dxh16:hover{background:var(--do2-hover) !important}\n.dxh17:hover{border-color:var(--do3-edge-16) !important}\n.dxh18:hover{color:var(--do2-text) !important;border-color:var(--do2-edge-40) !important}\n.dxh19:hover{background:var(--do2-hover) !important}\n.dxh20:hover{background:var(--do2-hover) !important;color:var(--do3-white) !important}\n.dxh21:hover{background:var(--do2-lift) !important}\n.dxh22:hover{background:var(--do2-hover) !important}\n.dxh23:hover{background:var(--do2-lift) !important}\n.dxh24:hover{background:var(--do2-hover) !important}\n.dxh25:hover{background:var(--do2-hover) !important}\n.dxh26:hover{background:{{ k.rowHov }} !important}\n.dxh27:hover{background:{{ k.rowHov }} !important}";
   // ─── generated by tools/drops-dc/compile.mjs --archive from the locked archive template — do not edit by hand ───
   function dcArchive(v, H, E) { return `<div style="max-width:1200px; margin:0 auto; padding:24px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;">
 
@@ -959,8 +1206,9 @@
     return { hasP: p, noP: !p, lead: p ? lead : '', leadD: p && lead ? 'inline' : 'none', open: p ? f2(r.o) : '', now: p ? f2(r.n) : '',
       deco: r.kind === 'drop' ? 'line-through' : 'none',
       big: r.kind === 'drop' ? r.d.toFixed(1) : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) : r.kind === 'flat' ? 'No move' : '—', pct: moved ? '%' : '',
-      c: r.kind === 'drop' ? dropC : r.kind === 'flat' ? T.text2 : T.grey,
+      c: r.kind === 'drop' ? dropC : r.kind === 'up' ? T.green : r.kind === 'flat' ? T.text2 : T.grey,   // founder 2026-12-11: a price that went up is green (the site's signed-value rule)
       fs: (r.kind === 'flat' ? Math.round(big * 0.72) : big) + 'px',
+      fsM: (r.kind === 'flat' ? 15 : 21) + 'px',
       impl: moved ? sg1(r.pts) + ' pts implied' : '', implShort: moved ? r.io.toFixed(1) + '% → ' + r.inn.toFixed(1) + '%' : '',
       shift: moved ? sg1(r.pts) + ' pts' : '', hasImpl: moved,
       note: r.kind === 'one' ? oneTxt : r.kind === 'none' ? noneTxt : '' };
@@ -996,7 +1244,7 @@
         return o;
       }
       var n = {}; n[k + 'Has'] = false; n[k + 'No'] = true; n[k + 'At'] = ''; n[k + 'Amt'] = ''; n[k + 'Mv'] = ''; n[k + 'Title'] = '';
-      n[k + 'Note'] = rdg.kind === 'none' ? 'no line' : rdg.kind === 'one' ? 'one price so far' : 'no real move';
+      n[k + 'Note'] = rdg.kind === 'none' ? 'no line' : rdg.kind === 'one' ? 'one price so far' : rdg.kind === 'up' ? 'price went up, no drop' : 'no real move';   // founder 2026-12-11: a 26% rise read "no real move"
       return n;
     };
     var pinStep = sk ? bigStep(bk[sk].series) : null;
@@ -1005,10 +1253,11 @@
     var softFirst = softTwo.length ? Math.min.apply(null, softTwo.map(function (b) { return bk[b].firstT; })) : null;
     var sOne = SOFT_NAMES.filter(function (b) { return bk[b]; });
     var softOpenT = softFirst != null ? softFirst : sOne.length ? Math.min.apply(null, sOne.map(function (b) { return bk[b].firstT; })) : null;
-    var mean = isMean(c), strong = mean && c.sharp.pts >= 5, who = c.sharp.src === 'Bet105' ? 'Bet105' : 'Pinnacle';
+    var mean = isMean(c), strong = mean && c.sharp.pts >= 5, who = c.sharp.src;
     var o = {
       pinOpenPx: c.sharp.o != null ? f2(c.sharp.o) : c.sharp.n != null ? f2(c.sharp.n) : '',
       softOpenPx: c.soft.r.o != null ? f2(c.soft.r.o) : c.soft.r.n != null ? f2(c.soft.r.n) : '',
+      openAt: (function () { var ts = Object.keys(bk).map(function (b) { return bk[b].firstT; }).filter(isFinite); return ts.length ? stamp(Math.min.apply(null, ts), now) : '—'; })(),
       pinOpenAt: sk ? stamp(bk[sk].firstT, now) : '—', softOpenAt: softOpenT != null ? stamp(softOpenT, now) : '—',
       pinC: mean ? T.blueInk : T.grey,
       hasChip: mean, chipLbl: strong ? 'Strong sharp move' : 'Sharp move',
@@ -1034,19 +1283,21 @@
   }
   function rowVals3(s, now, set) {
     var c = calc(s.bk), so = c.soft, bw = so.quotes === 1 ? 'soft book' : 'soft books', t = startMs(s), mv = movedAtOf(s);
-    var shName = c.sharp.src === 'Bet105' ? 'Sharp · Bet105 (no margin)' : 'Sharp · Pinnacle';
+    var shName = 'Sharp · ' + (c.sharp.src || 'Pinnacle');
+    if (typeof bookLogoHtml === 'function' && bookLogoHtml(c.sharp.src || 'Pinnacle')) shName = RAW('Sharp · ' + bookLogoHtml(c.sharp.src || 'Pinnacle') + esc(c.sharp.src || 'Pinnacle'));
     var v = timing(s, c, now);
     var x = { id: s.id, shLbl: shName,
       sh: cell3(c.sharp, 23, T.red, '', '1 price recorded · ' + (c.sharp.n != null ? f2(c.sharp.n) : ''), 'No sharp line'),
-      so: cell3(so.r, 18, T.text, so.lead === 'avg' ? 'avg' : so.lead, so.quotes === 1 ? '1 soft book quoting, 1 price recorded' : so.quotes + ' soft books quoting, 1 price recorded each', 'No soft line'),
+      so: cell3(so.r, 18, T.red, so.lead === 'avg' ? 'avg' : so.lead, so.quotes === 1 ? '1 soft book quoting, 1 price recorded' : so.quotes + ' soft books quoting, 1 price recorded each', 'No soft line'),
       hasCount: so.two > 0, softCount: so.down + ' of ' + so.quotes + ' ' + bw + ' down',
       softLbl: so.two > 1 ? 'Soft books · average of ' + so.two : so.two === 1 ? 'Soft books · ' + so.lead : 'Soft books',
-      bestPrice: c.best ? f2(c.best.price) : '—', bestBook: c.best ? c.best.book : '', bestLbl: c.best && c.best.n > 1 ? 'Best now' : 'Now',
+      bestPrice: c.best ? f2(c.best.price) : '—', bestBook: c.best ? c.best.book : '', bestLbl: c.best && c.best.n > 1 ? 'Best price now' : 'Price now',
       softW: so.r.kind === 'drop' ? Math.min(100, Math.max(8, so.r.d / 40 * 100)).toFixed(0) + '%' : '0%',
       dropW: c.sharp.kind === 'drop' ? Math.min(100, Math.max(8, c.sharp.d / 40 * 100)).toFixed(0) + '%' : '0%',
       oName: s.dOpp || s.opp, ev: s.event || '', evSep: s.event ? ' · ' + s.event : '', rd: s.round || '', start: startLbl(t, now), cd: countdown(t, now),
       moved: (mv.moved ? 'moved ' : 'first recorded ') + agoShort(now - mv.t), movedLbl: agoShort(now - mv.t),
-      ini: avIn(s), mk: MK[s.mk] || 'Match winner', line: (s.dSide || s.side) + ' to win',
+      ini: avIn(s), mk: MK[s.mk] || 'Match winner', line: s.mkTitle || (s.dSide || s.side) + ' to win',
+      vs: s.matchLevel ? s.matchLevel : 'vs ' + (s.dOpp || s.opp), flTxt: s.flTxt || '',
       onClick: function () { set({ drawer: s.id, drBook: null, drPick: false, drPredOpen: false, drHov: null, menu: null, tip: false }); } };
     Object.keys(v).forEach(function (k) { x[k] = v[k]; });
     return x;
@@ -1068,22 +1319,60 @@
     return { pts: pts.map(function (p) { return { fr: Math.max(0, Math.min(1, (p.t - t0) / CHART_MS)), v: p.v }; }), carried: carried };
   }
 
+  // owner 2026-12-09: a prediction market's line is drawn through a 5-minute median, time-weighted and centred on each
+  // reading: its recorded price is 1 / best ask every 15 s, which in a thin market flickers a few cents as small orders
+  // come and go. The chart only; the legend, the tables and the recorder keep every real price.
+  var SMOOTH_MS = 5 * 60 * 1000;
+  function smoothMed(series, end) {
+    var n = series.length, out = [];
+    series.forEach(function (p) {
+      var a = p.t - SMOOTH_MS / 2, b = p.t + SMOOTH_MS / 2, w = [], tot = 0;
+      for (var j = 0; j < n; j++) {
+        var s0 = Math.max(series[j].t, a), s1 = Math.min(j + 1 < n ? series[j + 1].t : Math.max(end, series[j].t + 1), b);
+        if (s1 > s0) { w.push([series[j].v, s1 - s0]); tot += s1 - s0; }
+      }
+      w.sort(function (x, y) { return x[0] - y[0]; });
+      var acc = 0, v = p.v;
+      for (var k = 0; k < w.length; k++) { acc += w[k][1]; if (acc >= tot / 2) { v = w[k][0]; break; } }
+      if (!out.length || out[out.length - 1].v !== v) out.push({ t: p.t, v: v });
+    });
+    return out;
+  }
+
   function drawerVals(s, S, now, set, mobile) {
-    var v = rowVals3(s, now, set), bk = s.bk, c = calc(bk), sk = sharpKey(bk), sharpBook = sk === 'Pinnacle' ? 'Pinnacle' : sk ? 'Bet105' : null;
-    var sharpName = sk === 'Pinnacle' ? 'Pinnacle' : 'Bet105 (no margin)';
-    var quotedN = ALL3.filter(function (b) { return bk[b]; });
-    var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLS3[b] !== 'pred'; });
-    var defBook = nonPin[0]; nonPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
-    var selName = S.drBook && bk[S.drBook] && CLS3[S.drBook] !== 'pred' && S.drBook !== sharpBook ? S.drBook : defBook || null;
+    // founder 2026-12-12: Pinnacle stays the sharp line in the price history (as the cards read it); Bet105 is added beside it
+    // with its real prices — its own row and its own DASHED line, never in Pinnacle's place.
+    var v = rowVals3(s, now, set), c = calc(s.bk), bk = {};
+    Object.keys(s.bk).forEach(function (k) { bk[k] = s.bk[k]; });
+    if (s.b105) bk.Bet105 = s.b105;
+    var sk = sharpKey(bk), sharpBook = sk || null;
+    var BOOKSd = [['Bet105', 'sharp']].concat(BOOKS3), ALLd = BOOKSd.map(function (b) { return b[0]; }), CLSd = function (b) { return b === 'Bet105' ? 'sharp' : CLS3[b]; };
+    var sharpName = sk || 'Pinnacle';
+    var quotedN = ALLd.filter(function (b) { return bk[b]; });
+    var nonPin = quotedN.filter(function (b) { return b !== sharpBook && CLSd(b) !== 'pred'; });
+    var softPin = nonPin.filter(function (b) { return CLSd(b) !== 'sharp'; });   // the compared line defaults to a soft book, never Bet105
+    var defBook = softPin[0]; softPin.forEach(function (b) { if (r2(bk[b].now) > r2(bk[defBook].now)) defBook = b; });
+    if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';   // owner 2026-12-09: bet365 is the soft reference line on the chart (follows the sharp money most)
+    var selName = S.drBook && bk[S.drBook] && CLSd(S.drBook) !== 'pred' && S.drBook !== sharpBook && S.drBook !== 'Bet105' ? S.drBook : defBook || null;
     var pinOn = !!sk, t0 = now - CHART_MS;
-    var predNames = quotedN.filter(function (b) { return CLS3[b] === 'pred'; });
+    var predNames = quotedN.filter(function (b) { return CLSd(b) === 'pred'; });
     var prName = S.drPred === 'off' ? null : (S.drPred && predNames.indexOf(S.drPred) >= 0 ? S.drPred : predNames[0]) || null;
     var sh = function (name) { return name ? shapeSeries(bk[name].series, t0, now) : { pts: [], carried: false }; };
-    var pS = sh(selName), pP = pinOn ? shapeSeries(bk[sk].series, t0, now) : { pts: [], carried: false }, pR = sh(prName);
-    var selC = T.text, BLUE = T.blue, AMB = T.amber;
+    var prSer = prName ? smoothMed(bk[prName].series, now) : null;
+    var pS = sh(selName), pP = pinOn ? shapeSeries(bk[sk].series, t0, now) : { pts: [], carried: false }, pR = prSer ? shapeSeries(prSer, t0, now) : sh(null);
+    var BRAND = {   // owner 2026-12-09: each book's logo and brand colours on its opening box and its line; other books keep the default colours
+      Pinnacle: { logo: 'assets/books/pinnacle.svg', lw: '16px', edge: 'var(--do2-brand-pin)', ink: 'var(--do2-brand-pin)' },
+      bet365: { logo: 'assets/books/bet365.svg', lw: '31px', edge: 'var(--do2-brand-b365)', ink: 'var(--do2-brand-b365-ink)' },
+      Polymarket: { logo: 'assets/books/polymarket.png', lw: '16px', edge: 'var(--do2-brand-poly)', ink: 'var(--do2-brand-poly-ink)' },
+      Bet105: { logo: 'assets/books/bet105.png', lw: '50px',   /* 200x64 at the box's 16px height, never cropped */ edge: 'var(--do2-grey)', ink: 'var(--do2-grey)' },   // founder 2026-12-12: its own line, off Polymarket's blue; logo = the founder's file
+      Kalshi: { logo: 'assets/books/kalshi.png', lw: '16px', edge: 'var(--do2-edge-14)', ink: 'var(--do2-text)' }   // founder 2026-12-12: the founder's file
+    };
+    var brandC = function (nm, dflt) { return BRAND[nm] ? BRAND[nm].edge : dflt; };
+    var selC = brandC(selName, T.text), BLUE = brandC(sk, T.blue), AMB = brandC(prName, T.amber);
     var lgOff = S.drOff || {};
+    var pB = bk.Bet105 && sk !== 'Bet105' ? shapeSeries(bk.Bet105.series, t0, now) : { pts: [], carried: false }, vB = lgOff.b105 ? [] : pB.pts, B5 = brandC('Bet105', T.text2);
     var vPts = lgOff.sel ? [] : pS.pts, vPin = lgOff.pin ? [] : pP.pts, vPrd = lgOff.prd ? [] : pR.pts;
-    var vs = pS.pts.concat(pP.pts, pR.pts).map(function (p) { return p.v; });   // the scale does not rescale when a line is hidden
+    var vs = pS.pts.concat(pP.pts, pR.pts, pB.pts).map(function (p) { return p.v; });   // the scale does not rescale when a line is hidden
     var lo = vs.length ? Math.min.apply(null, vs) : 1, hi = vs.length ? Math.max.apply(null, vs) : 2;
     if (hi - lo < 0.1) { lo -= 0.1; hi += 0.1; }
     var pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
@@ -1098,6 +1387,21 @@
       out.push({ left: (z.fr * 100).toFixed(2) + '%', top: (pY(z.v) * 100).toFixed(2) + '%', c: col, s: '9px' });
       return out;
     };
+    // owner 2026-12-09: a small opening box at the start of each line: the book's first recorded price and when. A line
+    // carried in from before the 24 h window gets it at the left edge; boxes that would sit on top of each other step apart.
+    var opens = [[vPin, pP.carried, BLUE, sk], [vPts, pS.carried, selC, selName], [vPrd, pR.carried, AMB, prName, prSer]]
+      .filter(function (x) { return x[0].length && x[3] && bk[x[3]]; })
+      .map(function (x) {
+        var a = x[0], b = bk[x[3]], o0 = b.first != null ? b.first : (x[4] || b.series)[0].v, fr =   /* the table's Opened, so the box and the table never differ */
+           x[1] ? 0 : a[0].fr, edge = fr < 0.16;
+        var br = BRAND[x[3]] || { logo: '', lw: '0', edge: 'var(--do2-edge-14)', ink: x[2] };
+        return { fr: fr, top: pY(a[0].v) * 100, c: x[2], logo: br.logo, lw: br.lw, edge: br.edge, ink: br.ink,
+          px: f2(o0), when: '· ' + stamp(b.firstT, now), label: 'Opening ' + f2(o0) + ' · ' + stamp(b.firstT, now),
+          tf: edge ? 'translate(8px, calc(-100% - 6px))' : 'translate(calc(-100% - 10px), -50%)' };
+      })
+      .sort(function (x, y) { return x.top - y.top; });
+    opens.forEach(function (o, i) { var p = opens[i - 1]; if (p && Math.abs(o.fr - p.fr) < 0.25 && o.top - p.top < 9) o.top = p.top + 9; });
+    opens.forEach(function (o) { o.left = (o.fr * 100).toFixed(2) + '%'; o.top = o.top.toFixed(2) + '%'; });
     var db = dayBands(t0, now);
     var labelOf = function (nm) { return nm === sk ? sharpName : nm; };
     var ch = {
@@ -1105,10 +1409,11 @@
       ticks: [0, 0.25, 0.5, 0.75, 1].map(function (f) { return { label: hm(t0 + f * CHART_MS), x: (f * 1000).toFixed(1), left: (f * 100) + '%', tf: f === 0 ? 'none' : f === 1 ? 'translateX(-100%)' : 'translateX(-50%)' }; }),
       hasDaySplit: db.splits.length > 0, dayX: db.splits.length ? db.splits[0] : '0',
       dayBands: db.bands.map(function (b) { return { w: b.w, label: parseFloat(b.w) < 14 ? '' : b.label }; }),
-      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), selC: selC,
+      points: vPts.map(cxy).join(' '), pinPoints: vPin.map(cxy).join(' '), prdPoints: vPrd.map(cxy).join(' '), b105Points: vB.map(cxy).join(' '), b105C: B5, selC: selC, pinC: BLUE, prdC: AMB,
+      opens: opens,
       dots: dotsOf(vPrd, pR.carried, AMB).concat(dotsOf(vPin, pP.carried, BLUE), dotsOf(vPts, pS.carried, selC)),
       ends: (function () {
-        var e = [[vPin, BLUE], [vPts, selC], [vPrd, AMB]].filter(function (x) { return x[0].length; })
+        var e = [[vPin, BLUE], [vPts, selC], [vPrd, AMB], [vB, B5]].filter(function (x) { return x[0].length; })
           .map(function (x) { var a = x[0]; return { t: pY(a[a.length - 1].v) * 100, c: x[1], label: f2(a[a.length - 1].v) }; })
           .sort(function (x, y) { return x.t - y.t; });
         for (var i = 1; i < e.length; i++) if (e[i].t - e[i - 1].t < 8) e[i].t = e[i - 1].t + 8;
@@ -1123,7 +1428,7 @@
           if (k === a.length - 1) return a[k].v;
           var p = a[k], q = a[k + 1]; return q.fr === p.fr ? q.v : p.v + (q.v - p.v) * (fr - p.fr) / (q.fr - p.fr);
         };
-        var L = [[vPin, BLUE, pinOn ? sharpName : ''], [vPts, selC, selName], [vPrd, AMB, prName]].filter(function (x) { return x[0].length; })
+        var L = [[vPin, BLUE, pinOn ? sharpName : ''], [vB, B5, 'Bet105'], [vPts, selC, selName], [vPrd, AMB, prName]].filter(function (x) { return x[0].length; })
           .map(function (x) { return { c: x[1], name: x[2], v: at(x[0]) }; });
         return { on: true, left: (fr * 100).toFixed(2) + '%', tf: fr > 0.6 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)', time: hm(t0 + fr * CHART_MS),
           rows: L.map(function (x) { return { c: x.c, name: x.name, v: x.v == null ? '—' : f2(x.v) }; }),
@@ -1131,34 +1436,36 @@
       })(),
       onMove: function (e) { var b = e.currentTarget.getBoundingClientRect(), fr = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); set({ drHov: Math.round(fr * 200) / 200 }, true); },
       onLeave: function () { set({ drHov: null }, true); },
-      legend: (pinOn ? [sk] : []).concat(selName ? [selName] : [], prName ? [prName] : []).map(function (nm) {
-        var r = rd(bk[nm].first, bk[nm].now), lk = nm === prName ? 'prd' : nm === sk && pinOn ? 'pin' : 'sel', isOff = !!lgOff[lk], lbl = labelOf(nm);
+      legend: (pinOn ? [sk] : []).concat(pB.pts.length ? ['Bet105'] : [], selName ? [selName] : [], prName ? [prName] : []).map(function (nm) {
+        var r = rd(bk[nm].first, bk[nm].now), lk = nm === prName ? 'prd' : nm === sk && pinOn ? 'pin' : nm === 'Bet105' ? 'b105' : 'sel', isOff = !!lgOff[lk], lbl = labelOf(nm);
         return { onClick: function () { var o = {}; Object.keys(S.drOff || {}).forEach(function (k) { o[k] = S.drOff[k]; }); o[lk] = !o[lk]; set({ drOff: o }, true); },
           bg: isOff ? 'transparent' : T.lift, bd: isOff ? T.e8 : T.e14, op: isOff ? 0.5 : 1, tip: (isOff ? 'Show ' : 'Hide ') + lbl + ' on the chart',
-          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : T.text,
+          n: f2(r.n), name: lbl, c: nm === sk && pinOn ? BLUE : nm === prName ? AMB : nm === 'Bet105' ? B5 : selC,
           d: r.kind === 'drop' ? r.d.toFixed(1) + '%' : r.kind === 'flat' ? 'No move' : r.kind === 'up' ? '+' + Math.abs(r.d).toFixed(1) + '%' : '',
           dc: r.kind === 'drop' ? T.red : T.grey };
       }),
     };
     var best = c.best ? c.best.price : null;
-    var books = BOOKS3.map(function (b) {
+    var books = BOOKSd.map(function (b) {
       var name = b[0], cls = b[1], p = bk[name], sel = name === selName, r = p ? rd(p.first, p.now) : { kind: 'none' };
-      var onChart = sel || name === prName || (name === sharpBook && pinOn);
+      var onChart = sel || name === prName || (name === sharpBook && pinOn) || (name === 'Bet105' && pB.pts.length > 0);
       return { book: name, bName: name, cls: cls, r: r, quoted: !!p, open: r.o != null ? f2(r.o) : '—', now: p ? f2(r.n) : '—',
+        nv: p && p.nv ? f2(p.nv) : '—', nvTip: p && p.nv ? name + "'s price with its margin removed (both sides, power method). Its real price now: " + f2(r.n) : 'Needs both sides quoted at ' + name,
         nc: p ? T.text : T.grey, ncol: p ? T.text : T.dim2,
         dropLbl: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         dotC: sel ? selC : (name === sharpBook && pinOn ? BLUE : name === prName ? AMB : 'transparent'),
         tip: !p ? name + ' has no line on this selection' : onChart ? name + ' is on the chart' : 'Show ' + name + ' on the chart',
-        dc: r.kind === 'drop' ? T.red : T.grey, dotD: onChart ? 'block' : 'none',
+        dc: r.kind === 'drop' ? T.red : r.kind === 'up' ? T.green : T.grey, dotD: onChart ? 'block' : 'none',
         rowBg: onChart ? T.lift : 'transparent', rowHov: p ? T.hover : 'transparent',
         mv: r.kind === 'none' || r.kind === 'one' ? '' : r.kind === 'flat' ? 'No move' : r.kind === 'drop' ? r.d.toFixed(1) + '%' : '+' + Math.abs(r.d).toFixed(1) + '%',
         sub: r.kind === 'none' ? 'No line' : r.kind === 'one' ? 'One price recorded' : r.kind === 'flat' ? 'Implied unchanged' : 'Implied ' + sg1(r.pts) + ' pts',
         cur: p ? 'pointer' : 'default',
-        onPick: !p ? null : cls === 'pred' ? function () { set({ drPred: name }, true); } : name === sharpBook ? null : function () { set({ drBook: name }, true); } };
+        onPick: !p ? null : cls === 'pred' ? function () { set({ drPred: name }, true); } : name === sharpBook || name === 'Bet105' ? null : function () { set({ drBook: name }, true); } };
     });
     var qd = books.filter(function (b) { return b.quoted; }), cnt = function (f) { return qd.filter(f).length; }, dn = function (b) { return b.r.kind === 'drop'; };
     var groups = [['Sharp books', 'sharp'], ['Soft books', 'soft'], ['Prediction markets', 'pred']].map(function (g) {
-      var rows = books.filter(function (b) { return b.cls === g[1]; }), qn = rows.filter(function (b) { return b.quoted; }).length, nl = rows.length - qn, u = g[1] === 'pred' ? 'market' : 'book';
+      var rows = books.filter(function (b) { return b.cls === g[1] && (g[1] !== 'pred' || b.quoted); }), qn =   /* 2026-12-12: a prediction market with no market for this match is not listed (Kalshi on a Challenger) */
+         rows.filter(function (b) { return b.quoted; }).length, nl = rows.length - qn, u = g[1] === 'pred' ? 'market' : 'book';
       return { key: g[1], label: g[0], colLbl: g[1] === 'pred' ? 'Market' : 'Bookmaker',
         desc: { sharp: 'Low margin, first to move', soft: 'Higher margin, slower to move', pred: 'Traded prices, shown as decimal odds' }[g[1]], rows: rows,
         meta: (qn ? rows.filter(dn).length + ' of ' + qn + ' quoting ' + u + (qn === 1 ? '' : 's') + ' down' : 'No ' + u + ' quoting') + (nl && qn ? ' · ' + nl + ' with no line' : '') };
@@ -1167,15 +1474,15 @@
     var card = s.card && s.card.id != null ? s.card : null;
     var dr = v;
     var extra = {
-      ch: ch, shLbl: v.shLbl.replace('Sharp · ', 'Sharp · '),
+      tip: !!st.drTip, tipBg: st.drTip ? T.hover : T.lift, tipToggle: function () { set({ drTip: !st.drTip }, true); }, help: HELP_ITEMS,
+      ch: ch, shLbl: v.shLbl,   // a RAW label when the page has the Pinnacle logo (bookLogoHtml): never .replace on it
       chartNote: selSingle ? 'One price recorded at ' + selName + ' so far. Its line appears once a second snapshot arrives.' : '',
-      pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.'
-        : sk !== 'Pinnacle' ? 'Pinnacle has no line on this selection, so the sharp line is Bet105 with its margin removed.' : '',
+      pinNote: !sk ? 'Pinnacle has no line on this selection, so the chart has no sharp overlay.' : '',
       summary: cnt(function (b) { return b.r.kind !== 'one'; }) === 0 ? 'Quoted at ' + qd.length + ' of ' + ALL3.length + ' books and markets, with one recorded price so far, so no drop yet.'
         : 'Down at ' + cnt(dn) + ' of ' + qd.length + ' quoting this line (' + [['sharp', 'sharp', 'no sharp line'], ['soft', 'soft', 'no soft line'], ['pred', 'prediction markets', 'no prediction market quoting']].map(function (k) {
           var q = cnt(function (b) { return b.cls === k[0]; }); return q ? cnt(function (b) { return dn(b) && b.cls === k[0]; }) + ' of ' + q + ' ' + k[1] : k[2]; }).join(', ') + ').',
       colA: groups.filter(function (g) { return g.key !== 'soft'; }), colB: groups.filter(function (g) { return g.key === 'soft'; }),
-      sub: [v.mk, 'vs ' + v.oName, v.ev, v.rd].filter(Boolean).join(' · '), movedShort: v.movedLbl,
+      sub: [v.mk, v.vs, v.ev, v.rd, v.flTxt].filter(Boolean).join(' · '), movedShort: v.movedLbl,
       shOpening: v.pinOpenPx ? v.pinOpenPx + ' · ' + v.pinOpenAt : '—', soOpening: v.softOpenPx ? v.softOpenPx + ' · ' + v.softOpenAt : '—',
       softCountShort: c.soft.down + ' of ' + c.soft.quotes,
       predNote: predNames.length ? '' : 'No prediction market quotes this selection, so the chart has no prediction market line.',
@@ -1187,10 +1494,11 @@
         .map(function (o) { return { label: o.label, now: o.now, c: o.on ? T.text : T.text2, bg: o.on ? T.hover : 'transparent', onClick: function () { set({ drPred: o.v, drPredOpen: false }, true); } }; }),
       selName: selName || '—', pickOpen: !!S.drPick, pickToggle: function () { set({ drPick: !S.drPick, drPredOpen: false }, true); },
       pickGroups: [['Sharp books', 'sharp'], ['Soft books', 'soft']].map(function (g) {
-        return { head: g[0], opts: books.filter(function (b) { return b.cls === g[1] && b.quoted && b.book !== sharpBook; }).map(function (b) {
+        var opts = books.filter(function (b) { return b.cls === g[1] && b.quoted && b.book !== sharpBook; });
+        return { head: g[0], opts: opts.map(function (b) {
           var on = b.book === selName; return { label: b.book, now: b.now, c: on ? T.text : T.text2, bg: on ? T.hover : 'transparent', onClick: function () { set({ drBook: b.book, drPick: false }, true); } }; }) };
       }).filter(function (g) { return g.opts.length; }),
-      quoting: quotedN.length + ' of ' + ALL3.length, lineLbl: nonPin.length < 2 ? '' : bk.Pinnacle ? 'Compare with Pinnacle' : 'Bookmaker', lineD: nonPin.length < 2 ? 'none' : 'flex',
+      quoting: quotedN.length + ' of ' + ALLd.length, lineLbl: nonPin.length < 2 ? '' : bk.Pinnacle ? 'Compare with Pinnacle' : 'Bookmaker', lineD: nonPin.length < 2 ? 'none' : 'flex',
       maD: !mobile && card ? 'flex' : 'none',
       openMA: function () { set({ drawer: null }); if (card && typeof openAnalysisModal === 'function') openAnalysisModal(card.id); },   // eslint-disable-line no-undef
       pad: mobile ? '16px 14px 20px' : '20px 24px 24px', headPad: mobile ? '14px' : '18px 24px',
@@ -1202,15 +1510,29 @@
     return dr;
   }
 
-  // the page values (the file's renderVals, desktop)
+  // "12 min" / "2 h": the age of the endpoint's last read (the phone's "Prices updated … ago")
+  function updAgo(iso, now) {
+    var t = Date.parse(iso || ''); if (!isFinite(t) || now == null) return '—';
+    var m = Math.max(0, Math.round((now - t) / 60e3)); return m < 60 ? m + ' min' : Math.round(m / 60) + ' h';
+  }
+  // the page values (the file's renderVals, desktop and phone)
   function pageVals(st, now, fs, set, mobile) {
     var S = st.S, vw = window.innerWidth || 1440;
-    var v = view(st.sels, S, now), list = st.everLoaded ? v.list : [];
+    // founder 2026-12-11: the page opens on ATP; with no upcoming ATP selection it opens on every tier. Only until the
+    // member picks a tier himself (tierAuto).
+    if (S.tierAuto && st.everLoaded) {
+      var hasAtp = st.sels.some(function (x) { return x.tier === 'ATP' && isUpcoming(x, now); }), want = hasAtp ? ['ATP'] : TIERS.slice();
+      if (S.tiers.join('|') !== want.join('|')) { var nS = {}; Object.keys(S).forEach(function (k) { nS[k] = S[k]; }); nS.tiers = want; S = st.S = nS; }
+    }
+    var v = view(winSels(allSels(), S.win, now), S, now), list = st.everLoaded ? v.list : [];
     var seg = function (label, on, onClick) { return { label: label, on: on, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
     var opt = function (label, on, onClick) { return { label: label, onClick: onClick, c: on ? T.text : T.grey, boxBg: on ? T.lift : T.track, boxBd: on ? T.e22 : T.e14, tick: on ? '✓' : '' }; };
     var togl = function (arr, x) { var i = arr.indexOf(x); if (i >= 0) return arr.length === 1 ? arr : arr.filter(function (y) { return y !== x; }); return arr.concat([x]); };
     var setS = function (o) { var n = {}; Object.keys(S).forEach(function (k) { n[k] = S[k]; }); Object.keys(o).forEach(function (k) { n[k] = o[k]; }); set({ S: n }); };
     var U = S.unit === 'pts' ? 'pts' : 'pct';
+    var chip = function (label, on, onClick) { return { label: label, on: on, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : T.track, bd: on ? T.e14 : T.e10 }; };
+    var UNITS = [['pct', 'Drop %'], ['pts', 'Pts implied']], unitSet = function (u) { return function () { setS({ unit: u[0], sort: 'drop' }); }; };
+    var bookGroup = function (title, cls) { return { title: title, opts: BOOKS3.filter(function (b) { return b[1] === cls; }).map(function (b) { return chip(b[0], S.books.indexOf(b[0]) >= 0, function () { setS({ books: togl(S.books, b[0]) }); }); }) }; };
     var ranked = list.map(function (s) { var c = calc(s.bk); return S.btype === 'soft' ? c.soft.r : c.sharp; }).filter(function (r) { return r.kind === 'drop'; });
     var rows = list.map(function (s) { return rowVals3(s, now, set); });
     var allBooks = S.books.length === BOOK_NAMES3().length;
@@ -1223,11 +1545,31 @@
       onToggle: function () { set({ menu: mOpen ? null : 'book' }); },
       onClear: function (e) { e.stopPropagation(); setS({ books: BOOK_NAMES3() }); set({ menu: null }); } }];
     var MV = S.mv || 'all';
-    var nActive = [S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
-    var mkTot = v.mkN.mw || 0;
+    // founder 2026-12-11 ("too many filters… Window looks like something you can click"): every filter is ONE control, the
+    // Bookmaker menu's — a grey name, the white value, a chevron — in the search row. No second row of loose words.
+    var menuOf = function (key, label, value, active, groups, clear) { var o = st.menu === key; return { label: label, value: value, active: active, idle: !active, open: o, groups: groups,
+      vc: active ? T.text : T.grey, bg: o ? T.hover : T.lift, bd: active || o ? T.e22 : T.e14,
+      onToggle: function () { set({ menu: o ? null : key }); }, onClear: function (e) { e.stopPropagation(); clear(); set({ menu: null }); } }; };
+    var pick = function (o) { return function () { setS(o); set({ menu: null }); }; };
+    var allT = S.tiers.length === TIERS.length, lab = function (L, k) { return L.filter(function (x) { return x[0] === k; })[0][1]; };
+    var fMenus = [
+      menuOf('tier', 'Tier', allT ? 'All' : S.tiers.join(', ') || 'None', !S.tierAuto && !allT, [{ opts: TIERS.map(function (t) { return opt(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }) }], function () { setS({ tiers: TIERS.slice(), tierAuto: false }); }),
+      menuOf('win', 'Window', lab(WINDOWS, S.win), S.win !== 'open', [{ opts: WINDOWS.map(function (w) { return opt(w[1], S.win === w[0], pick({ win: w[0] })); }) }], function () { setS({ win: 'open' }); }),
+      menuOf('min', 'Min drop', lab(MIN, S.min) + (S.mean ? ', strong' : ''), S.min > 0 || !!S.mean, [{ opts: MIN.map(function (m) { return opt(m[1], S.min === m[0], pick({ min: m[0] })); }) },
+        { head: 'Pinnacle moved 5 pts or more, or 2 pts with half the soft books', opts: [opt('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); })] }], function () { setS({ min: 0, mean: false }); }),
+      menuOf('mv', 'Dropped at', lab(MVL, MV), MV !== 'all', [{ opts: MVL.map(function (m) { return opt(m[1], MV === m[0], pick({ mv: m[0] })); }) }], function () { setS({ mv: 'all' }); })];
+    var sortCur = S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop';
+    var sortMenus = [menuOf('sort', 'Sort', sortCur, false, [{ opts: [
+        opt('Biggest sharp drop', sortCur === 'Biggest sharp drop', pick({ sort: 'drop', btype: S.btype === 'soft' ? 'all' : S.btype })),
+        opt('Biggest soft drop', sortCur === 'Biggest soft drop', pick({ sort: 'drop', btype: 'soft' })),
+        opt('Latest move', sortCur === 'Latest move', pick({ sort: 'recent' })),
+        opt('Starting soonest', sortCur === 'Starting soonest', pick({ sort: 'soon' }))] },
+      { head: 'Show drops in', opts: UNITS.map(function (u) { return opt(u[1], U === u[0], pick({ unit: u[0], sort: 'drop' })); }) }], function () {})];
+    var nActive = [!S.tierAuto && S.tiers.length !== 3, !allBooks, S.win !== 'open', S.min > 0, MV !== 'all'].filter(Boolean).length;
+    var mkTot = Object.keys(MK).reduce(function (t, k) { return t + (v.mkN[k] || 0); }, 0);
     var tabOf = function (label, on, n, onClick) { return { label: label, n: String(n), onClick: onClick, ul: on ? T.text : 'transparent', c: on ? T.text : T.grey }; };
     var minL = MIN.filter(function (x) { return x[0] === S.min; })[0][1], winL = WIN_TXT[S.win];
-    var loading = !st.everLoaded && st.reachable;
+    var loading = !st.everLoaded;   // 2026-12-11: before the first read the list is the loading state, reachable or not (never a banner, never blank)
     return {
       tabName: 'Dropping Odds', archiveHref: '#drops-archive', openArchive: function (e) { e.preventDefault(); if (!st.A) st.A = archDefaults(); set({ archive: true }); window.scrollTo(0, 0); },
       deckCols: vw < 1400 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr) minmax(0,0.9fr) minmax(0,1.85fr) minmax(0,0.6fr)',
@@ -1238,14 +1580,16 @@
       hdrBiggestC: ranked.length ? T.text : T.dim2,
       updatedVal: st.status && st.status.generatedAt ? clock(st.status.generatedAt) : '—',
       q: S.q, onQ: function (e) { setS({ q: e.target.value }); },
-      tabMenus: tabMenus, hasActive: nActive > 0 || !!S.q || !!S.mean,
+      fMenus: fMenus, sortMenus: sortMenus, tabMenus: tabMenus, hasActive: nActive > 0 || !!S.q || !!S.mean,
       resetFilters: function () { set({ S: defaults(), menu: null }); },
-      tierOpts: TIERS.map(function (t) { return seg(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t) }); }); }),
+      tierOpts: TIERS.map(function (t) { return seg(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }),
       winOpts: WINDOWS.map(function (w) { return seg(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }),
       minOpts: MIN.map(function (m) { return seg(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }),
       mvOpts: MVL.map(function (m) { return seg(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }),
-      mean: seg('Meaningful only', !!S.mean, function () { setS({ mean: !S.mean }); }),
-      isDrops: true, disconnected: fs === 'disconnected' && (st.everLoaded || !st.reachable), connected: fs !== 'disconnected',
+      mean: seg('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); }),
+      isDrops: true, // founder 2026-12-11: never a "Feed disconnected" banner (it reads as a broken website). A stale or unreachable
+      // feed keeps showing the last rows read; the Updated stat still tells the read's real time. The page keeps asking.
+      disconnected: false, connected: fs !== 'disconnected',
       reconnect: function () { refresh(); },
       mkTabs: [tabOf('All markets', (S.mkTab || 'all') === 'all', mkTot, function () { setS({ mkTab: 'all' }); })]
         .concat(Object.keys(MK).map(function (k) { return tabOf(MK[k], S.mkTab === k, v.mkN[k] || 0, function () { setS({ mkTab: k }); }); })),
@@ -1253,11 +1597,27 @@
         seg('Biggest soft drop', S.sort === 'drop' && S.btype === 'soft', function () { setS({ sort: 'drop', btype: 'soft' }); }),
         seg('Latest move', S.sort === 'recent', function () { setS({ sort: 'recent' }); }),
         seg('Starting soonest', S.sort === 'soon', function () { setS({ sort: 'soon' }); })],
-      unitOpts: [['pct', 'Drop %'], ['pts', 'Pts implied']].map(function (u) { return seg(u[1], U === u[0], function () { setS({ unit: u[0], sort: 'drop' }); }); }),
+      unitOpts: UNITS.map(function (u) { return seg(u[1], U === u[0], unitSet(u)); }),
       tip: !!st.tip, tipOn: function () { set({ tip: true }); }, tipOff: function () { set({ tip: false }); }, tipToggle: function () { set({ tip: !st.tip }); },
       loading: loading, empty: st.everLoaded && rows.length === 0, hasRows: rows.length > 0, rows: rows,
       skel: [['62%', '44%'], ['54%', '38%'], ['70%', '48%'], ['58%', '40%'], ['66%', '46%'], ['50%', '36%'], ['60%', '42%']].map(function (w) { return { w1: w[0], w2: w[1] }; }),
       emptyDetail: 'Minimum drop ' + minL + ' · ' + winL,
+      // the phone layout (the file's isMob block): market chips, the Filters sheet, "Prices updated … ago"
+      mkOpts: Object.keys(MK).map(function (k) { return chip((MK[k]), (S.mkTab || 'all') === 'all' || S.mkTab === k, function () { setS({ mkTab: 'all' }); }); }),
+      nActive: nActive ? String(nActive) : '', sortLabel: S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop',
+      updAgo: updAgo(st.status && st.status.generatedAt, now),
+      sheetOpen: !!(mobile && st.sheet), openSheet: function () { set({ sheet: true }); }, closeSheet: function () { set({ sheet: false }); },
+      sheetGroups: [
+        { title: 'TIER · MEN ONLY', opts: TIERS.map(function (t) { return chip(t, S.tiers.indexOf(t) >= 0, function () { setS({ tiers: togl(S.tiers, t), tierAuto: false }); }); }) },
+        { title: 'BOOK TYPE', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (b) { return chip(b[1], S.btype === b[0], function () { setS({ btype: b[0] }); }); }) },
+        { title: 'DROPPED AT', opts: MVL.map(function (m) { return chip(m[1], MV === m[0], function () { setS({ mv: m[0] }); }); }).concat([chip('Strong moves only', !!S.mean, function () { setS({ mean: !S.mean }); })]) },
+        bookGroup('BOOKMAKER · SHARP', 'sharp'), bookGroup('PREDICTION MARKETS', 'pred'), bookGroup('BOOKMAKER · SOFT', 'soft'),
+        { title: 'WINDOW', opts: WINDOWS.map(function (w) { return chip(w[1], S.win === w[0], function () { setS({ win: w[0] }); }); }) },
+        { title: 'MIN DROP', opts: MIN.map(function (m) { return chip(m[1], S.min === m[0], function () { setS({ min: m[0] }); }); }) },
+        { title: 'SORT', opts: [['drop', S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'], ['recent', 'Latest move'], ['soon', 'Starting soonest']].map(function (o) { return chip(o[1], S.sort === o[0], function () { setS({ sort: o[0] }); }); }) },
+        { title: 'DROPS IN', opts: UNITS.map(function (u) { return chip(u[1], U === u[0], unitSet(u)); }) },
+      ],
+      sheetCta: 'Show ' + rows.length + ' ' + (rows.length === 1 ? 'selection' : 'selections'),
     };
   }
 
@@ -1266,7 +1626,7 @@
   // row per finished, flagged selection. Its sharp reading is Bet105 without its margin (the store holds no Pinnacle
   // series; founder 2026-11-28: "Bet105 is Pinnacle with a margin"), named so everywhere the file says Pinnacle. A close
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
-  var ARCH_SHARP = 'Bet105 (no margin)';
+  var ARCH_SHARP = 'Pinnacle';
   function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', strong: false, band: 'all', oMin: '', oMax: '', open: null, tip: null, oddsMenu: false }; }
   function archLoad() {
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
@@ -1379,7 +1739,7 @@
     return { ini: RAW(esc(inits(name))), name: name + ' to win', meta: ['vs ' + HELP.shortName(R.opp), R.event ? HELP.eventName(R.event) : '', archDay(Date.parse(R.scheduledAt || R.startAt))].filter(Boolean).join(' · '),
       hasBadge: !!(sh && sh.pts >= 2), bLbl: strong ? 'Strong sharp move' : 'Sharp move', bW: strong ? 700 : 600, bC: strong ? T.white : T.text2, bBg: strong ? T.chipStrong : T.lift, bBd: strong ? T.e22 : T.e14,
       res: R.won ? 'Won' : 'Lost', resC: R.won ? T.text : T.grey, resSq: R.won ? T.green : T.red, score: R.score || '—', sharpName: ARCH_SHARP,
-      sharp: sideV(sh, 'Sharp · ' + ARCH_SHARP, T.blue, T.red), soft: sideV(so, so && so.book !== 'avg' ? 'Soft · ' + so.book : 'Soft · average', T.text2, T.text),
+      sharp: sideV(sh, 'Sharp · ' + ARCH_SHARP, T.blue, T.red), soft: sideV(so, so && so.book !== 'avg' ? 'Soft · ' + so.book : 'Soft · average', T.text2, T.red),
       lead: R.lagMin != null ? 'soft books followed ' + R.lagMin + 'm later' : 'the soft books did not follow it',
       pl: pl == null ? '—' : (pl < 0 ? '−' : '+') + Math.abs(pl).toFixed(2) + 'u', plC: pl == null ? T.grey : pl >= 0 ? T.green : T.red, backPx: mv ? f2(mv.to) : '—',
       plNote: '1u at the sharp price right after the biggest move · ' + (R.won ? 'won' : 'lost'), tip: tip,
@@ -1455,7 +1815,7 @@
     render();
   }
 
-  var PURE = { BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
+  var PURE = { smoothMed: smoothMed, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
     movedAtOf: movedAtOf, isUpcoming: isUpcoming, defaults: defaults, passes: passes, view: view, rankOf: rankOf,
     cell: cell, sharpCell: sharpCell, softCell: softCell, softCount: softCount, meterH: meterH,
     isMean: isMean, bigStep: bigStep, shapeSeries: shapeSeries, rowVals3: rowVals3, drawerVals: drawerVals, pageVals: pageVals,
@@ -1464,7 +1824,8 @@
     lineKey: lineKey, tierOf: tierOf, boardKeyFor: boardKeyFor, photoKeyFor: photoKeyFor, kiblSame: kiblSame,
     rowMeta: rowMeta, nameIndex: nameIndex, indexHit: indexHit, shortName: shortName, canonToks: canonToks,
     dayBands: dayBands, ENDPOINT: ENDPOINT, AMBER_AFTER_S: AMBER_AFTER_S, DISCONNECTED_AFTER_S: DISCONNECTED_AFTER_S,
-    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL };
+    TIERS: TIERS, WINDOWS: WINDOWS, MIN: MIN, MVL: MVL, winSels: winSels, mvHit: mvHit, trimJunk: trimJunk,
+    MK: MK, ladderOf: ladderOf, pAt: pAt, fairX: fairX, fairMove: fairMove, marketSels: marketSels };
   if (typeof module === 'object' && module.exports) module.exports = PURE;
   // the Kibl name rule, shared with the Live page's in-play price join (founder 2026-11-26)
   if (typeof window === 'object' && window) window.KiblJoin = { same: kiblSame };
@@ -1482,7 +1843,7 @@
   if (!enabled) return;
 
   var st = {
-    S: defaults(), sels: [], feedRows: null, lines: null, status: null, statusAt: 0, reachable: true, everLoaded: false,
+    S: defaults(), sels: [], mSels: [], lineRows: [], feedRows: null, lines: null, status: null, statusAt: 0, reachable: true, everLoaded: false,
     refreshing: false, menu: null, tip: false, drawer: null, drBook: null, drPick: false, active: false, timer: null, ticker: null, etag: null,
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1515,7 +1876,8 @@
     var b = board(), ni = 0, np = 0;
     try { ni = typeof playerIndex !== 'undefined' && playerIndex ? playerIndex.length : 0; } catch (e) { ni = 0; }           // eslint-disable-line no-undef
     try { np = typeof ppRosterMap === 'function' ? Object.keys(ppRosterMap()).length : (typeof playerProfiles !== 'undefined' && playerProfiles ? Object.keys(playerProfiles).length : 0); } catch (e) { np = 0; }   // eslint-disable-line no-undef
-    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + st.shardTick + '|' + ni + '|' + np;   // names follow the roster as it loads
+    var sig = b.length + '|' + st.etag + '|' + st.sels.length + '|' + (st.lineRows || []).length + '|' + st.shardTick + '|' + ni + '|' + np   // names follow the roster as it loads
+      + '|' + Math.floor(Date.now() / PIN_RECHECK_MS);   // and a card without Pinnacle is asked again every PIN_RECHECK_MS
     if (st.metaSig === sig) return;
     st.metaSig = sig;
     st.sels.forEach(function (s) {
@@ -1526,10 +1888,15 @@
       s.cardStart = cs != null && isFinite(cs) ? cs : null;
       s.photoKey = photoKeyFor(s, b, typeof cardStartMs === 'function' ? cardStartMs : null);   // eslint-disable-line no-undef
       s.round = m.card && typeof roundBadgeText === 'function' && m.card.tournamentRound ? roundBadgeText(m.card.tournamentRound) : null;   // eslint-disable-line no-undef
-      delete s.bk.Pinnacle;
+      if (s.pin105) s.bk.Pinnacle = s.pin105; else delete s.bk.Pinnacle;   // Bet105 / 0.9956 until a card's own Pinnacle line replaces it
       if (m.card) {
+        // founder 2026-12-11: no Pinnacle line yet -> ask the card's shard again, at most every PIN_RECHECK_MS
+        if (m.card._oddsLoaded && !pinnacleOf(m.card.oddsMovement && m.card.oddsMovement.chart, m.cardSide, null)
+            && Date.now() - (m.card._doShardAt || 0) >= PIN_RECHECK_MS && typeof forgetOddsShard === 'function') {   // eslint-disable-line no-undef
+          forgetOddsShard(m.card); m.card._doShardAsked = false;   // eslint-disable-line no-undef
+        }
         if (!m.card._oddsLoaded && !m.card._doShardAsked && typeof ensureOddsMovement === 'function') {   // eslint-disable-line no-undef
-          m.card._doShardAsked = true;
+          m.card._doShardAsked = true; m.card._doShardAt = Date.now();
           ensureOddsMovement(m.card).then(function () { st.shardTick = (st.shardTick || 0) + 1; render(); }).catch(function () {});   // eslint-disable-line no-undef
         }
         var chart = m.card._oddsLoaded && m.card.oddsMovement ? m.card.oddsMovement.chart : null;
@@ -1538,7 +1905,9 @@
         if (pin && !(pin.seen != null && dataNow() - pin.seen > QUOTING_MS)) s.bk.Pinnacle = pin;
       }
     });
+    st.mSels = marketSels(st.lineRows, st.sels, HELP.keyOf, dataNow());
   }
+  function allSels() { return st.sels.concat(st.mSels || []); }
 
   function fetchJson(path, etag) {
     var h = {};
@@ -1554,6 +1923,7 @@
       st.status = x[0].json; st.statusAt = Date.now(); st.reachable = true;
       if (!x[1].notModified) {
         st.feedRows = x[1].json.rows || []; st.lines = Array.isArray(x[1].json.lines) ? x[1].json.lines : [];
+        st.lineRows = Array.isArray(x[1].json.lineMarkets) ? x[1].json.lineMarkets : [];   // 2026-12-11: the Bet105 line markets (absent on an older feed -> none)
         st.etag = x[1].etag; st.metaSig = null;
         st.sels = buildSelections(st.lines, st.feedRows, dataNow());
       }
@@ -1572,86 +1942,9 @@
   }
 
   // ─── components (one each: switch track, meter, price box, box shell) ───────
-  var SEARCH = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="var(--do2-grey)" stroke-width="1.7"></circle><path d="M13.2 13.2 17 17" stroke="var(--do2-grey)" stroke-width="1.7" stroke-linecap="round"></path></svg>';
-  function initials(name) {
-    if (typeof fhIni === 'function') return fhIni(name);   // eslint-disable-line no-undef
-    var w = String(name || '').replace(/\./g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (!w.length) return '?';
-    return w.length === 1 ? w[0].slice(0, 2).toUpperCase() : (w[0][0] + w[w.length - 1][0]).toUpperCase();
-  }
-  function avatar(s) {
-    var nm = s.dSide || s.side;
-    var ph = (s.photoKey && typeof playerPhotoImg === 'function') ? playerPhotoImg(s.photoKey, nm) : '';   // eslint-disable-line no-undef
-    return '<span class="do2-av" aria-hidden="true">' + esc(initials(nm)) + ph + '</span>';
-  }
-
-  // ─── page ───────────────────────────────────────────────────────────────────
-  var TIP = '<span class="do2-tip" role="tooltip">' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Drop %</span><span class="do2-tip-t">How far the price has fallen since we first recorded it. <span class="do2-tip-m">2.12 → 1.46</span> is a <span class="do2-tip-m">31.1%</span> drop.</span></span>' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Pts implied</span><span class="do2-tip-t">A price implies a chance of winning: 1 divided by the price. <span class="do2-tip-m">2.12</span> is <span class="do2-tip-m">47.2%</span>, <span class="do2-tip-m">1.46</span> is <span class="do2-tip-m">68.5%</span>, so the market now gives this player <span class="do2-tip-m">+21.3</span> percentage points more chance. The bookmaker margin is still in the figure.</span></span>' +
-    '<span class="do2-tip-b"><span class="do2-tip-h">Why both</span><span class="do2-tip-t">The same drop can mean very different things. <span class="do2-tip-m">5.30 → 3.65</span> is also a <span class="do2-tip-m">31.1%</span> drop, but only <span class="do2-tip-m">+8.5 pts</span>.</span></span>' +
-    // the handoff's copy word for word (the "moves first" claim confirmed by the founder, 2026-11-23)
-    '<span class="do2-tip-b"><span class="do2-tip-h">Sharp and soft</span><span class="do2-tip-t">Sharp is Pinnacle, which tends to move first. Soft is the average of the other bookmakers. The first recorded price is not necessarily the opening line.</span></span></span>';
-  // ─── phone (under 820px): the export's isMob block (README "Mobile"; the top-bar Refresh / Alerts, the alerts sheet,
-  // the demo chip beside the title, the placeholder footnote and the LIVE status line are not built) ───────────────────────────
+  // ─── phone (under 820px): the design's isMob block, compiled (dcMob) like the desktop page
   var MOBILE_MAX = 819;
   function isMobile() { try { return window.innerWidth <= MOBILE_MAX; } catch (e) { return false; } }
-  function nActive(S) { return [S.tiers.length !== 3, S.books.length !== BOOK_NAMES3().length, S.win !== 'open', S.min > 0, S.mv !== 'all'].filter(Boolean).length; }
-  function sortLabel(S) { return S.sort === 'recent' ? 'Latest move' : S.sort === 'soon' ? 'Starting soonest' : S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'; }
-  function mChip(label, on, act, val) {
-    return '<span class="do2-mchip' + (on ? ' on' : '') + '" role="button" tabindex="0" data-act="' + act + '" data-v="' + esc(val) + '">' + esc(label) + '</span>';
-  }
-  function mCardHtml(s, now) {
-    var c = calc(s.bk), sh = sharpCell(c, 21), so = softCell(c, 15), mv = movedAtOf(s), t = startMs(s);
-    sh.fs = c.sharp.kind === 'flat' ? '15px' : '21px';   // the export's fsM
-    var sub = ['Match winner', 'vs ' + (s.dOpp || s.opp), s.event].filter(Boolean).join(' · ');
-    var px = function (x, cls) { return x.hasP ? '<span class="do2-m-px ' + cls + '">' + (x.lead ? '<span class="do2-lead">' + esc(x.lead) + '</span>' : '') +
-      '<span class="do2-open' + (x.strike ? ' strike' : '') + '">' + esc(x.open) + '</span><span class="do2-arr">→</span><span class="do2-now">' + esc(x.now) + '</span></span>' : '<span class="do2-m-note">' + esc(x.note) + '</span>'; };
-    return '<div class="do2-mcard" role="button" tabindex="0" data-act="row" data-v="' + esc(s.id) + '">' +
-      '<div class="do2-m-who">' + avatar(s) + '<div class="do2-c-in"><span class="do2-m-sel">' + esc((s.dSide || s.side) + ' to win') + '</span><span class="do2-m-sub">' + esc(sub) + '</span></div></div>' +
-      '<div class="do2-m-grid"><span class="do2-m-sharp"><span class="do2-m-meter"><span style="height:' + meterH(c.sharp) + '"></span></span><span class="do2-m-col">' +
-      '<span class="do2-m-lbl">' + (c.sharp.src === 'Bet105' ? 'Sharp · Bet105 (no margin)' : 'Sharp · Pinnacle') + '</span>' +
-      '<span class="do2-m-fig"><span class="do2-sh-fig ' + sh.tone + '" style="font-size:' + sh.fs + '">' + esc(sh.big) + '<span class="do2-m-pct">' + sh.pct + '</span></span><span class="do2-m-impl">' + esc(sh.impl) + '</span></span>' + px(sh, 'sh') + '</span></span>' +
-      '<span class="do2-m-col"><span class="do2-m-lbl">Soft books</span>' +
-      '<span class="do2-m-fig"><span class="do2-so-fig ' + so.tone + '" style="font-size:' + so.fs + '">' + esc(so.big) + '<span class="do2-m-pct">' + so.pct + '</span></span><span class="do2-m-impl">' + esc(so.impl) + '</span></span>' + px(so, 'so') +
-      (c.soft.two > 0 ? '<span class="do2-m-count">' + esc(softCount(c)) + '</span>' : '') + '</span></div>' +
-      '<div class="do2-m-foot"><span class="do2-m-best">' + (c.best && c.best.n > 1 ? 'Best now' : 'Now') + '<span class="do2-m-bestp">' + (c.best ? f2(c.best.price) : '—') + '</span><span>· ' + esc(c.best ? c.best.book : '—') + '</span></span>' +
-      '<span class="do2-m-when">' + esc(startLbl(t, now) + ' · ' + (mv.moved ? 'moved ' : 'first recorded ') + agoShort(now - mv.t)) + '</span></div></div>';
-  }
-  function sheetHtml(v) {
-    var S = st.S;
-    var g = function (title, chips) { return '<div class="do2-sg"><span class="do2-sg-t">' + title + '</span><div class="do2-sg-c">' + chips + '</div></div>'; };
-    return '<div class="do2-sheet-scrim" data-act="sheetclose"></div><div class="do2-sheet" role="dialog" aria-modal="true" aria-label="Filters">' +
-      '<div class="do2-sheet-h"><span class="do2-sheet-reset" role="button" tabindex="0" data-act="reset">Reset</span><span class="do2-sheet-t">Filters</span>' +
-      '<span class="do2-sheet-x" role="button" tabindex="0" data-act="sheetclose" aria-label="Close">✕</span></div><div class="do2-sheet-b">' +
-      g('TIER · MEN ONLY', TIERS.map(function (t) { return mChip(t, S.tiers.indexOf(t) >= 0, 'tier', t); }).join('')) +
-      g('BOOK TYPE', [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (b) { return mChip(b[1], S.btype === b[0], 'btype', b[0]); }).join('')) +
-      g('MOVEMENT', MVL.map(function (m) { return mChip(m[1], S.mv === m[0], 'mv', m[0]); }).join('')) +
-      g('BOOKMAKER · SHARP', BOOKS.filter(function (b) { return b[1] === 'sharp'; }).map(function (b) { return mChip(b[0], S.books.indexOf(b[0]) >= 0, 'book', b[0]); }).join('')) +
-      g('BOOKMAKER · SOFT', BOOKS.filter(function (b) { return b[1] === 'soft'; }).map(function (b) { return mChip(b[0], S.books.indexOf(b[0]) >= 0, 'book', b[0]); }).join('')) +
-      g('WINDOW', WINDOWS.map(function (w) { return mChip(w[1], S.win === w[0], 'win', w[0]); }).join('')) +
-      g('MIN DROP', MIN.map(function (m) { return mChip(m[1], S.min === m[0], 'min', m[0]); }).join('')) +
-      g('SORT', [['drop', S.btype === 'soft' ? 'Biggest soft drop' : 'Biggest sharp drop'], ['recent', 'Latest move'], ['soon', 'Starting soonest']].map(function (o) { return mChip(o[1], S.sort === o[0], 'msort', o[0]); }).join('')) +
-      '</div><div class="do2-sheet-f"><span class="do2-sheet-cta" role="button" tabindex="0" data-act="sheetclose">Show ' + v.list.length + ' ' + (v.list.length === 1 ? 'selection' : 'selections') + '</span></div></div>';
-  }
-  function mobileHtml(v, fs) {
-    var S = st.S, n = nActive(S), loading = st.refreshing || (!st.everLoaded && st.reachable), now = dataNow(), body;
-    if (loading) body = [['62%', '44%'], ['54%', '38%'], ['70%', '48%'], ['58%', '40%'], ['66%', '46%'], ['50%', '36%']].map(function (w) {
-      return '<div class="do2-mskel"><span class="do2-mskel-a"></span><span class="do2-mskel-t"><span style="width:' + w[0] + '"></span><span style="width:' + w[1] + '"></span><span class="l3"></span></span><span class="do2-mskel-c"></span></div>'; }).join('');
-    else if (!st.everLoaded) body = '';
-    else if (!v.list.length) body = '<div class="do2-mempty"><span class="do2-mempty-h">No selections match these filters</span><span class="do2-mempty-d">Minimum drop ' +
-      esc(MIN.filter(function (m) { return m[0] === S.min; })[0][1]) + ' · ' + esc(WIN_TXT[S.win]) + '</span><span class="do2-mempty-r" role="button" tabindex="0" data-act="reset">Reset filters</span></div>';
-    else body = v.list.map(function (s) { return mCardHtml(s, now); }).join('');
-    return '<div class="do2-mwrapper"><div class="do2-mtitle"><h1>Dropping Odds</h1></div>' +
-      (fs === 'disconnected' && (st.everLoaded || !st.reachable) ? '<div class="do2-mdisc"><span class="do2-mdisc-h"><span class="do2-mdisc-k">FEED DISCONNECTED</span><span class="do2-mdisc-r" role="button" tabindex="0" data-act="reconnect">Reconnect</span></span>' +
-        '<span class="do2-mdisc-t">Showing prices as of <span class="do2-mono do2-banner-v">' + esc(st.status && st.status.generatedAt ? clock(st.status.generatedAt) : '—') + '</span>.</span></div>' : '') +
-      '<label class="do2-msearch">' + SEARCH.replace('width="15" height="15"', 'width="14" height="14"') + '<input data-act="q" placeholder="Search players" value="' + esc(S.q) + '" autocomplete="off"></label>' +
-      '<div class="do2-mbtns"><span class="do2-mbtn2" role="button" tabindex="0" data-act="sheet"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke="var(--do2-grey)" stroke-width="1.7" stroke-linecap="round"></path></svg>Filters' +
-      (n ? '<span class="do2-mbadge">' + n + '</span>' : '') + '</span><span class="do2-mbtn2 sort" role="button" tabindex="0" data-act="sheet"><span class="do2-msort-l">Sort</span><span class="do2-msort-v">' + esc(sortLabel(S)) + '</span></span></div>' +
-      '<div class="do2-mhow"><span class="do2-mhow-l" role="button" tabindex="0" data-act="tip"><span class="do2-q' + (st.tip ? ' open' : '') + '">?</span>How to read these figures</span>' + (st.tip ? TIP.replace('class="do2-tip"', 'class="do2-tip do2-tip-m"') : '') + '</div>' +
-      '<div class="do2-mchips">' + Object.keys(MK).map(function (k) { return mChip(MK[k], S.mkTab === 'all' || S.mkTab === k, 'mk', k); }).join('') + '</div>' +
-      '<div class="do2-mlist' + (fs === 'disconnected' ? ' stale' : '') + '">' + body + '</div>' + (st.sheet ? sheetHtml(v) : '') + '</div>';
-  }
 
   function render() {
     var el = root();
@@ -1660,10 +1953,11 @@
     var now = dataNow(), fs = feedState(ageS(), st.reachable);
     st.mobile = isMobile();
     if (st.mobile) {
-      var ae = document.activeElement, focusQ = ae && ae.getAttribute && ae.getAttribute('data-act') === 'q', caret = focusQ ? ae.selectionStart : null;
-      el.innerHTML = '<div class="do2-wrap do2-m">' + mobileHtml(view(st.sels, st.S, now), fs) + '</div>';
-      REG.page = null;
-      if (focusQ) { var q = el.querySelector('[data-act="q"]'); q.focus(); try { q.setSelectionRange(caret, caret); } catch (e) {} }
+      hoverCss();
+      var HM = registry(), vm = pageVals(st, now, fs, set, true);
+      st.lastV = vm;
+      paint(el, '<div class="do3-wrap">' + dcMob(vm, HM, E) + '</div>', 'page');
+      REG.page = HM;
     } else {
       hoverCss();
       if (st.archive) {   // Biggest moves of the past days: the archive page in the same root (its box drawn with it)
@@ -1685,7 +1979,7 @@
   // the price history box: the design's drawer (a centred panel; a bottom sheet under 820 px)
   function renderModal() {
     var ov = document.getElementById('do3Overlay');
-    var s = st.drawer && st.sels.filter(function (x) { return x.id === st.drawer; })[0];
+    var s = st.drawer && winSels(allSels(), st.S.win, dataNow()).filter(function (x) { return x.id === st.drawer; })[0];
     if (!s) { if (ov) ov.remove(); REG.box = null; return; }
     if (!ov) { ov = document.createElement('div'); ov.id = 'do3Overlay'; ov.className = 'do3-ov'; document.body.appendChild(ov); wire(ov, 'box'); }
     hoverCss();
@@ -1711,7 +2005,7 @@
     if (!t) return;
     var act = t.getAttribute('data-act'), v = t.getAttribute('data-v'), S = st.S;
     switch (act) {
-      case 'tier': S.tiers = toggle(S.tiers, v, true); break;
+      case 'tier': S.tiers = toggle(S.tiers, v, true); S.tierAuto = false; break;
       case 'win': S.win = v; break;
       case 'min': S.min = +v; break;
       case 'mv': S.mv = v; break;
@@ -1759,7 +2053,7 @@
     var el = root();
     if (!el) return;
     el.addEventListener('click', onClick);
-    wire(el, 'page');   // the design views' handlers (desktop); the phone layout keeps its data-act buttons
+    wire(el, 'page');   // the design views' handlers (desktop and phone)
     el.addEventListener('input', onInput);
     window.addEventListener('resize', function () { if (st.active && isMobile() !== st.mobile) render(); });   // the 820px switch
     document.addEventListener('keydown', onKey);   // Enter / Space on the page's buttons; Escape is esc-nav.js's alone

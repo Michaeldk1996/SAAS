@@ -30,7 +30,7 @@ check('Betting = Picks · Bet Tracker, in that order', /data-tab="picks"[\s\S]*d
 check('Bet Tracker icon = README §Where it lives', betting.includes('<path d="M3.5 5.5h13v9h-13zM3.5 9h13M6.5 12h3M13 5.5v9"/>'));
 check('short label "Tracker" carried on the row', betting.includes('data-short="Tracker"'));
 const pipe = readFileSync(join(ROOT, '.github/workflows/pipeline.yml'), 'utf8'), pub = readFileSync(join(ROOT, 'tools/publish-site.mjs'), 'utf8'), code = readFileSync(join(ROOT, 'tools/site-code.sh'), 'utf8');
-for (const f of ['bettracker-math.js', 'bettracker-store.js', 'bettracker-page.js', 'bettracker-page.css', 'bettracker-import.js', 'bettracker-seed.js']) {
+for (const f of ['bettracker-math.js', 'bettracker-store.js', 'bettracker-page.js', 'bettracker-page.css', 'bettracker-import.js', 'bettracker-cloud.js', 'bettracker-seed.js']) {
   check(`${f} in all three code deploy lists (+ the pipeline's MISSING assert)`, pipe.split(f).length - 1 === 2 && pub.includes(`'${f}'`) && code.includes(f));
 }
 check('no demo bets ship: the prototype\'s seed lives in bettracker-seed.js only, loaded by the page only under ?seed=', !/Challenger lab|Tennis 2026|A\. de Minaur to win'|R0\(/.test(readFileSync(join(ROOT, 'bettracker-page.js'), 'utf8') + readFileSync(join(ROOT, 'bettracker-store.js'), 'utf8') + readFileSync(join(ROOT, 'bettracker-math.js'), 'utf8'))
@@ -85,7 +85,7 @@ async function browser() {
     // where Firebase resolves "signed out" before the deferred scripts arrive; the Linux gate happened to win the race.
     // The route guards resolve signed out without redirecting; the abort above stays as the backstop.
     await send('Page.addScriptToEvaluateOnNewDocument', { source: `(function(){ var b;
-      Object.defineProperty(window, 'BSP', { configurable: true, get: function(){ return b; }, set: function(v){
+      Object.defineProperty(window, 'Stennisfy', { configurable: true, get: function(){ return b; }, set: function(v){
         b = v; if (v && typeof v === 'object') ['requireAuth', 'requireVerified'].forEach(function(k){
           if (typeof v[k] === 'function') v[k] = function(){ return Promise.resolve(null); }; }); } }); })();` });
     const size = (w) => send('Emulation.setDeviceMetricsOverride', { width: w, height: 982, deviceScaleFactor: 1, mobile: false });
@@ -113,49 +113,30 @@ async function browser() {
     // ── a new member ──
     check('route #tracker shows the page, nav row active', await E(`document.querySelector('[data-page="tracker"]').classList.contains('active') && document.querySelector('#trackerTabBtn').classList.contains('active')`));
     check('one default bankroll "Bankroll 1"', JSON.stringify(await E(`[...document.querySelectorAll('.bt-bank-name')].map(e=>e.textContent)`)) === '["Bankroll 1"]');
-    check('empty bankroll card: no bets yet · ROI — · Profit —', await E(`document.querySelector('.bt-bank-meta').textContent === 'no bets yet' && [...document.querySelectorAll('.bt-tile-fig')].every(e => e.textContent === '—')`));
+    check('empty bankroll chip: the name, a dash for the profit, "no bets yet" on hover', (await T('.bt-bank .bt-tile-fig')) === '—' && (await E(`document.querySelector('.bt-bank').title`)).startsWith('no bets yet'));
     check('header badge: Certified ledger · nothing settled yet', (await T('.bt-cert')) === 'Certified ledger · nothing settled yet');
-    check('ledger meta: 0 of 0 bets in the period · pending first · …', (await T('.bt-sub125')) === '0 of 0 bets in the period · pending first · settle a bet and every figure above recomputes');
-    check('no month chips', await E(`!document.querySelector('.bt-months')`));
-    check('no placeholder numbers: the empty ledger body is a dash', (await T('.bt-tr .bt-empty')) === '—');
-    check('View segment renders Results · Insights · Staking', JSON.stringify(await E(`[...document.querySelectorAll('.bt-view')].map(e=>e.textContent)`)) === '["Results","Insights","Staking"]');
-    await click('.bt-view[data-k="insights"]');
-    check('Insights (new member): three verdict cards with their empty sentences, no numbers', JSON.stringify(await E(`[...document.querySelectorAll('.bt-vcard')].map(c=>[c.querySelector('.bt-vpl').textContent, c.querySelector('.bt-vtitle').textContent])`))
-      === JSON.stringify([['—', 'No segment with 15+ bets is clearly profitable yet.'], ['—', 'No losing segment with 15+ bets in this period.'], ['—', 'Two odds bands with 15+ bets are needed to compare prices.']]) && await E(`!document.querySelector('.bt-ledger')`));
-    check('Insights (new member): the Closing-line dial reads — over "0 of 0 priced bets", no verdict', JSON.stringify(await E(`(function(){ var d=document.querySelector('.bt-dial'); return [d.querySelector('.bt-dial-fig').textContent, d.querySelector('.bt-dial-v').textContent, d.querySelector('.bt-dial-s').textContent]; })()`))
-      === JSON.stringify(['—', '—', '0 of 0 priced bets beat the close · target 55%+']));
-    check('Insights (new member): every dial is a dash — no judgement on no data', JSON.stringify(await E(`[...document.querySelectorAll('.bt-dial-v')].map(e=>e.textContent)`)) === JSON.stringify(['—', '—', '—']));
-    check('Insights (new member): Stake consistency reads "No settled bets in the period."', (await E(`[...document.querySelectorAll('.bt-dial-s')][2].textContent`)) === 'No settled bets in the period.');
-    check('Insights (new member): "0 of 0 checks need work · 0 bets · 3 not judged yet", not green', (await T('.bt-discsum')) === '0 of 0 checks need work · 0 bets · 3 not judged yet' && (await E(`document.querySelector('.bt-discsum-n').classList.contains('bt-lab')`)));
-    await click('.bt-view[data-k="staking"]');
-    check('Staking (new member): eight plan chips (Confidence tiers off), Compounding 1% picked, "0 bets", the difference a dash', JSON.stringify(await E(`[...document.querySelectorAll('.bt-pchip')].map(e=>e.textContent)`))
-      === JSON.stringify(['Flat 1%', 'Flat 2%', 'Compounding 1%', 'To win 1%', '¼ Kelly on CLV', '½ Kelly on model', 'Odds-banded', 'Double after a loss']) && (await T('.bt-pchip.on')) === 'Compounding 1%'
-      && (await T('.bt-simmeta')).startsWith('0 bets · cumulative % of the starting bankroll') && (await E(`[...document.querySelectorAll('.bt-ex-t')][2].textContent`)) === '—');
-    await click('.bt-view[data-k="results"]');
+    check('new member: one message and one button — no chart, no tiles, no tabs, no ledger, no calendar', (await T('.bt-first-t')) === 'No bets in this bankroll yet'
+      && (await T('.bt-first .bt-logbtn')) === '+ Log a bet' && await E(`!document.querySelector('.bt-curve, .bt-htiles, .bt-views, .bt-ledger, .bt-cal, .bt-months')`));
+    check('the header and the bankroll chips sit on the page, above the card', await E(`document.querySelector('.bt-top').contains(document.querySelector('.bt-head')) && document.querySelector('.bt-top').contains(document.querySelector('.bt-strip')) && !document.querySelector('.bt-hero .bt-head')`));
 
     // ── the reference's measured values (inline styles of Bet Tracker Page.dc.html) ──
     const ref = [
       ['.bt-sec', ['padding-top', 'padding-left', 'padding-bottom', 'background-color'], ['32px', '40px', '60px', 'rgb(5, 6, 10)']],
       ['.bt-col', ['max-width', 'min-width', 'row-gap'], ['1340px', '960px', '16px']],
-      ['.bt-stack', ['row-gap'], ['28px']],
-      ['.bt-bank', ['width', 'padding-top', 'padding-left', 'padding-bottom', 'border-radius', 'background-color', 'border-top-color'], ['300px', '14px', '16px', '12px', '12px', 'rgb(10, 13, 20)', 'rgba(0, 122, 255, 0.65)']],
-      ['.bt-bank-name', ['font-size', 'font-weight'], ['14px', '700']],
-      ['.bt-tile', ['background-color', 'border-radius', 'padding-top', 'padding-left'], ['rgb(14, 16, 25)', '8px', '8px', '10px']],
-      ['.bt-tile-fig', ['font-size', 'font-weight'], ['18px', '800']],
-      ['.bt-addbank', ['width', 'border-top-style', 'border-top-color'], ['200px', 'dashed', 'rgba(255, 255, 255, 0.18)']],
+      ['.bt-stack', ['row-gap'], ['20px']],
+      ['.bt-bank', ['height', 'padding-left', 'border-radius', 'background-color', 'border-top-color'], ['36px', '12px', '9px', 'rgb(20, 24, 35)', 'rgba(0, 122, 255, 0.65)']],
+      ['.bt-bank-name', ['font-size', 'font-weight'], ['13px', '700']],
+      ['.bt-tile-fig', ['font-size', 'font-weight'], ['13px', '800']],
+      ['.bt-addbank', ['height', 'border-top-style', 'border-top-color'], ['36px', 'dashed', 'rgba(255, 255, 255, 0.18)']],
       ['.bt-h1', ['font-size', 'font-weight', 'letter-spacing', 'line-height'], ['24px', '800', '-0.36px', '26.4px']],
-      ['.bt-bankname', ['font-size', 'font-weight', 'color'], ['13px', '700', 'rgb(255, 255, 255)']],
-      ['.bt-cert', ['height', 'border-radius', 'background-color', 'border-top-color', 'color', 'font-size', 'font-weight'], ['24px', '7px', 'rgba(0, 122, 255, 0.12)', 'rgba(0, 122, 255, 0.35)', 'rgb(106, 154, 248)', '11.5px', '700']],
+      ['.bt-cert', ['height', 'border-radius', 'background-color', 'border-top-color', 'color', 'font-size', 'font-weight'], ['24px', '7px', 'rgba(0, 122, 255, 0.12)', 'rgba(0, 122, 255, 0.35)', 'rgb(91, 155, 255)', '11.5px', '700']],
       ['.bt-cert .bt-seal', ['width', 'height', 'background-color'], ['12px', '12px', 'rgb(0, 122, 255)']],
-      ['.bt-headsub', ['font-size', 'color'], ['13px', 'rgb(221, 224, 234)']],
       ['.bt-logbtn', ['height', 'border-radius', 'background-color', 'font-size', 'font-weight'], ['36px', '10px', 'rgb(0, 122, 255)', '13px', '700']],
-      ['.bt-hero', ['padding-top', 'padding-left', 'padding-bottom', 'border-radius', 'background-color', 'row-gap'], ['22px', '26px', '18px', '12px', 'rgb(14, 16, 25)', '16px']],
-      ['.bt-hero-top', ['border-top-color', 'padding-top'], ['rgba(255, 255, 255, 0.05)', '18px']],
-      ['.bt-views', ['height', 'background-color', 'border-radius'], ['30px', 'rgb(12, 14, 22)', '9px']],
-      ['.bt-view.on', ['font-size', 'font-weight', 'background-color', 'color'], ['12.5px', '700', 'rgb(27, 32, 49)', 'rgb(255, 255, 255)']],
-      ['.bt-h16', ['font-size', 'font-weight'], ['16px', '800']],
-      ['.bt-lf.on', ['font-size', 'font-weight', 'background-color', 'border-radius'], ['12px', '700', 'rgb(27, 32, 49)', '8px']],
-      ['.bt-thead', ['height', 'background-color', 'padding-left', 'grid-template-columns'], ['28px', 'rgb(10, 13, 20)', '16px', null]],
+      ['.bt-hero', ['padding-top', 'padding-left', 'padding-bottom', 'border-radius', 'background-color', 'row-gap'], ['22px', '26px', '18px', '12px', 'rgb(14, 17, 25)', '16px']],
+      ['.bt-views', ['background-color', 'border-radius'], ['rgb(14, 17, 25)', '10px']],
+      ['.bt-view.on', ['font-size', 'font-weight', 'background-color', 'color'], ['13px', '700', 'rgb(20, 24, 35)', 'rgb(255, 255, 255)']],
+      ['.bt-lf.on', ['font-size', 'font-weight', 'background-color', 'border-radius'], ['12px', '700', 'rgb(20, 24, 35)', '8px']],
+      ['.bt-thead', ['height', 'background-color', 'padding-left', 'grid-template-columns'], ['28px', 'rgb(13, 16, 23)', '16px', null]],
       ['.bt-foot', ['font-size', 'padding-top', 'padding-bottom'], ['11.5px', '10px', '12px']]
     ];
     const measure = async (label) => {
@@ -165,7 +146,6 @@ async function browser() {
         check(`${label}: ${sel} = reference`, ok, JSON.stringify({ got, want }));
       }
     };
-    await measure('1340');
 
     // ── Log a Single · a Combination · a 3-leg Parlay ──
     await click('.bt-logbtn');
@@ -175,14 +155,39 @@ async function browser() {
     check('Ticket before input: "Your selection" placeholder, every value a dash', (await T('.bt-tk-name')) === 'Your selection' && await E(`[...document.querySelectorAll('.bt-tk-v')].slice(3).every(e=>e.textContent==='—') && [...document.querySelectorAll('.bt-tk-fig')].every(e=>e.textContent==='—')`));
     check('Post bet greyed until valid', await E(`!document.querySelector('#btPost').classList.contains('is-ok')`));
     check('Odds read — until the leg is valid', (await T('#btOdds')) === '—');
+    // the player list and avatars, on three stand-in players (the app's own search and photo resolver are stubbed)
+    await E(`window.searchablePlayers = function () { return [{ key: '1', name: 'A. De Minaur', rank: 6 }, { key: '2', name: 'F. Cerundolo', rank: 21 }, { key: '3', name: 'J. M. Cerundolo', rank: 72 }]; }; window.playerPhotoImg = function () { return ''; }; window.TrackerPage.render(); 1`);
+    await type('[data-f="legtext"][data-i="0"]', 'cerun');
+    check('typing part of a name lists the players, best ranked first', JSON.stringify(await E(`[...document.querySelectorAll('#btLegMenu0 .bt-mrow')].map(e=>e.textContent)`)) === JSON.stringify(['FCF. Cerundolo#21', 'JCJ. M. Cerundolo#72']));
+    await E(`document.querySelectorAll('#btLegMenu0 .bt-mrow')[1].dispatchEvent(new MouseEvent('click', {bubbles:true})); 1`);
+    check('a click writes the name, closes the list, shows his avatar on the ticket', await E(`document.querySelector('[data-f="legtext"]').value + '/' + document.querySelector('#btLegMenu0').hidden + '/' + [...document.querySelectorAll('#btTicket .bt-av')].map(e=>e.title).join()`) === 'J. M. Cerundolo /true/J. M. Cerundolo');
+    await type('[data-f="legtext"][data-i="0"]', 'min'); await click('#btLegMenu0 .bt-mrow');
+    check('a click on a player with no namesake writes his surname alone', await E(`document.querySelector('[data-f="legtext"]').value + '/' + [...document.querySelectorAll('#btTicket .bt-av')].map(e=>e.title).join()`) === 'De Minaur /A. De Minaur');
+    await type('[data-f="legtext"][data-i="0"]', 'cerundolo to win');
+    check('a surname alone: the better ranked namesake, no list', await E(`document.querySelector('#btLegMenu0').hidden + '/' + [...document.querySelectorAll('#btTicket .bt-av')].map(e=>e.title).join()`) === 'true/F. Cerundolo');
+    await type('[data-f="legtext"][data-i="0"]', 'Over 22.5 games');
+    check('a bet that names no player: no avatar', await E(`document.querySelectorAll('#btTicket .bt-av').length`) === 0);
     await type('[data-f="legtext"][data-i="0"]', 'A. de Minaur to win'); await type('[data-f="legodds"][data-i="0"]', '2.10');
+    const lvSf = () => E(`document.querySelector('[data-f="level"]').value + ' / ' + document.querySelector('[data-f="surface"]').value + ' / ' + document.querySelector('#btTicket').textContent.includes('Clay')`);
+    await type('[data-f="tour"]', 'Rome');
+    check('a known tournament fills Level and Surface, ticket too (Rome: Masters 1000, Clay)', (await lvSf()) === '1000 / Clay / true');
+    await type('[data-f="tour"]', 'Stockholm');
+    check('Stockholm: ATP 250, Indoor hard', (await lvSf()) === '250 / Indoor hard / false');
+    check('a full known name shows no list', await E(`document.querySelector('#btTourMenu').hidden`));
+    await type('[data-f="tour"]', 'us');
+    check('typing "us" lists the known names, US Open first', (await T('#btTourMenu .bt-mrow')) === 'US OpenGrand Slam \u00b7 Hard' && await E(`document.querySelectorAll('#btTourMenu .bt-mrow').length <= 5`));
+    await click('#btTourMenu .bt-mrow');
+    check('a click writes the name, fills Level and Surface, closes the list', await E(`document.querySelector('[data-f="tour"]').value + ' / ' + document.querySelector('[data-f="level"]').value + ' / ' + document.querySelector('[data-f="surface"]').value + ' / ' + document.querySelector('#btTourMenu').hidden`) === 'US Open / Slam / Hard / true');
+    await type('[data-f="tour"]', 'Stockholm lab');
+    check('an unknown tournament leaves Level and Surface alone', (await lvSf()) === 'Slam / Hard / false');
     await type('[data-f="tour"]', 'Vienna'); await type('[data-f="stake"]', '1');
     check('Single: odds 2.10, Post live', (await T('#btOdds')) === '2.10' && await E(`document.querySelector('#btPost').classList.contains('is-ok')`));
     check('ready hint verbatim (v26)', (await T('#btHint')) === 'Ready — the ticket on the right is what gets posted.');
-    check('Ticket: the selection, its context and Wins / Loses', (await T('.bt-tk-name')) === 'A. de Minaur to win' && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v')].map(e=>e.textContent)`)) === JSON.stringify(['Single · pre-match', 'Match winner', 'bet105', '2.10', '1.00% of bankroll'])
+    check('Ticket: the selection, its context and Wins / Loses', (await T('.bt-tk-name')) === 'A. de Minaur to win' && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v')].map(e=>e.textContent)`)) === JSON.stringify(['Single · pre-match', 'Match winner', 'Pinnacle', '2.10', '1.00% of bankroll'])
       && JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-fig')].map(e=>e.textContent)`)) === '["+1.10%","−1.00%"]', JSON.stringify(await E(`[...document.querySelectorAll('.bt-tk-v,.bt-tk-fig')].map(e=>e.textContent)`)));
     await click('#btPost');
     check('posting closes the panel and lands a pending row', await E(`!document.querySelector('.bt-log') && document.querySelectorAll('.bt-tr.is-pending').length === 1`));
+    check('the posted row shows the avatar of the player its text names', await E(`[...document.querySelectorAll('.bt-tr.is-pending .bt-avs .bt-av')].map(e=>e.title).join()`) === 'A. De Minaur');
     await click('.bt-logbtn'); await click('.bt-segitem[data-k="type"][data-v="Combination"]');
     check('Combination: two leg rows labelled Leg 1 / Leg 2, odds label Combined odds', JSON.stringify(await E(`[...document.querySelectorAll('.bt-leg .bt-field:first-child .bt-caps10')].map(e=>e.textContent)`)) === '["Leg 1","Leg 2"]');
     check('legs note before odds', (await T('#btLegsNote')) === 'Two legs, one ticket — the odds multiply (e.g. 1.30 × 1.20 = 1.56). All legs must win.');
@@ -201,7 +206,10 @@ async function browser() {
     await click('#btPost');
     check('three pending rows', await E(`document.querySelectorAll('.bt-tr.is-pending').length === 3`));
     check('parlay row meta carries Parlay · 3 legs', await E(`[...document.querySelectorAll('.bt-betmeta')].some(e => / · Parlay · 3 legs$/.test(e.textContent))`));
-    check('pending rows: WON / LOST / VOID, Close a dash', await E(`[...document.querySelectorAll('.bt-tr.is-pending')].every(r => r.querySelectorAll('.bt-settle').length === 3 && r.querySelector('.bt-close').textContent === '—')`));
+    check('pending rows: WON / LOST / VOID, no Close and no dash in its place', await E(`[...document.querySelectorAll('.bt-tr.is-pending')].every(r => r.querySelectorAll('.bt-settle').length === 3 && !r.querySelector('.bt-close') && r.querySelector('.bt-price').textContent.indexOf('—') < 0)`));
+    check('the ledger has five columns: Bet, Odds → Close, Stake, Result, P/L', JSON.stringify(await E(`[...document.querySelectorAll('.bt-thead > *')].map(e=>e.textContent)`)) === JSON.stringify(['Bet', 'Odds → Close?', 'Stake', 'Result', 'P/L']));
+    check('a day line heads each run of rows: the day, its bets, "pending" until one is settled', await E(`(function(){ var d = document.querySelector('.bt-table .bt-day'); return d === document.querySelector('.bt-thead').nextElementSibling && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \\d+ [A-Z][a-z]{2}/.test(d.querySelector('.bt-day-d').textContent) && /^\\d+ bets?$/.test(d.querySelector('.bt-day-n').textContent) && d.querySelector('.bt-day-pl').textContent === 'pending'; })()`));
+    check('market and bookmaker lead the grey line under the bet', await E(`[...document.querySelectorAll('.bt-tr.is-pending .bt-betmeta')].some(e => e.textContent.indexOf('Match winner · Pinnacle · Vienna') === 0)`));
 
     // ── settle WON · LOST · VOID, lock one ──
     const rowSel = (txt) => `[...document.querySelectorAll('.bt-tr')].find(r => r.querySelector('.bt-bettext') && r.querySelector('.bt-bettext').textContent === ${JSON.stringify(txt)})`;
@@ -214,9 +222,9 @@ async function browser() {
     await E(`(function(){ var r = ${rowSel('J. Sinner to win + C. Alcaraz to win')}; var i = r.querySelector('.bt-closein'); i.focus(); i.value = '1.50'; i.dispatchEvent(new Event('input', {bubbles:true})); i.dispatchEvent(new FocusEvent('focusout', {bubbles:true})); })()`);
     check('Close 1.50 on blur → CLV +4.0% (1.56 ÷ 1.50 − 1)', await E(`(function(){ var r = ${rowSel('J. Sinner to win + C. Alcaraz to win')}; return r.querySelector('.bt-clv').textContent === '+4.0%' && r.querySelector('.bt-clv').classList.contains('bt-pos'); })()`));
     const closeIn = await cs('.bt-closein', ['height', 'background-color', 'border-top-color', 'border-radius', 'font-family']);
-    check('Close input chrome = the form inputs (34px, inner, 10% ring, radius 8, mono)', closeIn && closeIn[0] === '34px' && closeIn[1] === 'rgb(10, 13, 20)' && closeIn[2] === 'rgba(255, 255, 255, 0.1)' && closeIn[3] === '8px' && /IBM Plex Mono/.test(closeIn[4]), JSON.stringify(closeIn));
+    check('Close input chrome = the form inputs (34px, an outline: no fill, 7% line, radius 8, mono)', closeIn && closeIn[0] === '34px' && closeIn[1] === 'rgba(0, 0, 0, 0)' && closeIn[2] === 'rgba(255, 255, 255, 0.07)' && closeIn[3] === '8px' && /IBM Plex Mono/.test(closeIn[4]), JSON.stringify(closeIn));
     await act('A. de Minaur to win', '.bt-lock');
-    check('locked row: chip + 13px seal, no undo, no buttons, Close read-only', await E(`(function(){ var r = ${rowSel('A. de Minaur to win')}; var s = r.querySelector('.bt-seal'); return !!s && getComputedStyle(s).width === '13px' && !r.querySelector('.bt-undo') && !r.querySelector('.bt-lock') && !r.querySelector('.bt-settle') && !r.querySelector('.bt-closein') && r.querySelector('.bt-close').textContent === '—'; })()`));
+    check('locked row: chip + 13px seal, no undo, no buttons, Close read-only', await E(`(function(){ var r = ${rowSel('A. de Minaur to win')}; var s = r.querySelector('.bt-seal'); return !!s && getComputedStyle(s).width === '13px' && !r.querySelector('.bt-undo') && !r.querySelector('.bt-lock') && !r.querySelector('.bt-settle') && !r.querySelector('.bt-closein') && !r.querySelector('.bt-close'); })()`));
     check('header: Certified · 1 of 3 results locked', (await T('.bt-cert')) === 'Certified · 1 of 3 results locked');
     await act('Leg A + Leg B + Leg C', '.bt-undo');
     check('undo returns a row to pending', await E(`(function(){ var r = ${rowSel('Leg A + Leg B + Leg C')}; return r.classList.contains('is-pending') && r.querySelectorAll('.bt-settle').length === 3; })()`));
@@ -225,9 +233,12 @@ async function browser() {
     await click('.bt-lf[data-k="won"]');
     check('ledger filter Won: 1 of 3', (await T('.bt-sub125')).startsWith('1 of 3 bets in the period'));
     await click('.bt-lf[data-k="all"]');
+    await measure('1340');
+    check('page order: header + chips · the card (profit · seven tiles · curve) · the tabs · the ledger', await E(`(function(){ var k=[...document.querySelector('.bt-stack').children].map(function(e){ return e.className; }); var h=[...document.querySelector('.bt-hero').children].map(function(e){ return e.className; }); return k.slice(0,4).join('|') === 'bt-top|bt-card bt-hero|bt-tabs|bt-ledger' && h.slice(0,3).join('|') === 'bt-hero-top|bt-htiles|bt-curve'; })()`));
+    check('View tabs render Results · Calendar · Insights · Staking', JSON.stringify(await E(`[...document.querySelectorAll('.bt-view')].map(e=>e.firstChild.textContent)`)) === '["Results","Calendar","Insights","Staking"]');
 
     // ── T2 · the hero: tiles, Period, Filters, View (three bets: WON 2.10 × 1 · LOST 1.5 · VOID; one close) ──
-    check('hero: seven tiles in order', JSON.stringify(await E(`[...document.querySelectorAll('.bt-htile .bt-caps')].map(e=>e.textContent)`)) === JSON.stringify(['ROI', 'Record', 'Win rate', 'Avg CLV', 'Max drawdown', 'Best run', 'Worst run']));
+    check('hero: seven tiles in order', JSON.stringify(await E(`[...document.querySelectorAll('.bt-htile .bt-caps')].map(e=>e.textContent)`)) === JSON.stringify(['ROI', 'Record', 'Win rate', 'Avg CLV?', 'Max drawdown', 'Best run', 'Worst run']));
     check('hero: Record 1–1 over "3 settled · 1 void"', JSON.stringify(await E(`(function(){ var t=[...document.querySelectorAll('.bt-htile')][1]; return [t.querySelector('.bt-htile-fig').textContent, t.querySelector('.bt-htile-sub').textContent]; })()`)) === JSON.stringify(['1–1', '3 settled · 1 void']));
     check('hero: Avg CLV "beat the close 1 of 1"', (await E(`[...document.querySelectorAll('.bt-htile')][3].querySelector('.bt-htile-sub').textContent`)) === 'beat the close 1 of 1');
     check('hero: profit = ledger P/L sum, sign-coloured', (await T('.bt-profit')) === '−0.4%' && (await E(`document.querySelector('.bt-profit').classList.contains('bt-neg')`)), await T('.bt-profit'));
@@ -255,7 +266,7 @@ async function browser() {
     await click('.bt-trig[data-k="period"]');
     await click('.bt-mrow[data-k="30d"]');
     check('period: a non-custom pick closes the menu and lights the trigger', !(await E(`!!document.querySelector('.bt-menu-period')`)) && (await T('.bt-trig[data-k="period"]')).startsWith('Last 30 days') && (await E(`document.querySelector('.bt-trig[data-k="period"]').classList.contains('on')`)));
-    check('F1: the header second line is the bankroll name only, whatever the period', (await T('.bt-headsub')) === 'Bankroll 1' && !(await E(`!!document.querySelector('.bt-headmeta')`)));
+    check('F1: the header second line is the bankroll name only, whatever the period', (await T('.bt-bank.is-on .bt-bank-name')) === 'Bankroll 1' && !(await E(`!!document.querySelector('.bt-headsub')`)) && !(await E(`!!document.querySelector('.bt-headmeta')`)));
     await click('.bt-trig[data-k="filters"]');
     check('filters menu: Level · Odds band · Surface · Market', JSON.stringify(await E(`[...document.querySelectorAll('.bt-fgroup-l')].map(e=>e.textContent)`)) === JSON.stringify(['Level', 'Odds band', 'Surface', 'Market']));
     check('filters menu: ATP 500 counts all three bets', (await E(`document.querySelector('.bt-mrow[data-k="level"][data-v="ATP 500"] .bt-mrow-n').textContent`)) === '3');
@@ -270,11 +281,11 @@ async function browser() {
 
     // ── T7 · Calendar (v26 month cards): this month's tile, the open planner, today's day, hover pop-up, month pop-up ──
     const ckey = await E(`(function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })()`);
-    check('calendar: one month tile (this month), no box open by default, ▾, marked as the latest month with bets', (await E(`document.querySelectorAll('.bt-mcard').length`)) === 1 && await E(`document.querySelector('.bt-mcard').classList.contains('on') && document.querySelector('.bt-mc-chev').textContent === '▾' && !document.querySelector('.bt-opm')`));
-    await click('.bt-mcard');
-    check('calendar: a click opens the month in a pop-up box over the page (fixed), the tile ▴', await E(`!!document.querySelector('.bt-calpop .bt-calpop-sheet .bt-opm') && getComputedStyle(document.querySelector('.bt-calpop')).position === 'fixed' && document.querySelector('.bt-mc-chev').textContent === '▴'`));
-    check('calendar: the tile reads −0.4% and "3 bets · 1–1 · 1 betting days"', JSON.stringify(await E(`[document.querySelector('.bt-mc-pl').textContent, document.querySelector('.bt-mc-sub').textContent]`)) === JSON.stringify(['−0.4%', '3 bets · 1–1 · 1 betting days']));
-    check('calendar: in the open box the planner shows today −40 € red', JSON.stringify(await E(`(function(){ var c=document.querySelector('.bt-pday[data-day="${ckey}"]'); return c && [c.querySelector('.bt-pday-fig').textContent, c.classList.contains('is-neg'), c.classList.contains('is-today')]; })()`)) === JSON.stringify(['−40', true, true]));
+    check('the calendar is not on the Results tab', await E(`!document.querySelector('.bt-cal') && !!document.querySelector('.bt-ledger')`));
+    await click('.bt-view[data-k="calendar"]');
+    check('Calendar tab: one month tile (this month), selected, and its month open on the page, not over it', (await E(`document.querySelectorAll('.bt-mcard').length`)) === 1 && await E(`document.querySelector('.bt-mcard').classList.contains('on') && !!document.querySelector('.bt-calcard > .bt-opm') && !document.querySelector('.bt-ledger') && getComputedStyle(document.querySelector('.bt-opm')).position === 'static'`));
+    check('calendar: the tile reads −0.4%, and "3 bets · 1–1 · 1 betting days" on hover', JSON.stringify(await E(`[document.querySelector('.bt-mc-pl').textContent, document.querySelector('.bt-mcard').title.indexOf('3 bets · 1–1 · 1 betting days · ROI ')]`)) === JSON.stringify(['−0.4%', 0]));
+    check('calendar: in the open box the planner shows today −0.4% red', JSON.stringify(await E(`(function(){ var c=document.querySelector('.bt-pday[data-day="${ckey}"]'); return c && [c.querySelector('.bt-pday-fig').textContent, c.classList.contains('is-neg'), c.classList.contains('is-today')]; })()`)) === JSON.stringify(['−0.4%', true, true]));
     check('calendar: today\'s mini cell has the 40% ring', await E(`!!document.querySelector('.bt-mc-c.is-today')`));
     check('calendar: the day pop-up is hidden until hover', (await E(`getComputedStyle(document.querySelector('.bt-pday[data-day="${ckey}"] .bt-dpop')).display`)) === 'none');
     await E(`document.querySelector('.bt-pday[data-day="${ckey}"]').dispatchEvent(new MouseEvent('mouseover', {bubbles:true}))`);
@@ -282,44 +293,36 @@ async function browser() {
       && (await T(`.bt-pday[data-day="${ckey}"] .bt-dpop-s`)) === '3 settled · 1–1' && (await E(`document.querySelectorAll('.bt-pday[data-day="${ckey}"] .bt-dpop-r').length`)) === 3, await T(`.bt-pday[data-day="${ckey}"] .bt-dpop-s`));
     await E(`document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}))`);
     check('F4: Escape hides the day pop-up', (await E(`getComputedStyle(document.querySelector('.bt-pday[data-day="${ckey}"] .bt-dpop')).display`)) === 'none');
-    check('calendar: stats — P/L −0.4% · Up days "0 of 1" · Best week −40 €', JSON.stringify(await E(`[...document.querySelectorAll('.bt-pst')].map(e=>[e.querySelector('.bt-caps10').textContent, e.querySelector('.bt-pst-v').textContent])`)).includes('["Up days","0 of 1"]')
-      && (await E(`[...document.querySelectorAll('.bt-pst')].find(e=>e.textContent.startsWith('Best week')).querySelector('.bt-pst-v').textContent`)) === '−40 €');
-    await click('.bt-opm-x');
-    check('calendar: ✕ closes the box, the tile goes back to ▾', !(await E(`!!document.querySelector('.bt-opm, .bt-calpop')`)) && (await T('.bt-mc-chev')) === '▾');
+    check('calendar: stats — P/L −0.4% · Up days "0 of 1" · Best week −0.4%', JSON.stringify(await E(`[...document.querySelectorAll('.bt-pst')].map(e=>[e.querySelector('.bt-caps10').textContent, e.querySelector('.bt-pst-v').textContent])`)).includes('["Up days","0 of 1"]')
+      && (await E(`[...document.querySelectorAll('.bt-pst')].find(e=>e.textContent.startsWith('Best week')).querySelector('.bt-pst-v').textContent`)) === '−0.4%');
     await click('.bt-mcard');
-    check('calendar: clicking the tile opens it again', !!(await E(`!!document.querySelector('.bt-calpop .bt-opm')`)));
-    await click('.bt-pst');
-    check('calendar: a click inside the box keeps it open', !!(await E(`!!document.querySelector('.bt-calpop')`)));
-    await click('.bt-calpop');
-    check('calendar: a click outside the box closes it', !(await E(`!!document.querySelector('.bt-calpop')`)));
-    await click('.bt-mcard'); await E(`document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}))`);
-    check('F4: Escape closes the month box', !(await E(`!!document.querySelector('.bt-calpop')`)));
-    await click('.bt-mcard');
+    check('calendar: a click on the open month keeps it open; Escape does not close it', await E(`!!document.querySelector('.bt-opm')`) && (await E(`document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})), !!document.querySelector('.bt-opm')`)));
     await click('.bt-opm-full');
     check('month pop-up: "Full record →" opens it — four tiles P/L · ROI · Win rate · Avg CLV and three rows', JSON.stringify(await E(`[...document.querySelectorAll('.bt-mpop-tile .bt-caps')].map(e=>e.textContent)`)) === JSON.stringify(['P/L', 'ROI', 'Win rate', 'Avg CLV']) && (await E(`document.querySelectorAll('.bt-mpop-row').length`)) === 3);
     check('month pop-up: sub "3 settled bets · 1–1–1 void · 3.0% staked"', (await T('.bt-mpop-s')) === '3 settled bets · 1–1–1 void · 3.0% staked', await T('.bt-mpop-s'));
-    check('month pop-up: a fixed overlay over the page', (await E(`getComputedStyle(document.querySelector('.bt-mpop:not(.bt-calpop)')).position`)) === 'fixed');
+    check('month pop-up: a fixed overlay over the page', (await E(`getComputedStyle(document.querySelector('.bt-mpop')).position`)) === 'fixed');
     await click('.bt-mpop-tile');
-    check('month pop-up: a click inside stays open', await E(`!!document.querySelector('.bt-mpop:not(.bt-calpop)')`));
-    await click('.bt-mpop:not(.bt-calpop)');
-    check('month pop-up: a click outside closes it', !(await E(`!!document.querySelector('.bt-mpop:not(.bt-calpop)')`)));
+    check('month pop-up: a click inside stays open', await E(`!!document.querySelector('.bt-mpop')`));
+    await click('.bt-mpop');
+    check('month pop-up: a click outside closes it', !(await E(`!!document.querySelector('.bt-mpop')`)));
     await click('.bt-opm-full'); await E(`document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}))`);
-    check('F4: one Escape closes the Full record pop-up only; the month box stays', !(await E(`!!document.querySelector('.bt-mpop:not(.bt-calpop)')`)) && !!(await E(`!!document.querySelector('.bt-calpop')`)));
-    await click('.bt-opm-full'); await click('.bt-mpop:not(.bt-calpop) .bt-mpop-x');
-    check('month pop-up: ✕ closes it', !(await E(`!!document.querySelector('.bt-mpop:not(.bt-calpop)')`)));
-    await click('.bt-opm-x');
+    check('F4: Escape closes the Full record pop-up; the month stays on the page', !(await E(`!!document.querySelector('.bt-mpop')`)) && !!(await E(`!!document.querySelector('.bt-opm')`)));
+    await click('.bt-opm-full'); await click('.bt-mpop .bt-mpop-x');
+    check('month pop-up: ✕ closes it', !(await E(`!!document.querySelector('.bt-mpop')`)));
+    await click('.bt-view[data-k="results"]');
     check('F5: a ledger meta never starts with " · " and prints no dash for a blank tournament', await E(`[...document.querySelectorAll('.bt-betmeta')].every(e => !/^ ?·/.test(e.textContent) && !/^— ·/.test(e.textContent))`));
 
     // ── T4 · Insights: the cut menu (8 cuts with counts), a cut in natural order, the total row, three dials ──
     await click('.bt-view[data-k="insights"]');
     check('insights: three verdict cards', (await E(`document.querySelectorAll('.bt-vcard').length`)) === 3);
-    await click('.bt-trig[data-k="dim"]');
-    check('breakdown: the cut menu lists the eight cuts', JSON.stringify(await E(`[...document.querySelectorAll('.bt-menu-dim .bt-mrow')].map(e=>e.firstChild.firstChild.textContent)`)) === JSON.stringify(['Market', 'Surface', 'Odds band', 'Level', 'Bookmaker', 'Timing', 'Situation', 'Weekday']));
-    await click('.bt-mrow[data-k="odds"]');
+    check('breakdown: the eight cuts are buttons, no menu', JSON.stringify(await E(`[...document.querySelectorAll('.bt-cuts .bt-view')].map(e=>e.textContent)`)) === JSON.stringify(['Market', 'Surface', 'Odds band', 'Level', 'Bookmaker', 'Timing', 'Situation', 'Weekday']) && await E(`!document.querySelector('.bt-trig[data-k="dim"]') && document.querySelector('.bt-cuts .bt-view.on').dataset.k === 'market'`));
+    check('insights: "Where you win" and "Where you lose", at most five places each, none under the sample floor', JSON.stringify(await E(`[...document.querySelectorAll('.bt-wl .bt-bdtitle')].map(e=>e.textContent)`)) === JSON.stringify(['Where you win', 'Where you lose'])
+      && await E(`[...document.querySelectorAll('.bt-wl')].every(c => c.querySelectorAll('.bt-wl-r').length <= 5 && (c.querySelector('.bt-wl-r') || c.querySelector('.bt-wl-none'))) && [...document.querySelectorAll('.bt-wl-cut')].every(e => +e.textContent.split(' · ')[1].split(' ')[0] >= window.BetTrackerMath.MIN_SAMPLE)`));
+    await click('.bt-cuts .bt-view[data-k="odds"]');
     check('breakdown: Odds band rows in band order, head "Odds taken", total "All · odds band"', (await T('.bt-bhead .bt-caps10')) === 'Odds taken' && (await T('.bt-btot-l')) === 'All · odds band'
       && await E(`(function(){ var B=${JSON.stringify(['1.10 – 1.35','1.36 – 1.60','1.61 – 1.90','1.91 – 2.20','2.21 – 2.60','2.61 – 3.20','3.21 and up'])}; var n=[...document.querySelectorAll('.bt-brow .bt-bname')].map(e=>e.textContent); return n.length>0 && n.every((x,i)=>i===0||B.indexOf(x)>B.indexOf(n[i-1])); })()`));
     check('breakdown: the total row counts the settled bets', (await T('.bt-btot-n')) === '3');
-    await click('.bt-trig[data-k="dim"]'); await click('.bt-mrow[data-k="market"]');
+    await click('.bt-cuts .bt-view[data-k="market"]');
     check('breakdown (Market cut): every row carries › and opens the Market pop-up', await E(`[...document.querySelectorAll('.bt-brow')].every(r => r.classList.contains('is-x') && r.querySelector('.bt-bchev'))`));
     await click('.bt-brow.is-x');
     check('Market pop-up: six tiles, the lines table, a fixed overlay', (await E(`document.querySelectorAll('.bt-mk-tile').length`)) === 6 && (await E(`getComputedStyle(document.querySelector('.bt-mkt-sheet').parentElement).position`)) === 'fixed'
@@ -329,10 +332,10 @@ async function browser() {
     await E(`document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}))`);
     check('F4: Escape closes the Market pop-up', !(await E(`!!document.querySelector('.bt-mkt-sheet')`)));
     check('discipline: Stake consistency reads a spread, a verdict and its short line', /^×\d\.\d\d$/.test(await E(`[...document.querySelectorAll('.bt-dial-fig')][2].textContent`))
-      && ['EVEN', 'UNEVEN', 'WENT BIG'].includes(await E(`[...document.querySelectorAll('.bt-dial-v')][2].textContent`)) && /^Largest \d+\.\d% vs average \d+\.\d\d% · \d+ of 3 bets over 1\.5× · target ≤ ×1\.5$/.test(await E(`[...document.querySelectorAll('.bt-dial-s')][2].textContent`)),
-      await E(`[...document.querySelectorAll('.bt-dial-s')][2].textContent`));
+      && ['EVEN', 'UNEVEN', 'WENT BIG'].includes(await E(`[...document.querySelectorAll('.bt-dial-v')][2].textContent`)) && /^Largest \d+\.\d% vs average \d+\.\d\d% · \d+ of 3 bets over 1\.5× · target ≤ ×1\.5$/.test(await E(`(function(d){ return d.querySelector('.bt-dial-s').textContent + ' · ' + d.querySelector('.bt-dial-tg').textContent; })(document.querySelectorAll('.bt-dial')[2])`)),
+      await E(`(function(d){ return d.querySelector('.bt-dial-s').textContent + ' · ' + d.querySelector('.bt-dial-tg').textContent; })(document.querySelectorAll('.bt-dial')[2])`));
     check('discipline: three dials with the README labels', JSON.stringify(await E(`[...document.querySelectorAll('.bt-dial-l')].map(e=>e.textContent)`)) === JSON.stringify(['Closing line', 'Stake after a loss', 'Stake consistency']));
-    check('discipline: closing line judged on 1 priced bet', (await E(`document.querySelector('.bt-dial-s').textContent`)) === '1 of 1 priced bets beat the close · target 55%+');
+    check('discipline: closing line judged on 1 priced bet', (await E(`document.querySelector('.bt-dial-s').textContent + ' · ' + document.querySelector('.bt-dial-tg').textContent`)) === '1 of 1 priced bets beat the close · target 55%+');
     await click('.bt-view[data-k="results"]');
 
     // ── T5 · Staking: pick a plan, Apply → the Log-a-bet hint + Use, Remove ──
@@ -362,7 +365,7 @@ async function browser() {
     check('reload: LOST + VOID still undoable in this tab session', await E(`['J. Sinner to win + C. Alcaraz to win','Leg A + Leg B + Leg C'].every(function(t){ var r = [...document.querySelectorAll('.bt-tr')].find(x => x.querySelector('.bt-bettext') && x.querySelector('.bt-bettext').textContent === t); return r && r.querySelector('.bt-undo'); })`));
     check('reload: the Close and its CLV survive', await E(`(function(){ var r = ${rowSel('J. Sinner to win + C. Alcaraz to win')}; return r.querySelector('.bt-closein').value === '1.50' && r.querySelector('.bt-clv').textContent === '+4.0%'; })()`));
     check('reload: chips WON / LOST / VOID', JSON.stringify(await E(`[...document.querySelectorAll('.bt-chip')].map(e=>e.textContent)`)) === '["VOID","LOST","WON"]');
-    check('reload: bankroll card 3 settled', (await T('.bt-bank-meta')) === '3 settled');
+    check('reload: bankroll card 3 settled', (await E(`document.querySelector('.bt-bank').title`)).startsWith('3 settled'));
     check('reload: the applied plan (Flat 1%) is still on for Bankroll 1', await E(`!!document.querySelector('.bt-view[data-k="staking"] .bt-plandot')`));
 
     // ── 1180 px: the same reference values ──
@@ -377,21 +380,21 @@ async function browser() {
     const night = await cs('.bt-card', ['background-color']), nightSec = await cs('.bt-sec', ['background-color']), nightLf = await cs('.bt-lf.on', ['background-color']);
     await E(`document.documentElement.setAttribute('data-theme', 'day')`);
     const day = await cs('.bt-card', ['background-color']), daySec = await cs('.bt-sec', ['background-color']), dayLf = await cs('.bt-lf.on', ['background-color']);
-    check('Day theme leaves the page night-only (card · page · selected segment unchanged)', JSON.stringify([night, nightSec, nightLf]) === JSON.stringify([day, daySec, dayLf]) && day[0] === 'rgb(14, 16, 25)', JSON.stringify({ night, day }));
+    check('Day theme leaves the page night-only (card · page · selected segment unchanged)', JSON.stringify([night, nightSec, nightLf]) === JSON.stringify([day, daySec, dayLf]) && day[0] === 'rgb(14, 17, 25)', JSON.stringify({ night, day }));
     // ── T1b · the Bet-Analytix import, on the synthetic fixture moved to this month (the console path) ──
     const now = new Date(), ymNow = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-';
     const csv = readFileSync(join(ROOT, 'tools/fixtures/bettracker-import-sample.csv'), 'utf8').replace(/2026-10-/g, ymNow);
     check('import: 10 bets stored', (await E(`TrackerPage.importText(${JSON.stringify(csv)}).stored`)) === 10);
-    check('import: its bankroll is selected and named BSP Consult Bet-Analytix', (await T('.bt-bank.is-on .bt-bank-name')) === 'BSP Consult Bet-Analytix');
-    check('F1: after an import the header is the bankroll name only — no banner, no meta sentence', (await T('.bt-headsub')) === 'BSP Consult Bet-Analytix' && !(await E(`!!document.querySelector('.bt-importmsg')`)));
+    check('import: its bankroll is selected and named Bet-Analytix', (await T('.bt-bank.is-on .bt-bank-name')) === 'Bet-Analytix');
+    check('F1: after an import the header is the bankroll name only — no banner, no meta sentence', !(await E(`!!document.querySelector('.bt-headsub')`)) && !(await E(`!!document.querySelector('.bt-importmsg')`)));
     check('import: every imported result is unlocked (undo + Lock, no seal)', await E(`[...document.querySelectorAll('.bt-tr[data-bet]')].every(r => r.querySelector('.bt-undo') && r.querySelector('.bt-lock') && !r.querySelector('.bt-seal'))`));
-    check('import: a blank market and bookmaker read —', await E(`(function(){ var r = [...document.querySelectorAll('.bt-tr')].find(x => x.querySelector('.bt-bettext') && x.querySelector('.bt-bettext').textContent.startsWith('Two legs')); return r.querySelector('.bt-market').textContent === '—' && r.querySelector('.bt-book').textContent === '—'; })()`));
+    check('import: a blank market and bookmaker leave no dash and no stray dot in the grey line', await E(`(function(){ var r = [...document.querySelectorAll('.bt-tr')].find(x => x.querySelector('.bt-bettext') && x.querySelector('.bt-bettext').textContent.startsWith('Two legs')); var m = r.querySelector('.bt-betmeta').textContent; return m.indexOf('—') < 0 && !/^ ·|· ·/.test(m); })()`));
     check('import: no "undefined" anywhere on the page', !(await E(`document.getElementById('trackerRoot').textContent.includes('undefined')`)));
     check('import: a second import is refused and says so', (await E(`TrackerPage.importText(${JSON.stringify(csv)}).reason`)) === 'already-imported' && !(await E(`!!document.querySelector('.bt-importmsg')`)));
     check('import: no Import CSV control for a non-admin', !(await E(`!!document.querySelector('.bt-import')`)));
     check('import: Avg CLV tile reads — over "no closing prices"', JSON.stringify(await E(`(function(){ var t=[...document.querySelectorAll('.bt-htile')][3]; return [t.querySelector('.bt-htile-fig').textContent, t.querySelector('.bt-htile-sub').textContent]; })()`)) === JSON.stringify(['—', 'no closing prices']));
     await click('.bt-view[data-k="insights"]');
-    check('import: Closing-line dial — with "0 of 0 priced bets", never a verdict', JSON.stringify(await E(`(function(){ var d=document.querySelector('.bt-dial'); return [d.querySelector('.bt-dial-fig').textContent, d.querySelector('.bt-dial-v').textContent, d.querySelector('.bt-dial-s').textContent]; })()`))
+    check('import: Closing-line dial — with "0 of 0 priced bets", never a verdict', JSON.stringify(await E(`(function(){ var d=document.querySelector('.bt-dial'); return [d.querySelector('.bt-dial-fig').textContent, d.querySelector('.bt-dial-v').textContent, d.querySelector('.bt-dial-s').textContent + ' · ' + d.querySelector('.bt-dial-tg').textContent]; })()`))
       === JSON.stringify(['—', '—', '0 of 0 priced bets beat the close · target 55%+']));
     check('import: no "undefined" in Insights', !(await E(`document.getElementById('trackerRoot').textContent.includes('undefined')`)));
     await click('.bt-view[data-k="results"]');

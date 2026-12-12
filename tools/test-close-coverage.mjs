@@ -72,7 +72,7 @@ else {
         rep.x === 1 && rep.y === 6 && rep.pct === 16.7, JSON.stringify(rep));
       const why = Object.fromEntries(rep.dashes.map(d => [d.id, d.reason]));
       const bk = Object.fromEntries(rep.dashes.map(d => [d.id, d.bucket]));
-      check('B: verified start, no close → [book quiet before start]', bk['past-2'] === 'book quiet before start' && /no bet105 price seen before it/.test(why['past-2'] || ''), why['past-2']);
+      check('B: verified start, no close → [book quiet before start]', bk['past-2'] === 'book quiet before start' && /no Pinnacle price seen before it/.test(why['past-2'] || ''), why['past-2']);
       check('F: a close seen 10 min before the start is shown on the card but is NOT real → [last sighting 300 s–30 min]', bk['past-8'] === 'last sighting 300 s–30 min' && /10 min before/.test(why['past-8'] || ''), why['past-8']);
       check('the buckets add up to the dashes (no merge with the real count)', Object.values(rep.buckets).reduce((a, b) => a + b, 0) === rep.y - rep.x, JSON.stringify(rep.buckets));
       check('approximate is not counted here (— until its tier exists) and recovered is 0 on a first report', rep.approx === null && rep.recovered === 0);

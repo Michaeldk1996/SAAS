@@ -14,12 +14,12 @@
   var SETTLED = ['won', 'lost', 'void'], OPEN = ['posted', 'live'];
 
   function db() { return window.firebase && firebase.firestore ? firebase.firestore() : null; }
-  function user() { return window.BSP && BSP.currentUser ? BSP.currentUser() : null; }
-  function isAdmin() { return typeof window.isBspAdmin === 'function' ? !!window.isBspAdmin() : false; }
+  function user() { return window.Stennisfy && Stennisfy.currentUser ? Stennisfy.currentUser() : null; }
+  function isAdmin() { return typeof window.isStennisfyAdmin === 'function' ? !!window.isStennisfyAdmin() : false; }
   function isPro() { return window.sfPlan === 'pro'; }
   function ready() {
-    if (!window.BSP || !BSP.whenAuthReady) return Promise.resolve(null);
-    return BSP.whenAuthReady().then(function () { return db() && user() ? { db: db(), user: user(), admin: isAdmin(), pro: isPro() } : null; });
+    if (!window.Stennisfy || !Stennisfy.whenAuthReady) return Promise.resolve(null);
+    return Stennisfy.whenAuthReady().then(function () { return db() && user() ? { db: db(), user: user(), admin: isAdmin(), pro: isPro() } : null; });
   }
 
   function iso(v) {
@@ -74,6 +74,16 @@
       // status only (no range on date: that would need a composite index); the window is cut here
       return s.db.collection('picks').where('status', 'in', SETTLED).get()
         .then(function (q) { return q.docs.map(function (x) { return row(x); }).filter(function (r) { return !fromDay || r.date >= fromDay; }); });
+    });
+  }
+  // Every open (posted / live) pick whatever its day (owner 2026-12-05: an outright or a typed match stays in Upcoming
+  // until it is settled). The admin and a Pro member read the picks, any other member the teasers.
+  function loadOpen() {
+    return ready().then(function (s) {
+      if (!s) return [];
+      var full = s.admin || s.pro;
+      return s.db.collection(full ? 'picks' : 'picks_public').where('status', 'in', OPEN).get()
+        .then(function (q) { return q.docs.map(function (x) { return row(x, !full); }); });
     });
   }
   // The newest posted_at of any pick a member can see (the nav dot): teasers carry it for everyone.
@@ -132,6 +142,21 @@
     });
   }
 
+  // won / lost by hand (owner 2026-12-05), only for a bet no feed settles: an outright or a typed match (firestore.rules
+  // refuse any other). `day` (an outright's settle day) replaces its stored posting day so it lands in the ledger there.
+  function settle(id, result, day) {
+    return ready().then(function (s) {
+      if (!s || !s.admin) throw new Error('Only the admin can settle a pick.');
+      if (result !== 'won' && result !== 'lost') throw new Error('A result is won or lost.');
+      var d = { status: result, edited_at: stamp() }, t = { status: result };
+      if (day) { d.date = day; t.date = day; }
+      var b = s.db.batch();
+      b.update(s.db.collection('picks').doc(id), d);
+      b.update(s.db.collection('picks_public').doc(id), t);
+      return b.commit();
+    });
+  }
+
   // delete, not void (founder 2026-10-30): the pick and its teaser go together; it leaves the ledger and every figure
   function remove(id) {
     return ready().then(function (s) {
@@ -143,6 +168,6 @@
     });
   }
 
-  window.PicksStore = { ready: ready, loadDay: loadDay, loadSettled: loadSettled, latestPostedAt: latestPostedAt,
-    post: post, edit: edit, voidPick: voidPick, remove: remove, isAdmin: isAdmin, _row: row };
+  window.PicksStore = { ready: ready, loadDay: loadDay, loadSettled: loadSettled, loadOpen: loadOpen, latestPostedAt: latestPostedAt,
+    post: post, edit: edit, voidPick: voidPick, settle: settle, remove: remove, isAdmin: isAdmin, _row: row };
 })();

@@ -355,7 +355,7 @@ test('CONTROL: each ruling goes red on its mutant', () => {
   assert.ok(red(checkEntry, m("    return tc(giv) + ' ' + tc(sur);", "    return giv + ' ' + sur;")), 'raw names');
   assert.notEqual(checkAllRow(m("arow.appendChild(el('div',null,yieldCell(a, true)));", "arow.appendChild(el('div',null,yieldCell(a)));")), null, 'All row muted');
   // round 1
-  assert.ok(red(checkAllSpan, m("    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : fmtP(a.hi)));", "    arow.appendChild(el('div','db-gft',bandTo(sideKey, a.lo, a.hi)));")), 'r1.1 lowest price + "+"');
+  assert.ok(red(checkAllSpan, m("    arow.appendChild(el('div','db-gft', topTo!=null ? topTo : (a.hi==null?'—':(typeof sfOdds === 'function' ? sfOdds(a.hi, a.hi.toFixed(2)) : a.hi.toFixed(2)))));", "    arow.appendChild(el('div','db-gft',bandTo(sideKey, a.lo, a.hi)));")), 'r1.1 lowest price + "+"');
   assert.ok(red(checkBandNoWrap, m("color:var(--text-soft); white-space:nowrap; }", "color:var(--text-soft); }")), 'r1.2 band cell wraps');
   assert.ok(red(checkBandNoWrap, m("      ? 'minmax(108px,1fr) 45px 45px 52px 58px 62px 62px'", "      ? 'minmax(72px,1fr) 45px 45px 52px 58px 74px 74px'")), 'r1.2 old tracks');
   assert.ok(red(checkThisWeek, m("    set[cur] = 1;\n", "")), 'r1.4 current week dropped when empty');

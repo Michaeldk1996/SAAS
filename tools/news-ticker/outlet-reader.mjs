@@ -10,6 +10,8 @@
 // Pure helpers are exported for tools/test-news-ticker-live.mjs.
 import { htmlToParagraphs } from './quote-sources.mjs';
 import { foldText } from './news-core.mjs';
+import { reasonsFromParagraphs } from './withdrawals.mjs';
+import { factsFromParagraphs } from './article-facts.mjs';
 
 export const UA = 'stennisfy-news/1.0 (+https://app.stennisfy.com/; quote collector; plain client)';
 export const MAX_ARTICLES_PER_OUTLET = 6;
@@ -191,7 +193,7 @@ export async function readOutlet({ outlet, players, tournamentName, tournamentNa
   const rel = links.filter((l) => { let dec = l.url; try { dec = decodeURIComponent(l.url); } catch (e) { /* keep the raw URL */ }
     const hay = fold(dec.replace(/[-_/]+/g, ' ') + ' ' + l.title); return tns.some((tn) => hay.includes(tn)) || players.some((p) => new RegExp(`\\b${esc(p.surname)}\\b`).test(hay)); });
   stats.relevant = rel.length;
-  const candidates = [];
+  const candidates = [], withdrawals = [], facts = [];
   for (const l of rel) {
     // fetched once, ever — except an article whose quote could not be translated (model call failed): read again, at most RETRY_MAX times
     const prev = cache[l.url];
@@ -210,11 +212,17 @@ export async function readOutlet({ outlet, players, tournamentName, tournamentNa
     if (wide && (OTHER_SPORT_PATH.test(l.url) || !/\b(tennis|tenis|tennista|tenista|tenisz|tennispelare|atp)\b/.test(text + ' ' + fold(l.url.replace(/[-_/.]+/g, ' '))))) { stats.offTopic++; cache[l.url].note = 'not about tennis'; continue; }
     const got = candidatesFromOutletArticle({ url: l.url, html: a.body, outlet: outlet.outlet, language: outlet.language, players, published: l.published });
     if (got.published && since && Date.parse(got.published) < since) { stats.tooOld++; cache[l.url].note = 'published before this edition'; continue; }
+    // a withdrawal reason this article states (withdrawals.mjs): the reason phrase only, never article text
+    for (const w of reasonsFromParagraphs({ pars: htmlToParagraphs(a.body), players, url: l.url, sourceName: outlet.outlet, published: got.published || l.published || null, mentions })) withdrawals.push(w);
+    // a surgery / coach / schedule fact it states (article-facts.mjs): our own short line, never article text
+    for (const x of factsFromParagraphs({ pars: htmlToParagraphs(a.body), players, url: l.url, sourceName: outlet.outlet, published: got.published || l.published || null })) facts.push(x);
     stats.unnamed += got.unnamed; stats.candidates += got.candidates.length;
     cache[l.url].quotes = got.candidates.length;
     for (const c of got.candidates) { c.mentions = mentions; if (!c.timestamp) { c.timestamp = nowIso; c.timestampKind = 'collected (the outlet shows no publication time)'; c.day = nowIso.slice(0, 10); } candidates.push(c); }
   }
-  return { candidates, stats };
+  stats.withdrawalReasons = withdrawals.length;
+  stats.articleFacts = facts.length;
+  return { candidates, stats, withdrawals, facts };
 }
 
 export const initialOf = (cardName) => { const m = /^\s*([A-Za-z])/.exec(fold(cardName)); return m ? m[1] : ''; };

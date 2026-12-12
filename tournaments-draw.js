@@ -281,7 +281,7 @@ function boardPrice(ev, A, Bs) {
   const flip = String(m.p1Key) !== ka;
   return { a: flip ? p.p2 : p.p1, b: flip ? p.p1 : p.p2, book: p.book || '' };
 }
-const odd = v => (typeof v === 'number' && isFinite(v) && v >= 1.01 ? v.toFixed(2) : DASH);
+const odd = v => (typeof v === 'number' && isFinite(v) && v >= 1.01 ? (typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2)) : DASH);
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // CHANCES (founder 2026-11-20, replacing ruling 3): Stennisfy probabilities followed exactly through the bracket.
@@ -403,7 +403,7 @@ function chancesFor(ev, M, F, pairP) {
 // the design's percentage (pctS): under 10% one decimal, else whole; 0 and 100 exact
 const pctS = v => (v == null || !isFinite(v) ? DASH : v >= 1 ? '100%' : v <= 0 ? '0%' : (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%');
 // fair odds = 1 / chance, two decimals; no fair price at 0 or 100%
-const fairS = v => (v != null && v > 0 && v < 1 ? (1 / v).toFixed(2) : DASH);
+const fairS = v => (v != null && v > 0 && v < 1 ? (typeof sfOdds === 'function' ? sfOdds(1 / v, (1 / v).toFixed(2)) : (1 / v).toFixed(2)) : DASH);
 const pairBasis = (a, b) => (CH && CH.src.get(a < b ? a + '|' + b : b + '|' + a) === 'model' ? 'Stennisfy Model price for this match (Today’s Matches)' : 'Stennisfy: the model’s Elo base (overall + surface)');
 const NO_CH = 'No chance: a player in this part of the draw has no Elo rating in our weekly Elo list';
 // the Bookmakers figure: shown only when at least one pairing used a bookmaker price, else a dash
@@ -533,10 +533,10 @@ function statsModel(ev, M) {
       vTitle: fCur ? `${fCur.fav} of ${fCur.n} priced matches won by the shorter price, the price every page shows for the match (${fCur.n - (fCur.approx || 0) - (fCur.b365 || 0)} Pinnacle closes, ${fCur.approx || 0} Pinnacle (approx.), ${fCur.b365 || 0} Bet365; ties and walkovers out)` : cyF ? `${cyF.favW} of ${cyF.favN} priced matches won by the shorter closing price (Database rows, retirements count)` : `No ${cy} favourites figure`,
       tourTitle: fBase ? `ATP ${String(fe.court).toLowerCase()}, ${(fB.years || []).join(NDASH)}, ${fBase.n} matches` : '' },
     { key: 'favY', label: 'Backing favourites', unit: '%', sign: true, v: cyF ? cyF.favY : null, tour: role('favourite') ? role('favourite').yield * 100 : null, series: series('favY'), seriesN: seriesN('favY'),
-      vTitle: cyF ? `1 unit on every favourite, ${cyF.betN} priced matches (retirements settle on Pinnacle rules)` : `No ${cy} priced matches`,
+      vTitle: cyF ? `A flat 1% stake on every favourite, ${cyF.betN} priced matches (retirements settle on Pinnacle rules)` : `No ${cy} priced matches`,
       tourTitle: role('favourite') ? `Tour yield, ${role('favourite').n} matches, ${(tb.dateRange || []).join(NDASH)}` : '' },
     { key: 'dogY', label: 'Backing underdogs', unit: '%', sign: true, v: cyF ? cyF.dogY : null, tour: role('underdog') ? role('underdog').yield * 100 : null, series: series('dogY'), seriesN: seriesN('dogY'),
-      vTitle: cyF ? `1 unit on every underdog, ${cyF.betN} priced matches (retirements settle on Pinnacle rules)` : `No ${cy} priced matches`,
+      vTitle: cyF ? `A flat 1% stake on every underdog, ${cyF.betN} priced matches (retirements settle on Pinnacle rules)` : `No ${cy} priced matches`,
       tourTitle: role('underdog') ? `Tour yield, ${role('underdog').n} matches, ${(tb.dateRange || []).join(NDASH)}` : '' },
     ...[['dec', 'Matches going to a decider', 'decider', 'dec'], ['cb', 'Won from a set down', 'comeback', 'cb']].map(([key, label, hk, sk]) => {
       // tour = the same court's How it plays baseline (completed best-of-3 main-draw matches with set scores, founder 2026-11-26)
@@ -768,13 +768,13 @@ function render(el) {
     + `</div></div>`;
   if (S.outCmp) h += pickStrip(ev, F);
   // ── toolbar: views | From (Draw view only) + Main draw · Qualifying ──
-  const views = [['draw', 'Draw', Mm ? `${pl} of ${tp}` : ''], ['stats', 'Statistics', speedFig(ev, pl > 0 ? yr : yr - 1)], ['out', 'Outright chances', ''], ['pts', 'Points to defend', pm ? String(pm.total) : '']];
+  const views = [['draw', 'Draw', Mm ? `${pl} of ${tp}` : ''], ['stats', 'Statistics', (f => f ? f + ' aces' : '')(speedFig(ev, pl > 0 ? yr : yr - 1))], ['out', 'Outright chances', ''], ['pts', 'Points to defend', pm ? String(pm.total) : '']];
   const names = M ? M.rounds.map(r => r.name) : [];
   const fromOpts = names.slice(0, Math.max(1, names.length - 1));
   if (S.kind === 'qual' || !fromOpts.includes(S.from)) S.from = names[0] || null;
   const showFrom = S.kind !== 'qual' && view === 'draw' && !!M;
   h += `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; margin-top:20px; padding-top:18px; border-top:1px solid ${W(6)};">
-    ${track(views.map(([v, l, fig]) => seg(`${l}${fig ? `<span style="${MONO} font-size:11.5px; font-weight:500; color:${C.muted};">${esc(fig)}</span>` : ''}`, v === view,
+    ${track(views.map(([v, l, fig]) => seg(`${l}${fig ? `<span${v === 'stats' ? ' title="Aces per match at this event"' : ''} style="${MONO} font-size:11.5px; font-weight:500; color:${C.muted};">${esc(fig)}</span>` : ''}`, v === view,
       on(() => { S.view = v; if (v === 'out') S.kind = 'main'; S.pop = null; repaint(); }), '0 14px', 'height:32px; box-sizing:border-box; align-items:center; gap:8px;')).join(''))}
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">`
     + (showFrom ? `<div style="flex:none; display:flex; align-items:center; gap:10px;"><span style="${LBL}">From</span>${track(fromOpts.map(n => seg(n, n === S.from, on(() => { S.from = n; S.pop = null; repaint(); }), '6px 16px')).join(''))}</div>` : '')
@@ -947,7 +947,7 @@ function popHtml(ev, M, F, finished) {
   const caret = p.side === 'r' ? `<span style="position:absolute; left:-6px; top:${p.ct}px; width:10px; height:10px; transform:rotate(45deg); background:${C.card}; border-left:1px solid ${W(12)}; border-bottom:1px solid ${W(12)};"></span>` : '';
   return `<div onclick="${close}" style="position:fixed; inset:0; z-index:19;"></div>
     <div class="tt-draw-pop" data-tt="pop" style="position:fixed; z-index:20; left:${p.x}px; ${p.bot != null ? `bottom:${p.bot}px;` : `top:${p.y}px;`} width:500px; max-width:calc(calc(100vw / var(--sf-z, 1)) - 16px); max-height:calc(calc(100vh / var(--sf-z, 1)) - 16px); overflow-y:auto; box-sizing:border-box; background:${C.card}; border:1px solid ${W(12)}; border-radius:14px; box-shadow:${C.shOverlay};">${caret}
-      <div style="display:flex; align-items:center; gap:12px; padding:16px 16px 14px 18px; border-bottom:1px solid ${W(6)};">
+      <div style="display:flex; align-items:center; gap:12px; padding:16px 16px 14px 18px; border-bottom:1px solid ${W(6)}; position:sticky; top:0; z-index:5; background:${C.card}; border-radius:13px 13px 0 0;">
         <span${prof ? ` onclick="${prof}" title="Open his profile"` : ''} style="cursor:${prof ? 'pointer' : 'default'}; flex:none;">${avatar(p.key, nm, 40, W(14), 12, s.ioc || '')}</span>
         <div style="display:flex; flex-direction:column; gap:5px; min-width:0; margin-right:auto;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><span class="${prof ? 'tt-draw-plink' : ''}"${prof ? ` onclick="${prof}" title="Open his profile"` : ''} style="cursor:${prof ? 'pointer' : 'default'}; display:inline-flex; align-items:baseline; gap:6px; font-size:17px; font-weight:800; color:${C.white};">${esc(nm)}${prof ? `<span style="font-size:14px; color:${C.blue};">›</span>` : ''}</span><span style="${MONO} font-size:11px; color:${C.muted};">${esc(tagOf(s))}</span>${chip(chipT, chipC)}</div>
@@ -1154,7 +1154,7 @@ function playedFacts(ev, c, meKey, oKey) {
   const id = analysisId(ev, c.match), row = id && typeof matchById === 'function' ? matchById(id) : null;
   const b = b105Facts(ev, c, row), mine = b.rows[String(meKey)] || [], theirs = b.rows[String(oKey)] || [];
   if (b.state === 'ok' && mine.length && theirs.length)
-    return Object.assign(rest(), { cp: mine[mine.length - 1].price, co: theirs[theirs.length - 1].price, op: mine[0].price, src: 'bet105', verified: b.verified });
+    return Object.assign(rest(), { cp: mine[mine.length - 1].price / 0.9956, co: theirs[theirs.length - 1].price / 0.9956, op: mine[0].price / 0.9956, src: 'bet105', verified: b.verified });   // owner 2026-12-07: shown as Pinnacle = Bet105 / 0.9956
   if (b.state === 'loading') return Object.assign(rest(), { cp: null, co: null, op: null, src: 'loading' });
   const me1 = row ? String(row.p1Key) === String(meKey) : true, W = me1 ? ['p1', 'p2'] : ['p2', 'p1'];
   const px = (fn, w) => { try { const v = row && typeof fn === 'function' ? fn(row, w) : null; return typeof v === 'number' && v >= 1.01 ? v : null; } catch (e) { return null; } };
@@ -1184,12 +1184,12 @@ function playedCard(ev, c, P, o, f, nm) {
   const flag = dog == null ? '' : won === dog ? (won ? 'Upset' : 'Upset loss') : 'As priced', flagC = flag === 'Upset loss' ? C.red : flag === 'Upset' ? C.white : C.muted;
   const why = dog == null ? 'No closing price on record for this match' : `${nm} ${won ? 'won' : 'lost'} as the ${dog ? 'underdog' : 'favourite'} at the close.`;
   const sets = (c.score || '').split(/\s+/).filter(Boolean).map(x => x.split('-').map(Number)), sw = sets.filter(g => g[0] > g[1]).length;
-  let mv = DASH, mvT = pf.src === 'loading' ? 'Loading Bet105 prices' : pf.src === 'pinnacle' ? "No Pinnacle opening price on record for this match (the open on file is another book's)" : 'Needs the opening and the closing price of the same book';
+  let mv = DASH, mvT = pf.src === 'loading' ? 'Loading Pinnacle prices' : pf.src === 'pinnacle' ? "No Pinnacle opening price on record for this match (the open on file is another book's)" : 'Needs the opening and the closing price of the same book';
   if (pf.cp != null && pf.op != null) { const a = r2(pf.op), b = r2(pf.cp), d = b - a;
-    mv = Math.abs(d) < 0.005 ? 'No move' : `Opened ${a.toFixed(2)} · ${d > 0 ? 'drifted +' : 'shortened ' + MINUS}${(Math.abs(d) / a * 100).toFixed(1)}%`;
-    mvT = (pf.src === 'bet105' ? "Bet105: his first recorded price to his last pre-match price" : 'Move from his opening price to his closing price') + ', as a share of the opening price, on the prices shown'; }
+    mv = Math.abs(d) < 0.005 ? 'No move' : `Opened ${(typeof sfOdds === 'function' ? sfOdds(a, a.toFixed(2)) : a.toFixed(2))} · ${d > 0 ? 'drifted +' : 'shortened ' + MINUS}${(Math.abs(d) / a * 100).toFixed(1)}%`;
+    mvT = (pf.src === 'bet105' ? "Pinnacle: his first recorded price to his last pre-match price" : 'Move from his opening price to his closing price') + ', as a share of the opening price, on the prices shown'; }
   const h2h = f.h2h ? `${f.h2h.a}${NDASH}${f.h2h.b}` : DASH;
-  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${pf.cp.toFixed(2)} · Opp ${pf.co.toFixed(2)}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Bet105's last pre-match price (recorded by Kibl), both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Bet105 prices' : 'No closing price on record for this match')],
+  const fa = [['Closing price', pf.cp != null && pf.co != null ? `${(typeof sfOdds === 'function' ? sfOdds(pf.cp, pf.cp.toFixed(2)) : pf.cp.toFixed(2))} · Opp ${(typeof sfOdds === 'function' ? sfOdds(pf.co, pf.co.toFixed(2)) : pf.co.toFixed(2))}` : DASH, pf.cp != null ? (pf.src === 'bet105' ? "Pinnacle's last pre-match price, both players" + (pf.verified ? '' : ' · cut at the scheduled start, not a confirmed close') : pf.src === 'pinnacle' ? "Pinnacle's closing price, the last price before the start" : "The match card's closing price, one book for both players") : (pf.src === 'loading' ? 'Loading Pinnacle prices' : 'No closing price on record for this match')],
     ['Price move', mv, mvT],
     ['Dominance ratio', pf.dr != null ? pf.dr.toFixed(2) : DASH, pf.dr != null ? `His return points won % ÷ his opponent's (our box score, n = ${pf.drN} return points)` : 'No box score with point counts for this match'],
     ['Head to head now', h2h, f.h2h ? `${f.h2h.n} meetings, this match included (ATP head-to-head population)` : 'Loading the head to head']];
@@ -1215,7 +1215,7 @@ function oppReport(ev, M, F, P, r) {
     const bp = !done ? boardPrice(ev, P.me, o) : null;
     let opRow = null; if (bp) { const bm = ev.board.find(x => [String(x.p1Key), String(x.p2Key)].sort().join('|') === [String(P.key), ok0].sort().join('|'));
       if (bm) { const me1 = String(bm.p1Key) === String(P.key); try { opRow = [_openAnchorOf(bm, me1 ? 'p1' : 'p2'), _openAnchorOf(bm, me1 ? 'p2' : 'p1')]; } catch (e) { opRow = null; } } }
-    const opV = opRow && opRow[0] >= 1.01 && opRow[1] >= 1.01 ? `${opRow[0].toFixed(2)} · Opp ${opRow[1].toFixed(2)}` : DASH;
+    const opV = opRow && opRow[0] >= 1.01 && opRow[1] >= 1.01 ? `${(typeof sfOdds === 'function' ? sfOdds(opRow[0], opRow[0].toFixed(2)) : opRow[0].toFixed(2))} · Opp ${(typeof sfOdds === 'function' ? sfOdds(opRow[1], opRow[1].toFixed(2)) : opRow[1].toFixed(2))}` : DASH;
     const opT = opV !== DASH ? `The match card's first recorded price${bp && bp.book ? ' (' + bp.book + ')' : ''}` : 'Not on Today\'s Matches yet: no price recorded';
     const ct = f.court, rate = x => (x.n >= 5 ? Math.round(100 * x.w / x.n) + '%' : x.w + NDASH + (x.n - x.w));
     const ocV = ct && (ct.me.n || ct.opp.n) ? `${rate(ct.opp)} · his ${rate(ct.me)}` : DASH;
@@ -1236,7 +1236,7 @@ function oppReport(ev, M, F, P, r) {
   const close = on(() => { S.opp = null; repaint(); });
   return `<div class="tt-draw-ovl" onclick="${close}" style="position:fixed; inset:0; z-index:70; background:${C.scrim62}; display:flex; align-items:center; justify-content:center; padding:24px;">
     <div onclick="event.stopPropagation()" style="box-sizing:border-box; width:860px; max-width:100%; max-height:100%; overflow-y:auto; background:${C.card}; border:1px solid ${W(12)}; border-radius:14px; padding:26px 28px 28px; box-shadow:${C.shOverlay};">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;"><div style="display:flex; align-items:center; gap:12px; min-width:0;">${avatar(P.key, nm, 40, W(14), 13)}<div style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-size:18px; font-weight:800; color:${C.white};">${esc(nm)}</span><span style="font-size:12.5px; color:${C.muted};">${esc(c.rd + (done ? ' · finished' : c.cands.length > 1 ? ' · who he could play' : ' · his opponent'))}</span></div></div>${closeBtn(close)}</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; position:sticky; top:-26px; z-index:5; background:${C.card}; margin:-26px -28px -12px; padding:26px 28px 12px;"><div style="display:flex; align-items:center; gap:12px; min-width:0;">${avatar(P.key, nm, 40, W(14), 13)}<div style="display:flex; flex-direction:column; gap:3px; min-width:0;"><span style="font-size:18px; font-weight:800; color:${C.white};">${esc(nm)}</span><span style="font-size:12.5px; color:${C.muted};">${esc(c.rd + (done ? ' · finished' : c.cands.length > 1 ? ' · who he could play' : ' · his opponent'))}</span></div></div>${closeBtn(close)}</div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:22px;">${cards}</div></div></div>`;
 }
 
@@ -1378,7 +1378,7 @@ function statsHtml(ev, M, st) {
 }
 const sheet = (title, sub, onClose, body) => `<div class="tt-draw-ovl" onclick="${onClose}" style="position:fixed; inset:0; z-index:70; background:${C.scrim66}; display:flex; align-items:center; justify-content:center; padding:24px;">
   <div onclick="event.stopPropagation()" style="width:860px; max-width:100%; max-height:calc(86vh / var(--sf-z, 1)); overflow:auto; box-sizing:border-box; background:${C.card}; border:1px solid ${W(12)}; border-radius:16px; box-shadow:${C.shOverlay}; padding:24px;">
-    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;"><div style="display:flex; flex-direction:column; gap:5px; min-width:0;"><span style="font-size:18px; font-weight:800; color:${C.white};">${esc(title)}</span><span style="font-size:13px; color:${C.muted};">${esc(sub)}</span></div>${closeBtn(onClose)}</div>${body}</div></div>`;
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:sticky; top:-24px; z-index:5; background:${C.card}; margin:-24px -24px -12px; padding:24px 24px 12px;"><div style="display:flex; flex-direction:column; gap:5px; min-width:0;"><span style="font-size:18px; font-weight:800; color:${C.white};">${esc(title)}</span><span style="font-size:13px; color:${C.muted};">${esc(sub)}</span></div>${closeBtn(onClose)}</div>${body}</div></div>`;
 const tiles4 = list => `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-top:20px;">${list.map(t => `<div style="background:${C.inset}; border:1px solid ${W(6)}; border-radius:11px; padding:16px 18px 14px; display:flex; flex-direction:column; align-items:flex-start; gap:9px; text-align:left; min-width:0;"><span style="${LBL}">${esc(t.label)}</span><span${t.title ? ` title="${esc(t.title)}"` : ''} style="${MONO} font-size:22px; font-weight:700; line-height:1; color:${t.color || C.white};">${esc(t.fig)}</span><span style="font-size:12px; color:${C.soft}; text-wrap:balance;">${esc(t.sub)}</span></div>`).join('')}</div>`;
 const tHead = (GRID, cells) => `<div style="display:grid; ${GRID} padding-bottom:10px; border-bottom:1px solid ${W(6)}; ${LBL}">${cells}</div>`;
 function edBox(st, t) {
@@ -1431,22 +1431,22 @@ function matchBox(ev, M, st) {
   const wins = L.filter(x => x.win), N = wins.length, ups = wins.filter(x => !x.favWon), bets = L.filter(x => x.bet);
   const big = ups.slice().sort((a, b) => b.dogP - a.dogP)[0], shortBeat = ups.slice().sort((a, b) => a.favP - b.favP)[0];
   const fy = bets.reduce((a, x) => a + (x.favWon ? x.fr : -1), 0), dy = bets.reduce((a, x) => a + (x.favWon ? -1 : x.dr), 0);
-  const u = v => (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(2), sc2 = v => (v >= 0 ? C.green : C.red), of = (a, b) => a + ' of ' + b;
+  const u = v => (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(2) + '%', sc2 = v => (v >= 0 ? C.green : C.red), of = (a, b) => a + ' of ' + b;
   const decs = wins.filter(x => x.three === true), downs = wins.filter(x => x.down === true), nf = a => a.filter(x => x.favWon).length;
   const gapT = tt => ({ label: 'Against the tour', fig: tt.gapN === DASH ? DASH : tt.gapN + ' pts', sub: tt.tour != null ? 'tour ' + st.fm(tt, tt.tour) : 'no tour figure on file', title: tt.tourTitle, color: tt.dN == null ? C.white : sgnC(tt.dN) });
   const none = lab => ({ label: lab, fig: DASH, sub: 'no upset yet' });
   const TL = {
-    fav: [{ label: 'Favourites won', fig: of(N - ups.length, N), sub: t.fig + ' of matches' }, { label: 'Upsets', fig: String(ups.length), sub: 'underdog winners' }, big ? { label: 'Biggest upset', fig: big.dogP.toFixed(2), sub: big.dog + ' beat ' + big.fav } : none('Biggest upset'), gapT(st.mkt[0])],
-    favY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(fy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(fy) : C.white }, { label: 'Favourites won', fig: of(N - ups.length, N), sub: st.mkt[0].fig + ' of matches' }, shortBeat ? { label: 'Shortest price beaten', fig: shortBeat.favP.toFixed(2), sub: shortBeat.fav + ' lost to ' + shortBeat.dog } : none('Shortest price beaten')],
-    dogY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(dy) : DASH, sub: 'units over ' + bets.length + ' bets', color: bets.length ? sc2(dy) : C.white }, { label: 'Underdogs won', fig: of(ups.length, N), sub: 'upsets' }, big ? { label: 'Best winner', fig: '+' + big.dr.toFixed(2), sub: big.dog + ' at ' + big.dogP.toFixed(2), color: C.green } : none('Best winner')],
+    fav: [{ label: 'Favourites won', fig: of(N - ups.length, N), sub: t.fig + ' of matches' }, { label: 'Upsets', fig: String(ups.length), sub: 'underdog winners' }, big ? { label: 'Biggest upset', fig: (typeof sfOdds === 'function' ? sfOdds(big.dogP, big.dogP.toFixed(2)) : big.dogP.toFixed(2)), sub: big.dog + ' beat ' + big.fav } : none('Biggest upset'), gapT(st.mkt[0])],
+    favY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(fy) : DASH, sub: bets.length + ' bets · flat 1% stake', color: bets.length ? sc2(fy) : C.white }, { label: 'Favourites won', fig: of(N - ups.length, N), sub: st.mkt[0].fig + ' of matches' }, shortBeat ? { label: 'Shortest price beaten', fig: (typeof sfOdds === 'function' ? sfOdds(shortBeat.favP, shortBeat.favP.toFixed(2)) : shortBeat.favP.toFixed(2)), sub: shortBeat.fav + ' lost to ' + shortBeat.dog } : none('Shortest price beaten')],
+    dogY: [{ label: 'Yield', fig: t.fig, sub: t.tour != null ? 'tour ' + st.fm(t, t.tour) : '', color: t.figColor }, { label: 'Profit', fig: bets.length ? u(dy) : DASH, sub: bets.length + ' bets · flat 1% stake', color: bets.length ? sc2(dy) : C.white }, { label: 'Underdogs won', fig: of(ups.length, N), sub: 'upsets' }, big ? { label: 'Best winner', fig: '+' + big.dr.toFixed(2) + '%', sub: big.dog + ' at ' + (typeof sfOdds === 'function' ? sfOdds(big.dogP, big.dogP.toFixed(2)) : big.dogP.toFixed(2)), color: C.green } : none('Best winner')],
     dec: [{ label: 'Went to a decider', fig: of(st.sets.dec, st.sets.n), sub: t.fig + ' of matches' }, { label: 'Favourite took it', fig: of(nf(decs), decs.length), sub: 'of the priced deciders' }, { label: 'Underdog took it', fig: of(decs.length - nf(decs), decs.length), sub: 'of the priced deciders' }, gapT(t)],
     cb: [{ label: 'Won from a set down', fig: of(st.sets.cb, st.sets.n), sub: t.fig + ' of matches' }, { label: 'Favourites', fig: of(nf(downs), downs.length), sub: 'of the priced comebacks' }, { label: 'Underdogs', fig: of(downs.length - nf(downs), downs.length), sub: 'of the priced comebacks' }, gapT(t)],
   };
   const yl = S.stat === 'favY' || S.stat === 'dogY';
   const rowsL = S.stat === 'dec' ? decs : S.stat === 'cb' ? downs : yl ? bets : wins;
-  const sub = S.stat === 'fav' ? `${N - ups.length} of ${N} matches` : S.stat === 'favY' ? `1 unit on every favourite · ${u(fy)} units over ${bets.length} matches` : S.stat === 'dogY' ? `1 unit on every underdog · ${u(dy)} units over ${bets.length} matches` : `${rowsL.length} of ${N} matches`;
+  const sub = S.stat === 'fav' ? `${N - ups.length} of ${N} matches` : S.stat === 'favY' ? `Flat 1% stake on every favourite · ${u(fy)} of bankroll over ${bets.length} matches` : S.stat === 'dogY' ? `Flat 1% stake on every underdog · ${u(dy)} of bankroll over ${bets.length} matches` : `${rowsL.length} of ${N} matches`;
   const GRID = 'grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 96px 108px; gap:0 14px;';
-  const head = `<div style="display:grid; ${GRID} padding:0 0 8px; border-bottom:1px solid ${W(6)}; ${LBL}"><span>Round</span><span>Favourite</span><span>Underdog</span><span>Score</span><span style="text-align:right;">${yl ? '1 unit staked' : 'Result'}</span></div>`;
+  const head = `<div style="display:grid; ${GRID} padding:0 0 8px; border-bottom:1px solid ${W(6)}; ${LBL}"><span>Round</span><span>Favourite</span><span>Underdog</span><span>Score</span><span style="text-align:right;">${yl ? 'Return' : 'Result'}</span></div>`;
   const rows = rowsL.map(x => { const r = S.stat === 'favY' ? (x.favWon ? x.fr : -1) : (x.favWon ? -1 : x.dr);
     return `<div style="display:grid; ${GRID} align-items:baseline; padding:11px 0; border-bottom:1px solid ${W(6)}; font-size:13.5px;">
       <span style="${MONO} font-size:11px; color:${C.muted};">${esc(x.rd)}</span>
@@ -1470,12 +1470,12 @@ ${SCOPE}{ font-family:'Hanken Grotesk',sans-serif; font-size:16px; line-height:n
 ${SCOPE} *{ box-sizing:border-box; }
 ${SCOPE} .tt-draw-pane{ padding:22px 24px 28px; }
 ${SCOPE} .tt-draw-seg{ transition:background .14s ease, color .14s ease, border-color .14s ease; }
-${SCOPE} .tt-draw-hov:hover{ background:${C.hover} !important; }
+${SCOPE} .tt-draw-hov:hover{ /* lift (sf-lift) */  }
 ${SCOPE} .tt-draw-edge:hover{ border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-tile:hover{ box-shadow:inset 0 0 0 1px ${W(22)}; }
-${SCOPE} .tt-draw-prow:hover{ background:${C.hover} !important; }
+${SCOPE} .tt-draw-prow:hover{ /* lift (sf-lift) */  }
 ${SCOPE} .tt-draw-score:hover, ${SCOPE} .tt-draw-score:focus-visible{ background:${W(10)}; outline:none; }
-${SCOPE} .tt-draw-sug:hover{ background:${C.hover}; border-color:${W(22)} !important; }
+${SCOPE} .tt-draw-sug:hover{ /* lift (sf-lift) */  border-color:${W(22)} !important; }
 ${SCOPE} .tt-draw-chg{ color:${C.muted}; } ${SCOPE} .tt-draw-chg:hover{ color:${C.text}; }
 ${SCOPE} .tt-draw-plink{ color:${C.text}; } ${SCOPE} .tt-draw-plink:hover{ text-decoration:underline; text-underline-offset:3px; }
 ${SCOPE} input::placeholder{ color:${C.muted}; }

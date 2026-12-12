@@ -47,7 +47,7 @@ const EVIDENCE = { matches: [], retired: [
 function runBuilder(builderSrc, dbSrc = DB_BUILDER, evidence = EVIDENCE) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ten325-'));
   if (evidence) fs.writeFileSync(path.join(dir, 'started-evidence.json'), JSON.stringify(evidence));
-  for (const f of ['build-odds-performance.js', 'settlement.js', 'market-edge-core.js', 'td-identity.js']) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+  for (const f of ['build-odds-performance.js', 'settlement.js', 'devig.js', 'market-edge-core.js', 'td-identity.js']) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
   fs.writeFileSync(path.join(dir, 'build-market-edge.js'), builderSrc);
   fs.writeFileSync(path.join(dir, 'build-database-yield.js'), dbSrc);
   fs.mkdirSync(path.join(dir, 'odds-archive'));

@@ -27,7 +27,7 @@ for (const f of ['sharp-drops-core.js', 'sharp-drops-page.js', 'sharp-drops-page
   check(`${f} in all three code deploy lists`, (pipe.split(f).length - 1) >= 2 && pub.includes(`'${f}'`) && sc.includes(f));
 const auth = readFileSync(join(ROOT, 'auth.js'), 'utf8');
 check('auth.js stores sharpDrops cleaned by the core, never the bot’s link state', /updates\.sharpDrops = sd/.test(auth)
-  && /SharpDropsCore\.normalize\(patch\.sharpDrops\.settings\)/.test(auth) && !/sd\.telegram\s*=/.test(auth));
+  && /SharpDropsCore\.normalize\(patch\.sharpDrops\.settings \|\| prevSd\.settings\)/.test(auth) && !/sd\.telegram\s*=/.test(auth));
 
 const FIX = {
   user: { linkCode: 'SFY-ABC234', settings: {}, telegram: { linked: false } },
@@ -66,16 +66,21 @@ async function browser() {
       ch.stderr.on('data', d => { s += d; const m = /ws:\/\/127\.0\.0\.1:(\d+)\//.exec(s); if (m) { clearTimeout(t); res(+m[1]); } }); });
     const tg = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page');
     const ws = new WebSocket(tg.webSocketDebuggerUrl); await new Promise(r => ws.addEventListener('open', r));
-    let id = 0; const wait = new Map(); const errors = [];
+    // Firebase's sign-in SDK is held back until the test releases it mid-way: the late sign-in event GitHub's runners
+    // produce by chance (it reset the member's unsaved choices, 2026-12-09) happens on every run.
+    let id = 0; const wait = new Map(); const errors = []; const held = []; let releaseSdk = false;
     const send = (method, params = {}) => new Promise(r => { const i = ++id; wait.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
     ws.addEventListener('message', e => { const m = JSON.parse(e.data);
       if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); }
+      else if (m.method === 'Fetch.requestPaused' && m.params.request.url.includes('/firebasejs/')) {
+        if (releaseSdk) send('Fetch.continueRequest', { requestId: m.params.requestId }); else held.push(m.params.requestId); }
       else if (m.method === 'Fetch.requestPaused') send('Fetch.failRequest', { requestId: m.params.requestId, errorReason: 'Aborted' });
       else if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errors.push(`${d.url || ''} ${d.exception?.description || d.text}`); } });
     const E = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
       if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text); return r.result.result.value; };
     await send('Page.enable'); await send('Runtime.enable');
-    await send('Fetch.enable', { patterns: [{ urlPattern: '*auth.html*', resourceType: 'Document' }, { urlPattern: '*verify.html*', resourceType: 'Document' }] });
+    await send('Fetch.enable', { patterns: [{ urlPattern: '*auth.html*', resourceType: 'Document' }, { urlPattern: '*verify.html*', resourceType: 'Document' },
+      { urlPattern: '*gstatic.com/firebasejs/*' }] });
     await send('Page.navigate', { url: BASE + 'bsp-consult-dashboard.html#sharp' });
     const t0 = Date.now();
     while (!(await E(`!!window.SharpDropsPage && !!document.querySelector('#sharpRoot .sd-page')`).catch(() => false))) {
@@ -97,12 +102,18 @@ async function browser() {
       JSON.stringify(def) === JSON.stringify({ lv: ['ATP', 'ATP Q', 'CH', 'CH Q'], drop: ['2–3%'], price: ['Under 1.80'], win: ['3 h'], books: ['Bet105', 'Kalshi'] }), JSON.stringify(def));
     check('books without a feed are disabled ("soon")', await q(`return qa('[data-book]:disabled').length === 5 && q('[data-book="Polymarket"]').textContent.includes('soon')`));
     check('the record shows only alerts that pass the settings (Halys, Chall — not the 4.5% drop, the 2.34 dog, the ITF)', await q(`return rows()`) === 2, await q(`return rows()`));
-    check('header stats from the filtered rows: 2 alerts, 1 · 1, ROI −17.0%', await q(`return stat('Alerts') === '2' && stat('Won · Lost') === '1 · 1' && stat('ROI at Bet105') === '−17.0%'`),
-      await q(`return [stat('Alerts'), stat('Won · Lost'), stat('ROI at Bet105')].join(' | ')`));
+    check('header stats from the filtered rows: 2 alerts, 1 · 1, ROI −17.0%', await q(`return stat('Alerts') === '2' && stat('Won · Lost') === '1 · 1' && stat('ROI at Pinnacle') === '−17.0%'`),
+      await q(`return [stat('Alerts'), stat('Won · Lost'), stat('ROI at Pinnacle')].join(' | ')`));
     check('a missing price is a dash, never 0 (Chall has no Kalshi price)', await q(`return qa('.sd-table tbody tr')[1].children[7].textContent === '—'`));
     check('Save is off until something changes', await q(`return q('[data-act="save"]').disabled`));
     await q(`click('[data-seg="price"] button', 'Any price')`);
     check('Any price → the 2.34 dog joins (3 rows), Save is on', await q(`return rows() === 3 && !q('[data-act="save"]').disabled`));
+    releaseSdk = true; held.splice(0).forEach(requestId => send('Fetch.continueRequest', { requestId }));
+    const signedIn = await E(`Promise.race([Stennisfy.whenAuthReady().then(() => true), new Promise(r => setTimeout(() => r(false), 20000))])`);
+    await new Promise(r => setTimeout(r, 300));
+    if (!signedIn) console.log('  NOTE  Firebase did not load here (offline?): the late sign-in event was not exercised');
+    check('a late sign-in event keeps the member’s unsaved choices (3 rows, Save on)', await q(`return rows() === 3 && !q('[data-act="save"]').disabled`),
+      await q(`return rows() + ' rows, save ' + (q('[data-act="save"]').disabled ? 'off' : 'on')`));
     await q(`click('[data-seg="drop"] button', '2% or more')`); await q(`q('[data-level="ITF"]').click()`);
     check('2% or more + ITF → all 5', await q(`return rows()`) === 5);
     await q(`q('[data-act="save"]').click()`);

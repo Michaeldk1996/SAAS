@@ -15,7 +15,7 @@
  * Exit 0 always writes what it could; exit 1 only when the board itself cannot be read.
  */
 import { decodeEntities } from './quote-digest.mjs';
-import { humaniseReport, VOICE_VERSION, plainNames } from './humanise.mjs';
+import { humaniseReport, VOICE_VERSION, plainNames, surnameOf } from './humanise.mjs';
 import { baselineFor } from './standouts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +25,14 @@ import { reportText, statusItems, h2hAfter, roundWords, breakPoints, mtoSentence
 import { shotSentences } from './match-cards.mjs';
 import { pbpFacts, scoreFacts } from './pbp-facts.mjs';
 import { mergeItems, buildIndex, fileOf, observedTimes, tourKeep } from './ticker-core.mjs';
-import { factSheet, composeReport, assemble, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, occasionLines, COMPOSE_VERSION, MAX_COMPOSE_RUNS, COMPOSE_FRESH_HOURS, COMPOSE_WAIT_MIN, COMPOSE_WAIT_MAX_MIN, COMPOSE_WAIT_QUOTE_MIN, COMPOSE_UPGRADE_HOURS, COMPOSE_LATE_HOURS } from './compose.mjs';
+import { withdrawalItems } from './withdrawals.mjs';
+import { mtoDayItems, surname } from './mto-day.mjs';
+import { articleFactItems, FACTS_FILE } from './article-facts.mjs';
+import { instagramItems } from './instagram-items.mjs';
+import { conditionsItems, factItems } from './week-items.mjs';
+import { injurySigns, injuryItems } from './injury-tracker.mjs';
+import { returningItems } from './returning.mjs';
+import { factSheet, composeReport, assemble, pathLines, physicalParagraph, matchQuotes, roundCode, milestoneLines, occasionLines, recordLines, COMPOSE_VERSION, MAX_COMPOSE_RUNS, COMPOSE_FRESH_HOURS, COMPOSE_WAIT_MIN, COMPOSE_WAIT_MAX_MIN, COMPOSE_WAIT_QUOTE_MIN, COMPOSE_UPGRADE_HOURS, COMPOSE_LATE_HOURS } from './compose.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -120,10 +127,35 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
   const walkoverReasons = ((readJson('news-quotes/match-cards.json') || {}).walkovers) || {};   // "W.O. (Left Calf)" on the official result post
   const cardsByMatch = ((readJson('news-quotes/match-cards.json') || {}).byMatch) || {};   // the broadcast's shot-level numbers (match-cards.mjs)
   const mtoByMatch = ((readJson('mto-matches.json') || {}).matches) || {};   // absent file = no timeout sentence (never a guess)
+  const howItPlays = readJson('how-it-plays.json'), eventHold = readJson('event-hold.json');
+  // the injury signs on file (last run's items + the MTO archive), for the Returning items' "last on file" line
+  const signCards = new Map();
+  for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) { const m = (r && (r.card || r.match || r)) || null; if (m && m.id) signCards.set(ek(m), m); }
+  for (const m of Object.values(board)) if (m && m.id) signCards.set(ek(m), m);
+  const retSigns = (() => { try {
+    const d = path.join(DIR, 'news-ticker'), items = [];
+    if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter((x) => /^[A-Za-z0-9_-]+-\d{4}\.json$/.test(x) && !/^injuries-/.test(x))) { const j = readJson(`news-ticker/${f}`); if (j && Array.isArray(j.items)) items.push(...j.items); }
+    return injurySigns({ items, mto: readJson('mto-matches.json'), cardOf: (k) => signCards.get(String(k)) || null, players: (index && index.players) || [] });
+  } catch (e) { return []; } })();
+  // the venue (indoor flag + court-conditions altitude) and the day's weather (our Open-Meteo files) for the Conditions item
+  const wIndex = (readJson('weather-index.json') || {}).tours || {};
+  const equipment = (() => { try { return JSON.parse(fs.readFileSync(new URL('./event-equipment.json', import.meta.url), 'utf8')); } catch (e) { return null; } })();
+  const placeOf = (cards) => { const m = (cards || []).find((c) => c && (c.venue || c.courtSpeed)); if (!m) return null; const w = wIndex[m.tour];
+    return { indoor: m.venue && typeof m.venue.indoor === 'boolean' ? m.venue.indoor : w ? !!w.indoor : null, altitude: m.courtSpeed && m.courtSpeed.altitude != null ? m.courtSpeed.altitude : null }; };
+  const weatherDay = (cards, day) => { const m = (cards || []).find((c) => c && wIndex[c.tour]); const w = m && wIndex[m.tour]; if (!w || w.indoor) return null;
+    const d = ((readJson(w.file || '') || {}).days || {})[day] || ((readJson(w.archive || '') || {}).days || {})[day]; if (!d || !d.hourly) return null;
+    const wind = Math.max(...(d.hourly.wind || []).map(Number).filter(Number.isFinite)); return Number.isFinite(wind) && Number.isFinite(+d.hi) ? { hi: +d.hi, wind } : null; };
+  const weekStore = new Map();
+  for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) {
+    const m = r && r.match; if (!m || m.tourBadge !== 'ATP' || m.tournamentKey == null) continue;
+    const id = `${m.tournamentKey}|${String(m.date || '').slice(0, 4)}`; if (!weekStore.has(id)) weekStore.set(id, []); weekStore.get(id).push(m);
+  }
   for (const g of groups.values()) {
     const file = fileOf(g.key, g.season);
     const existing = readJson(file);
     const old = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
+    // founder round 8: the phrase quotas read the reports written under round 8 rules, in match order
+    const quotaPool = [...old.values()].filter((x) => x.type === 'report' && x.composed && x.composed.rules >= 8 && x.composed.body).map((x) => ({ id: x.id, at: x.composed.at || x.timestamp, text: x.composed.body }));   // match order: the start of the match the report is about
     const quoteItems = ((readJson(`news-quotes/${g.key}-${g.season}.json`) || {}).items) || [];
     const progT = progs.find((t) => new RegExp(`^${g.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i').test(t.feedName || ''));
     const pageRound = (m, side) => {
@@ -162,7 +194,7 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
         const obs = (times && times.get(ek(m))) || (prev && prev.observed) || null;
         const stage = m.qualifying ? 'qualifying' : null;
         const rw = m.qualifying ? `${roundWords(m.tournamentRound) === 'final' ? 'final round' : roundWords(m.tournamentRound)} of qualifying` : (pageRound(m, w) || pageRound(m, l) || roundWords(m.tournamentRound) || groupStage(m));
-        const baselines = { [w]: baselineFor(ratings, m[w + 'Key'], m.surface), [l]: baselineFor(ratings, m[l + 'Key'], m.surface) };
+        const baselines = { [w]: baselineFor(ratings, m[w + 'Key'], m.surface), [l]: null };   // founder round 7: never the loser's figures against his average
         const rep = reportText(m, w, l, { baselines, h2h, pbp, score: scoreFacts(m.finalScore, w), round: rw, duration: obs && obs.minutes != null ? obs.minutes : null });
         // Michael's voice: the template sentences rewritten one for one, each checked against its own facts; a sentence
         // that fails keeps the template wording. Done once per report: a stored rewrite of the same template is reused.
@@ -202,11 +234,15 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
           // the same player's earlier matches here, in order, with their medical timeouts ("his second in two matches")
           const sk = (c) => `${c.date || ''} ${c.time || '99:99'}`, earlier = {};
           for (const k of [w, l]) earlier[k] = allCards.filter((c) => c.id !== m.id && [c.p1Key, c.p2Key].map(String).includes(String(m[k + 'Key'])) && sk(c) < sk(m) && c.finalScore && !c.walkover).sort((a, b) => sk(a).localeCompare(sk(b))).map((c) => ({ rows: mtoByMatch[ek(c)] || [], round: roundCode(rwOf(c)) }));
-          phys = physicalParagraph(m, mtoByMatch[ek(m)], { winner: w, final: rw === 'final', quotes: quoteItems, earlier, seen: cm && cm.text ? cm.text : null });
+          phys = physicalParagraph(m, mtoByMatch[ek(m)], { winner: w, final: rw === 'final', quotes: quoteItems, earlier, seen: cm && cm.text ? cm.text : null, bodyNotes: ((cm && cm.notes) || []).filter((n) => n.heading === 'body') });
           const sheet = factSheet({ m, w, l, rep, shard: sp, round: rw, duration: obs && obs.minutes != null ? obs.minutes : null, card: cardsByMatch[ek(m)] || null,
-            commentary: cm && cm.text ? cm.text : null, quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts,
-            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final'), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
-            milestones: milestoneLines({ m, w, l, round: rw, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] }) .concat(occasionLines({ m, w, l, eventKey: ek(m), countryOf: (k) => { const pl0 = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return pl0 ? pl0.country : null; }, hist: { [w]: ((shard(m[w + 'Key']) || {}).matches) || [], [l]: ((shard(m[l + 'Key']) || {}).matches) || [] } })) });
+            commentary: cm && cm.text ? cm.text : null, notes: cm && cm.notes ? cm.notes : null,
+            // the winner's notes from his earlier matches of this tournament, oldest first (compose.mjs notesForSheet)
+            earlierNotes: allCards.filter((c) => c !== m && c.finalScore && c.finalScore.winner && [c.p1Key, c.p2Key].map(String).includes(String(m[w + 'Key'])) && String(c.date) < String(m.date) && (commentaryByMatch[ek(c)] || {}).notes)
+              .sort((a, b) => String(a.date).localeCompare(String(b.date))).map((c) => ({ opponent: surnameOf(String(c.p1Key) === String(m[w + 'Key']) ? c.p2 : c.p1), round: roundCode(rwOf(c)), notes: commentaryByMatch[ek(c)].notes })),
+            quotes: matchQuotes(m, ek(m), quoteItems, phys.sentences.join(' ')), physical: phys.facts, physicalMust: phys.must || [],
+            path: pathLines(m, w, allCards, (c) => roundCode(rwOf(c)), rw === 'final', ((shard(m[w + 'Key']) || {}).matches) || [], (oKey, oName) => { const sw = shard(m[w + 'Key']), so = shard(oKey); if (!sw || !so) return null; try { return H2HCore.played(H2HCore.joinMeetings({ full: m[w], short: m[w], key: String(m[w + 'Key']), id: sw.id || null }, { full: oName, short: oName, key: String(oKey), id: so.id || null }, sw.matches || [], so.matches || [], H2HCore.nameCounts(names || []), [])); } catch (e) { return null; } }), styles: { [w]: styleOf(m[w]), [l]: styleOf(m[l]) }, bestOf,
+            milestones: milestoneLines({ m, w, l, round: rw, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] }) .concat(recordLines({ m, w, l, eventKey: ek(m), histW: ((shard(m[w + 'Key']) || {}).matches) || [], histL: ((shard(m[l + 'Key']) || {}).matches) || [] })).concat(occasionLines({ m, w, l, eventKey: ek(m), countryOf: (k) => { const pl0 = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return pl0 ? pl0.country : null; }, hist: { [w]: ((shard(m[w + 'Key']) || {}).matches) || [], [l]: ((shard(m[l + 'Key']) || {}).matches) || [] } })) });
           const pc = prev && prev.composed && prev.composed.version === COMPOSE_VERSION ? prev.composed : null;
           const ageH = (Date.parse(nowIso) - Date.parse(obs && obs.endedAt ? obs.endedAt : startIso(m))) / 3600000;
           const onlyEk = process.env.NEWS_COMPOSE_ONLY ? process.env.NEWS_COMPOSE_ONLY.split(',') : null;   // measurement runs (compose-probe): write this one match, whatever is stored
@@ -230,10 +266,11 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
           if (frozen) composed = pc;
           else if (composeCalls < (ageH <= COMPOSE_FRESH_HOURS ? COMPOSE_MAX : COMPOSE_MAX - 2)) {
             composeCalls++;
-            const c = await composeReport(sheet, { writer, apiKey, surnames });
+            const recent = quotaPool.filter((x) => x.id !== id && x.at && startIso(m) && x.at < startIso(m)).sort((a, b) => a.at.localeCompare(b.at)).map((x) => x.text);
+            const c = await composeReport(sheet, { writer, apiKey, surnames, recent });
             if (c.usage) { summary.voice.tokens.input += c.usage.input; summary.voice.tokens.output += c.usage.output; }
-            if (c.status === 'ok') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
-            else if (c.status === 'failed-check') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'failed-check', tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), failures: c.failures.slice(0, 8), ...(pc && pc.body ? { body: pc.body, status: 'ok', keptAfterFailedRewrite: true } : {}) }; summary.composeFailed = (summary.composeFailed || 0) + 1; summary.composeFailures = (summary.composeFailures || []).concat(`${ek(m)}: ${c.failures.slice(0, 3).join(' | ')}`).slice(0, 10); }
+            if (c.status === 'ok') { quotaPool.push({ id, at: startIso(m), text: c.text }); composed = { version: COMPOSE_VERSION, rules: 8, at: startIso(m), sheetHash: sheet.hash, status: 'ok', model: c.model, tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), ...(c.retryWhy ? { retryWhy: c.retryWhy } : {}), body: c.text }; summary.composed = (summary.composed || 0) + 1; }
+            else if (c.status === 'failed-check') { composed = { version: COMPOSE_VERSION, sheetHash: sheet.hash, status: 'failed-check', tries: c.tries, runs: ((pc && pc.runs) || 0) + 1, usage: use(c), failures: c.failures.slice(0, 8), rejected: c.rejected || null, ...(pc && pc.body ? { body: pc.body, status: 'ok', keptAfterFailedRewrite: true } : {}) }; summary.composeFailed = (summary.composeFailed || 0) + 1; summary.composeFailures = (summary.composeFailures || []).concat(`${ek(m)}: ${c.failures.slice(0, 3).join(' | ')}`).slice(0, 10); }
             else { composed = pc; summary.voice.errors++; summary.voice.lastError = `compose ${c.status}${c.detail ? ': ' + c.detail : ''}`; }
           } else { composed = pc; if (oldC) keepOld = true; else if (!pc) waiting = true; }
           // an older report whose new write did not pass keeps its published text and is not tried again
@@ -285,6 +322,14 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     const qf = readJson(`news-quotes/${g.key}-${g.season}.json`);
     for (const q of (qf && qf.items) || []) { if (hidden(q)) continue; fresh.push(q.type === 'quote' ? { ...q, text: decodeEntities(q.text) } : q); summary.quotes++; }
 
+    // the week in numbers (founder 2026-12-09): a Conditions item a day + facts of the week, from this edition's own box
+    // scores (the board first, then the draw store's frozen copies of finished main-draw matches)
+    { const seen = new Set(), wk = [];
+      for (const m of [...g.cards, ...(g.offBoard || []), ...(weekStore.get(`${g.key}|${g.season}`) || [])]) { if (!m || seen.has(ek(m))) continue; seen.add(ek(m)); wk.push(m); }
+      for (const x of [...conditionsItems({ key: g.key, season: g.season, name: g.name, matches: wk, howItPlays, eventHold, place: placeOf(g.cards), weatherOf: (d) => weatherDay(g.cards, d), equipment }), ...factItems({ key: g.key, season: g.season, name: g.name, matches: wk })]) { fresh.push(x); summary.weekItems = (summary.weekItems || 0) + 1; } }
+    // Returning (founder 2026-12-09): a player's first match after 6+ weeks away, as soon as it is on the board
+    for (const x of returningItems({ cards: g.cards, name: g.name, key: g.key, season: g.season, history: (k) => ((shard(k) || {}).matches) || [], signs: retSigns,
+      roundOf: (m) => roundWords(m.tournamentRound) || '', ek, prevTs: (id) => (old.get(id) || {}).timestamp || null, nowIso })) { fresh.push(x); summary.returning = (summary.returning || 0) + 1; }
     const kept = ((existing && existing.items) || []).filter((x) => !hidden(x) && !(x.type === 'report' && (x.stage === 'qualifying' || thin.has(x.id)))), dropped = ((existing && existing.items) || []).length - kept.length;
     summary.hiddenByOffSwitch += dropped;
     const merged = mergeItems(kept, fresh, nowIso);
@@ -315,6 +360,85 @@ export async function build({ nowIso, times, rewrite = null, writer = null, apiK
     touched.push({ key: 'tour', season, name: 'ATP Tour', items: merged.items });
     if (merged.added || merged.revised || dropped || !existing) { writeAtomic(file, { tournament: 'ATP Tour', tournamentKey: 'tour', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
   }
+
+  // players' own Instagram posts (founder 2026-12-09): the ones sorted for News -> news-ticker/instagram-<season>.json
+  { const posts = ((readJson('news-quotes/instagram.json') || {}).posts) || {};
+    const nameOf = (k) => { const p = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return p ? surname(p.name) : null; };
+    const all = instagramItems({ posts, nameOf });
+    for (const season of new Set(all.map((x) => String(x.timestamp).slice(0, 4)))) {
+      const file = fileOf('instagram', season), existing = readJson(file);
+      const fresh = all.filter((x) => String(x.timestamp).startsWith(season) && !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.instagram = (summary.instagram || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'instagram', season, name: 'Instagram', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Instagram', tournamentKey: 'instagram', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
+  // facts from articles (founder 2026-12-09): a surgery, a coach change, a schedule change -> news-ticker/article-facts-<season>.json
+  { const rows = ((readJson(FACTS_FILE) || {}).rows) || [];
+    const nameOf = (k) => { const p = ((index && index.players) || []).find((x) => String(x.key) === String(k)); return p ? surname(p.name) : null; };
+    for (const season of new Set(rows.map((r) => String(r.published || r.readAt || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))) {
+      const file = fileOf('article-facts', season), existing = readJson(file);
+      const fresh = articleFactItems({ rows, nameOf, season }).filter((x) => !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      if (!fresh.length && !kept.length) continue;
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.articleFacts = (summary.articleFacts || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'article-facts', season, name: 'Facts from articles', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Facts from articles', tournamentKey: 'article-facts', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
+  // tournament withdrawals (founder 2026-12-07): the official draw sheets (with the reason) + @EntryLists (fast, no
+  // reason) -> news-ticker/withdrawals-<season>.json, one item per player per event, same merge, same off switch
+  { const posts = ((readJson('news-quotes/entrylists.json') || {}).posts) || [];
+    const sheets = [readJson('draws-archive.json'), readJson('draws.json')].flatMap((d) => Object.values((d && d.tournaments) || {}));
+    const seasons = new Set([...posts.map((x) => String(x.at || '').slice(0, 4)), ...sheets.map((t) => String(t.startDate || '').slice(0, 4))].filter((y) => /^\d{4}$/.test(y)));
+    for (const season of seasons) {
+      const file = fileOf('withdrawals', season), existing = readJson(file);
+      const prev = new Map(((existing && existing.items) || []).map((x) => [x.id, x]));
+      const fresh = withdrawalItems({ sheets: sheets.filter((t) => String(t.startDate || '').startsWith(season)), posts, players: (index && index.players) || [], season, existing: prev, reasons: ((readJson('news-quotes/withdrawal-reasons.json') || {}).rows) || [] }).filter((x) => !hidden(x));
+      const kept = ((existing && existing.items) || []).filter((x) => !hidden(x));
+      if (!fresh.length && !kept.length) continue;
+      const merged = mergeItems(kept, fresh, nowIso);
+      summary.withdrawals = (summary.withdrawals || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'withdrawals', season, name: 'Withdrawals', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Withdrawals', tournamentKey: 'withdrawals', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
+
+  // the medical timeouts of the day (founder 2026-12-07) -> news-ticker/mto-<season>.json, one item per UTC day
+  { const mto = readJson('mto-matches.json');
+    if (mto && mto.matches) {
+      const byEk = new Map();
+      for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) { const m = (r && (r.card || r.match || r)) || null; if (m && m.id) byEk.set(ek(m), m); }
+      for (const m of Object.values(board)) if (m && m.id) byEk.set(ek(m), m);
+      const all = mtoDayItems({ mto, players: (index && index.players) || [], cardOf: (k) => byEk.get(String(k)) || null });
+      for (const season of new Set(all.map((x) => String(x.timestamp).slice(0, 4)))) {
+        const file = fileOf('mto', season), existing = readJson(file), fresh = all.filter((x) => String(x.timestamp).startsWith(season));
+        const merged = mergeItems((existing && existing.items) || [], fresh, nowIso);
+        summary.mtoDays = (summary.mtoDays || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+        touched.push({ key: 'mto', season, name: 'Medical timeouts', items: merged.items });
+        if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Medical timeouts', tournamentKey: 'mto', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+      }
+    } }
+
+  // the injury tracker (founder 2026-12-09): a player's signs (medical timeouts, withdrawals, walkovers, retirements,
+  // injury quotes) told together, from every item on file -> news-ticker/injuries-<season>.json
+  { const pool = new Map(touched.map((t) => [fileOf(t.key, t.season), t.items]));
+    const tdir = path.join(DIR, 'news-ticker');
+    if (fs.existsSync(tdir)) for (const f of fs.readdirSync(tdir).filter((x) => /^[A-Za-z0-9_-]+-\d{4}\.json$/.test(x) && !/^injuries-/.test(x))) {
+      const rel = `news-ticker/${f}`; if (pool.has(rel)) continue; const d = readJson(rel); if (d && Array.isArray(d.items)) pool.set(rel, d.items);
+    }
+    for (const [rel] of pool) if (/\/injuries-/.test(rel)) pool.delete(rel);
+    const byEk = new Map();
+    for (const r of Object.values((readJson('draw-matches.json') || {}).matches || {})) { const m = (r && (r.card || r.match || r)) || null; if (m && m.id) byEk.set(ek(m), m); }
+    for (const m of Object.values(board)) if (m && m.id) byEk.set(ek(m), m);
+    const all = injuryItems(injurySigns({ items: [...pool.values()].flat(), mto: readJson('mto-matches.json'), cardOf: (k) => byEk.get(String(k)) || null, players: (index && index.players) || [] }));
+    for (const season of new Set(all.map((x) => String(x.timestamp).slice(0, 4)))) {
+      const file = fileOf('injuries', season), existing = readJson(file), fresh = all.filter((x) => String(x.timestamp).startsWith(season));
+      const merged = mergeItems((existing && existing.items) || [], fresh, nowIso);
+      summary.injuryStories = (summary.injuryStories || 0) + fresh.length; summary.added += merged.added; summary.revised += merged.revised;
+      touched.push({ key: 'injuries', season, name: 'Injury watch', items: merged.items });
+      if (merged.added || merged.revised || !existing) { writeAtomic(file, { tournament: 'Injury watch', tournamentKey: 'injuries', season, updatedAt: nowIso, items: merged.items }); summary.filesWritten.push(file); }
+    } }
 
   // the index covers every tournament file on disk (older editions included), not only this run's board
   const dir = path.join(DIR, 'news-ticker');

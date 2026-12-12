@@ -19,7 +19,7 @@ const ROOT = process.env.ODDSPERF_ROOT || path.resolve(__dirname, '..');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  PASS  ' + m); } else { fail++; console.log('  FAIL  ' + m); } };
 const node = (args, opts) => spawnSync(process.execPath, args, Object.assign({ encoding: 'utf8' }, opts));
-const FILES = ['build-odds-performance.js', 'td-identity.js', 'settlement.js'];
+const FILES = ['build-odds-performance.js', 'td-identity.js', 'settlement.js', 'devig.js'];
 
 function sandbox(mutate, { career = 'full', roster = true } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oddsperf-'));

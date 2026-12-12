@@ -256,7 +256,7 @@ def main():
     only = set(a.only.split(",")) if a.only else None
     events = [t for t in cal["tournaments"] if (str(t["atpId"]) in only if only else
                                                active(t, today) or backfill(t, today, prev))]
-    out = {"season": cal["season"], "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying)",
+    out = {"season": cal["season"], "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying, mdd = doubles notes)",
            "tournaments": {}}
     # keep previous entries for events still in their window (a later, failed run never erases a good draw)
     for k, v in prev.get("tournaments", {}).items():
@@ -284,6 +284,18 @@ def main():
         except (draw_parser.DrawParseError, RuntimeError) as e:
             errors.append(f"{tid} {t.get('article')}: {e}")
             continue                                  # previous entry (if any) stays; this run fails below
+        # the doubles sheet's notes (founder 2026-12-09): best-effort, never fails the run; a failed read keeps the last
+        try:
+            status, b, lm = fetch(cal["season"], tid, "mdd", a.pdf_dir)
+            if status == "posted":
+                entry["doubles"] = {"status": "posted", **draw_parser.parse_doubles_notes(b)}
+            else:
+                entry["doubles"] = {"status": status}
+        except Exception as e:                        # noqa: BLE001 — a doubles sheet never blocks the singles draw
+            old_d = (prev.get("tournaments", {}).get(tid) or {}).get("doubles")
+            if old_d:
+                entry["doubles"] = old_d
+            print(f"WARN doubles {tid}: {e}")
         h = content_hash({k: v for k, v in entry.items() if k not in ("contentHash", "contentChangedAt")})
         old = prev.get("tournaments", {}).get(tid)
         entry["contentHash"] = h

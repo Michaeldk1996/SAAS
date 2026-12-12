@@ -78,7 +78,7 @@ test('A11: Upcoming hides the chip row when at most one chip besides All would s
 test('B2: the move view drops a column before a header is squeezed (480px track); the tournament never cut; no start time', () => {
   assert.match(slice('renderMatches'), /list\.classList\.toggle\('mx-mv', mxDriftView\(\)\);/);
   assert.match(rule(`${M} #matchlist.mx-mv, ${M} #matchlist.mx-few`), /grid-template-columns:repeat\(auto-fill, minmax\(480px, 1fr\)\);/);
-  assert.match(rule(`${M} #matchlist`), /minmax\(360px, 1fr\)/, 'the standard view keeps 360px');
+  assert.match(rule(`${M} #matchlist`), /minmax\(400px, 1fr\)/, 'the standard view: 400px (owner 2026-12-01, was 360)');
   assert.match(rule(`${M} .match-card:not(.cmpl) .mc-head:has(.mc-colhead-drift) > .mc-tourn`), /flex:none;/);
 });
 test('founder 2026-11-12: a light Upcoming day (4 cards or fewer) takes the move view\'s wide track; a fuller day keeps 360px', () => {

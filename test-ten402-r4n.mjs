@@ -85,11 +85,11 @@ test('r4 fix 2: every score cell on the page wraps (white-space normal) and is n
   const sv = { a: A, b: B, styles: { sides: [{ p: A, R: { state: 'ready', oppLab: 'X', avg: 50, rows: [{ won: true, opponent: 'Carlos Alcaraz', surface: 'hard', tournament: 'US Open', result: '6-7 7-6 6-4 3-6 7-6', date: '2025-08-24', round: 'F' }] } }, { p: B, R: { state: 'ready', oppLab: 'X', avg: 50, rows: [] } }], arch: ['x', 'y'] } };
   h.state.psRecWin = 'career';   // dated fixture rows: the Career window (round 7 opens the box on Last 52 weeks)
   const st = h.call(h.stylesCard, sv);
-  cells.push(...[...st.matchAll(/<span title="[^"]*" style="([^"]*)">(6-7, 7-6, 6-4, 3-6, 7-6)<\/span>/g)].map(m => ['styles', m[1]]));
+  cells.push(...[...st.matchAll(/<span title="[^"]*" style="([^"]*)">(<span style="white-space:nowrap;">6-7,<\/span> <span[^]*?7-6<\/span>)<\/span>/g)].map(m => ['styles', m[1]]));
   const agg = h.call(h.xTrAgg, [{ ev: { name: 'US Open', surface: 'Hard', speed: null }, P: { eds: [{ year: '2025', rows: [r] }] } }], null, false);
   const tc = h.call(h.tourneyCard, { a: A, b: B, tourney: { empty: false, query: '', listOpen: false, options: [], info: { name: 'US Open', initial: 'U', meta: [] }, grp: false, gLbl: 'courts', TW: 'career', filters: [],
     cols: [{ p: A, agg, state: 'ready' }, { p: B, agg: null, state: 'none' }] } });
-  cells.push(...[...tc.matchAll(/<span title="[^"]*" style="([^"]*)">([^<]*6-7[^<]*)<\/span>/g)].map(m => ['tournament', m[1]]));
+  cells.push(...[...tc.matchAll(/<span title="[^"]*" style="([^"]*)">(<span style="white-space:nowrap;">[^<]*6-7[^<]*<\/span>[^]*?)<\/span><span/g)].map(m => ['tournament', m[1]]));
   assert.deepEqual(cells.map(c => c[0]), ['box', 'styles', 'tournament'], 'one score cell from each ledger');
   for (const [w, st2] of cells) {
     const d = decl(st2);
@@ -110,7 +110,7 @@ test('r4 fix 3: the meetings box — Sets "pS–oS", a retirement "—"', () => 
   const F = [mk(0, 2), mk(3, 1), mk(1, 0, { ret: true }), mk(null, null)];
   h.state.h2hBox = true;
   const box = h.call(h.h2hBoxHTML, { a: A, b: B, h2h: { F, all: F, surf: 'all', aS: 'Sinner', bS: 'Alcaraz', aName: 'J. Sinner', bName: 'C. Alcaraz' } });
-  const sets = [...box.matchAll(/<span style="font-family:'IBM Plex Mono',monospace; font-size:11\.5px; font-weight:700; color:[^;]+;">([^<]*)<\/span>/g)].map(m => m[1]);
+  const sets = [...box.matchAll(/<span data-h2h-setpill [^>]*>([^<]*)<\/span>/g)].map(m => m[1]);
   assert.deepEqual(sets.sort(), ['0–2', '3–1', '—', '—'].sort());
   assert.ok(!sets.some(x => / |-/.test(x)), 'no space, no hyphen');
 });

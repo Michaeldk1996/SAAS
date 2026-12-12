@@ -83,7 +83,7 @@ live calculation (Data below).
 
 - **Colours = the export's own values**, page-scoped tokens `--h2h-*` in `tokens.css` (`--h2h-card` #0E1019,
   `--h2h-layer` #121521, `--h2h-inner` #0C0E16, `--h2h-raised` #121521 (lifted, with a 14% edge), `--h2h-hover` #171B28
-  (every hover fill, never a white or blue wash), `--h2h-track` #0A0C13 (every switch track, 10% edge) — 20 Nov §8, `--h2h-text` #E7E9EE, `--h2h-soft` #C6CCDB, `--h2h-grey` #8B96B5,
+  (every hover fill, never a white or blue wash), `--h2h-track` #0A0C13 (every switch track, 10% edge) — 20 Nov §8, `--h2h-text` #E7E9EE, `--h2h-soft` #DDE0EA, `--h2h-grey` #A3AABE (one palette, founder 2026-11-28; were #C6CCDB / #8B96B5),
   `--h2h-blue` #5B9BFF, `--h2h-up` / `--h2h-down`; white alphas = `color-mix` of `--h2h-white`). Nothing else reads them.
   **Test:** `tools/lint-raw-colours.mjs` (0 raw colours) and the H2H suites (each role's token).
 - **One colour for every box (design change 2026-11-18 §3):** every box inside a section or pop-up AND every caps column
@@ -395,6 +395,78 @@ live calculation (Data below).
 - **Hot lines "Show all lines (N)"**: N = the lines with an eligible meeting in the CURRENT scope (Sections → Hot lines).
   No line prices on this page (it is tied to no match).
 
+## Profile polish applied to this page, pass 1 (founder 2026-12-11: "the same rules")
+- **Every "?" opens on hover and closes when the pointer leaves** the icon and its box (180 ms); a click pins it until
+  closed (×, a click outside, Esc). One box look everywhere: the section "?"s and the "?" inside the meetings box and
+  the band box (short label · text lines, never one long hover sentence). Supersedes "opens on a click, no hover
+  block" (2026-11-30). **Test:** hover the Model "?", move away: no help box is left on screen.
+- **A "?" carries the key lines only.** Model: Price (one line: the range, the chips' context, the margin) · Win
+  chance · Shape · Ratings (one line, no formulas) · Rows · Window, plus a thin-sample note when one applies. Market
+  edge: Edge · Line · Return · Grey · Prices · Click. **Test:** the Model help box is under 420px tall at 1512
+  (`test-ten402-a.mjs`, `test-h2h-1117.mjs`).
+- **A hot line opens a box on top, never a drop-down under its row** (the band box's shell: title, "A v B · basis ·
+  newest first", the three tiles, the meetings list). The row keeps no open state and no turned chevron. **Test:** click
+  a line: `[data-h2h-hotbox]` covers the page and nothing is inserted under the row (`test-ten402-b.mjs`).
+- **The band box marks each match W or L** (mono 11.5 / 700, `--h2h-up` / `--h2h-down`), never a bare coloured dot.
+- **Esc closes an open box** (meetings, band, hot line), after the match sheet on top of it.
+- **No list unfolds in the page (pass 2).** "Show N more matches" (career matches against a style, the Tournament
+  record) and "Show all lines (N)" open the FULL list in a box on top (`xPop`, `[data-h2h-listbox]`); the card keeps its
+  six rows / its best line per market, and there is no "Show fewer" / "Best line per market" toggle. A line clicked in
+  the all-lines box opens its own box; closing that returns to the list. Supersedes founder ruling 5 (2026-11-18)'s
+  in-page toggle. **Test:** click "Show 4 more matches": the card's row count is unchanged and the box holds every
+  row (`test-h2h-1117.mjs` "ruling 5").
+- **Every match row carries a W or L letter** after its date (mono 11.5 / 700, `--h2h-up` / `--h2h-down`): the meetings
+  box, the band box, the career-matches list and the Tournament list (grid `52px 12px …`). A walkover row carries
+  none. The coloured Sets figure stays. **Test:** `test-ten402-b.mjs` (a red L on the 2024 loss, never a dot),
+  `test-ten402-lead.mjs`.
+- **Box tiles share the profile's look:** figure 20px, a 9% ring, radius 11 (meetings box, band box, hot-line box).
+- **A player under no flag gets no country chip** in the picker card, never a lone dash.
+- **The meetings box list = the Match analysis Meetings list** (founder 2026-12-11: "fits the design we decided for
+  the meetings box in Match analysis"): the same grid (`M_H2`: `52px 12px minmax(0,1.3fr) 36px 56px minmax(0,1.5fr)
+  46px 46px`), the W / L letter, the sets figure in its small bordered pill (radius 6, 14% edge), and the winner's
+  closing price white 700 with the other grey 400. The box head (avatars, the big record) and its four tiles stay this
+  page's own. **Test:** `test-ten402-b.mjs` "the meetings box", `test-ten402-r4n.mjs` r4 fix 3.
+- **Playing style: every axis name sits centred over its two figures**, Return and Elo in the top corners included.
+- **The radar prints the tour average under each axis' two figures** ("avg 134.3", mono 10.5 grey; the same
+  population and window as the rating rows; none on Career).
+- **Each rating row carries the tour's average and best figure** ("tour avg 268 · best 334", mono 10.5 grey, under the
+  row's name): Elo, Dominance ratio, Serve, Return, Under pressure, on the Last 52 weeks window. Population = the
+  ratings file's own rated players with 10+ matches in the last 52 weeks on the chosen surface (Elo: the file's Elo
+  population); the hover states n. Computed from the loaded file, never typed. On Career there is no reference line
+  (no career population is loaded on this page). **Test:** the reference line's figures equal the mean and the maximum
+  of that population, and its hover names n.
+- **Hot-line box tiles: Covered · As favourite · As underdog · the line's average** (founder 2026-12-11; "Last five"
+  is removed). A role tile = the line's cover rate over the meetings where the line's own player (player A on a line
+  that names neither) was the favourite / the underdog by the meeting's closing prices, with "<player> · c of n
+  meetings" under it; unpriced and level-priced meetings are in neither role. It is clickable, as on the profile: the
+  list shows only those meetings, the tile is marked on with its `›` turned down, a second click brings every meeting
+  back; the other tiles keep the whole selection. A role with no priced meeting is a dash and not clickable. Opening
+  another line clears the role. **Test:** with "As favourite" on, every listed meeting has that player at the shorter
+  price and the row count equals the tile's n.
+- **The all-lines box holds its table** (founder 2026-12-11: "the content goes outside the boxes"): the box widens
+  with the number of meetings (860 to 1240px) and the table scrolls sideways inside its card when it still does not
+  fit. **Test:** with 23 meetings at 1512 no dot column sits outside the box.
+- **Tiebreaks always have their own Hot lines row** (founder 2026-12-11): after the best line per market the card
+  shows "Tiebreaks · Tiebreak in match" (unless it already is the best Sets & tiebreaks line), with its rate, count and
+  dots like any line; it opens its own box. The same row is on Match analysis → Form (each player's hot lines) and →
+  Head to head (`match-analysis-v2.js`); Key factors' compact lists are unchanged.
+- **Record against each style: the two blocks follow the Window chip** (founder 2026-12-11; replaces "both, always",
+  2026-11-27). Last 52 weeks → Last 52 weeks over Career. Last 24 months → Last 24 months over Career. Career →
+  Career alone (never the same block twice). The match list under the card keeps following the chip. Its title names the
+  chip's window ("Last 24 months, matches against …"), never "Career matches" over a shorter window. **Test:**
+  `test-h2h-r7.mjs` (the three windows' block labels).
+- **Empty state copy (founder 2026-12-11: "no dash in the text, too AI, more humanized").** No player: "Pick two
+  players" over "Choose two players above. You will see their meetings, playing styles, tournament record, market edge
+  and our model price, side by side." One player: "Pick one more player" over "Choose a second player above and the
+  page fills in." **Test:** the empty state holds no "—" and no "–", and names only cards the page really draws.
+
+## Backing him shows its yield (founder 2026-12-11)
+- **The Tournament card's "Backing him" tile prints the yield under the figure**, as the Player Profile does
+  (`player-profile.md` "Backing him = % of bankroll"): the figure is % of bankroll at a flat 1% stake, the line under it
+  "+2.6% yield · 32 bets" (yield = that figure ÷ priced bets). No priced bet = "—" over "none priced". **Test:** the
+  line under the figure reads "<yield> yield · N bets", and yield × N ÷ 100 = the figure (`test-ten402-c.mjs`
+  "ruling 2026-10-08").
+
 ## Founder round 1 (2026-10-09) — fixes 1, 2, 5, 6 (builder X)
 - **Tournament "Last played" = the player's OWN last row in that event's ledger** (`trLastPlayed`): the newest edition
   that has a row, by its year (never its list position), and that edition's top row — year and row from the SAME edition.
@@ -441,3 +513,38 @@ live calculation (Data below).
 - **Suggested matchups = this week's events**: the date window AND the match's event in `tourxThisWeekEvents()` (the
   Entry list's rule, called — the shard row's `city` matches the board's "ATP {city}"); not live yet → no chips, one
   `EntryListsTab.load()`. **Test:** `test-ten402-a.mjs` "fix 6".
+- **A court group's info box is two rows** (founder 2026-12-11; Tournament record on a surface or a Slow / Medium / Fast
+  pick): row 1 = the count tile, the name over "N tournaments", and Surface / Court speed at the right; row 2 = the
+  tournament chips across the full width under a 6% hairline. **Test:** the chips never share a row with the filters
+  (`data-h2h-grpevs` is a child of the box, after the head row); a picked tournament keeps its one-row box.
+- **The Market edge band box is the profile's band box** (founder 2026-12-11): its own filter chips (Window · Surface ·
+  Format · Court speed · Opponent style · Opponent level, each option with its count). **The box opens on whatever the
+  page's filters are set to** (Window, Surface, Format, Court speed) and then keeps its own: a change here never changes
+  the page; "Reset" (shown only while the box differs from the page) goes back to the page's picks. The "?" sits right
+  after the box title, like every section head. and the profile's four tiles —
+  Win rate (W–L · n matches) · Market expected (mean of 1 / his closing price; "±x.xpp actual vs implied") · Backing him
+  (% of bankroll at a flat 1% stake, yield · n priced under it) · Losses ("expected x.x · shortest p"). Under the sample
+  gate: Record in place of Win rate, no yield. No match under the filters = "No match in this band with these filters",
+  no tiles. **Test:** `test-ten402-c.mjs` "a band row and a tile open his matches".
+- **A chosen odds band belongs to ONE player; the other is drawn in the opposite band** (founder 2026-12-11). Clicking a
+  band row on a player's Market edge table filters the return chart to that band for HIM and to the mirror rung of the
+  ladder for the other player (rung i against rung N−1−i: 1.01–1.20 v 6.00+, 1.21–1.35 v 4.00–5.99, 1.36–1.50 v
+  3.00–3.99, 1.51–1.70 v 2.50–2.99, 1.71–1.94 v 1.95–2.49) — the prices he gets when his opponent is priced there. The
+  highlighted row on each table and the chart chip ("Zverev 2.50–2.99 · Medvedev 1.51–1.70") name each player's own
+  band. **Test:** `test-ten402-c.mjs` (`bandBy`, both series).
+- **Latest news carries the News page's Window filter** (founder 2026-12-11): Last 6h · Last 24h · Last 48h · Last 7 days ·
+  All time (`NEWS_WINDOWS`, the News page's own list), default Last 7 days, as a chip beside the category track. The
+  sub-line and the empty line name the chosen window; All time reads every tournament file of the ticker, as the News
+  page does. The card still shows its newest 6 items. **Test:** `test-ten402-a.mjs` (the chip on the card).
+- **Whole-page polish (founder 2026-12-11).** (1) A set score never breaks inside a set: every list's score cell (career
+  matches against a style, Tournament record, the odds-band box) wraps between sets only (`xSetsH`). (2) The Tournament
+  record cards show the player's photo over his initials (`xAv`, no ring), like the style and Market edge cards.
+  (3) An opponent's name in those lists is never cut with dots: it wraps between words.
+- **The five rate rows carry "tour avg X · best Y" too** (2026-12-11, to match the app's `rateTour`): 1st serve in, 1st /
+  2nd serve points won, Service games held, Return games won. Same pool as the rating rows (`dna-apitennis-ratings.json`,
+  last52 `sample.matches` >= 10 on the surface), plain mean and highest value, a player with no value left out of that
+  rate; follows Surface; none on Career; one decimal with "%". Reference, All surfaces, file of 11 Dec 2026: 62.3 / 71.7,
+  71.6 / 81.0, 50.8 / 58.3, 79.4 / 93.3, 19.6 / 33.0.
+- **The "tour avg X · best Y" line sits UNDER the bar** (founder 2026-12-11, "keep it under"): each of the ten rows reads
+  name, then the bar, then the tour line. Never between the name and the bar. The app must match.
+

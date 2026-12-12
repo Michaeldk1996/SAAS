@@ -99,7 +99,7 @@ test('hot line panel (founder 2026-11-17): under the rate floor the Covered tile
   const h = await pairPage(M3);
   h.state.hotOpen = 'Sinner −1.5 sets';
   const c = h.call(h.h2hCard, h.view());
-  const tile = /<span style="font-size:12px; font-weight:600; color:[^"]*">Covered<\/span><span style="([^"]*)">([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/.exec(c);
+  const tile = /<span style="font-size:11\.5px; font-weight:600; color:[^"]*">Covered<\/span><span style="([^"]*)">([^<]*)<\/span><span[^>]*>([^<]*)<\/span>/.exec(c);
   assert.ok(tile, 'the Covered tile');
   assert.deepEqual([tile[2], tile[3]], ['2 of 3', 'At Swiss Indoors 2025, Swiss Indoors 2023'], 'the count, never "—"; the covered meetings, newest first');
   assert.match(tile[1], /color:var\(--h2h-text\)/, 'the count in white');
@@ -150,14 +150,14 @@ test('Stennisfy Model (founder fix 1, 2026-11-26; replaces 20 Nov): each box sho
   const lohi = (x, y) => [Math.min(+x, +y), Math.max(+x, +y)].map(v => v.toFixed(2)).join(' – ');
   assert.deepEqual([m.aRange, m.bRange], [lohi(m.aPrice, m.aBase), lohi(m.bPrice, m.bBase)], 'low – high, whichever end is lower');
   assert.deepEqual([...card.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aRange, m.bRange], 'the boxes print the ranges');
-  const tip = (/<span class="x-help" title="([^"]*)"/.exec(card) || [])[1] || '';
-  const last = /model layers[^\n]*\nThe range runs from the Elo-only price \(no model layer: A\. One (\S+) · B\. Two (\S+)\) to the full model price \(A\. One (\S+) · B\. Two (\S+)\)\.$/.exec(tip);
-  assert.ok(last, 'the help names both ends of the range, after the model line');
-  assert.deepEqual(last.slice(1), [m.aBase, m.bBase, m.aPrice, m.bPrice]);
+  // owner 2026-11-30: the "?" opens a box on a click; its Range line names both ends
+  h.state.frOpen = 'help:model'; const tip = h.call(h.modelCard, { model: m, a: A, b: B }); h.state.frOpen = null;
+  const last = />Price<\/span><span [^>]*>The price we expect a bookmaker to open at: from Elo ratings alone to our full model\./.exec(tip);   // founder 2026-12-11: one Price line, no Range row
+  assert.ok(last, 'the help box names both ends of the range');
   // control: no base price → the model price alone, no range sentence
   const m0 = Object.assign({}, m, { aBase: null, bBase: null, aRange: null, bRange: null });
-  const c0 = h.call(h.modelCard, { model: m0, a: A, b: B });
-  assert.doesNotMatch(c0, /The range runs/);
+  h.state.frOpen = 'help:model'; const c0 = h.call(h.modelCard, { model: m0, a: A, b: B }); h.state.frOpen = null;
+  assert.match(c0, />Price</); assert.doesNotMatch(c0, /from Elo ratings alone/);
   assert.deepEqual([...c0.matchAll(/<span data-h2h-price [^>]*>([^<]+)<\/span>/g)].map(x => x[1]), [m.aPrice, m.bPrice]);
   // control: the same price both ways reads as one price, never "2.90 – 2.90"
   const hs = HX.load({ html }); const ps = hs.X.__eval('_pairPx');
@@ -251,7 +251,7 @@ test('Tournament record (round 7): a picked tournament FIXES Surface / Court spe
   assert.match(text(cg), /^Tournament record Back to Swiss Indoors › Hard All speeds /, '"Back to" after the title; the chips are live (Surface Hard, Court speed All)');
   assert.doesNotMatch(text(cg), /Clear tournament/);
   assert.ok(/data-frchip="Surface" class="seg frc" data-hid=/.test(cg), 'a live chip in group mode');
-  assert.match(text(cg), / 1 Hard courts 1 tournament Swiss Indoors Surface Hard Court speed All /, 'the row names the condition, its events as chips (founder 2026-11-19); Monte Carlo (clay) is out');
+  assert.match(text(cg), / 1 Hard courts 1 tournament Surface Hard Court speed All Swiss Indoors /, 'the row names the condition, its events as chips (founder 2026-11-19); Monte Carlo (clay) is out');
   assert.match(cg, /class="seg x-evchip"/, 'each event is a chip that opens it');
   assert.match(text(cg), /Best result QF Swiss Indoors 2024/, 'the best result names its event (founder 2026-11-19)');
   assert.match(text(cg), /J\. Sinner On hard courts · since 2025 1–0 /);
@@ -261,11 +261,11 @@ test('Tournament record (round 7): a picked tournament FIXES Surface / Court spe
   assert.deepEqual([h.state.tourPick, h.state.trSurf, h.state.trSpeed], [true, 'all', 'all']);
   // Court speed Slow: Monte Carlo (its one rating reads Slow); Alcaraz never played it
   const slow = text(h.call(h.tourneyCard, { a, b, tourney: h.call(h.tourneyVals, a, b, { tourSel: 'Basel', tourPick: false, trSpeed: 'Slow' }) }));
-  assert.match(slow, / 1 Slow courts 1 tournament Monte-Carlo Masters Surface All Court speed Slow /);
+  assert.match(slow, / 1 Slow courts 1 tournament Surface All Court speed Slow Monte-Carlo Masters /);
   assert.match(slow, /J\. Sinner On slow courts · since 2025 0–1 .* C\. Alcaraz has no matches on slow courts\.$/);
   // a condition nothing fits: "0 tournaments · none on record"; a stale window state is ignored (no Window filter)
   const grass = text(h.call(h.tourneyCard, { a, b, tourney: h.call(h.tourneyVals, a, b, { tourSel: 'Basel', tourPick: false, trSurf: 'Grass', trWin: 'w52' }) }));
-  assert.match(grass, / 0 Grass courts 0 tournaments none on record /);
+  assert.match(grass, / 0 Grass courts 0 tournaments Surface Grass Court speed All none on record /);
   assert.match(grass, /J\. Sinner has no matches on grass courts\./);
 });
 
@@ -411,8 +411,10 @@ test('ruling 5: a long Tournament list shows its newest 6 rows, then "Show N mor
   assert.match(text(c), /Show 4 more matches/);
   runH(h, /data-tr-more="a" data-hid="(\d+)"/.exec(c)[1]);
   const all = h.call(h.tourneyCard, view);
-  assert.equal(rowsIn(all), 10, 'all ten');
-  assert.match(text(all), /Show fewer/);
+  // founder 2026-12-11: the toggle opens the full list in a box on top; the card keeps its six rows
+  assert.equal(rowsIn(all), 16, 'the card\'s six + all ten in the box');
+  assert.match(all, /data-h2h-listbox="tour"/);
+  assert.doesNotMatch(text(all), /Show fewer/);
   // control: a short list draws no toggle
   const agg5 = h.call(h.xTrAgg, [{ ev: { name: 'Basel', surface: 'Hard', speed: 'Fast' }, P: { eds: [{ year: '2025', rows: rows.slice(0, 5) }] } }], null, true);
   h.state.trAAll = false;
@@ -455,7 +457,7 @@ test('20 Nov (founder): an opened news-ticker match report carries the News page
   const box = card.slice(at);
   assert.match(box, /^<div class="x-newsms"><span class="nx-div"><\/span><div class="nx-box c">/, 'the News page\'s own compact box');
   assert.equal((box.match(/<div class="nx-r[ "]/g) || []).length, 3, 'one row per ms row');
-  assert.match(text(box), /^CA C\. Alcaraz Won 6 -3 6 -2 F\. Tiafoe FT 7 Aces 3 4 78% 1st serve points won 61% 17 pts 1 Double faults 4 3 /);
+  assert.match(text(box), /^CA C\. Alcaraz Won 6 -3 6 -2 F\. Tiafoe FT 7 Aces 3 78% 1st serve points won 61% 1 Double faults 4 /);   // owner 2026-12-06: bars follow the Match Stats rules, no difference chip
   // control: the quote (no ms) opened → no box; nothing opened → no box
   h.state.newsOpen = 'tquote-2';
   assert.doesNotMatch(h.call(h.newsCard, { a: SIN, b: ALC, news: h.call(h.newsVals, SIN, ALC) }), /x-newsms/);
@@ -476,11 +478,18 @@ test('ruling 2: the return chart draws the loss shading and the vertical month l
   assert.ok((card.match(/stroke="color-mix\(in srgb, var\(--h2h-white\) 4\.5%, transparent\)"/g) || []).length >= 2, 'the vertical month lines');
   assert.match(card, /Break even<\/span>/);
   // ruling 13 (re-ruled 2026-11-18): the founder's own words; only the removed bar / tick were reworded
-  assert.match(card, /title="Cumulative units, flat 1u \(1% of bankroll, so the axis reads in %\) at closing odds on every priced match, oldest to newest; each line spans that player&#39;s own matches \(the dates follow [^)]*\)\. The bright rule is break even\. Retirements settle on Pinnacle rules for all rows\. Last 52 weeks\."/, 'the chart "?" = his text, the retirement words from RET_SETTLE_NOTE, the window');
-  const band = (/<span class="x-help" title="(Win rate = [^"]*)"/.exec(card) || [])[1] || '';
-  assert.match(band, /^Win rate = his win rate at closing odds in the band \(Pinnacle, else Bet365\); break even = the win rate he needs at the band&#39;s average price\. Edge = the gap between them/, 'his book rule and his "Edge = the gap between them"');
-  assert.match(band, /Grey = small sample \(5–9 matches\); under 5, no rate\./, 'his sample rule');
-  assert.match(band, /Retirements settle on Pinnacle rules for all rows\. Last 52 weeks\.$/, 'RET_SETTLE_NOTE and the window, last');
+  assert.doesNotMatch(card, /Running return from backing each player/, 'closed: no chart explanation in the card');
+  h.state.frOpen = 'help:marketchart'; const chart = h.call(h.marketCard, { market: h.call(h.marketVals, A, B, {}), a: A, b: B }); h.state.frOpen = null;
+  assert.match(chart, /Running return from backing each player with 1% of the bankroll at closing odds on every priced match, oldest to newest\. The axis reads in %\./, 'the chart "?" box: his facts');
+  assert.match(chart, /Each line spans that player’s own matches[^<]*\./);
+  assert.match(chart, /Retirements settle on Pinnacle rules for all rows\./, 'the retirement words from RET_SETTLE_NOTE');
+  // owner 2026-11-30: the band "?" opens a box of short lines on a click; the same facts, one per line
+  assert.doesNotMatch(card, /Pinnacle closing odds, else Bet365/, 'closed: no explanation in the card');
+  h.state.frOpen = 'help:market'; const band = h.call(h.marketCard, { market: h.call(h.marketVals, A, B, {}), a: A, b: B }); h.state.frOpen = null;
+  assert.match(band, /His win rate at closing odds in the band, minus the win rate he needs to break even at the band’s average price\. In points\./, 'the edge = the gap between them');
+  assert.match(band, /Pinnacle closing odds, else Bet365\. Retirements settle on Pinnacle rules for all rows\./, 'his book rule and RET_SETTLE_NOTE');
+  assert.match(band, /Small sample \(5–9 matches\)\. Under 5 matches, no rate\./, 'his sample rule');
+  assert.match(band, /A band or a tile opens its matches\./, 'the click line, last');
   assert.doesNotMatch(band, /Bar = |tick = /, 'nothing names the removed bar or tick');
 });
 

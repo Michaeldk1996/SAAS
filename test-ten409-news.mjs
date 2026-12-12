@@ -22,6 +22,8 @@ function el(id) {
     classList: { add(c) { this._o._cls.add(c); }, toggle(c, on) { if (on) this._o._cls.add(c); else this._o._cls.delete(c); }, contains(c) { return this._o._cls.has(c); } },
     setAttribute(k, v) { this.attrs[k] = v; }, querySelector: () => null, querySelectorAll: () => [] };
 }
+// owner 2026-12-06: the report's stats bars follow the Match Stats bar rules (shared helpers, sliced from the shipped page)
+const BARS = (() => { const a = html.indexOf('\nconst FH_BAR_FLOOR ='), f = html.indexOf('\nfunction fhStatBarWidth('); return html.slice(a, html.indexOf('\n}\n', f) + 2); })();
 function load(opts = {}) {
   const els = {};
   const get = id => { if (!els[id]) { els[id] = el(id); els[id].classList._o = els[id]; } return els[id]; };
@@ -31,7 +33,7 @@ function load(opts = {}) {
   const ls = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
   const f = new Function('document', 'localStorage', 'fetch', 'opts', 'TP', `
     const playerProfiles = opts.profiles || {};
-    const window = { BSP: opts.admin ? { currentUser: () => ({ uid: 'admin' }) } : null, ADMIN_CONFIG: { ADMIN_UIDS: ['admin'] }, confirm: () => true }; const BSP = window.BSP;
+    const window = { Stennisfy: opts.admin ? { currentUser: () => ({ uid: 'admin' }) } : null, ADMIN_CONFIG: { ADMIN_UIDS: ['admin'] }, confirm: () => true }; const Stennisfy = window.Stennisfy;
     const TOURNAMENT_CATALOG = ['Australian Open', 'French Open', 'Roland Garros', 'Wimbledon', 'Shanghai', 'Beijing', 'Tokyo', 'Montreal', 'Toronto'].map(name => ({ name }));
     const SF_EVENT_NAMES = { 'Australian Open': 'Australian Open', 'French Open': 'Roland Garros', 'Roland Garros': 'Roland Garros', Wimbledon: 'Wimbledon', Shanghai: 'Shanghai Masters', Beijing: 'China Open',
       Tokyo: 'Japan Open', Montreal: 'Canadian Open', Toronto: 'Canadian Open' };
@@ -44,13 +46,15 @@ function load(opts = {}) {
     let playerIndex = opts.index || [];
     function escapeHtml(s){ return String(s); }
     function newsPlayerFor(){ throw new Error('the News page read a headline for a name'); }
+    ${BARS}
     ${BLOCK}
     if (!opts.defaults) { NEWS_DEFAULT_CATS.length = 0; _newsCats = []; }   // the older checks read the page with every category on
     _intelNotes = opts.intel || [];
     return { set data(v) { _newsData = v; }, set state(v) { _newsState = v; }, set cats(v) { _newsCats = v; }, set tour(v) { _newsTourKey = v; },
-      set ticker(v) { _newsTicker = v; }, set hours(v) { _newsRangeHours = v; }, set q(v) { _newsSearch = v; }, set view(v) { _newsView = v; },
+      set ticker(v) { _newsTicker = v; }, set live(v) { _newsLive = v; }, newsLiveItems, set hours(v) { _newsRangeHours = v; }, set q(v) { _newsSearch = v; }, set view(v) { _newsView = v; },
       renderNews, newsToggleCat, newsSetView, newsWiden, newsToggleRow, newsWireItems, newsPageIntelItems, newsTickerItems, newsResetFilters, newsToggleMore,
       newsMenuToggle, newsMenuPick, intelPick, intelOnText, intelSetCat, intelStartEdit, intelCanPublish, intelPlayerHits, newsToggleComposer,
+      set edits(v) { _newsEdits = new Map(v.map(e => [e.itemId, e])); }, newsEditStart, newsEditCancel, get editId() { return _newsEditId; },
       set composerOpen(v) { _composerOpen = v; }, get hoursNow() { return _newsRangeHours; }, get cats() { return _newsCats; } };
   `);
   const api = f(doc, ls, () => Promise.reject(new Error('offline')), opts, TP);
@@ -225,9 +229,9 @@ test('A quotes card says where he spoke and about what: the match, else the sett
   const press = (o) => [Object.assign({ id: 'p1', type: 'quote', playerId: '1980', player: 'A. Zverev', tournament: 'ATP Tour', tournamentKey: 'tour', timestamp: new Date(Date.now() - H).toISOString(), text: 'I was much healthier this year than I was last year.' }, o),
     { id: 'p2', type: 'quote', playerId: '1980', player: 'A. Zverev', tournament: 'ATP Tour', tournamentKey: 'tour', timestamp: new Date(Date.now() - H).toISOString(), text: 'It is an unfair comment about the painkillers we take.', topic: 'On the painkiller comment' }];
   const title = (t) => { const P = page({}, { ticker: t }); P.api.newsSetView('compact'); return (/class="nx-wh"[^>]*>([^<]+)</.exec(P.get('newsList')) || [])[1]; };
-  assert.equal(title(press({ topic: 'On his health this season', setting: 'in his press conference before the Davis Cup Finals in Bologna' })), 'A. Zverev in his press conference before the Davis Cup Finals in Bologna: his health this season, the painkiller comment');
-  assert.equal(title(press({ topic: 'On his health this season' })), 'A. Zverev on his health this season: the painkiller comment');
-  assert.equal(title([press({})[0]]), 'A. Zverev in the press', 'nothing on file: the old words');
+  assert.equal(title(press({ topic: 'On his health this season', setting: 'in his press conference before the Davis Cup Finals in Bologna' })), 'In his press conference before the Davis Cup Finals in Bologna: his health this season, the painkiller comment');
+  assert.equal(title(press({ topic: 'On his health this season' })), 'On his health this season: the painkiller comment');
+  assert.equal(title([press({})[0]]), 'In the press', 'nothing on file: the old words');
   assert.match(card(page({}, { ticker: press({ setting: 'in his press conference in Bologna' }) }).get('newsList'), 'tp1'), /<span class="nx-sl">\d\d:\d\d · in his press conference in Bologna · 2 topics<\/span>/);
   assert.match(card(page({}, { ticker: QCARD(2) }).get('newsList'), 'tq0'), /· after beating D\. Medvedev · 2 topics · Finals - Turin</);
 });
@@ -253,11 +257,14 @@ test('Match report: two avatars, text | divider | stats box; fixed order, new la
     ['Dominance ratio', 'Serve quality', '1st serve in', 'Return quality', 'Ratio W/UE', 'Winners / point', 'Unforced / point'], 'the fixed order; raw counts never shown');
   assert.match(c, /<div class="nx-r full"><div class="nx-rf"><span class="nx-fa lead">1\.64<\/span><span class="nx-lab">Dominance ratio<\/span><span class="nx-fb ">0\.61<\/span>/, 'DR: leader white, no green / red');
   assert.equal((c.match(/nx-r full/g) || []).length, 1, 'only the dominance ratio spans');
-  assert.match(c, /<span class="nx-fa ">59%<\/span><span class="nx-lab">1st serve in<\/span><span class="nx-fb lead">61%<\/span>[\s\S]*?<span class="nx-chip">2 pts<\/span>/);
+  assert.match(c, /<span class="nx-fa ">59%<\/span><span class="nx-lab">1st serve in<\/span><span class="nx-fb lead">61%<\/span>/);
   assert.match(c, /<span class="nx-fa lead">0\.11<\/span><span class="nx-lab">Unforced \/ point<\/span><span class="nx-fb ">0\.17/, 'the lower figure leads on unforced per point');
-  assert.match(c, /<span class="nx-fa ">8\.1<\/span><span class="nx-lab">Serve quality<\/span><span class="nx-fb ">8\.1<\/span>[\s\S]*?<span class="nx-chip">Level<\/span>/);
-  // bar = 12 + |a-b| / max × 88: return quality 7.2 v 5.1 → 12 + 2.1/7.2×88 = 37.7%, on A's side
-  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:37\.7%"><\/span><\/span><span class="nx-chip">2\.1<\/span>/);
+  assert.match(c, /<span class="nx-fa ">8\.1<\/span><span class="nx-lab">Serve quality<\/span><span class="nx-fb ">8\.1<\/span>/);
+  assert.ok(!/nx-chip/.test(c), 'owner 2026-12-06: no difference chip');
+  // owner 2026-12-06: both players get a bar on the Match Stats scales. A 0 to 10 mark: 10 = 90% of the half, so
+  // return quality 7.2 v 5.1 → 64.8% and 45.9%; a %: its own value (59% and 61%).
+  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:64\.8%"><\/span><\/span><span class="nx-tr b"><span class="nx-bar" style="width:45\.9%"><\/span><\/span>/);
+  assert.match(c, /<span class="nx-tr a"><span class="nx-bar" style="width:59\.0%"><\/span><\/span><span class="nx-tr b"><span class="nx-bar" style="width:61\.0%"><\/span><\/span>/);
   assert.match(CSS, /\.nx-grid \{ columns: 190px 2; column-gap: 28px; padding-top: 12px; flex: 1; \}/, 'down the left column, then the right');
   assert.match(CSS, /\.nx-r \{ break-inside: avoid;[^}]*padding-bottom: 10px; \}/); assert.match(CSS, /\.nx-r\.full \{ column-span: all; \}/);
   assert.ok(!/news-green|news-red/.test(CSS.slice(CSS.indexOf('.nx-fa'), CSS.indexOf('.nx-fa') + 400)), 'no green / red on the figures');
@@ -339,4 +346,96 @@ test('Tournament: exactly one event named in the title (in play), else in the fi
   const w = FEED(); w.articles[0].title = 'Sinner confirmed for One Point Slam in Melbourne'; w.articles[0].content = 'One.\n\nTwo.';
   assert.ok(!/Australian Open/.test(card(page({ feed: w }).get('newsList'), 'w1')), 'Melbourne in October = no tag');
   assert.ok(!/Shanghai Masters|China Open/.test(page({ tp: {} }).get('newsList')), 'no event dates on record: no tournament');
+});
+
+// The founder edits any News item (founder 2026-12-08). Mutations: drop newsApplyEdits from renderNews (the edit never
+// shows), let members see a hidden item, or give the Edit button to a member.
+test('Edits: the founder\'s text replaces any item for everyone; hidden leaves members\' page; only the admin gets Edit', () => {
+  const edits = [{ itemId: 'w2', title: 'Sinner withdraws from Beijing (edited)', body: 'My own first line.\n\nMy second line.' },
+    { itemId: 'w1', hidden: true, body: '' },
+    { itemId: 'tq0', body: 'Serve: I served very well.\n\nCrowd: They carried me.' }];
+  const M = page({}, { ticker: QCARD(3), edits }), m = text(M.get('newsList'));
+  assert.ok(m.includes('Sinner withdraws from Beijing (edited)') && m.includes('My own first line.') && m.includes('My second line.'), 'the edit shows to a member');
+  assert.ok(!m.includes('He was due to play his opener'), 'the original text is gone');
+  assert.ok(!m.includes('Alcaraz eases through'), 'a hidden item is not on a member\'s page');
+  assert.ok(m.includes('I served very well.') && m.includes('They carried me.'), 'a quotes card takes its edited topics');
+  assert.ok(!/newsEditStart/.test(M.get('newsList')), 'no Edit for a member');
+  const A = page({ admin: true }, { ticker: QCARD(3), edits }), a = A.get('newsList');
+  assert.ok(text(a).includes('Alcaraz eases through') && /Hidden from members/.test(a), 'the admin still sees a hidden item, marked');
+  assert.ok((a.match(/newsEditStart\(this\.dataset\.id\)/g) || []).length >= 4, 'every item has Edit for the admin (feed articles, quotes card)');
+  A.api.newsEditStart('w2'); A.api.renderNews();
+  const ed = A.get('newsList');
+  assert.match(ed, /<input class="nx-ta" type="text" value="Sinner withdraws from Beijing \(edited\)"/);
+  assert.match(ed, /<textarea class="nx-ta" rows="10"[^>]*>My own first line\.\n\nMy second line\.<\/textarea>/);
+  assert.match(ed, /Restore original/); assert.match(ed, /Hide from members/);
+  A.api.newsEditCancel(); assert.equal(A.api.editId, null);
+});
+
+// founder 2026-12-09: the tournament week from our box scores. A Conditions item is about the event (no player): it shows
+// with the event as its head and files under Tour News; a fact of the week shows its player. Mutation: the old
+// "player required" filter drops the Conditions item.
+// founder 2026-12-09: medical timeouts and retirements within a minute, from the database, same ids as the data run's items
+test('Live injury signs: the timeouts of the day read as the data run writes them; a retirement; the data run wins once it lands', async () => {
+  const { mtoDayItems } = await import('./tools/news-ticker/mto-day.mjs');
+  const ex = JSON.parse(readFileSync(join(HERE, 'tools/fixtures/mto/export-sample.json'), 'utf8')).export;
+  const rows = Object.entries(ex).flatMap(([ek, rs]) => rs.map((r) => ({ ek, ...r })));
+  const P = load(), players = [{ key: '7', name: 'Borna Gojo' }, { key: '8', name: 'Casper Ruud' }, { key: '9', name: 'Ugo Humbert' }];
+  const live = P.api.newsLiveItems({ mto: rows, retired: [] }, () => null, players);
+  const file = mtoDayItems({ mto: { matches: ex }, players });
+  assert.deepEqual(live.map((x) => [x.id, x.text, x.players.map((p) => p.key)]), file.map((x) => [x.id, x.text, x.players.map((p) => p.key)]),
+    'mutation: the page words a timeout differently from the data run');
+  // a retirement from the provider's final summary (winner named), scores from the winner's side
+  const now = new Date().toISOString();
+  const ret = P.api.newsLiveItems({ mto: [], retired: [{ ek: '555', endedAt: now, final: { event_status: 'Retired', event_winner: 'Second Player',
+    event_first_player: 'Jannik Sinner', first_player_key: 100, event_second_player: 'Carlos Alcaraz', second_player_key: 200,
+    tournament_name: 'ATP Paris', tournament_round: 'ATP Paris - 1/8-finals', scores: [{ score_first: '4', score_second: '6' }, { score_first: '1', score_second: '2' }] } }] }, () => null, []);
+  assert.equal(ret[0].id, 'status-ret-555');
+  assert.equal(ret[0].text, 'Sinner retired against Alcaraz at 6-4, 2-1 in the main draw round of 16.');
+  assert.equal(ret[0].playerId, '100');
+  assert.deepEqual(P.api.newsLiveItems({ mto: [], retired: [{ ek: '556', endedAt: now, final: { event_status: 'Retired' } }] }, () => null, []), [], 'no winner named: nothing told');
+  // on the page: the live retirement shows; the data run's item of the same id wins once it lands
+  const Q = page({}, { ticker: [], live: ret, cats: [] });
+  assert.match(card(Q.get('newsList'), 'tstatus-ret-555'), /Sinner retired against Alcaraz/);
+  const R = page({}, { ticker: [{ ...ret[0], text: 'Sinner retired against Alcaraz at 6-4, 2-1 in the main draw round of 16 (data run).', live: undefined }], live: ret, cats: [] });
+  assert.match(card(R.get('newsList'), 'tstatus-ret-555'), /\(data run\)/, 'mutation: a live item over the data run\'s own');
+  // today's timeouts: the live item wins while it names more calls
+  const day = { ...live[0], timestamp: now }, fewer = { ...day, text: day.text.replace(/;.*\./, '.'), live: undefined };
+  assert.ok(day.calls > 1); assert.match(card(page({}, { ticker: [fewer], live: [day], cats: [] }).get('newsList'), 't' + day.id), new RegExp(day.text.split(';')[1].trim().slice(0, 8)));
+});
+
+test('Instagram: "<name> on Instagram", his words, a link to the post (only an instagram.com link), injury posts under Withdrawals & Injuries', () => {
+  const now = new Date(Date.now() - H).toISOString();
+  const T = [{ id: 'ig-1', type: 'instagram', category: 'Injuries', topic: 'injury', playerId: '100', player: 'Fucsovics', timestamp: now,
+      text: 'My season turned out shorter than I planned: I am working to come back.', sourceName: 'Instagram', sourceUrl: 'https://www.instagram.com/p/DgdSSJRCDux/' },
+    { id: 'ig-2', type: 'instagram', category: 'Tour News', topic: 'reaction', playerId: '101', player: 'Alcaraz', timestamp: now, text: 'This defeat hurts a lot.', sourceUrl: 'https://evil.example/x' }];
+  const html = page({}, { ticker: T, cats: [] }).get('newsList');
+  const c = card(html, 'tig-1');
+  assert.match(c, />Fucsovics on Instagram</);
+  assert.match(c, /My season turned out shorter/);
+  assert.match(c, /href="https:\/\/www\.instagram\.com\/p\/DgdSSJRCDux\/"[^>]*>View the post on Instagram</);
+  assert.match(c, /Withdrawals &amp; Injuries|Withdrawals & Injuries/);
+  assert.ok(!/evil\.example/.test(card(html, 'tig-2')), 'mutation: a link that is not instagram.com');
+});
+
+test('Week items: a Conditions item shows without a player (event as its head); a fact shows its player; both Tour News', () => {
+  const now = new Date(Date.now() - H).toISOString();
+  const T = [{ id: 'conditions-1681-2026-11-12', type: 'conditions', category: 'Conditions', tournament: 'Stockholm', timestamp: now,
+      text: 'Stockholm after 21 matches: service games held 83% (earlier editions 80%, ATP indoor hard 81%).' },
+    { id: 'fact-1681-2026-unbroken-366', type: 'fact', category: 'Facts of the week', tournament: 'Stockholm', timestamp: now, player: 'Tirante', playerId: '366',
+      players: [{ key: '366', name: 'Tirante' }], text: 'Tirante has held all 28 of his service games in Stockholm, the only player in the field not yet broken (the field holds 83%).' }];
+  const P = page({}, { ticker: T, cats: [] }), html = P.get('newsList');
+  const c = card(html, 'tconditions-1681-2026-11-12');
+  assert.ok(c, 'the Conditions item is on the page');
+  assert.match(c, /<span class="nx-nl">Stockholm<\/span>/, 'the event is its head');
+  assert.match(c, /Tour News/);
+  assert.match(card(html, 'tfact-1681-2026-unbroken-366'), /held all 28 of his service games/);
+  P.api.newsSetView('compact');
+  assert.match(P.get('newsList'), /<b>Stockholm<\/b>/, 'Compact names the event');
+  // the injury tracker: a headline over one line per sign, under Withdrawals & Injuries (mutation: the lines run on in the title)
+  const I = page({}, { ticker: [{ id: 'injury-100-2026-10-25', type: 'status', category: 'Injuries', player: 'Tsitsipas', playerId: '100', players: [{ key: '100', name: 'Tsitsipas' }],
+    timestamp: now, head: 'Injury watch, Tsitsipas: 2 signs in a week', lines: ['25 Oct, Basel: withdrew (right shoulder).', '3 Nov, Paris: withdrew (right shoulder).'],
+    text: 'Injury watch, Tsitsipas: 2 signs in a week. 25 Oct, Basel: withdrew (right shoulder). 3 Nov, Paris: withdrew (right shoulder).' }], cats: [] });
+  const ic = card(I.get('newsList'), 'tinjury-100-2026-10-25');
+  assert.match(ic, /<div class="nx-title"[^>]*>Injury watch, Tsitsipas: 2 signs in a week<\/div><div class="nx-p">25 Oct, Basel: withdrew \(right shoulder\)\.<\/div><div class="nx-p">3 Nov, Paris/);
+  assert.match(ic, /Withdrawals &amp; Injuries|Withdrawals & Injuries/);
 });

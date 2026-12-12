@@ -139,7 +139,14 @@ test('Match analysis sheet (ma2): the date per source, avatars through the one r
   assert.ok(H({}).includes('fhCloseSheet()') && !H({}, { inline: true }).includes('fhCloseSheet()'), 'the inline copy has no close');
   const cell = v => ({ v, txt: v == null ? '—' : String(v), sub: '', title: '' });
   const halves = h => (h.match(/fh-shalf/g) || []).length;
-  assert.equal(halves(S.fhSheetRowMa2({ label: 'Dominance ratio', kind: 'ratio', a: cell(1.2), b: cell(0.9) }, 50, 50)), 0, 'ratio row: no track');
+  // owner 2026-12-06 (Match stats LOCKED): every row with a figure has a bar, Dominance ratio and W/UE included — a ratio
+  // row draws its two track halves and its fills; bar ends are 1.5px (never a pill)
+  const ratio = S.fhSheetRowMa2({ label: 'Dominance ratio', kind: 'ratio', a: cell(1.2), b: cell(0.9) }, 54, 40.5);
+  assert.equal(halves(ratio), 2, 'ratio row: its track is drawn');
+  assert.deepEqual([...ratio.matchAll(/class="fh-sbar" style="width:([\d.]+)%; background:([^;]+); border-radius:([^;]+);"/g)].map(x => x.slice(1)),
+    [['54.0', 'var(--ma2-blue)', '1.5px 0 0 1.5px'], ['40.5', 'var(--ma2-text)', '0 1.5px 1.5px 0']], 'ratio row: both fills, A blue / B white, 1.5px outer ends');
+  assert.ok(!/border-radius:(3px|999px)/.test(ratio), 'no bar end rounded more than 1.5px');
+  assert.equal(halves(S.fhSheetRowMa2({ label: 'Dominance ratio', kind: 'ratio', a: cell(null), b: cell(null) }, null, null)), 0, 'a ratio row of two dashes: no track');
   assert.equal(halves(S.fhSheetRowMa2({ label: 'Winners / total points', kind: 'pct', a: cell(null), b: cell(null) }, null, null)), 0, 'both "—": no track');
   assert.equal(halves(S.fhSheetRowMa2({ label: 'Aces', kind: 'count', a: cell(0), b: cell(0) }, 0, 0)), 0, 'a real 0 | 0: no track');
   assert.equal(halves(S.fhSheetRowMa2({ label: 'Aces', kind: 'count', a: cell(0), b: cell(3) }, 0, 40)), 2, '0 | 3 keeps the track');
@@ -248,19 +255,33 @@ test('the modal carries no footer line (founder 2026-09-28: no real data timesta
 });
 
 // TEN-380 review item 5 (founder 2026-10-04): the modal names rounds in our words — 1/16-finals → R32, 1/8-finals → R16,
-// 1/4 → Quarter-finals, 1/2 → Semi-finals — on the subtitle and the sheet; a number-only row (Dominance ratio, W/UE; ruling
-// 11) draws no bar track at all. Mutations: the sheet back on h2hRoundLabel (provider words), or the ratio rows' track back.
-test('review item 5: rounds in our words on the subtitle and the sheet; number-only rows draw no track', () => {
+// 1/4 → Quarter-finals, 1/2 → Semi-finals — on the subtitle and the sheet. Ruling 11's "a number-only row (Dominance ratio,
+// W/UE) draws no bar track" is superseded by the owner's Match stats lock (2026-12-06, CLAUDE.md "Match stats — LOCKED"):
+// a ratio draws a bar on the fixed scale FH_RATIO_SCALE (2.00 = FH_BAR_CAP), so 1.00 fills 45% of its half and the length
+// never depends on the opponent's figure. Mutations: the sheet back on h2hRoundLabel (provider words), or the ratio rows'
+// track dropped again.
+test('review item 5: rounds in our words on the subtitle and the sheet; a ratio row draws its bar on the fixed 2.00 scale', () => {
   const R = new Function(`${slice('h2hRoundLabel')}; ${slice('maRoundName')}; return maRoundName;`)();
   assert.deepEqual(['ATP Tokyo - 1/16-finals', '1/8-finals', 'ATP Tokyo - 1/4-finals', '1/2-finals', 'Final', '1/32-finals', 'Qualification'].map(R),
     ['R32', 'R16', 'Quarter-finals', 'Semi-finals', 'Final', 'R64', 'Qualification']);
   assert.match(slice('maMsSheetEntry'), /round: maRoundName\(m\.tournamentRound\)/, 'the sheet');
   assert.match(slice('openAnalysisModal'), /const roundText = maRoundName\(m\.tournamentRound\);/, 'the subtitle');
-  const row = new Function('FH_MONO', 'MA_GREY', 'FH_DASH', 'fhEsc', 'fhStatBarWidth', `${slice('fhSheetRowHtml')}; return fhSheetRowHtml;`)(
-    'x', 'g', 'd', s => String(s), (k, a, b) => (k === 'ratio' ? null : 50));
+  // the page's own width rule and constants (never a stub: the stub is what hid the old "ratio = no bar" rule)
+  const K = n => { const m = new RegExp(`\\nconst ${n} = ([^;]*);`).exec(html); assert.ok(m, `const ${n} on the page`); return m[0]; };
+  const { row, width, CAP, SCALE } = new Function('FH_MONO', 'MA_GREY', 'FH_DASH', 'fhEsc', `${K('FH_BAR_CAP')}${K('FH_RATIO_SCALE')}
+    ${slice('fhStatBarWidth')}; ${slice('fhSheetRowHtml')}; return { row: fhSheetRowHtml, width: fhStatBarWidth, CAP: FH_BAR_CAP, SCALE: FH_RATIO_SCALE };`)(
+    'x', 'g', 'd', s => String(s));
   const cell = v => ({ v, txt: String(v), sub: '', title: '' });
-  assert.ok(!row({ label: 'Dominance ratio', kind: 'ratio', a: cell(1.2), b: cell(0.9) }).includes('fh-shalf'), 'ratio row: no track');
-  assert.equal((row({ label: 'Serve rating', kind: 'rating', a: cell(250), b: cell(220) }).match(/fh-shalf/g) || []).length, 2, 'control: a bar row keeps its two track halves');
+  assert.deepEqual([CAP, SCALE], [90, 2], 'the ruled constants: a full bar is 2.00, capped at 90% of its half');
+  assert.equal(width('ratio', 1, 0.2), 45, 'Dominance ratio 1.00 fills 45% of its half');
+  assert.equal(width('ratio', 1, 5), 45, 'whatever the opponent\'s figure');
+  assert.equal(width('ratio', 3.4, 1), 90, 'above 2.00 the bar stops at the cap');
+  assert.equal(width('ratio', null, 1), null, 'a dash draws no bar');
+  const ratio = row({ label: 'Dominance ratio', kind: 'ratio', a: cell(1.2), b: cell(0.9) });
+  assert.equal((ratio.match(/fh-shalf/g) || []).length, 2, 'ratio row: its track is drawn');
+  assert.deepEqual([...ratio.matchAll(/class="fh-sbar" style="height:6px; width:([\d.]+)%;/g)].map(x => x[1]), ['54.0', '40.5'], '1.20 → 54%, 0.90 → 40.5%');
+  assert.deepEqual([...ratio.matchAll(/class="fh-shalf" style="[^"]*border-radius:([^;]+);/g)].map(x => x[1]), ['1.5px 0 0 1.5px', '0 1.5px 1.5px 0'], 'outer ends 1.5px');
+  assert.equal((row({ label: 'Serve rating', kind: 'rating', k: 400, a: cell(250), b: cell(220) }).match(/fh-shalf/g) || []).length, 2, 'control: a bar row keeps its two track halves');
 });
 
 // Founder review 2 (TEN-380, 2026-10-04, ruling 11): a row where NEITHER side has a bar (both "—", counts only) draws no

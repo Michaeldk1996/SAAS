@@ -11,6 +11,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import Devig from '../devig.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORE_SRC = fs.readFileSync(path.join(ROOT, 'picks-core.js'), 'utf8');
@@ -23,7 +24,7 @@ const MINUS = '−', EN = '–', DASH = '—';
 // are drawn in Europe/Brussels, so the suite pins that zone; the member-zone checks below load another one.
 function load(src, tz = 'Europe/Brussels') {
   const sandbox = { module: { exports: {} }, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, isNaN,
-    localStorage: { getItem: k => (k === 'stennisfy.tz' ? tz : null) } };
+    Devig, localStorage: { getItem: k => (k === 'stennisfy.tz' ? tz : null) } };
   sandbox.globalThis = sandbox;
   vm.runInNewContext(src, sandbox, { filename: 'picks-core.js' });
   return sandbox.module.exports;
@@ -31,7 +32,7 @@ function load(src, tz = 'Europe/Brussels') {
 
 // ── the oracle: the LOCKED design's own helpers (Picks LOCKED 2026-10-27.dc.html, class Component) ──────────────────
 const O = {
-  fair: (p, q) => (1 / p) / ((1 / p) + (1 / q)),
+  fair: (p, q) => Devig.fairChance(p, q),   // founder 2026-12-07: power-method devig replaces the design's proportional one
   clv(posted, close, closeOpp) { if (!close || !closeOpp) return null; return posted * O.fair(close, closeOpp) - 1; },
   units(status, posted, stake) { if (status === 'won') return stake * (posted - 1); if (status === 'lost') return -stake; return 0; },
   pct(x) { if (x == null) return '—'; const v = x * 100; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; },
@@ -49,14 +50,14 @@ function suite(C) {
   ok('the demo fixture holds the 9 demo rows', SERVED.picks.length === DEMO.today.length + DEMO.settled_sun_26.length && SERVED.picks.length === 9);
 
   // ── fair / clv (posted × fair(close, opp_close) − 1) ──
-  near('fair(1.78, 2.15)', C.fair(1.78, 2.15), 0.5470708);
+  near('fair(1.78, 2.15)', C.fair(1.78, 2.15), 0.5489505);
   eq('fair missing leg', C.fair(1.78, null), null);
-  near('clv p2 (live, close 1.78/2.15)', C.clvOf(by.p2), 0.0120865);
-  eq('clv p2 text', C.pct(C.clvOf(by.p2)), '+1.2%');
-  near('clv s1', C.clvOf(by.s1), 0.0193350);
-  eq('clv s2 text (true minus)', C.pct(C.clvOf(by.s2)), MINUS + '11.5%');
-  eq('clv s3 (void) text', C.pct(C.clvOf(by.s3)), MINUS + '1.8%');
-  eq('clv s4 text', C.pct(C.clvOf(by.s4)), '+0.3%');
+  near('clv p2 (live, close 1.78/2.15)', C.clvOf(by.p2), 0.0155585);   // 1.85 × fair(1.78, 2.15) − 1, power-method devig
+  eq('clv p2 text', C.pct(C.clvOf(by.p2)), '+1.6%');
+  near('clv s1', C.clvOf(by.s1), 0.0229142);
+  eq('clv s2 text (true minus)', C.pct(C.clvOf(by.s2)), MINUS + '13.5%');
+  eq('clv s3 (void) text', C.pct(C.clvOf(by.s3)), MINUS + '2.3%');
+  eq('clv s4 text', C.pct(C.clvOf(by.s4)), '+1.1%');
   eq('clv p1 posted → dash', C.pct(C.clvOf(by.p1)), DASH);
   eq('clv outright → null', C.clvOf(by.o1), null);
   // Close is "—" until live, even when a posted row carries one (manufactured state; control for closeOf)
@@ -142,7 +143,13 @@ function suite(C) {
 
   // ── LOCK 10-30: Upcoming = every posted / live pick from SERVED.as_of_day on; Completed = settled, last 30 days, newest first ──
   eq('upcoming = today\'s posted + live', C.upcoming(SERVED.picks, SERVED.as_of_day).map(p => p.id).sort().join(','), 'o1,o2,p1,p2,p3');
-  eq('upcoming drops a past day', C.upcoming(SERVED.picks, '2026-10-28').length, 0);
+  // owner 2026-12-05: an outright or a match typed by hand (stored match_id null) stays until settled; a board match of a past day leaves
+  eq('upcoming drops a past day\'s board matches, keeps the open outrights', C.upcoming(SERVED.picks, '2026-10-28').map(p => p.id).sort().join(','), 'o1,o2');
+  const typed = { id: 't1', kind: 'match', status: 'posted', date: '2026-10-20', scheduled_at: null, match_id: null };
+  eq('a typed match stays until settled, listed under today', C.upcoming([typed], '2026-10-28').length + ' ' + C.upDay(typed, '2026-10-28'), '1 2026-10-28');
+  eq('...a settled one leaves; a board match (event key) and a teaser of a past day leave', [Object.assign({}, typed, { status: 'won' }), Object.assign({}, typed, { match_id: 5 }), Object.assign({}, typed, { _teaser: true })].map(p => C.upcoming([p], '2026-10-28').length).join(''), '000');
+  eq('a market the pipeline cannot settle (typed, or another chip) stays too, a teaser included; the three settled markets leave', ['Other', 'Set betting', 'Match winner', 'Games handicap', 'Total games'].map(k => C.upcoming([Object.assign({}, typed, { match_id: 5, market: k, _teaser: k === 'Other' })], '2026-10-28').length).join(''), '11000');
+  eq('a typed match of a coming day keeps its own day', C.upDay(Object.assign({}, typed, { date: '2026-11-02' }), '2026-10-28'), '2026-11-02');
   eq('history = settled in 30 days', C.history(SERVED.picks, SERVED.as_of_day).map(p => p.id).sort().join(','), 's1,s2,s3,s4');
   eq('history drops a row 31 days back', C.history(SERVED.picks, '2026-11-26').length, 0);
   const ts = C.todayStats(C.upcoming(SERVED.picks, SERVED.as_of_day));
@@ -170,7 +177,7 @@ function suite(C) {
   eq('upcoming today = 5', up.length, 5); eq('completed 26 Oct = 4', done.length, 4);
   const bx = C.betsBox(up, 'upcoming', today, today);
   eq('bets box title', bx.title, 'Today · 5 bets');
-  eq('bets box meta', bx.meta, '5% staked · 2 outright · posted time · line @ bet105 price · stake');
+  eq('bets box meta', bx.meta, '5% staked · 2 outright · posted time · line @ Pinnacle price · stake');
   eq('bets box meta = design u(5,1)', bx.meta.split(' ')[0], O.u(5, 1).replace('+', ''));
   const bxc = C.betsBox(done, 'completed', '2026-10-26', today);
   eq('settled box title', bxc.title, 'Mon 26 · settled · 4 bets');

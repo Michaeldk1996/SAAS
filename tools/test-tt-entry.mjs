@@ -107,8 +107,11 @@ async function checkLevels(o = {}) {
   const { EL, TT } = await boot(o);
   const m = EL.model(), S = TT._state;
   S.week = '2026-11-16'; S.picked = true;
+  // owner 2026-11-30: a Challenger-only week the visitor has not picked a level for opens on Challenger, not the empty state
   let v = TT._view(m);
-  // ATP only on a Challenger-only week: the design's empty state, never a mock row
+  if (JSON.stringify(S.levels) !== '{"ch":true}' || /No events at this level/.test(v.body)) return 'unpicked Challenger-only week: ' + JSON.stringify(S.levels);
+  S.levels = { atp: true }; S.lvPicked = true; v = TT._view(m);
+  // ATP picked on a Challenger-only week: the design's empty state, never a mock row
   if (!/No events at this level this week[\s\S]*Nothing is listed for 16 Nov – 22 Nov at the levels switched on\. Turn on another level or pick another week\./.test(v.body)) return 'empty level state: ' + text(v.body);
   if (v.count !== '0 events · 0 with names loaded') return 'empty level count: ' + v.count;
   if (!/data-ttentry-level="ch"><span class="tt-entry-slabel">Challenger<\/span><span class="tt-entry-scount">3</.test(v.weeks)) return 'Challenger count 3';

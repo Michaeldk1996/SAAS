@@ -87,7 +87,7 @@
 #h2hRoot .h2hin:focus, .h2hx-pop .h2hin:focus { outline: none; border-color: color-mix(in srgb, var(--h2h-white) 14%, transparent) !important; }
 #h2hRoot .x-change:hover { color: var(--h2h-text) !important; border-color: color-mix(in srgb, var(--h2h-white) 14%, transparent) !important; }
 #h2hRoot .x-swap:hover { color: var(--h2h-text) !important; border-color: color-mix(in srgb, var(--h2h-white) 22%, transparent) !important; }
-#h2hRoot .x-mrow:hover { background: var(--h2h-hover); }
+#h2hRoot .x-mrow:hover { /* lift (sf-lift) */  }
 /* Section nav (final design 2026-11-26): the section in view = a picked choice (raised + inset 14% edge, white 700);
    the others grey 600, white on hover (no hover fill). */
 #h2hRoot .x-nav { font-weight: 600; color: var(--h2h-grey); background: transparent; box-shadow: inset 0 0 0 1px transparent; }
@@ -96,9 +96,9 @@
 #h2hRoot .x-sugg:hover { color: var(--h2h-text) !important; border-color: color-mix(in srgb, var(--h2h-white) 14%, transparent) !important; }
 /* rows and controls (DF style-hover): a row / band / career / tournament / news / line row = the raised tone; the Overall
    box lifts with a 16% edge; a ✕ and the Filters button brighten their ring */
-#h2hRoot .x-row:hover, #h2hRoot .x-hl:hover, #h2hRoot .x-more:hover, #h2hRoot .x-topt:hover, #h2hRoot .x-lift:hover, #h2hRoot .x-filt:hover, #h2hRoot .x-pickrow:hover { background: var(--h2h-hover) !important; } /* 20 Nov §8 */
-#h2hRoot .x-evchip:hover { background: var(--h2h-hover) !important; color: var(--h2h-text) !important; }
-#h2hRoot .x-ovbox:hover { background: var(--h2h-hover) !important; } /* 20 Nov: hover = fill only, no edge change */
+#h2hRoot .x-row:hover, #h2hRoot .x-hl:hover, #h2hRoot .x-more:hover, #h2hRoot .x-topt:hover, #h2hRoot .x-lift:hover, #h2hRoot .x-filt:hover, #h2hRoot .x-pickrow:hover { /* lift (sf-lift) */ } /* 20 Nov §8 */
+#h2hRoot .x-evchip:hover { /* lift (sf-lift) */  color: var(--h2h-text) !important; }
+#h2hRoot .x-ovbox:hover { /* lift (sf-lift) */  } /* 20 Nov: hover = fill only, no edge change */
 #h2hRoot .x-close:hover, .h2hx-pop .x-close:hover { color: var(--h2h-text) !important; border-color: color-mix(in srgb, var(--h2h-white) 22%, transparent) !important; }
 /* Narrow pane (the reference cuts the names and lets the hot-lines table spill at 760; ours does neither): below 900px
    the two pickers stack around the VS / swap row, a picked name wraps instead of being cut, and the hot-lines table

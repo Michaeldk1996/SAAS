@@ -93,6 +93,28 @@ SIDEBAR_NAV > CHANGES_2026-10-29 > SPEC > README; reference `Picks LOCKED 2026-1
   **Test:** `tools/test-picks-core.mjs` (3 mutants), `tools/test-picks-page.mjs` (drawer mutant).
 - **The drawer's price and stake boxes are `autocomplete="off"`** (founder 2026-10-30: a Fils pick was posted at Jodar's
   price). **Test:** `tools/test-picks-page.mjs` (static + rendered, with a mutant).
+- **The drawer has three bet types as tabs (owner 2026-12-05):** Today's matches (the board search, live price) · Other match
+  (typed by hand: player you back, opponent, tournament, day; start time and round optional) · Outright (labelled boxes;
+  "What wins" defaults to "To win the tournament"). Outright is no longer a market chip (ten chips). A typed match is stored
+  as `kind: 'match'` with `match_id: null`, no player ids, `price_source: 'manual'`; no time typed means `scheduled_at: null`
+  and the typed day in `date`. "You post" and the buttons are pinned at the bottom with a "Still needed: …" line.
+  **Test:** `tools/test-picks-page.mjs` "Other match", "typed match pick", "1f3 Outright".
+- **A long-running open bet stays in Upcoming until it is settled, voided or deleted (owner 2026-12-05):** an outright, or
+  a typed match (`match_id === null`), is kept by `PicksCore.upcoming` past its own day and listed under Today
+  (`heldOver`, `upDay`); a board match of a past day still leaves. The page reads every open pick of any day through
+  `PicksStore.loadOpen` (picks for the admin / Pro, teasers for the rest). A teaser carries no `match_id`, so a non-Pro
+  member's blurred typed match still leaves with its day. The rail badge and the Bets today tile still count by day.
+- **Won / lost by hand (owner 2026-12-05):** "Edit pick" shows "Mark as won" / "Mark as lost" (asks first) ONLY for a bet
+  no feed settles — an outright or a typed match (`PicksCore.heldOver`); `PicksStore.settle` writes `status` (and, for an
+  outright, `date` = the Brussels day it was settled, so it lands in the ledger there) on the pick and its teaser.
+  `firestore.rules` `editOk` allows exactly that and refuses a board match. P/L is computed from the status as for any
+  pick. **The rules change is NOT deployed:** until `firestore-rules.yml` runs on the owner's go, the live store refuses
+  the write. Also covered (owner 2026-12-05, "include the typed market too"): any market the
+  pipeline cannot settle — everything but Match winner / Games handicap / Total games, so the seven other chips and a
+  typed market, on a board match too. Those stay in Upcoming until settled as well (`heldOver`; the teaser carries
+  `market`, so this holds for every member).
+  **Test:** `tools/test-picks-page.mjs` "Mark as won / lost", `tools/test-picks-rules.mjs`, 5 cases in `tools/firestore-rules.mjs`.
+  **Test:** `tools/test-picks-core.mjs` "keeps the open outrights", "a typed match stays until settled".
 - **Bets today tile** (`BETS_TODAY_TILE.md`, LOCK 2026-10-30): row = the picked player's short name · the market as posted
   (Match winner · Games +2.5 · Total games O 22.5 · an outright's event · a typed market's own name; none stored → Match
   winner) + the posted price; no tournament, round or time. **Never more than 3 lines**: ≤ 3 bets one row each, more → the

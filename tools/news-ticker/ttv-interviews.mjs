@@ -162,6 +162,127 @@ export async function summariseCommentary(transcript, players, apiKey = process.
   return ck.ok ? { status: 'ok', text: out, model: MODEL, notes: ck.notes } : { status: 'failed-check', text: null, why: ck.why, rejected: out.slice(0, COMMENTARY_MAX_CHARS) };
 }
 
+// ---- Match notes (founder 2026-11-26: "keep more of what was said") ----
+// The same transcript, kept as notes per player under fixed headings instead of three to six sentences: what the
+// commentators saw, in our own words, each with the moment it was said about (a set, a game score they called) and the
+// words it was heard in. A note is kept only when those words are in the transcript, so nothing is invented.
+export const NOTE_HEADINGS = ['serve', 'return', 'forehand', 'backhand', 'net', 'movement', 'body', 'nerves', 'tactics', 'turning point', 'conditions', 'highlight', 'overall'];
+// founder 2026-12-06 (Adelaide/Auckland review): a judgement over a whole set or the whole match is never "one point" ("Tabilo looked
+// smooth throughout", "Borges moved well in the first set"); the player's own words about his body are his to tell ("very tough
+// physically"); a break or a serve-out told with HOW it happened is a moment, not a bare score
+export const NOTE_SPAN = /\b(throughout|across the (?:whole )?match|all match|the whole (?:match|set)|from the start|in the (?:first|second|third|fourth|fifth|opening|deciding) set|during the (?:first|second|third|opening|deciding) set|every part|consistently|all (?:day|night))\b/i;
+export const NOTE_OWN_WORDS = /\b(said|says|described|admitted|explained|told|added|felt that)\b/i;
+const NUM_WORDS = (n) => { const o = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'], t = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  const w = (x) => x < 20 ? o[x] : x < 100 ? t[Math.floor(x / 10)] + (x % 10 ? ' ' + o[x % 10] : '') : o[Math.floor(x / 100)] + ' hundred' + (x % 100 ? ' ' + w(x % 100) : '');
+  return Number.isInteger(n) && n >= 0 && n < 1000 ? w(n) : null; };
+export const NOTES_MAX = 14, NOTE_HEARD_MIN_WORDS = 4;
+// founder 2026-11-26, on "Alcaraz produced a delicate touch shot on a big point": "this is just noise"
+export const NOTE_ONE_POINT = /\b(?:a|an|one) (?:\w+ ){0,2}(?:shot|volley|lob|pass|passing shot|retrieval|get|winner|drop shot|return)\b/i;
+export const NOTE_KEY_MOMENT = /\b(break(?:ing)? point|to break|broke|(?:the|first|a|his|an early|a late) break|break of the match|set point|match point|championship point|to serve out|tie-?break)\b/i;   // "first break" added 2026-12-02 (Alcaraz d. Faria)
+export const NOTE_BODY_EVENT = /\b(grimac\w*|winc\w*|clutch(?:ed|ing) (?:his|at)|physio|trainer|doctor|medical time ?out|strapp\w*|tap(?:e|ed|ing)\b|treatment|fell|fall|slipp\w*|cramp\w*|ice|pills?|stretch\w*|vomit\w*|threw up|throwing up|sick on court)/i;   // vomiting added 2026-12-02 (Navone d. Djokovic, US Open 2026)
+export const NOTE_BODY_JUDGEMENT = /\b(looked|seemed|appeared|doubts?|below his best|not 100|struggl\w*|hamper\w*|bother\w*|fit\b|fitness|freely|fresh|tired)/i;   // "injury" is a fact, not a judgement ("strapping after a wrist injury", US Open 2026)
+// a judgement on his body under ANOTHER heading ("Alcaraz did not move with his usual spring" under movement): every note,
+// whatever its heading. Narrower than the body list, so "struggled with his forehand" stays a forehand note. "His usual
+// spring" is read as a body judgement until the founder rules on it (open since 2026-11-26).
+// founder 2026-12-05 (Shang, Hong Kong 2026: "back after foot surgery that kept him out for months" was dropped): a return
+// from surgery, an injury or a long absence is context for the report, kept under its own heading, never a body judgement
+export const NOTE_COMEBACK = /\b(back|return\w*|comeback)\b[^.]*\b(surgery|operation|injur\w*|absence|months)\b/i;
+// a retirement or a withdrawal, with its reason when one is given, is KEY information (founder 2026-12-05 round 3: "Lehecka had
+// to retire from the match with an ankle issue" was dropped by the body rule and the other-player rule)
+export const NOTE_RETIREMENT = /\b(retir\w*|withdr\w*|could not (?:continue|go on)|forced to stop|pulled out)\b/i;
+export const NOTE_BODY_ANY = /\b(injur\w*|fitness|fit\b|not 100|hamper\w*|tired\w*|fatigu\w*|pain\w*|sore|limp\w*|discomfort|cramp\w*|leggy|heavy legs|usual spring|sluggish|physical(?:ly)? (?:struggl\w*|issues?|problems?|below|off))/i;
+const NOTES_SYSTEM = `You are given a rough transcript of TV commentary over the highlights of one tennis match (it jumps between points and has mis-heard words) and the two players' surnames. Turn it into notes for a match report.
+
+Reply with JSON only: {"notes":[{"player":"<one of the two surnames, or both>","heading":"<one of: ${NOTE_HEADINGS.join(', ')}>","tone":"good|bad|neutral","note":"<one plain sentence in your own simple words>","set":<1-5 or null>,"games":"<the game score the commentators called at that moment, like 4-4, or null>","heard":"<5 to 15 consecutive words copied exactly from the transcript that this note rests on>"}]}
+
+Rules:
+- At most ${NOTES_MAX} notes, the most telling first. One idea per note. Skip anything that says nothing (a nice point, a round of applause).
+- What matters: how each player served and returned, which shot did the damage or broke down, how he moved, anything about his body (physio, strapping, cramping, a fall), nerves on the big points, what he changed tactically, the turning points, the court and the conditions.
+- Every note is about ONE player and starts with his surname; the heading is HIS shot or quality. A return that came back off a big serve is the returner's note under "return", not the server's. Break points saved belong under "nerves", not "serve". Use "both" only for the conditions.
+- Never a note that only tells a score or a result (who won a set, who won the match, a title): those are already known. A turning point says WHAT changed, not the score.
+- The body: only what happened and was said plainly, the physio or the doctor coming out, strapping or tape, a fall, cramp, vomiting, treatment, a medical timeout, and for whom. Never leave one of these out: it is key information. Never a judgement on how he looked or whether he is fit, and no medical timeout without the player's name.
+- "tone" is good or bad FOR THAT PLAYER; neutral when it is neither.
+- The highlights run in the order of the match. When the commentators announce the end of a set (they give its score, or say he takes the set), everything said before that belongs to that set: give "set" on every note you can place this way. "games" only when they clearly call that game score near those words.
+- Never a note about one single shot or one point (a delicate touch, a great get, a fine volley): that is noise. A note describes how he played over a stretch of the match, or a moment that changed a set.
+- Heading "overall": a judgement on how a player played over the whole match ("Tabilo looked smooth throughout, with every part of his game working", "Paul handled the tall big server very well across the match"). Keep these: they are the conclusion of the report.
+- A judgement over a whole set is about that set, not one point ("Borges moved well and made his opponent play the extra shot in the first set"): give its set.
+- What a player says about his own body or fitness in the interview is his own words and is kept ("Mensik said the day was very tough physically after finishing his quarter-final that morning", "Baez said he was happy to be healthy again after injuries"); so is what the commentators SEE (a grimace after serving, a fall, treatment).
+- One exception, heading "highlight": a single point at a key moment (a break, a set point, a match point) when the transcript gives a concrete detail of it (the shot, its speed). Say the moment and the detail ("Alcaraz broke in the seventh game with a 95 mph forehand winner").
+- When a remark says only "he", it is a note only if the sentence before or after names the player. If you would have to guess between the two, leave it out: a remark given to the wrong player is worse than no remark.
+- Keep every remark on how a player played in a set he won: his serve, his forehand, his depth, his returns. Those explain the set.
+- The note is your own sentence: plain words, past tense, surnames only, no quotation, no "the commentator said", no "I" or "we", no number that is not in the transcript.
+- "heard" must be copied character for character from the transcript. If you cannot copy such words, leave the note out.
+- The text may instead be press reports and the players' own press-conference answers (a Grand Slam). Then what a player says about the match is a note in your words with "said" ("Thompson said his team told him to go to the net and he knew he had to"), under its heading: tactics, nerves, a turning point, his body, the conditions ("Norrie said the court was very quick and the low sun made the second set hard": player "both", heading conditions). Keep the facts the reports give about the match: a count ("Wawrinka converted only three of his 18 break points"), the crowd ("about 5000 fans at Kia Arena were behind Wawrinka"), a player cramping and when. Founder 2026-12-07: this material was too often left out.
+- If the transcript carries nothing worth reporting, reply {"notes":[]}`;
+const foldWords = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// -> { notes: the notes that pass, dropped: [{ note, why }] }
+// players = the two SURNAMES as the reports write them ("De Minaur")
+// "Djokovic vomited several times and struggled to move" -> "Djokovic vomited several times."
+export function keepBodyEvent(note) {
+  const parts = String(note).replace(/[.!]+$/, '').split(/\s*(?:,|;|\band\b|\bbut\b|\bwhile\b)\s*/).filter(Boolean);
+  const keep = parts.filter((c) => !NOTE_BODY_JUDGEMENT.test(c) && !NOTE_BODY_ANY.test(c));
+  if (!keep.some((c) => NOTE_BODY_EVENT.test(c))) return note;
+  return keep.join(' and ').replace(/^\w/, (x) => x.toUpperCase()) + '.';
+}
+export function notesCheck(notes, transcript, players) {
+  const hay = ' ' + foldWords(transcript) + ' ', sur = (players || []).map((p) => String(p).trim()), okPlayer = new Set(sur.map((x) => x.toLowerCase()).concat('both'));
+  const kept = [], dropped = [];
+  for (const n of Array.isArray(notes) ? notes.slice(0, NOTES_MAX * 2) : []) {
+    let note = String((n && n.note) || '').trim();
+    const heard = foldWords(n && n.heard), why = [];
+    // founder 2026-12-02: a body EVENT is key information and is never lost because a judgement rides with it ("Djokovic vomited
+    // several times and struggled to move"): the judgement clause is cut and the event kept
+    if (NOTE_BODY_EVENT.test(note) && (NOTE_BODY_JUDGEMENT.test(note) || NOTE_BODY_ANY.test(note))) note = keepBodyEvent(note);
+    if (!okPlayer.has(String((n && n.player) || '').toLowerCase())) why.push('player');
+    if (!NOTE_HEADINGS.includes(String((n && n.heading) || '').toLowerCase())) why.push('heading');
+    if (note.length < 15 || note.length > 220 || /["“”?]|\b(commentator|commentators|commentary|highlights|broadcast|I|we|our)\b/.test(note)) why.push('wording');
+    const who = String((n && n.player) || '').toLowerCase(), comeback = NOTE_COMEBACK.test(note), retire = !comeback && NOTE_RETIREMENT.test(note), head0 = String((n && n.heading) || '').toLowerCase();
+    const head = comeback ? 'comeback' : retire ? 'retirement' : (head0 !== 'body' && NOTE_BODY_EVENT.test(note)) ? 'body' : (head0 === 'highlight' && NOTE_SPAN.test(note) && !NOTE_KEY_MOMENT.test(note)) ? 'overall' : head0;
+    // tightened after the first measurement (founder 2026-11-26): about the player it is filed under, never a score, the body as events only
+    if (who !== 'both' && !why.length && !note.toLowerCase().startsWith(who)) why.push('does not start with the player it is filed under');
+    if (who === 'both' && head !== 'conditions') why.push('"both" is for the conditions only');
+    // a note that is ONLY a result is dropped; one that says how he played and ends "as he took the opening set" is kept
+    // a body event keeps its moment ("a medical timeout after falling behind 0-3 in the third set", US Open 2026)
+    if ((head !== 'body' && /\b[0-7]\s?[-–]\s?[0-7]\b/.test(note) && !/\b(serve out|serving for|to serve for)\b/i.test(note)) || /^\S+(?: \S+)? (won|took|wins|lost) the (match|title|final|opening set|first set|second set|third set|deciding set)\b/i.test(note)) why.push('a score or a result, which we already hold');
+    // founder 2026-12-02: a single point is noise, except a HIGHLIGHT: a point at a key moment (a break, a set point, a match
+    // point) told with a concrete detail (the shot, its speed). Whether it reaches the report is decided on the sheet.
+    if (NOTE_ONE_POINT.test(note) && head !== 'highlight' && !NOTE_SPAN.test(note) && !NOTE_KEY_MOMENT.test(note)) why.push('one shot or one point: noise');
+    if (head === 'highlight' && !NOTE_KEY_MOMENT.test(note)) why.push('a highlight is a point at a key moment (a break, a set point, a match point)');
+    if (head === 'body' && !NOTE_OWN_WORDS.test(note) && (!NOTE_BODY_EVENT.test(note) || NOTE_BODY_JUDGEMENT.test(note))) why.push('the body: an event with his name only, never a judgement');
+    if (head !== 'body' && head !== 'comeback' && head !== 'retirement' && !NOTE_OWN_WORDS.test(note) && NOTE_BODY_ANY.test(note)) why.push('a judgement on his body under another heading');
+    // an unclear "he" given to the wrong player: the words it rests on name only the OTHER player, and the note does not
+    // name him either ("Alcaraz used the drop shot to drag Fritz forward" rests on words naming Fritz and is kept)
+    { const own = foldWords(who).split(' '), oth = sur.filter((x) => x.toLowerCase() !== who).flatMap((x) => foldWords(x).split(' ')), hw = ' ' + heard + ' ';
+      if (head !== 'retirement' && who !== 'both' && !/\b(handled|dealt with|coped with|neutrali[sz]ed|read|against)\b/i.test(note) && oth.length && oth.some((x) => hw.includes(' ' + x + ' ')) && !own.some((x) => hw.includes(' ' + x + ' ')) && !oth.some((x) => (' ' + foldWords(note) + ' ').includes(' ' + x + ' '))) why.push('the words it rests on name the other player'); }
+    if (heard.split(' ').length < NOTE_HEARD_MIN_WORDS || !hay.includes(' ' + heard + ' ')) why.push('not heard in the transcript');
+    // a unit glued on ("200Ks") still says 200 (Kokkinakis d. Korda, Adelaide 2026)
+    for (const d of note.match(/\d+(?:[.,]\d+)?/g) || []) if (!new RegExp(`(?:^| )${d.replace('.', '\\.')}(?= |[a-z])`).test(hay) && !(NUM_WORDS(Number(d)) && hay.includes(' ' + NUM_WORDS(Number(d)) + ' '))) { why.push(`number ${d} not in the transcript`); break; }
+    // a possessive is the same name (founder 2026-12-05: "Kecmanovic's" was refused although Kecmanovic is a player of the match)
+    for (const w0 of note.match(/\b\p{Lu}[\p{L}'-]{2,}/gu) || []) { const w = w0.replace(/'s?$/, ''); if (!sur.some((x) => foldWords(x).split(' ').includes(foldWords(w))) && note.indexOf(w0) > 0 && !hay.includes(' ' + foldWords(w) + ' ')) { why.push(`name ${w0} not in the transcript`); break; } }
+    if (why.length) { dropped.push({ note, why: why.join('; ') }); continue; }
+    if (kept.length >= NOTES_MAX) break;
+    const set = Number.isInteger(n.set) && n.set >= 1 && n.set <= 5 ? n.set : null, g = /^(\d)\s*[-–]\s*(\d)$/.exec(String(n.games || ''));
+    kept.push({ player: sur.find((x) => x.toLowerCase() === String(n.player).toLowerCase()) || 'both', heading: head, tone: ['good', 'bad'].includes(n.tone) ? n.tone : 'neutral', note,
+      ...(set ? { set } : {}), ...(set && g ? { games: `${g[1]}-${g[2]}` } : {}), heard: String(n.heard).trim() });
+  }
+  return { notes: kept, dropped };
+}
+export async function notesFromCommentary(transcript, players, apiKey = process.env.ANTHROPIC_API_KEY, fetchFn = fetch) {
+  if (!apiKey) return { status: 'no-key', notes: [] };
+  const body = { model: MODEL, max_tokens: 4000, output_config: { effort: 'low' }, system: NOTES_SYSTEM,
+    messages: [{ role: 'user', content: `Players: ${players.join(' v ')}\n\nCommentary transcript:\n${String(transcript).slice(0, 14000)}` }] };
+  let res;
+  try { res = await fetchFn(API_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(body) }); }
+  catch (e) { return { status: 'api-error', notes: [], detail: String(e).slice(0, 200) }; }
+  if (!res.ok) return { status: 'api-error', notes: [], detail: `HTTP ${res.status}` };
+  const data = await res.json(), t = ((data.content || []).find((b) => b.type === 'text') || {}).text || '';
+  const usage = data.usage ? { input: data.usage.input_tokens || 0, output: data.usage.output_tokens || 0 } : null;
+  let raw = null; try { raw = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).notes; } catch (e) { raw = null; }
+  if (!Array.isArray(raw)) return { status: 'failed-check', notes: [], why: 'not JSON', usage };
+  const ck = notesCheck(raw, transcript, players);
+  return { status: 'ok', notes: ck.notes, dropped: ck.dropped, model: MODEL, usage };
+}
+
 // Mis-hearings the transcriber makes on tennis words. Applied to the transcript before anything reads it; listed here
 // and nowhere else. A word that is not on this list is never changed.
 export const CORRECTIONS = [[/\btoo many arrows\b/gi, 'too many errors'], [/\bmaking arrows\b/gi, 'making errors'], [/\btie ?wreck\b/gi, 'tiebreak'],

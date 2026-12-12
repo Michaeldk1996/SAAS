@@ -267,12 +267,12 @@ const CHECKS = {
     if (/db2-rmed/.test(src)) return 'the Field median row is back';
     if (/\.db2-rv\.on\{/.test(src) || /db2-rv'\+\(key===c\[0\]\?' on'/.test(src)) return 'the sorted column is bold again';
     if (!/\.db2-rv\{ text-align:center; font-family:var\(--db-mono\); font-size:13px; font-weight:500;/.test(src)) return 'figures are not centred mono 13/500';
-    if (!/var tpl='28px 28px minmax\(160px,2\.4fr\) 40px repeat\(3,minmax\(80px,1fr\)\) minmax\(112px,1\.2fr\)';/.test(fnSource(src, 'db2RatOverview'))) return 'not the locked overview grid';
+    if (!/var tpl='28px 28px minmax\(160px,2\.4fr\) 60px repeat\(3,minmax\(80px,1fr\)\) minmax\(112px,1\.2fr\)';/.test(fnSource(src, 'db2RatOverview'))) return 'not the locked overview grid';
     return null;
   },
   // The design's own colours, read through tokens.css (identical colours).
   tokens(src) {
-    const want = { card: '#0E1019', inset: '#0C0E16', raised: '#131623', ink: '#E7E9EE', 'ink-2': '#C6CCDB', muted: '#8B96B5', blue: '#5B9BFF', green: '#3DD68C', red: '#E0616F' };
+    const want = { card: '#0E1019', inset: '#0C0E16', raised: '#131623', ink: '#E7E9EE', 'ink-2': '#DDE0EA', muted: '#A3AABE', blue: '#5B9BFF', green: '#3DD68C', red: '#E0616F' };
     for (const [k, v] of Object.entries(want)) if (!new RegExp('--db2-' + k + ':\\s*' + v + ';').test(TOKENS)) return '--db2-' + k + ' is not ' + v;
     if (!/\[data-db-root\]\{ --card:var\(--db2-card\);/.test(src)) return 'the Database does not read the --db2 palette';
     return null;

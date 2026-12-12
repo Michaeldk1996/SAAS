@@ -30,6 +30,11 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   the row's best white 800, every other cell its gap in red ("−n"). Rows, always seven: Elo · Elo · hard · Elo · clay ·
   Elo · grass · Serve rating · Return rating · Under pressure.
 - The design's own colours (`--db2-*`); the ruled footnote words live in the board's "?" hover.
+- **Owner 2026-12-01 (approved from a Before / After picture; newer than the locked grid's 40px "n" column):** the match-count
+  head reads **"Matches"** (was "n") on all five boards and its column is **60px** (Overview grid `28px 28px
+  minmax(160px,2.4fr) 60px repeat(3,minmax(80px,1fr)) minmax(112px,1.2fr)`, min 704px; the other boards' grid likewise).
+  The "?" text says "Matches is the number of matches behind the serve rating." **Test:** `test-database-v2.mjs`
+  "ratingsLocked" pins the 60px grid.
 
 ## Vs pk as the export draws it (founder 2026-11-16, "follow export"; replaces the 2026-09-23 no-colour ruling)
 - **Test:** on the Elo board every `Vs pk` cell (current overall Elo − peak) is signed mono 13px, weight 500 like every figure (locked design 2026-11-26; was 700), muted

@@ -20,13 +20,29 @@ export function badRoutes(text) {
   }
   return bad;
 }
-let routes = 0;
+// Pipeline bot (owner 2026-12-09): a key line handing a token to a pipeline-chat sender uses the pipeline bot's key
+// only when the pipeline chat is the one used, else the old key (the old chat's bot)
+export const PIPE_KEY = '${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}';
+export function badKeys(text) {
+  const bad = [];
+  for (const m of text.matchAll(/^\s*TELEGRAM_BOT_TOKEN:\s*(.+)\n\s*TELEGRAM_(?:OPS_)?CHAT_ID:/gm)) if (m[1].trim() !== PIPE_KEY) bad.push(m[1].trim());
+  return bad;
+}
+let routes = 0, keys = 0;
 for (const f of files) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
   routes += (t.match(/^\s*TELEGRAM_(?:OPS_)?CHAT_ID:/gm) || []).length;
+  keys += (t.match(/^\s*TELEGRAM_BOT_TOKEN:.*\n\s*TELEGRAM_(?:OPS_)?CHAT_ID:/gm) || []).length;
   const b = badRoutes(t);
   check(`${f}: every alert chat = the pipeline chat, else its current chat`, !b.length, b.join('; '));
+  const k = badKeys(t);
+  check(`${f}: the pipeline chat is sent by the pipeline bot (old key as the fallback)`, !k.length, k.join('; '));
 }
+check('there are pipeline-chat keys to check (not a vacuous pass)', keys >= 15, String(keys));
+check('CONTROL: a pipeline-chat sender still on the old key alone is caught',
+  badKeys('    TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}\n    TELEGRAM_CHAT_ID: x\n').length === 1);
+check('CONTROL: the new key with no fallback is caught (alerts would stop before the key is stored)',
+  badKeys('    TELEGRAM_BOT_TOKEN: ${{ secrets.PIPELINE_TELEGRAM_BOT_TOKEN }}\n    TELEGRAM_CHAT_ID: x\n').length === 1);
 check('there are alert senders to check (not a vacuous pass)', routes >= 15, String(routes));
 check('CONTROL: a sender reading the old chat alone is caught', badRoutes('    TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}\n').length === 1);
 check('CONTROL: a sender reading the pipeline chat with no fallback is caught (it would drop alerts)',
@@ -34,10 +50,14 @@ check('CONTROL: a sender reading the pipeline chat with no fallback is caught (i
 const ten270 = fs.readFileSync(path.join(ROOT, '.github/workflows/ten270-stream-now.yml'), 'utf8');
 check('the schema action copies the repo secret into Vault pipeline_telegram_chat_id only when it exists',
   /TELEGRAM_PIPELINE_CHAT_ID: \$\{\{ secrets\.TELEGRAM_PIPELINE_CHAT_ID \}\}/.test(ten270) && /if pc:[\s\S]{0,400}'pipeline_telegram_chat_id'/.test(ten270));
+check('the schema action copies the pipeline bot key into Vault pipeline_telegram_bot_token only when it exists',
+  /PIPELINE_TELEGRAM_BOT_TOKEN: \$\{\{ secrets\.PIPELINE_TELEGRAM_BOT_TOKEN \}\}/.test(ten270) && /if pt:[\s\S]{0,400}'pipeline_telegram_bot_token'/.test(ten270));
 for (const f of ['oddspapi-postmatch-pinger.sql', 'ten216-collector-watchdog.sql']) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/--[^\n]*/g, '');
   const i = t.indexOf("'ten287_telegram_chat_id'"), j = t.indexOf("'pipeline_telegram_chat_id'");
   check(`${f}: pipeline chat first once stored, the drop-bot chat kept as the fallback`, i > 0 && j > i, `${i} ${j}`);
+  const k = t.indexOf("'ten287_telegram_bot_token'"), n = t.indexOf("'pipeline_telegram_bot_token'");
+  check(`${f}: pipeline bot key read after the pipeline chat, old key kept as the fallback`, k > 0 && n > j && /coalesce\(\(select[^;]*'pipeline_telegram_bot_token'[^;]*\), tok\)/.test(t), `${k} ${n}`);
 }
 // the fixture-list writer
 const rows = rowsOf([

@@ -1,10 +1,10 @@
 /*
- * BSP Consult — shared client-side session + preferences module (Firebase-backed).
+ * Stennisfy — shared client-side session + preferences module (Firebase-backed).
  *
- * Plain <script>-includable (no ES modules/imports). Exposes a global `BSP`.
+ * Plain <script>-includable (no ES modules/imports). Exposes a global `Stennisfy`.
  * This module replaces the earlier localStorage-only implementation with a real
  * Firebase Authentication + Cloud Firestore backend, while keeping the same
- * public `BSP.*` surface so existing pages (auth.html, account.html, the
+ * public `Stennisfy.*` surface so existing pages (auth.html, account.html, the
  * dashboard) keep working with only their async call-sites updated.
  *
  * The Firebase compat SDK is loaded on demand from Google's gstatic CDN, so
@@ -60,6 +60,29 @@
   var TZ_KEY = 'stennisfy.tz';
   var TZ_MODE_KEY = 'stennisfy.tz.mode';
   var TZ_MANUAL_KEY = 'stennisfy.tz.manual';
+  // Device copy of the account's odds format, so pages print the right format before the account loads.
+  var ODDS_KEY = 'stennisfy.oddsFormat';
+  function isOddsFmt(f) { return f === 'decimal' || f === 'fractional' || f === 'american'; }
+  function activeOddsFormat() {
+    if (_cachedUser && isOddsFmt(_cachedUser.oddsFormat)) return _cachedUser.oddsFormat;
+    try { var f = global.localStorage.getItem(ODDS_KEY); if (isOddsFmt(f)) return f; } catch (e) {}
+    return 'decimal';
+  }
+  // One format per page view: the page prints in the format it loaded with (the device copy), so a screen never
+  // mixes formats. Read once, at load.
+  var _paintedOdds = activeOddsFormat();
+  // Signed in: keep the device copy equal to the account. When the account says another format than the page
+  // was printed in, 'stennisfy:oddsformat' tells the page (the dashboard reloads once). Only after a successful
+  // save, so a browser that blocks storage can never loop.
+  // Signed out (owner 2026-12-09: "always default on decimal"): the device copy is cleared, so a signed-out visitor
+  // or the next account on this device never inherits the last member's format.
+  function syncOddsFormat() {
+    var f = _cachedUser ? activeOddsFormat() : 'decimal';
+    try { if (_cachedUser) global.localStorage.setItem(ODDS_KEY, f); else global.localStorage.removeItem(ODDS_KEY); } catch (e) { return; }
+    if (f !== _paintedOdds && typeof global.CustomEvent === 'function' && global.dispatchEvent) {
+      try { global.dispatchEvent(new global.CustomEvent('stennisfy:oddsformat', { detail: f })); } catch (e) {}
+    }
+  }
 
   function defaultNotif() {
     return { favouritePlayers: false, valuePicks: false, openingOdds: false, sharpMoney: false };
@@ -158,8 +181,8 @@
       })
       .then(function () {
         var firebase = global.firebase;
-        if (!global.__bspFirebaseApp) {
-          global.__bspFirebaseApp = firebase.initializeApp(firebaseConfig);
+        if (!global.__stennisfyFirebaseApp) {
+          global.__stennisfyFirebaseApp = firebase.initializeApp(firebaseConfig);
         }
         _auth = firebase.auth();
         _db = firebase.firestore();
@@ -175,6 +198,7 @@
             _cachedUser = u;
             _authResolved = true;
             syncActiveTimezone(); // apply a signed-in manual override (or device default)
+            syncOddsFormat();
             _firstAuthResolve(u);
             notifyAuth(u);
           };
@@ -331,8 +355,8 @@
     return e;
   }
 
-  /* ---------- BSP API ---------- */
-  var BSP = {
+  /* ---------- Stennisfy API ---------- */
+  var Stennisfy = {
     /* --- lifecycle --- */
 
     // ready() -> Promise resolved once the SDK has initialised.
@@ -468,7 +492,7 @@
     // requireAuth(redirectTo) -> Promise<publicUser|null>. Redirects to the
     // login page if there is no session once auth state has resolved.
     requireAuth: function (redirectTo) {
-      return BSP.whenAuthReady().then(function (u) {
+      return Stennisfy.whenAuthReady().then(function (u) {
         if (!u) { global.location.replace(redirectTo || 'auth.html'); return null; }
         return u;
       }).catch(function () {
@@ -482,7 +506,7 @@
     // email holding screen. Used to gate the dashboard so a verification link
     // must be clicked before the board is reachable.
     requireVerified: function (loginTo, verifyTo) {
-      return BSP.whenAuthReady().then(function (u) {
+      return Stennisfy.whenAuthReady().then(function (u) {
         if (!u) { global.location.replace(loginTo || 'auth.html'); return null; }
         if (!u.emailVerified) { global.location.replace(verifyTo || 'verify.html'); return null; }
         return u;
@@ -561,10 +585,15 @@
         // Sharp drop alerts (founder 2026-11-14): settings cleaned by the one core (sharp-drops-core.js), a link code of the
         // core's shape, an IANA zone. The bot's own link state (sharpDrops.telegram) is written only by the server sync.
         if (patch.sharpDrops && typeof patch.sharpDrops === 'object' && global.SharpDropsCore) {
-          var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings),
+          var prevSd = (_cachedUser && _cachedUser.sharpDrops) || {};
+          var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings || prevSd.settings),
+                     dropAlerts: global.SharpDropsCore.normalizeDropAlerts(patch.sharpDrops.dropAlerts || prevSd.dropAlerts),
+                     mtoAlerts: global.SharpDropsCore.normalizeMtoAlerts(patch.sharpDrops.mtoAlerts || prevSd.mtoAlerts),
                      updatedAt: global.firebase.firestore.FieldValue.serverTimestamp() };
-          if (typeof patch.sharpDrops.linkCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(patch.sharpDrops.linkCode)) sd.linkCode = patch.sharpDrops.linkCode;
-          if (isValidIana(patch.sharpDrops.tz)) sd.tz = patch.sharpDrops.tz;
+          // the link code and zone a patch does not carry are kept (the Account card saves only dropAlerts)
+          var sdCode = patch.sharpDrops.linkCode || prevSd.linkCode, sdTz = patch.sharpDrops.tz || prevSd.tz;
+          if (typeof sdCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(sdCode)) sd.linkCode = sdCode;
+          if (isValidIana(sdTz)) sd.tz = sdTz;
           updates.sharpDrops = sd;
         }
         if (patch.notifications && typeof patch.notifications === 'object') {
@@ -579,7 +608,7 @@
           if (Object.keys(updates).length === 0) return _cachedUser;
           return _db.collection('users').doc(user.uid).set(updates, { merge: true }).then(function () {
             return loadProfile(user);
-          }).then(function (u) { _cachedUser = u; return u; });
+          }).then(function (u) { _cachedUser = u; syncOddsFormat(); return u; });
         });
       }).catch(function (err) { throw mapAuthError(err); });
     },
@@ -625,16 +654,25 @@
       if (!u) return { oddsFormat: 'decimal', timezone: '', timezoneMode: 'auto', notifications: defaultNotif() };
       return { oddsFormat: u.oddsFormat, timezone: u.timezone, timezoneMode: u.timezoneMode, notifications: u.notifications };
     },
-    setOddsFormat: function (fmt) { return BSP.updateProfile({ oddsFormat: fmt }); },
+    oddsFormat: function () { return activeOddsFormat(); },
+    // oddsText(price, decimalText) -> what a member reads. Decimal: decimalText unchanged (each surface keeps its
+    // own rounding). Fractional / American: converted. Display only; never parse the result back into a number.
+    // exact: never round to a bookmaker price (a band edge must mean exactly its decimal: 1.36 -> 9/25, not 4/11).
+    oddsText: function (price, decimalText, exact) {
+      var d = Number(price);
+      if (_paintedOdds === 'decimal' || !isFinite(d) || d <= 1) return decimalText;
+      return Stennisfy.formatOdds(d, _paintedOdds, exact);
+    },
+    setOddsFormat: function (fmt) { return Stennisfy.updateProfile({ oddsFormat: fmt }); },
     // Manual override: pin the member to an IANA zone; detection stops applying.
     setTimezone: function (tz) {
-      return BSP.updateProfile({ timezone: tz, timezoneMode: 'manual' }).then(function (u) {
+      return Stennisfy.updateProfile({ timezone: tz, timezoneMode: 'manual' }).then(function (u) {
         syncActiveTimezone(); return u;
       });
     },
     // Return to automatic: clear the override so device detection wins again.
     clearTimezone: function () {
-      return BSP.updateProfile({ timezone: '', timezoneMode: 'auto' }).then(function (u) {
+      return Stennisfy.updateProfile({ timezone: '', timezoneMode: 'auto' }).then(function (u) {
         syncActiveTimezone(); return u;
       });
     },
@@ -644,16 +682,16 @@
     activeTimezone: function () { return resolveTz().zone; },  // just the IANA id
     tzOffsetLabel: function (zone) { return tzOffsetLabel(zone); },
     isValidTimezone: function (zone) { return isValidIana(zone); },
-    setNotifications: function (notifications) { return BSP.updateProfile({ notifications: notifications }); },
+    setNotifications: function (notifications) { return Stennisfy.updateProfile({ notifications: notifications }); },
 
     /* --- odds formatting --- */
-    formatOdds: function (decimalPrice, format) {
+    formatOdds: function (decimalPrice, format, exact) {
       var d = Number(decimalPrice);
       if (!isFinite(d) || d <= 1) {
         return isFinite(d) ? d.toFixed(2) : String(decimalPrice);
       }
-      var fmt = format || (_cachedUser ? _cachedUser.oddsFormat : 'decimal');
-      if (fmt === 'fractional') return decimalToFraction(d);
+      var fmt = format || activeOddsFormat();
+      if (fmt === 'fractional') return decimalToFraction(d, exact);
       if (fmt === 'american') return decimalToAmerican(d);
       return d.toFixed(2);
     }
@@ -661,12 +699,32 @@
 
   /* ---------- odds conversion internals ---------- */
   function decimalToAmerican(d) {
-    var b = d - 1;
+    var b = (d < 1.10 ? Math.round(d * 1000) / 1000 : Math.round(d * 100) / 100) - 1;   // the price as printed
     if (b >= 1) return '+' + Math.round(b * 100);
-    return '-' + Math.round(100 / b);
+    return '\u2212' + Math.round(100 / b); // true minus, as the design shows (−143)
   }
-  function decimalToFraction(d) {
-    var best = approximateFraction(d - 1, 50);
+  // The standard prices bookmakers print in fractional.
+  var FRACTION_LADDER = ['1/100','1/50','1/33','1/25','1/20','1/16','1/14','1/12','1/10','1/9','1/8','2/15','1/7','2/13','1/6',
+    '2/11','1/5','2/9','1/4','2/7','3/10','1/3','4/11','2/5','4/9','1/2','8/15','4/7','8/13','4/6','7/10','8/11','4/5',
+    '5/6','10/11','1/1','21/20','11/10','6/5','5/4','11/8','6/4','13/8','7/4','15/8','2/1','9/4','5/2','11/4','3/1',
+    '10/3','7/2','4/1','9/2','5/1','11/2','6/1','13/2','7/1','15/2','8/1','17/2','9/1','10/1','11/1','12/1','14/1',
+    '16/1','18/1','20/1','25/1','33/1','40/1','50/1','66/1','80/1','100/1','150/1','200/1','250/1','500/1'];
+  // Converts the price as printed (2 dp; 3 below 1.10). A standard bookmaker price when one matches within half a
+  // cent (2.37 -> 11/8, 1.44 -> 4/9); else the exact fraction on the usual denominators (1.35 -> 7/20, 1.21 -> 21/100).
+  var FRACTION_DENS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 25, 40, 50, 100, 200, 1000];
+  function decimalToFraction(d, exact) {
+    var x = (d < 1.10 ? Math.round(d * 1000) / 1000 : Math.round(d * 100) / 100) - 1;
+    var hit = null, hitErr = Infinity, tol = Math.min(0.0051, x * 0.1);
+    for (var i = 0; i < FRACTION_LADDER.length; i++) {
+      var q = FRACTION_LADDER[i].split('/'), err = Math.abs(x - q[0] / q[1]);
+      if (err < hitErr) { hitErr = err; hit = FRACTION_LADDER[i]; }
+    }
+    if (hitErr <= (exact ? 1e-9 : tol)) return hit === '1/1' ? 'Evs' : hit;
+    for (var j = 0; j < FRACTION_DENS.length; j++) {
+      var den = FRACTION_DENS[j], num = Math.round(x * den);
+      if (num > 0 && Math.abs(x - num / den) < 1e-9) { var g = gcd(num, den); return (num / g) + '/' + (den / g); }
+    }
+    var best = approximateFraction(x, 100);
     return best.num + '/' + best.den;
   }
   function approximateFraction(x, maxDen) {
@@ -684,9 +742,9 @@
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
 
   /* ---------- expose ---------- */
-  BSP.isValidEmail = isValidEmail;
-  BSP.NOTIF_KEYS = NOTIF_KEYS;
-  global.BSP = BSP;
+  Stennisfy.isValidEmail = isValidEmail;
+  Stennisfy.NOTIF_KEYS = NOTIF_KEYS;
+  global.Stennisfy = Stennisfy;
 
   // Detect on every page load (Flashscore model): write the device zone into the
   // canonical key immediately, before Firebase resolves. A per-device manual

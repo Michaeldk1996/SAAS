@@ -76,9 +76,10 @@ const M = (p1, k1, r1, p2, k2, r2, tour, category, extra = {}) => Object.assign(
 // TEN-403: the header card is the shared 35b page header (.sfh; values locked in test-ten403-header.mjs). The caps
 // eyebrow is dropped (founder shell refresh: "no caps label line above the title").
 test('header card: 35b header — title, colon sub, the three stats; no caps line, no helper line', () => {
-  assert.ok(!/pgh-eyebrow|ATP tour · this week's draws/.test(html), 'the caps line is gone (markup and CSS)');
+  assert.ok(!/pgh-eyebrow/.test(html), 'the caps line is gone (markup and CSS)');
   assert.match(html, /<div class="sfh pgh-card">\s*<div class="sfh__text">\s*<h1 class="sfh__title">Players<\/h1>/);
-  assert.match(html, /<p class="sfh__sub">Full profiles, ratings and form: the context behind every price\.<\/p>/);
+  // founder 2026-12-09 (the final export): the sentence ends in the grey tail, not a caps line above the title
+  assert.match(html, /<p class="sfh__sub">Full profiles, ratings and form: the context behind every price\. <span class="sfh__tail">· ATP tour · this week's draws<\/span><\/p>/);
   assert.ok(!/pgsearch-helper/.test(html), 'the search helper line is gone (markup and CSS)');
   assert.match(html, /<div class="sfh__stats" id="pgHeaderStats"/);
   const { pgHeaderStats } = runLanding([
@@ -118,12 +119,19 @@ test('player card: rank, two initials, a lifted odds tile that is not a link, Vi
 
 test('card surfaces: no outline, no hover lift, avatar + odds tile --selected (ruling Q3), View profile --link', () => {
   assert.match(cssRule('.playercard'), /background:var\(--card\); border:1px solid transparent; box-shadow:var\(--top-light\)/);
-  assert.ok(!/\.playercard[^{]*:hover\{/.test(html), 'no hover rule on the player card (no lift, no edge)');
+  // founder 2026-11-28: a card that opens turns one step lighter under the mouse; a colour step only (no lift, no edge, no motion)
+  // founder 2026-12-10 ("lift it everywhere", supersedes the 2026-11-28 colour step): the card lifts with the site's shared rule, no fill
+  assert.doesNotMatch(cssRule('.playercard[data-clickable="1"]:hover') || '', /background/, 'the card hover still carries a fill');
+  assert.match(html.slice(html.indexOf('sf-lift:start'), html.indexOf('sf-lift:end')), /\.playercard\[data-clickable="1"\]:hover,/, 'the player card is not on the lift list');
+  // founder 2026-12-09 (the export): the one other hover rule is "View profile" turning white with its card
+  assert.match(cssRule('.playercard[data-clickable="1"]:hover .pc-view'), /^[^;]*color:var\(--text\);\s*$/);
+  { const noLift = html.slice(0, html.indexOf('/* sf-lift:start')) + html.slice(html.indexOf('/* sf-lift:end */'));   // the shared lift list names the card too
+    assert.ok(!/\.playercard(?!\[data-clickable="1"\]:hover(?: \.pc-view)?\s*\{)[^{]*:hover[^{]*\{/.test(noLift), 'no other hover rule on the player card'); }
   assert.ok(!/translateY\(-2px\)/.test(cssRule('.playercard[data-clickable="1"]') || ''));
   assert.match(cssRule('.playercard .pc-odds'), /border:1px solid var\(--line\); border-radius:9px; background:var\(--selected\)/);
   assert.match(cssRule('.playercard .pc-avatar-init'), /background:var\(--selected\); border:1px solid var\(--line\)/);
   assert.match(cssRule('.playercard .pc-view'), /color:var\(--link\)/);
-  assert.match(cssRule('.playercard .pc-arch-dot'), /background:var\(--text\)/);
+  assert.match(cssRule('.playercard .pc-arch-dot'), /background:var\(--text-label\)/);   // founder 2026-12-09: grey, as the export
   assert.ok(!/border-bottom:1px dotted/.test(cssRule('.playercard .pc-elo-lab')), 'ELO has no dotted underline');
 });
 
@@ -190,7 +198,7 @@ test('rank "#N" reads live standings (player-index.json) before the frozen profi
 // (281 sampled commits) is pinned here and driven through the REAL card renderer.
 const BOOKS_SEEN = {
   // api-tennis keys
-  Pncl: 'Pinnacle', WilliamHill: 'William Hill', bet365: 'bet365', '1xBet': '1xBet', Betano: 'Betano',
+  Pncl: 'Pinnacle', WilliamHill: 'William Hill', bet365: 'Bet365', '1xBet': '1xBet', Betano: 'Betano',
   Betfair: 'Betfair', Marathon: 'Marathon', Sbo: 'SBOBET', BetVictor: 'BetVictor', Superbet: 'Superbet', Unibet: 'Unibet',
   // the-odds-api titles
   Pinnacle: 'Pinnacle', 'William Hill': 'William Hill', Matchbook: 'Matchbook', GTbets: 'GTbets', Coolbet: 'Coolbet',
@@ -200,7 +208,7 @@ const BOOKS_SEEN = {
   'Betclic (FR)': 'Betclic (FR)', BetAnything: 'BetAnything', Betsson: 'Betsson', 'Marathon Bet': 'Marathon',
   'MyBookie.ag': 'MyBookie.ag', 'PMU (FR)': 'PMU (FR)',
   // casing the feed has used elsewhere / could send
-  Bet365: 'bet365', PINNCL: 'PINNCL', 'Victor Chandler': 'BetVictor',
+  Bet365: 'Bet365', PINNCL: 'PINNCL', 'Victor Chandler': 'BetVictor',
 };
 test('item 6: every measured bookmaker identifier renders in the house style on the Players card', () => {
   const ids = Object.keys(BOOKS_SEEN).filter(b => b !== 'PINNCL');
@@ -215,8 +223,8 @@ test('item 6: every measured bookmaker identifier renders in the house style on 
   assert.equal(books.size, ids.length, 'one priced card per identifier');
   for (const [id, shown] of books) assert.equal(shown, BOOKS_SEEN[id], `${id} renders as ${BOOKS_SEEN[id]}`);
   // The founder's five, by name, and no raw feed key on any card.
-  for (const want of ['William Hill', 'Pinnacle', 'bet365', '1xBet', 'Betano']) assert.ok([...books.values()].includes(want), want);
-  assert.ok(!/pc-book">(Pncl|WilliamHill|Sbo|888Sport|Marathon Bet|Bet365)</.test(g.innerHTML), 'no feed spelling reaches a card');
+  for (const want of ['William Hill', 'Pinnacle', 'Bet365', '1xBet', 'Betano']) assert.ok([...books.values()].includes(want), want);
+  assert.ok(!/pc-book">(Pncl|WilliamHill|Sbo|888Sport|Marathon Bet|bet365)</.test(g.innerHTML), 'no feed spelling reaches a card');
   // An unknown book is printed verbatim — the map relabels known spellings, it never invents a name.
   const u = runLanding([M('A. X', 1, 1, 'B. Y', 2, 2, 'ATP Tokyo', 'ATP 500',
     { bestOdds: { p1: { price: 1.5, bookmaker: 'PINNCL' }, p2: null } })], {}).playerGroups.innerHTML;

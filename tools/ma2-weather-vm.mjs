@@ -65,7 +65,9 @@ export function day(d) {
   const sp = [...d.matchAll(/<span style="([^"]*)">([^<]*)<\/span>/g)];
   const pick = re => { const x = sp.find(s => re.test(s[1])); return x ? txt(x[2]) : null; };
   return { hi: pick(/^font-size:15px; font-weight:700/), lo: pick(/^font-size:12px; color:var\(--ma2-grey\)/),
-    reason: pick(/^font-size:11\.5px; line-height:1\.35/), tag: pick(/line-height:15px/),
+    // owner 2026-12-06 (Weather tab tidy-up): the dot, the words and the "+n" chip sit in ONE centred text flow — the dot is inside the status span
+    reason: (x => (x ? txt(x[1]) : null))(/<span style="font-size:11\.5px; line-height:1\.35; font-weight:\d+; color:[^;]+; text-align:center;"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; background:[^;]+;"><\/span>([^<]*)/.exec(d)),
+    tag: pick(/line-height:15px/),
     more: (/>\+(\d+)<\/span>/.exec(d) || [])[1] || null };
 }
 // the "At match time" chip (the head's short verdict)

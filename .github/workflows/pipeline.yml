@@ -700,7 +700,7 @@ jobs:
       - name: Alert — the Pinnacle archive gate failed (Telegram)
         if: failure() && hashFiles('.archive-failed') != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: |
           msg="Stennisfy: Pinnacle archive gate failed · run ${GITHUB_RUN_ID} · $(date -u +%Y-%m-%dT%H:%MZ) · nothing published, the site keeps the last good data"
@@ -962,7 +962,7 @@ jobs:
       - name: Alert — a day of finished matches with no reports (Telegram)
         if: ${{ always() }}
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node tools/news-ticker/ticker-alerts.mjs || echo "::error::news ticker alert check did not run"
 
@@ -978,6 +978,7 @@ jobs:
           mkdir -p _site/assets && cp assets/logo-dark-transparent.png assets/ring-transparent.png _site/assets/
           # TEN-376 U4: official provider marks, unmodified (auth page). Assets, not UI code: no colour lint here.
           mkdir -p _site/assets/brand && cp assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png _site/assets/brand/
+          mkdir -p _site/assets/books && cp assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png _site/assets/books/
           # Page speed (2026-11-07): the two web fonts, self-hosted (OFL). Required.
           mkdir -p _site/assets/fonts && cp assets/fonts/*.woff2 assets/fonts/OFL-*.txt _site/assets/fonts/
           # TEN-107 Live tab: the standalone Live page reads the Supabase live_snapshot
@@ -1011,6 +1012,7 @@ jobs:
           # Round 2 item 1.3 (founder 2026-10-25): the two retirement rules (window.Settlement). market-edge-core.js delegates
           # to it and throws without it, so not copied = 404 => Market edge and the Database figures break. Required.
           cp settlement.js _site/
+          cp devig.js _site/
           cp market-edge-core.js _site/
           # TEN-384 fx2: the canonical tournament identity table (window.TournamentIdentity). The page
           # merges a served tournament-history shard's same-event rows through it ("London" + "Queen's
@@ -1364,7 +1366,7 @@ jobs:
           cp picks-core.js picks-store.js picks-page.js picks-drawer.js picks-shell.js picks-page.css _site/
           cp tournaments-overview.js tournaments-entry.js tournaments-reports.js tournaments-draw.js tournaments-tab.css h2h-page.css news-page.css match-analysis-v2.css match-analysis-v2.js _site/
           cp sharp-drops-core.js sharp-drops-page.js sharp-drops-page.css _site/
-          cp bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-seed.js _site/
+          cp bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-cloud.js bettracker-seed.js _site/
           cp -r tournament-logos _site/
           cp news-sample.json _site/ 2>/dev/null || true
           # News ticker: the index, the per-tournament files and this run's build summary (alert state stays in the repo)
@@ -1426,7 +1428,7 @@ jobs:
           # every run alongside matches.json.
           for f in index.html bsp-consult-dashboard.html auth.html auth.js analytics.js account.html funnel.html verify.html \
                    live-tab.js live-moments.js kibl-now-stream.js price-history-box.js house-ratings.js line-prices.js \
-                   holdbreak-heatmap.js player-profile-v2.js settlement.js market-edge-core.js tournament-identity.js h2h-core.js wue-sheet.js draw-view.js \
+                   holdbreak-heatmap.js player-profile-v2.js settlement.js market-edge-core.js devig.js tournament-identity.js h2h-core.js wue-sheet.js draw-view.js \
                    esc-nav.js pbp-integrity.js \
                    matches.json player-profiles.json career-splits-tour.json form-index.json \
                    player-index.json profile-roster.json \
@@ -1444,9 +1446,10 @@ jobs:
                    picks-core.js picks-store.js picks-page.js picks-drawer.js picks-shell.js picks-page.css \
                    tournaments-overview.js tournaments-entry.js tournaments-reports.js tournaments-draw.js tournaments-tab.css h2h-page.css news-page.css match-analysis-v2.css match-analysis-v2.js \
                    sharp-drops-core.js sharp-drops-page.js sharp-drops-page.css \
-                   bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-seed.js \
+                   bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-cloud.js bettracker-seed.js \
                    assets/logo-dark-transparent.png assets/ring-transparent.png \
-                   assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png; do
+                   assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png \
+                   assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png; do
             [ -s "_site/$f" ] || { echo "MISSING from _site: $f"; exit 1; }
           done
           # style-meetings-index.json gates the "vs this style" detail list exactly
@@ -1984,13 +1987,13 @@ jobs:
       - name: Alert — matches dashed by the price check (Telegram)
         if: always() && hashFiles('.price-alert.txt') != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node tools/price-alert-send.mjs .price-alert.txt
       - name: Alert — price coverage dropped or a join miss (Telegram; founder ruling 2026-10-18 item 5)
         if: always() && hashFiles('.coverage-alert.txt') != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node tools/price-alert-send.mjs .coverage-alert.txt
 
@@ -2291,7 +2294,7 @@ jobs:
         if: always() && steps.me_check.outputs.stale == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           ME_REASON: ${{ steps.me_check.outputs.reason }}
         run: node tools/market-edge-alert.mjs || echo "::error title=Market-edge alert not sent::market-edge-alert.mjs exited $? (alert only, the run stays green)"
@@ -2318,6 +2321,6 @@ jobs:
       - name: Alert — two failed runs in a row (Telegram)
         env:
           GH_TOKEN: ${{ github.token }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node tools/pipeline-fail-alert.mjs

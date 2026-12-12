@@ -158,7 +158,7 @@
   }
   // The price join's answer per match row object: { price, oppPrice, book } (book 'P' | 'B'), written by priceBoard().
   var PX = (typeof WeakMap === 'function') ? new WeakMap() : null;
-  var BOOK_NAME = { P: 'Pinnacle', B: 'bet365', A: 'Pinnacle (approx.)' };   // house style (TEN-384: "Pinnacle", "bet365"); A = a snapshot (founder 2026-10-16)
+  var BOOK_NAME = { P: 'Pinnacle', B: 'Bet365', A: 'Pinnacle (approx.)' };   // house style (TEN-384: "Pinnacle"; owner 2026-12-01: "Bet365"); A = a snapshot (founder 2026-10-16)
   function pxOf(m) { return (PX && m && typeof m === 'object' && PX.get(m)) || null; }
   function streakRows(st) {
     var ms = Array.isArray(st.matches) ? st.matches : [];
@@ -782,6 +782,19 @@
 
   // ─── empty state ── (series-v2: the footnote paragraph and the engine-rules line are removed; the rules stand)
   function emptyHtml() {
+    // owner 2026-12-01: when no streak would show even with every filter open (nobody on the Today / Tomorrow slate is on
+    // a run), the filters hide nothing, so the box says that and offers no Clear
+    var WIDEST = { level: 'all', day: 'all', dir: 'all', type: 'all', minLen: 3, showPlayed: true };   // every filter open
+    if (!(_cards || []).some(function (c) { return passesFilters(c, true, WIDEST); }))
+      return '<div class="sr-empty"><span>No player scheduled today or tomorrow is on a streak, so there is nothing to show.</span></div>';
+    // owner 2026-12-01: when only the Level filter hides the streaks (the page opens on ATP; a Challenger-only day reads
+    // empty), say so and offer the other levels in one click; Clear stays
+    var others = _filters.level === 'all' ? 0 :
+      _cards.filter(function (c) { return passesFilters(c, false, Object.assign({}, _filters, { level: 'all' })); }).length;
+    if (others)
+      return '<div class="sr-empty"><span>No ' + (_filters.level === 'tour' ? 'ATP' : 'Challenger') + ' streaks match these filters.</span>' +
+        '<button type="button" class="sr-alllevels">Show all levels (' + others + ')</button>' +
+        '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
     return '<div class="sr-empty"><span>No streaks match these filters.</span>' +
       '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
   }
@@ -829,6 +842,8 @@
         render();
       });
     });
+    var allLv = root.querySelector('.sr-alllevels');
+    if (allLv) allLv.addEventListener('click', function () { _filters.level = 'all'; render(); });
     var clr = root.querySelector('.sr-clear');
     if (clr) clr.addEventListener('click', clearFilters);
     // The whole card opens the pop-up. Delegated on the persistent grid, wired ONCE.
@@ -859,7 +874,7 @@
   // Home = this player's pre-match price (bold), Away = the opponent's. No P&L, no total line, no foot note.
   function avgPriceText(ap, cls) {
     if (!ap) return null;
-    return esc(ap.value) + (ap.n < ap.of ? ' <span class="' + cls + '">(' + esc(String(ap.n)) + '/' + esc(String(ap.of)) + ')</span>' : '');
+    return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value)) + (ap.n < ap.of ? ' <span class="' + cls + '">(' + esc(String(ap.n)) + '/' + esc(String(ap.of)) + ')</span>' : '');
   }
   function statCell(v, label, title) {
     return '<span class="sr-ov-stat"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="sr-ov-stat-v">' + v + '</span>' +
@@ -889,16 +904,19 @@
       statCell(fvTxt, 'Favourite', fv ? 'Shorter price than the opponent in ' + fv.n + ' of the ' + fv.of + ' matches with both prices' : '') +
     '</span>';
   }
-  function modalHeadHtml(st) {
+  // owner 2026-12-01: the two price columns are headed as Head to Head heads them: the player's own mini avatar
+  // (initials, never a photo) over his price, "Opp." over the opponent's (were "Home" / "Away")
+  function modalHeadHtml(st, name) {
     var spec = lineSpecOf(st), H = function (cls, t) { return '<span class="' + cls + '">' + t + '</span>'; };
     return '<div class="sr-mhead' + (spec ? ' sr-mline' : '') + '">' + H('sr-mres', '') + H('sr-mdate', 'Date') + H('sr-mtour', 'Event') +
-      H('sr-mopp', 'Opponent') + H('sr-mscore', 'Score') + H('sr-mp1', 'Home') + H('sr-mp2', 'Away') +
+      H('sr-mopp', 'Opponent') + H('sr-mscore', 'Score') + '<span class="sr-mp1"><span class="sr-mini" title="' + esc((name || 'The player') + '’s price') + '">' + esc(initialsOf(name || '')) + '</span></span>' +
+      '<span class="sr-mp2" title="The opponent’s price">Opp.</span>' +
       (spec ? H('sr-mlinehead', 'Line ' + esc(spec.head)) : '') +
     '</div>';
   }
   function pxCell(cls, v, title) {
     if (_pxState === 'idle' || _pxState === 'loading') return '<span class="' + cls + '"></span>';
-    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + (v == null ? DASH : esc(v.toFixed(2))) + '</span>';
+    return '<span class="' + cls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + (v == null ? DASH : esc((typeof sfOdds === 'function' ? sfOdds(v, v.toFixed(2)) : v.toFixed(2)))) + '</span>';
   }
   // Hover on Home / Away: "{player} 1.64 · {opp} 2.28 · <source>". The source keeps the join's own words, so a snapshot
   // still reads "not a confirmed close" (odds.md) — never the design's blanket "pre-match close".
@@ -915,7 +933,7 @@
         (r.won == null ? '' : ' title="' + (r.won ? 'Won' : 'Lost') + '"') + '></span>';
       var src = srcTitleOf(r);
       var title = r.price != null
-        ? (playerName || 'Player') + ' ' + r.price.toFixed(2) + ' · ' + (r.opponent || 'Opponent') + ' ' + (r.oppPrice != null ? r.oppPrice.toFixed(2) : '—') + (src ? ' · ' + src : '')
+        ? (playerName || 'Player') + ' ' + (typeof sfOdds === 'function' ? sfOdds(r.price, r.price.toFixed(2)) : r.price.toFixed(2)) + ' · ' + (r.opponent || 'Opponent') + ' ' + (r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, r.oppPrice.toFixed(2)) : r.oppPrice.toFixed(2)) : '—') + (src ? ' · ' + src : '')
         : src;
       var tail = '';
       if (spec) {
@@ -956,7 +974,7 @@
     var name = displayName(c.player.key, c.player.name || '');
     return '<div class="sr-ov-head">' + modalHeadInfoHtml(c) +
         '<button class="sr-ov-close" type="button" aria-label="Close">✕</button></div>' +
-      modalHeadHtml(c.streak) +
+      modalHeadHtml(c.streak, name) +
       '<div class="sr-ov-body">' + detailTableHtml(c.streak, name) + '</div>' +
       '<span class="sr-ov-foot"></span>';
   }

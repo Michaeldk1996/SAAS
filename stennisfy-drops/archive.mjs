@@ -2,8 +2,8 @@
 // Turns drops_archive.records (tools/drops-archive.sql: one finished, flagged selection with its recorded pre-match series)
 // into the figures the page draws. Nothing is stored that can be computed; nothing is computed that was not recorded.
 // The readings follow the live page (drops-page.js, .claude/rules/drops.md): prices at 2 dp, half away from zero; the sharp
-// reading is Bet105 without its margin (each Bet105 tick paired with the other side's last Bet105 price at or before it,
-// fair = 1 + own / other; the archive holds no Pinnacle series); soft = the average of the soft books with two prices.
+// reading is Pinnacle's own Oddspapi series where we captured one (founder 2026-12-11), else each Bet105 tick / 0.9956
+// (owner 2026-12-07); soft = the average of the soft books with two prices.
 // A close is the last price before the VERIFIED start only (records.start_at); with none it is null, never a snapshot.
 
 export const SOFT_BOOKS = ['Superbet', 'Napoleon Sports BE'];
@@ -15,20 +15,6 @@ const r2 = (x) => Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-9) / 100;
 export function pts(list) {
   return (list || []).map((p) => ({ t: Date.parse(p[0]), v: Number(p[1]) }))
     .filter((p) => Number.isFinite(p.t) && Number.isFinite(p.v) && p.v >= 1.01).sort((a, b) => a.t - b.t);
-}
-// Bet105 without its margin (the live page's noMargin): one point per tick once both sides have posted
-export function noMargin(own, other) {
-  const ev = own.map((p) => ({ t: p.t, s: p.v })).concat(other.map((p) => ({ t: p.t, o: p.v }))).sort((a, b) => a.t - b.t);
-  let s = null, o = null; const out = [];
-  for (const e of ev) {
-    if (e.s != null) s = e.s; if (e.o != null) o = e.o;
-    if (s == null || o == null) continue;
-    const v = 1 + s / o, last = out[out.length - 1];
-    if (last && last.t === e.t) { last.v = v; continue; }
-    if (last && r2(last.v) === r2(v)) continue;
-    out.push({ t: e.t, v });
-  }
-  return out;
 }
 // the largest single step down from one recorded price to the next (on the 2 dp prices)
 export function bigStep(series) {
@@ -89,7 +75,10 @@ export function scoreOf(fixture, sideFirst) {
 export function summarise(rec, fixture) {
   const books = rec.books || {}, verified = !!rec.start_at;
   const own = (b) => pts(books[b] && books[b].side), oth = (b) => pts(books[b] && books[b].other);
-  const sharp = bookReading(noMargin(own('Bet105'), oth('Bet105')), verified);
+  // founder 2026-12-11: the sharp line is Pinnacle's own Oddspapi series (rec.pin, two prices or more: its real opener at
+  // its real time), else Pinnacle = Bet105 / 0.9956 (owner 2026-12-07; drops-page.js PIN_LIVE). One source, never spliced.
+  const pin = pts(rec.pin), pinOwn = pin.length > 1;
+  const sharp = bookReading(pinOwn ? pin : own('Bet105').map((p) => ({ t: p.t, v: p.v / 0.9956 })), verified);
   const soft = SOFT_BOOKS.map((b) => ({ b, r: bookReading(own(b), verified) })).filter((x) => x.r && x.r.two);
   let softR = null;
   if (soft.length) {
@@ -99,6 +88,7 @@ export function summarise(rec, fixture) {
       step: best ? best.r.step : null, two: true, book: soft.length === 1 ? soft[0].b : 'avg', series: softAvgSeries(soft.map((x) => x.r.series)) };
   }
   const sh = sharp && sharp.two ? out(sharp) : null, so = softR ? out(softR) : null;
+  if (sh) sh.src = pinOwn ? 'Pinnacle' : 'Bet105';
   if (so) so.book = softR.book;
   const lagMin = sh && so && sh.mv && so.mv ? Math.round((Date.parse(so.mv.at) - Date.parse(sh.mv.at)) / 60000) : null;
   return { key: rec.key, eventKey: rec.event_key, playerA: rec.player_a, playerB: rec.player_b, side: rec.side,

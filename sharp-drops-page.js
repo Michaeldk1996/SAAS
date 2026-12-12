@@ -1,9 +1,9 @@
 /* sharp-drops-page.js — Sharp drop alerts (founder 2026-11-14; rules .claude/rules/sharp-drops.md).
- * Beta: admins only (isBspAdmin), opened through #sharp — no rail row yet. Built on the site tokens; to be redrawn by
+ * Beta: admins only (isStennisfyAdmin), opened through #sharp — no rail row yet. Built on the site tokens; to be redrawn by
  * Claude Design. Three blocks:
  *   1. Telegram — the member's link code (saved on his account) and the bot's link state (written by the member sync).
  *   2. Settings — levels, drop, price, time before the start, move shape, books, daily cap, quiet hours; saved to
- *      users/{uid}.sharpDrops through BSP.updateProfile, cleaned by SharpDropsCore (the engine's own filter).
+ *      users/{uid}.sharpDrops through Stennisfy.updateProfile, cleaned by SharpDropsCore (the engine's own filter).
  *   3. Record — every alert of the last 60 days from public.sharp_feed (graded on the Oddspapi Pinnacle close),
  *      filtered by the settings on screen. Nothing here computes a price: every figure is the engine's row, or a dash.
  */
@@ -11,16 +11,16 @@
   'use strict';
   var C = window.SharpDropsCore;
   if (!C) return;
-  var BOT_NAME = '';                 // the bot's @username once the members' bot exists; '' = the drop bot (beta)
+  var BOT_NAME = 'StennisfyBot';     // the alerts bot members link (owner 2026-12-07: the drop bot, @StennisfyBot)
   var DASH = '—', REFRESH_MS = 60000;
   var S = { active: false, feed: null, failed: false, draft: null, saved: null, status: '', timer: null, fixture: null };
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function root() { return document.getElementById('sharpRoot'); }
-  function user() { return window.BSP && BSP.currentUser ? BSP.currentUser() : null; }
-  function isAdmin() { return S.fixture ? true : (typeof window.isBspAdmin === 'function' && window.isBspAdmin()); }
+  function user() { return window.Stennisfy && Stennisfy.currentUser ? Stennisfy.currentUser() : null; }
+  function isAdmin() { return S.fixture ? true : (typeof window.isStennisfyAdmin === 'function' && window.isStennisfyAdmin()); }
   function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
-  function px(v) { return v == null || !isFinite(v) ? DASH : Number(v).toFixed(2); }
+  function px(v) { return v == null || !isFinite(v) ? DASH : (typeof sfOdds === 'function' ? sfOdds(v, Number(v).toFixed(2)) : Number(v).toFixed(2)); }
   function sgn(v, d, u) { if (v == null || !isFinite(v)) return DASH; var n = Number(v); return (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(d) + (u || ''); }
   function when(iso) {
     var d = new Date(iso); if (isNaN(d)) return DASH;
@@ -46,16 +46,16 @@
   }
   // the first visit makes the link code and saves the founder's default rule with it
   function ensureCode() {
-    if (S.fixture || code() || !user() || !window.BSP || S._making) return;
+    if (S.fixture || code() || !user() || !window.Stennisfy || S._making) return;
     S._making = true;
-    BSP.updateProfile({ sharpDrops: { settings: draft(), linkCode: C.newCode(), tz: tz() } })
+    Stennisfy.updateProfile({ sharpDrops: { settings: draft(), linkCode: C.newCode(), tz: tz() } })
       .then(function () { S._making = false; render(); }, function () { S._making = false; S.status = 'Could not create your link code. Reload to try again.'; render(); });
   }
   function save() {
     if (S.fixture) { S.saved = JSON.stringify(S.draft); S.status = 'Saved.'; render(); return; }
-    if (!window.BSP) return;
+    if (!window.Stennisfy) return;
     S.status = 'Saving…'; render();
-    BSP.updateProfile({ sharpDrops: { settings: S.draft, linkCode: code() || C.newCode(), tz: tz() } })
+    Stennisfy.updateProfile({ sharpDrops: { settings: S.draft, linkCode: code() || C.newCode(), tz: tz() } })
       .then(function () { S.saved = JSON.stringify(S.draft); S.status = 'Saved. Alerts follow these settings within 10 minutes.'; render(); },
             function () { S.status = 'Could not save. Check your connection and try again.'; render(); });
   }
@@ -74,12 +74,12 @@
     var stats = [
       ['Alerts', String(rows.length)],
       ['Won · Lost', g.length ? w + ' · ' + (g.length - w) : DASH],
-      ['ROI at Bet105', g.length ? sgn(100 * pl / g.length, 1, '%') : DASH],
+      ['ROI at Pinnacle', g.length ? sgn(100 * pl / g.length, 1, '%') : DASH],
       ['Edge vs close', ed.length ? sgn(ed.reduce(function (s, r) { return s + Number(r.edge); }, 0) / ed.length, 1, '%') : DASH],
       ['Updated', S.feed && S.feed.generatedAt ? new Date(S.feed.generatedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : DASH]
     ];
     return '<div class="sfh sd-head"><div class="sfh__text"><h1 class="sfh__title">Sharp drops</h1>'
-      + '<p class="sfh__sub">Fast Bet105 drops before a match, sent to your Telegram, graded on the Pinnacle close'
+      + '<p class="sfh__sub">Fast Pinnacle drops before a match, sent to your Telegram, graded on the Pinnacle close'
       + '<span class="sfh__tail"> · Beta · your settings, last 60 days</span></p></div>'
       + '<div class="sfh__stats">' + stats.map(function (s) {
         return '<div class="sfh__stat"><span class="sfh__l">' + s[0] + '</span><span class="sfh__v' + (s[1] === DASH ? ' sfh__v--none' : '') + '">' + esc(s[1]) + '</span></div>';
@@ -95,7 +95,7 @@
       + (tg.linked ? '' : '<p class="sd-note">Open ' + bot + ' in Telegram and send this message once:</p>'
          + '<div class="sd-code"><code id="sdCode">' + (c ? '/start ' + esc(c) : 'Creating your code…') + '</code>'
          + (c ? '<button type="button" class="sd-btn sd-btn--quiet" data-act="copy">Copy</button>' : '') + '</div>'
-         + '<p class="sd-note">Linking takes up to 10 minutes. Send /stop to the bot to pause alerts.</p>')
+         + '<p class="sd-note">Linking takes about a minute. Send /stop to the bot to pause alerts.</p>')
       + '</section>';
   }
   function settingsCard() {
@@ -105,7 +105,8 @@
     }).join('');
     var books = C.BOOKS.map(function (b) {
       return '<button type="button" class="sd-chip" data-book="' + esc(b.name) + '" aria-pressed="' + (s.books.indexOf(b.name) >= 0) + '"'
-        + (b.live ? '' : ' disabled title="No feed yet"') + '>' + esc(b.name) + (b.live ? (b.note ? ' <small>' + esc(b.note) + '</small>' : '') : ' <small>soon</small>') + '</button>';
+        + (b.live ? '' : ' disabled title="No feed yet"') + '>' + (b.name === 'Bet105' ? (typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '') : '') + esc(b.name === 'Bet105' ? 'Pinnacle' : b.name) +   // owner 2026-12-07: label only, the setting keeps Bet105
+        (b.live ? (b.note ? ' <small>' + esc(b.note) + '</small>' : '') : ' <small>soon</small>') + '</button>';
     }).join('');
     return '<section class="sd-card sd-set" aria-label="Alert settings">'
       + '<div class="sd-row sd-row--top"><div class="sd-cap">Your alerts</div>'
@@ -113,7 +114,7 @@
       + '<div class="sd-field"><span class="sd-cap">Levels</span><div class="sd-chips">' + levels + '</div></div>'
       + '<div class="sd-field"><span class="sd-cap">Price drop within 5 minutes</span>' + seg('drop', C.DROP_BANDS, bandId(C.DROP_BANDS, s.dropMin, s.dropMax))
       + '<span class="sd-note">Drops over 6% usually come back before the start.</span></div>'
-      + '<div class="sd-field"><span class="sd-cap">Bet105 price after the drop</span>' + seg('price', C.PRICE_BANDS, bandId(C.PRICE_BANDS, s.priceMin, s.priceMax)) + '</div>'
+      + '<div class="sd-field"><span class="sd-cap">Pinnacle price after the drop</span>' + seg('price', C.PRICE_BANDS, bandId(C.PRICE_BANDS, s.priceMin, s.priceMax)) + '</div>'
       + '<div class="sd-field"><span class="sd-cap">How long before the start</span>'
       + seg('window', C.WINDOWS.map(function (w) { return { id: String(w), label: w < 60 ? w + ' min' : (w / 60) + ' h' }; }), String(s.windowMin)) + '</div>'
       + '<div class="sd-field"><span class="sd-cap">Move shape</span>' + seg('shape', [{ id: 'any', label: 'Any' }, { id: 'steps', label: '2+ steps only' }], s.stepsOnly ? 'steps' : 'any')
@@ -135,7 +136,7 @@
     else if (!S.feed) body = '<p class="sd-empty">Loading the record…</p>';
     else if (!rows.length) body = '<p class="sd-empty">No alerts match these settings in the last 60 days yet.</p>';
     else body = '<div class="sd-scroll"><table class="sd-table"><thead><tr><th>Alert</th><th>Level</th><th>Backed</th><th>Event</th>'
-      + '<th class="n">Bet105</th><th class="n">Drop</th><th class="n">Bet at</th><th class="n">Kalshi</th><th class="n">Close</th>'
+      + '<th class="n">Pinnacle</th><th class="n">Drop</th><th class="n">Bet at</th><th class="n">Kalshi</th><th class="n">Close</th>'
       + '<th class="n">Edge</th><th>Result</th><th class="n">P&amp;L</th></tr></thead><tbody>' + rows.slice(0, 100).map(function (r) {
         var lv = (C.LEVELS.find(function (l) { return l.code === r.level; }) || { label: r.level }).label;
         var res = r.result === 'W' || r.result === 'L' ? '<span class="sd-res sd-res--' + r.result + '">' + r.result + '</span>'
@@ -150,7 +151,7 @@
       + (rows.length > 100 ? '<p class="sd-note">Showing the newest 100 of ' + rows.length + '.</p>' : '');
     return '<section class="sd-card sd-rec" aria-label="Record"><div class="sd-cap">Record · your settings</div>'
       + '<p class="sd-note">Every alert stays in the record, winners and losers. Close = the Pinnacle closing price (Oddspapi); '
-      + 'edge = the bet-at price against it; P&amp;L = 1 unit at the Bet105 price at the alert.</p>' + body + '</section>';
+      + 'edge = the bet-at price against it; P&amp;L = 1 unit at the Pinnacle price at the alert.</p>' + body + '</section>';
   }
   function render() {
     var el = root(); if (!el) return;
@@ -213,7 +214,8 @@
     var el = root(); if (!el || el._sdWired) return; el._sdWired = true;
     el.addEventListener('click', onClick); el.addEventListener('change', onChange);
   }
-  if (window.BSP && BSP.onAuthChange) BSP.onAuthChange(function () { S.draft = null; if (S.active) render(); });
+  // an injected fixture stands in for the account: a sign-in event that resolves late (the test's, 2026-12-09) leaves it alone
+  if (window.Stennisfy && Stennisfy.onAuthChange) Stennisfy.onAuthChange(function () { if (S.fixture) return; S.draft = null; if (S.active) render(); });
   // tests inject a fixture: { user: {settings, linkCode, telegram}, feed: {generatedAt, alerts} }
   function inject(fx) { S.fixture = fx; S.draft = null; S.feed = fx.feed; if (S.timer) { clearInterval(S.timer); S.timer = null; } wire(); render(); }
   window.SharpDropsPage = { setActive: setActive, render: render, _inject: inject, _state: S };

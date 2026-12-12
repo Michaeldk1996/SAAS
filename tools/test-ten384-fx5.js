@@ -230,7 +230,7 @@ H.check('4 · Court speed match list: the opponent through the same rule ("J. J.
   const bands = withState(I, { speedSurf: 'all' }, () => I.speedBands(p));
   const open = bands.filter(b => b.won + b.lost >= 5)[0];
   assert(open, 'no band opens — vacuous');
-  const t = T(withState(I, { key: p.key, speedSurf: 'all', speedBand: open.band.id }, () => I.renderSpeedModal(p)));
+  const t = T(withState(I, { key: p.key, speedSurf: 'all', speedBand: open.band.id, spdBand: 'fast' }, () => I.renderSpeedModal(p)));   // rows start closed (founder 2026-11-29): open one
   assert(/J\. J\. Wolf/.test(t), 'the match list prints no "J. J. Wolf"');
   assert(!/J\.J\. Wolf/.test(t), 'the match list prints the raw "J.J. Wolf"');
 });

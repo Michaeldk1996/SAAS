@@ -176,5 +176,44 @@ check('10. the qualifying backfill keeps the archive\'s own keys only; a fixture
   assert.deepStrictEqual(got, { 1: 1, 2: 0 });
 });
 
+// Weekly archive job (founder 2026-12-11). Mutation: drop the grace (always store empty) or never store empty → red.
+check('11. an empty week is re-asked for EMPTY_GRACE_DAYS, then stored', () => {
+  const day = d => new Date(Date.parse('2026-12-11T00:00:00Z') - d * 864e5).toISOString().slice(0, 10);
+  assert.strictEqual(sweep.EMPTY_GRACE_DAYS, 21);
+  assert.strictEqual(sweep.emptyPending({ stop: day(20) }, '2026-12-11'), true, 'a recent empty week would be frozen as {}');
+  assert.strictEqual(sweep.emptyPending({ stop: day(22) }, '2026-12-11'), false, 'an old empty week would be re-asked forever');
+});
+// Mutation: missingWeeks ignores the file on disk, or stops leaving out the pending weeks → red.
+check('12. missingWeeks = settled weeks without a file, minus the pending empty ones', () => withScratch(() => {
+  sweep.writeWeek('boxscore-archive', 265, '2024-03-01', {});
+  const m = sweep.missingWeeks('2024-03-01', '2024-03-21', [265], 'boxscore-archive', new Set(['265-2024-03-15']));
+  assert.deepStrictEqual(m, ['265-2024-03-08']);
+}));
+
+// The real tool against a fake feed (a --require preload replaces fetch). Mutation: exit 0 after a failed page, or
+// write a recent empty week → red.
+check('13. the sweep exits 1 on a failed page and never stores a recent empty week', () => withScratch(dir => {
+  const cp = require('child_process');
+  const pre = path.join(dir, 'fake-fetch.js');
+  fs.writeFileSync(pre, `globalThis.fetch = async (u) => { const s = new URL(u).searchParams.get('date_start');
+    if (s === process.env.FAIL_START) return { ok: false, status: 500 };
+    return { ok: true, json: async () => ({ success: 1, result: [] }) }; };`);
+  const today = new Date().toISOString().slice(0, 10);
+  const from = new Date(Date.parse(today) - 70 * 864e5).toISOString().slice(0, 10);
+  const run = fail => cp.spawnSync(process.execPath, ['--require', pre, path.join(ROOT, 'tools', 'tier-page-sweep.js'),
+    `--from=${from}`, '--tiers=265', `--dir=${path.join(dir, 'arch')}`], { env: { ...process.env, API_TENNIS_KEY: 'x', FAIL_START: fail || '' }, encoding: 'utf8' });
+  const weeks = sweep.planWindows(from, sweep.lastSettledDay(today), [265], () => false).map(p => p.w);
+  const ok = run();
+  assert.strictEqual(ok.status, 0, ok.stdout + ok.stderr);
+  for (const w of weeks) {
+    const has = fs.existsSync(sweep.weekPath(path.join(dir, 'arch'), 265, w.start));
+    assert.strictEqual(has, !sweep.emptyPending(w, today), `week ${w.start}: written=${has}`);
+  }
+  fs.rmSync(path.join(dir, 'arch'), { recursive: true });
+  const bad = run(weeks[0].start);
+  assert.strictEqual(bad.status, 1, 'a failed page must fail the run');
+  assert.match(bad.stderr, new RegExp(`265-${weeks[0].start}`));
+}));
+
 console.log(`\ntest-ten323-tier-sweep: ${pass} passed, ${fails.length} failed`);
 if (fails.length) process.exit(1);

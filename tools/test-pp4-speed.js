@@ -79,15 +79,15 @@ const checks = {
     assert(/^\d+ of \d+ matches$/.test(title), 'the title sample is not "n of m matches": ' + title);
     assert(/vs unfiltered/.test(html), 'the gap does not compare with the unfiltered band');
   },
-  // founder 2026-11-19: the open row's four tiles are On the price · As favourite · As underdog · Deciding sets; no Vs tour
+  // founder 2026-11-19: the open row's four tiles are Backing him (founder 2026-11-29; was "On the price") · As favourite · As underdog · Deciding sets; no Vs tour
   detail(html) {
-    const det = (html.match(/data-pp2-spd="detail"[\s\S]*?(?=<div style="max-height)/) || [''])[0];
-    const got = (T(det).match(/Vs tour|On the price|As favourite|As underdog|Deciding sets/g) || []);
-    assert.deepStrictEqual(got, ['On the price', 'As favourite', 'As underdog', 'Deciding sets'], 'the four tiles');
+    const det = (html.match(/data-pp2-spd="detail"[\s\S]*?(?=<div class="pp2-tscroll")/) || [''])[0];   // founder 2026-12-10: the band opens in a box; the list is its scroller
+    const got = (T(det).match(/Vs tour|Backing him|As favourite|As underdog|Deciding sets/g) || []);
+    assert.deepStrictEqual(got, ['Backing him', 'As favourite', 'As underdog', 'Deciding sets'], 'the four tiles');
     assert(/% won/.test(T(det)), 'As favourite / underdog carry no win rate');
     assert(/grid-template-columns:58px 22px minmax\(0,1\.1fr\) 46px 50px minmax\(0,1\.3fr\) 52px 52px;gap:0;/.test(html), 'the match grid');
     assert(/data-pp2-spdgroup="1"[\s\S]*?data-evsp="1"[\s\S]*?>Speed<\/span>/.test(html), 'the group line has no speed chip');   // final 2026-11-26: the lifted Speed chip
-    assert(/[+−]\d+\.\du\b/.test(T(html)) && /on the price/.test(T(html)), 'no units on the price');
+    assert(/[+−]\d+\.\d%/.test(T(html)) && /backing him/.test(T(html)) && !/[+−]\d+\.\du\b/.test(T(html)), 'no yield backing him, or units are back');   // founder 2026-12-10: %, never units
   },
 };
 // ── the checks on the shipped renderer
@@ -95,7 +95,7 @@ H.check('1 · the v5 filter card (Window · Surface · Filters), no Applied row 
   const html = render();
   checks.bar(html);
   assert(!/data-pp2-applied=/.test(html), 'an Applied row with no hidden filter on');
-  assert.strictEqual((I.MODAL_TITLE_COUNT || {}).speed(p), I.spdPool(p).length + ' matches', 'the unfiltered title sample');
+  assert.strictEqual((I.MODAL_TITLE_COUNT || {}).speed(p), '', 'the unfiltered title repeats the count the Career line already shows (founder 2026-11-29)');
 });
 H.check('2 · the Filters popover: Price role, Altitude (no archetype, no Level, ATP only); every count = the rows it keeps', () => {
   checks.popover(render({ fmOpen: 'spd' }));
@@ -140,13 +140,20 @@ H.check('6 · the open row: four tiles (no Vs tour), the grid, the group line; a
   const row = html.slice(html.indexOf('data-pp2-wo-row="1"'), html.indexOf('data-pp2-wo-row="1"') + 1200);
   assert(/title="Walkover against him · he withdrew"[^>]*background:var\(--neg\)/.test(row), 'the walkover row has no red result bullet');
 });
-H.check('7 · accordion: Fast open by default, "none" shuts all three; a thin band is a dash and never opens', () => {
+H.check('7 · accordion: all closed by default, a click opens one, "none" shuts all three; a thin band is a dash and never opens', () => {
   I.resetState(KEY);
   const h0 = render();
-  assert.strictEqual((h0.match(/data-pp2-spd="detail"/g) || []).length, 1, 'not exactly one open row by default');
+  // founder 2026-11-29: all three rows start closed; a click opens exactly one
+  assert.strictEqual((h0.match(/data-pp2-spd="detail"/g) || []).length, 0, 'a row is open by default');
+  assert.strictEqual((render({ spdBand: 'fast' }).match(/data-pp2-spd="detail"/g) || []).length, 1, 'not exactly one open row after a click on Fast');
   assert(!/data-pp2-spd="detail"/.test(render({ spdBand: 'none' })), 'a row is open after the open row was clicked shut');
   const src = fs.readFileSync(process.env.PP4_SRC || path.join(L.ROOT, 'player-profile-v2.js'), 'utf8');
-  assert(/kind === 'spd-band'\) \{ state\.spdBand = el\.getAttribute\('data-open'\) === '1' \? 'none' : v; \}/.test(src), 'a click on the open row does not shut it');
+  // founder 2026-12-10: the band's matches open in a box on top (as the tournament history); its X and its scrim carry data-open="1"
+  assert(/state\.spdBand = el\.getAttribute\('data-open'\) === '1' \? 'none' : v;/.test(src), 'the box X / scrim does not shut it');
+  const openH = render({ spdBand: 'fast' });
+  assert(/data-pp2-spdscrim="1" style="position:fixed;/.test(openH) && /data-pp2-spd="detail" data-pp2="card"/.test(openH), 'the band does not open in a box on top');
+  assert(/>Fast courts<\/span>/.test(openH) && /aria-label="Close"/.test(openH.slice(openH.indexOf('data-pp2-spd="detail"'))), 'the box has no title or close button');
+  assert(/if \(el\.getAttribute\('data-pp2-spdscrim'\) && e\.target !== el\) return;/.test(src), 'a click inside the box would close it');
   let thin = 0;
   for (const surf of ['all', 'Hard', 'Clay', 'Grass', 'Indoors']) for (const role of ['all', 'fav', 'dog']) {
     const st = { spdSurf: surf, spdRole: role };

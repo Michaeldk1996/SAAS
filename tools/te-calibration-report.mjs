@@ -12,10 +12,11 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import Devig from '../devig.js';
 
 export const GATE_PP = 0.30, GATE_N = 30;
 export const LEVELS = { 'atp-q': 'ATP qualifying', ch: 'Challenger', 'ch-q': 'Challenger qualifying', 'atp-x': 'ATP events Tennis-Data lacks' };
-const novig = (a, b) => (1 / a) / (1 / a + 1 / b);
+const novig = (a, b) => Devig.fairChance(a, b);
 const q = (a, p) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const med = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 

@@ -195,6 +195,10 @@ const CHECKS = {
     if (rows !== B.I.events().length) return `rail rows ${rows} != events ${B.I.events().length}`;
     if (!(/This week/.test(e) && /Season/.test(e)) || /tt-ov-row /.test(e)) return 'empty search must keep both heads and no rows';
     if (!(/Madrid/.test(f) && !/Wimbledon/.test(f))) return 'search does not filter';
+    // owner 2026-11-30: the figures are labelled; the off-week line never shows under a search
+    if (!/<span>Season<\/span><span>Court speed<\/span>/.test(all)) return 'the rail figures are not labelled Court speed';
+    if (/No tournament this week/.test(e) || /No tournament this week/.test(f)) return 'a search prints the off-week line';
+    if (/No tournament this week/.test(all) !== !/This week<\/div><div class="tt-ov-row /.test(all)) return 'the off-week line does not follow an empty week';
     const names = B.I.events().map(t => t.name), cat = vm.runInNewContext(constSource('TOURNAMENT_CATALOG') + ';TOURNAMENT_CATALOG').map(t => t.name);
     const ix = names.map(n => cat.indexOf(n)).filter(x => x >= 0);
     return ix.every((x, i) => i === 0 || x > ix[i - 1]) ? null : 'rail is not in catalog order';

@@ -751,7 +751,7 @@ function markSharedCandidates(work) {
 
 // The page's own identity block (player-classic.cgi carries it as plain vars).
 function pageMeta(html) {
-  const v = name => { const m = html.match(new RegExp('var ' + name + "\\s*=\\s*'([^']*)'")); return m ? m[1] : null; };
+  const v = name => { const m = html.match(new RegExp('var ' + name + "\\s*=\\s*(['\"])(.*?)\\1")); return m ? m[2] : null; };   // either quote: the pages moved to double quotes and every string var read null
   const n = name => { const m = html.match(new RegExp('var ' + name + '\\s*=\\s*(\\d+)')); return m ? +m[1] : null; };
   // Founder 2026-11-09 (profile v2): the identity line's "R / 2HBH" — the page's own hand ('R' | 'L'; 'U' = unknown)
   // and backhand ('1' | '2'; '' = unknown). Anything else is null, never a guess.

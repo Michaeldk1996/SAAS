@@ -69,7 +69,9 @@ const MUTANTS = [
   ['model: the prediction-market verdict dropped', PAGE, "return f.find(x => /sharp/i.test(x.type)) ? 'Sharp value' : pred(s) ? 'Prediction market value' :", "return f.find(x => /sharp/i.test(x.type)) ? 'Sharp value' : false ? 'Prediction market value' :"],
   // Market edge
   ['market edge: the tiles read another band than today\'s', MA2, 'b = ready && M.tb >= 0 ? M.bands[M.tb] : null', 'b = ready && M.tb >= 0 ? M.bands[0] : null'],
-  ['market edge: the gate dropped (a stake beside two dashes)', MA2, "return { t: R.txt, c: R.mode === 'full' ? c : meGrey }; };", 'return { t: txt || DASH, c }; };'],
+  ['market edge: the gate dropped (a stake beside two dashes)', MA2, "return { t: R.txt, c: R.mode === 'full' || (ret && R.mode === 'small') ? c : meGrey }; };", 'return { t: txt || DASH, c }; };'],
+  // owner 2026-12-06: Hot lines only from 3 comparable meetings (the Key factors card too)
+  ['H2H: Hot lines drawn under 3 comparable meetings', MA2, "const hotBox = HM.mode !== 'rank' ? '' : '<div", "const hotBox = false ? '' : '<div"],
   // Weather
   ['weather: the box reads the card\'s own field, not the Weather tab\'s model', MA2, 'at = vm && !vm.indoor && !vm.unavail ? vm.at : null;', 'at = vm && !vm.indoor && !vm.unavail ? { temp: m.weather && m.weather.temperature } : null;'],
   ['Q14: "usual" back on the court speed box', MA2, "P.detail ? P.detail.charAt(0).toUpperCase() + P.detail.slice(1) : ''", "'usual'"],

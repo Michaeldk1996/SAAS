@@ -1,7 +1,7 @@
 // Dropping Odds — final design (handoff design_handoff_dropping_odds_final_2026-11-27, LOCKED; founder rulings 2026-11-28)
 // on the v2 model (sharp vs soft, founder 2026-11-23). The desktop page and the price history box are the design file's
 // markup, compiled into drops-page.js (dc/compile.mjs: dcDesk / dcDrawer) and filled by the ported view logic
-// (pageVals / drawerVals); the phone list keeps the v2 layout (the final days changed desktop only, README §7).
+// (pageVals / drawerVals); the phone page is the file's isMob block, compiled the same way (dcMob).
 // Executed on a frozen slice of the real drops feed (tools/fixtures/drops-v2.json, captured 23 Nov 2026) plus one
 // synthetic ATP selection with a board card and a Pinnacle chart. Rules: .claude/rules/drops.md.
 // Mutants: tools/test-drops-v2-mutants.js (DROPSV2_SRC / DROPSV2_CSS swap in a mutated copy).
@@ -17,7 +17,8 @@ const CSS = process.env.DROPSV2_CSS ? fs.readFileSync(process.env.DROPSV2_CSS, '
 const FIX = JSON.parse(read('tools/fixtures/drops-v2.json'));
 const NOW = Date.parse(FIX.now);
 const H = 3600e3;
-const M = (() => { const mod = { exports: {} }; vm.runInNewContext(SRC, { module: mod, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, parseFloat, RegExp }); return mod.exports; })();
+const DEVIG = createRequire(import.meta.url)('./devig.js');
+const M = (() => { const mod = { exports: {} }; vm.runInNewContext(SRC, { module: mod, window: { Devig: DEVIG }, Intl, Date, Math, JSON, String, Number, Object, Array, isFinite, parseFloat, RegExp }); return mod.exports; })();
 
 // the synthetic ATP selection: Alan Alpha v Bruno Beta, Pinnacle 2.12 -> 1.46 on the board card (README's own example)
 const iso = (h) => new Date(NOW - h * H).toISOString();
@@ -31,14 +32,14 @@ const CARD = { id: 'upcoming-999', p1: 'A. Alpha', p2: 'B. Beta', p1Key: 11, p2K
 const CHART = { books: { 'Pinnacle +30s': { p1: [[iso(22), 2.12], [iso(8), 1.9], [iso(4), 1.46]], p2: [[iso(22), 1.8], [iso(4), 2.85]] } },
   meta: { 'Pinnacle +30s': { source: 'Oddspapi', checkedAt: iso(0.2) } } };
 
-function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null } = {}) {
+function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP_LINE]), ageS = 10, reachable = true, tz = 'UTC', board = [CARD], width = 1440, archive = null, clock = null, shard = null, atpDefault = false } = {}) {
   const mk = () => { const o = { _h: '', _l: {}, addEventListener(t, f) { (o._l[t] = o._l[t] || []).push(f); }, contains: () => false, querySelectorAll: () => [], querySelector: () => null,
     closest: () => ({ classList: { contains: () => true } }) }; Object.defineProperty(o, 'innerHTML', { get: () => o._h, set: (v) => { o._h = v; } }); return o; };
   const root = mk(), ov = mk(); ov.remove = () => { mounted = false; };
   let mounted = false; const timers = []; const winL = {};
   const status = { generatedAt: new Date(NOW - ageS * 1000).toISOString(), serverNow: new Date(NOW).toISOString(), ageS };
   const res = (b) => ({ status: 200, ok: true, headers: { get: () => '"e"' }, json: async () => b });
-  class FD extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } }
+  class FD extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return clock ? clock() : NOW; } }
   const sb = {
     document: { readyState: 'complete', activeElement: null, querySelector: () => null, addEventListener() {}, head: { appendChild() {} },
       getElementById: (id) => (id === 'dropsRoot' ? root : id === 'do3Overlay' ? (mounted ? ov : null) : id === 'dropsTabBtn' ? { style: {} } : null),
@@ -48,7 +49,8 @@ function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP
     cardStartMs: () => NOW + 6 * H, openAnalysisModal: (id) => { sb._opened = id; }, requestAnimationFrame: (f) => f(), innerWidth: width, scrollTo() {},
     newsPlayerName: (k, n) => ({ 11: 'A. Alpha-Profile', 22: 'B. Beta-Profile' }[k] || n), sfEventName: (raw) => (raw === 'ATP Testville' ? 'Testville Open' : raw),
     playerPhotoImg: (k, n) => '<img class="sf-ph" data-key="' + k + '" alt="' + n + '">',
-    ensureOddsMovement: async (m) => { m._oddsLoaded = true; m.oddsMovement = { chart: CHART }; },
+    ensureOddsMovement: async (m) => { m._oddsLoaded = true; m.oddsMovement = { chart: shard ? shard.chart() : CHART }; if (shard) shard.asks++; },
+    forgetOddsShard: shard ? (m) => { shard.forgets++; m._oddsLoaded = false; } : undefined,
     fetch: async (u) => { if (!reachable) throw new Error('down'); if (String(u).endsWith('/archive.json')) { if (!archive) throw new Error('no archive'); return res(archive); }
       return res(String(u).endsWith('/status.json') ? status : { schema: 1, windowHours: 72, rows, lines }); },
     setTimeout: (f, ms) => { timers.push(ms); return timers.length; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
@@ -61,7 +63,7 @@ function boot({ rows = FIX.rows.concat([ATP_ROW]), lines = FIX.lines.concat([ATP
     root._l.click.forEach((f) => f({ target: { closest: () => el }, stopPropagation() {}, preventDefault() {} })); await flush(); };
   const ev = { stopPropagation() {}, preventDefault() {}, currentTarget: { getBoundingClientRect: () => ({ left: 0, width: 1000 }) } };
   return { D, st: D._state, root, ov, timers, flush, act, sb, winL, ev,
-    start: async () => { D.setActive(true); await flush(); D._state.metaSig = null; D.setActive(true); await flush(); return root.innerHTML; } };
+    start: async () => { D._state.S.tierAuto = !!atpDefault;   /* most tests read every tier; the ATP default has its own test */ D.setActive(true); await flush(); D._state.metaSig = null; D.setActive(true); await flush(); return root.innerHTML; } };
 }
 const sel = (st, re) => st.sels.find((s) => re.test(s.side));
 const kinds = (list, btype) => list.map((s) => { const c = M.calc(s.bk); return btype === 'soft' ? c.soft.r : c.sharp; });
@@ -76,11 +78,26 @@ test('readings: every %, implied and pts figure from the two prices shown (READM
 });
 
 test('soft reading: the average of soft books with two prices, "n of m soft books down"; prediction markets are never soft', () => {
-  const c = M.calc({ Superbet: { first: 4.05, now: 2.92 }, 'Napoleon Sports BE': { first: 4.10, now: 2.90 }, Bet105: { first: 4.0, now: 3.1 }, Polymarket: { first: 4.2, now: 3.3 } });
+  const c = M.calc({ Superbet: { first: 4.05, now: 2.92 }, bet365: { first: 4.10, now: 2.90 }, Bet105: { first: 4.0, now: 3.1 }, Polymarket: { first: 4.2, now: 3.3 } });
   assert.equal(c.soft.lead, 'avg'); assert.equal(c.soft.r.o, 4.08); assert.equal(c.soft.r.n, 2.91); assert.equal(c.soft.quotes, 2);
   assert.equal(M.softCount(c), '2 of 2 soft books down'); assert.equal(c.sharp.kind, 'none', 'never the soft figure in the sharp slot');
   assert.equal(c.best.book, 'Polymarket', 'best now across every quoting book and market (the file\'s allNames)');
   assert.equal(JSON.stringify(M.PRED_BOOKS.map((b) => b[0])), '["Polymarket","Kalshi"]');
+});
+
+test('prediction market line: a 5-minute time-weighted median drops best-ask flicker and a stray first offer', () => {
+  const S = (pts) => pts.map(([t, v]) => ({ t: t * 1000, v }));
+  const open = M.smoothMed(S([[0, 1.042], [15, 2.564], [735, 2.041], [1500, 2.04]]), 1800000);
+  assert.equal(open[0].v, 2.564, 'a stray first offer held 15 s is not the opening');
+  const flick = []; for (let i = 0; i < 40; i++) flick.push([i * 15, i % 4 === 3 ? 2.632 : 2.439]);
+  assert.equal(M.smoothMed(S(flick), 600000).length, 1, 'a price that flickers back every minute draws as one level');
+  const move = M.smoothMed(S([[0, 2.5], [600, 2.0]]), 1200000);
+  assert.equal(JSON.stringify(move.map((p) => p.v)), '[2.5,2]', 'a real move held for minutes still shows');
+});
+
+test('feed names: the endpoint\'s Bet365 is read as bet365', () => {
+  const sel = M.buildSelections([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: ATP_LINE.books.Bet105 } }], [ATP_ROW], NOW);
+  assert.ok(sel.some((x) => x.bk.bet365), 'the feed\'s Bet365 is read as bet365');
 });
 
 test('selections: one per match side from the endpoint lines; the side\'s own line wins; roster books only; 24 h quoting; nothing at or after the cut', () => {
@@ -88,13 +105,24 @@ test('selections: one per match side from the endpoint lines; the side\'s own li
   const ids = new Set(s.map((x) => x.id)); assert.equal(ids.size, s.length, 'one row per selection');
   const v = s.find((x) => /Villanueva/.test(x.side)), o = s.find((x) => /Alcala/.test(x.side));
   assert.ok(v && o, 'both sides of the match'); assert.notDeepEqual(v.bk.Superbet.series, o.bk.Superbet.series);
-  assert.ok(s.every((x) => Object.keys(x.bk).every((b) => b === '_b105nm' || M.BOOK_NAMES3().includes(b))), 'only books the page has a source for');
+  assert.ok(s.every((x) => Object.keys(x.bk).every((b) => M.BOOK_NAMES3().includes(b))), 'only books the page has a source for');
   const old = { ...ATP_LINE, books: { Bet105: { ...ATP_LINE.books.Bet105, lastSeen: iso(25) } } };
   assert.equal(Object.keys(M.buildSelections([old], [ATP_ROW], NOW).find((x) => /Alpha/.test(x.side)).bk).length, 0, 'a book not seen for 24 h is not quoting');
   const cut = { ...ATP_ROW, match: { status: 'in_play', liveAt: iso(5) } };
   const c = M.buildSelections([ATP_LINE], [cut], NOW).find((x) => /Alpha/.test(x.side));
-  assert.ok(c.bk.Bet105.series.every((p) => p.t < NOW - 5 * H), 'every price is before the live start');
+  assert.ok(c.bk.Pinnacle.series.every((p) => p.t < NOW - 5 * H), 'every price is before the live start');
   assert.equal(M.isUpcoming(c, NOW), false, 'a started match is not listed (upcoming only, drops.md r2)');
+});
+
+test('no vig: each book keeps its real price; its no-vig price (power method on its own two sides) sits beside it', () => {
+  const v = M.buildSelections(FIX.lines, FIX.rows, NOW).find((x) => /Villanueva/.test(x.side)), b = v.bk.Superbet;
+  const line = FIX.lines.find((l) => l.books && l.books.Superbet && [l.playerA, l.playerB].some((n) => /Villanueva/.test(n)));
+  const own = /Villanueva/.test(line.side) ? 'side' : 'other', oth = own === 'side' ? 'other' : 'side';
+  const last = (k) => { const a = line.books.Superbet[k].slice().sort((x, y) => Date.parse(x[0]) - Date.parse(y[0])); return +a[a.length - 1][1]; };
+  assert.equal(b.now, last(own), 'the real price is untouched');
+  assert.ok(Math.abs(b.nv - 1 / DEVIG.fairPair(last(own), last(oth))[0]) < 1e-9, 'no vig = power method on the two latest sides');
+  assert.ok(b.nv > b.now, 'the no-vig price is above the real price (the margin taken out)');
+  assert.match(M.dcDrawer.toString(), /No vig/, 'the opened card shows a No vig column');
 });
 
 test('sort Biggest sharp drop (default): every sharp reading first, by its drop; then the rest by their soft drop', async () => {
@@ -135,7 +163,7 @@ test('Drops in = Pts implied: ranks by the implied shift and switching resets th
   assert.match(p.st.lastV.hdrBiggest, /^\+\d+\.\d pts$/, 'header Biggest in pts');
 });
 
-test('Meaningful only and the Sharp move chip (the file\'s isMean): Pinnacle, or Bet105 without its margin (founder 2026-11-28), moved 5 pts, or 2 pts with half the soft books following', () => {
+test('Meaningful only and the Sharp move chip (the file\'s isMean): Pinnacle (Oddspapi, else Bet105 / 0.9956, owner 2026-12-07), moved 5 pts, or 2 pts with half the soft books following', () => {
   const mk = (sh, softDown) => ({ sharp: sh, soft: { quotes: 2, down: softDown } });
   assert.equal(M.isMean(mk(M.rd(2.12, 1.46), 0)), true, '21 pts');
   assert.equal(M.isMean(mk(M.rd(2.0, 1.9), 1)), true, '2.6 pts, 1 of 2 soft down');
@@ -144,8 +172,8 @@ test('Meaningful only and the Sharp move chip (the file\'s isMean): Pinnacle, or
   const line = { key: 'k', playerA: 'Carl Gamma', playerB: 'Dan Delta', side: 'Carl Gamma', books: {
     Bet105: { side: [[iso(10), 2.10], [iso(6), 1.60]], other: [[iso(10.5), 1.80], [iso(3), 2.40]], lastSeen: iso(0.1) } } };
   const g = M.buildSelections([line], [{ ...ATP_ROW, playerA: 'Carl Gamma', playerB: 'Dan Delta', side: 'Carl Gamma', tier: 'Challenger' }], NOW)[0];
-  const c = M.calc(g.bk); assert.equal(c.sharp.src, 'Bet105'); assert.equal(M.isMean(c), true, 'a Bet105 no-margin move counts');
-  const t = M.timing(g, c, NOW); assert.equal(t.chipLbl, 'Strong sharp move'); assert.match(t.chipTitle, /^Bet105 moved this selection by 5 pts implied or more$/);
+  const c = M.calc(g.bk); assert.equal(c.sharp.src, 'Pinnacle'); assert.equal(M.isMean(c), true, 'a Pinnacle (from Bet105) move counts');
+  const t = M.timing(g, c, NOW); assert.equal(t.chipLbl, 'Strong sharp move'); assert.match(t.chipTitle, /^Pinnacle moved this selection by 5 pts implied or more$/);
   const S = { ...M.defaults(), mean: true }, s = M.buildSelections(FIX.lines.concat([ATP_LINE]), FIX.rows.concat([ATP_ROW]), NOW);
   assert.ok(M.view(s, S, NOW).list.every((x) => M.isMean(M.calc(x.bk))));
 });
@@ -165,6 +193,15 @@ test('header: the design card; the subtitle says first recorded (founder 2026-11
   assert.match(html, /data-doarchive[^>]*>Biggest moves of the past days ›</, 'the archive link (founder 2026-11-28)');
 });
 
+test('Pinnacle from Bet105 (owner 2026-12-07): Bet105 / 0.9956 stays the sharp line after a row meets the board, card or no card', async () => {
+  for (const board of [[], [CARD]]) {
+    const p = boot({ board, rows: [ATP_ROW], lines: [ATP_LINE] }); await p.start();
+    const s = sel(p.st, /Alan/);
+    assert.ok(s && s.bk.Pinnacle, (board.length ? 'with' : 'without') + ' a card: the Pinnacle line is kept');
+    if (!board.length) assert.ok(Math.abs(s.bk.Pinnacle.now - 1.47 / 0.9956) < 1e-9, 'Bet105 1.47 / 0.9956');
+  }
+});
+
 test('cards: one per selection, the design\'s card markup (5% edge at rest, 16% on hover), sharp label names its source', async () => {
   const p = boot(); const html = await p.start();
   const n = (html.match(/data-docard/g) || []).length;
@@ -172,9 +209,16 @@ test('cards: one per selection, the design\'s card markup (5% edge at rest, 16% 
   assert.match(html, /data-docard[^>]*border:1px solid var\(--do3-edge-5\)[^>]*class="dxh\d+"/);
   assert.match(SRC, /\.dxh\d+:hover\{border-color:var\(--do3-edge-16\) !important\}/);
   assert.match(html, /A\. Alpha-Profile to win/); assert.match(html, /vs B\. Beta-Profile · Testville Open</);
-  assert.match(html, />Sharp · Pinnacle</); assert.match(html, />Sharp · Bet105 \(no margin\)</);
+  assert.match(html, />Sharp · Pinnacle</); assert.doesNotMatch(html, /Bet105|Pinnacle Live/, 'one name: Pinnacle');
   assert.match(html, /data-dosharp/, 'a Sharp move chip where isMean holds');
-  assert.match(html, />No sharp line</); assert.match(html, />Opened · biggest move</);
+  assert.match(html, />No sharp line</);
+  // owner 2026-12-01: no "Opened · biggest move" caption over a card's timing rows (its two column labels say it); the "?" box
+  // names the sharp line Pinnacle, and says what the header's Drops counts
+  assert.doesNotMatch(html, />Opened · biggest move<\/span><span data-dotime/);
+  assert.match(html, /data-dotime[^>]*>[\s\S]{0,400}>Opened<[\s\S]{0,400}>Biggest move</);
+  assert.match(SRC, /Sharp is Pinnacle, which tends to move first\./);
+  assert.match(SRC, /Keeps a selection when the sharp line has moved it by /);
+  assert.match(SRC, />Drops and the list<\/span>/);
 });
 
 test('filters: Bookmaker menu (sharp · soft · prediction markets) keeps one on and clears with ×; Min drop, Window; Reset only when something is set; empty state', async () => {
@@ -186,9 +230,9 @@ test('filters: Bookmaker menu (sharp · soft · prediction markets) keeps one on
   assert.equal(p.st.S.books.length, 1, 'at least one stays on');
   assert.match(p.root.innerHTML, />Reset filters</);
   p.st.lastV.tabMenus[0].onClear(p.ev); assert.equal(p.st.S.books.length, M.BOOK_NAMES3().length);
-  p.st.lastV.minOpts[4].onClick(); p.st.lastV.winOpts[1].onClick(); p.st.lastV.mvOpts[2].onClick();
+  p.st.S.q = 'no such player';   /* 2026-12-11: Sharp books now includes selections where the soft books dropped too, so the search empties the list */ p.st.lastV.minOpts[4].onClick(); p.st.lastV.winOpts[1].onClick(); p.st.lastV.mvOpts[1].onClick();
   assert.match(p.root.innerHTML, />No selections match these filters</); assert.match(p.root.innerHTML, />Minimum drop 30% · last 12h</);
-  p.st.lastV.resetFilters(); assert.equal(JSON.stringify(p.st.S), JSON.stringify(M.defaults()));
+  p.st.lastV.resetFilters(); assert.equal(JSON.stringify(p.st.S), JSON.stringify({ ...M.defaults(), tiers: ['ATP'] }), 'Reset goes back to the opening state: ATP while an ATP match is listed');
 });
 
 test('box: tiles with their Opening rows, the chart (sharp blue, compared white), legend switches, bookmaker tables; Match analysis only with a board card', async () => {
@@ -199,15 +243,28 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.equal(dr.maD, 'flex'); dr.openMA(); assert.equal(p.sb._opened, 'upcoming-999'); assert.equal(p.st.drawer, null);
   p.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
   const d = p.st.lastDr;
-  assert.equal(d.shLbl, 'Sharp · Pinnacle'); assert.match(d.shOpening, /^2\.12 · \w{3} \d\d:\d\d$/); assert.equal(d.quoting, '3 of 6');
+  assert.equal(d.shLbl, 'Sharp · Pinnacle'); assert.match(d.shOpening, /^2\.12 · \w{3} \d\d:\d\d$/); assert.equal(d.quoting, '3 of 6');   // founder 2026-12-12: Bet105 is its own row in the box, beside the card's own Pinnacle line
   assert.equal(d.summary, 'Down at 3 of 3 quoting this line (2 of 2 sharp, 1 of 1 soft, no prediction market quoting).');
-  assert.equal(d.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|Superbet', 'default compared = highest price outside Pinnacle');
+  assert.equal(d.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|Bet105|Superbet', 'default compared = highest price outside Pinnacle');
   assert.equal(d.predNote, 'No prediction market quotes this selection, so the chart has no prediction market line.');
+  assert.equal(d.ch.opens.length, 2, 'one opening box per line on the chart (owner 2026-12-09)');
+  assert.ok(d.ch.opens.every((o) => /^Opening \d\.\d\d · \w{3} \d\d:\d\d$/.test(o.label)), 'the box reads Opening first price · when');
+  assert.ok(d.ch.opens.some((o) => o.label.startsWith('Opening 2.10 ')), 'Superbet opened at 2.10');
+  const pinBox = d.ch.opens.find((o) => /^Opening 2\.12 /.test(o.label)), sbBox = d.ch.opens.find((o) => o !== pinBox);
+  assert.equal(pinBox.logo, 'assets/books/pinnacle.svg'); assert.equal(pinBox.edge, 'var(--do2-brand-pin)', 'the sharp line\'s box wears Pinnacle\'s brand');
+  assert.equal(sbBox.logo, '', 'a book without a logo on file gets none'); assert.equal(sbBox.ink, d.ch.selC);
+  assert.equal(d.ch.pinC, 'var(--do2-brand-pin)', 'the Pinnacle line wears Pinnacle orange (owner 2026-12-09)'); assert.equal(d.ch.selC, 'var(--do2-text)', 'a book without a brand keeps the default line colour');
+  const q = boot({ lines: FIX.lines.concat([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: { side: [[iso(5), 1.9], [iso(1), 1.44]], other: [], lastSeen: iso(0.1) } } }]) }); await q.start();
+  q.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
+  assert.equal(q.st.lastDr.ch.legend.map((l) => l.name).join('|'), 'Pinnacle|Bet105|bet365', 'bet365 is the default soft line when it quotes (owner 2026-12-09), even below Superbet');
   assert.ok(d.ch.pinPoints && d.ch.points);
   d.ch.legend[0].onClick(); assert.equal(p.st.lastDr.ch.pinPoints, '', 'a legend pill hides its line');
   assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale');
+  p.st.lastDr.ch.legend[1].onClick(); assert.equal(p.st.lastDr.ch.b105Points, '');   // hide Bet105 too: it sits on Pinnacle's line
+  assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale with both sharp lines hidden');
+  p.st.lastDr.ch.legend[2].onClick(); assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'nor with the compared line hidden too');
   p.st.lastDr.ch.legend[0].onClick();
-  p.st.lastDr.colA[0].rows.find((r) => r.book === 'Bet105').onPick(); assert.equal(p.st.lastDr.selName, 'Bet105');
+  assert.equal(p.st.lastDr.colA[0].rows.map((r) => r.book).join('|'), 'Bet105|Pinnacle', 'founder 2026-12-12: Bet105 its own sharp row beside Pinnacle');
   const ch = sel(p.st, /Villanueva/); p.st.drawer = ch.id; p.D.setActive(true); await p.flush();
   assert.equal(p.st.lastDr.maD, 'none', 'no board card, no link');
   assert.equal(p.st.lastDr.pinNote, 'Pinnacle has no line on this selection, so the chart has no sharp overlay.');
@@ -230,7 +287,7 @@ test('chart (founder 2026-11-28): straight lines through the recorded prices, tw
   q.st.lastV.rows[0].onClick();
   assert.equal(q.st.lastDr.ch.gridY[4].label, '1.00', 'prices near 1.01: the axis floor is 1.00, never under');
   d.ch.onMove({ currentTarget: { getBoundingClientRect: () => ({ left: 0, width: 1000 }) }, clientX: 700 });
-  assert.equal(p.st.lastDr.ch.hov.on, true); assert.equal(p.st.lastDr.ch.hov.rows.length, 2); assert.match(p.st.lastDr.ch.hov.tf, /-100%/, 'past 60% the readout flips left');
+  assert.equal(p.st.lastDr.ch.hov.on, true); assert.equal(p.st.lastDr.ch.hov.rows.length, 3);   // Pinnacle, Bet105 (founder 2026-12-12), the compared book assert.match(p.st.lastDr.ch.hov.tf, /-100%/, 'past 60% the readout flips left');
 });
 
 test('Escape closes an open box menu first, then the box', async () => {
@@ -242,12 +299,21 @@ test('Escape closes an open box menu first, then the box', async () => {
   esc(); assert.equal(p.st.drawer, null);
 });
 
-test('phone (under 820px): the v2 card list, Filters / Sort sheet; the box is the design\'s bottom sheet', async () => {
-  const p = boot({ width: 390 }); const h = await p.start();
-  assert.match(h, /<div class="do2-wrap do2-m"><div class="do2-mwrapper"><div class="do2-mtitle"><h1>Dropping Odds<\/h1><\/div>/);
-  assert.match(h, /<div class="do2-mcard" role="button"/); assert.doesNotMatch(h, /ILLUSTRATIVE|LIVE ·/);
-  await p.act('sheet'); assert.match(p.root.innerHTML, /TIER · MEN ONLY/);
-  await p.act('sheetclose'); await p.act('row', sel(p.st, /Alpha/).id);
+test('phone (under 820px): the design\'s isMob block, compiled; Filters sheet; the box is the design\'s bottom sheet', async () => {
+  const p = boot({ width: 390 }); const h = await p.start(), v = p.st.lastV;
+  assert.match(h, /^<div class="do3-wrap"><div style="padding:16px 14px 20px; display:flex;/, 'the column scrolls with the page');
+  assert.match(h, /<h1 style="[^"]*">Dropping Odds<\/h1>/); assert.doesNotMatch(h, /ILLUSTRATIVE|LIVE ·|placeholders|opened </);
+  assert.match(h, /Match winner · vs [^<]+ · <span style="white-space:nowrap;">first recorded </);
+  assert.ok(v.rows.length > 0);
+  assert.equal(v.sortLabel, 'Biggest sharp drop'); assert.equal(v.nActive, '');
+  assert.equal(v.sheetOpen, false); v.openSheet(); await p.flush(); assert.equal(p.st.lastV.sheetOpen, true);
+  assert.match(p.root.innerHTML, /TIER · MEN ONLY/); assert.match(p.root.innerHTML, /PREDICTION MARKETS/);
+  assert.match(p.root.innerHTML, new RegExp('Show ' + p.st.lastV.rows.length + ' selections'));
+  p.st.lastV.sheetGroups.find((g) => g.title === 'MIN DROP').opts[2].onClick(); await p.flush();
+  assert.equal(p.st.S.min, 10); assert.equal(p.st.lastV.nActive, '1');
+  p.st.lastV.sheetGroups.find((g) => g.title === 'SORT').opts[1].onClick(); await p.flush(); assert.equal(p.st.lastV.sortLabel, 'Latest move');
+  p.st.lastV.closeSheet(); await p.flush(); assert.equal(p.st.lastV.sheetOpen, false);
+  p.st.lastV.rows[0].onClick(); await p.flush();
   assert.equal(p.st.lastDr.top, '64px'); assert.equal(p.st.lastDr.rad, '16px 16px 0 0'); assert.equal(p.st.lastDr.maD, 'none');
 });
 
@@ -258,7 +324,7 @@ test('safety: feed strings escaped; polling stops when the page is left; no samp
   assert.ok(!h.includes('<img src=x'), 'raw markup reached the page'); assert.match(h, /&lt;img/);
   const p = boot(); p.D.setActive(true); const n = p.timers.length; p.D.setActive(false); await p.flush();
   assert.equal(p.timers.slice(n).filter((ms) => ms === 30000).length, 0);
-  for (const bad of ['Unibet', 'Betsson', 'bet365', 'randomuser', '09:19', 'Villanueva', 'Gorzny', 'ILLUSTRATIVE']) assert.ok(!SRC.includes(bad), bad);
+  for (const bad of ['Unibet', 'Betsson', 'randomuser', '09:19', 'Villanueva', 'Gorzny', 'ILLUSTRATIVE']) assert.ok(!SRC.includes(bad), bad);
 });
 
 test('colour: the design\'s colours read through tokens only; red only on drop figures', () => {
@@ -266,6 +332,24 @@ test('colour: the design\'s colours read through tokens only; red only on drop f
   assert.ok((SRC.match(/var\(--do2-red\)/g) || []).length >= 1);
   assert.match(read('tokens.css'), /--do3-edge-5: rgba\(255, 255, 255, 0\.05\);/);
   assert.match(CSS, /\[data-page="drops"\] \.do3-wrap \*, \.do3-ov, \.do3-ov \* \{ box-sizing: content-box; \}/, 'the design is drawn on the browser\'s default box model');
+});
+
+test('founder 2026-12-11: an open tab asks a card\'s shard again every 15 min while it has no Pinnacle line, then shows Pinnacle\'s own opener', async () => {
+  let t = NOW, chart = { books: {}, meta: {} };
+  const shard = { asks: 0, forgets: 0, chart: () => chart };
+  const p = boot({ clock: () => t, shard, board: [{ ...CARD, _oddsLoaded: false, oddsMovement: null, _doShardAsked: false }] }); await p.start();
+  const alpha = () => sel(p.st, /Alpha/);
+  assert.equal(alpha().bk.Pinnacle.source, undefined, 'no Pinnacle line yet: the Bet105 stand-in');
+  const asked = shard.asks;
+  t = NOW + 5 * 60e3; p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 0, 'not asked again inside 15 min'); assert.equal(shard.asks, asked);
+  chart = CHART;                      // Pinnacle opens; the published shard now carries its series
+  t = NOW + 16 * 60e3; p.D.setActive(true); await p.flush(); p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 1, 'asked again once the 15 min passed, with no reload'); assert.equal(shard.asks, asked + 1);
+  assert.equal(alpha().bk.Pinnacle.source, 'Pinnacle +30s', 'the card now reads Pinnacle\'s own line');
+  assert.equal(alpha().bk.Pinnacle.series[0].v, 2.12, 'its opener is Pinnacle\'s first recorded price');
+  t = NOW + 40 * 60e3; p.D.setActive(true); await p.flush();
+  assert.equal(shard.forgets, 1, 'a card that has its Pinnacle line is never asked again');
 });
 
 test('wiring: published with tokens; the module loads in node; the Arbitrage view stays retired', () => {
@@ -290,7 +374,7 @@ test('archive: the link opens it; rows by day, drops only, biggest first; tiles 
   assert.equal(v.groups.length, 2, 'two days in the last 7 (the 20-day record and the rise are out)');
   assert.equal(v.tiles[0].val, '2'); assert.equal(v.tiles[2].val, '50%'); assert.equal(v.tiles[2].sub, '1 of 2 selections won');
   assert.equal(v.tiles[3].val, '—', 'under 5 moves: no yield');
-  assert.match(v.countLine, /^2 moves on finished matches · sharp books \(Bet105 \(no margin\)\)$/);
+  assert.match(v.countLine, /^2 moves on finished matches · sharp books \(Pinnacle\)$/);
   v.tracks[1].opts[1].onClick(); await p.flush();
   const w = p.st.lastA, rows = w.groups.flatMap((g) => g.rows);
   assert.equal(rows.length, 3); assert.ok(rows.some((r) => r.closePx === '—'), 'no verified start: the Closed cell is a dash, never a snapshot');
@@ -302,10 +386,207 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
   const m = p.st.lastA.m;
-  assert.equal(m.sharpName, 'Bet105 (no margin)'); assert.equal(m.sharp.mvFromTo, '2.00 → 1.60'); assert.equal(m.pl, '+0.60u'); assert.equal(m.backPx, '1.60');
+  assert.equal(m.sharpName, 'Pinnacle'); assert.equal(m.sharp.mvFromTo, '2.00 → 1.60'); assert.equal(m.pl, '+0.60u'); assert.equal(m.backPx, '1.60');
   assert.equal(m.sharpLine.split(' ').length, 4, 'one point per recorded price in the line'); assert.equal(m.lead, 'soft books followed 25m later');
   assert.match(p.root.innerHTML, /data-amodal/);
   const esc = () => { const L = p.sb.sfEscLayers.filter((l) => l.isOpen()).sort((a, b) => b.z - a.z)[0]; if (L) L.close(); };
   esc(); assert.equal(p.st.A.open, null);
   p.st.lastA.back(); await p.flush(); assert.equal(p.st.archive, false); assert.match(p.root.innerHTML, /data-docard/);
+});
+
+// 2026-12-11: bet365.svg and polymarket.png were in the repo but in no publish list, so the live page drew broken images
+// (pinnacle.svg had the same miss on 6b4b82d11). Every logo the page names must be in all four publish lists.
+test('every book logo the page names is published (site-code.sh, pipeline.yml assemble + check, publish-site.mjs)', async () => {
+  const fs = await import('node:fs');
+  const logos = [...new Set(fs.readFileSync(new URL('./drops-page.js', import.meta.url), 'utf8').match(/assets\/books\/[\w.-]+/g))];
+  assert.ok(logos.length >= 3, 'control: the page names its logos');
+  for (const f of ['tools/site-code.sh', 'tools/publish-site.mjs', '.github/workflows/pipeline.yml']) {
+    const src = fs.readFileSync(new URL('./' + f, import.meta.url), 'utf8');
+    for (const l of logos) {
+      assert.ok(src.split(l).length - 1 >= (f.endsWith('.yml') ? 2 : 1), l + ' missing from ' + f);
+      assert.ok(fs.existsSync(new URL('./' + l, import.meta.url)), l + ' is not in the repo');
+    }
+  }
+});
+
+// founder 2026-12-11: opens on ATP (every tier when no ATP match is listed); the Window measures the drop; three movement choices
+test('opens on ATP; with no ATP selection it opens on every tier; picking a tier ends the automatic choice', async () => {
+  const p = boot({ atpDefault: true }); await p.start();
+  assert.deepEqual([...p.st.S.tiers], ['ATP']);
+  assert.ok(p.st.lastV.rows.length > 0 && p.st.lastV.rows.length < M.view(M.buildSelections(FIX.lines.concat([ATP_LINE]), FIX.rows.concat([ATP_ROW]), NOW), M.defaults(), NOW).list.length, 'only the ATP selections are listed');
+  const q = boot({ atpDefault: true, rows: FIX.rows, lines: FIX.lines }); await q.start();
+  assert.deepEqual([...q.st.S.tiers], [...M.TIERS], 'no ATP match listed: every tier');
+  p.st.lastV.tierOpts[1].onClick(); await p.flush();
+  assert.equal(p.st.S.tierAuto, false); assert.deepEqual([...p.st.S.tiers].sort(), ['ATP', 'Challenger']);
+});
+test('Window = the span the drop is measured over: 12h reads each book\'s price 12 hours ago against now', () => {
+  const Hh = 3600e3, se = [{ t: NOW - 30 * Hh, v: 3.0 }, { t: NOW - 20 * Hh, v: 2.5 }, { t: NOW - 2 * Hh, v: 2.0 }];
+  const sel = [{ id: 'x', bk: { Superbet: { first: 3.0, now: 2.0, series: se, firstT: se[0].t, moveT: se[2].t }, bet365: { first: null, now: 1.9, series: [{ t: NOW - Hh, v: 1.9 }], firstT: NOW - Hh, moveT: null } } }];
+  assert.equal(M.winSels(sel, 'open', NOW), sel, 'Since open: the rows as recorded');
+  const w = M.winSels(sel, '12h', NOW)[0].bk;
+  assert.equal(w.Superbet.first, 2.5, '12 hours ago it stood at 2.50, not the 3.00 it opened at');
+  assert.equal(w.Superbet.now, 2.0); assert.equal(w.Superbet.firstT, NOW - 12 * Hh);
+  assert.equal(w.bet365.first, null, 'a book with one price stays one price');
+  assert.equal(M.winSels(sel, '48h', NOW)[0].bk.Superbet.first, 3.0, 'first recorded inside the window: its own first price');
+  assert.equal(sel[0].bk.Superbet.first, 3.0, 'the recorded rows are never changed');
+});
+test('Dropped at: All / Sharp books / Soft books — a selection where both dropped is in both', () => {
+  assert.equal(M.MVL.map((x) => x[1]).join(' / '), 'All / Sharp books / Soft books / Prediction markets');
+  const c = (sharpDrop, softDown) => ({ sharp: { kind: sharpDrop ? 'drop' : 'flat' }, soft: { down: softDown } });
+  assert.ok(M.mvHit(c(true, 2), 'sharp') && M.mvHit(c(true, 2), 'soft') && M.mvHit(c(false, 0), 'all'));
+  assert.ok(!M.mvHit(c(false, 1), 'sharp') && !M.mvHit(c(true, 0), 'soft'));
+});
+
+// founder 2026-12-11: "Feed disconnected" never shows; a stale or unreachable feed keeps the last rows on screen
+test('no "Feed disconnected" banner: a stale feed keeps its rows, an unreachable one shows the loading state', async () => {
+  const stale = boot({ ageS: 4000 }); const h1 = await stale.start();
+  assert.doesNotMatch(h1, /FEED DISCONNECTED|Feed disconnected|Reconnect/i);
+  assert.ok(stale.st.lastV.rows.length > 0, 'the last rows read stay listed');
+  const down = boot({ reachable: false }); const h2 = await down.start();
+  assert.doesNotMatch(h2, /FEED DISCONNECTED|Feed disconnected|Reconnect/i);
+});
+
+// founder 2026-12-11: a soft drop is a drop, so it is red like the sharp one
+test('the card colours a soft-book drop like a sharp drop', async () => {
+  const p = boot(); await p.start();
+  const rows = p.st.lastV.rows, sharp = rows.find((r) => r.sh.deco === 'line-through'), soft = rows.find((r) => r.so.deco === 'line-through');
+  assert.ok(sharp && soft, 'control: the fixture holds a sharp drop and a soft drop');
+  assert.equal(soft.so.c, sharp.sh.c, 'one colour for a drop');
+  const up = rows.find((r) => /^\+/.test(r.so.big)); assert.ok(up, 'control: the fixture holds a soft rise'); assert.equal(up.so.c, 'var(--do3-green)', 'a price that went up is green');
+});
+
+
+// ---- line markets (founder 2026-12-11: "implement all markets" + the fair line for totals / games handicap) ----
+test('fair line: the 50/50 line is read off the ladder, and a shifted line reads as a dropped price', () => {
+  // Under 21.5 at 2.20 / Over 1.70, Under 22.5 at 1.70 / Over 2.20 -> the fair line sits exactly between: 22.0
+  const open = M.ladderOf([{ x: 21.5, a: 2.20, b: 1.70 }, { x: 22.5, a: 1.70, b: 2.20 }]);
+  assert.equal(M.fairX(open).toFixed(2), '22.00');
+  // the book moves the whole ladder one game down: lines 20.5 / 21.5 with the same prices -> fair line 21.0
+  const now = M.ladderOf([{ x: 20.5, a: 2.20, b: 1.70 }, { x: 21.5, a: 1.70, b: 2.20 }]);
+  const fm = M.fairMove(open, now);
+  assert.equal(fm.x0.toFixed(1), '22.0'); assert.equal(fm.x1.toFixed(1), '21.0');
+  assert.equal(fm.first, 2);
+  assert.ok(fm.now < 2, 'the Under at the opening line is now shorter than 2.00: ' + fm.now);
+  // nothing moved -> no drop; one rung only -> no fair line (a dash, never a guess)
+  assert.equal(M.fairMove(open, open).now.toFixed(3), '2.000');
+  assert.equal(M.fairX(M.ladderOf([{ x: 21.5, a: 1.9, b: 1.9 }])), null);
+  assert.equal(M.fairMove(M.ladderOf([{ x: 21.5, a: 1.9, b: 1.9 }]), now), null);
+  // the opening line far outside today's ladder is not extrapolated
+  assert.equal(M.fairMove(open, M.ladderOf([{ x: 14.5, a: 2.2, b: 1.7 }, { x: 15.5, a: 1.7, b: 2.2 }])), null);
+});
+test('line markets: every market gets its selections, joined by player key, pre-match only', () => {
+  const now = Date.parse('2026-12-11T10:00:00Z'), st = '2026-12-11T18:00:00Z', t0 = '2026-12-11T06:00:00Z', t1 = '2026-12-11T09:00:00Z';
+  const base = [{ id: 'a|b|a', mk: 'mw', side: 'Al Pha', opp: 'Be Ta', playerA: 'Al Pha', playerB: 'Be Ta', tier: 'ATP', bk: {} },
+    { id: 'a|b|b', mk: 'mw', side: 'Be Ta', opp: 'Al Pha', playerA: 'Al Pha', playerB: 'Be Ta', tier: 'ATP', bk: {} }];
+  const keyOf = (n) => ({ 'Al Pha': '11', 'Be Ta': '22' })[n] || null;
+  const R = (market, side, line, open, price, extra) => Object.assign({ event_key: 9, market, side, line, open_price: open, price, status: 'ok', open_ts: t0, inserted_on: t1, start_ts: st }, extra);
+  const rows = [
+    R('ml1', '11', 0, 1.80, 1.60), R('ml1', '22', 0, 2.00, 2.30),
+    R('sh', '11', -1.5, 2.60, 2.40), R('sh', '22', 1.5, 1.50, 1.55),
+    R('ts', 'over', 2.5, 2.50, 2.30), R('ts', 'under', 2.5, 1.50, 1.58), R('ts', 'over', 3.5, 2.0, 1.9),
+    R('tg', 'under', 21.5, 2.20, null, { status: 'withdrawn' }), R('tg', 'over', 21.5, 1.70, null, { status: 'withdrawn' }),
+    R('tg', 'under', 22.5, 1.70, 2.20), R('tg', 'over', 22.5, 2.20, 1.70),
+    R('tg', 'under', 23.5, null, 1.70, { open_ts: null }), R('tg', 'over', 23.5, null, 2.20, { open_ts: null }),
+    R('gh', '11', -3.5, 2.10, 1.80), R('gh', '22', 3.5, 1.75, 2.05), R('gh', '11', -2.5, 1.75, 1.55), R('gh', '22', 2.5, 2.10, 2.45),
+  ];
+  const out = M.marketSels(rows, base, keyOf, now), by = (k) => out.filter((s) => s.mk === k);
+  assert.equal(String(Object.keys(M.MK)), 'mw,s1,sh,ds,tg,gh');
+  assert.equal(by('s1').length, 2); assert.equal(by('sh').length, 2); assert.equal(by('ds').length, 2);
+  assert.equal(by('tg').length, 2); assert.equal(by('gh').length, 2);
+  const s1 = by('s1').find((s) => s.side === 'Al Pha');
+  assert.equal(s1.mkTitle, 'Al Pha to win set 1');
+  assert.ok(Math.abs(s1.bk.Pinnacle.first - 1.80 / 0.9956) < 1e-9 && Math.abs(s1.bk.Pinnacle.now - 1.60 / 0.9956) < 1e-9, 'Bet105 / 0.9956, as Match winner');
+  assert.equal(by('ds').map((s) => s.mkTitle).sort().join('|'), 'Deciding set: no|Deciding set: yes');   // the 3.5 line is not a deciding set
+  // Total games: the ladder opened 21.5 / 22.5 (fair 22.0) and now stands 22.5 / 23.5 (fair 23.0) -> Over shortened
+  const ov = by('tg').find((s) => /over/.test(s.mkTitle)), un = by('tg').find((s) => /under/.test(s.mkTitle));
+  assert.match(ov.flTxt, /^fair line 22\.0 → 23\.0 games$/);
+  assert.ok(ov.bk.Pinnacle.now < ov.bk.Pinnacle.first && un.bk.Pinnacle.now > un.bk.Pinnacle.first, 'the Over dropped, the Under rose');
+  assert.equal(ov.matchLevel, 'Al Pha v Be Ta');
+  // Games handicap: Al Pha's fair handicap moved towards him (he needs fewer games)
+  const gh = by('gh').find((s) => s.side === 'Al Pha');
+  assert.match(gh.flTxt, /^fair line −\d\.\d → −\d\.\d games$/);
+  assert.ok(gh.bk.Pinnacle.now < gh.bk.Pinnacle.first);
+  // a started match, or a match whose players are not both listed, gives nothing
+  assert.equal(M.marketSels(rows.map((r) => Object.assign({}, r, { start_ts: '2026-12-11T09:00:00Z' })), base, keyOf, now).length, 0);
+  assert.equal(M.marketSels(rows, base.slice(0, 1), keyOf, now).length, 0);
+  assert.equal(M.marketSels(rows, base, () => null, now).length, 0);
+});
+test('line markets: the feed service serves them and the page reads them', () => {
+  const srv = fs.readFileSync(new URL('./stennisfy-drops/server.mjs', import.meta.url), 'utf8');
+  assert.match(srv, /lineMarkets: Array\.isArray\(snap\.lineMarkets\)/);
+  assert.match(srv, /from public\.line_prices_current where book = 'bet105' and start_ts > now\(\)/);
+  assert.match(SRC, /st\.lineRows = Array\.isArray\(x\[1\]\.json\.lineMarkets\)/);
+});
+
+test('filters are one kind of control: a named menu with its value (founder 2026-12-11)', async () => {
+  const p = boot(); await p.start();
+  const v = () => p.st.lastV, names = (v().fMenus.concat(v().tabMenus)).map((m) => m.label);
+  assert.equal(String(names), 'Tier,Window,Min drop,Dropped at,Bookmaker');
+  assert.equal(v().fMenus[1].value, 'Since open'); assert.equal(v().fMenus[1].active, false);
+  v().fMenus[1].onToggle(); assert.equal(p.st.menu, 'win');
+  v().fMenus[1].groups[0].opts[2].onClick();   // 24h: the pick sets the filter and closes the menu
+  assert.equal(p.st.S.win, '24h'); assert.equal(p.st.menu, null); assert.equal(v().fMenus[1].value, '24h'); assert.equal(v().fMenus[1].active, true);
+  v().fMenus[1].onClear(p.ev); assert.equal(p.st.S.win, 'open');
+  v().fMenus[2].groups[1].opts[0].onClick(); assert.equal(p.st.S.mean, true); assert.match(v().fMenus[2].value, /strong/);
+  const sm = v().sortMenus[0]; assert.equal(sm.label, 'Sort'); assert.equal(sm.value, 'Biggest sharp drop');
+  sm.groups[0].opts[3].onClick(); assert.equal(p.st.S.sort, 'soon'); assert.equal(v().sortMenus[0].value, 'Starting soonest');
+  v().sortMenus[0].groups[1].opts[1].onClick(); assert.equal(p.st.S.unit, 'pts');
+  const html = p.root.innerHTML;
+  for (const loose of ['>Sort by<', '>Drops in<', '>Min drop</span>\n            <div']) assert.ok(!html.includes(loose), 'no loose label row: ' + loose);
+});
+
+test('Dropped at: Prediction markets = Polymarket or Kalshi shortened (founder 2026-12-11)', () => {
+  assert.equal(String(M.MVL.map((m) => m[1])), 'All,Sharp books,Soft books,Prediction markets');
+  const q = (f, n) => ({ first: f, now: n });
+  const down = M.calc({ Pinnacle: q(2, 2), Polymarket: q(2.10, 1.95) }), flat = M.calc({ Pinnacle: q(2, 1.8), Kalshi: q(2, 2.05), bet365: q(2, 1.7) });
+  assert.equal(M.mvHit(down, 'pred'), true); assert.equal(M.mvHit(down, 'sharp'), false);
+  assert.equal(M.mvHit(flat, 'pred'), false); assert.equal(M.mvHit(flat, 'soft'), true);
+  assert.equal(M.mvHit(M.calc({ Polymarket: { first: null, now: 1.9 } }), 'pred'), false);   // one price is not a drop
+});
+
+test('a market that is not a real two-sided price yet is not an opening price (founder 2026-12-12, M. Jones)', () => {
+  const P = (t, v) => ({ t, v });
+  // both sides 1.05, then 1.47 / 1.43, then a real pair 2.94 / 1.205
+  const side = [P(1, 1.053), P(2, 1.471), P(3, 2.941), P(4, 3.03)], other = [P(1, 1.053), P(2, 1.429), P(3, 1.205)];
+  assert.equal(String(M.trimJunk(side, other).map((p) => p.v)), '2.941,3.03');
+  assert.equal(String(M.trimJunk(other, side).map((p) => p.v)), '1.205');
+  // a normal book is untouched; a series with no other side is untouched; a series that never becomes real keeps its last point
+  const ok = [P(1, 1.9), P(2, 1.8)];
+  assert.equal(M.trimJunk(ok, [P(1, 2.0)]).length, 2);
+  assert.equal(M.trimJunk(ok, []).length, 2);
+  assert.equal(String(M.trimJunk([P(1, 1.05), P(2, 1.06)], [P(1, 1.05)]).map((p) => p.v)), '1.06');
+});
+test('odds-movement box: a ? that explains the terms, and one structure for the three top boxes', () => {
+  assert.match(SRC, /data-dohelp2 data-dc-click="\$\{H\(v\.dr\.tipToggle\)\}"/);
+  for (const t of ['Drop %', 'Pts (implied chance)', 'No-vig price', 'Sharp and soft books', 'Opening', 'Prediction markets']) assert.ok(SRC.includes("['" + t + "', '"), t);
+  assert.match(SRC, /'Best price now' : 'Price now'/);
+});
+
+test('odds-movement box polish (founder 2026-12-12): the three top boxes are one surface, a rise is green, an unlisted prediction market is not a row', () => {
+  const i = SRC.indexOf('function dcDrawer('), top = SRC.slice(i, SRC.indexOf('Price history', i));
+  const boxes = top.match(/padding:16px 18px; border-radius:14px; background:var\(--do2-inner\); border:1px solid var\(--do3-edge-5\);/g) || [];
+  assert.equal(boxes.length, 3, 'sharp, soft and best-price boxes share one surface and edge: none looks clickable');
+  assert.match(SRC, /dc: r\.kind === 'drop' \? T\.red : r\.kind === 'up' \? T\.green : T\.grey/);
+  assert.match(SRC, /b\.cls === g\[1\] && \(g\[1\] !== 'pred' \|\| b\.quoted\)/);
+  assert.match(SRC, /o0 = b\.first != null \? b\.first :/);
+});
+
+test('page polish (founder 2026-12-12): header values sit under their own caps titles; one caps style for every small title', () => {
+  const i = SRC.indexOf('data-dohdrstats'), h = SRC.slice(i, SRC.indexOf('${E(v.updatedVal)}', i));
+  assert.equal((h.match(/align-items:flex-start; min-width:58px;/g) || []).length, 3);
+  assert.ok(!/align-items:flex-end/.test(h), 'no right-aligned stat column');
+  for (const t of ['>Drops<', '>Biggest drop<', '>Updated<']) assert.ok(h.includes(t), t);
+  assert.ok((SRC.match(/font-size:10\.5px; font-weight:700; letter-spacing:0\.10em; text-transform:uppercase; color:var\(--do2-grey\);/g) || []).length >= 11);
+});
+
+test('box: Pinnacle stays the sharp line; Bet105 is its own row and a dashed line beside it (founder 2026-12-12)', async () => {
+  const p = boot({ board: [] }); await p.start();
+  p.st.lastV.rows.find((x) => /Alpha/.test(x.line)).onClick();
+  const d = p.st.lastDr, s = p.st.sels.find((x) => x.id === p.st.drawer);
+  assert.ok(s.b105 && s.pin105 && Math.abs(s.pin105.now - s.b105.now / 0.9956) < 1e-9, 'Bet105 keeps its real prices beside the Pinnacle-equivalent');
+  assert.equal(d.colA[0].rows.filter((x) => x.quoted).map((x) => x.book).join('|'), 'Bet105|Pinnacle');
+  assert.equal(d.ch.legend.map((l) => l.name).slice(0, 2).join('|'), 'Pinnacle|Bet105', 'Pinnacle is the sharp line, Bet105 next to it');
+  assert.ok(d.ch.pinPoints && d.ch.b105Points, 'both lines drawn');
+  assert.match(p.ov.innerHTML, /data-dob105 points="[^"]+" fill="none" stroke-width="1\.8" stroke-dasharray="0\.5 4\.5"/, 'the Bet105 line is dotted, light grey');
+  d.ch.legend[1].onClick(); assert.equal(p.st.lastDr.ch.b105Points, '', 'its legend pill hides it');
 });

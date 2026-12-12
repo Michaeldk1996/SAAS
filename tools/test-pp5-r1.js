@@ -101,9 +101,9 @@ H.check('drill · history box tiles: Win rate · Units backing him · As favouri
     { won: true, wo: true, price: 1.20, oppPrice: 4.00 }                           // walkover: out
   ];
   const t = T(I.drillTilesHtml(rows, { won: 4, lost: 2 }, false));
-  assert(/Win rate 66\.7% 4–2 · 6 matches/.test(t), 'win rate tile: ' + t);
-  assert(/Units backing him −0\.6u 4 priced matches · yield −15\.0%/.test(t), 'units tile (0.5 − 1 + 0.9 − 1 = −0.6): ' + t);
-  assert(/As favourite 50\.0% 1–1 · 2 matches/.test(t) && /As underdog 0\.0% 0–1 · 1 match\b(?!e)/.test(t), 'role tiles: ' + t);
+  assert(/Win rate 66\.7% 4–2 · needs 59\.5%/.test(t), 'win rate tile (needs = mean of 1 / price over 1.50, 2.40, 1.90, 1.30): ' + t);
+  assert(/Units backing him −0\.6u 4 priced · yield −15\.0%/.test(t), 'units tile (0.5 − 1 + 0.9 − 1 = −0.6): ' + t);
+  assert(/As favourite 50\.0% 1–1 · needs 71\.8%/.test(t) && /As underdog 0\.0% 0–1 · needs 41\.7%/.test(t), 'role tiles: ' + t);
   const ctl = T(I.drillTilesHtml(rows.map(r => Object.assign({}, r, { retired: false })), { won: 4, lost: 2 }, false));
   assert(!/−0\.6u/.test(ctl), 'CONTROL: settling the void retirement as a match does not move the units');
   assert(/&nbsp;|\u00a0/.test(I.drillTilesHtml(rows, { won: 4, lost: 2 }, true)), 'loading claims a figure');

@@ -10,6 +10,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'tools/picks-updater.mjs'), 'utf8');
 const MINUS = '−';
+// owner 2026-12-07: CLV fair = the power method (devig.js), the same no-vig as OddsHub
+const PFAIR = (a, b) => { let lo = 0.5, hi = 2; for (let i = 0; i < 100; i++) { const k = (lo + hi) / 2; (Math.pow(1 / a, k) + Math.pow(1 / b, k) > 1) ? lo = k : hi = k; } return Math.pow(1 / a, (lo + hi) / 2); };
 
 async function load(src) {
   const f = path.join(ROOT, 'tools', `.picks-updater-under-test-${process.pid}-${Math.random().toString(36).slice(2)}.mjs`);
@@ -51,7 +53,7 @@ function suite(U) {
   eq('final: won', r.patch.status, 'won');
   eq('final: result sets, tb on the tb winner', r.patch.result, { sets: [{ a: '6', b: '4' }, { a: '7', b: '6', tb: '5', tb_side: 'a' }], retired: false });
   eq('final: Pinnacle close a / b', [r.patch.close_price, r.patch.opp_close_price], [1.79, 2.12]);
-  near('final: CLV = 2.02 × fair(1.79, 2.12) − 1', r.patch.clv, 2.02 * ((1 / 1.79) / ((1 / 1.79) + (1 / 2.12))) - 1);
+  near('final: CLV = 2.02 × fair(1.79, 2.12) − 1 (power method)', r.patch.clv, 2.02 * PFAIR(1.79, 2.12) - 1);
   near('final: P/L = 1 × (2.02 − 1)', r.patch.pl_pct, 1.02);
   // a stale close (a leg older than 60 min) feeds no figure
   r = run(Object.assign(base(), { status: 'live' }), m0(final([{ p1: 6, p2: 4 }, { p1: 6, p2: 3 }], 'p2', '6-4, 6-3', { pinClose: close({ p1At: new Date(T0 - 61 * 60000).toISOString() }) })));
@@ -104,7 +106,7 @@ function suite(U) {
   // an unchanged pick writes nothing
   const settledRow = Object.assign(base(), { status: 'won', open_price: 1.95, now_price: 2.10, opp_now_price: 1.78, frozen_at: 'x', close_price: 1.79, opp_close_price: 2.12,
     result: { sets: [{ a: '6', b: '4' }, { a: '7', b: '6', tb: '5', tb_side: 'a' }], retired: false } });
-  settledRow.clv = Math.round((2.02 * ((1 / 1.79) / ((1 / 1.79) + (1 / 2.12))) - 1) * 1e6) / 1e6; settledRow.pl_pct = 1.02;
+  settledRow.clv = Math.round((2.02 * PFAIR(1.79, 2.12) - 1) * 1e6) / 1e6; settledRow.pl_pct = 1.02;
   r = run(settledRow, m0(final([{ p1: 6, p2: 4 }, { p1: 7, p2: 6 }], 'p1', '6-4, 7-6(5)', { pinClose: close() })));
   eq('nothing changed → no write', r.patch, null);
   return { n, fails };

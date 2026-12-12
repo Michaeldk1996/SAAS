@@ -472,7 +472,7 @@ language sql immutable as $$
 $$;
 
 -- the chat (founder 2026-11-05, replacing 2026-11-04's split): every kind — ⚡ live arbitrage, ⚖️ pre-match arbitrage and
--- 📐 divergence — goes to the arbitrage group (Vault arb_telegram_chat_id, "Arbritage Bot"). Same bot as the drop chat.
+-- 📐 divergence — goes to the arbitrage group (Vault arb_telegram_chat_id, "Arbritage Bot"), sent by its own bot (Vault arb_telegram_bot_token).
 -- No arbitrage chat stored yet → the drop chat (ten287_telegram_chat_id; an alert is never lost to a missing setting).
 -- the one-argument send of 2026-11-02 is dropped: left beside this one, every arb.send(msg) call was ambiguous and each
 -- tick that found a pre-match arbitrage failed (4 Nov 13:16Z – 5 Nov, 146 runs) — create or replace never removes an old signature.
@@ -481,7 +481,11 @@ create or replace function arb.send(p_text text, p_kind text default 'arb') retu
 language plpgsql as $$
 declare tok text; chat text;
 begin
-  select decrypted_secret into tok  from vault.decrypted_secrets where name = 'ten287_telegram_bot_token';
+  -- its own bot (owner 2026-12-09); no Arbitrage bot key stored yet = the Dropping odds bot, as before
+  select decrypted_secret into tok  from vault.decrypted_secrets where name = 'arb_telegram_bot_token';
+  if tok is null or btrim(tok) = '' then
+    select decrypted_secret into tok from vault.decrypted_secrets where name = 'ten287_telegram_bot_token';
+  end if;
   select decrypted_secret into chat from vault.decrypted_secrets where name = 'arb_telegram_chat_id';
   if chat is null then select decrypted_secret into chat from vault.decrypted_secrets where name = 'ten287_telegram_chat_id'; end if;
   if tok is null or chat is null then return null; end if;

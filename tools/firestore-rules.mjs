@@ -52,6 +52,16 @@ function req(uid, method, p, data, existing) {
   return c;
 }
 const CASES = [
+  // Bet Tracker: private per member (the 10-minute window needs stored server times, which this API takes no literal for:
+  // it is NOT covered here and wants one live try after the rules are published)
+  ['a member reads their own bankroll', 'ALLOW', req(MEMBER, 'get', `users/${MEMBER}/tracker_banks/b1`, null, { id: 'b1', name: 'Bankroll 1' })],
+  ['a member reads their own bet', 'ALLOW', req(MEMBER, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['another member cannot read a bankroll', 'DENY', req(PRO, 'get', `users/${MEMBER}/tracker_banks/b1`, null, { id: 'b1', name: 'Bankroll 1' })],
+  ['another member cannot read a bet', 'DENY', req(PRO, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['the admin cannot read a member\'s bet', 'DENY', req(ADMIN, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['another member cannot write a bankroll', 'DENY', req(PRO, 'create', `users/${MEMBER}/tracker_banks/b2`, { id: 'b2', name: 'x' })],
+  ['signed out reads no bet', 'DENY', req(null, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
+  ['a bet whose createdTs is not the server time is refused', 'DENY', req(MEMBER, 'create', `users/${MEMBER}/tracker_bets/2`, { id: 2, bank: 'b1', res: null, resTs: null, createdTs: 'yesterday' })],
   ['a member reads a settled pick', 'ALLOW', req(MEMBER, 'get', 'picks/s1', null, pick({ status: 'won' }))],
   ['a member cannot read an open pick', 'DENY', req(MEMBER, 'get', 'picks/p1', null, pick())],
   ['a Pro member reads an open pick', 'ALLOW', req(PRO, 'get', 'picks/p1', null, pick({ status: 'live' }))],
@@ -78,6 +88,13 @@ const CASES = [
   ['the admin edits a settled pick\'s note a day later', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z', note: 'x'.repeat(5000), edited_at: NOW }), pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z' }))],
   ['the admin cannot edit a computed field', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z', clv: 0.3, edited_at: NOW }), pick({ status: 'won', posted_at: '2026-10-27T10:00:00Z' }))],
   ['the admin voids a pick a day later', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ status: 'void', void_reason: 'r', posted_at: '2026-10-27T10:00:00Z', edited_at: NOW }), pick({ status: 'posted', posted_at: '2026-10-27T10:00:00Z' }))],
+  // owner 2026-12-05: won / lost by hand, only for a bet no feed settles (an outright, a typed match)
+  ['the admin marks an outright won', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', date: '2026-11-16', edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
+  ['the admin marks a typed match lost', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ match_id: null, status: 'lost', edited_at: NOW }), pick({ match_id: null }))],
+  ['the admin cannot mark a board match winner won by hand', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ match_id: 999001, market: 'Match winner', status: 'won', edited_at: NOW }), pick({ match_id: 999001, market: 'Match winner' }))],
+  ['the admin marks a typed market on a board match won', 'ALLOW', req(ADMIN, 'update', 'picks/s1', pick({ match_id: 999001, market: 'Other', status: 'won', edited_at: NOW }), pick({ match_id: 999001, market: 'Other' }))],
+  ['a hand-set result cannot carry a price change', 'DENY', req(ADMIN, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', posted_price: 9, edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
+  ['a Pro member cannot mark a result', 'DENY', req(PRO, 'update', 'picks/s1', pick({ kind: 'outright', match_id: null, status: 'won', edited_at: NOW }), pick({ kind: 'outright', match_id: null }))],
   ['a Pro member cannot edit a pick', 'DENY', req(PRO, 'update', 'picks/s1', pick({ note: 'y', posted_at: '2026-10-27T10:00:00Z', edited_at: NOW }), pick({ posted_at: '2026-10-27T10:00:00Z' }))],
   ['a member cannot write a teaser', 'DENY', req(MEMBER, 'create', 'picks_public/n1', { status: 'posted', stake: 1 })],
   ['a member cannot make themselves Pro', 'DENY', req(MEMBER, 'update', `users/${MEMBER}`, { plan: 'pro', fullName: 'x' }, { plan: 'free', fullName: 'x' })],
@@ -89,6 +106,9 @@ const CASES = [
   ['a member cannot read the admin ledger', 'DENY', req(MEMBER, 'get', 'admin/log', null, { payload: 0 })],
   ['a member reads an intel note', 'ALLOW', req(MEMBER, 'get', 'intel_notes/n1', null, { text: 'x' })],
   ['a member cannot write an intel note', 'DENY', req(MEMBER, 'create', 'intel_notes/n2', { text: 'x' })],
+  ['a member reads a News edit', 'ALLOW', req(MEMBER, 'get', 'news_edits/e1', null, { itemId: 't1', title: 'x' })],
+  ['a member cannot write a News edit', 'DENY', req(MEMBER, 'create', 'news_edits/e2', { itemId: 't1', title: 'x' })],
+  ['the admin writes a News edit', 'ALLOW', req(ADMIN, 'create', 'news_edits/e3', { itemId: 't1', title: 'x' })],
   ['a member creates an affiliate click with their uid', 'ALLOW', req(MEMBER, 'create', 'affiliate_clicks/c1', { uid: MEMBER })],
 ];
 

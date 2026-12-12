@@ -122,6 +122,9 @@ inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `l
   archive's last date). Once that date is more than 14 days old the sentence's grey tail (`.sfh__tail`) adds
   "· updates pending" — nothing sits under the Updated date (R1 item 7 SUPERSEDES the note under Updated). Both mounts
   (standalone + ROI overlay) paint through the same `renderChrome()` / `dbHeadStats()` (`test-ten262.mjs` archive stamp).
+- **Owner 2026-11-30 (design pass in chat, approved from a Before / After picture; newer than "ONE plain line"):** when the
+  sentence does not fit its line it wraps instead of being cut with "…", and "· updates pending" stays whole (`.sfh.db-headcard
+  .sfh__sub` / `.sfh__tail`); where it fits, it is still one line. Database header only, not the shared 35b header.
 
 ## Filter card (CHANGES §1)
 - **Test:** one card (`--db2-card`, 1.25px 6% edge, radius 14, padding 6×26). Rows `104px 1fr`, the View row adds the blue
@@ -219,6 +222,11 @@ inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `l
 - **"How this is built" and the disclaimer live in the "?" hovers** (founder 2026-11-16).
 
 ## Tournament
+- **Owner 2026-11-30 (approved from a Before / After picture):** before an event is picked, the "Choose a tournament" box
+  offers one-click starts under its text: "Or start with" + Australian Open · Roland Garros · Wimbledon · US Open (calendar
+  order, labels from `tournCatalog()`), each the same as picking the event in the search. **Layout (his option 2 of five):**
+  every `.db-prompt` (Tournament, Player, the loading note) is as wide as the View / Filters cards with its content centred
+  (padding 44px 26px, the text capped at 560px), not the export's 560px box at the left.
 - One event = the Tour cards (with the Tour column) and the chart. **Two events (pair compare, CHANGES §5):** the summary
   card with the two heads (**no remove button**: removal lives in the filter chips) and per side three centred tiles
   Favourite yield · Underdog yield · Best price band (`--db2-card` + 9% edge, radius 11); the compare chart (§4 rule 11: no
@@ -234,6 +242,11 @@ inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `l
   2026-11-16). **"All matches" counts each match once:** `(fav + dog) / 2` per match (founder 2026-10-23).
 
 ## Player
+- **Owner 2026-11-30 (asked for in chat: "add the avatar of the players there too"):** before a player is picked, the
+  "Choose a player" box offers "Or start with" + the four best-ranked players the archive holds (this week's standings via
+  `db2Who`, never a hand-picked list), each with his photo by key (`playerPhotoImg`, initials as the fallback) and the
+  name written "A. Zverev" on the button (his choice). Owner 2026-12-01: the same form "A. Zverev" (`db2Disp`) on the filter chip, the player head, the "Compare with" pills and the compare heads; the value picked, the search list and the tables keep the archive's "Zverev A.".
+  A click = picking him in the search. No standings yet = no row.
 - One player: head card (24/26; 60px avatar, no ring (founder 2026-11-19); photo and "ATP #n" only when the Tennis-Data name joins exactly one
   ranked player), tiles All matches (tour figure under the same filters) and Record (`--db2-card` + 9% edge, radius 11 —
   one tile colour, CHANGES §0/§6), "Compare with" = the five best-ranked players this week who have Database rows
@@ -294,6 +307,16 @@ inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `l
   Today dot on a row stays (it is in the export). **Test:** `test-database-v2.mjs` "fadeLocked" (no 12 months, no Plays
   switch).
 
+## The "?" marks (whole page)
+- **Owner 2026-12-01 (approved from a Before / After picture on the Fade finder):** every Database "?" (`.db2-q`) opens a
+  click box "How to read this" (`.db2-qbox`, 380px, one sentence per line) with the words of its hover text, unchanged;
+  the hover text is taken off as the pointer arrives so the two never show together; a click anywhere or a scroll closes
+  it. One delegated handler in `mount`, so a new "?" needs only its `title`. Newer than the hover-only "?" of the export.
+
 ## Formatting
-- **Test:** yields 2 dp with sign, `pp` deltas, units, all with a true minus `−` (`fmtPct`, `fmtPP`, `fmtU`);
+- **Owner 2026-12-01 ("Agree" to the wording sweep; same word as on Tournaments, the Model page and the match pop-up):**
+  a percentage-point gap a member reads is written " pts", never "pp" — `fmtPP` ("Gap vs tour baseline") and every
+  Lines figure (`lnSgn(x)+' pts'`: the two summary cards, the edge chip, the family note, the average, the line box tile,
+  the compare cells). Not changed: the Mental Edge sample "N pp" (= pressure points, a count, not a gap).
+- **Test:** yields 2 dp with sign, ` pts` deltas, units, all with a true minus `−` (`fmtPct`, `fmtPP`, `fmtU`);
   thousands separators; en dash in records.

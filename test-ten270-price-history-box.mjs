@@ -183,7 +183,7 @@ test('source per card: Bet105 -> RPC, bet365 upcoming -> shard, bet365 completed
   assert.equal(up.source, 'shard');
   assert.equal(up.historyAvailable, true);
   assert.doesNotMatch(B.html(B.model(up, [], [])), /phb-src/, 'TEN-403 R1: no note line; the head names the book');
-  assert.match(B.html(B.model(up, [], [])), /<span class="phb-book">bet365<\/span>/);
+  assert.match(B.html(B.model(up, [], [])), /<span class="phb-book">Bet365<\/span>/);
   const done = B.cardData({ openingOdds: { bookmaker: 'bet365' }, finalScore: '6-4 6-4' }, 'p1');
   assert.equal(done.source, 'archive', 'a completed bet365 card reads the archive, never the shard');
   assert.doesNotMatch(B.html(B.model(done, [], [])), /refreshed every|live stream/, 'founder rev2: no cadence wording');

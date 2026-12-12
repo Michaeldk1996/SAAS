@@ -26,9 +26,9 @@ H.check('8.1 role strip: three cells padded 20/24, meta "n matches", subline "to
   const h = win(), cs = cells(h);
   assert.strictEqual(cs.length, 3, 'cells ' + cs.length);
   cs.forEach((c, i) => {
-    assert(/padding:20px (24px|48px) 20px 24px/.test(c), 'cell ' + i + ' padding');
+    assert(/padding:20px 24px;/.test(c), 'cell ' + i + ' padding');   // all three tiles the same since the "?" left the third (founder 2026-11-29)
     assert(/data-mk-meta[^>]*>(\d+ matches?|no matches)</.test(c), 'cell ' + i + ' meta');
-    assert(/data-mk-sub[^>]*>(tour [+−]\d+\.\d\d%|tour —|nothing priced in this filter)</.test(c), 'cell ' + i + ' subline: ' + T(c));
+    assert(/data-mk-sub[^>]*>((yield [+−]\d+\.\d% · )?tour [+−]\d+\.\d\d%|(yield [+−]\d+\.\d% · )?tour —|nothing priced in this filter)</.test(c), 'cell ' + i + ' subline: ' + T(c));
   });
   assert(!/vs tour|flat 1u/.test(T(h)), 'v3 wording left: ' + (T(h).match(/.{20}(vs tour|flat 1u).{20}/) || [])[0]);
   return 'three cells';
@@ -47,12 +47,12 @@ H.check('8.1 / §0.1 the strip bar is neutral unless its role is selected, then 
 H.check('8.1 no placeholder tour figure: with no tour-baselines file the subline reads "tour —" and no gap prints; a real file prints its own figure', () => {
   cells(win()).forEach((c) => {
     if (/nothing priced/.test(c)) return;
-    assert(/data-mk-sub[^>]*>tour \u2014</.test(c), 'subline ' + T(c));
+    assert(/data-mk-sub[^>]*>(yield [+−]\d+\.\d% · )?tour \u2014</.test(c), 'subline ' + T(c));
     assert(/data-mk-gap[^>]*><\/span>/.test(c), 'a gap printed without a tour figure');
   });
   const B = load(null, { extra: { tourBaselines: { roles: { all: { yield: -0.0401 }, favourite: { yield: -0.0222 }, underdog: { yield: -0.0633 } } } } });
   const h = (() => { const st = B.I.state; Object.assign(st, { key: B.p.key, marketTab: 'winner' }); return B.I.renderMarketModal(B.p); })();
-  assert(/>tour \u22124\.01%</.test(h) && />tour \u22122\.22%</.test(h) && />tour \u22126\.33%</.test(h), 'the file figures');
+  assert(/tour \u22124\.01%</.test(h) && /tour \u22122\.22%</.test(h) && /tour \u22126\.33%</.test(h), 'the file figures');
   assert(!/3\.79%|2\.14%|5\.44%/.test(h), 'the reference placeholder tour figure');
   return 'dashed without the file, the file\'s own figures with it';
 });
@@ -61,9 +61,9 @@ H.check('8.1 chart: padding 24, one head line (caps title + n matches, total rig
   assert(/data-mk-chart style="padding:24px 24px 20px;/.test(h), 'chart padding');
   // v5 §8 (2026-11-19): caps "Break even" at the zero line's right end; the head is "Cumulative return" 18/800
   assert(/text-transform:uppercase;[^"]*">Break even<\/span>/.test(ch), 'Break even is not the caps label');
-  assert(/font-size:18px;font-weight:800;[^"]*">Cumulative return</.test(ch), 'the 18/800 head is missing');
-  assert(/data-mk-total[^>]*>([+−]\d+\.\du|—)</.test(ch), 'total in units');
-  assert(!/RETURN · FLAT|Return · flat/i.test(T(ch)) && !/white-space:nowrap;">[+−]?[\d.]+%<\/span>/.test(ch), 'second caption or a % axis on the chart');
+  assert(/font-size:18px;font-weight:800;[^"]*">Running yield</.test(ch), 'the 18/800 head is missing');
+  assert(/data-mk-total[^>]*>([+−]\d+\.\d%|—)</.test(ch) && !/\d+u</.test(ch), 'total not a yield in %, or units on the axis');   // founder 2026-12-10
+  assert(!/RETURN · FLAT|Return · flat/i.test(T(ch)) && /white-space:nowrap;">[+−]?[\d.]+%<\/span>/.test(ch) && !/white-space:nowrap;">[+−]?[\d.]+u<\/span>/.test(ch), 'second caption, or the axis is not in %');   // founder 2026-12-10: running yield
   return 'one head line';
 });
 // v5 §8 (handoff 2026-11-19, replaces the locked 5a bars): the Database band row — odds over band name, a yield line from the
@@ -81,9 +81,10 @@ H.check('v5 §8 Price sensitivity: one card 24/24/10, two role groups on All, on
   }
   assert(ids.length >= 8, 'band rows ' + ids.length);
   assert.strictEqual((ps.match(/min-height:64px/g) || []).length, ids.length, '64px band rows');
-  assert((ps.match(/grid-template-columns:168px minmax\(0,1fr\) 64px 64px 8px;gap:0 16px;/g) || []).length === ids.length + 2, 'v5 grid');
-  const heads = (ps.match(/<span[^>]*>(Odds|Yield|W–L|Win %)<\/span>/g) || []).length;
-  assert.strictEqual(heads, 8, 'heads ' + heads);
+  assert((ps.match(/grid-template-columns:168px minmax\(0,1fr\) 64px 64px 70px 8px;gap:0 16px;/g) || []).length === ids.length + 2, 'v5 grid');
+  const heads = (ps.match(/<span[^>]*>(Odds|Yield|W–L|Win %|Expected)<\/span>/g) || []).length;
+  assert.strictEqual(heads, 10, 'heads ' + heads);   // founder 2026-12-10: + Expected, the win rate the closing prices implied
+  assert((ps.match(/data-mk-exp /g) || []).length === ids.length, 'a band row has no Expected cell');
   assert(!/Yield vs break even/.test(ps), 'the retired locked head is back');
   assert(/font-size:19px;font-weight:700;line-height:1;/.test(ps), 'the odds are not mono 19/700');
   assert(/margin:0 -24px;padding:26px 24px 0;border-top:1px solid var\(--edge-10\)/.test(ps), 'second group: full-bleed 10% hairline + 26px');

@@ -113,3 +113,9 @@ test('A mutant: the header counts the next-day preview', () => {
   assert.notEqual(mut, SRC);
   assert.throws(() => checkA(build(mut)));
 });
+
+// owner 2026-12-01 — mutation: the order-of-play sentence on a board with no upcoming match at all.
+test('empty board: no upcoming match on any day says so and links to Completed; an empty day keeps the founder sentence', () => {
+  assert.match(SRC, /const noUpcoming = emptyDay && !matches\.some\(m => !isFinishedMatch\(m\)\);\s+list\.innerHTML = noUpcoming\s+\? `<div class="mx-empty">No upcoming matches on the board right now\. The latest results are under <a class="mc-analysis" onclick="setMatchesView\('completed'\)">Completed<\/a>\.<\/div>`\s+: emptyDay/);
+  assert.match(SRC, /isn’t published yet\./);
+});

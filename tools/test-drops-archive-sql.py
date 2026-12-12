@@ -63,6 +63,8 @@ create schema drops_api; create role drops_reader nologin;
 create table public.lines_stub (j jsonb);
 create function drops_api.lines(p_hours integer default 24) returns jsonb language sql stable as $$ select j from public.lines_stub $$;
 create table public.live_flip_log_current (event_key text primary key, last_not_live_seen_at timestamptz);
+create table public.capture_card (event_key bigint, fp text, p1 text, p2 text, recorded_at timestamptz default now());
+create table public.capture_tick (event_key bigint, label text, side text, tick_ts timestamptz, price numeric);
 """
 try:
     pg.roles()
@@ -92,6 +94,14 @@ try:
     check('read(90) returns the records', out == '3|t', out)
     rc, out = q("select jsonb_array_length(drops_archive.read(90))", 'drops_reader'); check('drops_reader may read', rc == 0, out)
     rc, out = q("select drops_archive.read(90)", 'anon'); check('anon may not', rc != 0, out)
+    # founder 2026-12-11: read() adds each side's Oddspapi Pinnacle +30s series, oriented by the card's names, cut at the start
+    q("insert into public.capture_card values (1, 'x', 'B. Beta', 'A. Alpha', now())")
+    q("insert into public.capture_tick values (1, 'Pinnacle +30s', 'p2', '" + iso(9) + "', 2.2), (1, 'Pinnacle +30s', 'p2', '" + iso(6) + "', 1.9),"
+      " (1, 'Pinnacle +30s', 'p2', '" + iso(3) + "', 1.5), (1, 'Pinnacle +30s', 'p1', '" + iso(9) + "', 1.7), (1, 'Bet105', 'p2', '" + iso(9) + "', 9)")
+    rc, out = q("select r->>'key', case when jsonb_typeof(r->'pin') = 'array' then jsonb_array_length(r->'pin') end, r->'pin'->0->>1 from jsonb_array_elements(drops_archive.read(90)) r order by 1")
+    check('read(): Alpha = card p2, its Pinnacle ticks before the verified start only; Beta = p1; no card -> no series',
+          out.split('\n') == ['1|alpha|2|2.2', '1|beta|1|1.7', '2|gamma||'], out)
+    rc, out = q("select jsonb_array_length(drops_archive.read(90))", 'drops_reader'); check('drops_reader still reads it', rc == 0 and out == '3', out)
     q("update drops_archive.records set scheduled_at = now() - interval '91 days' where key = '2|gamma'")
     q("delete from public.lines_stub")
     q("insert into public.lines_stub values ('[]'::jsonb)")

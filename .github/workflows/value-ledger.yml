@@ -83,7 +83,7 @@ jobs:
       - name: Telegram — the weekly model review is stored
         if: env.MODE == 'export' && env.LEDGER_FILE != ''
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: |
           n=$(grep -o 'Model review · last snapshot before the start · [0-9]* settled matches' value-ledger.csv | grep -o '[0-9]* settled' | head -1)

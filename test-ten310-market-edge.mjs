@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { buildUI, HTML, CORE_PATH, slice, constSrc } from './tools/ten310-harness.mjs';
+import { buildUI, HTML, CORE_PATH, slice, constSrc, LINES_FX, lineRow as pxRow } from './tools/ten310-harness.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FX = join(HERE, 'tools/fixtures/ten310');
@@ -43,14 +43,37 @@ function bandRow(R, key) {
   return { label: t[0], today: /title="Today’s price band"/.test(open), w, l, won: t[1], edge: t[2], u: unitsOf(t[3].replace(/%$/, '')), uTxt: t[3], clickable, raw: c,
     needsTick: tick ? +tick[1] : null };
 }
-// a Derived lines row: its counts are in its hover ("label: in band c of n, all c of n · today's line price"); the cells
-// print All, In band (a dash under the thin floor) and Diff
-function lineRow(html, key) {
-  const c = chunk(html, 'data-me-line', key); if (!c) return null;
-  const open = c.slice(0, c.indexOf('>'));
-  const m = /title="([^"]*): in band (\d+) of (\d+), all (\d+) of (\d+)/.exec(open);
-  const cells = [...c.matchAll(/<span style="font-family:'IBM Plex Mono'[^"]*">(.*?)<\/span>(?=<span style="font-family|<\/div>)/g)].map((x) => texts(x[1]).join('') || '');
-  return { label: m[1], all: { c: +m[4], n: +m[5], txt: cells[0] }, band: { c: +m[2], n: +m[3], txt: cells[1] }, diff: cells[2] || '' };
+// Owner 2026-12-06 ("Derived lines has two boxes", modal-market-edge.md): the old "Derived lines at today's price" table
+// (All · In band · Diff per fixed line) is replaced by
+//   (1) Cover rate by price band — per price band the picked line's cover count "c/n" (its All-matches population), and
+//   (2) Lines against today's price — ONLY the lines bet105 offers today: Line · Today · bar · Needs · Covered · Gap, each
+//       row opening the line box (today's band: Today's price · Covered k of n · Rate · Gap).
+// a Cover rate row: Price band · bar · Covered (a dash under the thin floor) · Matches "c/n"
+function covRow(html, key) {
+  const c = chunk(html, 'data-me-cov', key); if (!c) return null;
+  const t = texts(c.slice(c.indexOf('>') + 1)), m = /^(\d+)\/(\d+)$/.exec(t[2] || '');
+  return { label: t[0], rate: t[1], txt: t[2], c: m ? +m[1] : 0, n: m ? +m[2] : 0 };
+}
+const covRows = (html, k) => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((b) => covRow(html, k + b));
+// the Cover rate box's sub-line (the line it is on) for one player
+const covLine = (html, k) => { const i = html.indexOf(`class="me-pbox" data-side="${k}"`, html.indexOf('me-card me-cover')); assert.ok(i > 0, 'the Cover rate box of player ' + k); return texts(html.slice(html.lastIndexOf('<', i), html.indexOf('data-me-cov=', i)))[1]; };
+// a Lines against today's price row, found by what it opens
+function offRow(html, key) {
+  const at = html.indexOf(`onclick="meSet({meLine:'${key}'})"`); if (at < 0) return null;
+  const c = html.slice(html.lastIndexOf('<div', at), html.indexOf('</div>', at)), t = texts(c.slice(c.indexOf('style="display:grid')).replace(/^[^>]*>/, ''));
+  const fill = /left:0; top:0; bottom:0; width:([\d.]+)%;/.exec(c), tick = /class="me-tick" style="position:absolute; left:([\d.]+)%;/.exec(c);
+  return { label: t[0], price: t[1], needs: t[2], covered: t[3], gap: t[4], fill: fill ? +fill[1] : null, tick: tick ? +tick[1] : null, raw: c };
+}
+const offKeys = (html, k) => [...html.matchAll(/onclick="meSet\(\{meLine:'([ab]\|\d+)'\}\)"/g)].map((x) => x[1]).filter((x) => x[0] === k);
+// The test's OWN reading of a line from the set scores (never the page's fn): the oracle for every Covered figure.
+const gdiff = (r) => r.sets.reduce((s, x) => s + x[0] - x[1], 0), gtot = (r) => r.sets.reduce((s, x) => s + x[0] + x[1], 0);
+function coverOf(label) {
+  const fixed = { 'Wins match': (r) => !!r.won, 'Wins set 1': (r) => r.sets[0][0] > r.sets[0][1], 'Wins 2–0': (r) => !!r.won && r.sets.length === 2,
+    'Wins a set': (r) => r.sets.some((x) => x[0] > x[1]) }[label];
+  if (fixed) return fixed;
+  let m = /^([+−])(\d+\.\d) games$/.exec(label); if (m) { const line = (m[1] === MINUS ? -1 : 1) * +m[2]; return (r) => gdiff(r) + line > 0; }
+  m = /^Over (\d+\.\d) games$/.exec(label); if (m) return (r) => gtot(r) > +m[1];
+  throw new Error('no oracle for line "' + label + '"');
 }
 function legend(html) {
   html = html.slice(html.indexOf('Return at flat 1% stake'));   // the chart card's legend (the band boxes say "N priced matches")
@@ -76,10 +99,11 @@ const tileRe = (l) => new RegExp(`>${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</
 function stat(html, l) { const m = tileRe(l).exec(html); return m ? m[1] : null; }
 function tileSub(html, l) { const m = tileRe(l).exec(html); return m ? m[2] : null; }
 // the "?" help text (the design's native hover) of each card head
-const helps = (html) => [...html.matchAll(/<span title="([^"]*)" style="width:16px; height:16px;/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"'));
+const helps = (html) => [...html.matchAll(/<span title="([^"]*)" class="ma2-q" style="width:16px; height:16px;/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"'));
 
 // ---- the fixture match: Sinner (A, 1.54) v Alcaraz (B, 2.62) — the design's own demo prices ----
-const M = { id: 'upcoming-x', p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 2072, p2Key: 2382, date: '2026-09-27',
+const EK = 990310;   // the fixture match's event key: what bet105's lines are filed under (ui.seedLines)
+const M = { id: 'upcoming-x', eventKey: EK, p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 2072, p2Key: 2382, date: '2026-09-27',
   tour: 'ATP Beijing', tournamentRound: 'ATP Beijing - Final', tourBadge: 'ATP',
   bestOdds: { p1: { price: 1.54 }, p2: { price: 2.62 } } };
 function load(ui) {
@@ -128,14 +152,20 @@ function checkPlayer(ui, R, k, rows, scope) {
     // (6) points in date order on the shared axis
     for (let j = 1; j < pts.length; j++) assert.ok(pts[j][0] >= pts[j - 1][0], 'x never goes back in time');
   } else assert.equal(leg.end, null, 'no end value on 0 priced');
-  // (1) Σ band W vs "Wins match" All numerator: band = every priced played match (Bo5 incl.), lines =
+  // (1) Σ band W vs the "Wins match" covered count: band = every priced played match (Bo5 incl.), lines =
   //     completed Bo3 only. The documented difference = the wins among priced rows that are not Bo3-complete.
-  const wins = lineRow(R.html, `${k}|0`);
-  assert.equal(wins.label, 'Wins match');
+  //     (owner 2026-12-06: the line's all-matches count is the Cover rate card's "c/n" cells, summed over the ten bands)
+  assert.equal(covLine(R.html, k), 'Wins match', 'the Cover rate card opens on Wins match');
+  const cov = covRows(R.html, k);
+  assert.ok(cov.every(Boolean), 'ten cover rows');
+  const wins = { c: cov.reduce((s, x) => s + x.c, 0), n: cov.reduce((s, x) => s + x.n, 0) };
   const priced = rows.filter((r) => core.inScope(r, scope, refDay) && core.inWinner(r));
   const notBo3 = priced.filter((r) => !core.inBo3(r));
-  assert.equal(wins.all.n, sumN - notBo3.length, 'lines denominator = priced − not-Bo3');
-  if (wins.all.c != null) assert.equal(bands.reduce((s, b) => s + b.w, 0) - wins.all.c, notBo3.filter((r) => r.won).length, 'Σ band W − Wins match = wins outside Bo3');
+  assert.equal(wins.n, sumN - notBo3.length, 'lines denominator = priced − not-Bo3');
+  assert.equal(bands.reduce((s, b) => s + b.w, 0) - wins.c, notBo3.filter((r) => r.won).length, 'Σ band W − Wins match = wins outside Bo3');
+  // per band: the cover row's count is the band's Bo3 wins (an independent count over the rows)
+  cov.forEach((x, j) => { const rs = priced.filter((r) => core.inBo3(r) && core.bandOf(r.price) === j);
+    assert.deepEqual([x.c, x.n], [rs.filter((r) => r.won).length, rs.length], `${k}${j} ${scope} cover c/n`); });
   // (3) band pop-up = its row; pop-up row count = band n
   bands.forEach((b, j) => {
     const n = b.w + b.l;
@@ -156,27 +186,50 @@ function checkPlayer(ui, R, k, rows, scope) {
     assert.ok(Math.abs(b.needsTick - needs) <= 0.06, `${k}${j} tick ${b.needsTick} at needs ${needs}`);
     if (n < core.ME_THIN_FLOOR) assert.equal(b.edge, '—', 'thin sample dashes Edge');
     else {
-      const e = unitsOf(b.edge.replace(/pp$/, '')), won = parseFloat(stat(P, 'Won'));
+      const e = unitsOf(b.edge.replace(/ pts$/, '')), won = parseFloat(stat(P, 'Won'));
       assert.ok(Math.abs(e - (won - needs)) <= 0.1 + 1e-9, `${k}${j} edge ${b.edge} = won ${won} − needs ${needs} (three 1-dp roundings)`);
       assert.equal(stat(P, 'Edge'), b.edge, 'the pop-up Edge = the row Edge');
     }
   });
-  // (4) line pop-up "Covered x of n" = the card's All / In band counts; (5) today's band = the lines box's "Today’s band"
+  // (4) every "Lines against today's price" row = its line box = the oracle over his matches priced in today's band;
+  // (5) today's band = the lines box's "Today’s band"
   const today = bands.findIndex((b) => b.today);
-  const lbl = [...R.html.matchAll(/(\d+) in today’s band · \d+ priced matches<\/span><\/span><span[^>]*><span[^>]*>Today’s band<\/span><span[^>]*>([^<]*)</g)].map((x) => [x[0], x[2], x[1]])[i];
+  const lbl = [...R.html.matchAll(/(\d+) in today’s band<\/span><\/span><span[^>]*><span[^>]*>Today’s band<\/span><span[^>]*>([^<]*)</g)].map((x) => [x[0], x[2], x[1]])[i];
   assert.ok(today >= 0 && lbl, 'a today band and a Today’s band label');
   assert.equal(lbl[1], bands[today].label, 'today band = the lines box\'s Today’s band');
-  for (let li = 0; li < 6; li++) {
-    const L = lineRow(R.html, `${k}|${li}`);
-    const all = stat(R.line(`${k}|${li}`, 'all'), 'Covered'), band = stat(R.line(`${k}|${li}`, 'band'), 'Covered');
-    assert.equal(all, `${L.all.c != null ? L.all.c : coveredOf(ui, R, k, li, 'all')} of ${L.all.n}`, `line ${k}|${li} all`);
-    assert.equal(+band.split(' of ')[1], L.band.n, `line ${k}|${li} in-band n`);
-    assert.equal(+band.split(' of ')[1], +lbl[2], 'In band n = pop-up n');
-    if (L.band.c != null) assert.equal(band, `${L.band.c} of ${L.band.n}`);
-  }
+  const inBand = R.MM[i].lines.inBand;
+  assert.equal(+lbl[2], inBand.length, 'the box\'s "N in today’s band" = his Bo3 matches priced in today\'s band');
+  assert.ok(inBand.every((r) => core.bandOf(r.price) === today && core.inBo3(r)), 'in band = completed Bo3 rows priced in today\'s band');
+  checkOffered(ui, R, k, i);
+}
+// Every offered row of one player: Needs = 100 ÷ today's price, Covered = the oracle's cover share of his in-band matches
+// (a dash under the thin floor, never 0%), Gap = Covered − Needs, the bar and the tick drawn at those two figures, and the
+// line box behind the row says the same (Covered k of n, Rate, Gap, one list row per in-band match).
+function checkOffered(ui, R, k, i, want) {
+  const core = ui.core, inBand = R.MM[i].lines.inBand, n = inBand.length, keys = offKeys(R.html, k);
+  if (want) assert.deepEqual(keys.map((key) => offRow(R.html, key).label), want, `${k}: the offered lines, in ladder order`);
+  assert.ok(keys.length >= 4, `${k}: offered rows render (${keys.length})`);
+  keys.forEach((key) => {
+    const row = offRow(R.html, key), c = inBand.filter(coverOf(row.label)).length, P = R.line(key);
+    const need = Math.round(100 / +row.price), rate = n >= core.ME_THIN_FLOOR ? Math.round(c / n * 100) : null;
+    assert.ok(+row.price >= 1.01, `${key} ${row.label}: today's price on the row (${row.price})`);
+    assert.equal(row.needs, need + '%', `${key} ${row.label}: Needs = 100 ÷ ${row.price}`);
+    assert.equal(row.tick, need, `${key} ${row.label}: the grey tick sits at Needs`);
+    assert.equal(row.covered, rate == null ? '—' : rate + '%', `${key} ${row.label}: Covered ${c} of ${n}`);
+    assert.equal(row.fill, rate == null ? 0 : +(c / n * 100).toFixed(1), `${key} ${row.label}: the bar = the cover share (none under the floor)`);
+    assert.equal(row.gap === '—' ? null : unitsOf(row.gap), rate == null ? null : rate - need, `${key} ${row.label}: Gap = Covered − Needs`);
+    assert.equal(stat(P, 'Covered'), `${c} of ${n}`, `${key} ${row.label}: the line box's Covered`);
+    assert.equal(tileSub(P, 'Covered'), `${n - c} not covered`);
+    assert.equal(stat(P, 'Today’s price'), row.price, `${key}: the box's price = the row's`);
+    assert.equal(tileSub(P, 'Today’s price'), `needs ${need}% to break even`);
+    assert.equal(stat(P, 'Rate'), row.covered, `${key}: the box's Rate = the row's Covered`);
+    assert.equal(stat(P, 'Gap'), rate == null ? '—' : row.gap + ' pts', `${key}: the box's Gap = the row's`);
+    assert.equal((P.match(/data-me-row="/g) || []).length, n, `${key}: one list row per in-band match`);
+    assert.equal((P.match(/>Covered<\/span><\/div>/g) || []).length, c, `${key}: "Covered" on ${c} list rows`);
+    assert.equal((P.match(/>Not covered<\/span><\/div>/g) || []).length, n - c, `${key}: "Not covered" on the rest`);
+  });
 }
 const meRound = (v) => ((v < 0 ? -1 : 1) * Math.round(Math.abs(v) * 10 + 1e-7) / 10).toFixed(1);
-function coveredOf(ui, R, k, li, sc) { const M = R.MM[k === 'a' ? 0 : 1]; const L = M.lines; const list = sc === 'band' ? L.inBand : L.all; return list.filter(L.rows[li].fn).length; }
 
 // TEN-312 retirement ruling A (founder 2026-09-28, TEN-325): an in-match retirement settles the match-winner bet at its
 // listed close — a win at the winner's price, a loss at the retiree's — in the bands, legend and chart; it never enters the
@@ -215,6 +268,7 @@ function settlementChecks(ui) {
 
 function runChecks(src) {
   const ui = buildUI(src ? { src } : {});
+  ui.seedLines(EK, LINES_FX.result('2072', '2382'));   // bet105's Result lines for the fixture match
   settlementChecks(ui);
   const rows = load(ui);
   // the fixture holds priced retirements, so the oracle's settlement is exercised on real rows too
@@ -246,6 +300,30 @@ test('§6 checks 1–6: bands, legend, chart, pop-ups and lines agree — Sinner
   assert.deepEqual(xl(R.html).map((s) => /^\d{4}$/.test(s)), [true, true, true, true, true, true], 'career labels are years');
   assert.ok(xl(R52.html).every((s) => /^[A-Z][a-z]{2}$/.test(s)), 'l52 labels are months');
   assert.equal(xl(R.html)[0], '2019', 'first label = first priced year');
+});
+
+// Owner 2026-12-06 (modal-market-edge.md "Derived lines has two boxes"): bet105's games handicap and total games ladders are
+// offered rows too — every offered line, per player, grouped Result · Games handicap · Total games in ladder order (never
+// sorted by gap), read from the set scores by market-edge-core.js (ghLabel / ghCovers / tgCovers). The oracle is the test's own.
+// Mutations: a ladder sorted by gap; a handicap read with the wrong sign; "Over" counted as at-least.
+test('Lines against today’s price: every offered games handicap and total games line, in ladder order, = the oracle', () => {
+  const ui = buildUI(), rows = load(ui);
+  ui.seedLines(EK, LINES_FX.result('2072', '2382').concat(LINES_FX.games('2072', '2382')));
+  for (const scope of ['career', 'l52']) {
+    const R = ui.render(M, { meScope: scope, meView: 'lines' }, rows);
+    checkOffered(ui, R, 'a', 0, ['Wins match', 'Wins set 1', 'Wins 2–0', 'Wins a set', '−3.5 games', '−2.5 games', 'Over 21.5 games', 'Over 22.5 games']);
+    checkOffered(ui, R, 'b', 1, ['Wins match', 'Wins set 1', 'Wins 2–0', 'Wins a set', '+2.5 games', '+3.5 games', 'Over 21.5 games', 'Over 22.5 games']);
+    const card = R.html.slice(R.html.indexOf('me-card me-lines')), t = texts(card);
+    const at = (w, from) => t.indexOf(w, from);
+    for (const from of [0, at('C. Alcaraz')]) {   // each player's box: its three group heads, in this order, each before its lines
+      const g = ['Result', 'Wins match', 'Games handicap', 'Over 21.5 games'].map((w) => at(w, from)), tg = at('Total games', g[2]);
+      assert.ok(g[0] > 0 && g[0] < g[1] && g[1] < g[2] && g[2] < tg && tg < g[3], `groups in order Result · Games handicap · Total games (${g}, ${tg})`);
+    }
+  }
+  // the fixture bites: Sinner's in-band sample is above the floor, so his rows carry real rates (not all dashes)
+  const R = ui.render(M, { meScope: 'career', meView: 'lines' }, rows);
+  assert.ok(R.MM[0].lines.inBand.length >= 10, 'Sinner: a full in-band sample');
+  assert.ok(offKeys(R.html, 'a').map((key) => offRow(R.html, key)).every((r) => /^\d+%$/.test(r.covered) && /^[+−±]\d+$/.test(r.gap)), 'every Sinner row carries a rate and a gap');
 });
 
 test('§6 check 7: one-line mutants of the band bucketing / P&L make checks 1–3 fail', () => {
@@ -307,7 +385,8 @@ test('§4 edge cases: half-open bands, 2.00 is underdog, match-tiebreak is not a
   assert.equal(rows[0].price, 2.0); assert.equal(core.bandOf(rows[0].price), 5, '2.00 sits in the underdog ladder');
   // render: thin samples, n = 0 bands, one player with no priced matches, no header price
   const empty = Object.assign([], { notTour: 0 });
-  const m = { id: 'x', p1: 'A. Test', p2: 'B. None', p1Key: 9, p2Key: 10, date: '2026-09-27', tour: 'ATP Chengdu', tourBadge: 'ATP', bestOdds: { p1: { price: 1.21 }, p2: { price: 4.4 } } };
+  const m = { id: 'x', eventKey: 990311, p1: 'A. Test', p2: 'B. None', p1Key: 9, p2Key: 10, date: '2026-09-27', tour: 'ATP Chengdu', tourBadge: 'ATP', bestOdds: { p1: { price: 1.21 }, p2: { price: 4.4 } } };
+  ui.seedLines(990311, [pxRow('ml', 9, null, 1.21), pxRow('ml', 10, null, 4.4)]);
   const R = ui.render(m, { meView: 'winner' }, [rows, empty]);
   const b1 = bandRow(R, 'a0');   // the 1.205 row: 1.01 – 1.20
   assert.deepEqual([b1.w, b1.l, b1.won], [1, 0, '—'], 'n < 5: W–L kept, Won dashed'); assert.equal(b1.uTxt, '—', 'TEN-380 review item 6: 1u dashed with Won and Edge under n = 5');
@@ -319,12 +398,18 @@ test('§4 edge cases: half-open bands, 2.00 is underdog, match-tiebreak is not a
   const lg = legend(R.html);
   assert.equal(lg[1].n, 0); assert.equal(lg[1].end, null); assert.equal(series(R.html, 'b'), null, 'no line for 0 priced');
   const RL = ui.render(m, { meView: 'lines' }, [rows, empty]);
-  assert.deepEqual(lineRow(RL.html, 'b|0').all, { c: 0, n: 0, txt: '—' }, 'no data = dash, not 0%');
-  assert.equal(lineRow(RL.html, 'b|0').band.txt, '—', 'in band: a dash, not 0%');
+  // no data = dash, not 0%: the player with no rows reads dashes in every band of the Cover rate card …
+  covRows(RL.html, 'b').forEach((x, j) => assert.deepEqual([x.rate, x.txt, x.c, x.n], ['—', '—', 0, 0], `b${j}: no data = dash, not 0%`));
+  // … and on his offered line (in band: a dash, not 0%; the price and what it needs still show)
+  const ob = offRow(RL.html, 'b|0');
+  assert.deepEqual([ob.label, ob.price, ob.needs, ob.covered, ob.gap, ob.fill], ['Wins match', '4.40', '23%', '—', '—', 0], 'in band: a dash, not 0%');
+  assert.equal(offRow(RL.html, 'a|0').covered, '—', 'a thin in-band sample (under 5) is a dash too');
+  assert.ok(!/(^|[^\d.])0%/.test(texts(RL.html).join(' ')), 'no 0% anywhere in Derived lines');
   // no price in the header: no TODAY anywhere, derived lines show the empty state, match winner still renders
   const done = Object.assign({}, m, { finalScore: { p1Sets: 2, p2Sets: 0 } });
   const RN = ui.render(done, { meView: 'lines' }, [rows, empty]);
-  assert.ok(RN.html.includes('Derived lines need today’s price.')); assert.ok(!RN.html.includes('data-me-line='));
+  assert.ok(RN.html.includes('Derived lines need today’s price.'));
+  assert.ok(!RN.html.includes('data-me-off=') && !RN.html.includes('data-me-cov=') && !RN.html.includes('me-card me-lines'), 'no line row and no second box without a price');
   const RW = ui.render(done, { meView: 'winner' }, [rows, empty]);
   assert.ok(!RW.html.includes('Today’s price band') && RW.html.includes('data-me-band="a0"'));
   // loading: frames + column headers + a muted Loading… row (the 2026-11-23 design draws one line, no reserved height)
@@ -344,7 +429,7 @@ test('wiring: Market edge is the third tab, right after Odds (TEN-380 README §1
   assert.ok(rail.includes('<path d="M4 16l4-5 3 3 5-7 4 5M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Market edge</div>'));
   assert.equal((HTML.match(/data-atab="marketedge"/g) || []).length, 1, 'one entry');
   // the header pills and the tab read one function
-  assert.ok(/const ho = aHeaderOdds\(m\);\s*p1Pill\.textContent = ho\.p1;\s*p2Pill\.textContent = ho\.p2;/.test(HTML));
+  assert.ok(/const ho = aHeaderOdds\(m\);\s*p1Pill\.textContent = \(typeof sfOdds === 'function' \? sfOdds\(ho\.p1, ho\.p1\) : ho\.p1\);\s*p2Pill\.textContent = \(typeof sfOdds === 'function' \? sfOdds\(ho\.p2, ho\.p2\) : ho\.p2\);/.test(HTML));
   const ui = buildUI();
   // TEN-380 review item 4 (one book per fixture): the header = the match card's pair (_mcNowPair), never bestOdds
   assert.deepEqual(ui.aHeaderOdds(Object.assign({}, M, { cardNow: { p1: 1.54, p2: 2.62, book: 'bet105' }, bestOdds: { p1: { price: 1.49 }, p2: { price: 2.80 } } })), { p1: '1.54', p2: '2.62' });
@@ -417,7 +502,8 @@ test('meLoad: a failed closes fetch or a missing player key is unknown history, 
 
 test('R7: Derived lines only on a standard best-of-3 match — format from matches.json tour / tournamentRound / tourBadge', () => {
   const ui = buildUI(), rows = load(ui), fmt = ui.core.matchFormat;
-  const base = { id: 'x', p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 2072, p2Key: 2382, date: '2026-09-27', bestOdds: { p1: { price: 1.54 }, p2: { price: 2.62 } } };
+  const base = { id: 'x', eventKey: EK, p1: 'J. Sinner', p2: 'C. Alcaraz', p1Key: 2072, p2Key: 2382, date: '2026-09-27', bestOdds: { p1: { price: 1.54 }, p2: { price: 2.62 } } };
+  ui.seedLines(EK, LINES_FX.result('2072', '2382'));   // bet105 offers lines for it in every case: only the format decides
   const CASES = [
     ['Slam R1', { tour: 'ATP US Open', tournamentRound: 'ATP US Open - 1/64-finals', tourBadge: 'ATP' }, false, 'best-of-5'],
     ['Laver Cup', { tour: 'ATP Laver Cup', tournamentRound: '', tourBadge: 'ATP' }, false, 'non-standard'],
@@ -437,7 +523,8 @@ test('R7: Derived lines only on a standard best-of-3 match — format from match
     assert.deepEqual(fmt(m), { bo3, reason }, name);
     const RL = ui.render(m, { meView: 'lines' }, rows);          // the default view stays Derived lines
     assert.equal(RL.html.includes('Derived lines cover best-of-3 matches only.'), !bo3, `${name}: empty state`);
-    assert.equal(RL.html.includes('data-me-line='), bo3, `${name}: line rows`);
+    assert.equal(RL.html.includes('data-me-cov='), bo3, `${name}: cover rows`);
+    assert.equal(RL.html.includes('data-me-off='), bo3, `${name}: line rows (owner 2026-12-06: never a derived line on a best-of-five match)`);
     assert.ok(RL.html.includes('>Derived lines<'), `${name}: the view is not switched`);
     const RW = ui.render(m, { meView: 'winner' }, rows);          // Match winner is unchanged for every format
     assert.equal((RW.html.match(/data-me-band="/g) || []).length, 20, `${name}: bands render`);
@@ -475,7 +562,8 @@ test('ruling B: tab Match winner = the profile shard, band by band (Sinner, Alca
     // Derived lines stay on career-history: the "Wins match" denominator is the career Bo3 population
     const M2 = ui.core.playerModel(rows[i], { scope: 'career', refDay: Date.UTC(2026, 11, 31) / 86400000 });
     const R2 = ui.render(late, { meView: 'lines', meScope: 'career' }, rows);
-    assert.equal(lineRow(R2.html, `${k}|0`).all.n, M2.bo3.length, `${k}: lines count career Bo3 rows`);
+    assert.equal(covLine(R2.html, k), 'Wins match');
+    assert.equal(covRows(R2.html, k).reduce((s, x) => s + x.n, 0), M2.bo3.length, `${k}: lines count career Bo3 rows`);
   });
   // control: without the profile rows the tab counts career rows and does NOT equal the profile
   const bare = load(ui), R0 = ui.render(late, { meView: 'winner', meScope: 'career' }, bare);

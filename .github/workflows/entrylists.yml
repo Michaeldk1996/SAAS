@@ -1,0 +1,88 @@
+name: News ticker withdrawals (@EntryLists)
+# Withdrawals posted by @EntryLists on X (founder 2026-12-07). Every 15 minutes: read ONLY the posts newer than the
+# last one seen (X bills per post read; an empty poll costs nothing and commits nothing) and commit
+# news-quotes/entrylists.json. The news ticker build (pipeline.yml) turns them into withdrawal items. Rules:
+# .claude/rules/news-ticker.md "Withdrawals".
+# GitHub ran the schedule twice in a day (2026-12-08), so the database scheduler (pg_cron, tools/news-entrylists-pinger.sql)
+# dispatches this workflow every 15 minutes (founder 2026-12-09); `mode=install` puts that trigger in place. The schedule
+# below stays as a fallback.
+on:
+  schedule:
+    - cron: '8-59/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'posts (default) | install = the 15-min database trigger + the live injury-sign read for News | report | rollback'
+        type: choice
+        options: [posts, install, report, rollback]
+        default: posts
+concurrency:
+  group: news-entrylists
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  trigger:
+    if: github.ref == 'refs/heads/main' && (inputs.mode || 'posts') != 'posts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL test (throwaway Postgres)
+        if: env.MODE == 'install'
+        run: python3 tools/test-news-entrylists-pinger-sql.py
+      - name: Install / report / roll back
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, time, urllib.request, urllib.error
+          ref = re.sub(r'^https://([^.]+)\..*$', r'\1', os.environ['SUPABASE_URL'].strip())
+          def sql(q):
+              req = urllib.request.Request(f'https://api.supabase.com/v1/projects/{ref}/database/query',
+                  data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'],
+                  'Content-Type': 'application/json', 'User-Agent': 'news-entrylists'})
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r: return r.status, json.loads(r.read() or b'null')
+              except urllib.error.HTTPError as e: return e.code, e.read()[:600].decode('utf8', 'replace')
+          mode = os.environ['MODE']
+          if mode == 'rollback':
+              st, r = sql("select cron.unschedule(jobname) from cron.job where jobname = 'news-entrylists'"); print('rollback HTTP', st, r); sys.exit(1 if st >= 400 else 0)
+          if mode == 'install':
+              st, r = sql(open('tools/news-entrylists-pinger.sql').read()); print('apply HTTP', st)
+              if st >= 400: print(r); sys.exit(1)
+              st, r = sql(open('tools/news-live.sql').read()); print('apply live injury signs HTTP', st)
+              if st >= 400: print(r); sys.exit(1)
+              st, r = sql("select cron.schedule('news-entrylists', '3-59/15 * * * *', 'select news_bot.dispatch_entrylists()')"); print('schedule HTTP', st, r)
+              if st >= 400: sys.exit(1)
+              st, r = sql("select news_bot.dispatch_entrylists()"); print('first dispatch', st, r)
+              time.sleep(20)
+          st, r = sql("select news_bot.dispatch_report() dispatches, jsonb_array_length(public.news_live_injuries()->'mto') live_mto_36h, jsonb_array_length(public.news_live_injuries()->'retired') live_retired_6h, (select coalesce(json_agg(json_build_object('job', jobname, 'schedule', schedule, 'active', active)), '[]') from cron.job where jobname = 'news-entrylists') cron")
+          print('report HTTP', st, json.dumps(r, indent=1)); sys.exit(1 if st >= 400 else 0)
+          PY
+  posts:
+    if: github.ref == 'refs/heads/main' && (inputs.mode || 'posts') == 'posts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read new posts
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: node tools/news-ticker/entry-lists-x.mjs
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain -- news-quotes/entrylists.json news-quotes/entrylists-state.json)" ]; then echo "nothing to commit"; exit 0; fi
+          git add -- news-quotes/entrylists.json news-quotes/entrylists-state.json
+          git config user.name 'bsp-bot'; git config user.email 'bsp-bot@users.noreply.github.com'   # the rebase below needs an identity too
+          git -c user.name='bsp-bot' -c user.email='bsp-bot@users.noreply.github.com' commit -q -m "chore(news): withdrawal posts [skip ci]"
+          for attempt in 1 2 3 4; do
+            git push --quiet origin HEAD:main && exit 0
+            git fetch --quiet origin main && git rebase --quiet origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1

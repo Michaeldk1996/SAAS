@@ -1,0 +1,1556 @@
+{
+ "_doc": "Players' official Instagram handles from the ATP's own player record (atptour.com hero endpoint, SocialLinks 'IG'), read in a real browser on 2026-12-09 (atptour.com refuses scripts). Joined to our player key through the ATP id: player-atp-aliases.json, else a Wikidata item with the same surname, country and a birth year that fits the api-tennis age, else the ATP player search with the same checks (exactly one record). The ATP record's birth year and nationality were checked against our age and country. source = where the handle came from ('atptour.com player record' wins; 'Wikidata P2003' only where the ATP lists none). Refresh: the same browser read (tools/news-ticker/atp-instagram.browser.js).",
+ "readAt": "2026-12-09",
+ "players": {
+  "10070": {
+   "atp": "W09E",
+   "handle": "adamwalton99",
+   "source": "atptour.com player record",
+   "birth": "1999-04-17",
+   "nat": "AUS"
+  },
+  "10148": {
+   "atp": "M0CI",
+   "handle": "fabianmarozsan",
+   "source": "atptour.com player record",
+   "birth": "1999-10-08",
+   "nat": "HUN"
+  },
+  "10232": {
+   "atp": "M0NL",
+   "handle": "mooonteeess",
+   "source": "atptour.com player record",
+   "birth": "2002-10-03",
+   "nat": "ESP"
+  },
+  "10520": {
+   "atp": "T0HA",
+   "handle": "learnertien",
+   "source": "atptour.com player record",
+   "birth": "2005-12-02",
+   "nat": "USA"
+  },
+  "1057": {
+   "atp": "SX50",
+   "handle": "romansafiullin",
+   "source": "atptour.com player record",
+   "birth": "1997-08-07",
+   "nat": "RUS"
+  },
+  "1059": {
+   "atp": "E865",
+   "handle": "chris_eubanks96",
+   "source": "atptour.com player record",
+   "birth": "1996-05-05",
+   "nat": "USA"
+  },
+  "1064": {
+   "atp": "BU13",
+   "handle": "zizoubergs",
+   "source": "atptour.com player record",
+   "birth": "1999-06-03",
+   "nat": "BEL"
+  },
+  "1066": {
+   "atp": "V0DZ",
+   "handle": "lucavanassche",
+   "source": "atptour.com player record",
+   "birth": "2004-05-11",
+   "nat": "FRA"
+  },
+  "1067": {
+   "atp": "C0H0",
+   "handle": "arthurcazauxoff",
+   "source": "atptour.com player record",
+   "birth": "2002-08-23",
+   "nat": "FRA"
+  },
+  "1074": {
+   "atp": "MJ08",
+   "handle": "thiagomonteiro94",
+   "source": "atptour.com player record",
+   "birth": "1994-05-31",
+   "nat": "BRA"
+  },
+  "1077": {
+   "atp": "N897",
+   "handle": "nagalsumit",
+   "source": "atptour.com player record",
+   "birth": "1997-08-16",
+   "nat": "IND"
+  },
+  "1079": {
+   "atp": "D923",
+   "handle": "damirdzumhur",
+   "source": "atptour.com player record",
+   "birth": "1992-05-20",
+   "nat": "BIH"
+  },
+  "1083": {
+   "atp": "KI82",
+   "handle": "koprivavit",
+   "source": "atptour.com player record",
+   "birth": "1997-06-15",
+   "nat": "CZE"
+  },
+  "1086": {
+   "atp": "SX91",
+   "handle": "thiagoswild",
+   "source": "atptour.com player record",
+   "birth": "2000-03-10",
+   "nat": "BRA"
+  },
+  "10869": {
+   "atp": "P0HW",
+   "handle": "dino_prizmic",
+   "source": "atptour.com player record",
+   "birth": "2005-08-05",
+   "nat": "CRO"
+  },
+  "10884": {
+   "atp": "M0QI",
+   "handle": "alex_michelsen",
+   "source": "atptour.com player record",
+   "birth": "2004-08-25",
+   "nat": "USA"
+  },
+  "1093": {
+   "atp": "MM58",
+   "handle": "medwed33",
+   "source": "atptour.com player record",
+   "birth": "1996-02-11",
+   "nat": "RUS"
+  },
+  "1095": {
+   "atp": "CF01",
+   "handle": "ceck1",
+   "source": "atptour.com player record",
+   "birth": "1992-09-30",
+   "nat": "ITA"
+  },
+  "1096": {
+   "atp": "MQ75",
+   "handle": "kamilmajchrzakk",
+   "source": "atptour.com player record",
+   "birth": "1996-01-13",
+   "nat": "POL"
+  },
+  "1097": {
+   "atp": "WB08",
+   "handle": "tennisuke412",
+   "source": "atptour.com player record",
+   "birth": "1998-04-12",
+   "nat": "JPN"
+  },
+  "1098": {
+   "atp": "KF17",
+   "handle": "soonwookwon",
+   "source": "atptour.com player record",
+   "birth": "1997-12-02",
+   "nat": "KOR"
+  },
+  "1099": {
+   "atp": "AE14",
+   "handle": "daniel.altmaier",
+   "source": "atptour.com player record",
+   "birth": "1998-09-12",
+   "nat": "GER"
+  },
+  "1101": {
+   "atp": "B0BI",
+   "handle": "sebastianbaez1",
+   "source": "atptour.com player record",
+   "birth": "2000-12-28",
+   "nat": "ARG"
+  },
+  "1102": {
+   "atp": "G09O",
+   "handle": "gastonhugo",
+   "source": "atptour.com player record",
+   "birth": "2000-09-26",
+   "nat": "FRA"
+  },
+  "1103": {
+   "atp": "N771",
+   "handle": "norriee",
+   "source": "atptour.com player record",
+   "birth": "1995-08-23",
+   "nat": "GBR"
+  },
+  "1104": {
+   "atp": "C0AU",
+   "handle": "francerundolo",
+   "source": "atptour.com player record",
+   "birth": "1998-08-13",
+   "nat": "ARG"
+  },
+  "1105": {
+   "atp": "HH26",
+   "handle": "ugohumbert",
+   "source": "atptour.com player record",
+   "birth": "1998-06-26",
+   "nat": "FRA"
+  },
+  "1106": {
+   "atp": "DH58",
+   "handle": "alexdeminaur",
+   "source": "atptour.com player record",
+   "birth": "1999-02-17",
+   "nat": "AUS"
+  },
+  "1183": {
+   "atp": "S0N0",
+   "handle": "tristanschoolkate",
+   "source": "Wikidata P2003",
+   "birth": "2001-02-26",
+   "nat": "AUS"
+  },
+  "1186": {
+   "atp": "HD68",
+   "handle": "billyrh_",
+   "source": "atptour.com player record",
+   "birth": "1995-01-25",
+   "nat": "GBR"
+  },
+  "1189": {
+   "atp": "M0G4",
+   "handle": "haroldmayotofficial",
+   "source": "atptour.com player record",
+   "birth": "2002-02-04",
+   "nat": "FRA"
+  },
+  "1192": {
+   "atp": "A0FC",
+   "handle": "mattearnalds",
+   "source": "atptour.com player record",
+   "birth": "2001-02-22",
+   "nat": "ITA"
+  },
+  "12951": {
+   "atp": "F0BY",
+   "handle": "jakefearnley01",
+   "source": "atptour.com player record",
+   "birth": "2001-07-15",
+   "nat": "GBR"
+  },
+  "1304": {
+   "atp": "K0EP",
+   "handle": "jeromeekym",
+   "source": "atptour.com player record",
+   "birth": "2003-02-12",
+   "nat": "SUI"
+  },
+  "1308": {
+   "atp": "S0IA",
+   "handle": "danesweeny_",
+   "source": "atptour.com player record",
+   "birth": "2001-02-12",
+   "nat": "AUS"
+  },
+  "13091": {
+   "atp": "A0GC",
+   "handle": "terenceatmane",
+   "source": "Wikidata P2003",
+   "birth": "2002-01-09",
+   "nat": "FRA"
+  },
+  "1317": {
+   "atp": "D0DT",
+   "handle": "_martindamm_",
+   "source": "atptour.com player record",
+   "birth": "2003-09-30",
+   "nat": "USA"
+  },
+  "15270": {
+   "atp": "B0NN",
+   "handle": "nishesh05",
+   "source": "atptour.com player record",
+   "birth": "2005-05-02",
+   "nat": "USA"
+  },
+  "1743": {
+   "atp": "P0DF",
+   "handle": "matheuspucinelli",
+   "source": "atptour.com player record",
+   "birth": "2001-04-01",
+   "nat": "BRA"
+  },
+  "1746": {
+   "atp": "HH06",
+   "handle": "mac_huesler",
+   "source": "atptour.com player record",
+   "birth": "1996-06-24",
+   "nat": "SUI"
+  },
+  "1748": {
+   "atp": "H996",
+   "handle": "pierrehuguesherbert",
+   "source": "atptour.com player record",
+   "birth": "1991-03-18",
+   "nat": "FRA"
+  },
+  "1751": {
+   "atp": "KC12",
+   "handle": "mitchell_krueger",
+   "source": "atptour.com player record",
+   "birth": "1994-01-12",
+   "nat": "USA"
+  },
+  "1754": {
+   "atp": "S0GD",
+   "handle": "daliborsvrcina02",
+   "source": "atptour.com player record",
+   "birth": "2002-10-02",
+   "nat": "CZE"
+  },
+  "1755": {
+   "atp": "LB66",
+   "handle": "constantlestienne",
+   "source": "atptour.com player record",
+   "birth": "1992-05-23",
+   "nat": "FRA"
+  },
+  "1759": {
+   "atp": "F0F1",
+   "handle": "arthur.fils",
+   "source": "atptour.com player record",
+   "birth": "2004-06-12",
+   "nat": "FRA"
+  },
+  "1762": {
+   "atp": "T09X",
+   "handle": "clement_tabur",
+   "source": "atptour.com player record",
+   "birth": "2000-01-24",
+   "nat": "FRA"
+  },
+  "1764": {
+   "atp": "H997",
+   "handle": "yannick_hanfmann",
+   "source": "atptour.com player record",
+   "birth": "1991-11-13",
+   "nat": "GER"
+  },
+  "1766": {
+   "atp": "GC88",
+   "handle": "mcosgiron",
+   "source": "atptour.com player record",
+   "birth": "1993-07-24",
+   "nat": "USA"
+  },
+  "1771": {
+   "atp": "BM95",
+   "handle": "benbonzi",
+   "source": "atptour.com player record",
+   "birth": "1996-06-09",
+   "nat": "FRA"
+  },
+  "1775": {
+   "atp": "MO44",
+   "handle": "martinezportero",
+   "source": "atptour.com player record",
+   "birth": "1997-04-26",
+   "nat": "ESP"
+  },
+  "1777": {
+   "atp": "EA24",
+   "handle": "tomasetcheverry123",
+   "source": "atptour.com player record",
+   "birth": "1999-07-18",
+   "nat": "ARG"
+  },
+  "1849": {
+   "atp": "WB32",
+   "handle": "w.y.bing",
+   "source": "Wikidata P2003",
+   "birth": "1999-10-14",
+   "nat": "CHN"
+  },
+  "1852": {
+   "atp": "VA25",
+   "handle": "valvacherot",
+   "source": "atptour.com player record",
+   "birth": "1998-11-16",
+   "nat": "MON"
+  },
+  "1858": {
+   "atp": "P0HT",
+   "handle": "jack.pj_",
+   "source": "atptour.com player record",
+   "birth": "2003-03-30",
+   "nat": "GBR"
+  },
+  "1880": {
+   "atp": "M0HU",
+   "handle": "shintaromochizukiofficial",
+   "source": "atptour.com player record",
+   "birth": "2003-06-02",
+   "nat": "JPN"
+  },
+  "1894": {
+   "atp": "PL56",
+   "handle": "tommypaull",
+   "source": "atptour.com player record",
+   "birth": "1997-05-17",
+   "nat": "USA"
+  },
+  "1895": {
+   "atp": "BK92",
+   "handle": "bublik",
+   "source": "atptour.com player record",
+   "birth": "1997-06-17",
+   "nat": "KAZ"
+  },
+  "1900": {
+   "atp": "D994",
+   "handle": "jamesduckworth21",
+   "source": "atptour.com player record",
+   "birth": "1992-01-21",
+   "nat": "AUS"
+  },
+  "1902": {
+   "atp": "RC91",
+   "handle": "arthurrinder",
+   "source": "atptour.com player record",
+   "birth": "1995-07-23",
+   "nat": "FRA"
+  },
+  "1905": {
+   "atp": "D643",
+   "handle": "djokernole",
+   "source": "atptour.com player record",
+   "birth": "1987-05-22",
+   "nat": "SRB"
+  },
+  "1906": {
+   "atp": "TE51",
+   "handle": "stefanostsitsipas98",
+   "source": "atptour.com player record",
+   "birth": "1998-08-12",
+   "nat": "GRE"
+  },
+  "1925": {
+   "atp": "HB64",
+   "handle": "quentinhalys",
+   "source": "atptour.com player record",
+   "birth": "1996-10-26",
+   "nat": "FRA"
+  },
+  "1926": {
+   "atp": "P09Z",
+   "handle": "alexeipopyrin",
+   "source": "atptour.com player record",
+   "birth": "1999-08-05",
+   "nat": "AUS"
+  },
+  "19536": {
+   "atp": "H09N",
+   "handle": "augustholmgren",
+   "source": "atptour.com player record",
+   "birth": "1998-04-22",
+   "nat": "DEN"
+  },
+  "1972": {
+   "atp": "N732",
+   "handle": "yoshihito0927",
+   "source": "atptour.com player record",
+   "birth": "1995-09-27",
+   "nat": "JPN"
+  },
+  "1976": {
+   "atp": "Y268",
+   "handle": "ymerjr",
+   "source": "atptour.com player record",
+   "birth": "1998-09-09",
+   "nat": "SWE"
+  },
+  "1980": {
+   "atp": "Z355",
+   "handle": "alexzverev123",
+   "source": "atptour.com player record",
+   "birth": "1997-04-20",
+   "nat": "GER"
+  },
+  "2001": {
+   "atp": "PH64",
+   "handle": "andrea_pellegro",
+   "source": "atptour.com player record",
+   "birth": "1997-03-23",
+   "nat": "ITA"
+  },
+  "2002": {
+   "atp": "D0CG",
+   "handle": "facudiazacosta",
+   "source": "atptour.com player record",
+   "birth": "2000-12-15",
+   "nat": "ARG"
+  },
+  "2019": {
+   "atp": "J476",
+   "handle": "davidjorda",
+   "source": "atptour.com player record",
+   "birth": "1994-06-14",
+   "nat": "ESP"
+  },
+  "2022": {
+   "atp": "N0CS",
+   "handle": "thisislilneumi",
+   "source": "atptour.com player record",
+   "birth": "2002-09-06",
+   "nat": "AUT"
+  },
+  "207": {
+   "atp": "TC61",
+   "handle": "jordanthompson2004",
+   "source": "atptour.com player record",
+   "birth": "1994-04-20",
+   "nat": "AUS"
+  },
+  "2071": {
+   "atp": "GD64",
+   "handle": "garincris",
+   "source": "atptour.com player record",
+   "birth": "1996-05-30",
+   "nat": "CHI"
+  },
+  "2072": {
+   "atp": "S0AG",
+   "handle": "janniksin",
+   "source": "atptour.com player record",
+   "birth": "2001-08-16",
+   "nat": "ITA"
+  },
+  "2073": {
+   "atp": "AG37",
+   "handle": "felixaliassime",
+   "source": "atptour.com player record",
+   "birth": "2000-08-08",
+   "nat": "CAN"
+  },
+  "2083": {
+   "atp": "MU94",
+   "handle": "munarclar",
+   "source": "atptour.com player record",
+   "birth": "1997-05-05",
+   "nat": "ESP"
+  },
+  "2084": {
+   "atp": "C0DF",
+   "handle": "fran.comesana",
+   "source": "atptour.com player record",
+   "birth": "2000-10-06",
+   "nat": "ARG"
+  },
+  "2112": {
+   "atp": "B0GG",
+   "handle": "mattiabelluccii",
+   "source": "atptour.com player record",
+   "birth": "2001-06-01",
+   "nat": "ITA"
+  },
+  "2167": {
+   "atp": "C977",
+   "handle": "marincilic",
+   "source": "atptour.com player record",
+   "birth": "1988-09-28",
+   "nat": "CRO"
+  },
+  "2168": {
+   "atp": "W367",
+   "handle": "stanwawrinka85",
+   "source": "atptour.com player record",
+   "birth": "1985-03-28",
+   "nat": "SUI"
+  },
+  "2169": {
+   "atp": "B0CD",
+   "handle": "jenson_brooksby",
+   "source": "atptour.com player record",
+   "birth": "2000-10-26",
+   "nat": "USA"
+  },
+  "2227": {
+   "atp": "W0BH",
+   "handle": "coleman_wong",
+   "source": "atptour.com player record",
+   "birth": "2004-06-06",
+   "nat": "HKG"
+  },
+  "2382": {
+   "atp": "A0E2",
+   "handle": "carlitosalcarazz",
+   "source": "atptour.com player record",
+   "birth": "2003-05-05",
+   "nat": "ESP"
+  },
+  "2384": {
+   "atp": "D875",
+   "handle": "grigordimitrov",
+   "source": "atptour.com player record",
+   "birth": "1991-05-16",
+   "nat": "BUL"
+  },
+  "2385": {
+   "atp": "GB88",
+   "handle": "david__goffin",
+   "source": "atptour.com player record",
+   "birth": "1990-12-07",
+   "nat": "BEL"
+  },
+  "2386": {
+   "atp": "DB63",
+   "handle": "lacidj_95",
+   "source": "atptour.com player record",
+   "birth": "1995-06-02",
+   "nat": "SRB"
+  },
+  "2406": {
+   "atp": "DA81",
+   "handle": "tarodaniel",
+   "source": "atptour.com player record",
+   "birth": "1993-01-27",
+   "nat": "JPN"
+  },
+  "2408": {
+   "atp": "R0A7",
+   "handle": "joaolreis",
+   "source": "atptour.com player record",
+   "birth": "2000-03-26",
+   "nat": "BRA"
+  },
+  "2410": {
+   "atp": "H0DU",
+   "handle": "gustavo.heide",
+   "source": "atptour.com player record",
+   "birth": "2002-02-28",
+   "nat": "BRA"
+  },
+  "2413": {
+   "atp": "S0RE",
+   "handle": "junchengshang05",
+   "source": "atptour.com player record",
+   "birth": "2005-02-02",
+   "nat": "CHN"
+  },
+  "2672": {
+   "atp": "TA12",
+   "handle": "stefanotravaglia91",
+   "source": "atptour.com player record",
+   "birth": "1991-12-28",
+   "nat": "ITA"
+  },
+  "2674": {
+   "atp": "MW02",
+   "handle": "corentin.moutet",
+   "source": "atptour.com player record",
+   "birth": "1999-04-19",
+   "nat": "FRA"
+  },
+  "2675": {
+   "atp": "L987",
+   "handle": "dutzee",
+   "source": "atptour.com player record",
+   "birth": "1990-06-30",
+   "nat": "SRB"
+  },
+  "2677": {
+   "atp": "M0JF",
+   "handle": "hamadmedjedovic",
+   "source": "atptour.com player record",
+   "birth": "2003-07-18",
+   "nat": "SRB"
+  },
+  "2734": {
+   "atp": "BD06",
+   "handle": "robertobautistaagut",
+   "source": "atptour.com player record",
+   "birth": "1988-04-14",
+   "nat": "ESP"
+  },
+  "2830": {
+   "atp": "KE73",
+   "handle": "dominik.koepfer",
+   "source": "atptour.com player record",
+   "birth": "1994-04-29",
+   "nat": "GER"
+  },
+  "2831": {
+   "atp": "SL28",
+   "handle": "jl_struff",
+   "source": "atptour.com player record",
+   "birth": "1990-04-25",
+   "nat": "GER"
+  },
+  "2832": {
+   "atp": "FB98",
+   "handle": "taylor_fritz",
+   "source": "atptour.com player record",
+   "birth": "1997-10-28",
+   "nat": "USA"
+  },
+  "2833": {
+   "atp": "F724",
+   "handle": "fucsovicsmarci",
+   "source": "atptour.com player record",
+   "birth": "1992-02-08",
+   "nat": "HUN"
+  },
+  "2834": {
+   "atp": "HG86",
+   "handle": "lloydharris24",
+   "source": "atptour.com player record",
+   "birth": "1997-02-24",
+   "nat": "RSA"
+  },
+  "2835": {
+   "atp": "E687",
+   "handle": "danevo.official",
+   "source": "atptour.com player record",
+   "birth": "1990-05-23",
+   "nat": "GBR"
+  },
+  "2838": {
+   "atp": "N0AE",
+   "handle": "brandon_nakashima",
+   "source": "atptour.com player record",
+   "birth": "2001-08-03",
+   "nat": "USA"
+  },
+  "2840": {
+   "atp": "K0AH",
+   "handle": "sebastiankorda",
+   "source": "atptour.com player record",
+   "birth": "2000-07-05",
+   "nat": "USA"
+  },
+  "2841": {
+   "atp": "HB71",
+   "handle": "hubihurkacz",
+   "source": "atptour.com player record",
+   "birth": "1997-02-11",
+   "nat": "POL"
+  },
+  "2842": {
+   "atp": "DH50",
+   "handle": "aledavidovichofficial",
+   "source": "atptour.com player record",
+   "birth": "1999-06-05",
+   "nat": "ESP"
+  },
+  "2843": {
+   "atp": "SU87",
+   "handle": "lorenzosonego",
+   "source": "atptour.com player record",
+   "birth": "1995-05-11",
+   "nat": "ITA"
+  },
+  "2844": {
+   "atp": "BK40",
+   "handle": "matberrettini",
+   "source": "atptour.com player record",
+   "birth": "1996-04-12",
+   "nat": "ITA"
+  },
+  "2845": {
+   "atp": "MC65",
+   "handle": "iamgaelmonfils",
+   "source": "atptour.com player record",
+   "birth": "1986-09-01",
+   "nat": "FRA"
+  },
+  "2846": {
+   "atp": "TD51",
+   "handle": "bigfoe1998",
+   "source": "atptour.com player record",
+   "birth": "1998-01-20",
+   "nat": "USA"
+  },
+  "2847": {
+   "atp": "RE44",
+   "handle": "andreyrublev",
+   "source": "atptour.com player record",
+   "birth": "1997-10-20",
+   "nat": "RUS"
+  },
+  "2848": {
+   "atp": "KI95",
+   "handle": "miomirk",
+   "source": "atptour.com player record",
+   "birth": "1999-08-31",
+   "nat": "SRB"
+  },
+  "2849": {
+   "atp": "M0EJ",
+   "handle": "lore_musetti",
+   "source": "atptour.com player record",
+   "birth": "2002-03-03",
+   "nat": "ITA"
+  },
+  "2959": {
+   "atp": "L0BV",
+   "handle": "leheckajiri",
+   "source": "atptour.com player record",
+   "birth": "2001-11-08",
+   "nat": "CZE"
+  },
+  "2970": {
+   "atp": "K926",
+   "handle": "kukushkin_mikhail",
+   "source": "atptour.com player record",
+   "birth": "1987-12-26",
+   "nat": "KAZ"
+  },
+  "2972": {
+   "atp": "V812",
+   "handle": "boticvandezandschulp",
+   "source": "atptour.com player record",
+   "birth": "1995-10-04",
+   "nat": "NED"
+  },
+  "2973": {
+   "atp": "S0S1",
+   "handle": "benshelton",
+   "source": "atptour.com player record",
+   "birth": "2002-10-09",
+   "nat": "USA"
+  },
+  "2978": {
+   "atp": "K0AZ",
+   "handle": "alekskovacevic",
+   "source": "atptour.com player record",
+   "birth": "1998-08-29",
+   "nat": "USA"
+  },
+  "2980": {
+   "atp": "DA31",
+   "handle": "hugodellien",
+   "source": "atptour.com player record",
+   "birth": "1993-06-16",
+   "nat": "BOL"
+  },
+  "2981": {
+   "atp": "M0FH",
+   "handle": "tomas_machac",
+   "source": "atptour.com player record",
+   "birth": "2000-10-13",
+   "nat": "CZE"
+  },
+  "2982": {
+   "atp": "TE30",
+   "handle": "tabilo97",
+   "source": "atptour.com player record",
+   "birth": "1997-06-02",
+   "nat": "CHI"
+  },
+  "2984": {
+   "atp": "KE17",
+   "handle": "k1ngkyrg1os",
+   "source": "atptour.com player record",
+   "birth": "1995-04-27",
+   "nat": "AUS"
+  },
+  "2985": {
+   "atp": "N552",
+   "handle": "keinishikori",
+   "source": "atptour.com player record",
+   "birth": "1989-12-29",
+   "nat": "JPN"
+  },
+  "2986": {
+   "atp": "S0K7",
+   "handle": "zachsva2002",
+   "source": "atptour.com player record",
+   "birth": "2002-11-29",
+   "nat": "USA"
+  },
+  "32558": {
+   "atp": "S0WT",
+   "handle": "joel.schwaerzler",
+   "source": "atptour.com player record",
+   "birth": "2006-01-27",
+   "nat": "AUT"
+  },
+  "3317": {
+   "atp": "H0BH",
+   "handle": "r1nky_23",
+   "source": "atptour.com player record",
+   "birth": "2001-02-23",
+   "nat": "AUS"
+  },
+  "358": {
+   "atp": "BT72",
+   "handle": "nunoborges97",
+   "source": "atptour.com player record",
+   "birth": "1997-02-19",
+   "nat": "POR"
+  },
+  "359": {
+   "atp": "O513",
+   "handle": "ofi_101",
+   "source": "atptour.com player record",
+   "birth": "1996-05-12",
+   "nat": "AUT"
+  },
+  "360": {
+   "atp": "V832",
+   "handle": "aleks.vukic",
+   "source": "atptour.com player record",
+   "birth": "1996-04-06",
+   "nat": "AUS"
+  },
+  "362": {
+   "atp": "S0GR",
+   "handle": "skatov_timofey",
+   "source": "atptour.com player record",
+   "birth": "2001-01-21",
+   "nat": "KAZ"
+  },
+  "366": {
+   "atp": "T0A1",
+   "handle": "thiagotirante",
+   "source": "atptour.com player record",
+   "birth": "2001-04-10",
+   "nat": "ARG"
+  },
+  "367": {
+   "atp": "P09O",
+   "handle": "piroszsombi",
+   "source": "atptour.com player record",
+   "birth": "1999-10-13",
+   "nat": "HUN"
+  },
+  "372": {
+   "atp": "C0E9",
+   "handle": "flavio_cobbo",
+   "source": "Wikidata P2003",
+   "birth": "2002-05-06",
+   "nat": "ITA"
+  },
+  "374": {
+   "atp": "MP20",
+   "handle": "alex2mumu",
+   "source": "atptour.com player record",
+   "birth": "1997-02-01",
+   "nat": "FRA"
+  },
+  "377": {
+   "atp": "GH92",
+   "handle": "bornagojo2",
+   "source": "atptour.com player record",
+   "birth": "1998-02-27",
+   "nat": "CRO"
+  },
+  "37897": {
+   "atp": "S0UV",
+   "handle": "reisakamoto0624",
+   "source": "Wikidata P2003",
+   "birth": "2006-06-24",
+   "nat": "JPN"
+  },
+  "379": {
+   "atp": "S0LA",
+   "handle": "domistricker",
+   "source": "atptour.com player record",
+   "birth": "2002-08-16",
+   "nat": "SUI"
+  },
+  "38264": {
+   "atp": "C0NB",
+   "handle": "pallicina07",
+   "source": "atptour.com player record",
+   "birth": "2007-03-30",
+   "nat": "ITA"
+  },
+  "386": {
+   "atp": "N0BG",
+   "handle": "luca___nardi",
+   "source": "atptour.com player record",
+   "birth": "2003-08-06",
+   "nat": "ITA"
+  },
+  "388": {
+   "atp": "C0C8",
+   "handle": "juanmacerundolo",
+   "source": "atptour.com player record",
+   "birth": "2001-11-15",
+   "nat": "ARG"
+  },
+  "38839": {
+   "atp": "K0JH",
+   "handle": "jankumstat",
+   "source": "Wikidata P2003",
+   "birth": "2007-01-02",
+   "nat": "CZE"
+  },
+  "391": {
+   "atp": "V836",
+   "handle": "juanpavarillas_oficial",
+   "source": "atptour.com player record",
+   "birth": "1995-10-06",
+   "nat": "PER"
+  },
+  "395": {
+   "atp": "TA29",
+   "handle": "marco.trungelliti",
+   "source": "atptour.com player record",
+   "birth": "1990-01-31",
+   "nat": "ARG"
+  },
+  "397": {
+   "atp": "GB93",
+   "handle": "gombes",
+   "source": "atptour.com player record",
+   "birth": "1990-08-13",
+   "nat": "SVK"
+  },
+  "39864": {
+   "atp": "L0IL",
+   "handle": "martin_landalucee",
+   "source": "atptour.com player record",
+   "birth": "2006-01-08",
+   "nat": "ESP"
+  },
+  "39913": {
+   "atp": "B0PG",
+   "handle": "alexblockx",
+   "source": "atptour.com player record",
+   "birth": "2005-04-08",
+   "nat": "BEL"
+  },
+  "400": {
+   "atp": "J551",
+   "handle": "nicojarry",
+   "source": "atptour.com player record",
+   "birth": "1995-10-11",
+   "nat": "CHI"
+  },
+  "40058": {
+   "atp": "F0FV",
+   "handle": "joaoffonseca",
+   "source": "atptour.com player record",
+   "birth": "2006-08-21",
+   "nat": "BRA"
+  },
+  "401": {
+   "atp": "U182",
+   "handle": "camilougo",
+   "source": "atptour.com player record",
+   "birth": "1999-06-17",
+   "nat": "ARG"
+  },
+  "412": {
+   "atp": "D0C1",
+   "handle": "jesper.dejongg",
+   "source": "atptour.com player record",
+   "birth": "2000-05-31",
+   "nat": "NED"
+  },
+  "415": {
+   "atp": "K09F",
+   "handle": "_kotov_pavel_",
+   "source": "atptour.com player record",
+   "birth": "1998-11-18",
+   "nat": "RUS"
+  },
+  "416": {
+   "atp": "R09X",
+   "handle": "jurij_rodionov",
+   "source": "atptour.com player record",
+   "birth": "1999-05-16",
+   "nat": "AUT"
+  },
+  "421": {
+   "atp": "O483",
+   "handle": "chrisoconnell94",
+   "source": "atptour.com player record",
+   "birth": "1994-06-03",
+   "nat": "AUS"
+  },
+  "424": {
+   "atp": "BG23",
+   "handle": "nikolozbasilashvili",
+   "source": "atptour.com player record",
+   "birth": "1992-02-23",
+   "nat": "GEO"
+  },
+  "426": {
+   "atp": "KD46",
+   "handle": "the_kokk1",
+   "source": "atptour.com player record",
+   "birth": "1996-04-10",
+   "nat": "AUS"
+  },
+  "427": {
+   "atp": "GJ37",
+   "handle": "tallongrieki",
+   "source": "atptour.com player record",
+   "birth": "1996-07-02",
+   "nat": "NED"
+  },
+  "430": {
+   "atp": "RH16",
+   "handle": "casperruud",
+   "source": "atptour.com player record",
+   "birth": "1998-12-22",
+   "nat": "NOR"
+  },
+  "431": {
+   "atp": "SU55",
+   "handle": "denis.shapovalov",
+   "source": "atptour.com player record",
+   "birth": "1999-04-15",
+   "nat": "CAN"
+  },
+  "434": {
+   "atp": "CD85",
+   "handle": "pablo_carreno_",
+   "source": "atptour.com player record",
+   "birth": "1991-07-12",
+   "nat": "ESP"
+  },
+  "435": {
+   "atp": "KE29",
+   "handle": "karenkhachanov",
+   "source": "atptour.com player record",
+   "birth": "1996-05-21",
+   "nat": "RUS"
+  },
+  "436": {
+   "atp": "MV14",
+   "handle": "alexmolcan",
+   "source": "atptour.com player record",
+   "birth": "1997-12-01",
+   "nat": "SVK"
+  },
+  "437": {
+   "atp": "R0DG",
+   "handle": "holgerrune",
+   "source": "atptour.com player record",
+   "birth": "2003-04-29",
+   "nat": "DEN"
+  },
+  "438": {
+   "atp": "ME82",
+   "handle": "adrianmannarino",
+   "source": "atptour.com player record",
+   "birth": "1988-06-29",
+   "nat": "FRA"
+  },
+  "439": {
+   "atp": "MP01",
+   "handle": "michaelmmoh",
+   "source": "atptour.com player record",
+   "birth": "1998-01-10",
+   "nat": "USA"
+  },
+  "50323": {
+   "atp": "J0DZ",
+   "handle": "rafa.jodarr",
+   "source": "Wikidata P2003",
+   "birth": "2006-09-17",
+   "nat": "ESP"
+  },
+  "557": {
+   "atp": "GK06",
+   "handle": "alexis.galarneau",
+   "source": "atptour.com player record",
+   "birth": "1999-03-02",
+   "nat": "CAN"
+  },
+  "55858": {
+   "atp": "D0LJ",
+   "handle": "dedura_jr",
+   "source": "atptour.com player record",
+   "birth": "2008-03-12",
+   "nat": "GER"
+  },
+  "566": {
+   "atp": "S0H2",
+   "handle": "shevchenkoo_17",
+   "source": "Wikidata P2003",
+   "birth": "2000-11-29",
+   "nat": "KAZ"
+  },
+  "567": {
+   "atp": "N0AM",
+   "handle": "young_nava",
+   "source": "atptour.com player record",
+   "birth": "2001-12-02",
+   "nat": "USA"
+  },
+  "590": {
+   "atp": "Z371",
+   "handle": "zizi_zhang96",
+   "source": "atptour.com player record",
+   "birth": "1996-10-16",
+   "nat": "CHN"
+  },
+  "591": {
+   "atp": "S0GZ",
+   "handle": "nikolasanchez8",
+   "source": "atptour.com player record",
+   "birth": "1999-03-15",
+   "nat": "ESP"
+  },
+  "593": {
+   "atp": "CF59",
+   "handle": "robertocarballes",
+   "source": "atptour.com player record",
+   "birth": "1993-03-23",
+   "nat": "ESP"
+  },
+  "5979": {
+   "atp": "CH12",
+   "handle": "janekalpha",
+   "source": "atptour.com player record",
+   "birth": "1996-06-10",
+   "nat": "GBR"
+  },
+  "5980": {
+   "atp": "R0E0",
+   "handle": "chris_rodesch",
+   "source": "atptour.com player record",
+   "birth": "2001-07-18",
+   "nat": "LUX"
+  },
+  "6011": {
+   "atp": "S0DQ",
+   "handle": "keegan_smith23",
+   "source": "atptour.com player record",
+   "birth": "1998-06-23",
+   "nat": "USA"
+  },
+  "67": {
+   "atp": "SM37",
+   "handle": "dieschwartzman",
+   "source": "atptour.com player record",
+   "birth": "1992-08-16",
+   "nat": "ARG"
+  },
+  "678": {
+   "atp": "A0EA",
+   "handle": "maxalcala1",
+   "source": "atptour.com player record",
+   "birth": "2002-09-11",
+   "nat": "ESP"
+  },
+  "68751": {
+   "atp": "K0O4",
+   "handle": "moisekouame09",
+   "source": "atptour.com player record",
+   "birth": "2009-03-06",
+   "nat": "FRA"
+  },
+  "7011": {
+   "atp": "D0CO",
+   "handle": "jackdraper",
+   "source": "atptour.com player record",
+   "birth": "2001-12-22",
+   "nat": "GBR"
+  },
+  "7102": {
+   "atp": "C0BH",
+   "handle": "clement.chidekh",
+   "source": "atptour.com player record",
+   "birth": "2001-06-13",
+   "nat": "FRA"
+  },
+  "7249": {
+   "atp": "J0AW",
+   "handle": "guidojusto",
+   "source": "atptour.com player record",
+   "birth": "1997-12-17",
+   "nat": "ARG"
+  },
+  "731": {
+   "atp": "L0GH",
+   "handle": "marklajal",
+   "source": "atptour.com player record",
+   "birth": "2003-05-12",
+   "nat": "EST"
+  },
+  "7641": {
+   "atp": "M0AW",
+   "handle": "nicomejia00",
+   "source": "atptour.com player record",
+   "birth": "2000-02-11",
+   "nat": "COL"
+  },
+  "767": {
+   "atp": "V0AM",
+   "handle": "ottovirtanen_",
+   "source": "atptour.com player record",
+   "birth": "2001-06-21",
+   "nat": "FIN"
+  },
+  "796": {
+   "atp": "Y09V",
+   "handle": "yunchaokete",
+   "source": "atptour.com player record",
+   "birth": "2002-01-19",
+   "nat": "CHN"
+  },
+  "8174": {
+   "atp": "F0DM",
+   "handle": "arthurfery",
+   "source": "atptour.com player record",
+   "birth": "2002-07-12",
+   "nat": "GBR"
+  },
+  "824": {
+   "atp": "F0F2",
+   "handle": "jaime_faria_",
+   "source": "atptour.com player record",
+   "birth": "2003-08-06",
+   "nat": "POR"
+  },
+  "825": {
+   "atp": "C0JP",
+   "handle": "raphael.collignon13",
+   "source": "atptour.com player record",
+   "birth": "2002-01-13",
+   "nat": "BEL"
+  },
+  "827": {
+   "atp": "R0GO",
+   "handle": "henrique_rocha._",
+   "source": "atptour.com player record",
+   "birth": "2004-04-06",
+   "nat": "POR"
+  },
+  "8442": {
+   "atp": "P0CT",
+   "handle": "francesco_passaro_",
+   "source": "atptour.com player record",
+   "birth": "2001-01-07",
+   "nat": "ITA"
+  },
+  "8781": {
+   "atp": "D0FJ",
+   "handle": "luciano_darderi",
+   "source": "atptour.com player record",
+   "birth": "2002-02-14",
+   "nat": "ITA"
+  },
+  "884": {
+   "atp": "U134",
+   "handle": "yasutaka0805",
+   "source": "atptour.com player record",
+   "birth": "1992-08-05",
+   "nat": "JPN"
+  },
+  "8926": {
+   "atp": "D0DW",
+   "handle": "titouan_droguet",
+   "source": "atptour.com player record",
+   "birth": "2001-06-15",
+   "nat": "FRA"
+  },
+  "902": {
+   "atp": "M0NI",
+   "handle": "mensik.jakub",
+   "source": "atptour.com player record",
+   "birth": "2005-09-01",
+   "nat": "CZE"
+  },
+  "9037": {
+   "atp": "B0EJ",
+   "handle": "rockettristan",
+   "source": "atptour.com player record",
+   "birth": "2001-04-21",
+   "nat": "USA"
+  },
+  "9209": {
+   "atp": "B0GR",
+   "handle": "gonzaletero",
+   "source": "atptour.com player record",
+   "birth": "2004-04-03",
+   "nat": "PER"
+  },
+  "9210": {
+   "atp": "G0IX",
+   "handle": "arthur_gea_offi",
+   "source": "atptour.com player record",
+   "birth": "2005-01-02",
+   "nat": "FRA"
+  },
+  "9217": {
+   "atp": "V0DP",
+   "handle": "danivallejo8",
+   "source": "atptour.com player record",
+   "birth": "2004-04-28",
+   "nat": "PAR"
+  },
+  "9222": {
+   "atp": "M0GZ",
+   "handle": "giovanni.mpetshi",
+   "source": "atptour.com player record",
+   "birth": "2003-07-08",
+   "nat": "FRA"
+  },
+  "9225": {
+   "atp": "Q02L",
+   "handle": "ethanqu1nn",
+   "source": "atptour.com player record",
+   "birth": "2004-03-12",
+   "nat": "USA"
+  },
+  "9362": {
+   "atp": "B0MM",
+   "handle": "edas.butvilas",
+   "source": "atptour.com player record",
+   "birth": "2004-07-23",
+   "nat": "LTU"
+  },
+  "9385": {
+   "atp": "G0FW",
+   "handle": "gaubasv",
+   "source": "atptour.com player record",
+   "birth": "2004-12-29",
+   "nat": "LTU"
+  },
+  "949": {
+   "atp": "N0BS",
+   "handle": "navonemariano",
+   "source": "atptour.com player record",
+   "birth": "2001-02-27",
+   "nat": "ARG"
+  },
+  "9514": {
+   "atp": "B0ID",
+   "handle": "ignaciobuse",
+   "source": "atptour.com player record",
+   "birth": "2004-03-25",
+   "nat": "PER"
+  },
+  "954": {
+   "atp": "R0EB",
+   "handle": "royervalentin",
+   "source": "atptour.com player record",
+   "birth": "2001-05-29",
+   "nat": "FRA"
+  },
+  "9596": {
+   "atp": "B0FV",
+   "handle": "romanburruchaga",
+   "source": "atptour.com player record",
+   "birth": "2002-01-23",
+   "nat": "ARG"
+  },
+  "9608": {
+   "atp": "SY67",
+   "handle": "shoo.0730",
+   "source": "atptour.com player record",
+   "birth": "1997-07-30",
+   "nat": "JPN"
+  },
+  "978": {
+   "atp": "M0N7",
+   "handle": "danielmerida137",
+   "source": "atptour.com player record",
+   "birth": "2004-09-26",
+   "nat": "ESP"
+  },
+  "987": {
+   "atp": "L0CX",
+   "handle": "pablollamas__",
+   "source": "atptour.com player record",
+   "birth": "2002-10-13",
+   "nat": "ESP"
+  },
+  "9909": {
+   "atp": "D0F6",
+   "handle": "gabriel.diallo_",
+   "source": "atptour.com player record",
+   "birth": "2001-09-24",
+   "nat": "CAN"
+  },
+  "15184": {
+   "atp": "S0TM",
+   "handle": "toby_samuel1",
+   "source": "founder-approved (proof: https://www.lta.org.uk/fan-zone/british-tennis-players/toby-samuel/)",
+   "birth": "2002-09-06",
+   "nat": "GBR"
+  },
+  "10865": {
+   "atp": "D0HX",
+   "handle": "dylan_dietrich04",
+   "source": "founder-approved (proof: his University of Virginia team roster page)",
+   "birth": "2004-09-22",
+   "nat": "SUI"
+  },
+  "742": {
+   "atp": "S0KT",
+   "handle": "stefanos.sakellaridis",
+   "source": "founder-approved (proof: an interview embedding his post (Tennis TourTalk))",
+   "birth": "2004-09-13",
+   "nat": "GRE"
+  },
+  "2501": {
+   "atp": "G0IB",
+   "handle": "gentzsch.tom",
+   "source": "founder-approved (proof: an article embedding his post (Tennis TourTalk))",
+   "birth": "2003-09-05",
+   "nat": "GER"
+  },
+  "37882": {
+   "atp": "B0LW",
+   "handle": "mika_brunold",
+   "source": "founder-approved (proof: his own announcement embedded by Tennis365)",
+   "birth": "2004-10-02",
+   "nat": "SUI"
+  }
+ },
+ "removed": {
+  "67": {
+   "atp": "SM37",
+   "name": "D. Schwartzman",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "397": {
+   "atp": "GB93",
+   "name": "Norbert Gombos",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "1059": {
+   "atp": "E865",
+   "name": "Christopher Eubanks",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "1746": {
+   "atp": "HH06",
+   "name": "Marc-Andrea Huesler",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "1755": {
+   "atp": "LB66",
+   "name": "C. Lestienne",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "2385": {
+   "atp": "GB88",
+   "name": "David Goffin",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "2734": {
+   "atp": "BD06",
+   "name": "Roberto Bautista-Agut",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "2835": {
+   "atp": "E687",
+   "name": "Daniel Evans",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "2845": {
+   "atp": "MC65",
+   "name": "Gael Monfils",
+   "reason": "retired (founder 2026-12-09)"
+  },
+  "2970": {
+   "atp": "K926",
+   "name": "Mikhail Kukushkin",
+   "reason": "retired (founder 2026-12-09)"
+  }
+ }
+}

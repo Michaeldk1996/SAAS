@@ -210,6 +210,18 @@
       : [['Wins match', (r) => !!r.won, ml], ['Wins set 1', s1, ml1], ['Wins a set', (r) => r.sets.some((x) => x[0] > x[1]), { mk: 'sh', who: 'self', line: 1.5 }],
         [sur + '+3.5 games', (r) => gd(r) >= -3, { mk: 'gh', who: 'self', line: 3.5 }], ['Over 22.5 games', (r) => tg(r) > 22.5, o225], ['Tiebreak in match', tb, null]];
   }
+  // Any games handicap line, read from the set scores like the fixed ±3.5 above (owner 2026-12-06: the Cover rate card
+  // lets the reader pick the line). Covered = his games + line > the opponent's games.
+  const GH_LINES = [-6.5, -5.5, -4.5, -3.5, -2.5, -1.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5];
+  const ghLabel = (line) => (line < 0 ? '\u2212' : '+') + Math.abs(line).toFixed(1) + ' games';
+  const ghCovers = (line) => (r) => r.sets.reduce((s, x) => s + x[0] - x[1], 0) + line > 0;
+  // Same for total games (owner 2026-12-06): Over <line>, from the set scores; 22.5 is the fixed line above.
+  const TG_LINES = [19.5, 20.5, 21.5, 22.5, 23.5, 24.5, 25.5];
+  const tgCovers = (line) => (r) => r.sets.reduce((s, x) => s + x[0] + x[1], 0) > line;
+  // Same for the set winner (owner 2026-12-06): wins set 1, 2 or 3. Only matches that played that set count
+  // (a third set exists in three-set matches only), so setPlayed is the denominator's filter.
+  const setPlayed = (n) => (r) => r.sets.length >= n;
+  const setCovers = (n) => (r) => r.sets.length >= n && r.sets[n - 1][0] > r.sets[n - 1][1];
   function lineModel(bo3, tb, todayPrice, surname, floor) {
     const inBand = tb >= 0 ? bo3.filter((r) => bandOf(r.price) === tb) : [];
     const defs = lineDefs(isFavPrice(todayPrice), surname);
@@ -282,7 +294,7 @@
   }
 
   const api = { matchFormat, RET_SETTLE_NOTE, firstSetState, retSettlement, ME_THIN_FLOOR, ME_NEEDS, BANDS, bandOf, isFavPrice, plCents, whyNotPriced, whyNotBo3, inWinner, inBo3,
-    inScope, summarise, needsCandidates, roundRank, byDate, playerModel, lineDefs, lineModel, chartModel };
+    inScope, summarise, needsCandidates, roundRank, byDate, playerModel, lineDefs, lineModel, chartModel, GH_LINES, ghLabel, ghCovers, TG_LINES, tgCovers, setPlayed, setCovers };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MarketEdgeCore = api;
 })(typeof window !== 'undefined' ? window : this);

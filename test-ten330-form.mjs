@@ -115,7 +115,9 @@ test('a retirement is a match, settles at its listed price and is marked "ret."'
   const ret = P.win.find(r => r.opp === 'D. Delta');
   assert.ok(ret.ret && ret.price === 1.8, 'priced at the listed close');
   assert.equal(S.fhFormSetScores(ret), '6-2, 2-1 ret.');
-  assert.match(text(listHtml(P)), /6-2, 2-1 ret\./);
+  // owner 2026-12-06: scores in lists are written without commas
+  assert.match(text(listHtml(P)), /6-2 2-1 ret\./);
+  assert.doesNotMatch(text(listHtml(P)), /6-2, 2-1/);
 });
 
 // Mutation: the price span removed from the bar, or an unpriced bar printing a number / nothing.
@@ -165,12 +167,13 @@ test('the rows: "surface · W–L" group header, a Score column of its own, no E
   const L = listHtml(P);
   assert.match(text(L), /Test Open Hard · 2–0/);
   assert.match(text(L), /Other Cup Clay · 0–1/);
-  const G = 'grid-template-columns:44px 8px minmax(78px,1.1fr) 28px 44px minmax(86px,1.3fr) 38px 38px; gap:0 8px;';
+  // owner 2026-12-06 (match lists left-aligned, Score capped at 150px, a 12px W / L letter column)
+  const G = 'grid-template-columns:44px 12px minmax(78px,1fr) 30px 40px minmax(86px,150px) 34px 34px; gap:0 10px;';
   assert.equal(L.split(G).length - 1, 1 + P.win.length, 'the column head + every listed row on one grid');
-  assert.match(text(L), /Date Opponent Rd Sets Score Price Opp/, 'the column is "Score"');
-  assert.match(text(L), /18\.07\. Beta B\. R16 2–0 6-4, 6-3 1\.50 2\.60/, 'name, then Rd · Sets · Score · Price · Opp — no Elo in the row (TEN-380 Q5)');
+  assert.match(text(L), /Date Opponent Rd Sets Score Price Opp\./, 'the column is "Score"; the opponent price head is "Opp." (owner 2026-12-01)');
+  assert.match(text(L), /18\.07\. W Beta B\. R16 2–0 6-4 6-3 1\.50 2\.60/, 'W / L letter, name, then Rd · Sets · Score · Price · Opp — no Elo in the row (TEN-380 Q5)');
   assert.ok(!/ma-row-elo|data-elo|fh-tip-elo/.test(L), 'TEN-380 Q5: the Elo lives in the bar tooltip, not the row');
-  assert.match(L, /line-height:1\.35;"><span style="white-space:nowrap;">6-4,<\/span> <span style="white-space:nowrap;">6-3<\/span><\/span>/, 'Score = its own cell; wraps only between sets, never cut (TEN-380 review)');
+  assert.match(L, /line-height:1\.35;"><span style="white-space:nowrap;">6-4<\/span> <span style="white-space:nowrap;">6-3<\/span><\/span>/, 'Score = its own cell, no comma (owner 2026-12-06); wraps only between sets, never cut (TEN-380 review)');
 });
 
 // TEN-380: the divider under the window is two neutral rules round its label, never the blue open-card outline.
@@ -200,7 +203,7 @@ test('hot lines: the rate on the D2 gate, one dot colour for both players, Most 
     assert.ok(P.hot.ok, 'the fixture ranks lines for player ' + P.idx);
     assert.match(text(H), /Line Covered/);
     const dots = [...H.matchAll(/border:1\.5px solid (var\(--[a-z0-9-]+\)|transparent); box-sizing:border-box/g)].map(x => x[1]);
-    assert.ok(dots.length && dots.every(c => c === 'var(--ma2-blue)' || c === 'transparent'), 'every eligible dot rings in the one dot colour (both players)');
+    assert.ok(dots.length && dots.some(c => c === 'var(--ma2-text)') && dots.every(c => c === 'var(--ma2-text)' || c === 'transparent'), 'every eligible dot rings in the one dot colour — white, never blue (owner 2026-12-06) — for both players');
   }
   assert.ok(A.hot.ok, 'the fixture ranks lines for A'); assert.match(hotHtml(A, m), /Most covered/);
   const rate = /data-ma-gate="(?:full|small|nopct)"[^>]*>([^<]*)</.exec(hotHtml(A, m))[1];

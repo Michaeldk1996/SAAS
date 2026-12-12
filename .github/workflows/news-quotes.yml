@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
     steps:
       - name: Note the start time
@@ -57,9 +57,11 @@ jobs:
         if: ${{ !inputs.test_alerts }}
         env:
           CHROME_BIN: /usr/bin/google-chrome
+          # Grand Slam match notes are written at read time (atp-slam-pass.mjs): the article text never leaves the run
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           sudo apt-get install -y -qq xvfb >/dev/null 2>&1 || true
-          rc=0; timeout 600 xvfb-run -a -s "-screen 0 1280x800x24" node tools/news-ticker/atp-reader.mjs --repo . || rc=$?
+          rc=0; timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" node tools/news-ticker/atp-reader.mjs --repo . || rc=$?
           if [ "$rc" = "124" ]; then node -e "import('./tools/news-ticker/atp-reader.mjs').then(({appendRun,RUN_LOG})=>{const fs=require('fs');let p=null;try{p=JSON.parse(fs.readFileSync(RUN_LOG,'utf8'))}catch(e){}fs.writeFileSync(RUN_LOG,JSON.stringify(appendRun(p,{at:new Date().toISOString(),where:'cloud',result:'timeout'}),null,1)+'\\n')})" || true; fi
           if [ "$rc" != "0" ]; then echo "::warning::ATP reader did not finish (rc=$rc): ATP articles skipped this run"; fi
 
@@ -68,6 +70,19 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node tools/news-ticker/collect-quotes.mjs
+
+      # players' own Instagram posts through Meta's official API (founder 2026-12-09): the handles rebuilt weekly from
+      # Wikidata (ATP id join); the reader skips out loud until IG_ACCESS_TOKEN / IG_USER_ID exist. Never fails the run.
+      - name: Instagram (official API)
+        if: ${{ !inputs.test_alerts }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # a checkout resets file times: the age is the file's own builtAt
+          if node -e "const f=require('fs');try{const b=JSON.parse(f.readFileSync('news-quotes/instagram-handles.json','utf8')).builtAt;process.exit(Date.now()-Date.parse(b)>7*864e5?0:1)}catch(e){process.exit(0)}"; then node tools/news-ticker/instagram-handles.mjs || echo "::warning::instagram handles not rebuilt"; fi
+          node tools/news-ticker/instagram-reader.mjs || echo "::warning::instagram reader failed"
 
       - name: Commit quotes (only if changed)
         if: ${{ !inputs.test_alerts }}

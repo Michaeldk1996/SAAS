@@ -18,6 +18,10 @@ import { fileURLToPath } from 'node:url';
 import { readOutlet, surnameOf, initialOf } from './outlet-reader.mjs';
 import { verbatimIn } from './news-core.mjs';
 import { activeTournaments, tourPlayers } from './collect-quotes.mjs';
+import { slamPass } from './atp-slam-pass.mjs';
+import { notesFromCommentary } from './ttv-interviews.mjs';
+import { mergeReasons, REASONS_FILE } from './withdrawals.mjs';
+import { FACTS_FILE } from './article-facts.mjs';
 
 export const ATP = { outlet: 'ATP Tour', country: 'INT', language: 'en', status: 'allowed', enabled: true, sectionUrl: 'https://www.atptour.com/en/news' };
 export const INBOX_DAYS = 14;
@@ -51,7 +55,7 @@ export function appendRun(prev, row) {
 async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
   const ROOT = path.resolve(arg('repo', path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')));
-  const BASE = arg('base', 'https://app.stennisfy.com').replace(/\/$/, ''), nowIso = new Date().toISOString();
+  const BASE = arg('base', 'https://app.stennisfy.com').replace(/\/$/, ''), nowIso = arg('now', new Date().toISOString());   // --now / --board: replay a past day (probe only)
   const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const rd = (p) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')); } catch (e) { return null; } };
@@ -62,7 +66,7 @@ async function main() {
   const entry = (reg.outlets || []).find((o) => /atptour\.com/.test(String(o.sectionUrl)));
   if (entry && entry.enabled === false) { console.log('atp reader: ATP is switched off in the registry — nothing read'); return; }
   const getJson = async (p) => (await fetch(`${BASE}/${p}`, { signal: AbortSignal.timeout(60000) })).json();
-  const [board, index] = await Promise.all([getJson('matches.json'), getJson('player-index.json')]);
+  const [board, index] = await Promise.all([arg('board') ? JSON.parse(fs.readFileSync(arg('board'), 'utf8')) : getJson('matches.json'), getJson('player-index.json')]);
   const active = activeTournaments(board, nowIso).filter((t) => t.active);
   const pairs = [...tourPlayers(index).map((p) => [p.key, p.name]), ...active.flatMap((t) => t.cards.flatMap((m) => [[String(m.p1Key), m.p1], [String(m.p2Key), m.p2]]))];
   const players = [...new Map(pairs).entries()].map(([key, name]) => ({ key, name, surname: surnameOf(name), initial: initialOf(name) })).filter((p) => p.surname.length >= 3);
@@ -88,6 +92,19 @@ async function main() {
   // a Response-like fetch through the open page (same origin), so readOutlet runs unchanged
   const fetchFn = async (url) => {
     // the section is the page this window has open (its own request for it is challenged again; the rendered page is not)
+    // a Grand Slam's news list: first through the open page (same origin, like the articles); if its links are filled in by
+    // the page's script, open it in the window and read it rendered (after the ATP pass). ATP's check = 403, nothing clicked.
+    if (/\/news-filter-results\//.test(url)) {
+      const f = JSON.parse(await ev(`(async () => { try { const r = await fetch(${JSON.stringify(url)}); return JSON.stringify({ status: r.status, body: await r.text() }); } catch (e) { return JSON.stringify({ status: 0, body: '' }); } })()`));
+      const n = (String(f.body).match(/href="[^"]*\/en\/news\/[a-z0-9-]+"/gi) || []).length;
+      console.log(`atp reader: Slam list by fetch: HTTP ${f.status}, ${n} news links`);
+      if (f.status === 200 && n >= 8) return { status: 200, url, text: async () => f.body };
+      await send('Page.navigate', { url });
+      let t = ''; for (let i = 0; i < 120; i++) { await sleep(500); t = await ev('document.title').catch(() => ''); if (t && !/just a moment/i.test(t) && await ev(`document.querySelectorAll('a[href*="/en/news/"]').length`).catch(() => 0) >= 8) break; }
+      console.log(`atp reader: Slam list opened: "${String(t).slice(0, 60)}"`);
+      const body = /just a moment/i.test(t) ? '' : await ev('document.documentElement.outerHTML');
+      return { status: body ? 200 : 403, url, text: async () => body || '' };
+    }
     if (url === ATP.sectionUrl) { const body = await ev('document.documentElement.outerHTML'); return { status: body ? 200 : 0, url, text: async () => body || '' }; }
     const r = JSON.parse(await ev(`(async () => { try { const r = await fetch(${JSON.stringify(url)}, { cache: 'reload' }); return JSON.stringify({ status: r.status, url: r.url, body: await r.text() }); } catch (e) { return JSON.stringify({ status: 0, url: ${JSON.stringify(url)}, body: '' }); } })()`) || '{"status":0,"body":""}');
     return { status: r.status, url: r.url || url, text: async () => r.body };
@@ -95,11 +112,19 @@ async function main() {
   const cache = rd('news-quotes/atp-fetched.json') || {};
   const r = await readOutlet({ outlet: ATP, players, tournamentNames: active.map((t) => t.name), cache, nowIso, since: Date.parse(nowIso) - 21 * 86400000, fetchFn });
   for (const c of r.candidates) c.sourceName = 'ATP Tour';
+  if (r.withdrawals && r.withdrawals.length) { for (const w of r.withdrawals) w.sourceName = 'ATP Tour'; wr(REASONS_FILE, mergeReasons(rd(REASONS_FILE), r.withdrawals, nowIso)); }
+  if (r.facts && r.facts.length) { for (const x of r.facts) x.sourceName = 'ATP Tour'; wr(FACTS_FILE, mergeReasons(rd(FACTS_FILE), r.facts, nowIso)); }
+  // Grand Slams: ATP's match articles -> notes (commentary.json) + quotes; no article text kept (atp-slam-pass.mjs)
+  const commentary = rd('news-quotes/commentary.json') || { byMatch: {} };
+  const sp = await slamPass({ active, players, cache, commentary, fetchFn, notesFn: notesFromCommentary, nowIso });
+  for (const c of sp.quotes) r.candidates.push(c);
+  if (sp.stats.notes) { commentary.updatedAt = nowIso; wr('news-quotes/commentary.json', commentary); }
+  if (sp.stats.slams) console.log(`atp reader: Grand Slam pass: ${sp.stats.listed} match articles listed, ${sp.stats.read} read, ${sp.stats.matched} matched, ${sp.stats.notes} notes, ${sp.stats.unmatched} not matched, ${sp.stats.failed} failed${sp.stats.blocked ? ', blocked: ' + sp.stats.blocked : ''}`);
   const rows = inboxRows(r.candidates, nowIso), inbox = mergeInbox(rd('news-quotes/inbox-atp.json'), rows, nowIso), before = ((rd('news-quotes/inbox-atp.json') || {}).candidates || []).length;
   for (const [u, v] of Object.entries(cache)) if (Date.parse(nowIso) - Date.parse(v.at) > 45 * 86400000) delete cache[u];
   wr('news-quotes/atp-fetched.json', cache);
   if (inbox.candidates.length !== before) wr('news-quotes/inbox-atp.json', inbox);
-  log(r.stats.blocked ? 'blocked' : 'ok', { section: r.stats.section, links: r.stats.links, articlesRead: r.stats.fetched, quotes: r.candidates.length, newRows: inbox.candidates.length - before });
+  log(r.stats.blocked ? 'blocked' : 'ok', { ...(sp.stats.slams ? { slam: sp.stats } : {}), section: r.stats.section, links: r.stats.links, articlesRead: r.stats.fetched, quotes: r.candidates.length, newRows: inbox.candidates.length - before });
   console.log(`atp reader: section ${r.stats.section}, ${r.stats.links} links, ${r.stats.relevant} about our players, ${r.stats.fetched} read now (${r.stats.alreadyFetched} read before), ${r.candidates.length} quotes found, ${rows.length} word for word, inbox ${before} -> ${inbox.candidates.length}${r.stats.blocked ? ' — BLOCKED: ' + r.stats.blocked : ''}`);
   process.exit(0);
 }

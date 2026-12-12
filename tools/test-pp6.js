@@ -125,7 +125,7 @@ H.mustFail('CONTROL · the pre-ruling bar scale (yield gap over the 20-match pic
 // ── cols ────────────────────────────────────────────────────────────────────────────────────────────────────
 H.check('cols · a swing with no match in the selection has no column; one he played does', () => {
   const html = cal({ calWin: 'l52' });
-  const heads = [...(/data-pp2-calsc="a"[\s\S]*?(?=data-pp2-calsc="b")/.exec(html) || [''])[0].matchAll(/<span title="([^"]*)" style="align-self:end;display:flex/g)].map(x => x[1]);
+  const heads = [...(/data-pp2-calsc="a"[\s\S]*?(?=data-pp2-calsc="b")/.exec(html) || [''])[0].matchAll(/<span title="([^"]*)" style="align-self:stretch;justify-content:flex-end;/g)].map(x => x[1]);
   I.resetState(KEY); Object.assign(I.state, { key: KEY, calWin: 'l52' });
   const cut = I.mkCut('l52'), rows = I.calRows(p).filter(x => String(x.r.date) >= cut);
   const played = I.CAL_SW.filter(s => rows.some(x => x.sw === s.k)), missing = I.CAL_SW.filter(s => !rows.some(x => x.sw === s.k));
@@ -142,6 +142,45 @@ H.check('drill · a calendar record opens in the middle of the screen', () => {
   const box = /<div class="pp2-drillbox" data-pp2-drawer="cal"[^>]*>/.exec(html);
   assert(box, 'no calendar drill box');
   assert(/align-items:safe center;justify-content:center;/.test(box[0]) && !/align-items:flex-start/.test(box[0]), 'the drill box is not centred');
+});
+
+// founder 2026-12-10: the four tiles (Best surface, Best / Worst swing, Swing opener) open the matches behind their figure
+H.check('drill · every calendar tile with matches opens its own matches, and the box record is the tile\'s', () => {
+  const html0 = cal();
+  const tiles = /data-pp2-caltiles="1"[\s\S]*?(?=<div data-pp2-calsc="a")/.exec(html0)[0];
+  const keys = [...tiles.matchAll(/data-pp2="cal-cell2" data-v="(tile\|\d)"/g)].map(m => m[1]);
+  assert(keys.length >= 1, 'no clickable tile');
+  keys.forEach(key => {
+    const tile = tiles.slice(tiles.indexOf('data-v="' + key + '"'));
+    const rec = (/>(\d+–\d+)<\/span>/.exec(tile) || [])[1];
+    const html = cal({ calCellV2: key });
+    assert(html.includes('data-pp2-cal-drill="1"'), key + ' opens no box');
+    const box = html.slice(html.indexOf('data-pp2-cal-drill="1"'));
+    const boxRec = (/data-pp2-caltiles2="1"[\s\S]*?>Win rate<\/span><span[^>]*>[^<]*<\/span><span[^>]*>(\d+–\d+) ·/.exec(box) || [])[1];
+    assert(rec && boxRec === rec, key + ': the box record ' + boxRec + ' is not the tile\'s ' + rec);
+  });
+  // control: a key no tile owns opens nothing
+  assert(!cal({ calCellV2: 'tile|9' }).includes('data-pp2-cal-drill="1"'), 'an unknown tile opens a box');
+});
+
+
+H.check('drill · As favourite / As underdog are clickable and the list holds only that role', () => {
+  const key = (/data-pp2="cal-cell2" data-v="(tile\|0)"/.exec(cal()) || [])[1];
+  assert(key, 'no tile');
+  const boxOf = o => { const h = cal(Object.assign({ calCellV2: key }, o)); return h.slice(h.indexOf('data-pp2-cal-drill="1"')); };
+  const all = boxOf({ calRole: null });
+  const rowsOf = b => [...b.matchAll(/class="pp2-calrow"[\s\S]*?text-align:right;">([\d.]+)<\/span><span[^>]*text-align:right;">([\d.]+)</g)].map(m => [+m[1], +m[2]]);
+  assert(/data-pp2="cal-role" data-v="fav"/.test(all) || /data-pp2="cal-role" data-v="dog"/.test(all), 'no clickable role tile (fixture has no priced match?)');
+  ['fav', 'dog'].forEach(role => {
+    if (!new RegExp('data-pp2="cal-role" data-v="' + role + '"').test(all)) return;
+    const b = boxOf({ calRole: { key, role } }), rs = rowsOf(b);
+    assert(rs.length > 0 && rs.length < rowsOf(all).length + 1, role + ': no rows');
+    assert(rs.every(r => role === 'fav' ? r[0] < r[1] : r[0] > r[1]), role + ': a listed match is not his as ' + role);
+    assert(new RegExp('data-v="' + role + '" role="button" aria-pressed="true"').test(b), role + ': the tile is not marked on');
+    assert(/click the tile again for all matches/.test(b), role + ': no note');
+  });
+  // control: a role kept from ANOTHER box does not filter this one
+  assert.strictEqual(rowsOf(boxOf({ calRole: { key: 'sw|x|1999', role: 'fav' } })).length, rowsOf(all).length, 'another box\'s role filtered this list');
 });
 
 // ── hover ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -175,7 +214,7 @@ H.check('sit · Last 52 weeks reads the w52 node: every point-by-point row has a
   const rows = sitHeld({ meta: { players: 1 }, tour: {}, tour52: Object.fromEntries(ROWS.map(id => [id, { pct: 40 }])),
     players: { [KEY]: { matches: 60, rows: recs(30, 30), w52: { matches: 25, rows: recs(12, 13) } } } }, 'w52');
   rows.forEach(r => { assert(r.held, r.id + ' is not held on Last 52 weeks'); assert.strictEqual(r.rec, '12 of 25', r.id + ' reads ' + r.rec + ', not the w52 node'); });
-  assert(rows.some(r => r.T && r.T.base === '40%'), 'Vs tour does not read tour52');
+  assert(rows.some(r => r.T && r.T.base === '40.0%'), 'Vs tour does not read tour52');
 });
 H.check('sit · a file without the w52 node dashes Last 52 weeks with the reason; Last 24 months is unchanged', () => {
   const store = { meta: { players: 1 }, tour: {}, players: { [KEY]: { matches: 60, rows: recs(30, 30) } } };
@@ -201,12 +240,15 @@ const linesTile = (I2) => {
   const box = I2.FB_BUILD.lcline(p, rows[0].label);
   assert(box, 'no results box for ' + rows[0].label);
   const t = JSON.stringify(box);
-  assert(/Expected cover rate/.test(t) && /the field on this line/.test(t), 'no Expected cover rate tile');
+  // founder 2026-12-10 (the app's list): the Field tile is "Among his lines", the field's rate sits under Cover rate
+  assert(box.tiles[0].label === 'Cover rate' && box.tiles[1].label === 'Expected cover rate' && !/Among his lines/.test(t), 'the first two tiles are not Cover rate · Expected cover rate');
+  assert(box.filterHtml && /data-pp2="fm-toggle" data-v="fbf"/.test(box.filterHtml), 'the box has no filter button');
   assert(!/Average (games|sets) margin|Average total/.test(t), 'the Average margin tile is back');
+  assert(box.tiles.every(x => !x.tail), 'a second line under a figure (founder 2026-12-10: one line under every value)');
 };
-H.check('lines · the results box tiles are Cover rate · Last 20 · Expected cover rate · Reliability', () => linesTile(I));
+H.check('lines · the results box tiles are Cover rate · Expected cover rate · Last 20 · Reliability, with its own filter button', () => linesTile(I));
 H.mustFail('CONTROL · the pre-ruling tile (Average games margin) fails', () => {
-  const mut = SRC.replace("label: 'Expected cover rate', fig:", "label: 'Average games margin', fig:").replace("sub: 'the field on this line',", "sub: 'as favourite',");
+  const mut = SRC.split("label: 'Expected cover rate', fig:").join("label: 'Average games margin', fig:");
   assert.notStrictEqual(mut, SRC, 'mutation not applied');
   linesTile(L.loadPp2({ src: mut, now: FX.asOf, players: { [KEY]: p }, careerHistory: { [KEY]: FX.careerHistory }, marketEdge: { [KEY]: FX.marketEdge } }).I);
 });

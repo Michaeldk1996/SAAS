@@ -70,7 +70,19 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   row) = the player + the match it followed ("after beating L. Draxl"), else where the quote job read it was said (the
   item's `setting`), else its first subject, then up to two more subjects after a colon; "in the press" only when the feed
   holds none of them. The Reading card carries the same where in its sub line. **Test:** "A quotes card says where he spoke".
+- **Owner 2026-12-01 (design pass in chat, approved from a Before / After picture; newer than "its title (the Compact
+  row) = the player + …"):** in the Compact row a quotes card's title drops its leading player name and starts with a
+  capital ("After beating F. Cobolli: …", "In the press"), because the name column beside it already says who; the item's
+  `title` itself (search, Reading) still carries the name. **Test:** "A quotes card says where he spoke".
 - **The Post intel button is outlined** (founder 2026-11-26): a 34% white edge, white while the composer is open.
+- **The founder can edit every item on the page** (founder 2026-12-08: "every article, match report or any message on the
+  news I can still edit"): feed articles, match reports, quote cards, withdrawals, medical timeouts. Admin only
+  (`isStennisfyAdmin`; `firestore.rules` `news_edits`: members read, the admin writes). Each item carries Edit → headline,
+  text (a quote card: one "Topic: words" per paragraph), "Hide from members", Save / Cancel / Restore original. The edit
+  is stored in Firestore `news_edits` (one doc per item id) and laid over the item on every render, so it survives every
+  pipeline rebuild; Restore original deletes the doc. A hidden item leaves members' page; the admin still sees it, marked
+  "Hidden from members". **Test:** `test-ten409-news.mjs` "Edits" (mutants: the edit not applied, a hidden item shown to a
+  member, Edit offered to a member).
 - **Post intel** (v2 §6): founder only (`isBspAdmin`, re-enforced by `firestore.rules`); notes live in Firestore
   `intel_notes` (`text`, `player`, `playerKey`, `cat`, `tour`). **A player picked from the player search is required**
   (`intelPlayerHits`: this week's standings + every player on the page, up to 8 hits, with his tournament = his newest
@@ -103,7 +115,10 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   quote job's **digest** (`news-ticker.md` "The quotes section") where one exists — at most 6 subject blocks, injury quotes
   included (no second card for the same match) — else the quotes as collected (80% word overlap = one statement). A quote
   tied to no match groups by player and day. **Test:** "Quotes card".
-- An item with no text or no player is not shown. Names = the Player Profile name of the item's key; the event =
+- **The tournament week** (founder 2026-12-09; `news-ticker.md`): a Conditions item has no player and shows the event as its
+  head (Reading names line, Compact name column); a fact of the week shows its player; both file under Tour News. An
+  Injury watch item reads as its `head` over one paragraph per sign (`lines`), under Withdrawals & Injuries.
+- An item with no text or no player is not shown (a Conditions item excepted). Names = the Player Profile name of the item's key; the event =
   `sfEventName`; a tour-wide quote carries no event.
 - **Test:** `test-ten409-news.mjs` "Quotes card", "Match report", "Compact".
 
@@ -130,3 +145,6 @@ Compact row (54) and the opened report (535, box 540×450) equal to the pixel; a
   the ready Publish `--news-blue`; green / red only on "Won" and a dominance ratio by value. Avatars: initials over the
   player's photo where we hold one (`playerPhotoImg`, `player-photos.md`; the export draws initials only). The page sits
   in the portal ("embedded"): no ground of its own. **Test:** "Colour".
+- **Read more / Show less / Show N more topics = the site's white "show more" button** (founder 2026-12-11,
+  `foundation.md` "Show more is one button"): 34px, radius 9, `--news-lifted`, a 14% white edge, 12.5 / 600 in
+  `--news-text`; never blue link text. **Test:** `.nx-more` has no `--news-blue`.

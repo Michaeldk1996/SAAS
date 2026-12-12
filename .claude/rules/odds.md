@@ -8,6 +8,13 @@ Hard invariants that apply everywhere are in the root `CLAUDE.md`.
 ## Sources
 
 **Kibl — Bet105 (`feed_source_id` 171). PRIMARY.**
+> **Shown as "Pinnacle" (owner 2026-12-07: "just call it Pinnacle").** Members never read "Bet105" on Today's Matches (card price, book
+> line, pop-up, Market Signal row), the Odds tab chart row, the Model page row or Dropping Odds. Every Bet105 price a
+> member reads there is Bet105 / 0.9956 (`PIN_LIVE_K`; Bet105 = Pinnacle × 0.9956, 3,489 moments 6–31 Oct), applied where
+> the page reads the card state, the Live page's in-play price (`livePriceOf`), the Tournaments draw's finished card (`_ocsOf`), the Kibl stream (`_streamNowOver`), the chart shard (`pinLiveChart`) and the
+> price history (price-history-box.js) — display only, stored rows keep Bet105's own price. The real Pinnacle feed (Oddspapi) wins wherever it has a
+> price; Bet105 is one Pinnacle row, never a second. The Market Signal close tick is the stored Pinnacle close only. Picks, Bet tracker and Sharp Drops: label only (owner 2026-12-07) — they say
+> Pinnacle but keep Bet105's own price, book value and P/L (bets are really placed there); Bet tracker shows a stored `bet105` as Pinnacle.
 Free, no quota. Sharp book, affiliate partner. Match winner only so far.
 **No history endpoint** — uncaptured prices are lost permanently, so the archive must run daily.
 Every timestamp is **Kibl insert time, never book-post time** — label it that way everywhere.
@@ -20,6 +27,8 @@ Tests (`test-ten295-chart-books.py`):
 - `refresh-odds-history.py` `BOOKS == ('pinnacle+30',)`; both legs (the 3-hourly `main()` and the 15-min `--first-appearance`) write it ONLY to `m.oddsMovement.chart.books['Pinnacle +30s']`, never to `m.oddsMovement.books` (the model's field; "Pinnacle" there is the model's anchor key), and never touch `books`, `capturedAt`, `startTime` or `fixtureId`.
 - The bet365-only paths (open-monitor, firstSeenAt OPEN pin, the legacy `books` write) run only while `'bet365'` is in `BOOKS`.
 - The bet365 series already in `m.oddsMovement.books` is frozen history (last tick 25 Sep 22:34Z). It is kept and shown as "bet365 (Oddspapi, capture ended 26 Sep)".
+- **The fixture map keeps itself current; the bet365 NOW call stays off** (founder 2026-12-11; timing of an existing source, not a new one — the price-source task's kind of change). `odds-capture-loop.sh` runs `refresh-odds.py --map-only` on its 30-min leg behind the 55-min spend guard: `fixture_map()` alone, one `/v4/fixtures` unit only when a board match is unmapped or its miss is over 1 h old, asked of the shared 150/day gate (`oddspapi_budget.py`, job `odds-now-map`) first; never `/v4/odds-by-tournaments`. Why: the 27 Oct switch-off of the bet365 leg also stopped the map's only writer, so the free 15-min sweep skipped every new match (map frozen 27 Oct – 11 Dec). Cost measured on the map's own audit (Oct 2026): ~9 units/day (171 billed runs of 400 over 18.6 days), ceiling ~26/day. **Test:** a new board match reaches `odds-fixture-map.json` within one 30-min leg and its Pinnacle +30s series within the next 15-min sweep; `tools/test-odds-map-leg.py` fails if the map step is switched off with the bet365 call, if a `refresh-odds.py` call without `--map-only` returns, or if the map step spends when the budget gate says no.
+- **Dropping Odds opens on Pinnacle's own first price** (founder 2026-12-11, "fix everything" — a price-source change, ruled): the live page re-asks a card's shard until it carries Pinnacle +30s, and the past-days archive reads Pinnacle's captured series (`capture_tick`) before the Bet105 / 0.9956 stand-in, one source per line. **Test:** for a new ATP match whose Pinnacle +30s series we hold, is the Dropping Odds opener (open tab and archive) that series' first tick, at its own time? It must be — `.claude/rules/drops.md`.
 - Still on bet365 and out of this rule until their own issue lands: `refresh-odds.py` (card `bet365Now`), `archive-bet365-history.py`, `archive-oddspapi-raw.py` and the post-match archive below — every bet365 call there now 403s.
 
 **The bet365 post-match archive** (TEN-270, founder 2026-09-24/25: "Find a way to archive it straight after the game"; "Separate 15-min job … the live price loop always wins the key"). `archive-oddspapi-raw.py postmatch`, workflow `oddspapi-postmatch.yml`. Tests in `test-oddspapi-postmatch.py`; mutants reproducible with `python3 tools/mutate-ten270-postmatch.py`:

@@ -199,8 +199,8 @@ test('CHARACTERISATION: every number-to-string on the page', () => {
   assert.equal(F.fmtPct(null), '—', 'no data is an em dash, never a zero');
   assert.equal(F.fmtP(1.5), '1.50');
   assert.equal(F.fmtP(null), '—');
-  assert.equal(F.fmtPP(2.5), '+2.50pp');
-  assert.equal(F.fmtPP(-2.5), '−2.50pp');
+  assert.equal(F.fmtPP(2.5), '+2.50 pts');
+  assert.equal(F.fmtPP(-2.5), '−2.50 pts');
   assert.equal(F.fmtU(-891.6), '−892u');
   assert.equal(F.fmtInt(1234567), '1,234,567');
   assert.equal(F.fmtInt(null), '—');

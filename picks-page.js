@@ -7,7 +7,7 @@
  * with the figures from picks-core.js. Nothing here computes a number: every price, CLV, P/L and record figure comes
  * from PicksCore, or is a dash. Values = the export's inline styles (picks-page.css).
  *
- * Roles (founder 2026-10-27: real roles, no preview switch): the admin (isBspAdmin) sees everything and posts / edits;
+ * Roles (founder 2026-10-27: real roles, no preview switch): the admin (isStennisfyAdmin) sees everything and posts / edits;
  * a Pro member (window.sfPlan === 'pro') sees today's picks; any other member gets the teaser of today's picks (blurred
  * over placeholders — the real pick never reaches the browser) and every settled pick. Tests inject a fixture with
  * PicksPage._inject (tools/fixtures/picks-demo.json).
@@ -43,13 +43,14 @@
     if (S.fixture) return S.fixture.picks || [];
     var seen = {}, out = [];
     Object.keys(S.byDay).forEach(function (d) { (S.byDay[d] || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(shown(p)); } }); });
+    (S.open || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(shown(p)); } });   // open picks of any day (held-over outrights / typed matches)
     (S.settled || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; out.push(p); } });
     return out;
   }
   // Upcoming reads today and tomorrow in the member zone; the store is keyed by the Brussels `date`, so every stored day
   // either side is read and each pick is placed by C.pickDay. Completed reads the settled store.
   function days() { var t = today(), out = []; [t, C.addDays(t, 1)].forEach(function (d) { C.storedDaysAround(d).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); }); return out; }
-  function loaded() { return !!S.fixture || (S.settled != null && days().every(function (d) { return S.byDay[d] != null; })); }
+  function loaded() { return !!S.fixture || (S.settled != null && S.open != null && days().every(function (d) { return S.byDay[d] != null; })); }
   function mobile() { return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
 
   // the Record's widest window: Season (1 January) or 90 days back, whichever is earlier
@@ -68,9 +69,14 @@
         .catch(function () { S.failed = true; S.settled = S.settled || []; }).then(function () { delete S.loading._settled; });
       jobs.push(S.loading._settled);
     }
+    if ((force || S.open == null) && PicksStore.loadOpen) {
+      if (!S.loading._open) S.loading._open = PicksStore.loadOpen().then(function (r) { S.open = r; })
+        .catch(function () { S.open = S.open || []; }).then(function () { delete S.loading._open; });
+      jobs.push(S.loading._open);
+    } else if (S.open == null) S.open = [];
     return Promise.all(jobs).then(render);
   }
-  function reload() { S.byDay = {}; S.settled = null; return load(true); }
+  function reload() { S.byDay = {}; S.settled = null; S.open = null; return load(true); }
 
   // ── match routing (SPEC §5.6): a card opens its match only when the board holds exactly that match — joined on BOTH
   // player ids and the day (never on surnames alone). The demo rows carry no player id, so they never route. ──────────
@@ -103,7 +109,7 @@
   var PRO = '<span class="pk-pro">PRO</span>';
 
   // a teaser is always gated; a real open pick of today is gated for a non-Pro view (a fixture renders both states)
-  function gatedOf(p) { return !!p._teaser || (!isPro() && (p.status === 'posted' || p.status === 'live') && C.pickDay(p) === today()); }
+  function gatedOf(p) { return !!p._teaser || (!isPro() && (p.status === 'posted' || p.status === 'live') && C.upDay(p, today()) === today()); }
 
   function playerRow(p, side, opts) {
     var q = side === 'a' ? p.player_a : p.player_b; if (!q) return '';
@@ -150,7 +156,7 @@
   }
   function betLineHtml(p) {
     return '<div class="pk-bl"><span class="pk-bl-t">' + esc(C.betLine(p)) + '</span><span class="pk-at">@</span>'
-      + '<span class="pk-bl-p">' + C.f2(p.posted_price) + '</span><span class="pk-bk">bet105</span></div>';
+      + '<span class="pk-bl-p">' + C.f2(p.posted_price) + '</span><span class="pk-bk">' + (typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '') + 'Pinnacle</span></div>';
   }
   function noteText(p) { return (p.note || '') + (p.status === 'void' ? C.voidTail(p) : ''); }
   // admin only: "Edit" on every pick at any time (founder 2026-10-30, research and development — replaces board 1i's
@@ -209,7 +215,7 @@
       + '<span class="pk-b1"><span class="pk-star' + (S.stars[p.id] ? ' is-on' : '') + '" data-act="star" data-id="' + esc(p.id) + '" title="Favourite">' + STAR + '</span>' + typeTag(p) + '</span>'
       + '<div class="pk-b2' + blur + '">' + bandPlayer(p, 'a') + (outright ? '' : bandPlayer(p, 'b')) + '</div><span class="pk-brule"></span>'
       + '<div class="pk-b3"><div class="pk-b3-l' + blur + '"><span class="pk-b3-t">' + esc(C.betLine(p)) + '</span><span class="pk-at">@</span>'
-      + '<span class="pk-b3-p">' + C.f2(p.posted_price) + '</span><span class="pk-bk">' + esc(p.book || 'bet105') + '</span></div>'
+      + '<span class="pk-b3-p">' + C.f2(p.posted_price) + '</span><span class="pk-bk">' + (typeof bookLogoHtml === 'function' ? bookLogoHtml((/^bet105$/i.test(p.book || 'bet105') ? 'Pinnacle' : p.book)) : '') + esc(/^bet105$/i.test(p.book || 'bet105') ? 'Pinnacle' : p.book) + '</span></div>'
       + '<span class="pk-b3-s"><span class="pk-mono">posted ' + C.hhmm(p.posted_at) + '</span> ' + MID + ' ' + esc(where) + '</span></div>'
       + '<div class="pk-b4"><span class="pk-bcap">Stake</span><span class="pk-b4-v">' + esc(C.stakeText(p.stake)) + '</span></div><span class="pk-brule"></span>'
       + '<div class="pk-b5">' + trail + '</div><span class="pk-brule"></span>'
@@ -217,7 +223,7 @@
   }
   function upcomingView(list) {
     var t = today(), byDay = {};
-    list.forEach(function (p) { var d = C.pickDay(p); (byDay[d] = byDay[d] || []).push(p); });
+    list.forEach(function (p) { var d = C.upDay(p, t); (byDay[d] = byDay[d] || []).push(p); });
     var ds = Object.keys(byDay).sort(), many = ds.length > 1;
     if (mobile()) return '<div class="pk-mlist">' + list.map(mcard).join('') + '</div>';
     // ONE group, as board 1a draws it (6 open bets over Today and Tue 28 under "Open · 6 bets"): today first, then the
@@ -225,9 +231,9 @@
     // `where`). CHANGES_2026-10-30 §1 says the per-day heads are "unchanged"; the board outranks it (PROMPT order).
     var n = list.length, ordered = [];
     ds.forEach(function (d) { ordered = ordered.concat(byDay[d]); });
-    var dayWord = function (p) { if (!many) return ''; var d = C.pickDay(p); return d === t ? 'Today' : C.dayLabel(d); };
+    var dayWord = function (p) { if (!many) return ''; var d = C.upDay(p, t); return d === t ? 'Today' : C.dayLabel(d); };
     return '<div class="pk-bands"><div class="pk-bands-hd"><span class="pk-caps">Open ' + MID + ' ' + n + (n === 1 ? ' bet' : ' bets') + '</span>'
-      + '<span class="pk-bands-m">all at bet105 ' + MID + ' click a bet for the analysis</span></div>'
+      + '<span class="pk-bands-m">all at Pinnacle ' + MID + ' click a bet for the analysis</span></div>'
       + ordered.map(function (p) { return band(p, dayWord(p)); }).join('') + '</div>';
   }
 
@@ -307,7 +313,7 @@
         + '<div class="pk-sh-right">' + tr + '<div class="pk-sh-tiles pk-sh-tiles--4">' + tile('CLV', C.pct(clv), clv == null ? 'pk-s-zero' : sgnCls(clv))
         + tile('Stennisfy', C.f2(mf)) + tile('Stake', esc(C.stakeText(p.stake))) + tile('P/L', esc(C.plText(p) || DASH), sgnCls(pl)) + '</div></div></div>';
     } else if (!settled && t) {
-      block = '<div class="pk-sh-live"><div class="pk-sh-pr"><span class="pk-sh-cap">Price ' + MID + ' bet105</span><div class="pk-sh-trail">'
+      block = '<div class="pk-sh-live"><div class="pk-sh-pr"><span class="pk-sh-cap">Price ' + MID + ' Pinnacle</span><div class="pk-sh-trail">'
         + stop('Open', '<span class="pk-sh-o">' + C.f2(t.open) + '</span>') + '<span class="pk-sh-seg" style="background:' + t.segs[0] + '"></span>'
         + stop('Posted', '<span class="pk-sh-p14">' + C.f2(t.posted) + '</span>', ' is-c') + '<span class="pk-sh-seg" style="background:' + t.segs[1] + '"></span>'
         + stop(esc(t.nowLabel), '<span class="pk-sh-p16">' + C.f2(t.now) + '</span>', ' is-c') + '<span class="pk-sh-seg" style="background:' + t.segs[2] + '"></span>'
@@ -332,7 +338,7 @@
   function header(list) {
     var right;
     if (S.tab === 'upcoming' && S.view !== 'record') {
-      var todays = list.filter(function (p) { return C.pickDay(p) === today(); });
+      var todays = list.filter(function (p) { return C.upDay(p, today()) === today(); });
       right = '<div class="pk-tstats">' + C.todayStats(todays).map(function (s) {
         return '<div class="sfh__stat"><span class="sfh__l">' + esc(s.label) + '</span><span class="sfh__v pk-tv pk-tv--' + s.kind + '">' + esc(s.value) + '</span></div>';
       }).join('') + '</div>';
@@ -358,7 +364,7 @@
     var tabs = [['upcoming', 'Upcoming'], ['completed', 'Completed']].map(function (x) {
       return '<button type="button" role="tab" class="pk-tab' + (S.tab === x[0] ? ' on' : '') + '" aria-selected="' + (S.tab === x[0]) + '" data-act="tab" data-k="' + x[0] + '">' + x[1] + '</button>';
     }).join('');
-    var nd = {}; list.forEach(function (p) { nd[C.pickDay(p)] = 1; });
+    var nd = {}; list.forEach(function (p) { nd[C.upDay(p, today())] = 1; });
     var k = Object.keys(nd).length;
     var sub = S.tab === 'upcoming' ? (k > 1 ? 'Today and the next ' + (k - 1) + (k - 1 === 1 ? ' day' : ' days') : 'Today') : '';
     return '<div class="pk-ctrl"><div class="pk-tabs" role="tablist">' + tabs + '</div>' + (sub ? '<span class="pk-tsub">' + esc(sub) + '</span>' : '')
@@ -383,7 +389,7 @@
       + '<span class="pk-hd-r">' + (pl ? '<span class="pk-pl-v ' + sgnCls(plOf) + '">' + pl + '</span>' : '') + chip(p) + '</span></div>';
     var players = outright ? playerRow(p, 'a', { outright: true }) : playerRow(p, 'a', {}) + playerRow(p, 'b', {});
     var panel = betLineHtml(p) + (outright
-      ? '<div class="pk-or"><span>Posted ' + C.hhmm(p.posted_at) + ' ' + MID + ' bet105 ' + MID + ' Stake <span class="pk-mono pk-w pk-b7">' + esc(C.stakeText(p.stake)) + '</span></span><span class="pk-ell">Settles ' + C.dayMonthShort(p.settles_at) + ' ' + MID + ' no open / now / close for outrights</span></div>'
+      ? '<div class="pk-or"><span>Posted ' + C.hhmm(p.posted_at) + ' ' + MID + ' Pinnacle ' + MID + ' Stake <span class="pk-mono pk-w pk-b7">' + esc(C.stakeText(p.stake)) + '</span></span><span class="pk-ell">Settles ' + C.dayMonthShort(p.settles_at) + ' ' + MID + ' no open / now / close for outrights</span></div>'
       : trailHtml(p, true) + metaLine(p));
     var note = open ? '<div class="pk-note pk-note--m' + dim + '">' + esc(noteText(p)) + '</div>' : '';
     return '<div class="pk-card pk-card--m' + (p.status === 'lost' ? ' is-lost' : '') + '" data-card="' + esc(p.id) + '">' + head

@@ -37,8 +37,8 @@ const names = h => [...h.matchAll(/mc-sg-name">([^<]*)</g)].map(x => x[1]);
 test('founder design 2026-11-07: with no per-minute price row, a joined Polymarket market is a dash row whose hover carries the resting liquidity', () => {
   for (const m of [up, done]) {
     const h = S(VOL).mcSigBody(m);
-    assert.equal(names(h).at(-1), 'Polymarket', 'the last of the eight rows');
-    assert.equal(names(h).length, 8);
+    assert.equal(names(h).at(-1), 'Polymarket', 'the last of the seven rows');
+    assert.equal(names(h).length, 7);
     assert.match(h, /title="Polymarket · no price read for this match · \$22\.1k resting \(read Sun 01 Nov, 09:55\)"/, 'liquidity in the hover only (CHANGES §2)');
     assert.doesNotMatch(h, /liquidity<\/span>|traded/, 'no liquidity line, no traded figure without a read');
   }
@@ -62,7 +62,7 @@ test('Polymarket is its own group, "Prediction market", on the Odds tab and the 
   // prediction-market element hidden); the roster is the books it has a source for
   const { createRequire } = await import('node:module');
   const DP = createRequire(import.meta.url)(join(HERE, 'drops-page.js'));
-  assert.deepEqual(DP.BOOKS, [['Pinnacle', 'sharp'], ['Bet105', 'sharp'], ['Superbet', 'soft'], ['Napoleon Sports BE', 'soft']]);
+  assert.deepEqual(DP.BOOKS, [['Pinnacle', 'sharp'], ['Superbet', 'soft'], ['bet365', 'soft']]);   // owner 2026-12-09: bet365 took Napoleon's slot
   // Match analysis rebuild 2026-11-23: the Odds tab is drawn by maOddsV2 (match-analysis-v2.js), one box per group —
   // the old 'PREDICTION MARKET' caps label is now the box head "Prediction markets". Run it on a card with a Polymarket line.
   const { build } = await import('./tools/ma2-odds-vm.mjs');

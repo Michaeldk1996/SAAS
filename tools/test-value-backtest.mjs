@@ -2,6 +2,7 @@
 // Historical model backtest (tools/value-backtest.mjs): the pure rules on manufactured records, worked by hand.
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import Devig from '../devig.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const B = await import(pathToFileURL(path.join(ROOT, 'tools/value-backtest.mjs')).href);
 const MODEL = (await import(pathToFileURL(path.join(ROOT, 'h2h-model/config.js')).href)).default;
@@ -35,11 +36,11 @@ const board = new Map([
 ]);
 const rows = B.buildRows({ log, board, b105: new Map([['2026-10-16|jodar|ruud', pay]]) });
 const r1 = rows.find(r => r.event === '100' && r.side === 'p1');
-const nv = 1 / ((1 / 1.8) / (1 / 1.8 + 1 / 2.05));
+const nv = 1 / Devig.fairChance(1.8, 2.05);
 check('bet105 pair at the entry → source bet105, edge on the no-vig price, profit at the price as quoted', r1.source === 'bet105' && near(r1.entry_novig_price, nv)
   && near(r1.edge, 0.6 * nv - 1) && r1.bet_price === 1.8 && near(r1.profit, 0.8) && r1.result === 'won');
 check('Sharp Value read from the frozen edge vs Pinnacle (5 pts ≥ 3)', r1.sharp_value === true && rows.find(r => r.event === '100' && r.side === 'p2').sharp_value === false);
-check('CLV vs a verified close = bet price × no-vig close − 1', near(r1.clv, 1.8 * ((1 / 1.75) / (1 / 1.75 + 1 / 2.15)) - 1));
+check('CLV vs a verified close = bet price × no-vig close − 1', near(r1.clv, 1.8 * Devig.fairChance(1.75, 2.15) - 1));
 const r2 = rows.find(r => r.event === '200' && r.side === 'p2');
 check('no bet105 → Pinnacle no-vig from the snapshot (fair − edge), profit at that no-vig price (labelled, summarised apart)',
   r2.source === 'pinnacle-novig' && near(r2.entry_novig_price, 1 / 0.48) && near(r2.edge, 0.5 / 0.48 - 1) && near(r2.profit, 1 / 0.48 - 1));

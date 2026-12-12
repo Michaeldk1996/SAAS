@@ -256,6 +256,7 @@ async function handleEvent(action, data) {
   return { status: 'ok', uid, plan: doc.plan, accessUntil: a.active && a.accessUntil ? a.accessUntil.toISOString() : null, kit };
 }
 
+
 exports.accessFor = accessFor;
 exports.syncKitMember = syncKitMember;
 exports.verifyWhopSignature = verifyWhopSignature;

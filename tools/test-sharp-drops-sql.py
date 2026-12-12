@@ -161,6 +161,25 @@ try:
     rc, out = q("select public.sharp_members_upsert($j$" + json.dumps(rows[:1]) + "$j$::jsonb)", 'service_role')
     rc, out = q("select chat_id from sharp_bot.members where uid = 'boss'"); check('a settings upsert keeps the chat', out == '111', out)
 
+    # one tap (owner 2026-12-07): Start tapped before the member sync copied the new code
+    rc, rid = q("select id from sharp_bot.tg_requests where processed_at is null order by id desc limit 1")
+    q(f"""insert into net._http_response (id, status_code, content) values ({rid}, 200,
+         $b${json.dumps({'ok': True, 'result': [{'update_id': 20, 'message': {'chat': {'id': 555, 'type': 'private'}, 'text': '/start SFY-NEW234'}},
+                                                 {'update_id': 21, 'message': {'chat': {'id': 556, 'type': 'private'}, 'text': '/start hello'}}]})}$b$)""")
+    rc, out = q("select sharp_bot.tg_poll()"); check('a code not known yet links nobody now', out == '0', out)
+    rc, out = q("select string_agg(chat_id || '=' || code, ',') from sharp_bot.pending_links"); check('…it waits (a word that is no code does not)', out == '555=SFY-NEW234', out)
+    rc, out = q("select body->>'text' from net.sent where body->>'chat_id' = '555' order by id desc limit 1")
+    check('…and the member is told at once it links in about a minute', out.startswith('Got it. Linking your Stennisfy account now'), out)
+    q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': 'late', 'name': 'L', 'admin': False, 'linkCode': 'SFY-NEW234'}]) + "$j$::jsonb)", 'service_role')
+    rc, out = q("select sharp_bot.tg_poll()"); check('the code arrives: the waiting chat is linked on the next poll, no second tap', out == '1', out)
+    rc, out = q("select chat_id || ':' || (select count(*) from sharp_bot.pending_links) from sharp_bot.members where uid = 'late'"); check('…chat 555, nothing left waiting', out == '555:0', out)
+    rc, out = q("select body->>'text' from net.sent where body->>'chat_id' = '555' order by id desc limit 1"); check('…and told so', out.startswith('Linked.'), out)
+    q("insert into sharp_bot.pending_links (chat_id, code, at) values (666, 'SFY-OLD234', now() - interval '25 hours')")
+    q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': 'old', 'name': 'O', 'admin': False, 'linkCode': 'SFY-OLD234'}]) + "$j$::jsonb)", 'service_role')
+    q("select sharp_bot.tg_poll()")
+    rc, out = q("select coalesce(chat_id::text, '-') || ':' || (select count(*) from sharp_bot.pending_links) from sharp_bot.members where uid = 'old'")
+    check('a tap older than 24 h is forgotten, never linked', out == '-:0', out)
+
     # deliver, live off
     rc, out = q("select sharp_bot.deliver(now())"); check('deliver runs (live off)', rc == 0, out)
     rc, out = q("select string_agg(d.uid || ':' || a.fixture_id || ':' || d.status, ',' order by d.uid, a.fixture_id) "

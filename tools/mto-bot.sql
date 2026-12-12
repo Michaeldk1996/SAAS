@@ -6,11 +6,13 @@
 --   server; each row recorded 3-5 s after the scorer's own instant.
 -- Detector (mto_rec, pg_cron every 10 s): ingest finished answers, fetch an unknown match once, file the MTO, send, fire
 --   the next call (every tick while an ATP singles match is live on our board, else once a minute).
--- Scope: ATP main draw + ATP qualifying singles only = the drop bots' rule (drops_scope.verdict: exactly one api-tennis
---   fixture of type 'Atp Singles'). Anything else is never posted and never archived.
+-- Scope: ATP main draw + ATP qualifying singles = the drop bots' rule (drops_scope.verdict: exactly one api-tennis
+--   fixture of type 'Atp Singles'), and men's Challenger singles (owner 2026-12-07: exactly one fixture of type
+--   'Challenger Men Singles'; the feed's tour 'challenger' also holds WTA 125). Anything else is never posted and never
+--   archived. mto.archive.tour says which ('ATP' | 'Challenger'; NULL on rows from before = ATP).
 -- One post per MTO: the feed's event id is unique in mto.archive; a second row for the same match, player and score
 --   inside 15 min is a duplicate and is not posted; a later MTO in the same match is a new post.
--- The player is the feed's `player` (1 / 2) or nothing: a row without one is posted with no MEDICAL tag and stored with
+-- The player is the feed's `player` (1 / 2) or nothing: a row without one is posted as "Not stated" and stored with
 --   an empty player. Never guessed.
 -- Telegram: the MTO chat only (Vault `mto_telegram_chat_id`; the drop bot's token, its sendMessage call). No chat secret =
 --   'unsent: no vault secret' — never the drops chat. Failure alerts go to the pipeline chat only.
@@ -152,6 +154,7 @@ create table if not exists mto.archive (
     delay_s          numeric                    -- sent_at - called_at
 );
 alter table mto.archive add column if not exists send_tries integer not null default 0;   -- Telegram sends tried
+alter table mto.archive add column if not exists tour text;   -- 'ATP' | 'Challenger' (men's singles); NULL = before 2026-12-07 = ATP
 create index if not exists marchive_match_idx on mto.archive (source_match_id, called_at);
 create index if not exists marchive_ek_idx on mto.archive (event_key);
 create index if not exists marchive_player_idx on mto.archive (player);
@@ -219,22 +222,6 @@ create or replace function mto.round_short(p text) returns text language sql imm
   select case lower(btrim(coalesce(p, ''))) when '1/16-finals' then 'R32' when '1/8-finals' then 'R16'
               when '1/4-finals' then 'Quarter-finals' when '1/2-finals' then 'Semi-finals' else nullif(btrim(p), '') end $$;
 
--- one player's score at the call: his games per set ("6 0"), and his points in the current game in brackets once a point
--- has been played in it ("6 0 (30)"); unreadable games -> —
-create or replace function mto.side_score(p_games jsonb, p_points jsonb, p_side integer) returns text language plpgsql immutable as $$
-declare g text; pt text;
-begin
-  if jsonb_typeof(p_games) = 'array' and jsonb_array_length(p_games) = 2 and jsonb_typeof(p_games->(p_side - 1)) = 'array'
-     and jsonb_array_length(p_games->(p_side - 1)) > 0 then
-    select string_agg(x, ' ' order by o) into g from jsonb_array_elements_text(p_games->(p_side - 1)) with ordinality t(x, o);
-  end if;
-  if jsonb_typeof(p_points) = 'array' and jsonb_array_length(p_points) = 2
-     and not (coalesce(p_points->>0, '0') = '0' and coalesce(p_points->>1, '0') = '0') then
-    pt := p_points->>(p_side - 1);
-  end if;
-  return coalesce(g, '—') || coalesce(' (' || pt || ')', '');
-end $$;
-
 -- the level badge: the site's tournament table first, else the feed's own tier, else none
 create or replace function mto.level(p_tournament text, p_tier text) returns text language sql stable as $$
   select coalesce(
@@ -242,7 +229,8 @@ create or replace function mto.level(p_tournament text, p_tier text) returns tex
     case lower(coalesce(p_tier, ''))
       when 'grand_slam' then 'Grand Slam' when 'atp_1000' then 'ATP 1000' when 'atp_500' then 'ATP 500'
       when 'atp_250' then 'ATP 250' when 'atp_finals' then 'ATP Finals' when 'davis_cup' then 'Davis Cup'
-      when 'laver_cup' then 'Laver Cup' when 'united_cup' then 'United Cup' when 'olympics' then 'Olympics' end) $$;
+      when 'laver_cup' then 'Laver Cup' when 'united_cup' then 'United Cup' when 'olympics' then 'Olympics' end,
+    case when lower(coalesce(p_tier, '')) like 'challenger%' then 'Challenger' end) $$;
 
 -- "ATP Stockholm - Final" -> "Final"
 create or replace function mto.round_words(p text) returns text language sql immutable as $$
@@ -264,14 +252,14 @@ begin
   return array_to_string(out, ', ');
 end $$;
 
--- is an ATP singles match in play on our own live board right now? (api-tennis, the 10-second poller)
+-- is an ATP or men's Challenger singles match in play on our own live board right now? (api-tennis, the 10-second poller)
 create or replace function mto.atp_live() returns boolean language plpgsql stable as $$
 declare ok boolean;
 begin
   select exists (
     select 1 from public.live_snapshot s, jsonb_array_elements(coalesce(s.board->'matches', '[]'::jsonb)) f
      where s.updated_at > now() - interval '2 minutes'
-       and f->>'event_type_type' = 'Atp Singles' and f->>'event_live' = '1'
+       and f->>'event_type_type' in ('Atp Singles', 'Challenger Men Singles') and f->>'event_live' = '1'
        and coalesce(btrim(f->>'event_winner'), '') = ''
        and coalesce(f->>'event_status', '') !~* 'finished|retired|walk|cancel|abandon|interrupt|suspend') into ok;
   return coalesce(ok, false);
@@ -319,7 +307,8 @@ create or replace function mto_rec.ingest_match(p_body jsonb, p_match_id bigint)
 declare m jsonb := case when jsonb_typeof(p_body->'data') = 'object' then p_body->'data' else p_body end; atp boolean;
 begin
   if mto.int(m->>'id') is distinct from p_match_id::integer then return 0; end if;
-  atp := lower(coalesce(m->>'tour', '')) = 'atp' and coalesce(m->>'is_doubles', '') = 'false';
+  -- 'atp' = in scope: ATP or Challenger singles (our own fixture then decides; WTA 125 is also 'challenger' in the feed)
+  atp := lower(coalesce(m->>'tour', '')) in ('atp', 'challenger') and coalesce(m->>'is_doubles', '') = 'false';
   insert into mto_rec.matches (match_id, tour, is_doubles, is_qualifying, tier, tournament, round, surface, indoor,
                                scheduled_time, p1_name, p1_country, p2_name, p2_country, status, outcome, winner, final_games, fetched_at)
   values (p_match_id, m->>'tour', case m->>'is_doubles' when 'true' then true when 'false' then false end,
@@ -341,24 +330,44 @@ begin
 end $$;
 
 -- ── the archive row and its message ──────────────────────────────────────────────────────────────────────────────
-create or replace function mto.render(a mto.archive) returns text language plpgsql stable as $$
-declare head text; tf text; l1 text; l2 text;
+-- surname = every word after the first name ("Pablo Carreno Busta" -> "Carreno Busta", "Alex de Minaur" -> "de Minaur");
+-- shortcut: a double first name keeps its second part ("Tomas Martin Etcheverry" -> "Martin Etcheverry")
+create or replace function mto.surname(p text) returns text language sql immutable as $$
+  select coalesce(nullif(substring(btrim(coalesce(p, '')) from '^\S+\s+(.+)$'), ''), nullif(btrim(p), '')) $$;
+
+-- the score from one side: games per set "7–6, 0–0", the current game's points in brackets once a point is played; none -> —
+create or replace function mto.score_from(p_games jsonb, p_points jsonb, p_side integer) returns text language plpgsql immutable as $$
+declare me integer := p_side - 1; op integer := 2 - p_side; g text; pt text;
 begin
-  -- The founder's layout (2026-11-12). Line 1 is what a phone notification shows. No source is named.
+  if jsonb_typeof(p_games) = 'array' and jsonb_array_length(p_games) = 2 and jsonb_typeof(p_games->0) = 'array'
+     and jsonb_typeof(p_games->1) = 'array' and jsonb_array_length(p_games->0) > 0
+     and jsonb_array_length(p_games->0) = jsonb_array_length(p_games->1) then
+    select string_agg((p_games->me->>(o - 1)::int) || '–' || (p_games->op->>(o - 1)::int), ', ' order by o)
+      into g from generate_series(1, jsonb_array_length(p_games->0)) o;
+  end if;
+  if g is not null and jsonb_typeof(p_points) = 'array' and jsonb_array_length(p_points) = 2
+     and not (coalesce(p_points->>0, '0') = '0' and coalesce(p_points->>1, '0') = '0') then
+    pt := (p_points->>me) || '–' || (p_points->>op);
+  end if;
+  return coalesce(g, '—') || coalesce(' (' || pt || ')', '');
+end $$;
+
+create or replace function mto.render(a mto.archive) returns text language plpgsql stable as $$
+declare tf text; side integer := coalesce(a.player_side, 1); me text; op text; srv text;
+begin
+  -- The founder's layout (2026-12-02). Line 1 is what a phone notification shows. No source is named.
+  -- The score reads from the player who called it (from the first-listed player when the source does not say who).
   select mto.flag_iso(l.country) into tf from mto.tournament_level l where l.name_key = lower(btrim(coalesce(a.tournament, '')));
-  head := btrim(coalesce(tf, '') || ' ' || mto.esc(concat_ws(' · ', a.level, a.tournament, case when a.qualifying then 'Qualifying' end, mto.round_short(a.round))));
-  l1 := btrim(mto.flag(a.p1_country) || ' ' || mto.esc(a.p1)) || '  ' || mto.side_score(a.games, a.points, 1)
-        || coalesce('  ' || nullif(concat_ws(' · ', case when a.server_side = 1 then '● serving' end, case when a.player_side = 1 then '🩺 <b>MEDICAL</b>' end), ''), '');
-  l2 := btrim(mto.flag(a.p2_country) || ' ' || mto.esc(a.p2)) || '  ' || mto.side_score(a.games, a.points, 2)
-        || coalesce('  ' || nullif(concat_ws(' · ', case when a.server_side = 2 then '● serving' end, case when a.player_side = 2 then '🩺 <b>MEDICAL</b>' end), ''), '');
+  me := case side when 1 then a.p1 else a.p2 end; op := case side when 1 then a.p2 else a.p1 end;
+  srv := case a.server_side when 1 then a.p1 when 2 then a.p2 end;
   return concat_ws(chr(10),
     '🚨 <b>' || concat_ws(' · ', 'LIVE', 'MTO', nullif(mto.esc(a.player), '')) || '</b>',
-    nullif(head, ''),
-    '',
-    l1, l2,
-    '',
-    case when a.player_side is null then 'Player not stated.' end,
-    '⏱ ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI:SS') || ' UTC', '—'));
+    '<b>Player</b>  ' || coalesce(nullif(btrim(mto.esc(a.player) || ' ' || mto.flag(case a.player_side when 1 then a.p1_country when 2 then a.p2_country end)), ''), 'Not stated'),
+    '<b>Match</b>  ' || coalesce(mto.esc(mto.surname(me)), '—') || ' v ' || coalesce(mto.esc(mto.surname(op)), '—'),
+    '<b>Event</b>  ' || coalesce(nullif(concat_ws(', ', nullif(btrim(concat_ws(' ', mto.esc(a.level), mto.esc(a.tournament), nullif(tf, ''))), ''),
+                                          nullif(concat_ws(' ', case when a.qualifying then 'Qualifying' end, mto.esc(mto.round_short(a.round))), '')), ''), '—'),
+    '<b>Score</b>  ' || mto.score_from(a.games, a.points, side) || coalesce(' · ' || mto.esc(mto.surname(srv)) || ' serving', ''),
+    '<b>Time</b>  ' || coalesce(to_char(a.called_at at time zone 'UTC', 'HH24:MI') || ' UTC', '—') || ' ⏱');
 end $$;
 
 -- file one stated medical_timeout_start (the match row is known and ATP singles). Returns the archive id, or NULL.
@@ -370,15 +379,21 @@ begin
   begin
     select * into v from drops_scope.verdict(m.p1_name, m.p2_name, m.scheduled_time, coalesce(e.at, e.seen_at));
     scope := v.verdict; ek := v.event_key;
+    if scope = 'held: not ATP (Challenger Men Singles)' then scope := 'post'; end if;   -- men's Challenger (owner 2026-12-07)
   exception when others then scope := 'held: scope check failed'; ek := null;
   end;
   if scope = 'post' then
     select * into f from drops_scope.fixture where event_key = ek;
   end if;
-  if scope like 'held: not ATP%' then return null; end if;          -- our own fixture says it is not ATP: out of scope
+  if scope like 'held: not ATP%' then                                -- our own fixture says WTA 125, ITF, …: out of scope
+    delete from mto_rec.events where id = e.id; return null;         -- nothing of it is kept
+  end if;
   srv := case when e.score->>'server' in ('1', '2') then (e.score->>'server')::integer end;
   select a.id into dup from mto.archive a
-   where a.source_match_id = e.match_id and a.player_side is not distinct from side and a.dup_of is null
+   where a.source_match_id = e.match_id and a.dup_of is null
+     -- the same player, or an unnamed row after a named one: the source sends both for one timeout (founder 2026-12-02;
+     -- Jodar v Fils 17 Nov, Alcaraz v Medvedev 18 Nov were posted twice, the second time as "Not stated")
+     and (a.player_side is not distinct from side or (side is null and a.player_side is not null))
      and a.games is not distinct from g and a.points is not distinct from p
      and a.called_at > coalesce(e.at, e.seen_at) - interval '15 minutes'
      and a.called_at <= coalesce(e.at, e.seen_at) + interval '15 minutes'
@@ -386,7 +401,7 @@ begin
   del := case when dup is not null then 'duplicate' when scope = 'post' then 'unsent' else scope end;
   insert into mto.archive (source_event_id, source_match_id, event_key, tournament, level, round, qualifying, surface, indoor,
                            called_at, source_seen_at, seen_at, player_side, player, opponent, p1, p2, p1_country, p2_country,
-                           sets_won, games, points, server_side, server, dup_of, scope, delivery)
+                           sets_won, games, points, server_side, server, dup_of, scope, delivery, tour)
   values (e.id, e.match_id, ek, coalesce(f.tournament_name, m.tournament),
           mto.level(coalesce(f.tournament_name, m.tournament), m.tier),
           mto.round_words(coalesce(f.tournament_round, m.round)),
@@ -397,7 +412,9 @@ begin
           m.p1_name, m.p2_name, m.p1_country, m.p2_country,
           case when jsonb_typeof(e.score->'sets') = 'array' then e.score->'sets' end,
           case when jsonb_typeof(g) = 'array' then g end, case when jsonb_typeof(p) = 'array' then p end,
-          srv, case srv when 1 then m.p1_name when 2 then m.p2_name end, dup, coalesce(scope, 'held: scope check failed'), del)
+          srv, case srv when 1 then m.p1_name when 2 then m.p2_name end, dup, coalesce(scope, 'held: scope check failed'), del,
+          case when coalesce(f.event_type_type, case when lower(m.tour) = 'challenger' then 'Challenger Men Singles' end)
+                    = 'Challenger Men Singles' then 'Challenger' else 'ATP' end)
   on conflict (source_event_id) do nothing
   returning id into rid;
   return rid;
@@ -410,8 +427,8 @@ begin
   for e in select * from mto_rec.events where handled_at is null order by id loop
     select * into m from mto_rec.matches where match_id = e.match_id;
     continue when not found;
-    if lower(coalesce(m.tour, '')) <> 'atp' or m.is_doubles is distinct from false then
-      delete from mto_rec.events where id = e.id;                  -- not ATP singles: nothing is kept
+    if lower(coalesce(m.tour, '')) not in ('atp', 'challenger') or m.is_doubles is distinct from false then
+      delete from mto_rec.events where id = e.id;                  -- not ATP / Challenger singles: nothing is kept
       continue;
     end if;
     if e.type = 'medical_timeout_start' then
@@ -432,7 +449,14 @@ end $$;
 create or replace function mto.send(p_text text, p_chat_secret text) returns bigint language plpgsql as $$
 declare tok text; chat text;
 begin
-  select decrypted_secret into tok  from vault.decrypted_secrets where name = 'ten287_telegram_bot_token' limit 1;
+  -- each chat has its own bot (owner 2026-12-09): MTO chat = @StennisfyMTOBot, pipeline chat = the Pipeline bot;
+  -- a bot key not stored yet = the old Dropping odds bot, so nothing is lost before the keys exist
+  select decrypted_secret into tok from vault.decrypted_secrets
+   where name = case p_chat_secret when 'mto_telegram_chat_id' then 'sharp_mto_bot_token'
+                                   when 'pipeline_telegram_chat_id' then 'pipeline_telegram_bot_token' end limit 1;
+  if tok is null or btrim(tok) = '' then
+    select decrypted_secret into tok from vault.decrypted_secrets where name = 'ten287_telegram_bot_token' limit 1;
+  end if;
   select decrypted_secret into chat from vault.decrypted_secrets where name = p_chat_secret limit 1;
   if tok is null or chat is null or btrim(chat) = '' then return null; end if;
   return net.http_post(
@@ -471,9 +495,10 @@ begin
     exception when others then continue;
     end;
     continue when v.verdict = a.delivery;
-    if v.verdict = 'post' then
+    if v.verdict in ('post', 'held: not ATP (Challenger Men Singles)') then
       select * into f from drops_scope.fixture where event_key = v.event_key;
       update mto.archive set scope = 'post', delivery = 'unsent', event_key = v.event_key,
+             tour = case when v.event_type_type = 'Challenger Men Singles' then 'Challenger' else 'ATP' end,
              tournament = coalesce(f.tournament_name, tournament), level = mto.level(coalesce(f.tournament_name, tournament), m.tier),
              round = coalesce(mto.round_words(f.tournament_round), round),
              qualifying = case when f.event_qualification is not null then lower(f.event_qualification) = 'true' else qualifying end
@@ -634,7 +659,7 @@ begin
   if p is not null and live and (w.open_since is null or w.last_sent is null or w.last_sent < now() - interval '3 hours') then
     msg := concat_ws(chr(10), '🩺 MTO bot — NOT WORKING',
                      mto.esc(p) || '.',
-                     'ATP singles is in play, so a medical timeout would not be posted or archived.',
+                     'ATP or men''s Challenger singles is in play, so a medical timeout would not be posted or archived.',
                      case when w.open_since is not null then 'Open since ' || to_char(w.open_since at time zone 'UTC', 'DD Mon HH24:MI') || ' UTC.' end);
     rid := mto.send(msg, 'pipeline_telegram_chat_id');
     insert into mto.watch_log (kind, text, net_request_id, delivery)
@@ -658,14 +683,15 @@ end $$;
 -- called in the p_days before p_to (duplicates of one timeout out). Every count carries that denominator.
 create or replace function mto.weekly_text(p_to timestamptz default now(), p_days integer default 7) returns text language plpgsql stable as $$
 declare a timestamptz := p_to - make_interval(days => p_days); n integer; sent integer; first_try integer; resent integer;
-        failed integer; late integer; held integer; nochat integer; open_ integer; med numeric; lines text;
+        failed integer; late integer; held integer; nochat integer; open_ integer; med numeric; lines text; n_atp integer; n_ch integer;
 begin
   select count(*), count(*) filter (where delivery = 'sent'), count(*) filter (where delivery = 'sent' and send_tries <= 1),
          count(*) filter (where delivery = 'sent' and send_tries > 1), count(*) filter (where delivery like 'failed:%'),
          count(*) filter (where delivery like 'not sent:%'), count(*) filter (where delivery like 'held:%'),
          count(*) filter (where delivery like 'unsent: no vault%'), count(*) filter (where delivery in ('unsent', 'queued')),
-         percentile_cont(0.5) within group (order by delay_s) filter (where delivery = 'sent' and delay_s is not null)
-    into n, sent, first_try, resent, failed, late, held, nochat, open_, med
+         percentile_cont(0.5) within group (order by delay_s) filter (where delivery = 'sent' and delay_s is not null),
+         count(*) filter (where coalesce(tour, 'ATP') = 'ATP'), count(*) filter (where tour = 'Challenger')
+    into n, sent, first_try, resent, failed, late, held, nochat, open_, med, n_atp, n_ch
     from mto.archive where dup_of is null and coalesce(called_at, seen_at) >= a and coalesce(called_at, seen_at) < p_to;
   select string_agg('• ' || to_char(coalesce(x.called_at, x.seen_at) at time zone 'UTC', 'DD Mon HH24:MI') || ' UTC · ' || mto.esc(x.p1) || ' v ' || mto.esc(x.p2)
                     || ' · ' || mto.esc(left(x.delivery, 70)), chr(10) order by coalesce(x.called_at, x.seen_at))
@@ -674,9 +700,9 @@ begin
              and delivery <> 'sent' and delivery not in ('unsent', 'queued') order by coalesce(called_at, seen_at) limit 25) x;
   return concat_ws(chr(10),
     '🩺 <b>MTO alerts — weekly report</b>',
-    to_char(a at time zone 'UTC', 'DD Mon') || ' – ' || to_char(p_to at time zone 'UTC', 'DD Mon HH24:MI') || ' UTC · ATP main draw + qualifying',
+    to_char(a at time zone 'UTC', 'DD Mon') || ' – ' || to_char(p_to at time zone 'UTC', 'DD Mon HH24:MI') || ' UTC · ATP + men''s Challenger singles',
     '',
-    'Medical timeouts detected: <b>' || n || '</b>',
+    'Medical timeouts detected: <b>' || n || '</b> (ATP ' || n_atp || ' · Challenger ' || n_ch || ')',
     'Posted: <b>' || sent || ' of ' || n || '</b>' || case when sent > 0 then ' (first try ' || first_try || ', after a resend ' || resent || ')' else '' end,
     'FAILED to send: <b>' || failed || ' of ' || n || '</b>',
     case when late > 0 then 'Seen too late to post: ' || late || ' of ' || n end,
@@ -711,7 +737,7 @@ begin
   msg := concat_ws(chr(10),
     '🩺 <b>MEDICAL TIMEOUT alerts — live (startup test)</b>',
     '',
-    'One post each time a medical timeout is called in an ATP main-draw or ATP qualifying singles match.',
+    'One post each time a medical timeout is called in an ATP (main draw or qualifying) or men''s Challenger singles match.',
     'Each post: tournament, round, both players, who called it, the set and game score at that moment, who is serving.',
     'Only timeouts the source states — never guessed from a pause in play.');
   rid := mto.send(msg, 'mto_telegram_chat_id');
@@ -731,6 +757,7 @@ create or replace function public.mto_export() returns jsonb language sql stable
              'finalResult', a.final_result, 'retired', a.retired) order by a.called_at, a.id) as rows
       from mto.archive a
      where a.event_key is not null and a.scope = 'post' and a.dup_of is null
+       and coalesce(a.tour, 'ATP') = 'ATP'        -- the site's match record stays ATP (Challenger rows go to Telegram only)
      group by a.event_key) x $$;
 revoke all on function public.mto_export() from public;
 do $$ begin

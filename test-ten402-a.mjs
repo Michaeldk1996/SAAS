@@ -103,9 +103,9 @@ test('H5: no fixture this week → no suggestions (the chips row is not drawn)',
   assert.deepEqual(suggest([M(1, 2, '2026-09-30')], PL)(NOW), []);
   assert.deepEqual(suggest([], PL)(NOW), []);
   const h = page();
-  const none = h.call(h.emptyState, { emptyTitle: 'Pick two players to compare', suggestions: [] });
+  const none = h.call(h.emptyState, { emptyTitle: 'Pick two players', suggestions: [] });
   assert.ok(!/Suggested matchups/.test(none), 'no pair → no chips row');
-  const one = h.call(h.emptyState, { emptyTitle: 'Pick two players to compare', suggestions: [{ label: 'J. Sinner vs C. Alcaraz', event: 'Shanghai Masters', hid: 3 }] });
+  const one = h.call(h.emptyState, { emptyTitle: 'Pick two players', suggestions: [{ label: 'J. Sinner vs C. Alcaraz', event: 'Shanghai Masters', hid: 3 }] });
   assert.match(one, /Suggested matchups/);
   assert.match(one, /<span class="seg x-sugg" data-hid="3" title="Shanghai Masters" style="font-size:12\.5px; font-weight:600; color:var\(--h2h-grey\); background:var\(--h2h-layer\); border:1px solid color-mix\(in srgb, var\(--h2h-white\) 6%, transparent\); border-radius:9px; padding:8px 13px;">J\. Sinner vs C\. Alcaraz<\/span>/, 'the design chip, the event on its hover');
 });
@@ -165,12 +165,17 @@ test('H6: BSP Intel / ASAP items join under their own key; nothing for either pl
   const h = page();
   const v = { a: SIN, b: ALC, news: { empty: true, feed: [] } };
   const card = h.call(h.newsCard, v);
-  assert.match(text(card), /^Latest news Both players · newest first All Match reports Quotes Injuries Articles No news for J\. Sinner or C\. Alcaraz in the last 7 days\.$/);
+  assert.match(text(card), /^Latest news Both players · last 7 days All Match reports Quotes Injuries Articles Last 7 days No news for J\. Sinner or C\. Alcaraz in the last 7 days\.$/);
   assert.ok(!/data-h2h-news=/.test(card), 'no row');
   // a filter with nothing: the sentence names the filter; the category comes from the site's own fields
   h.state.newsCat = 'quotes';
   const v2 = { a: SIN, b: ALC, news: { feed: [{ id: 'x', side: 'a', cat: 'articles', title: 'T', who: 'J. Sinner', whoKey: '2072', hOpen: 1 }] } };
   assert.match(text(h.call(h.newsCard, v2)), /Nothing under quotes for either player\./, "round 7 (HEAD_TO_HEAD.md): an empty category names it");
+  // owner 2026-11-30: a category with no news for either player reads dimmed; one with news does not
+  h.state.newsCat = 'all';
+  const v3 = { a: SIN, b: ALC, news: { has: { articles: true }, feed: v2.news.feed } }, c3 = h.call(h.newsCard, v3);
+  assert.equal((c3.match(/title="No news in this category"/g) || []).length, 3, 'reports, quotes and injuries dimmed');
+  assert.doesNotMatch(c3, /title="No news in this category"[^>]*>Articles</);
   assert.equal(h.call(h.xNewsCat, { kind: 'asap' }), 'quotes');
   assert.equal(h.call(h.xNewsCat, { kind: 'intel' }), 'articles');
   assert.equal(h.call(h.xNewsCat, { kind: 'feed', title: 'Sinner withdraws from Paris with a back injury', body: '' }), 'injuries', 'the News page\'s mapping (newsClassify)');
@@ -202,7 +207,7 @@ async function modelHarness(files, { now = 0 } = {}) {
     src + '\nreturn { modelVals, modelCard, pairPxFor };')(fetch, state, true, () => { renders++; }, () => null, E,
     Object.assign(function () { return new globalThis.Date(...arguments); }, { now: () => now, parse: globalThis.Date.parse }));
   const settle = () => new Promise(r => setTimeout(r, 0));
-  return Object.assign(mod, { calls, settle, renders: () => renders });
+  return Object.assign(mod, { calls, settle, state, renders: () => renders });
 }
 const A = { key: '10', full: 'A. One', short: 'A. One', mono: 'AO' }, B = { key: '20', full: 'B. Two', short: 'B. Two', mono: 'BT' };
 // A at 33.40% on hard best of 3 (Elo base 34.65%, 6 layers); B's shard is the mirror.
@@ -236,11 +241,17 @@ test('Model: any pair gets a price — p from the engine file, plus the margin: 
   // founder fix 1 (2026-11-26): the price is a RANGE, Elo-only price (cell[1]) → full model price (cell[0]), low – high, white
   assert.match(html2, /Likely opening price<\/span><span data-h2h-price style="font-family:'IBM Plex Mono',monospace; font-size:clamp\(20px,calc\(2\.2vw \/ var\(--sf-z, 1\)\),28px\); font-weight:800; color:var\(--h2h-text\);[^"]*">2\.79 – 2\.90</);
   assert.match(html2, /data-h2h-price [^>]*>1\.45 – 1\.48</, 'B: model 1.45, Elo only 1.48 → low – high');
-  const tip = (/<span class="x-help" title="([^"]*)"/.exec(html2) || [])[1] || '';
-  assert.match(tip, /^Win chance A\. One 33% · B\. Two 67% · Hard, best of 3\nElo base 35% for A\. One, moved by 6 of 10 model layers · plus Pinnacle’s typical opening margin, 3\.4% \(n=442\) · model run \d\d:\d\d\nThe range runs from the Elo-only price \(no model layer: A\. One 2\.79 · B\. Two 1\.48\) to the full model price \(A\. One 2\.90 · B\. Two 1\.45\)\.$/, 'the help names both ends of the range (founder fix 1, 2026-11-26)');
   assert.equal((1 / (0.3465 * 1.0339)).toFixed(2), '2.79', 'Elo alone = the engine base (cell[1]) on the same margin');
-  const body = html2.replace(/title="[^"]*"/g, '');
-  assert.doesNotMatch(body, /Win chance|Elo base|model layers|Elo only|Elo alone|Elo-only/, 'no explanation line in the card body (founder 2026-11-20)');
+  // owner 2026-11-30: the "?" opens a box of short plain lines on a click (as on the player profile); closed, the card
+  // carries no explanation at all (founder 2026-11-20: never in the card body), and no hover block
+  assert.doesNotMatch(html2, /Win chance|Elo base|model layers|Elo only|Elo alone|Elo-only|data-h2h-help/, 'closed: no explanation in the card');
+  assert.match(html2, /<span class="x-help" data-h2hq="help:model" data-hid="\d+" title="About this box"/, 'the "?" opens on hover (data-h2hq) and pins on a click');
+  h.state.frOpen = 'help:model';
+  const box = (/<span data-h2h-help="model"[\s\S]*?<\/span>\s*<\/span><\/div>/.exec(h.modelCard({ model: v })) || [''])[0].replace(/<[^>]+>/g, '|');
+  h.state.frOpen = null;
+  assert.match(box, /\|Price\|+The price we expect a bookmaker to open at: from Elo ratings alone to our full model\. Hard courts, best of 3, 3\.4% margin included\.\|/, 'ONE Price line: the range, the chips\' context and the margin (founder 2026-12-11)');
+  assert.match(box, /\|Win chance\|+A\. One 33% · B\. Two 67%, from the full model\.\|/, 'each player’s win chance');
+  assert.doesNotMatch(box, /\|Range\||\|Margin\|/, 'no Range / Margin rows: key lines only');
 });
 test('Model: a context the engine could not price, a player outside the file, a failed load — a reason, never a price', async () => {
   const h = await modelHarness(FILES); h.modelVals(A, B, {}); await h.settle();
@@ -326,7 +337,12 @@ test('Playing style radar (20 Nov §3, design 1a): round rings + 6% spokes on vi
   assert.ok(c.startsWith(`<div id="h2h-dna" data-h2h-style="Hard" style="display:flex; flex-direction:column; gap:16px; border-top:1px solid ${W(6)}; padding-top:18px;">`));
   assert.doesNotMatch(text(c), /Playing style|Since Mar 2024|x-sw|\?/);
   assert.doesNotMatch(c, /class="x-sw|x-help/);
-  assert.match(h.call(h.dnaHelp, dnaView()), /^Playing style · Hard · Last 52 weeks\. Blue line and blue ring: J\. Sinner\. White line and white ring: C\. Alcaraz\./);
+  { const hp = h.call(h.dnaHelp, dnaView());   // owner 2026-11-30: short plain lines for the "?" box — Shape, Rows, Window
+    assert.deepEqual(Array.from(hp.rows, r => r[0]), ['Shape', 'Ratings', 'Rows', 'Window']);
+    assert.equal(hp.rows[0][1], 'Where each player stands against the tour on five ratings. Blue is J. Sinner, white is C. Alcaraz.');
+    assert.equal(hp.rows[2][1], 'The figure in the middle is the gap between the two players. The bar points to the better one. Level means equal.');
+    assert.equal(hp.rows[1][1], 'Serve, Return, Under pressure and Dominance ratio are built from his match statistics. Higher is better.');
+    assert.equal(hp.rows[3][1], 'Last 52 weeks. Elo is this week’s on hard.'); }
   assert.deepEqual([...c.matchAll(/class="x-av"[^>]*box-shadow:0 0 0 2px ([^;]+);/g)].map(m => m[1]), ['var(--h2h-blue)', 'var(--h2h-text)'], 'A ring blue, B ring white');
 });
 test('founder ruling 1 (2026-11-16) + 20 Nov §1 order: the face-to-face rows print the better figure white 800 and the other grey 500 (H2H_FTF_LEAD_EMPHASIS); a tie and a dash mark neither; the lean bar goes toward the better player', () => {

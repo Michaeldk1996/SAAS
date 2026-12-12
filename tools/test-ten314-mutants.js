@@ -45,8 +45,8 @@ const MUTANTS = [
   ['revisit: Weather / Market edge hooks only on the first open', "  else if (A_TAB_REVISIT[tab]) A_TAB_REVISIT[tab]();\n", ''],
   ['direct tab: the completed-card path builds Odds first', "  openAnalysisModal(id, mxLandingTab(matchById(id)));\n}", "  openAnalysisModal(id);\n  aGoTab(mxLandingTab(matchById(id)));\n}"],
   ['sheet: a Key stats row dropped', "    row('Winners / unforced errors', M.wue[0], M.wue[1], 'ratio'),\n", ''],
-  ['sheet: W / total points over own points won', "  const tp = [tpw.a, tpw.b].map(c => c.total).find(t => t > 0) || null;", "  const tp = tpw.a.won || null;"],
-  ['sheet: no stats back to the message-only state', "  const M = fhSheetModel(joined || null);\n  const head = fhSheetSectionHead;", "  if (!joined) return `<div>${fhEsc(emptyMsg)}</div>`;\n  const M = fhSheetModel(joined || null);\n  const head = fhSheetSectionHead;"],
+  ['sheet: W / total points over own points won', "  const tp = [tpw[0], tpw[1]].map(c => c.total).find(t => t > 0) || null;", "  const tp = tpw[0].won || null;"],
+  ['sheet: no stats back to the message-only state', "  const M = fhSheetModel(joined || null, isSet);\n  const head = fhSheetSectionHead;", "  if (!joined) return `<div>${fhEsc(emptyMsg)}</div>`;\n  const M = fhSheetModel(joined || null, isSet);\n  const head = fhSheetSectionHead;"],
   ['sheet: the not-available note dropped', "  const note = !joined ? maSheetNaNote()", "  const note = !joined ? ''"],
   ['sheet: opens on Match, not Key stats', "\n    scope: 'key', nSets:", "\n    scope: 'match', nSets:"],
   ['sheet: tabs lose their slot', "onclick: `fhSheetScope('key','${sl}')` }];", "onclick: `fhSheetScope('key')` }];"],
@@ -103,7 +103,11 @@ const MUTANTS = [
   ['popShell: Close loses ma-pop-x (Esc cannot close the box)', "class=\"seg ma2-btn ma-pop-x\"", "class=\"seg ma2-btn\"", 'v2'],
   ['band box: the small-sample note dropped', "(maRate(b.w, b.n, {}).mode === 'small' ?", "(false ?", 'v2'],
   ['band box: the small-sample note at every n', "(maRate(b.w, b.n, {}).mode === 'small' ?", "(b.n ?", 'v2'],
-  ['band box: the tiles keep their colour at 5–9', "return { t: R.txt, c: R.mode === 'full' ? col : meGrey }; };", "return { t: R.txt, c: col }; };", 'v2'],
+  ['band box: the tiles keep their colour at 5–9', "return { t: R.txt, c: R.mode === 'full' || (ret && R.mode === 'small') ? col : meGrey }; };", "return { t: R.txt, c: col }; };", 'v2'],
+  // owner 2026-12-06 ("A return on a small sample keeps its colour"): the stake tile and the band row's 1% stake are returns
+  ['band box: the stake greyed again at 5–9', "un = gate(meSg(b.units, 1, '%'), meUc(b.units, 1), true);", "un = gate(meSg(b.units, 1, '%'), meUc(b.units, 1));", 'v2'],
+  ['Market edge: the band row stake greyed again at 5–9', "'<span data-ma-gate=\"small\" title=\"small sample · n=' + n + '\" style=\"color:' + meUc(b.units, 1) + ';\">'", "'<span data-ma-gate=\"small\" title=\"small sample · n=' + n + '\" style=\"color:' + meGrey + ';\">'", 'v2'],
+  ['Market edge: the band row stake loses its small-sample hover', "'<span data-ma-gate=\"small\" title=\"small sample · n=' + n + '\" style=\"color:' + meUc(b.units, 1) + ';\">'", "'<span data-ma-gate=\"small\" style=\"color:' + meUc(b.units, 1) + ';\">'", 'v2'],
   ['popShell: a tab draws its own overlay', "  function maOvPopV2(M) {", "  const OWN_POP = '<div class=\"ma2-pop-ov\">';\n  function maOvPopV2(M) {", 'v2'],
   ['pop: radius 12', "box: 'border-radius:14px; padding:20px 22px 14px; display:flex; flex-direction:column; gap:16px;',", "box: 'border-radius:12px; padding:20px 22px 14px; display:flex; flex-direction:column; gap:16px;',"],
   ['pop: z-index 50', "scrim: 'var(--backdrop)', z: 85,", "scrim: 'var(--backdrop)', z: 50,"],
@@ -155,11 +159,18 @@ const MUTANTS = [
   ['theme: the modal back on its own attribute', '<div class="modal-overlay ma-theme" id="analysisModal">', '<div class="modal-overlay ma-theme" id="analysisModal" data-ma-theme="night">'],
   ['theme: openAnalysisModal no longer applies the theme', '  maApplyTheme();', '  void 0;'],
   ['ships: tokens.css not linked', '<link rel="stylesheet" href="./tokens.css">\n', ''],
-  ["review 2: dash rows keep their track", "const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));", "const noTrack = s.kind === 'ratio';", 'html@0'],
-  ["review 2: a 0 | 0 count keeps its track", "(!(aW > 0) && !(bW > 0));", "(aW == null && bW == null);", 'html@0'],
-  ["review 2 (ma2): dash rows keep their track", "const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));", "const noTrack = s.kind === 'ratio';", 'html@1'],
-  ["review 2 (ma2): a 0 | 0 count keeps its track", "(!(aW > 0) && !(bW > 0));", "(aW == null && bW == null);", 'html@1'],
-  ["review item 5 (ma2): the ratio row keeps its track", "const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));", "const noTrack = (!(aW > 0) && !(bW > 0));", 'html@1'],
+  // Owner 2026-12-06 (Match stats LOCKED): the 'ratio' exemption is gone from the rule (a ratio draws its bar), so the
+  // no-track rule is one line in each row builder: fhSheetRowHtml @0, fhSheetRowMa2 @1.
+  ["review 2: dash rows keep their track", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = false;", 'html@0'],
+  ["review 2: a 0 | 0 count keeps its track", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = aW == null && bW == null;", 'html@0'],
+  ["review 2 (ma2): dash rows keep their track", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = false;", 'html@1'],
+  ["review 2 (ma2): a 0 | 0 count keeps its track", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = aW == null && bW == null;", 'html@1'],
+  // was "the ratio row keeps its track" (ruling 11); the owner's lock reversed the rule, so the mutant is its mirror
+  ["review item 5: the ratio row loses its track again", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));", 'html@0'],
+  ["review item 5 (ma2): the ratio row loses its track again", "const noTrack = !(aW > 0) && !(bW > 0);", "const noTrack = s.kind === 'ratio' || (!(aW > 0) && !(bW > 0));", 'html@1'],
+  ["review item 5: a ratio draws no bar again", "  if (kind === 'ratio') return Math.max(0, Math.min(FH_BAR_CAP, v / FH_RATIO_SCALE * FH_BAR_CAP));", "  if (kind === 'ratio') return null;"],
+  ["review item 5: a ratio bar is a share of the two players again", "  if (kind === 'ratio') return Math.max(0, Math.min(FH_BAR_CAP, v / FH_RATIO_SCALE * FH_BAR_CAP));", "  if (kind === 'ratio') return Math.max(0, Math.min(FH_BAR_CAP, v / (v + (other || 0)) * FH_BAR_CAP));"],
+  ["review item 5 (ma2): a bar end rounded like a pill again", "background:${c && c.gate === 'small' ? 'var(--ma2-grey)' : col}; border-radius:${rad};", "background:${c && c.gate === 'small' ? 'var(--ma2-grey)' : col}; border-radius:3px;"],
 ];
 // "two tabs swapped" is a structural mutant: swap the News and Playing style menu rows.
 function apply(src, name, from, to, nth) {

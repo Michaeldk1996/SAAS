@@ -143,6 +143,32 @@ console.log(`  ····  profile store: ${STORE_WORD.toUpperCase()}${BUILT ? ` (
   + `(committed copy: ${STORE.drift.committedFetchedAt}, ${STORE.drift.committedPlayers} players; `
   + `+${STORE.drift.onlyDeployed} live-only / −${STORE.drift.onlyCommitted} dropped).`);
 
+// The roster-wide checks (orientation count, careerHistory coverage) walk the WIDE roster: every player in
+// tournament-history-index.json, read from profiles/<key>.json when he is not in the eager file. The eager file is
+// today's board + opponents (all built profiles only off-season), so walking it alone made their floors track the
+// board: 7 Dec 2026 the season restarted with 172 eager players and both floors failed on unchanged data.
+// Fail-closed like the hydrate above: a player that will not load aborts, never a shorter walk.
+const WIDE = (() => {
+  const index = DEPLOYED.tournamentHistoryIndex() || {};
+  const extra = {}, bad = [];
+  const res = DEPLOYED.fetchShards('profiles', Object.keys(index).filter(k => !PLAYERS[k]));
+  bad.push(...res.failed);
+  for (const [k, t] of res.ok) {
+    let j = null; try { j = JSON.parse(t); } catch (e) { /* counted as bad */ }
+    if (j && j.profile && String(j.profile.key) === k) extra[k] = j.profile; else bad.push(k);
+  }
+  const th = Object.keys(extra).length ? DEPLOYED.hydrateTournamentHistory(extra) : { attached: 0, indexed: 0 };
+  if (bad.length || th.error || th.attached < th.indexed) {
+    console.error(`\n  ✗ WIDE ROSTER DID NOT LOAD FROM THE ${STORE_WORD.toUpperCase()} STORE — ABORTING.`);
+    console.error(`    profiles/ shards unreadable: ${bad.length} (${bad.slice(0, 12).join(', ')}); `
+      + `tournament-history ${th.error || `${th.attached}/${th.indexed} attached`}.\n`);
+    process.exit(1);
+  }
+  console.log(`  ····  wide roster: ${Object.keys(PLAYERS).length} eager + ${Object.keys(extra).length} from profiles/ shards `
+    + `(${Object.keys(index).length} in tournament-history-index.json).`);
+  return Object.assign({}, PLAYERS, extra);
+})();
+
 // career-splits/ feeds the Splits modal; the market-edge shards feed Market
 // edge. Both are loaded from the REAL committed artefacts — a fixture would let
 // the page and the pipeline drift apart, which is the bug class §4 exists for.
@@ -492,7 +518,7 @@ console.log('1 · Orientation (ruling 1: H = subject)');
 
 check('a W row always orients subject-high', () => {
   let n = 0;
-  for (const p of Object.values(PLAYERS)) {
+  for (const p of Object.values(WIDE)) {
     for (const th of p.tournamentHistory || []) {
       for (const ed of th.editions || []) {
         for (const m of ed.matches || []) {
@@ -505,7 +531,7 @@ check('a W row always orients subject-high', () => {
       }
     }
   }
-  assert(n > 40000, 'expected >40k oriented rows, got ' + n);
+  assert(n > 40000, 'expected >40k oriented rows, got ' + n);   // WIDE roster (see WIDE above), so the floor no longer tracks the board
   console.log('        oriented rows: ' + n);
 });
 
@@ -748,7 +774,7 @@ check('N4: the three renderers print the pipeline stamp, and the stamp is courtS
   // read the page's court-conditions row with its category = courtSpeedCategory(speed) (N4), else the pipeline stamp.
   const MA2_SRC = fs.readFileSync(path.join(ROOT, 'match-analysis-v2.js'), 'utf8');
   assert(/const cs = cc \? Object\.assign\(\{\}, cc, \{ category: courtSpeedCategory\(cc\.speed\) \}\) : m\.courtSpeed/.test(MA2_SRC), 'modal Tournament card no longer stamps cs.category from courtSpeedCategory()');
-  assert(/speedV\.toFixed\(2\) \+ \(cs && cs\.category \? ' · ' \+ esc\(cs\.category\) : ''\)/.test(MA2_SRC), 'modal Tournament card no longer prints cs.category');
+  assert(/speedV\.toFixed\(2\) \+ \(cs && cs\.category \? bandW\(cs\.category\) : ''\)/.test(MA2_SRC), 'modal Tournament card no longer prints cs.category');
   assert(/label: courtSpeedCategory\(cc\.speed\)/.test(MA2_SRC) && /label: cs\.category \|\| ''/.test(MA2_SRC), 'ma2CourtSpeed no longer labels with courtSpeedCategory() / the pipeline stamp');
   assert(/function kfTourBox[\s\S]{0,400}const cs = ma2CourtSpeed\(m\)/.test(MA2_SRC) && /esc\(cs && cs\.label/.test(MA2_SRC), 'Key factors no longer prints the ma2CourtSpeed label');
   assert(/spdLabel = csv \? \(csv\.label \|\| ''\) : \(cs\.category \|\| ''\)/.test(DASH_SPEED_SRC), 'Weather pace tile no longer reads the court-speed category');
@@ -953,8 +979,8 @@ check('career modal total row = career box headline', () => {
     I.state.careerScope = 'career';   // profile v2 opens on Last 52 weeks; the footer under test is the Career window's
     const html = I.renderCareerModal(p, {});
     // The footer "Career" row prints W/L; it must be the same pair as the tile.
-    assert(html.includes('>' + t.won + '/' + t.lost + '<'),
-      `${p.name}: career modal footer does not carry ${t.won}/${t.lost}`);
+    assert(html.includes('>' + t.won + '–' + t.lost + '<'),   // founder 2026-11-28: the en dash in the season table too
+      `${p.name}: career modal footer does not carry ${t.won}–${t.lost}`);
   }
 });
 
@@ -1198,7 +1224,7 @@ check('founder 2026-11-10 · Ratings: no paragraph under the tiles; the DNA draw
 check('founder 2026-11-10 · the profile reads the export\'s palette: the mount carries .pp2-x and tokens.css scopes the export values to it', () => {
   assert(/mounted\.classList\.add\('pp2-x'\)/.test(fs.readFileSync(path.join(ROOT, 'player-profile-v2.js'), 'utf8')), 'the profile mount does not take the export palette class');
   const tok = fs.readFileSync(path.join(ROOT, 'tokens.css'), 'utf8');
-  [['card', '#0E1019'], ['inner', '#0C0E16'], ['selected', '#131623'], ['text-label', '#8B96B5'], ['pos', '#3DD68C'], ['neg', '#E0616F']]
+  [['card', '#0E1019'], ['inner', '#0C0E16'], ['selected', '#131623'], ['text-label', '#A3AABE'], ['pos', '#3DD68C'], ['neg', '#E0616F']]
     .forEach(([t, v]) => assert(new RegExp('--pp-x-' + t + ':\\s*' + v, 'i').test(tok), '--pp-x-' + t + ' is not the export\'s ' + v));
   const css = I.PP2_PALETTE_CSS || '';
   assert(/\.pp2-x \{[^}]*--card:var\(--pp-x-card\)/.test(css) && /--text-label:var\(--pp-x-text-label\)/.test(css), 'the profile does not map the export palette onto its tokens');
@@ -1641,7 +1667,8 @@ check('market box headline and the modal quote the same yield and n', () => {
     const lead = dg == null || (fv != null && Math.abs(fv) > Math.abs(dg)) ? 'fav' : 'dog';
     assert.strictEqual(vals.market.headline, f(lead === 'fav' ? fv : dg) + (lead === 'fav' ? ' as favourite' : ' as underdog'), `${p.name}`);
     const ov = (allY < 0 ? '\u2212' : '') + Math.abs(allY).toFixed(2) + '%';
-    assert(vals.market.support.indexOf('overall ' + ov + ' yield') === 0, `${p.name}: ${vals.market.support}`);
+    // founder 2026-12-11: the line opens by naming the figure — "yield · overall 2.65% · …"
+    assert(vals.market.support.indexOf('yield \u00b7 overall ' + ov) === 0, `${p.name}: ${vals.market.support}`);
     if (lead === 'fav' && dg != null) assert(vals.market.support.includes('dog ' + f(dg)), `${p.name}: ${vals.market.support}`);
     if (lead === 'dog' && fv != null) assert(vals.market.support.includes('fav ' + f(fv)), `${p.name}: ${vals.market.support}`);
     const html = I.renderMarketModal(p);
@@ -1837,11 +1864,11 @@ check('profile v2 · Calendar tiles: Best surface · Best swing · Worst swing �
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null, info: null });
   CAL_FM.forEach((k) => { I.state[k] = 'all'; });
   const html = I.renderSeasonModal(CAL_P), t = TXT(html);
-  ['Best surface', 'Best swing', 'Worst swing', 'Swing opener'].forEach((cap) => assert(new RegExp('>' + cap + '<', 'i').test(html), `the ${cap} tile is missing`));
+  ['Best surface', 'Best swing by win rate', 'Worst swing by win rate', 'Swing opener'].forEach((cap) => assert(new RegExp('>' + cap + '<', 'i').test(html), `the ${cap} tile is missing`));
   assert(!/Career yield|Best month|Seasons on record/.test(t), 'a retired v1 tile survived');
   // AUS holds the 12 priced January 2025 matches (8 × +0.50 − 4 × 1.00 = 0.00u); Miami (1 priced) is under the gate
   // v3 D2: name 16/700 · Win rate | Yield columns ("n priced" under the yield) · one grey line
-  assert(/BEST SWING Australian \d+% Win rate 11–13 [+−]?[\d.]+% Yield 12 priced/i.test(t), 'Best swing is not Australian on its 12 priced: ' + (/BEST SWING.{0,80}/i.exec(t) || [''])[0]);
+  assert(/BEST SWING BY WIN RATE Australian \d+% Win rate 11–13 [+−]?[\d.]+% Yield 12 priced/i.test(t), 'Best swing is not Australian on its 12 priced: ' + (/BEST SWING.{0,80}/i.exec(t) || [''])[0]);
 }));
 mustFail('[neg] the gate check would catch a 1-match month reaching a tile', () => withCal(() => {
   const info = I.calMonths(I.calSpineFiltered(CAL_P));
@@ -1859,11 +1886,8 @@ check('item 3 · the subtitle M is the GRID total and carries the span', () => w
   // the day the export is dropped, which is the vacuous shape this file bans.
   assert(typeof I.modalSubtitle === 'function', 'modalSubtitle is not exported — item 3 unchecked');
   const sub = I.modalSubtitle('season', CAL_P, {});
-  assert(sub.includes(`${CAL_EXPECT.grid} matches`),
-    `subtitle says "${sub}" — M must be the grid total`);
-  assert(sub.includes('2025–2026'), `subtitle "${sub}" carries no year span`);
-  assert(!sub.includes(`${CAL_EXPECT.spine} matches`),
-    'the subtitle reverted to the careerByYear total');
+  // founder 2026-11-29: the count and the span show ONCE, in the Calendar form card; the popup's subtitle carries neither
+  assert(!/\d+ matches|\d{4}/.test(sub), `subtitle "${sub}" repeats the count or the span the card already shows`);
   console.log(`        subtitle M=${sc.n} (grid) with span ${sc.from}–${sc.to}; spine is ${sc.m}`);
 }));
 
@@ -1871,7 +1895,7 @@ check('item 3 · the subtitle M is the GRID total and carries the span', () => w
 check('profile v2 · By swing states its priced count over the matches it shows', () => withCal(() => {
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null });
   const t = TXT(I.renderSeasonModal(CAL_P));
-  assert(t.includes(`${CAL_EXPECT.priced} of ${CAL_EXPECT.grid} matches · flat 1u`), 'the priced count is not stated: ' + (/BY SWING.{0,80}/i.exec(t) || [''])[0]);
+  assert(t.includes(`${CAL_EXPECT.priced} of ${CAL_EXPECT.grid} matches · flat stake`), 'the priced count is not stated: ' + (/BY SWING.{0,80}/i.exec(t) || [''])[0]);
 }));
 check('items 13 + 12 · empty months are a middot; v5 §2 (2026-11-20): the tint grows with the W–L margin', () => withCal(() => {
   I.state.calTab = 'calendar'; I.state.calSurface = 'all'; I.state.calCell = null;
@@ -1892,13 +1916,13 @@ check('profile v2 · a grid cell opens the drill box (founder 2026-11-10: a box,
   assert(/data-pp2-cal-drill="1"/.test(html), 'the drawer did not open');
   const d = html.slice(html.indexOf('data-pp2-drawer="cal"'));
   assert(/data-pp2-drillbox="1"/.test(d) && !/position:fixed;top:0;right:0;bottom:0/.test(d), 'the cell opened a side panel, not the box');
-  assert(/data-pp2-caltiles2="1"[\s\S]*?>Record<\/span>[^]*?>8–4<\/span>[^]*?12 matches</.test(d), 'the box record is not 8–4');   // final 2026-11-26: the record is the first tile
+  assert(/data-pp2-caltiles2="1"[\s\S]*?>Win rate<\/span>[^]*?>66\.7%<\/span>[^]*?>8–4 · 12 matches</.test(d), 'the box record is not 8–4');   // founder 2026-12-10: the record sits under the win rate   // final 2026-11-26: the record is the first tile
   assert.strictEqual((d.match(/data-pp2-calsets="1" style="[^"]*color:var\(--pos\)/g) || []).length, 8, 'eight wins listed');
   assert(/\+0\.00u/.test(d) && /12 priced/.test(d), "the box P&L is not +0.00u over 12 priced");
   I.state.calCellV2 = 'sw|aus|2026';
   html = I.renderSeasonModal(CAL_P);
   const d2 = html.slice(html.indexOf('data-pp2-drawer="cal"'));
-  assert(/>Record<\/span>[^]*?>3–9<\/span>/.test(d2) && /0 priced · needs 5/.test(d2) && />Profit at 1u flat<\/span>[^]*?>—</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
+  assert(/>3–9 · 12 matches</.test(d2) && /0 priced · yield needs 5/.test(d2) && />Backing him<\/span>[^]*?>—</.test(d2) && />As favourite<\/span>[^]*?>No priced matches</.test(d2), 'the unpriced 2026 cell is not 3–9 with dashed yield and profit');
   I.state.calCellV2 = null;
 }));
 // profile v2 (founder 2026-11-09): the Calendar record is the export's swing grid + Streaks.
@@ -1932,7 +1956,7 @@ check('profile v2 · a player with no priced match keeps the grid and dashes the
   Object.assign(I.state, { key: '__cal', seasonTab: 'calendar', calWin: 'career', calSurf: 'all', calCellV2: null });
   const html = I.renderSeasonModal(CAL_P), t = TXT(html);
   assert(/>8–4</.test(html), 'the grid lost its records');
-  assert(t.includes(`0 of ${CAL_EXPECT.grid} matches · flat 1u`), 'the priced count does not read 0');
+  assert(t.includes(`0 of ${CAL_EXPECT.grid} matches · flat stake`), 'the priced count does not read 0');
   const by = t.slice(t.search(/BY SWING/i));
   assert(!/[+−]\d+\.\d%/.test(by.slice(by.search(/YIELD/i), by.search(/VS OTHERS/i))), 'a yield printed with nothing priced');
 }));
@@ -2322,15 +2346,16 @@ check('the rendered grid shows the Indoors column and the dash, in the DOM', () 
     I.state.careerScope = 'career';
     const html = I.renderCareerModal(IND_PLAYER, { archetype: null });
     assert(html.includes('Indoors'), 'the header has no Indoors column');
-    // auto + one track per data column: six with "Surface not known", five for a player whose every match has a surface
-    // (founder 2026-11-14) — the track count always equals the head count
-    const heads = (html.match(/>Surface not known<\/div>/) ? 6 : 5);
+    // auto + one track per data column: always five — "Surface not known" is a line under the table, never a column
+    // (founder 2026-11-28, was a sixth column since 2026-11-14)
+    assert(!/>Surface not known<\/div>/.test(html), '"Surface not known" is a column again');
+    const heads = 5;
     assert(new RegExp('repeat\\(' + heads + ',minmax\\(0,1fr\\)\\)').test(html),
       'the grid track count does not match its ' + heads + ' data columns');
     // the carved hard cell (7/7) must be painted, and the raw 11/9 must NOT be
-    assert(html.includes('>7/7<'), 'the carved Hard cell is not in the DOM');
-    assert(!html.includes('>11/9<'), 'the DOM still shows the uncarved Hard record');
-    assert(html.includes('>5/3<'), 'the Indoors cell is not in the DOM');
+    assert(html.includes('>7–7<'), 'the carved Hard cell is not in the DOM');
+    assert(!html.includes('>11–9<'), 'the DOM still shows the uncarved Hard record');
+    assert(html.includes('>5–3<'), 'the Indoors cell is not in the DOM');
     // the pre-window row must paint a dash in the Indoors column
     assert(html.includes('2015'), 'the pre-window row is missing');
     // coverage must be stated, not implied
@@ -2554,7 +2579,8 @@ check('profile v2 · Career record: the Tier control as the design draws it, ope
         `${p.name}: the season columns are not in the export's order`);
       // founder 2026-11-14: "Surface not known" only for a player with a match on no surface in this tier
       const unk = I.spineYears(p).some(y => { const u = I.tierGridCells(y, 'atp').unknown; return u && u.won + u.lost > 0; });
-      assert(/>Surface not known<\/div>/.test(html) === unk, `${p.name}: "Surface not known" ${unk ? 'missing' : 'shown with nothing in it'}`);
+      // founder 2026-11-28 (Career record ruling): it is a line under the table (data-pp2-unknown), no longer a column
+      assert(/data-pp2-unknown="1"/.test(html) === unk, `${p.name}: "Surface not known" ${unk ? 'missing' : 'shown with nothing in it'}`);
       assert(!/Click any record to browse|vs all = surface win rate/.test(html), `${p.name}: a helper sentence or foot note survived`);
       assert(/data-pp2="info" data-v="cr2"/.test(html), `${p.name}: Record by season carries no (?)`);
       Object.assign(I.state, { careerTab: 'ratings' });
@@ -3278,17 +3304,17 @@ checkCareer('items 5,12,17-21,25,27-29 · the v2 controls, chart, table and dril
     ['brackets', '>Serve-first</span>'],
     ['table head', '>Archetype</span>'],
     ['sortable heads', 'data-pp2="sty-sort" data-v="pct"'],
-    ['table tracks', 'grid-template-columns:minmax(290px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;'],
+    ['table tracks', 'grid-template-columns:minmax(340px,2.6fr) minmax(48px,1fr) 56px 60px 56px 76px 68px 8px;gap:0 12px;'],
     ['(?) icons', 'data-pp2="info" data-v="sty1"'],
   ];
   assert(html.indexOf('dot size = matches') < 0, `${subject.name}: the v3 unit caption is back (v4 §0.4)`);
   want.forEach(([what, needle]) => assert(html.indexOf(needle) > -1, `${subject.name}: ${what} missing — "${needle}"`));
   const open = I.styleRows(subject).filter(r => I.styleOpenable(r.won + r.lost) && r.priced > 0)[0];
   const fb = I.FB_BUILD.styles(subject, open.axis.label);
-  assert(fb && fb.tiles.length === 4, 'the drill box has no four tiles');
-  assert.deepStrictEqual(fb.tiles.map(t => t.label), ['Win rate', 'Backing him', 'Favourite · underdog', 'Deciding sets']);
-  // founder 2026-11-14 ("use units"): the headline money figure is units; the yield % rides in the sub line.
-  assert(/^[+−]\d+\.\d\du$/.test(fb.tiles[1].fig), 'Backing him is not in units');
+  assert(fb && fb.tiles.length === 5, 'the drill box has no five tiles');
+  assert.deepStrictEqual(fb.tiles.map(t => t.label), ['Win rate', 'Backing him', 'As favourite', 'As underdog', 'Deciding sets']);
+  // founder 2026-12-10: the headline money figure is % of bankroll at a flat 1% stake (was units); the yield rides in the sub line.
+  assert(/^[+−]\d+\.\d\d%$/.test(fb.tiles[1].fig), 'Backing him is not in % of bankroll');
   assert(/ priced · [+−]\d+\.\d% yield$/.test(fb.tiles[1].sub), 'the backing tile does not state its priced count and yield');
   console.log(`        ${subject.name}: v2 structure + ${open.axis.label} drill box`);
 });
@@ -3661,8 +3687,8 @@ const STORES = [
     // block from 2024, so most of a long career is legitimately absent.
     resolve: () => {
       let n = 0;
-      for (const k of Object.keys(PLAYERS)) {
-        for (const m of I.ledgerMatches(PLAYERS[k])) if (I.statsFor(m.eventKey)) { n++; }
+      for (const k of Object.keys(WIDE)) {
+        for (const m of I.ledgerMatches(WIDE[k])) if (I.statsFor(m.eventKey)) { n++; }
       }
       return n;
     },
@@ -3763,7 +3789,7 @@ const STORES = [
     resolve: () => {
       let n = 0;
       for (const k of Object.keys(CAREER_HIST)) {
-        const p = PLAYERS[k];
+        const p = WIDE[k];
         if (!p) continue;
         global.window.careerHistory = CAREER_HIST;
         global.window.marketEdge = MARKET;
@@ -4073,7 +4099,7 @@ check('the Playing profile modal renders real figures, not a grid of dashes', ()
     I.state.modal = 'profile'; I.state.hbSurf = 'all';
     const html = I.renderProfileModal(PLAYERS[key]);
     if (/undefined|NaN|\[object/.test(html)) leaks++;
-    if (/>\d+%</.test(html)) withFigures++;
+    if (/>\d+(\.\d)?%</.test(html)) withFigures++;   // tour figures print one decimal (founder 2026-11-29)
   }
   assert.strictEqual(leaks, 0, `${leaks} profiles leaked undefined/NaN into the DOM`);
   assert(withFigures >= HB_KEYS.length * 0.9,
@@ -4106,7 +4132,8 @@ check('the modal states its own match count, never the career total', () => {
     // renderer that stops stating the count still can.
     assert(html.indexOf(String(cov.matches)) > -1,
       `${p.name}: the heat layer does not state its parsed match count`);
-    assert(html.indexOf(String(cov.svcGames)) > -1,
+    // founder 2026-12-10 (heatmap polish): the count is printed with its thousands separator
+    assert(html.indexOf(String(cov.svcGames)) > -1 || html.indexOf(Number(cov.svcGames).toLocaleString('en-US')) > -1,
       `${p.name}: the heat layer does not state its service-game count`);
     // The LAUNCHER deliberately carries no count: the export's card is title /
     // mono subtitle / one figure / "Open ›" and nothing else, and the figure it
@@ -6034,9 +6061,9 @@ mustFail('[neg] the search check would catch the retired full-width field', () =
 // padding 0 10px shared by head and rows, sortable heads, an always-on 6px --bar on --track (no 50% tick), the 6% white
 // row hover, the level and surface pills.
 check('§5.3 items 6-7 · seven columns on the v2 grid, with SURFACE, the bar and BACKING', () => {
-  const grid = 'grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 68px 8px;gap:0 12px';   // v5 §4
+  const grid = 'grid-template-columns:minmax(0,1.5fr) 64px 78px 60px minmax(100px,1fr) 56px 96px 8px;gap:0 12px';   // v5 §4
   assert(T_HTML.indexOf(grid) > 0, 'the head/row grid tracks are not the v2 export\'s');
-  ['Tournament', 'Surface', 'Best', 'W–L', 'Wins · losses', 'Win %', 'Backing'].forEach((h) => {
+  ['Tournament', 'Surface', 'Best', 'W–L', 'Wins · losses', 'Win %', 'Backing him'].forEach((h) => {
     assert(T_HTML.indexOf('>' + h + '</span>') > 0, `the ${h} column head is missing`);
   });
   ['name', 'wl', 'pct', 'roi'].forEach(k => assert(T_HTML.indexOf('data-pp2="tourn-sort" data-v="' + k + '"') > 0, `the ${k} head is not sortable`));
@@ -6047,7 +6074,12 @@ check('§5.3 items 6-7 · seven columns on the v2 grid, with SURFACE, the bar an
   assert(/left:50%;top:-4px;width:1px;height:12px;background:color-mix\(in srgb, var\(--text\) 35%, transparent\)/.test(T_HTML), 'the 50% tick is missing');
   assert(/background:var\(--pp-x-bar-55\);/.test(T_HTML), 'a closed row\'s bar is not the 55% blue');
   assert(!/border-radius:2px;width:[\d.]+%;background:var\(--pp-x-link\)/.test(T_HTML), 'a closed row\'s bar is full blue');
-  assert(/\.pp2-v5row\[data-pp2\]:hover\{background:var\(--pp-x-hover\)!important;border-radius:10px!important;border-top-color:transparent!important;\}/.test(PP2_SRC), 'the row has no v5 hover');
+  // founder 2026-12-10: the hover fill is retired — the row takes the gliding light (GLIDE_SEL) and only drops its hairline
+  assert(/\.pp2-v5row\[data-pp2\]:hover\{border-top-color:transparent!important;\}/.test(PP2_SRC) && /GLIDE_SEL = [^\n]*\.pp2-v5row\[data-pp2\]/.test(PP2_SRC) &&
+    !/\.pp2-v5row\[data-pp2\]:hover\{background/.test(PP2_SRC), 'the row has no hover (gliding light, no fill)');
+  // founder 2026-12-10 ("lift it everywhere"): the profile hovers with the lift — one rule for every clickable row and tile
+  assert(/var PROFILE_HOVER = 'lift';/.test(PP2_SRC) && /var LIFT_ROWS = '[^']*\.pp2-v5row\[data-pp2\][^']*\.pp2-trow/.test(PP2_SRC) &&
+    /var LIFT_TILES = '[^']*\.pp2-calc[^']*\.pp2-lttile/.test(PP2_SRC) && /PROFILE_HOVER !== 'lift' && gl/.test(PP2_SRC), 'the profile is not on the lift hover');
   assert(/class="pp2-trow pp2-v5row"/.test(T_HTML), 'the row is not a v5 row');
   ['tourn-level', 'tourn-surf'].forEach(k => assert(T_HTML.indexOf('data-pp2="' + k + '"') > 0, `the ${k} pills are missing`));
 });
@@ -6117,7 +6149,7 @@ check('§5.3 item 10 → TEN-402 r3 · display names are the page\'s ONE event n
   assert.strictEqual(I.tournDisplayName('Cup', null), 'ATP Cup');
   assert.strictEqual(I.tournDisplayName('Estoril', 'ATP 250'), 'Estoril', 'an ATP 250 keeps its city');
   assert.strictEqual(I.tournLevelMeta('Masters 1000'), 'Masters 1000');
-  assert.strictEqual(I.tournLevelMeta('Grand Slam'), '');
+  assert.strictEqual(I.tournLevelMeta('Grand Slam'), 'Grand Slam');   // founder 2026-11-29: Grand Slam rows carry their level
   // unknown -> its own (cleaned) name
   assert.strictEqual(I.tournDisplayName('Nowhere Cup', null), 'Nowhere Cup');
   // off the page (no sfEventName) the module's own map is the fallback, and an unmapped name is recorded
@@ -6160,7 +6192,9 @@ check('§5.3 items 11-12 · the open row is highlighted and BACKING is the Tourn
     I.state.tournOpen = 'Australian Open';
     const open = I.renderTournModal(ZVEREV);
     I.state.tournOpen = null;
-    assert(/Backing him here[\s\S]{0,400}\+1\.3u/.test(open), 'the tile does not print the join\'s units');
+    // founder 2026-12-10: the tile prints the join's figure as a YIELD (units over priced), never units
+    const wantY = '+' + ao.pinPl.toFixed(1) + '%';   // % of bankroll at a flat 1% stake ("show both": the yield is the sub line's)
+    assert(new RegExp('Backing him here[\\s\\S]{0,400}' + wantY.replace(/[+.]/g, '\\$&')).test(open) && !/Backing him here[\s\S]{0,400}\+1\.3u/.test(open), 'the tile does not print the join\'s yield ' + wantY);
   });
   console.log(`        no join: ${views.length} events dash; ${basis.length} market basis rows never reach the column`);
 });
@@ -6177,7 +6211,7 @@ check('§5.3 items 13-14 · the detail is the file\'s container and carries the 
   assert(/data-pp2="tourn-scrim" style="position:fixed;/.test(open), 'the detail is not a fixed overlay');
   assert(open.indexOf('max-width:820px;background:var(--card);border:1px solid var(--edge-16);border-radius:14px;padding:20px 22px 22px;') > 0, 'the history box drifted from the reference');
   assert(/position:sticky;top:0;z-index:1;align-self:stretch;min-height:14px;background:var\(--card\)[^"]*border-bottom:1px solid var\(--edge-10\);">Date</.test(open), 'the detail head row is not the v4 sticky --card head');
-  assert(/\d+ matches · grouped by edition · click a match/.test(open), 'the foot line is missing');
+  assert(/class="pp2-dq"[\s\S]*?\d+ matches, grouped by edition, newest first\. Click a match for its stats\./.test(open) && !/grouped by edition · click a match/.test(open), 'the list note is not behind the "?" (founder 2026-12-10: no loose foot line)');
   assert(/font-size:24px;font-weight:800;[^"]*">Australian Open</.test(open), 'the 24/800 title is missing');
 });
 mustFail('[neg] the detail check would catch the shipped header-less container', () => {
@@ -6200,7 +6234,8 @@ check('§5.3 item 15 · five tiles, and a Slam\'s middle three differ from a non
     ['W–L record', 'Grand Slam career', 'Over 3.5 sets · here',
      'Over 3.5 · other majors', 'Backing him here']);
   assert.deepStrictEqual(tiles(oHtml),
-    ['W–L record', 'Best result', 'Sets won', 'Last played', 'Backing him here']);
+    ['W–L record', 'Sets won', 'As favourite', 'As underdog', 'Backing him here']);   // founder 2026-12-10: record + best result one tile, Last played out, the two roles in
+  assert(/· best [A-Z0-9]+( \d{4})?</.test(oHtml), 'the best result is not under the W–L record');
   // v4 §4 (handoff 2026-11-14): five SEPARATE --card tiles on the card ring, r12, gap 8 (was one joined strip).
   // v5 §11.1 / §0.9: five tiles on one line (min 140), 9% ring, r11, pad 13/12; label 11.5/600 sentence case, figure 20/700
   assert(/data-pp2-tourn-tiles="1" style="display:grid;grid-template-columns:repeat\(auto-fit,minmax\(140px,1fr\)\);gap:8px;"/.test(sHtml),
@@ -6350,7 +6385,7 @@ function v4TournChrome(html) {
   const head = html.slice(html.indexOf('data-pp2-tourn-head="1"'), html.indexOf('data-pp2-tourn-list="1"'));
   assert(!/border-bottom:1px/.test(head), 'the column header still draws its own rule');
   // v5 §4: W–L 13 mono grey
-  assert(/font-size:13px;color:var\(--pp-x-text-soft\);text-align:right;white-space:nowrap;">\d+–\d+</.test(html), 'the W–L is not 13 soft');   // final 2026-11-26: #c6ccdb
+  assert(/font-size:13px;color:var\(--pp-x-text-soft\);text-align:center;white-space:nowrap;">\d+–\d+</.test(html), 'the W–L is not 13 soft');   // final 2026-11-26: #c6ccdb
 }
 check('v4 §4 · Record per tournament: band, one card, no header rule, W–L soft ink', () => v4TournChrome(T_HTML));
 mustFail('[neg] the v4 §4 check would catch the v3 standalone header and --inner band', () => {
@@ -6388,7 +6423,8 @@ check('v4 §2 · Career record: surface bars neutral, blue for the surface whose
   // v5 §0.5 / §1 (2026-11-20): one grid per surface, 54 high, bled 10px, a straight 6% top hairline at rest, hover #171B28 r10
   assert(/class="pp2-csrow" style="display:grid;grid-template-columns:84px minmax\(60px,1fr\) 70px 62px 72px 8px;gap:0 14px;align-items:center;min-height:54px;padding:0 10px;margin:0 -10px;border-radius:0;border-top:1px solid var\(--edge-6\);/.test(closed),
     'a surface row is not the reference\'s row grid');
-  assert(/\.pp2-csrow:hover\{background:var\(--pp-x-hover\);border-radius:10px!important;border-top-color:transparent!important;\}/.test(PP2_SRC), 'the surface row has no v5 hover');
+  // founder 2026-12-10: the surface row's hover is the gliding light (no filled box, no blue), as on the season figures
+  assert(/\.pp2-csrow:hover\{border-top-color:transparent!important;\}/.test(PP2_SRC) && /function glideTo\(el\)/.test(PP2_SRC) && !/\.pp2-crec:hover\{background/.test(PP2_SRC), 'the Career record hover is not the gliding light');
   // v5 §0.5: no heavy line under the caps heads — the first row's own 6% hairline separates them
   assert(/data-pp2-shead="1" style="[^"]*padding-bottom:10px;">/.test(closed) && !/data-pp2-shead="1" style="[^"]*border-bottom/.test(closed), 'the surface head carries a rule');
 });
@@ -6417,7 +6453,7 @@ mustFail('[neg] the swing check would catch the pre-fix rule (no country for Mur
 });
 
 check('§5.3 item 20 · both lists scroll under the file\'s caps', () => {
-  assert(T_HTML.indexOf('max-height:calc(calc(100vh / var(--sf-z, 1)) - 270px);min-height:420px;overflow-y:auto') > 0,
+  assert(T_HTML.indexOf('max-height:calc(calc(100vh / var(--sf-z, 1)) - 348px);min-height:300px;overflow-y:auto') > 0,
     'the tournament list has no scroll cap');
   I.state.tournOpen = 'Australian Open';
   const open = I.renderTournModal(ZVEREV);
@@ -7049,7 +7085,7 @@ check('Q1 · one baseline — box == column == every insight card, roster-wide',
 // over the population was flat or negative.
 check('Q1 · every "best split" is positive against the population win rate', () => {
   let picked = 0;
-  for (const p of Object.values(PLAYERS)) {
+  for (const p of Object.values(WIDE)) {
     const bs = I.bestSplit(p);
     if (!bs) continue;
     picked++;
@@ -7313,7 +7349,7 @@ check('fix 8 · the Live trading tile headlines "set 1 → match" only from 10+ 
     assert(!/small sample/.test(String(v.support)), `${p.name}: "${v.support}"`);
     if (!v.headline) continue;
     if (/set 1 \u2192 match$/.test(v.headline)) {
-      const m = /^(\d+)\u2013(\d+) after set 1/.exec(v.support);
+      const m = /^(\d+)\u2013(\d+) up a set/.exec(v.support);
       assert(m && +m[1] + +m[2] >= 10, `${p.name}: "${v.headline}" over "${v.support}"`);
       assert.strictEqual(v.headline, (100 * +m[1] / (+m[1] + +m[2])).toFixed(1) + '% set 1 \u2192 match', `${p.name}: headline rate`);
       shown++;
@@ -7343,7 +7379,7 @@ check('fx3 D10 · no tile headline from a split under ten; none qualifies -> the
     // Live trading: the headline record is n >= 10, or the overall record over every set-scored match.
     if (v.profile.headline) {
       if (/^all matches with set scores/.test(v.profile.support)) overall.profile++;
-      else { const m = /^(\d+)\u2013(\d+) after set 1/.exec(v.profile.support); assert(m && +m[1] + +m[2] >= 10, `${p.name}: Live trading ${v.profile.headline} / ${v.profile.support}`); }
+      else { const m = /^(\d+)\u2013(\d+) up a set/.exec(v.profile.support); assert(m && +m[1] + +m[2] >= 10, `${p.name}: Live trading ${v.profile.headline} / ${v.profile.support}`); }
     }
     // Draw record and Court speed: a named split / band is n >= 10; otherwise the overall line.
     if (v.splits.headline && /^all splits · /.test(v.splits.support)) overall.splits++;
@@ -7543,7 +7579,8 @@ check('fix 13 · an event is named without its feed prefix, the same as the Cale
   assert.strictEqual(I.eventName({ tournament: '' }), '—');
   for (const p of SAMPLE) {
     const html = ledgerHtmlFor(p);
-    assert(!/font-weight:700;color:var\(--text\);">ATP /.test(html), `${p.name}: a ledger group reads "ATP …"`);
+    // "ATP Finals" / "ATP Cup" are the site's own event names (founder 2026-12-10), not the feed prefix
+    assert(!/font-weight:700;color:var\(--text\);">ATP (?!Finals<|Cup<)/.test(html), `${p.name}: a ledger group reads "ATP …"`);
   }
 });
 

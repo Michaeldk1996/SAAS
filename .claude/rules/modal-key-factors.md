@@ -34,7 +34,7 @@ DNA box uses the 5-axis DNA data; walkovers never count on this tab).
   the run's adjusted fair odd and probability, the page's verdict (`edgeVerdicts`: the run's flags — Sharp value ≥ 3% vs
   Pinnacle, Soft book value ≥ 5% — then prediction-market value), its best soft book (`edgeBestSoft`: never Pinnacle, the
   sharp tile's book or an exchange) and its sharp tile (`edgeSharp`: Pinnacle, else Bet365) with open → now and the move;
-  every gap `edgeGapOf(prob, odd)` in pp. Scope line: surface · the run's net adjustment toward the player it favours.
+  every gap `edgeGapOf(prob, odd)` in pp, written "x.x pts" (owner 2026-12-01, `modal-analysis.md` item 8). Scope line: surface · the run's net adjustment toward the player it favours.
   **Test:** for a board match the box's fair odds, verdict words, best-soft book and both gaps equal the Model page's
   Fair price & value card; a match with no ok run reads "The model has not published an adjusted fair price for this
   match yet." and still links.

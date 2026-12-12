@@ -129,7 +129,11 @@ check('trDbJoinPx passes the join\'s own source on (the Tournament tab printed e
   const v2 = readFileSync(join(ROOT, 'match-analysis-v2.js'), 'utf8');
   const PINNED_PAGE = ['fhB365Tag', 'fhH2hSrcTitle', 'fhPriceCell', 'trPxTitle'];
   const PINNED_V2 = ['cell' /* Playing style match lists, inside psList */, 'formBars' /* Form bars */, 'gate' /* Market edge band box rows, meBandPopV2 */,
-    'listed' /* Overview pop-up rows, maOvPopV2 */, 'prc' /* Progression road box price cells, pgRoadBox */, 'recentBox' /* Form recent matches */, 'sub' /* Market edge line box rows, meLinePopV2 */];
+    'listed' /* Overview pop-up rows, maOvPopV2 */,
+    // owner 2026-12-06: the Market edge pop-ups list their matches through the shared meListBox; the price cell of the band
+    // pop-up's picked-line list and of the line pop-up's list now sit directly in meBandPopV2 / meLinePopV2 (was `sub`)
+    'meBandPopV2' /* Market edge band pop-up, picked-line match list */, 'meLinePopV2' /* Market edge line pop-up match list */,
+    'prc' /* Progression road box price cells, pgRoadBox */, 'recentBox' /* Form recent matches */];
   const PINNED_PROFILE = ['pxSrcHtml'];
   check('every caller of fhSrcTitle is pinned (H2H B365 tag, H2H tab, price cells, Tournament tab; v2: Form bars + rows, Market edge boxes, Overview pop-up, Playing style; the profile)',
     JSON.stringify(callers(html)) === JSON.stringify(PINNED_PAGE) && JSON.stringify(callers(v2)) === JSON.stringify(PINNED_V2) && JSON.stringify(callers(prof)) === JSON.stringify(PINNED_PROFILE),
@@ -232,7 +236,7 @@ check('control: the H2H page dropping its snapshot branch is caught', !ohMut2.ok
 // Series: the cell title
 const ser = readFileSync(join(ROOT, 'series.js'), 'utf8');
 check('Series names book A "Pinnacle (approx.)" and its title is the ruled words, not "… closing"',
-  /BOOK_NAME = \{ P: 'Pinnacle', B: 'bet365', A: 'Pinnacle \(approx\.\)' \}/.test(ser) && /r\.book === BOOK_NAME\.A \? r\.book \+ ' · ' \+ \(\(typeof window\.sfApproxHover === 'function' \? window\.sfApproxHover\(r\) : r\.src === 'od10' \? window\.SF_OD10_HOVER : window\.SF_APPROX_HOVER\)/.test(ser));
+  /BOOK_NAME = \{ P: 'Pinnacle', B: 'Bet365', A: 'Pinnacle \(approx\.\)' \}/.test(ser) && /r\.book === BOOK_NAME\.A \? r\.book \+ ' · ' \+ \(\(typeof window\.sfApproxHover === 'function' \? window\.sfApproxHover\(r\) : r\.src === 'od10' \? window\.SF_OD10_HOVER : window\.SF_APPROX_HOVER\)/.test(ser));
 
 // Database page: per-book sums take book 2 (no crash), the footnote names it with its count
 const agg = new Function(`function median(a){ return a.length ? a[a.length >> 1] : null; }\n${fn(html, 'agg')}\nreturn agg;`)();
@@ -259,7 +263,7 @@ check('control: a store without snapshot rows paints the footnote as before', !/
 // the real builder on a synthetic feed: order Tennis-Data Pinnacle > archive close > snapshot > Bet365
 const d = mkdtempSync(join(tmpdir(), 'approx-'));
 mkdirSync(join(d, 'odds-archive'));
-for (const f of ['build-database-yield.js', 'build-odds-performance.js', 'settlement.js']) copyFileSync(join(ROOT, f), join(d, f));
+for (const f of ['build-database-yield.js', 'build-odds-performance.js', 'settlement.js', 'devig.js']) copyFileSync(join(ROOT, f), join(d, f));
 const H26 = 'date,tournament,series,court,surface,round,bestof,winner,loser,wrank,lrank,comment,b365w,b365l,psw,psl\n';
 writeFileSync(join(d, 'odds-archive', '2026.csv'), H26 + [
   '2026-01-13,Adelaide International,ATP250,Outdoor,Hard,1st Round,3,Pin P.,Ned N.,1,2,Completed,1.5,2.6,1.55,2.62',   // TD Pinnacle: kept

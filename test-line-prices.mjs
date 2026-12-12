@@ -223,7 +223,8 @@ test('2: the H2H tab\'s Today cell carries the price\'s age on screen (odds.md "
     const v2 = ma2().h2LinePx(A25, m);
     assert.equal(v2.price, 2.01);
     assert.equal(v2.age, 1, 'the Today cell\'s age: 1 min since the heartbeat (mutant: age dropped)');
-    assert.match(v2fn('h2Hot'), /\+ esc\(px\.txt\) \+ '<\/span>' \+ \(px\.age != null \? '<span style="[^"]*">' \+ px\.age \+ 'm ago<\/span>' : ''\)/, 'h2Hot draws "Xm ago" under the price (mutant: age not drawn)');
+    // owner 2026-12-06: the Today price is a plain odd (no chip, no "Close" word); the age line under it is unchanged
+    assert.match(v2fn('h2Hot'), /\+ \(px\.price \? LinePrices\.fmtOdd\(px\.price\) : DASH\) \+ '<\/span>' \+ \(px\.age != null \? '<span style="' \+ MONO \+ '[^"']*">' \+ px\.age \+ 'm ago<\/span>' : ''\)/, 'h2Hot draws "Xm ago" under the price (mutant: age not drawn)');
   } finally { restore(); }
 });
 
@@ -262,11 +263,16 @@ test('7: wiring — line prices only in the match card: the H2H tab, Key factors
   assert.ok(page.length > 200 && !/price:|fhLinePx|LinePrices/.test(page), 'the Head-to-head page shows no line price (founder 2026-10-26: tied to no match)');
   // Derived lines (match-analysis-v2.js meLinesBox): each line's bet105 price (h2LinePx, this column's player) is a visible
   // Today column with its age under it (founder 2026-11-27: "add a visible column")
-  assert.match(v2fn('meLinesBox'), /h2LinePx\(\{ name: r\.label, px: r\.px \? \(r\.px\.who === 'self' \? Object\.assign\(\{\}, r\.px, \{ who: i \? 'B' : 'A' \}\) : r\.px\) : null \}, E\.m,/, 'Match analysis → Market edge → Derived lines prices each line (this column\'s player)');
-  assert.match(v2fn('meLinesBox'), /\['Line', 'Today', 'In band against all', 'All', 'In band', 'Diff'\]/, 'a visible Today column');
+  // owner 2026-12-06 ("Lines against today's price"): the rows are built once in meOfferedRows (the box and its pop-up read
+  // the same rows), each priced through h2LinePx for this column's player; columns Line · Today · bar · Needs · Covered · Gap
+  assert.match(v2fn('meOfferedRows'), /const px = h2LinePx\(\{ name: d\.label, px: d\.px\.who === 'self' \? Object\.assign\(\{\}, d\.px, \{ who: i \? 'B' : 'A' \}\) : d\.px \}, E\.m,/, 'Match analysis → Market edge → Derived lines prices each line (this column\'s player)');
+  assert.match(v2fn('meLinesBox'), /const rows = meOfferedRows\(E, i, M\);/, 'the Derived lines box draws those priced rows');
+  assert.match(v2fn('meLinesBox'), /\+ esc\(r\.px\.txt\) \+ '<\/span>'/, 'the row prints its price');
+  assert.match(v2fn('meLinesBox'), /\['Line', 'Today', '', 'Needs', 'Covered', 'Gap'\]/, 'a visible Today column');
   // founder 2026-10-26 (close brief item 2): the price has its own column before the rate; Covered is the rate + count only
-  const ln = hot.slice(hot.indexOf('const line = (x, fam) => {'), hot.indexOf('if (open) {'));
-  assert.ok(ln.indexOf('esc(px.txt)') > 0 && ln.indexOf('esc(px.txt)') < ln.indexOf('data-ma-gate="'), 'the Today (price) column sits before Covered (mutant: price in Covered)');
+  const ln = hot.slice(hot.indexOf('const line = (x, fam) => {'), hot.indexOf('      return out;\n    };'));   // owner 2026-12-06: a line opens the shared pop-up, the drop-down ("if (open) {") is gone
+  assert.ok(ln.length > 500 && !ln.includes('const out = [];'), 'the line row builder is sliced, and ends at its return');
+  assert.ok(ln.indexOf('LinePrices.fmtOdd(px.price)') > 0 && ln.indexOf('LinePrices.fmtOdd(px.price)') < ln.indexOf('data-ma-gate="'), 'the Today (price) column sits before Covered (mutant: price in Covered)');
   const cov = ln.slice(ln.indexOf('data-ma-gate="'), ln.indexOf("grid-template-columns:' + cols"));
   assert.ok(cov.length > 20 && !/px\./.test(cov), 'Covered is the rate and count only');
   assert.match(hot, /hd\('Line'\) \+ hd\('Today', [^)]*\) \+ hd\('Covered'\)/, 'the head reads Line · Today · Covered (2026-11-23 design: the price column is "Today", the rate sits in Covered)');

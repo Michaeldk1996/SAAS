@@ -17,18 +17,26 @@ Applies to `tools/mto-bot.sql` (schemas `mto_rec` + `mto`), `tools/mto-levels.mj
 
 ## What is posted and stored
 - **Scope = ATP main draw + ATP qualifying singles, the drop bots' rule** (`telegram-alerts.md`): the feed says `tour` atp,
-  not doubles, AND `drops_scope.verdict` finds exactly one api-tennis fixture of type `Atp Singles`. Any other tour is
-  dropped at once: not posted, not archived. An ATP row with no api-tennis fixture is held (re-checked for 30 min).
+  not doubles, AND `drops_scope.verdict` finds exactly one api-tennis fixture of type `Atp Singles`. **Plus men's
+  Challenger singles (owner 2026-12-07):** feed `tour` challenger or atp, AND exactly one fixture of type `Challenger Men
+  Singles` (the feed's `challenger` also holds WTA 125: its fixture `Challenger Women Singles` turns it away). No ITF, no
+  women, no doubles: dropped at once, not posted, not archived. A row with no api-tennis fixture is held (re-checked for
+  30 min). `mto.archive.tour` = 'ATP' | 'Challenger' (NULL = before 7 Dec = ATP). The site export stays ATP only;
+  Challenger rows go to the MTO chat and to members' personal alerts (`tools/sharp-mto.sql`, `sharp-drops.md`).
 - **One post per MTO.** **Test:** the feed's event id is unique in `mto.archive`; a second row for the same match, player
-  and score within 15 min is `duplicate` and never posted; a later MTO in the same match (another score) is a new post.
-- **The player is the source's or nobody.** **Test:** a row without `player` is posted with no MEDICAL tag and stored with
-  `player` NULL. Never guessed.
-- **The post = the founder's layout (2026-11-12).** Line 1 "🚨 LIVE · MTO · {player}" (no name when the source gives
-  none), so a phone notification says it alone. Line 2 = the host country's flag, level, tournament, Qualifying, round as
-  the site prints it (1/8-finals → R16). Then one line per player in feed order: flag, name, his games per set ("6 0";
-  his points in brackets once a point is played in the game), "● serving", "🩺 MEDICAL". Last line = the call's UTC
-  time. **No source is named in any post** (the source is private). **Test:** the post holds no "Source" and no "Live
-  Tennis"; a score the source did not send is a dash.
+  and score within 15 min is `duplicate` and never posted, and so is an unnamed row after a named one at the same match and
+  score within 15 min (founder 2026-12-02: the source sends both for one timeout); a later MTO in the same match (another score) is a new post.
+- **The player is the source's or nobody.** **Test:** a row without `player` is posted with "Player  Not stated" (the score
+  then reads from the first-listed player) and stored with `player` NULL. Never guessed.
+- **The post = the founder's layout (2026-12-02; replaces 2026-11-12's one line per player and the 🩺 MEDICAL tag).** Line 1
+  "🚨 LIVE · MTO · {player}" (no name when the source gives none), so a phone notification says it alone. Then bold-labelled
+  lines: **Player** name + his flag · **Match** "{caller's surname} v {opponent's surname}" (surname = every word after the
+  first name) · **Event** level, tournament, host flag, then Qualifying and the round as the site prints it ("ATP 250
+  Stockholm 🇸🇪, R16") · **Score** from the caller's side, games per set "7–6, 0–0", his points in brackets once a point is
+  played in the game ("(30–15)"), then "· {server's surname} serving" · **Time** "18:08 UTC ⏱". Flags and the ⏱ sit after
+  the text. **No source is named in any post** (the source is private). **Test:** the Montes v Sonego post equals the
+  layout line for line; Fearnley (listed second) reads "2–6, 3–2"; the post holds no "Source" and no "Live Tennis"; a score
+  the source did not send is a dash.
 - **A send Telegram did not answer is tried again** (founder 2026-11-12; Ruud's 17:53Z MTO on 11 Nov was archived and
   never posted: its one send timed out in the TLS handshake). **Test:** no answer, a 429 or a 5xx → sent again on the
   next tick (a send is given 5 s, so about every 10 s), at most 10 sends, only while the call is under 2 min old
@@ -64,4 +72,5 @@ Applies to `tools/mto-bot.sql` (schemas `mto_rec` + `mto`), `tools/mto-levels.mj
 ## Running it
 - `mto-bot.yml` (main only): `install` (test → apply → Vault → pg_cron `mto-detector` every 10 s + `mto-watch` every
   minute → startup message → read-back), `report`, `rollback` (unschedules; the archive stays).
-- Cadence: a read every tick while ATP singles is live on our board, else one a minute (the PRO tier allows 10,000 a day).
+- Cadence: a read every tick while ATP or men's Challenger singles is live on our board, else one a minute (the PRO tier
+  allows 10,000 a day; every 10 s all day = 8,640, so watch `mto.report` request counts after 7 Dec).

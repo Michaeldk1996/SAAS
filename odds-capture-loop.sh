@@ -26,8 +26,9 @@
 #     (Kibl price_history) and odds-api.io lines (chart_book_series over our
 #     recorder) into m.oddsMovement.chart. A failure is a warning, never a red run.
 #
-# Every METERED_EVERY-th (2nd, i.e. 30 min):  refresh-odds.py
-#     ~1-2 billable /v4/odds-by-tournaments units. This is the NOW leg.
+# Every METERED_EVERY-th (2nd, i.e. 30 min):  refresh-odds.py --map-only
+#     Since 2026-12-11 the fixture MAP only (the bet365 NOW call is off since 2026-10-27).
+#     0 or 1 /v4/fixtures unit, ~9/day measured. History of the NOW leg below.
 #
 #     WAS FLAT HOURLY (founder ruling option (a), 2026-09-10). Moved to 30 min
 #     on 2026-09-19 with the trade stated and accepted: "I know it buys a
@@ -251,7 +252,10 @@ while [ "$STOPPING" -eq 0 ]; do
   # in-job marker (survives `git reset --hard`) and the committed quota history
   # (survives a new runner). It never cancels the leg — it defers it, so METERED_DUE
   # stays armed and the refresh lands as soon as the hour is genuinely up.
-  if false; then  # bet365 NOW leg off (founder 2026-10-27): oddspapi 403s bet365 and still bills
+  # bet365 NOW leg off (founder 2026-10-27): oddspapi 403s bet365 and still bills. The fixture
+  # MAP half stays on (founder 2026-12-11): refresh-odds.py --map-only keeps odds-fixture-map.json
+  # current, so the free sweep above reaches new board matches. ~9 units/day measured.
+  if [ "$METERED_DUE" -eq 1 ]; then
     python3 metered-spend-guard.py
     GRC=$?
     # ONLY rc 10 means SKIP. Every other non-zero — 127 (no python3), 2 (the script is
@@ -266,8 +270,8 @@ while [ "$STOPPING" -eq 0 ]; do
       GRC=0
     fi
     if [ "$GRC" -eq 0 ]; then
-      MODE="free+metered"
-      if python3 refresh-odds.py; then
+      MODE="free+map"
+      if python3 refresh-odds.py --map-only; then
         METERED_DUE=0
       else
         # Leave METERED_DUE set so the NOW leg retries at the next 15-minute tick
@@ -322,7 +326,7 @@ while [ "$STOPPING" -eq 0 ]; do
     # repeated — re-running the metered one here would spend quota to fix a git
     # race. METERED_DUE is re-armed instead, so the NOW leg lands one tick later.
     echo "::warning::Recomputing iteration $ITER on the new base after a push race."
-    [ "$MODE" = "free+metered" ] && METERED_DUE=1
+    [ "$MODE" = "free+map" ] && METERED_DUE=1
     # Same stand-down as above: once the free leg has been proven to bill, it does
     # not get re-run on a git race either.
     if [ "$FREE_BILLED" -eq 0 ]; then

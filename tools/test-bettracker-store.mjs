@@ -68,6 +68,26 @@ function run(api) {
   eq('reload: only the locked one is locked', after.map(b => !!b.lockedAt), [true, false, false, false]);
   eq('reload: the close survives', after.find(b => b.id === 2).close, 1.5);
 
+  // admin override, on its own storage: unlock opens a locked result again and it stays open on the next read; delete removes one bet
+  {
+    const l2 = storage(), a1 = api.create({ local: l2, session: storage(), now });
+    a1.listBanks(); a1.saveBet(bet(1, { res: 'won' })); a1.saveBet(bet(2, { res: 'lost' })); a1.lockBet(1);
+    const a2 = api.create({ local: l2, session: storage(), now }); a2.listBets('b1');   // new tab: both load as locked
+    ok('admin unlock: a locked result opens again', a2.unlockBet(1).ok && a2.listBets('b1').find(b => b.id === 1).lockedAt === null);
+    ok('admin unlock: the opened result takes an edit', a2.saveBet(bet(1, { res: 'lost' })).ok);
+    ok('admin delete: a locked bet goes', a2.deleteBet(2).ok && a2.listBets('b1').map(b => b.id).join() === '1');
+    eq('admin delete: unknown bet', a2.deleteBet(99).reason, 'missing');
+  }
+
+  // the 10-minute rule, on its own storage: a result stays open for 10 minutes after its last save, then locks by itself
+  {
+    const tl = storage(), ts = storage(), w = api.create({ local: tl, session: ts, now });
+    w.listBanks(); w.saveBet(bet(1, { res: 'won' }));
+    t += 9 * 60 * 1000; eq('10-minute rule: still open after 9 minutes', w.listBets('b1')[0].lockedAt, null);
+    t += 2 * 60 * 1000; ok('10-minute rule: locked after 11 minutes', !!w.listBets('b1')[0].lockedAt && w.saveBet(bet(1, { res: null })).reason === 'locked');
+    eq('account sync: exportDoc / replaceDoc round-trip', [w.replaceDoc({ banks: w.exportDoc().banks, bets: [] }), w.listBets('b1').length, w.replaceDoc(null)], [true, 0, false]);
+  }
+
   // a new tab session: results written in an earlier session are historical → load as locked
   const fresh = api.create({ local, session: storage(), now }), hist = fresh.listBets('b1');
   eq('new session: settled results load as locked, pending stays open', hist.map(b => !!b.lockedAt), [true, true, true, false]);
@@ -122,6 +142,7 @@ for (const f of fails) console.log('  FAIL ', f);
 console.log(fails.length ? `bettracker-store: ${fails.length} failure(s)` : 'bettracker-store: all checks pass');
 
 const MUTANTS = [
+  ['a result never locks by time', 'return n - t[k] < WINDOW_MS;', 'return true;'],
   ['saveBet ignores lockedAt', "if (i >= 0 && doc.bets[i].lockedAt) return { ok: false, reason: 'locked' };", ''],
   ['saveBet keeps the caller lockedAt', 'rec.lockedAt = null;', 'rec.lockedAt = rec.lockedAt || null;'],
   ['history never auto-locks', 'if (b.res && !b.lockedAt && !b.source && mine.indexOf(b.id) < 0)', 'if (false)'],

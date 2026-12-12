@@ -229,7 +229,7 @@ test('Data 3: names = the shared formatter, country = 3-letter code (— unknown
       const r = rows[i * 2 + j];
       assert.equal(r.name, nameOf(b, String(k), fb));                                                                    // mutant: name-raw
       const c = (b.fix.index.meta[String(k)] || {}).country;
-      assert.equal(r.cc, (c && b.ctx.window.SfCountryIoc.of(c)) || '—');
+      assert.equal(r.cc, (c && b.ctx.window.SfCountryIoc.of(c)) || undefined, 'no country code = no span, never a dash (owner 2026-12-01)');
       assert.equal(r.rank, rk != null ? '#' + rk : '—');
       assert.equal(r.ev, 'Shanghai Masters', 'event = sfEventName only, no feed round (R1)');                                   // mutant: event-raw, event-round
     });
@@ -263,7 +263,7 @@ test('Data 5: price + book = the player\'s Today\'s Matches card (its Now pair, 
     } else { dashed++; assert.equal(r.price, '—'); }
   }));
   assert.ok(priced >= 10, 'fixture guard: priced rows exist');
-  assert.ok(rows.some(r => r.book === 'Bet105'), 'the cards\' book today is Bet105 (MC_BOOK_NAMES casing)');
+  assert.ok(rows.some(r => r.book === 'Pinnacle'), 'the cards\' book today is Bet105, shown as Pinnacle (owner 2026-12-07)');
 });
 
 test('R3: the price = the card face — a started match whose book went quiet shows — like its card; live rows take today\'s card only', async () => {
@@ -508,7 +508,11 @@ test('Data 1 + copy: no placeholder data or wording; footnote names the field po
   const code = SRC.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   assert.ok(!/placeholder data|Placeholder/i.test(code.replace(/placeholder="Search player"/, '')), 'no placeholder wording');  // mutant: placeholder-footnote
   assert.ok(!/N52|ZERO_52|UNWIRED_52|seeded\(/.test(code), 'no 52-week overrides or seeded figures');
-  const foot = (b.html().match(/<div class="tr-foot">([^<]*)</) || [])[1];
+  // owner 2026-12-01: the footnote's words live in the "?" box of the control bar, one sentence per line, plus the tag line
+  const box = (b.html().match(/<div class="tr-qbox" data-stop hidden><h4>How to read this<\/h4>((?:<p>[^<]*<\/p>)+)<\/div>/) || [])[1] || '';
+  assert.ok(!/class="tr-foot"/.test(b.html()), 'no paragraph under the rows');
+  assert.match(box, /<p>TOUR or CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying included\.<\/p>/);
+  const foot = box.replace(/<p>TOUR or CHAL[^<]*<\/p>/, '').replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '');
   assert.equal(foot, 'Splits cover the trailing 24 months on the surface of each player’s match. Figures are coloured against the field average for the column: green clearly above, amber within 3 points, red clearly below, inverted where lower is better. The field is every player on the selected day, pre-match and live (after Surface and Tournament, before Pre-match / Live, search and column filters), pooled over the same window. Click a column to rank the slate on it.');
 });
 

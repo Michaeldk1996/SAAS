@@ -146,7 +146,7 @@ function checkRoleCards(src) {
   if (p.deleted) return 'a gap bar / legend / verdict pill / blue-dot book line is still painted';
   for (let i = 0; i < 2; i++) {
     if (!/color:var\(--text-label\);font-weight:500/.test(p.base[i])) return 'tour-baseline figure is not neutral grey at weight 500 (TEN-399 R2 item 6): ' + p.base[i];
-    if (!/^.*Gap vs tour baseline.*pp/.test(p.gap[i].replace(/<[^>]*>/g, ''))) return 'gap row missing';
+    if (!/^.*Gap vs tour baseline.* pts/.test(p.gap[i].replace(/<[^>]*>/g, ''))) return 'gap row missing';
   }
   // the gap is rendered ONCE per card
   if (p.roles.some(r => (r.match(/pp/g) || []).length !== 1)) return 'the gap appears more than once on a card';

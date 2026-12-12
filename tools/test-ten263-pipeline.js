@@ -315,7 +315,7 @@ function wiringProblems(yml) {
   if (!/\n\s+if: always\(\) && \(steps\.me_alert\.outputs\.sent == 'true' \|\| steps\.me_alert\.outputs\.alerted == 'true'\)\n/.test(mk)) p.push('the marker is not gated on a delivered (sent) or carried-forward (alerted) alert');
   // a missing or broken script can never turn the run red
   for (const n of [CHECK, ALERT]) if (!/^node tools\/[\w.-]+ ?[^|]*\|\| echo "::error title=[^"]*"$/.test(stepRun(n, yml) || '')) p.push(`${n}: the run line does not end in || echo "::error::…"`);
-  if (!/TELEGRAM_BOT_TOKEN: \$\{\{ secrets\.TELEGRAM_BOT_TOKEN \}\}/.test(a) || /\$\{\{/.test(stepRun(ALERT, yml) || '')) p.push('the alert must take its secrets through env:, never inline in run:');
+  if (!/TELEGRAM_BOT_TOKEN: \$\{\{ \(secrets\.TELEGRAM_PIPELINE_CHAT_ID && secrets\.PIPELINE_TELEGRAM_BOT_TOKEN\) \|\| secrets\.TELEGRAM_BOT_TOKEN \}\}/.test(a) || /\$\{\{/.test(stepRun(ALERT, yml) || '')) p.push('the alert must take its secrets through env:, never inline in run:');
   if (/steps\.deploy\b/.test(yml)) p.push('pipeline.yml still reads steps.deploy (the deploy is publish.yml\'s since cf703d612)');
   // the pre-upload half stays a warning: "Assert site completeness" must not exit on staleness
   if (/market-edge stale[^\n]*process\.exit/.test(yml)) p.push('the pre-upload stale check exits');

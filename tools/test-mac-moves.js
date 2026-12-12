@@ -54,7 +54,7 @@ const v2 = fs.readFileSync(path.join(ROOT, 'player-profile-v2.js'), 'utf8');
 check('Level & round tile: no paused text on the profile (v4 §0.6)', !/splitsPaused|sfFeedPaused|Data paused/.test(v2.replace(/\/\/[^\n]*/g, '')));
 // Profile v2 (founder 2026-11-09): the drawer is "Level & round" with the export's subtitle; the paused suffix stays.
 // Profile v4 §6: the subtitle is the v4 export's (Player Stat Boxes.dc.html:5729), still with no status suffix.
-check('Level & round modal: the header subtitle carries no status suffix (v4 §0.6)', v2.includes("case 'splits': return 'Record by round, level, opponent and format';"));
+check('Level & round modal: the header subtitle carries no status suffix (v4 §0.6)', v2.includes(": 'Record by round, level, opponent and format';   // v4 export"));
 check('legacy profile: Career + Last 52 weeks subtitles carry it', (html.match(/\$\{vsTier\}\$\{pausedNote\}/g) || []).length === 2);
 check('the profile loads the tour file (the build date) with his splits', html.includes('loadCareerSplitsTour().then(t => { if (t) pp2RepaintIfOpen(k); });'));
 

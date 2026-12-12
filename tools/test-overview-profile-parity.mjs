@@ -56,7 +56,8 @@ function profileFigures(win, p, tier) {
   if (tier !== 'all') return profileFiguresComputed(I, Object.assign({ key: p.key || 'fx' }, p), tier);
   // the window / no-surface notes sit in Record by season's (?) cr2 since profile v2 — opened so they print
   Object.assign(I.state, { careerTab: 'record', careerScope: 'career', careerTier: tier, careerDrill: null, info: 'cr2' });
-  const h = I.renderCareerModal(p, { archetype: null });
+  // pp-hand (Dec 2026): each season figure sits in its hover span; read the figure through it
+  const h = I.renderCareerModal(p, { archetype: null }).replace(/<span class="pp2-crn">([^<]*)<\/span>/g, '$1');
   const hero = /font-size:26px;font-weight:700;[^>]*>([^<]*)<\/span>(?:<span[^>]*><span style="font-size:14px;font-weight:700;[^>]*>([\d.]+%)|<span style="font-size:14px;font-weight:700;[^>]*>([\d.]+%))?/.exec(h);
   const bars = {};
   for (const s of SURFS) {
@@ -71,15 +72,19 @@ function profileFigures(win, p, tier) {
   const sp = h.slice(h.indexOf('Record by season'));
   // founder 2026-11-14: the profile shows "Surface not known" only for a player who has such a match; without the
   // column it reads as "—" (nothing there), which is what the Overview prints for it
-  const NC = />Surface not known<\/div>/.test(sp) ? 6 : 5;
+  // founder 2026-11-28: it is no column at all now: five data columns, and the seasons that have such a match are read
+  // from the line under the table ("Surface not known, counted in Total only: 2026 1–0 · … · Career 1–1")
+  const NC = 5;
+  const unk = Object.fromEntries([...sp.matchAll(/data-v="(\d{4}|career)\|unknown"[^>]*>(?:\d{4}|Career) ([^<]*)</g)].map(x => [x[1], norm(x[2])]));
   const re = new RegExp('>(\\d{4})<\\/div>((?:<div[^>]*>[^<]*<\\/div>){' + NC + '})', 'g');
   let m;
   while ((m = re.exec(sp))) {
     const v = [...m[2].matchAll(/>([^<]*)<\/div>/g)].map(x => norm(x[1]));
-    seasons[m[1]] = Object.fromEntries(COLS.map((c, i) => [c, i < NC ? v[i] : '—']));
+    seasons[m[1]] = Object.fromEntries(COLS.map((c, i) => [c, i < NC ? v[i] : (unk[m[1]] || '—')]));
   }
   const ft = new RegExp('>Career<\\/div>((?:<div[^>]*>[^<]*<\\/div>){' + NC + '})').exec(sp);
-  const career = ft ? Object.fromEntries(COLS.map((c, i) => [c, i < NC ? norm([...ft[1].matchAll(/>([^<]*)<\/div>/g)][i][1]) : '—'])) : null;
+  const oneSeason = Object.keys(unk).filter(k => k !== 'career');   // one season only: the line prints no separate Career figure
+  const career = ft ? Object.fromEntries(COLS.map((c, i) => [c, i < NC ? norm([...ft[1].matchAll(/>([^<]*)<\/div>/g)][i][1]) : (unk.career || (oneSeason.length === 1 ? unk[oneSeason[0]] : '—'))])) : null;
   return { rec: norm(hero && hero[1]), rate: hero ? hero[2] || hero[3] || null : null, bars, unknownN: un ? +un[1] : 0, seasons, career,
     rateText: I.rateText };
 }
@@ -87,7 +92,9 @@ function profileFigures(win, p, tier) {
 // ── the Overview, rendered (2026-11-23 design: per player a Career card, This season card, Record by season card) ──
 const OV_LABEL = { Total: 'total', Clay: 'clay', Hard: 'hard', Indoors: 'indoors', Grass: 'grass', 'Not known': 'unknown' };
 const FCARD = '<div style="background:var(--ma2-card); border:1px solid color-mix(in srgb, var(--ma2-white) 6%, transparent); border-radius:16px; padding:24px;';
-const ovRows = card => Object.fromEntries([...card.matchAll(/font-size:12\.5px; font-weight:600; color:var\(--ma2-text\); white-space:nowrap;">([^<]+)<\/span>[\s\S]*?text-align:right;">([^<]*)<\/span><span style="[^"]*text-align:right;">([^<]*)<\/span>/g)]
+// owner 2026-12-06 (Overview follows the Head to head rulings): Record and Won are left-aligned under their titles, so the
+// two cells are read by their own type (Record: mono 12px grey · Won: mono 12.5px 700) and must close the row
+const ovRows = card => Object.fromEntries([...card.matchAll(/font-size:12\.5px; font-weight:600; color:var\(--ma2-text\); white-space:nowrap;">([^<]+)<\/span>[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:var\(--ma2-grey\); white-space:nowrap;">([^<]*)<\/span><span style="font-family:'IBM Plex Mono',monospace; font-size:12\.5px; font-weight:700; color:[^;"]+;">([^<]*)<\/span><\/div>/g)]
   .map(x => [OV_LABEL[x[1]], { rec: norm(x[2]), rate: /%$/.test(x[3]) ? x[3] : null }]));
 function overviewFigures(src, key, p, tier, ma2 = MUT.ma2 || MA2) {
   const vm = overviewV2VM(src, { profiles: { [key]: p }, ma2 });

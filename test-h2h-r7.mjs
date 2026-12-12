@@ -34,7 +34,9 @@ test('fix 1: the likely opening price is a range from the Elo-only price to the 
   const card = h.call(h.modelCard, { a: ZV, b: SN, model: m, dna: null });
   const prices = [...card.matchAll(/data-h2h-price[^>]*>([^<]*)</g)].map(x => x[1]);
   assert.deepEqual(prices, ['4.11 – 6.45', '1.14 – 1.26']);
-  assert.match(card, /The range runs from the Elo-only price \(no model layer: A\. Zverev 4\.11 · J\. Sinner 1\.26\) to the full model price \(A\. Zverev 6\.45 · J\. Sinner 1\.14\)/);
+  h.state.frOpen = 'help:model';   // owner 2026-11-30: the explanation is a click box
+  assert.match(h.call(h.modelCard, { a: ZV, b: SN, model: m, dna: null }), /The price we expect a bookmaker to open at: from Elo ratings alone to our full model\./);
+  h.state.frOpen = null;
   // equal ends print one price
   const one = modelPage({ H3: [5000, 5000, 9] });
   assert.equal(one.call(one.modelVals, ZV, SN, { ctxSurface: 'Hard', ctxFormat: 3 }).aRange, '1.93');
@@ -177,10 +179,10 @@ test('hot lines: a Last 5 · All track, a basis label under every count, the Bo5
   const h = await pairPage(MEET);
   const card = h.call(h.h2hCard, h.view());
   assert.match(card, /data-hotwin/);
-  assert.match(text(card), /Best line per family · all meetings · 4 meetings/);
+  assert.match(text(card), /Best line per market · all 4 meetings/);
   const basis = [...card.matchAll(/data-hotbasis[^>]*>([^<]*)</g)].map(x => x[1]);
-  assert.ok(basis.length > 0 && basis.every(b => /^(Bo3 only|Bo5 only|all 4 meetings)$/.test(b)), basis.join(','));
-  assert.ok(basis.includes('Bo5 only'));
+  assert.ok(basis.length > 0 && basis.every(b => /^(Best of 3 only|Best of 5 only|all 4 meetings)$/.test(b)), basis.join(','));
+  assert.ok(basis.includes('Best of 5 only'));
   assert.match(text(card), /Over 3\.5 sets/);
   assert.match(card, /grid-template-columns:minmax\(150px,0\.8fr\) 56px 112px/);
 });
@@ -197,7 +199,7 @@ test('the record box: four tiles in the design\'s order, the head avatars are ph
   assert.equal((box.match(/class="sf-ph" data-k="1980"/g) || []).length >= 1, true);
   assert.equal((box.match(/class="sf-ph" data-k="2072"/g) || []).length >= 1, true);
   assert.match(t, /Meetings \? 4 on record/);
-  assert.match(box, /grid-template-columns:48px 12px minmax\(0,1\.8fr\) 36px 40px minmax\(0,1\.1fr\) 46px 46px/);
+  assert.match(box, /grid-template-columns:52px 12px minmax\(0,1\.3fr\) 36px 56px minmax\(0,1\.5fr\) 46px 46px/);
 });
 
 test('fix 4: a player under the 10-match floor in the last 52 weeks reads the same file\'s since-March-2024 window, labelled in the "?"', () => {
@@ -211,7 +213,7 @@ test('fix 4: a player under the 10-match floor in the last 52 weeks reads the sa
   assert.deepEqual(JSON.parse(JSON.stringify(D.b.wide)), { m52: 7, m: 24 });
   assert.notEqual(D.b.vals[0].raw, null);
   assert.equal(D.b.vals[2].raw, null);   // Under pressure: no since-2024 figure
-  assert.match(h.call(h.dnaHelp, { dna: D }), /J\. Sinner: 7 matches on grass in the last 52 weeks, under the 10-match floor, so his figures are since March 2024 \(24 matches\)/);
+  assert.match(h.call(h.dnaHelp, { dna: D }).notes.join(' '), /J\. Sinner: 7 matches on grass in the last 52 weeks, under the 10-match floor, so his figures are since March 2024 \(24 matches\)/);
 });
 
 test('Tournament record: no Window; "Clear tournament" + fixed chips while picked; the speed chip from that season\'s reading', () => {
@@ -231,7 +233,7 @@ test('Tournament record: no Window; "Clear tournament" + fixed chips while picke
 test('Market edge: chips in the head, no window tabs left in the head or on the chart', () => {
   const src = html.slice(html.indexOf('  function marketCard'), html.indexOf('  function xNewsCat'));
   assert.doesNotMatch(src, /m\.tabs/);
-  assert.match(src, /xBoxHead\('Market edge', bandHelp, xChips\('market', m\.chips\)\)/);
+  assert.match(src, /xBoxHead\('Market edge', bandBox, xChips\('market', m\.chips\)\)/);
 });
 
 test('founder 2026-11-27: a meeting the catalog does not know reads its court from the Database row it priced on (Tennis-Data\'s Court column, meta.indoor)', () => {
@@ -256,4 +258,9 @@ test('founder 2026-11-27 ("both"): every Record against each style card shows La
   const blocks = [...card.matchAll(/data-style-win="([^"]+)"[\s\S]*?(?=data-style-win=|<\/div>\s*<\/div>\s*<\/div>`|$)/g)].map(x => text(x[0]));
   assert.deepEqual([...card.matchAll(/data-style-win="([^"]+)"/g)].map(x => x[1]), ['Last 52 weeks', 'Career', 'Last 52 weeks', 'Career']);
   assert.match(blocks[0], /Record 2–0/); assert.match(blocks[1], /Record 2–3/);
+  // founder 2026-12-11: the blocks follow the Window chip — Career alone on Career, Last 24 months over Career on 24 months
+  const wins = w => { h.state.psRecWin = w; const c = h.call(h.stylesCard, { a: ZV, b: SN, styles: { sides: [side(ZV), side(SN)], arch: ['x', 'y'] } }); h.state.psRecWin = 'w52';
+    return [...c.matchAll(/data-style-win="([^"]+)"/g)].map(x => x[1]); };
+  assert.deepEqual(wins('career'), ['Career', 'Career'], 'Career chosen: one block per player, never the same block twice');
+  assert.deepEqual(wins('m24'), ['Last 24 months', 'Career', 'Last 24 months', 'Career']);
 });

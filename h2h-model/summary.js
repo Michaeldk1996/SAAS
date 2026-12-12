@@ -109,7 +109,7 @@ function edgeEventPart(t1, t2, A, B){
 // The engine reads a player's court figure only from 10 top-50 matches on that court (h2h-model/config.js qualityForm
 // surfaceFloorM); below it prints +0.0pp, which is not a measurement, so the page says so (review, R3).
 const EDGE_QF_SURF_FLOOR = 10;
-function edgeQfCourt(P, v, n, top, unit){ return Number(n) < EDGE_QF_SURF_FLOOR ? `${P} under ${EDGE_QF_SURF_FLOOR} top-${top} matches there (not counted)` : `${P} ${edgeSigned(v)}pp over ${n}` + (unit ? ` match${n === '1' ? '' : 'es'}` : ''); }
+function edgeQfCourt(P, v, n, top, unit){ return Number(n) < EDGE_QF_SURF_FLOOR ? `${P} under ${EDGE_QF_SURF_FLOOR} top-${top} matches there (not counted)` : `${P} ${edgeSigned(v)} pts over ${n}` + (unit ? ` match${n === '1' ? '' : 'es'}` : ''); }
 function edgeWhyText(a, nm){
   const d = String(a.detail || '').replace(/\s*\(TEN-\d+\)/g, '').trim();
   const A = (nm && nm.p1) || 'Player A', B = (nm && nm.p2) || 'Player B';
@@ -139,7 +139,7 @@ function edgeWhyText(a, nm){
       break;
     case 'qualityForm':
       if ((x = /Career top(\d+) dev ([+-]?[\d.]+)pp\((\d+)m\) vs ([+-]?[\d.]+)pp\((\d+)m\); (\w+) top\d+ dev ([+-]?[\d.]+)pp\((\d+)m\) vs ([+-]?[\d.]+)pp\((\d+)m\)/.exec(d)))
-        return `Win rate against top-${x[1]} opponents minus the player’s overall win rate, in percentage points (recent matches weigh more): ${A} ${edgeSigned(x[2])}pp over ${x[3]} top-${x[1]} match${x[3] === '1' ? '' : 'es'}, ${B} ${edgeSigned(x[4])}pp over ${x[5]}. On ${edgeCourt(x[6])}, top-${x[1]} win rate there minus top-${x[1]} win rate overall: ${edgeQfCourt(A, x[7], x[8], x[1], true)}, ${edgeQfCourt(B, x[9], x[10], x[1])}.${/Thin/.test(d) ? ' The top-' + x[1] + ' sample is thin.' : ''}`;
+        return `Win rate against top-${x[1]} opponents minus the player’s overall win rate, in percentage points (recent matches weigh more): ${A} ${edgeSigned(x[2])} pts over ${x[3]} top-${x[1]} match${x[3] === '1' ? '' : 'es'}, ${B} ${edgeSigned(x[4])} pts over ${x[5]}. On ${edgeCourt(x[6])}, top-${x[1]} win rate there minus top-${x[1]} win rate overall: ${edgeQfCourt(A, x[7], x[8], x[1], true)}, ${edgeQfCourt(B, x[9], x[10], x[1])}.${/Thin/.test(d) ? ' The top-' + x[1] + ' sample is thin.' : ''}`;
       break;
     case 'winnerUE':
       if ((x = /^W\/UE ([\d.]+) vs ([\d.]+) — rel-to-archetype ([\d.]+) vs ([\d.]+) \([^,]+, (\d+)\/(\d+) matches\)/.exec(d)))
@@ -186,7 +186,7 @@ function edgeFigures(a){
     case 'h2h': x = /^H2H (\d+)-(\d+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'surface': x = /record (\d+)% vs (\d+)%/.exec(d); return x ? [x[1] + '%', x[2] + '%'] : null;
     case 'recentForm': x = /^Form (\d+)% vs (\d+)%/.exec(d); return x ? [x[1] + '%', x[2] + '%'] : null;
-    case 'qualityForm': x = /Career top\d+ dev ([+-]?[\d.]+)pp\(\d+m\) vs ([+-]?[\d.]+)pp/.exec(d); return x ? [edgeSigned(x[1]) + 'pp', edgeSigned(x[2]) + 'pp'] : null;
+    case 'qualityForm': x = /Career top\d+ dev ([+-]?[\d.]+)pp\(\d+m\) vs ([+-]?[\d.]+)pp/.exec(d); return x ? [edgeSigned(x[1]) + ' pts', edgeSigned(x[2]) + ' pts'] : null;
     case 'winnerUE': x = /^W\/UE ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'serve': x = /^Serve rating ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;
     case 'returnPressure': x = /^Return rating ([\d.]+) vs ([\d.]+)/.exec(d); return x ? [x[1], x[2]] : null;

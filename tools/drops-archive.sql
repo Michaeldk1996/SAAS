@@ -87,10 +87,25 @@ begin
   return n;
 end $$;
 
--- the Fly app's read: records of the last p_days (1–90), newest first
+-- founder 2026-12-11: the side's own Oddspapi Pinnacle +30s series (our capture, public.capture_tick, the book's tick times),
+-- cut before the verified start like every record series. The side is p1 / p2 of the card's newest capture_card row by
+-- name (drops_scope.same); a side that names neither or both gets NULL, never a guess. Read at read time, so records
+-- written before this change get it too; the reader prefers it to the Bet105-derived stand-in (archive.mjs).
+create or replace function drops_archive.pin(p_event bigint, p_side text, p_cut timestamptz) returns jsonb
+language sql stable security definer set search_path = pg_catalog, public as $$
+  with c as (select p1, p2 from public.capture_card where event_key = p_event order by recorded_at desc limit 1),
+  s as (select case when drops_scope.same(c.p1, p_side) and not drops_scope.same(c.p2, p_side) then 'p1'
+                    when drops_scope.same(c.p2, p_side) and not drops_scope.same(c.p1, p_side) then 'p2' end side from c)
+  select jsonb_agg(jsonb_build_array(t.tick_ts, t.price) order by t.tick_ts)
+    from s join public.capture_tick t on t.event_key = p_event and t.label = 'Pinnacle +30s' and t.side = s.side
+   where p_cut is null or t.tick_ts < p_cut
+$$;
+
+-- the Fly app's read: records of the last p_days (1–90), newest first, each with its Pinnacle series (pin, NULL = none)
 create or replace function drops_archive.read(p_days integer default 90) returns jsonb
 language sql stable security definer set search_path = pg_catalog, public as $$
-  select coalesce(jsonb_agg(to_jsonb(r) - 'recorded_at' order by coalesce(r.scheduled_at, r.recorded_at) desc), '[]'::jsonb)
+  select coalesce(jsonb_agg((to_jsonb(r) - 'recorded_at') || jsonb_build_object('pin', drops_archive.pin(r.event_key, r.side, r.start_at))
+                            order by coalesce(r.scheduled_at, r.recorded_at) desc), '[]'::jsonb)
     from drops_archive.records r
    where coalesce(r.scheduled_at, r.recorded_at) >= now() - make_interval(days => least(greatest(p_days, 1), 90))
 $$;

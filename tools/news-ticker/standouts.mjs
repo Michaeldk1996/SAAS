@@ -13,10 +13,11 @@
 //
 // The thresholds are the builder's defaults, pending the founder's tuning.
 export const MIN_BASE = 30;
+export const MIN_BASE_L52 = 15;   // founder round 7 (2026-12-07): "use the last 52 weeks average, it's better" — never the career; a thinner window is no comparison
 export const RULES = [
   // metric, match rate key, match count key (raw) | null, baseline path, gap (points), min points in the match, wording
   { id: 'firstWon', stat: 'Service:1st serve points won', base: ['serve', 'firstWonPct'], gap: 8, minPts: 20, what: 'of his first-serve points', higherGood: true },
-  { id: 'secondWon', stat: 'Service:2nd serve points won', base: ['serve', 'secondWonPct'], gap: 10, minPts: 12, what: 'of his second-serve points', higherGood: true },
+  { id: 'secondWon', stat: 'Service:2nd serve points won', base: ['serve', 'secondWonPct'], gap: 20, minPts: 12, what: 'of his second-serve points', higherGood: true },
   { id: 'ret1Won', stat: 'Return:1st return points won', base: ['return', 'ret1stWonPct'], gap: 8, minPts: 20, what: 'of the points on first-serve return', higherGood: true },
   { id: 'ret2Won', stat: 'Return:2nd return points won', base: ['return', 'ret2ndWonPct'], gap: 10, minPts: 12, what: 'of the points on second-serve return', higherGood: true },
 ];
@@ -25,7 +26,7 @@ export const SERVE_LOST_MAX = 10, SERVE_PTS_MIN = 30;   // "lost only N points o
 export const SERVE_MAX = 3;   // figures in one serve sentence
 export const LOSER_RETURN_FACTOR = 2;   // a loser's return figure is news only at twice the usual gap
 export const LOSER_MAX = 2;   // the loser gets ONE sentence: at most his two worst numbers
-export const NOTABLE = { aces: 10, doubleFaults: 5, winners: 30, unforcedErrors: 30, bpAllOrNone: 3, bpMany: 8 };
+export const NOTABLE = { aces: 15, doubleFaults: 10, winners: 30, unforcedErrors: 30, bpAllOrNone: 3, bpMany: 8 };
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const SURF = { hard: 'Hard', clay: 'Clay', grass: 'Grass' };
@@ -36,11 +37,11 @@ export function baselineFor(ratings, key, surface) {
   if (!p || !p.surfaces) return null;
   const S = SURF[String(surface || '').toLowerCase().replace(/^indoor\s+/, '')], s = S && S.toLowerCase();
   const tries = [];
-  if (S) tries.push([S, 'last52', `on ${s} over the last 52 weeks`], [S, 'career', `on ${s} in his career`]);
+  if (S) tries.push([S, 'last52', `on ${s} over the last 52 weeks`]);
   tries.push(['All', 'last52', 'on all surfaces over the last 52 weeks']);
   for (const [surf, scope, label] of tries) {
     const node = p.surfaces[surf] && p.surfaces[surf][scope], n = node && node.sample && num(node.sample.matches);
-    if (node && n != null && n >= MIN_BASE) return { node, label, scope, surface: surf, matches: n };
+    if (node && n != null && n >= MIN_BASE_L52) return { node, label, scope, surface: surf, matches: n };
   }
   return null;
 }

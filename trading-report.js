@@ -193,7 +193,7 @@ window.SfCountryIoc = (function () {
     sort: 'time',         // 'time' | 'matches' | metric code
     dir: -1,              // -1 = best first, +1 = worst first
     filters: {},          // { [tab]: { [code]: hiddenTiers[] } }
-    surfOpen: false, tourOpen: false, menu: null,
+    surfOpen: false, tourOpen: false, menu: null, help: false,
   };
 
   function slateSig() { return S.live + '|' + S.day; }
@@ -683,13 +683,13 @@ window.SfCountryIoc = (function () {
   }
 
   function playerHtml(row, trailing, vs) {
-    var cc = iocOf(row.country) || '—';
+    var cc = iocOf(row.country);   // owner 2026-12-01: no code = nothing in front of the name (was a dash)
     var rank = (row.rank != null) ? ('#' + row.rank) : '—';
     var lk = hasProfile(row.key);
     return '<span class="tr-pl">' + avatarHtml(row) +
              '<span class="tr-pbody">' +
                '<span class="tr-pl1">' +
-                 '<span class="tr-cc tr-caps">' + esc(cc) + '</span>' +
+                 (cc ? '<span class="tr-cc tr-caps">' + esc(cc) + '</span>' : '') +
                  '<span class="tr-name' + (lk ? ' lk" data-a="profile" data-v="' + esc(row.key) : '') + '">' + esc(row.name) + '</span>' +
                '</span>' +
                '<span class="tr-pl2">' +
@@ -774,6 +774,22 @@ window.SfCountryIoc = (function () {
            '</span>';
   }
 
+  // owner 2026-12-01: the page's explanation sits behind a "?" at the top (a click box, one sentence per line) instead of
+  // a paragraph under the last row; the words are the old footnote's plus what the TOUR / CHAL tag means.
+  function helpHtml() {
+    var windowWord = S.win === '52w' ? '52 weeks' : '24 months';
+    var lines = [
+      'Splits cover the trailing ' + windowWord + ' on the surface of each player’s match.',
+      'Figures are coloured against the field average for the column: green clearly above, amber within 3 points, red clearly below, inverted where lower is better.',
+      'The field is every player on the selected day, pre-match and live (after Surface and Tournament, before Pre-match / Live, search and column filters), pooled over the same window.',
+      'TOUR or CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying included.',
+      'Click a column to rank the slate on it.'
+    ];
+    return '<span class="tr-qwrap"><span class="tr-q" data-a="help">?</span>' +
+             '<div class="tr-qbox" data-stop' + (S.help ? '' : ' hidden') + '><h4>How to read this</h4>' +
+               lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div></span>';
+  }
+
   function controlBarHtml(V) {
     var surfOpts = [{ value: 'all', label: 'All surfaces', sel: V.surfSel === 'all' }]
       .concat(V.surfaces.map(function (s) { return { value: s, label: SURF_LABEL[s] || s, sel: V.surfSel === s }; }));
@@ -790,6 +806,7 @@ window.SfCountryIoc = (function () {
         '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="flex:none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="var(--text-label)" stroke-width="1.7"></circle><path d="m14 14 3 3" stroke="var(--text-label)" stroke-width="1.7" stroke-linecap="round"></path></svg>' +
         '<input id="trSearch" type="text" placeholder="Search player" value="' + esc(S.q) + '">' +
       '</label>' +
+      helpHtml() +
     '</div>';
 
     var tabs = '<div class="tr-ctl-tabs">' +
@@ -813,7 +830,7 @@ window.SfCountryIoc = (function () {
 
     var cells = '<span></span><span></span><span></span>';
     cells += '<span class="tr-hcell tr-hn' + (S.sort === 'matches' ? ' on' : '') + '" data-a="sort" data-v="matches">' +
-               '<span class="tr-hlab">n <span class="tr-arrow">' + arrowFor('matches') + '</span></span>' +
+               '<span class="tr-hlab">Matches <span class="tr-arrow">' + arrowFor('matches') + '</span></span>' +
                '<span class="tr-hrule"></span>' +
                '<span class="tr-hfoot"></span>' +
              '</span>';
@@ -941,17 +958,10 @@ window.SfCountryIoc = (function () {
                '</div>';
     }
 
-    var windowWord = S.win === '52w' ? '52 weeks' : '24 months';
-    var foot = '<div class="tr-foot">Splits cover the trailing ' + windowWord + ' on the surface of each player’s match. ' +
-      'Figures are coloured against the field average for the column: green clearly above, amber within 3 points, ' +
-      'red clearly below, inverted where lower is better. The field is every player on the selected day, pre-match and live ' +
-      '(after Surface and Tournament, before Pre-match / Live, search and column filters), pooled over the same window. ' +
-      'Click a column to rank the slate on it.</div>';
-
     g.innerHTML = '<div class="tr-page" style="--tr-n:' + V.codes.length + '">' +
       headerCardHtml() +
       controlBarHtml(V) +
-      '<div><div class="tr-body">' + notice + headHtml(V) + rowsHtml(V) + '</div>' + foot + '</div>' +
+      '<div><div class="tr-body">' + notice + headHtml(V) + rowsHtml(V) + '</div></div>' +
     '</div>';
 
     if (focusSearch) {
@@ -1090,7 +1100,7 @@ window.SfCountryIoc = (function () {
       _ticking = false;
       var sig = _liveFixtures ? _liveFixtures.map(function (f) { return pairKey(f.first_player_key, f.second_player_key) + (isInterruptedFix(f) ? 'i' : ''); }).sort().join(',') : '∅';
       // Never repaint while a menu is open — it would close under the trader's hand.
-      var menuOpen = S.menu || S.surfOpen || S.tourOpen;
+      var menuOpen = S.menu || S.surfOpen || S.tourOpen || S.help;
       if (!menuOpen && (sig !== _lastUnderwaySig || _matchesDirty || staleness().isStale)) {
         _lastUnderwaySig = sig; _matchesDirty = false; render();
       }
@@ -1173,6 +1183,7 @@ window.SfCountryIoc = (function () {
       }
       if (a === 'win')   { if (v !== S.win) { S.win = v; render(); } return; }
       if (a === 'tab')   { if (COLUMN_SETS[v] && v !== S.tab) { S.tab = v; S.sort = 'time'; S.dir = -1; render(); } return; }
+      if (a === 'help') { e.stopPropagation(); S.help = !S.help; S.surfOpen = false; S.tourOpen = false; S.menu = null; render(); return; }
       if (a === 'surftoggle') { e.stopPropagation(); S.surfOpen = !S.surfOpen; S.tourOpen = false; S.menu = null; render(); return; }
       if (a === 'tourtoggle') { e.stopPropagation(); S.tourOpen = !S.tourOpen; S.surfOpen = false; S.menu = null; render(); return; }
       if (a === 'surf')  { S.surf = v; S.surfOpen = false; render(); return; }
@@ -1196,11 +1207,11 @@ window.SfCountryIoc = (function () {
 
     // Escape (esc-nav.js) and a document click close any open menu.
     (window.sfEscLayers = window.sfEscLayers || []).push({ id: 'trading-menu', z: 90,
-      isOpen: function () { return !!(_active && (S.menu || S.surfOpen || S.tourOpen)); },
-      close: function () { S.menu = null; S.surfOpen = false; S.tourOpen = false; render(); } });
+      isOpen: function () { return !!(_active && (S.menu || S.surfOpen || S.tourOpen || S.help)); },
+      close: function () { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.help = false; render(); } });
     document.addEventListener('click', function () {
       if (!_active) return;
-      if (S.menu || S.surfOpen || S.tourOpen) { S.menu = null; S.surfOpen = false; S.tourOpen = false; render(); }
+      if (S.menu || S.surfOpen || S.tourOpen || S.help) { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.help = false; render(); }
     });
   }
 
