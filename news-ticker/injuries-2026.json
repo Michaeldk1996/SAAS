@@ -2,7 +2,7 @@
  "tournament": "Injury watch",
  "tournamentKey": "injuries",
  "season": "2026",
- "updatedAt": "2026-12-09T23:58:00.162Z",
+ "updatedAt": "2026-12-12T12:25:50.533Z",
  "items": [
   {
    "id": "injury-1096-2026-10-18",
@@ -137,6 +137,41 @@
    "translated": false,
    "sourceHash": "2a31613d22ee24cb",
    "publishedAt": "2026-12-09T02:09:32.260Z"
+  },
+  {
+   "id": "injury-2842-2026-10-25",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Fokina",
+   "playerId": "2842",
+   "players": [
+    {
+     "key": "2842",
+     "name": "Fokina"
+    }
+   ],
+   "timestamp": "2026-11-16T09:00:09+0000",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "wd-2026-swiss-indoors-2842",
+    "wd-2026-rolex-paris-masters-2842",
+    "ig-18110145433954695"
+   ],
+   "head": "Injury watch, Fokina: 3 signs in 3 weeks",
+   "lines": [
+    "25 Oct, Basel: withdrew (illness).",
+    "3 Nov, Paris: withdrew (back).",
+    "16 Nov: wrote on Instagram: \"Hello everyone,\n\nAfter thinking it over carefully with my team and trying until the very last moment, unfortunately I have to announce that \"."
+   ],
+   "text": "Injury watch, Fokina: 3 signs in 3 weeks. 25 Oct, Basel: withdrew (illness). 3 Nov, Paris: withdrew (back). 16 Nov: wrote on Instagram: \"Hello everyone,\n\nAfter thinking it over carefully with my team and trying until the very last moment, unfortunately I have to announce that \".",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "4f9be6e532aa20fd",
+   "publishedAt": "2026-12-09T02:09:32.260Z",
+   "revisedAt": "2026-12-12T12:25:50.533Z",
+   "revision": 1
   },
   {
    "id": "injury-366-2026-11-12",
@@ -330,37 +365,6 @@
    "language": "en",
    "translated": false,
    "sourceHash": "2cd1e35253bf4310",
-   "publishedAt": "2026-12-09T02:09:32.260Z"
-  },
-  {
-   "id": "injury-2842-2026-10-25",
-   "type": "status",
-   "category": "Injuries",
-   "player": "Davidovich Fokina",
-   "playerId": "2842",
-   "players": [
-    {
-     "key": "2842",
-     "name": "Davidovich Fokina"
-    }
-   ],
-   "timestamp": "2026-11-03T09:38:36Z",
-   "timestampKind": "observed (latest sign)",
-   "signs": [
-    "wd-2026-swiss-indoors-2842",
-    "wd-2026-rolex-paris-masters-2842"
-   ],
-   "head": "Injury watch, Davidovich Fokina: 2 signs in a week",
-   "lines": [
-    "25 Oct, Basel: withdrew (illness).",
-    "3 Nov, Paris: withdrew (back)."
-   ],
-   "text": "Injury watch, Davidovich Fokina: 2 signs in a week. 25 Oct, Basel: withdrew (illness). 3 Nov, Paris: withdrew (back).",
-   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "2201eb7ac3a2f2af",
    "publishedAt": "2026-12-09T02:09:32.260Z"
   },
   {
