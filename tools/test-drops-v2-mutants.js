@@ -14,7 +14,7 @@ const MUTANTS = [
   ['js', 'started matches listed', "    if (s.liveAt || s.cutAt || s.status === 'in_play' || s.status === 'finished') return false;", ""],
   ['js', 'Bet105 shown at its own price, not / 0.9956', "  var PIN_LIVE = 1 / 0.9956, PIN_LIVE_FEED = 'Bet105';", "  var PIN_LIVE = 1, PIN_LIVE_FEED = 'Bet105';"],
   ['js', 'bet365 not the default soft line', "    if (nonPin.indexOf('bet365') >= 0) defBook = 'bet365';", "    if (false) defBook = 'bet365';"],
-  ['js', 'the opening box shows the latest price, not the first', "o0 = (x[4] || b.series)[0].v", "o0 = b.now"],
+  ['js', 'the opening box shows the latest price, not the first', "o0 = b.first != null ? b.first :", "o0 = b.now != null ? b.now :"],
   ['js', 'the opening box loses its brand colour', "edge: br.edge, ink: br.ink,", "edge: 'var(--do2-edge-14)', ink: x[2],"],
   ['js', 'the Pinnacle line loses its brand colour', "BLUE = brandC(sk, T.blue)", "BLUE = T.blue"],
   ['js', 'the median not weighted by how long a price held', "if (s1 > s0) { w.push([series[j].v, s1 - s0]); tot += s1 - s0; }", "if (s1 > s0) { w.push([series[j].v, 1]); tot += 1; }"],
