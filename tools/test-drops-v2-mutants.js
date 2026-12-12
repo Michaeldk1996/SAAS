@@ -41,7 +41,7 @@ const MUTANTS = [
   // chart (founder 2026-11-28: straight lines, two dots)
   ['js', 'a carried-in line gets an opening dot', "if (!carried && a.length > 1) out.push(", "if (a.length > 1) out.push("],
   ['js', 'the edge value not on the straight line', "      pts.unshift({ t: t0, v: r2(v0) }); carried = true;", "      pts.unshift({ t: t0, v: r2(before.v) }); carried = true;"],
-  ['js', 'a hidden line rescales the axis', "    var vs = pS.pts.concat(pP.pts, pR.pts).map", "    var vs = vPts.concat(vPin, vPrd).map"],
+  ['js', 'a hidden line rescales the axis', "    var vs = pS.pts.concat(pP.pts, pR.pts, pB.pts).map", "    var vs = vPts.concat(vPin, vPrd, vB).map"],
   ['js', 'the axis under 1.00', "    if (lo < 1) lo = 1;                   // decimal odds never go under 1.00 (drops.md r2 fix 11)", ""],
   // runtime
   ['js', 'Escape closes the box with the menu open', "{ id: 'drops-box-menu', z: 77,", "{ id: 'drops-box-menu', z: 75,"],

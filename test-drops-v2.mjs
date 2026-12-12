@@ -260,6 +260,9 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.ok(d.ch.pinPoints && d.ch.points);
   d.ch.legend[0].onClick(); assert.equal(p.st.lastDr.ch.pinPoints, '', 'a legend pill hides its line');
   assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale');
+  p.st.lastDr.ch.legend[1].onClick(); assert.equal(p.st.lastDr.ch.b105Points, '');   // hide Bet105 too: it sits on Pinnacle's line
+  assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'the price scale does not rescale with both sharp lines hidden');
+  p.st.lastDr.ch.legend[2].onClick(); assert.equal(p.st.lastDr.ch.gridY[0].label, d.ch.gridY[0].label, 'nor with the compared line hidden too');
   p.st.lastDr.ch.legend[0].onClick();
   assert.equal(p.st.lastDr.colA[0].rows.map((r) => r.book).join('|'), 'Bet105|Pinnacle', 'founder 2026-12-12: Bet105 its own sharp row beside Pinnacle');
   const ch = sel(p.st, /Villanueva/); p.st.drawer = ch.id; p.D.setActive(true); await p.flush();
