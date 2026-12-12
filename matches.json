@@ -5115,11 +5115,11 @@
     },
     "courtSpeed": null,
     "weather": null,
-    "live": false,
-    "liveStatus": null,
+    "live": true,
+    "liveStatus": "Set 2",
     "liveScore": null,
-    "liveGameScore": null,
-    "liveServer": null,
+    "liveGameScore": "3 - 6",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/39864_m-landaluce.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/37897_r-sakamoto.jpg",
     "tournamentKey": "2793",
@@ -6158,7 +6158,10 @@
       "edgeVsPinnacleP1": -0.1306,
       "edgeVsPinnacleP2": 0.1306,
       "ts": "2026-12-12T10:09:02.005Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "past-12185242",
