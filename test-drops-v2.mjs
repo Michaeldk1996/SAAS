@@ -567,3 +567,11 @@ test('odds-movement box polish (founder 2026-12-12): the three top boxes are one
   assert.match(SRC, /b\.cls === g\[1\] && \(g\[1\] !== 'pred' \|\| b\.quoted\)/);
   assert.match(SRC, /o0 = b\.first != null \? b\.first :/);
 });
+
+test('page polish (founder 2026-12-12): header values sit under their own caps titles; one caps style for every small title', () => {
+  const i = SRC.indexOf('data-dohdrstats'), h = SRC.slice(i, SRC.indexOf('${E(v.updatedVal)}', i));
+  assert.equal((h.match(/align-items:flex-start; min-width:58px;/g) || []).length, 3);
+  assert.ok(!/align-items:flex-end/.test(h), 'no right-aligned stat column');
+  for (const t of ['>Drops<', '>Biggest drop<', '>Updated<']) assert.ok(h.includes(t), t);
+  assert.ok((SRC.match(/font-size:10\.5px; font-weight:700; letter-spacing:0\.10em; text-transform:uppercase; color:var\(--do2-grey\);/g) || []).length >= 11);
+});
