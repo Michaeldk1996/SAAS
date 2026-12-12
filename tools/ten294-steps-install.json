@@ -12,6 +12,11 @@
   "stop_on_error": true
  },
  {
+  "name": "line_grant",
+  "required": true,
+  "sql": "do $$ declare v text; begin select string_agg(table_schema || '.' || table_name || ':' || privilege_type, ',' order by table_schema, table_name, privilege_type) into v from information_schema.role_table_grants where grantee = 'drops_reader'; if v is distinct from 'public.line_prices_current:SELECT' then raise exception 'drops_reader table privileges are %, expected public.line_prices_current:SELECT only', coalesce(v, 'none'); end if; end $$"
+ },
+ {
   "name": "install_archive",
   "file": "tools/drops-archive.sql",
   "required": true,

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T02:23:15.389Z",
+ "generatedAt": "2026-12-12T03:57:08.472Z",
  "tournaments": [
   {
    "key": "2793",
@@ -13,7 +13,19 @@
     "report": 12
    },
    "latestTimestamp": "2026-12-11T23:26:11.481Z",
-   "updatedAt": "2026-12-12T02:23:15.389Z"
+   "updatedAt": "2026-12-12T03:57:08.472Z"
+  },
+  {
+   "key": "mto",
+   "season": "2026",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2026.json",
+   "items": 8,
+   "byType": {
+    "status": 8
+   },
+   "latestTimestamp": "2026-12-11T20:40:13+00:00",
+   "updatedAt": "2026-12-12T03:40:02.749Z"
   },
   {
    "key": "tour",
@@ -39,18 +51,6 @@
    },
    "latestTimestamp": "2026-12-10T16:35:46.000Z",
    "updatedAt": "2026-12-11T05:09:06.504Z"
-  },
-  {
-   "key": "mto",
-   "season": "2026",
-   "name": "Medical timeouts",
-   "file": "news-ticker/mto-2026.json",
-   "items": 7,
-   "byType": {
-    "status": 7
-   },
-   "latestTimestamp": "2026-12-10T15:17:33+00:00",
-   "updatedAt": "2026-12-10T15:19:26.046Z"
   },
   {
    "key": "instagram",
@@ -329,7 +329,7 @@
     "endedAt": "2026-12-11T22:08:29.785Z"
    },
    "category": "Statistics",
-   "text": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.\n\nBlanch: W: 26 / UE: 22 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
+   "text": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count.\n\nBlanch: performance rating 8.2 | W: 26 / UE: 22 | DR: 2.09\n\nSchwaerzler: performance rating 6.8 | W: 19 / UE: 31 | DR: 0.48",
    "ms": {
     "a": "Dar. Blanch",
     "b": "J. J. Schwaerzler",
@@ -359,6 +359,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      9,
+      8.2,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      51,
+      36,
+      "%"
+     ],
+     [
       "1st serve in",
       60,
       58,
@@ -375,6 +387,18 @@
       72,
       50,
       "%"
+     ],
+     [
+      "Return quality",
+      6.9,
+      4.9,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      37,
+      24,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -397,11 +421,99 @@
      ]
     ]
    },
-   "baseText": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.",
+   "baseText": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count.",
    "rating": [
-    "Blanch: W: 26 / UE: 22 | DR: 2.09",
-    "Schwaerzler: W: 19 / UE: 31 | DR: 0.48"
+    "Blanch: performance rating 8.2 | W: 26 / UE: 22 | DR: 2.09",
+    "Schwaerzler: performance rating 6.8 | W: 19 / UE: 31 | DR: 0.48"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 8.2,
+     "serveQuality": 9,
+     "unreturnedPct": 51,
+     "firstInPct": 60,
+     "firstWonPct": 89,
+     "secondWonPct": 72,
+     "secondSpeed": 162,
+     "returnQuality": 6.9,
+     "fhWinners": 12,
+     "bhWinners": 1,
+     "fhUnforced": 10,
+     "bhUnforced": 11,
+     "forcedErrors": 21,
+     "baselineWon": 37,
+     "under9Won": 72,
+     "over9Won": 9,
+     "bpWon": [
+      2,
+      9
+     ],
+     "netWon": [
+      6,
+      8
+     ]
+    },
+    "p2": {
+     "performance": 6.8,
+     "serveQuality": 8.2,
+     "unreturnedPct": 36,
+     "firstInPct": 58,
+     "firstWonPct": 72,
+     "secondWonPct": 50,
+     "secondSpeed": 168,
+     "returnQuality": 4.9,
+     "fhWinners": 8,
+     "bhWinners": 2,
+     "fhUnforced": 11,
+     "bhUnforced": 15,
+     "forcedErrors": 23,
+     "baselineWon": 24,
+     "under9Won": 54,
+     "over9Won": 8,
+     "bpWon": [
+      1,
+      1
+     ],
+     "netWon": [
+      8,
+      9
+     ]
+    },
+    "postedAt": "2026-12-11T23:45:51.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131535970008789416",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 1
+    }
+   },
+   "mto": [
+    "Physically, it is something to follow.",
+    "Schwaerzler took a medical timeout at 0–0 in the second set.",
+    "We do not know the reason.",
+    "Maybe something to follow up for the next tournaments of Schwaerzler."
+   ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-11T20:25:00.000Z",
+    "sheetHash": "985fd1ccc366a982",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 38272,
+     "output": 4258,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-3\" is not on the sheet"
+    ],
+    "body": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count."
+   },
    "fields": {
     "score": "4-1, 2-4, 4-3, 4-3",
     "round": null,
@@ -441,10 +553,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "adbf0b2629680145",
+   "sourceHash": "0f0629d7af0fc02f",
    "publishedAt": "2026-12-11T22:20:59.673Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 3,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -476,6 +588,30 @@
    "file": "news-ticker/2793-2026.json"
   },
   {
+   "id": "mto-day-2026-12-11",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-11T20:40:13+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Schwaerzler",
+   "playerId": "32558",
+   "players": [
+    {
+     "key": "32558",
+     "name": "Schwaerzler"
+    }
+   ],
+   "text": "Medical timeouts on 11 Dec: Schwaerzler, 0–0 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "a0e643a4165fba54",
+   "publishedAt": "2026-12-12T03:40:02.749Z",
+   "file": "news-ticker/mto-2026.json"
+  },
+  {
    "id": "report-12185251",
    "type": "report",
    "playerId": "39864",
@@ -494,7 +630,7 @@
     "endedAt": "2026-12-11T20:02:35.224Z"
    },
    "category": "Statistics",
-   "text": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more.\n\nLandaluce: W: 25 / UE: 23 | DR: 1.39\n\nCina: W: 20 / UE: 23 | DR: 0.72",
+   "text": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more.\n\nLandaluce: performance rating 8.3 | W: 25 / UE: 23 | DR: 1.39\n\nCina: performance rating 7.4 | W: 20 / UE: 23 | DR: 0.72",
    "ms": {
     "a": "M. Landaluce",
     "b": "F. Cina",
@@ -520,6 +656,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.2,
+      7.7,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      30,
+      26,
+      "%"
+     ],
+     [
       "1st serve in",
       67,
       60,
@@ -536,6 +684,18 @@
       60,
       54,
       "%"
+     ],
+     [
+      "Return quality",
+      7.1,
+      6.6,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      40,
+      27,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -560,9 +720,72 @@
    },
    "baseText": "Cina was playing the Next Gen Finals in Jeddah for the first time, and Landaluce did not give him a set: he won 4–3, 4–0, 4–3 to reach the semi-finals.\n\nThe first set could easily have gone the other way. It stayed close all the way to 4–3, and Landaluce was the one who took it. The second set was a different story. He broke in the opening game, broke again for 3–0 and won it 4–0 without dropping a game.\n\nCina came back into the match in the third set, and it was tight again all the way to 4–3. This is where Landaluce stayed calm. Cina broke him only once in the whole match, as Landaluce saved 4 of his 5 break points. At the other end, he converted 3 of his 7 chances.\n\nFor me, the best part of his week is how he handles the pressure. He faced break points in every match here, and he has lost his serve only twice in three straight-sets wins. That fits the way he arrived in Jeddah, after reaching the semi-finals in Jinan and in Monza.\n\nAll in all, the big points decided this one, and Landaluce won almost all of them. Next is Sakamoto in the semi-finals. Sakamoto beat Kouame in straight sets, faced only one break point and looks in great shape. It is a first meeting between them. Landaluce will get very few chances on Sakamoto's serve, so taking the ones he gets, as he did here, will matter even more.",
    "rating": [
-    "Landaluce: W: 25 / UE: 23 | DR: 1.39",
-    "Cina: W: 20 / UE: 23 | DR: 0.72"
+    "Landaluce: performance rating 8.3 | W: 25 / UE: 23 | DR: 1.39",
+    "Cina: performance rating 7.4 | W: 20 / UE: 23 | DR: 0.72"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 8.3,
+     "serveQuality": 8.2,
+     "unreturnedPct": 30,
+     "firstInPct": 67,
+     "firstWonPct": 75,
+     "secondWonPct": 60,
+     "secondSpeed": 161,
+     "returnQuality": 7.1,
+     "fhWinners": 11,
+     "bhWinners": 5,
+     "fhUnforced": 13,
+     "bhUnforced": 6,
+     "forcedErrors": 11,
+     "baselineWon": 40,
+     "under9Won": 63,
+     "over9Won": 4,
+     "bpWon": [
+      3,
+      7
+     ],
+     "netWon": [
+      3,
+      5
+     ]
+    },
+    "p2": {
+     "performance": 7.4,
+     "serveQuality": 7.7,
+     "unreturnedPct": 26,
+     "firstInPct": 60,
+     "firstWonPct": 61,
+     "secondWonPct": 54,
+     "secondSpeed": 163,
+     "returnQuality": 6.6,
+     "fhWinners": 12,
+     "bhWinners": 4,
+     "fhUnforced": 12,
+     "bhUnforced": 8,
+     "forcedErrors": 19,
+     "baselineWon": 27,
+     "under9Won": 50,
+     "over9Won": 3,
+     "bpWon": [
+      1,
+      5
+     ],
+     "netWon": [
+      5,
+      10
+     ]
+    },
+    "postedAt": "2026-12-11T22:38:50.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131519101788926293",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 1
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -623,10 +846,10 @@
    "sourceUrl": "pbp/12185251.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "f9c218b42d4f3896",
+   "sourceHash": "95a7fc5ff87fa0f2",
    "publishedAt": "2026-12-11T20:23:24.004Z",
-   "revisedAt": "2026-12-12T01:04:54.654Z",
-   "revision": 3,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -762,7 +985,7 @@
     "endedAt": "2026-12-11T15:21:38.921Z"
    },
    "category": "Statistics",
-   "text": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here.\n\nSakamoto: W: 15 / UE: 17 | DR: 1.85\n\nKouame: W: 10 / UE: 22 | DR: 0.54",
+   "text": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here.\n\nSakamoto: performance rating 7.3 | W: 15 / UE: 17 | DR: 1.85\n\nKouame: performance rating 6.1 | W: 10 / UE: 22 | DR: 0.54",
    "ms": {
     "a": "R. Sakamoto",
     "b": "M. Kouame",
@@ -788,6 +1011,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.2,
+      7.5,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      38,
+      26,
+      "%"
+     ],
+     [
       "1st serve in",
       54,
       42,
@@ -804,6 +1039,18 @@
       67,
       46,
       "%"
+     ],
+     [
+      "Return quality",
+      7.2,
+      5.1,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      22,
+      21,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -828,9 +1075,72 @@
    },
    "baseText": "Sakamoto gave Kouame almost nothing in Jeddah: he won 4–3, 4–2, 4–1 and lost only 10 points on his serve in the whole match. It was the first Next Gen Finals appearance for both players, and Sakamoto came in with good form behind him, after semi-finals in Matsuyama, New Delhi and Brisbane 2.\n\nThe first set was the only close one. Both players held all the way to the tiebreak in a set where the serve was on top, and Sakamoto won it to take the set 4–3.\n\nAfter that, the match moved his way. The second set stayed on serve until 3–2, when Sakamoto broke to take it 4–2. In the third he broke for 3–1, and that one break was enough to close it out 4–1.\n\nFor me, his serve made this so one-sided. He was very solid behind his first serve, winning 93% of his first-serve points, and Kouame never got a foothold on it. Sakamoto was also particularly good at the net, winning 14 of 16 points there. On the other side, Kouame gave a lot away, with 22 unforced errors.\n\nKouame called the physio for a medical timeout in his previous match here but did not call for one in this match.\n\nA clear win, with a dominance ratio of 1.85, close to the 1.87 he had against Basile, and Sakamoto looks in really good shape this week. The one doubt is how often his first serve went in. He landed only 54% of his first serves, after 65% against Basile, and against a good returner that will cost him more than it did here.",
    "rating": [
-    "Sakamoto: W: 15 / UE: 17 | DR: 1.85",
-    "Kouame: W: 10 / UE: 22 | DR: 0.54"
+    "Sakamoto: performance rating 7.3 | W: 15 / UE: 17 | DR: 1.85",
+    "Kouame: performance rating 6.1 | W: 10 / UE: 22 | DR: 0.54"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 6.1,
+     "serveQuality": 7.5,
+     "unreturnedPct": 26,
+     "firstInPct": 42,
+     "firstWonPct": 89,
+     "secondWonPct": 46,
+     "secondSpeed": 171,
+     "returnQuality": 5.1,
+     "fhWinners": 5,
+     "bhWinners": 2,
+     "fhUnforced": 7,
+     "bhUnforced": 13,
+     "forcedErrors": 20,
+     "baselineWon": 21,
+     "under9Won": 36,
+     "over9Won": 3,
+     "bpWon": [
+      0,
+      1
+     ],
+     "netWon": [
+      3,
+      3
+     ]
+    },
+    "p2": {
+     "performance": 7.3,
+     "serveQuality": 8.2,
+     "unreturnedPct": 38,
+     "firstInPct": 54,
+     "firstWonPct": 93,
+     "secondWonPct": 67,
+     "secondSpeed": 175,
+     "returnQuality": 7.2,
+     "fhWinners": 9,
+     "bhWinners": 2,
+     "fhUnforced": 10,
+     "bhUnforced": 5,
+     "forcedErrors": 12,
+     "baselineWon": 22,
+     "under9Won": 57,
+     "over9Won": 1,
+     "bpWon": [
+      2,
+      4
+     ],
+     "netWon": [
+      14,
+      18
+     ]
+    },
+    "postedAt": "2026-12-11T22:36:07.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131518417400123687",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 0
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -914,10 +1224,10 @@
    "sourceUrl": "pbp/12185248.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "69980c663da18c45",
+   "sourceHash": "53cc77e0f4d18e86",
    "publishedAt": "2026-12-11T15:38:25.274Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 4,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 5,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -939,7 +1249,7 @@
     "endedAt": "2026-12-11T13:53:19.004Z"
    },
    "category": "Statistics",
-   "text": "Kumstat gave Basile almost nothing to work with, winning 4–1, 4–0, 4–1 without facing a single break point.\n\nIt was the first appearance at this event for both players, and Kumstat came in with only 2 tour-level main-draw matches behind him. That lack of experience never showed. He arrived with a strong season behind him: titles in Prague, Hamburg and Liberec and a 42–18 record.\n\nThe only game that took him some effort was the second of the match. Basile saved two break points, but Kumstat broke on his third chance for 2–0 and served the set out 4–1. It was the same story in the second set. Kumstat broke in the opening game, broke again for 3–0 and took it 4–0. In the third he broke straight away for 1–0, held to the end and broke once more to close it out 4–1.\n\nFor me, his serve is what stood out most. He lost only 4 points on serve in the whole match and won 95% of his first-serve points. That is also a step up from earlier this week. He faced 5 break points against Sakamoto and 1 against Kouame, and here Basile never got a single chance.\n\nA solid win, with a dominance ratio of 4.57 (!!!) against 0.22 for Basile. That shows how wide the gap between the two players was from the first game to the last. After three straight-sets wins, Kumstat looks in really good shape and will be difficult to beat this week.\n\nKumstat: W: 25 / UE: 11 | DR: 4.57\n\nBasile: W: 4 / UE: 15 | DR: 0.22",
+   "text": "Kumstat gave Basile almost nothing to work with, winning 4–1, 4–0, 4–1 without facing a single break point.\n\nIt was the first appearance at this event for both players, and Kumstat came in with only 2 tour-level main-draw matches behind him. That lack of experience never showed. He arrived with a strong season behind him: titles in Prague, Hamburg and Liberec and a 42–18 record.\n\nThe only game that took him some effort was the second of the match. Basile saved two break points, but Kumstat broke on his third chance for 2–0 and served the set out 4–1. It was the same story in the second set. Kumstat broke in the opening game, broke again for 3–0 and took it 4–0. In the third he broke straight away for 1–0, held to the end and broke once more to close it out 4–1.\n\nFor me, his serve is what stood out most. He lost only 4 points on serve in the whole match and won 95% of his first-serve points. That is also a step up from earlier this week. He faced 5 break points against Sakamoto and 1 against Kouame, and here Basile never got a single chance.\n\nA solid win, with a dominance ratio of 4.57 (!!!) against 0.22 for Basile. That shows how wide the gap between the two players was from the first game to the last. After three straight-sets wins, Kumstat looks in really good shape and will be difficult to beat this week.\n\nKumstat: performance rating 8.7 | W: 25 / UE: 11 | DR: 4.57\n\nBasile: performance rating 5.4 | W: 4 / UE: 15 | DR: 0.22",
    "ms": {
     "a": "J. Kumstat",
     "b": "P. Basile",
@@ -965,6 +1275,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      9,
+      7.3,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      41,
+      21,
+      "%"
+     ],
+     [
       "1st serve in",
       59,
       62,
@@ -981,6 +1303,18 @@
       77,
       31,
       "%"
+     ],
+     [
+      "Return quality",
+      7.3,
+      6.2,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      23,
+      11,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -1005,9 +1339,72 @@
    },
    "baseText": "Kumstat gave Basile almost nothing to work with, winning 4–1, 4–0, 4–1 without facing a single break point.\n\nIt was the first appearance at this event for both players, and Kumstat came in with only 2 tour-level main-draw matches behind him. That lack of experience never showed. He arrived with a strong season behind him: titles in Prague, Hamburg and Liberec and a 42–18 record.\n\nThe only game that took him some effort was the second of the match. Basile saved two break points, but Kumstat broke on his third chance for 2–0 and served the set out 4–1. It was the same story in the second set. Kumstat broke in the opening game, broke again for 3–0 and took it 4–0. In the third he broke straight away for 1–0, held to the end and broke once more to close it out 4–1.\n\nFor me, his serve is what stood out most. He lost only 4 points on serve in the whole match and won 95% of his first-serve points. That is also a step up from earlier this week. He faced 5 break points against Sakamoto and 1 against Kouame, and here Basile never got a single chance.\n\nA solid win, with a dominance ratio of 4.57 (!!!) against 0.22 for Basile. That shows how wide the gap between the two players was from the first game to the last. After three straight-sets wins, Kumstat looks in really good shape and will be difficult to beat this week.",
    "rating": [
-    "Kumstat: W: 25 / UE: 11 | DR: 4.57",
-    "Basile: W: 4 / UE: 15 | DR: 0.22"
+    "Kumstat: performance rating 8.7 | W: 25 / UE: 11 | DR: 4.57",
+    "Basile: performance rating 5.4 | W: 4 / UE: 15 | DR: 0.22"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 8.7,
+     "serveQuality": 9,
+     "unreturnedPct": 41,
+     "firstInPct": 59,
+     "firstWonPct": 95,
+     "secondWonPct": 77,
+     "secondSpeed": 165,
+     "returnQuality": 7.3,
+     "fhWinners": 15,
+     "bhWinners": 2,
+     "fhUnforced": 6,
+     "bhUnforced": 5,
+     "forcedErrors": 7,
+     "baselineWon": 23,
+     "under9Won": 51,
+     "over9Won": 1,
+     "bpWon": [
+      5,
+      11
+     ],
+     "netWon": [
+      8,
+      8
+     ]
+    },
+    "p2": {
+     "performance": 5.4,
+     "serveQuality": 7.3,
+     "unreturnedPct": 21,
+     "firstInPct": 62,
+     "firstWonPct": 50,
+     "secondWonPct": 31,
+     "secondSpeed": 169,
+     "returnQuality": 6.2,
+     "fhWinners": 1,
+     "bhWinners": 2,
+     "fhUnforced": 7,
+     "bhUnforced": 5,
+     "forcedErrors": 12,
+     "baselineWon": 11,
+     "under9Won": 22,
+     "over9Won": 0,
+     "bpWon": [
+      0,
+      0
+     ],
+     "netWon": [
+      3,
+      9
+     ]
+    },
+    "postedAt": "2026-12-11T15:04:31.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131404768555770340",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 1
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -1086,10 +1483,10 @@
    "sourceUrl": "pbp/12185250.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "de463d21ca551ca1",
+   "sourceHash": "a25dcdfac6ae34b0",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 2,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 3,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1283,7 +1680,7 @@
     "endedAt": "2026-12-10T21:55:58.316Z"
    },
    "category": "Statistics",
-   "text": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour.\n\nLandaluce: W: 18 / UE: 12 | DR: 1.23\n\nBlanch: W: 19 / UE: 15 | DR: 0.81",
+   "text": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour.\n\nLandaluce: performance rating 8.3 | W: 18 / UE: 12 | DR: 1.23\n\nBlanch: performance rating 7.4 | W: 19 / UE: 15 | DR: 0.81",
    "ms": {
     "a": "M. Landaluce",
     "b": "Dar. Blanch",
@@ -1309,6 +1706,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.8,
+      9.1,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      33,
+      28,
+      "%"
+     ],
+     [
       "1st serve in",
       78,
       81,
@@ -1325,6 +1734,18 @@
       46,
       33,
       "%"
+     ],
+     [
+      "Return quality",
+      7.8,
+      7.4,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      33,
+      27,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -1349,9 +1770,72 @@
    },
    "baseText": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour.",
    "rating": [
-    "Landaluce: W: 18 / UE: 12 | DR: 1.23",
-    "Blanch: W: 19 / UE: 15 | DR: 0.81"
+    "Landaluce: performance rating 8.3 | W: 18 / UE: 12 | DR: 1.23",
+    "Blanch: performance rating 7.4 | W: 19 / UE: 15 | DR: 0.81"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 8.3,
+     "serveQuality": 8.8,
+     "unreturnedPct": 33,
+     "firstInPct": 78,
+     "firstWonPct": 78,
+     "secondWonPct": 46,
+     "secondSpeed": 166,
+     "returnQuality": 7.8,
+     "fhWinners": 8,
+     "bhWinners": 3,
+     "fhUnforced": 9,
+     "bhUnforced": 2,
+     "forcedErrors": 17,
+     "baselineWon": 33,
+     "under9Won": 52,
+     "over9Won": 7,
+     "bpWon": [
+      2,
+      4
+     ],
+     "netWon": [
+      6,
+      7
+     ]
+    },
+    "p2": {
+     "performance": 7.4,
+     "serveQuality": 9.1,
+     "unreturnedPct": 28,
+     "firstInPct": 81,
+     "firstWonPct": 72,
+     "secondWonPct": 33,
+     "secondSpeed": 169,
+     "returnQuality": 7.4,
+     "fhWinners": 11,
+     "bhWinners": 2,
+     "fhUnforced": 6,
+     "bhUnforced": 8,
+     "forcedErrors": 26,
+     "baselineWon": 27,
+     "under9Won": 46,
+     "over9Won": 2,
+     "bpWon": [
+      0,
+      3
+     ],
+     "netWon": [
+      7,
+      9
+     ]
+    },
+    "postedAt": "2026-12-11T15:02:58.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131404380217721058",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 1
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -1429,10 +1913,10 @@
    "sourceUrl": "pbp/12185252.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "7762ef6fdc1b2dbc",
+   "sourceHash": "fdbb4e6f67050526",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 3,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1454,7 +1938,7 @@
     "endedAt": "2026-12-10T20:21:26.351Z"
    },
    "category": "Statistics",
-   "text": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve.\n\nSchwaerzler: W: 32 / UE: 25 | DR: 1.02\n\nCina: W: 22 / UE: 28 | DR: 0.98",
+   "text": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve.\n\nSchwaerzler: performance rating 7.4 | W: 32 / UE: 25 | DR: 1.02\n\nCina: performance rating 7.3 | W: 22 / UE: 28 | DR: 0.98",
    "ms": {
     "a": "J. J. Schwaerzler",
     "b": "F. Cina",
@@ -1484,6 +1968,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.8,
+      7.8,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      37,
+      25,
+      "%"
+     ],
+     [
       "1st serve in",
       60,
       68,
@@ -1500,6 +1996,18 @@
       47,
       46,
       "%"
+     ],
+     [
+      "Return quality",
+      6.6,
+      6.8,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      34,
+      32,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -1524,9 +2032,72 @@
    },
    "baseText": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve.",
    "rating": [
-    "Schwaerzler: W: 32 / UE: 25 | DR: 1.02",
-    "Cina: W: 22 / UE: 28 | DR: 0.98"
+    "Schwaerzler: performance rating 7.4 | W: 32 / UE: 25 | DR: 1.02",
+    "Cina: performance rating 7.3 | W: 22 / UE: 28 | DR: 0.98"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 7.3,
+     "serveQuality": 7.8,
+     "unreturnedPct": 25,
+     "firstInPct": 68,
+     "firstWonPct": 69,
+     "secondWonPct": 46,
+     "secondSpeed": 163,
+     "returnQuality": 6.8,
+     "fhWinners": 13,
+     "bhWinners": 6,
+     "fhUnforced": 16,
+     "bhUnforced": 11,
+     "forcedErrors": 16,
+     "baselineWon": 32,
+     "under9Won": 68,
+     "over9Won": 7,
+     "bpWon": [
+      2,
+      6
+     ],
+     "netWon": [
+      20,
+      24
+     ]
+    },
+    "p2": {
+     "performance": 7.4,
+     "serveQuality": 8.8,
+     "unreturnedPct": 37,
+     "firstInPct": 60,
+     "firstWonPct": 73,
+     "secondWonPct": 47,
+     "secondSpeed": 169,
+     "returnQuality": 6.6,
+     "fhWinners": 13,
+     "bhWinners": 5,
+     "fhUnforced": 13,
+     "bhUnforced": 10,
+     "forcedErrors": 28,
+     "baselineWon": 34,
+     "under9Won": 73,
+     "over9Won": 3,
+     "bpWon": [
+      3,
+      4
+     ],
+     "netWon": [
+      8,
+      9
+     ]
+    },
+    "postedAt": "2026-12-11T15:01:36.000Z",
+    "readAt": "2026-12-12T03:38:58.975Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131404038440620342",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 0
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -1582,10 +2153,10 @@
    "sourceUrl": "pbp/12185247.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "9ae0e0125a0ba36b",
+   "sourceHash": "d4661e931f7aa55f",
    "publishedAt": "2026-12-10T20:40:32.887Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 3,
+   "revisedAt": "2026-12-12T03:57:08.472Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -3507,38 +4078,6 @@
    "revisedAt": "2026-12-11T23:18:47.331Z",
    "revision": 6,
    "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-987cf6c42ca6c4",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T09:09:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "So I'm just wishing him all the best for the new season and I'm excited, really excited for me, you know, to go to Sao Paulo, playing against Guto, … Such a great tennis player, really young, young Brazilian star that I had the chance to practice in the ATP Finals. Great guy, great team, great player. So excited to play him in front of the Brazilian crowd in Sao Paulo. So don't miss it. See you there.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/theres-nothing-to-worry-about-joao-fonseca-addresses-injury-fears-as-carlos-alcaraz-sends-message",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On facing Guto Miguel in Sao Paulo exhibition",
-   "setting": "in a video message to fans before his Sao Paulo exhibition",
-   "sourceHash": "7909c1412f4ef248",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }

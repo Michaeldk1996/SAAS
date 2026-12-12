@@ -1,7 +1,7 @@
 [
   {
     "id": "upcoming-12186216",
-    "day": "tomorrow",
+    "day": "today",
     "date": "2026-12-12",
     "time": "20:30",
     "p1": "J. Kumstat",
@@ -12,21 +12,21 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": 1.41,
-      "p2": 2.88,
-      "bookmaker": "Marathon",
-      "seenAt": "2026-12-11T23:25:44.487Z"
+      "p1": 1.36,
+      "p2": 3,
+      "bookmaker": "bet365",
+      "seenAt": "2026-12-12T05:07:34.907Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 1.42,
-        "bookmaker": "1xBet"
+        "price": 1.48,
+        "bookmaker": "Betfair"
       },
       "p2": {
-        "price": 2.88,
-        "bookmaker": "Marathon"
+        "price": 3,
+        "bookmaker": "bet365"
       },
-      "seenAt": "2026-12-11T23:25:44.487Z"
+      "seenAt": "2026-12-12T05:07:34.907Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -1846,32 +1846,6 @@
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/38839_j-kumstat.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/17463_d-blanch.jpg",
     "tournamentKey": "2793",
-    "bookOpens": {
-      "Marathon": {
-        "p1": 1.41,
-        "p2": 2.88,
-        "seenAt": "2026-12-11T23:26:11.578Z"
-      },
-      "1xBet": {
-        "p1": 1.42,
-        "p2": 2.86,
-        "seenAt": "2026-12-11T23:26:11.578Z"
-      }
-    },
-    "bookNow": {
-      "Marathon": {
-        "p1": 1.41,
-        "p2": 2.88,
-        "seenAt": "2026-12-11T23:26:11.578Z",
-        "since": "2026-12-11T23:26:11.578Z"
-      },
-      "1xBet": {
-        "p1": 1.42,
-        "p2": 2.86,
-        "seenAt": "2026-12-11T23:26:11.578Z",
-        "since": "2026-12-11T23:26:11.578Z"
-      }
-    },
     "oddsMovement": {
       "chart": {
         "books": {
@@ -1903,20 +1877,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T03:14:43.438Z"
+            "checkedAt": "2026-12-12T05:29:48.106Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T03:14:43.438Z"
+            "checkedAt": "2026-12-12T05:29:48.106Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2026-12-12T03:12:25.000Z"
+            "checkedAt": "2026-12-12T05:28:30.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -1980,14 +1954,98 @@
             "clock": "seen by us every 5 min",
             "note": "api-tennis lists no odds for this match",
             "checkedAt": "2026-09-30T21:22:18.554Z"
+          },
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2026-12-12T05:30:00.000Z"
           }
         }
+      }
+    },
+    "openingOdds": {
+      "p1": 1.36,
+      "p2": 3,
+      "bookmaker": "bet365",
+      "seenAt": "2026-12-12T03:11:08.490Z",
+      "src": "vendor-sighting",
+      "vendor": "api-tennis"
+    },
+    "bookOpens": {
+      "Marathon": {
+        "p1": 1.41,
+        "p2": 2.88,
+        "seenAt": "2026-12-11T23:26:11.578Z"
+      },
+      "1xBet": {
+        "p1": 1.42,
+        "p2": 2.86,
+        "seenAt": "2026-12-11T23:26:11.578Z"
+      },
+      "Betfair": {
+        "p1": 1.48,
+        "p2": 2.7,
+        "seenAt": "2026-12-12T03:11:27.747Z"
+      },
+      "bet365": {
+        "p1": 1.36,
+        "p2": 3,
+        "seenAt": "2026-12-12T03:11:27.747Z"
+      },
+      "Sbo": {
+        "p1": 1.35,
+        "p2": 2.63,
+        "seenAt": "2026-12-12T03:11:27.747Z"
+      },
+      "Betano": {
+        "p1": 1.42,
+        "p2": 2.87,
+        "seenAt": "2026-12-12T03:11:27.747Z"
+      }
+    },
+    "bookNow": {
+      "Marathon": {
+        "p1": 1.43,
+        "p2": 2.8,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T05:07:54.401Z"
+      },
+      "1xBet": {
+        "p1": 1.44,
+        "p2": 2.79,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T05:07:54.401Z"
+      },
+      "Betfair": {
+        "p1": 1.48,
+        "p2": 2.7,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "bet365": {
+        "p1": 1.36,
+        "p2": 3,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "Sbo": {
+        "p1": 1.35,
+        "p2": 2.63,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "Betano": {
+        "p1": 1.42,
+        "p2": 2.9,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T04:26:51.643Z"
       }
     }
   },
   {
     "id": "upcoming-12186217",
-    "day": "tomorrow",
+    "day": "today",
     "date": "2026-12-12",
     "time": "19:00",
     "p1": "M. Landaluce",
@@ -1998,21 +2056,21 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": 1.66,
-      "p2": 2.1,
+      "p1": 1.57,
+      "p2": 2.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:44.487Z"
+      "seenAt": "2026-12-12T05:07:34.907Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 1.68,
+        "price": 1.61,
         "bookmaker": "1xBet"
       },
       "p2": {
-        "price": 2.25,
+        "price": 2.38,
         "bookmaker": "Betfair"
       },
-      "seenAt": "2026-12-11T23:25:44.487Z"
+      "seenAt": "2026-12-12T05:07:34.907Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -4024,73 +4082,6 @@
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/39864_m-landaluce.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/37897_r-sakamoto.jpg",
     "tournamentKey": "2793",
-    "bookOpens": {
-      "Marathon": {
-        "p1": 1.64,
-        "p2": 2.24,
-        "seenAt": "2026-12-11T23:26:11.579Z"
-      },
-      "1xBet": {
-        "p1": 1.68,
-        "p2": 2.18,
-        "seenAt": "2026-12-11T23:26:11.579Z"
-      },
-      "bet365": {
-        "p1": 1.66,
-        "p2": 2.1,
-        "seenAt": "2026-12-11T23:26:11.579Z"
-      },
-      "Betfair": {
-        "p1": 1.67,
-        "p2": 2.25,
-        "seenAt": "2026-12-11T23:26:11.579Z"
-      },
-      "Betano": {
-        "p1": 1.67,
-        "p2": 2.22,
-        "seenAt": "2026-12-11T23:26:11.579Z"
-      }
-    },
-    "bookNow": {
-      "Marathon": {
-        "p1": 1.64,
-        "p2": 2.24,
-        "seenAt": "2026-12-11T23:26:11.579Z",
-        "since": "2026-12-11T23:26:11.579Z"
-      },
-      "1xBet": {
-        "p1": 1.68,
-        "p2": 2.18,
-        "seenAt": "2026-12-11T23:26:11.579Z",
-        "since": "2026-12-11T23:26:11.579Z"
-      },
-      "bet365": {
-        "p1": 1.66,
-        "p2": 2.1,
-        "seenAt": "2026-12-11T23:26:11.579Z",
-        "since": "2026-12-11T23:26:11.579Z"
-      },
-      "Betfair": {
-        "p1": 1.67,
-        "p2": 2.25,
-        "seenAt": "2026-12-11T23:26:11.579Z",
-        "since": "2026-12-11T23:26:11.579Z"
-      },
-      "Betano": {
-        "p1": 1.67,
-        "p2": 2.22,
-        "seenAt": "2026-12-11T23:26:11.579Z",
-        "since": "2026-12-11T23:26:11.579Z"
-      }
-    },
-    "openingOdds": {
-      "p1": 1.66,
-      "p2": 2.1,
-      "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:48.003Z",
-      "src": "vendor-sighting",
-      "vendor": "api-tennis"
-    },
     "oddsMovement": {
       "chart": {
         "books": {
@@ -4130,20 +4121,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T03:14:43.438Z"
+            "checkedAt": "2026-12-12T05:29:48.106Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-12T03:14:43.438Z"
+            "checkedAt": "2026-12-12T05:29:48.106Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2026-12-12T03:12:25.000Z"
+            "checkedAt": "2026-12-12T05:28:30.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -4207,14 +4198,98 @@
             "clock": "seen by us every 5 min",
             "note": "api-tennis lists no odds for this match",
             "checkedAt": "2026-09-30T21:22:18.554Z"
+          },
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2026-12-12T05:30:00.000Z"
           }
         }
+      }
+    },
+    "openingOdds": {
+      "p1": 1.66,
+      "p2": 2.1,
+      "bookmaker": "bet365",
+      "seenAt": "2026-12-11T23:25:48.003Z",
+      "src": "vendor-sighting",
+      "vendor": "api-tennis"
+    },
+    "bookOpens": {
+      "Marathon": {
+        "p1": 1.64,
+        "p2": 2.24,
+        "seenAt": "2026-12-11T23:26:11.579Z"
+      },
+      "1xBet": {
+        "p1": 1.68,
+        "p2": 2.18,
+        "seenAt": "2026-12-11T23:26:11.579Z"
+      },
+      "bet365": {
+        "p1": 1.66,
+        "p2": 2.1,
+        "seenAt": "2026-12-11T23:26:11.579Z"
+      },
+      "Betfair": {
+        "p1": 1.67,
+        "p2": 2.25,
+        "seenAt": "2026-12-11T23:26:11.579Z"
+      },
+      "Betano": {
+        "p1": 1.67,
+        "p2": 2.22,
+        "seenAt": "2026-12-11T23:26:11.579Z"
+      },
+      "Sbo": {
+        "p1": 1.55,
+        "p2": 2.16,
+        "seenAt": "2026-12-12T03:11:27.747Z"
+      }
+    },
+    "bookNow": {
+      "Marathon": {
+        "p1": 1.59,
+        "p2": 2.34,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "1xBet": {
+        "p1": 1.61,
+        "p2": 2.31,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "bet365": {
+        "p1": 1.57,
+        "p2": 2.25,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "Betfair": {
+        "p1": 1.6,
+        "p2": 2.38,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "Betano": {
+        "p1": 1.6,
+        "p2": 2.35,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
+      },
+      "Sbo": {
+        "p1": 1.55,
+        "p2": 2.16,
+        "seenAt": "2026-12-12T05:07:54.401Z",
+        "since": "2026-12-12T03:11:27.747Z"
       }
     }
   },
   {
     "id": "past-12185242",
-    "day": "daymin2",
+    "day": "daymin3",
     "date": "2026-12-09",
     "time": "14:10",
     "p1": "M. Kouame",
@@ -4230,7 +4305,7 @@
       "p1": 1.16,
       "p2": 4.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "bestOdds": {
       "p1": {
@@ -4241,7 +4316,7 @@
         "price": 5.2,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -5841,9 +5916,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -5854,12 +5929,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -5873,7 +5948,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "2-4, 2-4, 4-1, 4-3, 4-3",
+      "display": "2-4, 2-4, 4-1, 4-3(9), 4-3(7)",
       "sets": [
         {
           "p1": 2,
@@ -7504,7 +7579,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.214,
@@ -7544,7 +7619,7 @@
   },
   {
     "id": "past-12185243",
-    "day": "daymin2",
+    "day": "daymin3",
     "date": "2026-12-09",
     "time": "16:50",
     "p1": "R. Sakamoto",
@@ -7560,7 +7635,7 @@
       "p1": 1.53,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "bestOdds": {
       "p1": {
@@ -7571,7 +7646,7 @@
         "price": 2.47,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -9492,9 +9567,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -9505,12 +9580,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -10823,7 +10898,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.632,
@@ -10863,7 +10938,7 @@
   },
   {
     "id": "past-12185244",
-    "day": "daymin2",
+    "day": "daymin3",
     "date": "2026-12-09",
     "time": "19:40",
     "p1": "F. Cina",
@@ -10879,7 +10954,7 @@
       "p1": 1.83,
       "p2": 1.83,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "bestOdds": {
       "p1": {
@@ -10890,7 +10965,7 @@
         "price": 2.01,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -12811,9 +12886,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -12824,12 +12899,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -12843,7 +12918,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-2, 2-4, 2-4, 3-4",
+      "display": "4-2, 2-4, 2-4, 3-4(5)",
       "sets": [
         {
           "p1": 4,
@@ -14281,7 +14356,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 2.02,
@@ -14314,7 +14389,7 @@
   },
   {
     "id": "past-12185245",
-    "day": "daymin2",
+    "day": "daymin3",
     "date": "2026-12-09",
     "time": "21:40",
     "p1": "M. Landaluce",
@@ -14330,7 +14405,7 @@
       "p1": 1.44,
       "p2": 2.62,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "bestOdds": {
       "p1": {
@@ -14341,7 +14416,7 @@
         "price": 2.74,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2026-12-11T23:25:51.034Z"
+      "seenAt": "2026-12-12T05:07:39.531Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -16324,9 +16399,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -16337,12 +16412,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -17714,7 +17789,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.507,
@@ -17754,7 +17829,7 @@
   },
   {
     "id": "past-12185247",
-    "day": "yesterday",
+    "day": "daymin2",
     "date": "2026-12-10",
     "time": "19:40",
     "p1": "F. Cina",
@@ -17770,7 +17845,7 @@
       "p1": 1.53,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "bestOdds": {
       "p1": {
@@ -17781,7 +17856,7 @@
         "price": 2.69,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -19692,9 +19767,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -19705,12 +19780,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -19724,7 +19799,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "3-4, 3-4, 4-2, 1-4",
+      "display": "3-4(5), 3-4(5), 4-2, 1-4",
       "sets": [
         {
           "p1": 3,
@@ -21050,7 +21125,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.485,
@@ -21090,7 +21165,7 @@
   },
   {
     "id": "past-12185249",
-    "day": "yesterday",
+    "day": "daymin2",
     "date": "2026-12-10",
     "time": "15:35",
     "p1": "M. Kouame",
@@ -21106,7 +21181,7 @@
       "p1": 2,
       "p2": 1.72,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "bestOdds": {
       "p1": {
@@ -21117,7 +21192,7 @@
         "price": 1.81,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -22836,9 +22911,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -22849,12 +22924,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -23728,7 +23803,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.8,
@@ -23751,7 +23826,7 @@
   },
   {
     "id": "past-12185252",
-    "day": "yesterday",
+    "day": "daymin2",
     "date": "2026-12-10",
     "time": "21:45",
     "p1": "M. Landaluce",
@@ -23767,7 +23842,7 @@
       "p1": 1.5,
       "p2": 2.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "bestOdds": {
       "p1": {
@@ -23778,7 +23853,7 @@
         "price": 2.65,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -25782,9 +25857,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -25795,12 +25870,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -25814,7 +25889,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-1, 4-2, 4-3",
+      "display": "4-1, 4-2, 4-3(4)",
       "sets": [
         {
           "p1": 4,
@@ -27097,7 +27172,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.5,
@@ -27130,7 +27205,7 @@
   },
   {
     "id": "past-12185253",
-    "day": "yesterday",
+    "day": "daymin2",
     "date": "2026-12-10",
     "time": "14:10",
     "p1": "R. Sakamoto",
@@ -27146,7 +27221,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "bestOdds": {
       "p1": {
@@ -27157,7 +27232,7 @@
         "price": 3.15,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-11T23:25:59.094Z"
+      "seenAt": "2026-12-12T05:07:44.985Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -28959,9 +29034,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -28972,12 +29047,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -28991,7 +29066,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-3, 4-2, 4-1",
+      "display": "4-3(2), 4-2, 4-1",
       "sets": [
         {
           "p1": 4,
@@ -30246,7 +30321,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.446,
@@ -30280,7 +30355,7 @@
   },
   {
     "id": "past-12185246",
-    "day": "past",
+    "day": "yesterday",
     "date": "2026-12-11",
     "time": "21:25",
     "p1": "Dar. Blanch",
@@ -30296,7 +30371,7 @@
       "p1": 1.57,
       "p2": 2.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "bestOdds": {
       "p1": {
@@ -30307,7 +30382,7 @@
         "price": 2.52,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -32183,8 +32258,8 @@
     },
     "courtSpeed": null,
     "weather": {
-      "temperature": 24.9,
-      "windSpeed": 6.7,
+      "temperature": 25.1,
+      "windSpeed": 8.4,
       "humidity": 63,
       "source": "Open-Meteo",
       "historical": true,
@@ -32259,9 +32334,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -32272,12 +32347,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -33572,7 +33647,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.595,
@@ -33605,7 +33680,7 @@
   },
   {
     "id": "past-12185248",
-    "day": "past",
+    "day": "yesterday",
     "date": "2026-12-11",
     "time": "15:15",
     "p1": "M. Kouame",
@@ -33621,7 +33696,7 @@
       "p1": 2.1,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "bestOdds": {
       "p1": {
@@ -33632,7 +33707,7 @@
         "price": 1.75,
         "bookmaker": "Sbo"
       },
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -35485,9 +35560,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -35498,12 +35573,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -36979,7 +37054,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 2.07,
@@ -37008,7 +37083,7 @@
   },
   {
     "id": "past-12185250",
-    "day": "past",
+    "day": "yesterday",
     "date": "2026-12-11",
     "time": "14:05",
     "p1": "J. Kumstat",
@@ -37024,7 +37099,7 @@
       "p1": 1.14,
       "p2": 5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "bestOdds": {
       "p1": {
@@ -37035,7 +37110,7 @@
         "price": 5.8,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -38703,9 +38778,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -38716,12 +38791,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -40341,7 +40416,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.18,
@@ -40381,7 +40456,7 @@
   },
   {
     "id": "past-12185251",
-    "day": "past",
+    "day": "yesterday",
     "date": "2026-12-11",
     "time": "19:40",
     "p1": "M. Landaluce",
@@ -40397,7 +40472,7 @@
       "p1": 1.33,
       "p2": 3.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "bestOdds": {
       "p1": {
@@ -40408,7 +40483,7 @@
         "price": 3.84,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-11T23:26:05.318Z"
+      "seenAt": "2026-12-12T05:07:49.405Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -42272,8 +42347,8 @@
     },
     "courtSpeed": null,
     "weather": {
-      "temperature": 25.4,
-      "windSpeed": 6.1,
+      "temperature": 25.8,
+      "windSpeed": 7,
       "humidity": 62,
       "source": "Open-Meteo",
       "historical": true,
@@ -42348,9 +42423,9 @@
           "date": "2026-12-12",
           "dow": "Sat",
           "label": "Dec 12",
-          "code": 0,
+          "code": 1,
           "hi": 30,
-          "lo": 22,
+          "lo": 23,
           "rain": 0,
           "wind": 12,
           "humidity": 63,
@@ -42361,12 +42436,12 @@
           "date": "2026-12-13",
           "dow": "Sun",
           "label": "Dec 13",
-          "code": 1,
+          "code": 3,
           "hi": 30,
           "lo": 23,
           "rain": 0,
-          "wind": 16,
-          "humidity": 67,
+          "wind": 15,
+          "humidity": 69,
           "isMatch": false,
           "available": true
         }
@@ -43781,7 +43856,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-11T23:26:11.579Z"
+      "seenAt": "2026-12-12T05:07:54.401Z"
     },
     "pinClose": {
       "p1": 1.296,

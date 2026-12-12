@@ -202,3 +202,11 @@ end $$;
 
 revoke all on function drops_api.snapshot(integer) from public, anon, authenticated;
 grant execute on function drops_api.snapshot(integer) to drops_reader;
+
+-- founder 2026-12-12 ("Yes, grant read"): the service's line-markets read (stennisfy-drops/server.mjs LINE_SQL).
+-- SELECT on this one table only, no write; anon can already read it (line-prices-schema.sql).
+do $$ begin
+  if to_regclass('public.line_prices_current') is not null then
+    execute 'grant select on public.line_prices_current to drops_reader';
+  end if;
+end $$;
