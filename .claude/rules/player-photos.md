@@ -56,7 +56,10 @@ Stennisfy Model head, Dropping Odds rows, Tournament quotes.
 
 ## Map corrections (2026-10-22)
 
-- Removed: `2672` S. Travaglia — `TA12` is him, but ATP serves only its silhouette (no real headshot exists today).
+- `2672` S. Travaglia — `TA12` is him. His square headshot at ATP is the silhouette, but ATP's full-length photo
+  (`player-gladiator-headshot`) is real: since 2026-12-12 (owner) the head is cropped from it (`FULL_LENGTH` in
+  `tools/photos/fetch-headshots.mjs`; the probe reads the same file). Checked for all 1,521 silhouette players that day:
+  only TA12 had a real full-length photo.
 - Removed: `1307` A. Hernandez — `H346` is a different man (Alejandro Hernandez, b. 1977, MEX) and a silhouette. Our
   player (Venezuela, 21) has no ATP code in the 2,279-player ATP singles ranking, so no headshot could be found.
 - `1317` M. Damm: `D214` (Martin Damm Sr., b. 1972) -> `D0DT` (Martin Damm, b. 2003, USA).

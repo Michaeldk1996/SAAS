@@ -27,10 +27,11 @@ test('Kalshi: both books summed, per-player prices, half a book = no figure', ()
   const pair = kalshiEvents([mk('SHE', 'Ben Shelton', 0.45, 0.46), mk('PAU', 'Tommy Paul', 0.54, 0.55)]).get('KXATPMATCH-26NOV06SHEPAU');
   const r = kalshiRow('12177788', 'KXATPMATCH-26NOV06SHEPAU', pair, [BOOK([['0.45', '100']], [['0.54', '10']]), BOOK([['0.01', '1000']], [])], 'T');
   assert.equal(r.liquidity, 45 + 5.4 + 10);
-  assert.deepEqual(r.outcomes[1], { name: 'Ben Shelton', bid: 0.45, ask: 0.46, mid: 0.455 });   // tickers sorted: PAU, SHE
+  assert.deepEqual(r.outcomes[1], { name: 'Ben Shelton', bid: 0.45, ask: 0.46, mid: 0.455, liq: 10 });   // tickers sorted: PAU, SHE
+  assert.equal(r.outcomes[0].liq, 45 + 5.4, 'each player keeps the resting dollars on his own market');
   assert.equal(kalshiRow('1', 'E', pair, [BOOK([['0.4', '1']], []), null], 'T').liquidity, null);
   const bad = kalshiEvents([mk('SHE', 'A', 0, 1), mk('PAU', 'B', 0.5, 0.51)]).get('KXATPMATCH-26NOV06SHEPAU');
-  assert.deepEqual(kalshiRow('1', 'E', bad, [], 'T').outcomes[1], { name: 'A', bid: null, ask: null, mid: null });
+  assert.deepEqual(kalshiRow('1', 'E', bad, [], 'T').outcomes[1], { name: 'A', bid: null, ask: null, mid: null, liq: null });
   assert.equal(kalshiEvents([mk('SHE', 'A', 0.4, 0.5), mk('PAU', 'B', 0.5, 0.6, 'closed')]).size, 0, 'a closed leg = no event');
 });
 test('Polymarket: the match-winner market, mirrored second player, closed not open', () => {

@@ -20,8 +20,16 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   Market context head prints "Pinnacle (api-tennis) · read HH:MM" (`bookNow.Pncl.seenAt`, age on hover). Stale gate:
   `EDGE_PIN_STALE_MIN` = **120** (founder 2026-11-01): a read more than 120 min old dashes the model price with "Pinnacle
   quote stale (Xh)" (120 exactly still prices; measured 30 Oct: the live build carries a read ~56 min old the moment it
-  publishes); the bet105 row stays live beside it. **The model never falls back to the bet105 line as its anchor**
-  (founder 2026-11-01: ruled no) — a stale or missing api-tennis quote is a dash, never the derived line. **Test:**
+  publishes); the bet105 row stays live beside it. **No Pinnacle quote (owner 2026-12-12, "Do 1 and 2"; replaces the
+  1 Nov 2026 "never the bet105 line as anchor" ruling for the base only):** the base anchors 50/50 on Bet105's first
+  pre-match chart price, else Bet365's first sighting (`bookOpens.bet365`), = state 1 (`marketAnchorBooks.bet105Chart` /
+  `firstSeen`); no book at all = state 3, Elo-only. **A run that is not state 2 carries no value flag and no verdict**
+  (`value.flagsNeedPinnacle`; `stage3.noPinnacle.flagsDropped`; both sides read "No Pinnacle line yet"); the scope line
+  reads "base anchored on Bet105's first price, no Pinnacle line yet". State 2, the sharp reference and Sharp Value stay
+  the api-tennis Pinnacle quote only. Measured: the first price at Bet365 first seen lost 9.2% on 294 bets; on 479 early
+  prices a 50/50 blend scored 0.6349 v 0.6541; on the last run before the start (110 matches, replay) no difference
+  (0.6256 v 0.6268). **Layer log:** `build-admin-log.js` stores `modelLast` {state, book, base, adjusted, layers
+  [[id, shift]]} per match, refreshed each run (`tools/test-admin-log-layers.mjs`). **Test:**
   `tools/test-model-anchor-pncl.js` (+ mutants: bet105 standing in, no h2h-model file reading it),
   `test-ten418-model.mjs` "anchor label" / "stale gate" (120 / 121 min; the bet105 row live, no model price). Layers = `stage2.adjustments`, summed into `totalDeltaP1`; adjusted fair =
   `stage3.fair`.
@@ -147,6 +155,21 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   (the ones the page prices) get one. Click-to-generate needs a server endpoint — TEN-420. Pro sees the cached text + "Generated HH:MM" + "↻ Regenerate"; with none cached, the
   empty state + Generate; a failed generate keeps the empty state with "Couldn't generate the analysis. Try again." Free
   sees the Players paragraph and the shared Upgrade button only (no Regenerate, no stamp, nothing when none is cached).
+
+## Lists (owner 2026-12-12, "Agree" on a Before / After picture: a Match / Lists switch in the page head)
+- **Switch** `#edgeViewSw` (`.sm-sw`, the Market context switch's look) in the head card: **Match** = the page as it was;
+  **Lists** hides the rail (`.sm-cols.lists`) and draws two full-width cards. A row click opens that match in Match.
+- **Confidence** = the shown fair chance ≥ 70% **and** the run's sharp no-vig chance ≥ 70% (`EDGE_LIST`), highest first;
+  Best price = the higher of the sharp price and the page's Best soft. In the 12 Dec 2026 replay these are, one for one,
+  the "unsoftened 75%" picks: 132 picks, 81.1% won, average price 1.22 (about break-even: a list of likely winners).
+- **Value** = the run's own Sharp Value flag (`stage3.flags`, never recomputed, so a row always agrees with the match's
+  verdict pill), biggest first; **Strong** from 5 pts; Role = favourite / underdog by the sharp price. Replay: 326 picks,
+  the sharp price moved 0.41 pts toward them by the start.
+- **Off both lists:** no sharp price in the run (no flag at that stage), no model run, a started or finished match,
+  doubles, team events (Davis Cup, Next Gen, Laver Cup, United Cup). No value flag against a soft book.
+- The two track-record lines are fixed text from that replay (`EDGE_LIST_REC`); change them only with a new measurement.
+  The view ends with "18+ · Bet responsibly · Past results do not promise future results."
+- **Test:** `tools/test-model-lists.mjs` (the pick rule, read from the page's source).
 
 ## Pro gating
 - Free = the rail's own lock (`.is-locked`, set by `sfPlanLocks`); the page adds no rail code. Free sees the whole page,

@@ -110,6 +110,12 @@ function main() {
     const fair = entry.stage3 && entry.stage3.fair;
     const modelFair = fair && fair.p1 ? fair.p1.prob : null;
     const vs = board && board.valueSnapshot ? board.valueSnapshot : null;
+    // Owner 2026-12-12 (layer logging): the run's base stage and what each applied layer added, refreshed with
+    // modelFairLast, so every layer can be scored on results later. [layer id, shift for player one], 4 decimals.
+    const s1 = entry.stage1 && entry.stage1.baseState, s2 = entry.stage2;
+    const modelLast = s2 ? { state: s1 ? s1.state : null, book: s1 ? (s1.anchorBook || null) : null, base: entry.stage1.baseP1 != null ? entry.stage1.baseP1 : null,
+      adjusted: s2.adjustedP1 != null ? s2.adjustedP1 : null,
+      layers: (s2.adjustments || []).filter(a => a && a.applied && a.deltaP1).map(a => [a.id, Math.round(a.deltaP1 * 1e4) / 1e4]) } : null;
     const status = statusOf(board) === 'unknown' ? 'upcoming' : statusOf(board);
     const finalScore = status === 'finished' || status === 'interrupted' ? scoreOf(board) : null;
 
@@ -128,6 +134,7 @@ function main() {
         status,
         finalScore,
         modelFairLast: modelFair,        // refreshed each run (closing reference)
+        modelLast,                       // refreshed each run: base stage + each layer's shift
         lastSeen: nowTs,
       };
       log.flags[key] = row;
@@ -141,6 +148,7 @@ function main() {
       row.status = status;
       if ((status === 'finished' || status === 'interrupted') && !row.finalScore) row.finalScore = finalScore;
       if (modelFair != null) row.modelFairLast = modelFair;
+      if (modelLast) row.modelLast = modelLast;
       row.lastSeen = nowTs;
       refreshed++;
     }

@@ -14,7 +14,7 @@
  {
   "name": "line_grant",
   "required": true,
-  "sql": "do $$ declare v text; begin select string_agg(table_schema || '.' || table_name || ':' || privilege_type, ',' order by table_schema, table_name, privilege_type) into v from information_schema.role_table_grants where grantee = 'drops_reader'; if v is distinct from 'public.line_prices_current:SELECT' then raise exception 'drops_reader table privileges are %, expected public.line_prices_current:SELECT only', coalesce(v, 'none'); end if; end $$"
+  "sql": "do $$ declare v text; begin select string_agg(table_schema || '.' || table_name || ':' || privilege_type, ',' order by table_schema, table_name, privilege_type) into v from information_schema.role_table_grants where grantee = 'drops_reader'; if v is distinct from 'public.line_prices_current:SELECT' then raise exception 'drops_reader table privileges are %, expected public.line_prices_current:SELECT only', coalesce(v, 'none'); end if; select string_agg(policyname || ':' || cmd || ':' || array_to_string(roles, '+') || ':' || coalesce(qual, ''), ',' order by policyname) into v from pg_policies where schemaname = 'public' and tablename = 'line_prices_current' and 'drops_reader' = any(roles); if v is distinct from 'line_prices_current_drops_read:SELECT:drops_reader:true' then raise exception 'drops_reader policies on line_prices_current are %, expected line_prices_current_drops_read:SELECT:drops_reader:true only', coalesce(v, 'none'); end if; end $$"
  },
  {
   "name": "install_archive",

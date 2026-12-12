@@ -439,9 +439,10 @@ console.log('=== resolvePlayer Elo join: aliases + no-key fallback (TEN-263 foll
       && rc.stage3.calibration.applied === false && /capped/.test(rc.stage3.calibration.skipped || '')
       && near4(Math.max(rc.stage3.fair.p1.prob, rc.stage3.fair.p2.prob), rc.stage2.rankCeil.ceil)
       && !rc.stage3.flags.some(f => f.side === dog) && rc.stage3.cappedUnderdog && rc.stage3.cappedUnderdog.side === dog, rc.stage3);
-    cfg.calibration.skipCapped = false; cfg.value.noCappedUnderdogFlag = false;
+    ok('no Pinnacle anchor: no value flag at all, the dropped ones named (owner 2026-12-12)', rc.stage1.baseState.state !== 2 && rc.stage3.flags.length === 0 && rc.stage3.noPinnacle && rc.stage3.noPinnacle.flagsDropped.length > 0, rc.stage3);
+    cfg.calibration.skipCapped = false; cfg.value.noCappedUnderdogFlag = false; cfg.value.flagsNeedPinnacle = false;
     const rcOff = M.runModel(capM, { bestOf: 3 });
-    cfg.calibration.skipCapped = true; cfg.value.noCappedUnderdogFlag = true;
+    cfg.calibration.skipCapped = true; cfg.value.noCappedUnderdogFlag = true; cfg.value.flagsNeedPinnacle = true;
     [cfg.probCeilBothTop50, cfg.probCeilOneTop50, cfg.probCeil] = ceil0;
     ok('control: switches off = calibrated and the underdog flagged', rcOff.stage3.calibration.applied === true && rcOff.stage3.flags.some(f => f.side === dog), rcOff.stage3.flags);
   } else console.log('  SKIP engine checks: pinned players missing from player-profiles.json');

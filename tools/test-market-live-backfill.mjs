@@ -3,7 +3,7 @@
 // recorder's. Controls: each rule broken on purpose must change the answer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kalshiPoint, polyPoint, kalshiFlowOf, polyFlowOf, rebuild, LOOKBACK_S } from './market-live-backfill.mjs';
+import { kalshiPoint, polyPoint, kalshiFlowOf, polyFlowOf, polyHistory, rebuild, LOOKBACK_S } from './market-live-backfill.mjs';
 
 const LB = 1794425536;   // 2026-11-11T19:32:16Z (Kecmanovic v Rune, our live sighting's lower bound)
 const C = (end, bid, ask) => ({ end_period_ts: end, yes_bid: { close_dollars: String(bid) }, yes_ask: { close_dollars: String(ask) } });
@@ -56,4 +56,29 @@ test('CONTROL: a lookback rule removed would take a stale price', () => {
   const stale = [C(LB - LOOKBACK_S - 600, 0.5, 0.51)];
   assert.equal(kalshiPoint(stale, LB), null);
   assert.notEqual(kalshiPoint(stale, LB - LOOKBACK_S), null, 'the same candle inside the window is used');
+});
+test('rebuild (Polymarket, fixed answers): the new history address, its {timestamp, price} points, nothing past the start', async () => {
+  const urls = [];
+  const get = async (u) => {
+    urls.push(u);
+    if (u.includes('/events?slug=')) return [{ title: 'A vs B', markets: [{ question: 'A vs B', outcomes: '["A","B"]', clobTokenIds: '["11","22"]', conditionId: '0xc' }] }];
+    if (u.includes('/v2/prices-history')) return { data: u.includes('token_id=11')
+      ? [{ timestamp: LB - 120, price: 0.69, resolution_seconds: 60 }, { timestamp: LB - 60, price: 0.7, resolution_seconds: 60 }]
+      : [{ timestamp: LB - 90, price: 0.3, resolution_seconds: 60 }], pagination: { has_more: false } };
+    return { data: [], pagination: { has_more: false } };
+  };
+  const b = await rebuild({ venue: 'polymarket', ref: 'atp-a-b', started_at: '2026-11-11T19:32:16Z' }, get);
+  assert.deepEqual(b.outcomes.map((o) => [o.name, o.mid]), [['A', 0.7], ['B', 0.3]]);
+  assert.equal(b.read_at, new Date((LB - 90) * 1000).toISOString());
+  const h = urls.filter((u) => u.includes('prices-history'));
+  assert.equal(h.length, 2);
+  for (const u of h) { assert.match(u, /data-api\.polymarket\.com\/v2\/prices-history\?token_id=\d+&start=\d+&end=/); assert.ok(u.includes(`end=${LB + 1}`), 'end is exclusive: the start itself is still read'); }
+  assert.ok(!urls.some((u) => u.includes('clob.polymarket.com')), 'the retired address is never called');
+});
+test('polyHistory follows the cursor', async () => {
+  const pages = [{ data: [{ timestamp: 1, price: 0.5, resolution_seconds: 300 }], pagination: { has_more: true, next_cursor: 'c2' } },
+                 { data: [{ timestamp: 2, price: 0.6, resolution_seconds: 300 }], pagination: { has_more: false } }];
+  const urls = []; const h = await polyHistory('7', 0, 10, async (u) => { urls.push(u); return pages[urls.length - 1]; });
+  assert.deepEqual(h, [{ t: 1, p: 0.5, res: 300 }, { t: 2, p: 0.6, res: 300 }]);
+  assert.ok(urls[1].endsWith('&cursor=c2'));
 });

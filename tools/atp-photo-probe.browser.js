@@ -11,6 +11,7 @@
 (async () => {
   const ALIASES_URL = 'https://app.stennisfy.com/player-atp-aliases.json';
   const PLACEHOLDERS = [{ sha1_16: 'd027bd09f6529734', bytes: 4729, what: "ATP's grey silhouette (served with HTTP 200 for H346 and TA12)" }];
+  const FULL_LENGTH = { TA12: 1 };   // only a full-length photo at ATP: probe that one (crop: tools/photos/fetch-headshots.mjs)
   const aliases = await (await fetch(ALIASES_URL, { cache: 'no-store' })).json();
   const codes = [...new Set(Object.values(aliases))].sort();
   const sha = async (b) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', b))).map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -18,7 +19,7 @@
   const photos = {};
   for (let i = 0; i < codes.length; i += 25) {
     await Promise.all(codes.slice(i, i + 25).map(async (c) => {
-      const r = await within(fetch('/-/media/alias/player-headshot/' + c, { cache: 'no-store' }), 15000);
+      const r = await within(fetch('/-/media/alias/' + (FULL_LENGTH[c] ? 'player-gladiator-headshot/' + c.toLowerCase() : 'player-headshot/' + c), { cache: 'no-store' }), 15000);
       const b = await r.arrayBuffer();
       const h = await within(fetch('/en/-/www/players/hero/' + c + '?v=1').then((x) => x.json()), 15000);
       photos[c] = { status: r.status, bytes: b.byteLength, sha1_16: (await sha(b)).slice(0, 16),
