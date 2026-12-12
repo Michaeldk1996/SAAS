@@ -33710,10 +33710,16 @@ window.DatabaseTab = (function(){
   function db2Fold(x){ return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(); }
   function db2WhoIndex(idx){
     if(DB2_WHO_IX && DB2_WHO_IXN===idx.length) return DB2_WHO_IX;
-    var ix={};
+    var ix={}, fx={};
     idx.forEach(function(p){ var w=db2Fold(p.name).split(' '); if(w.length<2) return;
-      for(var i=1;i<w.length;i++){ var k=w.slice(i).join(' ')+'|'+w[0].charAt(0); (ix[k]||(ix[k]=[])).push(p); } });
-    DB2_WHO_IX=ix; DB2_WHO_IXN=idx.length; return ix;
+      for(var i=1;i<w.length;i++){ var k=w.slice(i).join(' ')+'|'+w[0].charAt(0); (ix[k]||(ix[k]=[])).push(p); }
+      // fallback, read only when the keys above find no one (owner 2026-12-12): the standings list some players first name
+      // last ("Martin Etcheverry Tomas"), so a 3+ word name is also keyed turned round ("etcheverry|t", "martin etcheverry|t")
+      // shortcut: a last word ending in -ez is a Spanish second surname ("Mario Gonzalez Fernandez"), never turned; extend if a
+      // wrong photo shows up
+      if(w.length>2 && !/ez$/.test(w[w.length-1])){ var f=[w[w.length-1]].concat(w.slice(0,-1));
+        for(var j=1;j<f.length;j++){ var k2=f.slice(j).join(' ')+'|'+f[0].charAt(0); (fx[k2]||(fx[k2]=[])).push(p); } } });
+    ix.__fx=fx; DB2_WHO_IX=ix; DB2_WHO_IXN=idx.length; return ix;
   }
   function db2Who0(td){
     var idx=(typeof sfGlobalPlayerIndex==='function') ? sfGlobalPlayerIndex() : null;
@@ -33722,7 +33728,8 @@ window.DatabaseTab = (function(){
     if((m=/^(.+?)\s+([A-Z][A-Za-z\-]*\.(?:[A-Z][A-Za-z]*\.)*)$/.exec(nm))){ sur=m[1]; ini=m[2].charAt(0); }
     else if((m=/^([A-Z][A-Za-z\-]*\.(?:\s?[A-Z][A-Za-z]*\.)*)\s+(.+)$/.exec(nm))){ sur=m[2]; ini=m[1].charAt(0); }
     else return null;
-    var hits=db2WhoIndex(idx)[db2Fold(sur)+'|'+ini.toLowerCase()] || [];
+    var wi=db2WhoIndex(idx), k=db2Fold(sur)+'|'+ini.toLowerCase(), hits=wi[k] || [];
+    if(!hits.length) hits=wi.__fx[k] || [];   // one match only, never a guess between two players
     return hits.length===1 ? hits[0] : null;
   }
   // owner 2026-12-01: the Database shows a player as "A. Zverev" on the one-click button, the filter tag, the page title and the
