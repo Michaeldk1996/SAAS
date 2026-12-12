@@ -12774,7 +12774,8 @@ function edgeMatchHeadHtml(m, e){
   const tour = edgeEventName((m && m.tour) || (e && e.match && e.match.tour));
   const surf = edgeCap((m && m.surface) || (e && e.match && e.match.surface) || '');
   const rnd = edgeRoundFull(edgeRoundCode(m, e));
-  const bo = (e && e.match && e.match.bestOf) || (m && m.bestOf);
+  // Next Gen and UTS are not best of 3 or 5 standard sets; the model sends 3 for every non-slam, so the format is a dash
+  const bo = /next ?gen|\buts\b|ultimate tennis showdown/i.test(tour) ? null : (e && e.match && e.match.bestOf) || (m && m.bestOf);
   const tag = (l, v) => `<span class="sm-tag"><span class="l">${l}</span><span class="v">${edgeEsc(v || '—')}</span></span>`;
   const pairLink = (keys.p1 != null && keys.p2 != null)
     ? `<a href="?a=${encodeURIComponent(keys.p1)}&amp;b=${encodeURIComponent(keys.p2)}" onclick="edgeGoH2H(event,'${edgeJs(keys.p1)}','${edgeJs(keys.p2)}')">Head to Head <span class="c">›</span></a>` : '';
