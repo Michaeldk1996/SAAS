@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T02:23:15.389Z",
+ "generatedAt": "2026-12-12T03:21:45.829Z",
  "tournaments": [
   {
    "key": "2793",
@@ -13,7 +13,7 @@
     "report": 12
    },
    "latestTimestamp": "2026-12-11T23:26:11.481Z",
-   "updatedAt": "2026-12-12T02:23:15.389Z"
+   "updatedAt": "2026-12-12T03:21:45.829Z"
   },
   {
    "key": "tour",
@@ -329,7 +329,7 @@
     "endedAt": "2026-12-11T22:08:29.785Z"
    },
    "category": "Statistics",
-   "text": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.\n\nBlanch: W: 26 / UE: 22 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
+   "text": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count.\n\nBlanch: W: 26 / UE: 22 | DR: 2.09\n\nSchwaerzler: W: 19 / UE: 31 | DR: 0.48",
    "ms": {
     "a": "Dar. Blanch",
     "b": "J. J. Schwaerzler",
@@ -397,11 +397,30 @@
      ]
     ]
    },
-   "baseText": "Blanch beat Schwaerzler in their first meeting, 4-1, 2-4, 4-3, 4-3.",
+   "baseText": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count.",
    "rating": [
     "Blanch: W: 26 / UE: 22 | DR: 2.09",
     "Schwaerzler: W: 19 / UE: 31 | DR: 0.48"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-11T20:25:00.000Z",
+    "sheetHash": "985fd1ccc366a982",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 38272,
+     "output": 4258,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-3\" is not on the sheet"
+    ],
+    "body": "Once Schwaerzler had broken early in the second set to level the match, nobody broke again, and Blanch edged both of the closing sets 4–3 to win 4–1, 2–4, 4–3, 4–3. It was the first Next Gen Finals appearance for both players.\n\nThe start belonged to Blanch. After losing the opening game, he won the next 4. He broke for 2–1, then needed two break points before he broke again for 4–1. Schwaerzler answered straight away. He broke in the first game of the second set, kept that lead and took the set 4–2.\n\nFrom there the serve ruled. Neither player was broken in the third or the fourth set, and both times Blanch came out on top, 4–3.\n\nFor me, his serve is what carried him through those two close sets. Schwaerzler never got a look at Blanch's first serve: Blanch won 89% of his first-serve points and faced only one break point in the whole match. It is the same story as against Cina earlier this week, when he won 85% of his first-serve points.\n\nA solid win, with a dominance ratio of 2.09. Despite two sets this close, Blanch won far more points than Schwaerzler. Kumstat is next. He looks in great shape after beating Basile in straight sets, where he won 95% of his first-serve points. With two first serves this strong, chances on return will be rare, and every break point will count."
+   },
    "fields": {
     "score": "4-1, 2-4, 4-3, 4-3",
     "round": null,
@@ -441,10 +460,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "adbf0b2629680145",
+   "sourceHash": "c083bf0a6ae59cf8",
    "publishedAt": "2026-12-11T22:20:59.673Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 3,
+   "revisedAt": "2026-12-12T03:21:45.829Z",
+   "revision": 4,
    "file": "news-ticker/2793-2026.json"
   },
   {
