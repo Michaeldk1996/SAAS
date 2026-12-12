@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:05:03.531Z",
+ "generatedAt": "2026-12-12T22:26:49.477Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,8 @@
     "report": 14,
     "fact": 4
    },
-   "latestTimestamp": "2026-12-12T21:53:20.093Z",
-   "updatedAt": "2026-12-12T22:05:03.531Z"
+   "latestTimestamp": "2026-12-12T22:12:52.826Z",
+   "updatedAt": "2026-12-12T22:26:49.477Z"
   },
   {
    "key": "mto",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-12T21:53:20.093Z",
+   "timestamp": "2026-12-12T22:12:52.826Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "512f75f53c3a2a98",
+   "sourceHash": "0d78ddb3c3945d97",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-12T22:05:03.531Z",
-   "revision": 5,
+   "revisedAt": "2026-12-12T22:26:49.477Z",
+   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -276,13 +276,13 @@
      ],
      [
       "1st serve in",
-      58,
+      57,
       63,
       "%"
      ],
      [
       "1st serve points won",
-      78,
+      77,
       81,
       "%"
      ],
@@ -351,10 +351,10 @@
    "sourceUrl": "pbp/12186216.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "bb64f8a8271167c6",
+   "sourceHash": "94e78411b57bf324",
    "publishedAt": "2026-12-12T21:46:32.023Z",
-   "revisedAt": "2026-12-12T22:05:03.531Z",
-   "revision": 1,
+   "revisedAt": "2026-12-12T22:26:49.477Z",
+   "revision": 2,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -376,7 +376,7 @@
     "endedAt": "2026-12-12T19:50:19.094Z"
    },
    "category": "Statistics",
-   "text": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.\n\nLandaluce: W: 18 / UE: 21 | DR: 1.44\n\nSakamoto: W: 18 / UE: 30 | DR: 0.69",
+   "text": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.\n\nLandaluce: W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: W: 13 / UE: 28 | DR: 0.69",
    "ms": {
     "a": "M. Landaluce",
     "b": "R. Sakamoto",
@@ -407,14 +407,14 @@
      ],
      [
       "1st serve in",
-      72,
-      65,
+      71,
+      64,
       "%"
      ],
      [
       "1st serve points won",
       80,
-      71,
+      70,
       "%"
      ],
      [
@@ -425,20 +425,20 @@
      ],
      [
       "Ratio W/UE",
-      0.86,
-      0.6,
+      1.13,
+      0.46,
       "2"
      ],
      [
       "Winners / point",
       0.13,
-      0.13,
+      0.09,
       "2"
      ],
      [
       "Unforced / point",
-      0.15,
-      0.21,
+      0.11,
+      0.2,
       "2",
       1
      ]
@@ -446,8 +446,8 @@
    },
    "baseText": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.",
    "rating": [
-    "Landaluce: W: 18 / UE: 21 | DR: 1.44",
-    "Sakamoto: W: 18 / UE: 30 | DR: 0.69"
+    "Landaluce: W: 18 / UE: 16 | DR: 1.44",
+    "Sakamoto: W: 13 / UE: 28 | DR: 0.69"
    ],
    "fields": {
     "score": "4-0, 3-4, 4-2, 4-3",
@@ -463,7 +463,7 @@
       "player": "winner",
       "tone": "good",
       "metric": "firstIn",
-      "value": 72,
+      "value": 71,
       "baseline": 63,
       "scope": "last52",
       "surface": "Hard",
@@ -474,8 +474,8 @@
       "tone": "good",
       "metric": "firstWon",
       "value": 80,
-      "won": 41,
-      "total": 51,
+      "won": 40,
+      "total": 50,
       "baseline": 72,
       "scope": "last52",
       "surface": "Hard",
@@ -487,27 +487,20 @@
       "metric": "breakPoints",
       "saved": 3,
       "faced": 3
-     },
-     {
-      "player": "loser",
-      "tone": "bad",
-      "metric": "winnersErrors",
-      "winners": 18,
-      "unforcedErrors": 30
      }
     ],
     "winner": {
      "aces": 8,
      "winners": 18,
-     "unforcedErrors": 21,
+     "unforcedErrors": 16,
      "breakPointsSaved": 3,
      "breakPointsFaced": 3,
      "breakPointsSource": "box score"
     },
     "loser": {
      "aces": 2,
-     "winners": 18,
-     "unforcedErrors": 30,
+     "winners": 13,
+     "unforcedErrors": 28,
      "breakPointsSaved": 2,
      "breakPointsFaced": 5,
      "breakPointsSource": "box score"
@@ -517,10 +510,10 @@
    "sourceUrl": "pbp/12186217.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "1c4879382f380387",
+   "sourceHash": "ed96e36a1bf036d2",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-12T21:46:32.023Z",
-   "revision": 1,
+   "revisedAt": "2026-12-12T22:26:49.477Z",
+   "revision": 2,
    "file": "news-ticker/2793-2026.json"
   },
   {
