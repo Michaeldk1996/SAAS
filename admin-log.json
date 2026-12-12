@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-12T12:55:31.515Z",
+ "updated": "2026-12-12T13:14:06.333Z",
  "runs": [
-  {
-   "ts": "2026-11-06T01:19:04.498Z",
-   "run": "42139669156",
-   "priced": 38,
-   "logged": 1525,
-   "flagged": 36,
-   "newlyLogged": 0,
-   "newlyFrozen": 1
-  },
   {
    "ts": "2026-11-06T01:42:00.572Z",
    "run": "42141974032",
@@ -17996,6 +17987,15 @@
   {
    "ts": "2026-12-12T12:55:31.515Z",
    "run": "48974370455",
+   "priced": 10,
+   "logged": 1598,
+   "flagged": 10,
+   "newlyLogged": 0,
+   "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-12T13:14:06.333Z",
+   "run": "48976248637",
    "priced": 10,
    "logged": 1598,
    "flagged": 10,
@@ -41222,7 +41222,7 @@
    "status": "finished",
    "finalScore": "2-4, 2-4, 4-1, 4-3(9), 4-3(7)",
    "modelFairLast": 0.7694,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41271,7 +41271,7 @@
    "status": "finished",
    "finalScore": "1-4, 1-4, 1-4",
    "modelFairLast": 0.5836,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41316,7 +41316,7 @@
    "status": "finished",
    "finalScore": "4-1, 4-2, 4-2",
    "modelFairLast": 0.6562,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41381,7 +41381,7 @@
    "status": "finished",
    "finalScore": "3-4(5), 3-4(5), 4-2, 1-4",
    "modelFairLast": 0.6629,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41434,7 +41434,7 @@
    "status": "finished",
    "finalScore": "3-4(4), 2-4, 1-4",
    "modelFairLast": 0.4054,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41491,7 +41491,7 @@
    "status": "finished",
    "finalScore": "0-4, 1-4, 2-4",
    "modelFairLast": 0.4494,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41544,7 +41544,7 @@
    "status": "finished",
    "finalScore": "4-1, 4-0, 4-1",
    "modelFairLast": 0.9055,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41609,7 +41609,7 @@
    "status": "finished",
    "finalScore": "4-3(9), 4-0, 4-3(3)",
    "modelFairLast": 0.6029,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41674,7 +41674,7 @@
    "status": "finished",
    "finalScore": "4-3(2), 4-2, 4-1",
    "modelFairLast": 0.7699,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
@@ -41726,13 +41726,13 @@
    "firstSeen": "2026-12-11T23:24:03.359Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.5503,
-   "lastSeen": "2026-12-12T12:55:31.515Z",
+   "modelFairLast": 0.5568,
+   "lastSeen": "2026-12-12T13:14:06.333Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
-    "base": 0.5365,
-    "adjusted": 0.5652,
+    "base": 0.5449,
+    "adjusted": 0.5736,
     "layers": [
      [
       1,
