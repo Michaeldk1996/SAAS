@@ -32,6 +32,7 @@ test('CONTROL: without the placeholder rule the open would be the placeholder', 
 
 const board = [{ id: 'k1', p1: 'O. Roca Batalla', p2: 'A. Guillen Meza', date: '2026-12-11' }];
 const startOf = () => Date.parse('2026-12-11T17:30:00Z'), START = Date.parse('2026-12-11T17:30:00Z') / 1000;
+const actualOf = () => START * 1000, NOW = Date.parse('2026-12-12T08:00:00Z');
 test('polyRows (fixed answers): joined card → real open, close before the start, traded money, the other side = 1 − p', async () => {
   const urls = [];
   const get = async (u) => {
@@ -44,7 +45,10 @@ test('polyRows (fixed answers): joined card → real open, close before the star
       { outcome: 'Oriol Roca Batalla', side: 'BUY', size: 999, price: 0.9, timestamp: START + 60 }], pagination: { has_more: false } };
     return { data: [...P(REAL), { t: START - 600, p: 0.665, res: 300 }, { t: START + 300, p: 0.9, res: 300 }].map((x) => ({ timestamp: x.t, price: x.p, resolution_seconds: x.res })), pagination: { has_more: false } };
   };
-  const { rows } = await polyRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get);
+  const { rows } = await polyRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get, actualOf, NOW);
+  const lists = urls.filter((u) => u.includes('closed=true'));
+  assert.ok(lists.length > 1 && lists.every((u) => /start_date_min=\d{4}-\d\d-\d\dT00:00:00Z&start_date_max=/.test(u)) && rows.length === 1, 'listed week by week, the same match never twice');
+  assert.equal(rows[0].startSource, 'actual');
   assert.equal(rows.length, 1);
   const r = rows[0];
   assert.deepEqual([r.event_key, r.venue, r.ref, r.traded], ['k1', 'polymarket', 'atp-batalla-meza-2026-12-11', 51546]);
@@ -62,7 +66,9 @@ test('kalshiRows (fixed answers): a wide or one-sided hour is not a price; the 1
     if (u.includes('period_interval=60')) return { candlesticks: [C(START - 18000, 0.04, 0.96), C(START - 14400, 0.66, 0.70), C(START - 10800, 0.67, 0.69), C(START - 7200, 0.68, 0.70)] };
     return { candlesticks: [C(START - 60, 0.66, 0.67)] };
   };
-  const { rows } = await kalshiRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get);
+  const { rows } = await kalshiRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get, actualOf);
+  const sched = (await kalshiRows(board, startOf, Date.parse('2026-11-01T00:00:00Z'), get)).rows[0];
+  assert.deepEqual([sched.startSource, sched.close, !!sched.open], ['scheduled', null, true], 'no actual start: an open, never a close');
   assert.equal(rows.length, 1);
   assert.deepEqual([rows[0].open['Oriol Roca Batalla'], rows[0].open.res, rows[0].traded], [0.68, 3600, 150]);
   assert.deepEqual([rows[0].close['Oriol Roca Batalla'], rows[0].close.res], [0.665, 60]);

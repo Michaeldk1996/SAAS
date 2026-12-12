@@ -7,9 +7,10 @@
 //          0.49–0.50 placeholder for some minutes before the real price arrives (measured 12 Dec 2026: 0.49, 0.50, 0.50,
 //          then 0.685); when the first held price is that placeholder and another held price more than 5 cents away
 //          appears within the hour, the open is that second one.
-//   close  the last price at or before the venue's scheduled start.
-//          shortcut: the scheduled start, not our own live sighting (older cards have none); a match that starts EARLY
-//          would give an in-play close. Upgrade: pass the real start per card once the archive table has it.
+//   close  the last price at or before the ACTUAL start (captured-closes-pinnacle.json `trueStart`), never the venue's
+//          scheduled one: on the first live run (12 Dec 2026, Kalshi) matches began a median 112 min before the scheduled
+//          time for the 24 closes that read 95%+, and 171 min before it for the 88 with no close at all.
+//          A match with no actual start gets an open (cut at the scheduled start) and NO close.
 //   res    each price's own bucket width in seconds. The venues thin old history (Polymarket: 5-min for 60 days,
 //          30-min for 90, then 3 h / 12 h), so a reader must filter on it; a 12-hour "close" is not a close.
 //   money  Polymarket: the match-winner market's total traded, dollars (includes in-play); Kalshi: contracts traded.
@@ -17,7 +18,7 @@
 //          market-live-backfill.mjs); null when the trade history could not be read whole.
 //          Resting liquidity at the start is not in either venue's history; only the live recorder can keep it.
 // The other player's price is 1 − this one (a mid, not a quote to bet at).
-// Args: --days N (default 60) --board admin-log.json --out prediction-history.json
+// Args: --days N (default 60) --board admin-log.json --starts captured-closes-pinnacle.json --out prediction-history.json
 import fs from 'node:fs';
 import { polyMatches, joinBoard, cardStartMs, ATP_SERIES } from './polymarket-volume.mjs';
 import { kalshiMatches, KALSHI, SERIES } from './kalshi-volume.mjs';
@@ -52,14 +53,21 @@ const flowOf = async (row, startS, get) => {
   try { const f = (await rebuild({ venue: row.venue, ref: row.ref, started_at: iso(startS) }, get)).flow; return f ? f.byName : null; } catch { return null; }
 };
 
-export async function polyRows(board, startOf, cutoffMs, get = getJson) {
-  const events = [];
-  for (let off = 0; off < 8000; off += 100) {
-    const page = await get(`${GAMMA}/events?series_id=${ATP_SERIES}&closed=true&limit=100&offset=${off}&order=startDate&ascending=false`);
-    if (!Array.isArray(page)) throw new Error('closed events: not a list');
-    events.push(...page);
-    if (page.length < 100 || page.every((e) => Date.parse(e.startDate || '') < cutoffMs - 7 * 86400e3)) break;
+// The start to cut at: the actual one when we have it, else the venue's scheduled one (then there is no close)
+const cut = (ek, schedS, actualOf) => { const a = Math.floor(actualOf(ek) / 1000); return Number.isFinite(a) ? { startS: a, actual: true } : { startS: schedS, actual: false }; };
+
+export async function polyRows(board, startOf, cutoffMs, get = getJson, actualOf = () => NaN, nowMs = Date.now()) {
+  // One week of listing dates per request run: Gamma answers HTTP 422 past offset 2000 (12 Dec 2026)
+  const seen = new Map(), day = (ms) => new Date(ms).toISOString().slice(0, 10) + 'T00:00:00Z';
+  for (let from = cutoffMs - 7 * 86400e3; from < nowMs; from += 7 * 86400e3) {
+    for (let off = 0; off <= 2000; off += 100) {
+      const page = await get(`${GAMMA}/events?series_id=${ATP_SERIES}&closed=true&limit=100&offset=${off}&order=startDate&ascending=false&start_date_min=${day(from)}&start_date_max=${day(from + 8 * 86400e3)}`);
+      if (!Array.isArray(page)) throw new Error('closed events: not a list');
+      for (const e of page) seen.set(e.slug, e);
+      if (page.length < 100) break;
+    }
   }
+  const events = [...seen.values()];
   const bySlug = new Map(events.map((e) => [e.slug, e]));
   const { byEvent, ambiguous } = joinBoard(board, polyMatches(events), startOf);
   const rows = [];
@@ -68,11 +76,11 @@ export async function polyRows(board, startOf, cutoffMs, get = getJson) {
     const row = { event_key: ek, venue: 'polymarket', ref: j.slug, traded: j.volumeMl, tradedAllMarkets: j.volume };
     try {
       const [a, b] = JSON.parse(mk.outcomes), [tok] = JSON.parse(mk.clobTokenIds);
-      const startS = Math.floor((Date.parse(mk.gameStartTime || '') || Date.parse(e.startTime || '')) / 1000);
+      const { startS, actual } = cut(ek, Math.floor((Date.parse(mk.gameStartTime || '') || Date.parse(e.startTime || '')) / 1000), actualOf);
       if (!Number.isFinite(startS)) throw new Error('no scheduled start');
       const from = Math.max(Math.floor(Date.parse(mk.createdAt || e.createdAt || '') / 1000) || 0, startS - RANGE_S);
       const pts = await polyHistory(tok, from, startS, get);
-      Object.assign(row, { start: iso(startS), open: side(realOpen(pts), a, b), close: side(closeAt(pts, startS), a, b), points: pts.length });
+      Object.assign(row, { start: iso(startS), startSource: actual ? 'actual' : 'scheduled', open: side(realOpen(pts), a, b), close: actual ? side(closeAt(pts, startS), a, b) : null, points: pts.length });
       row.tradedByPlayer = await flowOf(row, startS, get);
     } catch (err) { row.why = String(err.message || err).slice(0, 120); }
     rows.push(row);
@@ -80,7 +88,7 @@ export async function polyRows(board, startOf, cutoffMs, get = getJson) {
   return { rows, ambiguous, listed: events.length };
 }
 
-export async function kalshiRows(board, startOf, cutoffMs, get = getJson) {
+export async function kalshiRows(board, startOf, cutoffMs, get = getJson, actualOf = () => NaN) {
   const markets = [];
   for (const st of ['settled', 'closed']) {
     let cursor = '';
@@ -100,7 +108,7 @@ export async function kalshiRows(board, startOf, cutoffMs, get = getJson) {
     const m = bySlug.get(j.slug), tk = m.tickers[0], [a, b] = [m.a, m.b];
     const row = { event_key: ek, venue: 'kalshi', ref: j.slug, traded: m.volume };
     try {
-      const startS = Math.floor(m.startMs / 1000);
+      const { startS, actual } = cut(ek, Math.floor(m.startMs / 1000), actualOf);
       if (!Number.isFinite(startS)) throw new Error('no scheduled start');
       const from = Math.max(Math.floor(Date.parse(byTicker.get(tk).open_time || '') / 1000) || 0, startS - RANGE_S);
       const hour = await get(`${KALSHI}/series/${SERIES}/markets/${tk}/candlesticks?start_ts=${from}&end_ts=${startS}&period_interval=60`);
@@ -111,7 +119,7 @@ export async function kalshiRows(board, startOf, cutoffMs, get = getJson) {
       let fine = null;
       try { fine = kalshiPoint((await get(`${KALSHI}/series/${SERIES}/markets/${tk}/candlesticks?start_ts=${startS - LOOKBACK_S}&end_ts=${startS}&period_interval=1`)).candlesticks, startS); } catch { fine = null; }
       const close = fine && fine.ask - fine.bid <= MAX_SPREAD ? { t: fine.t, p: fine.mid, res: 60 } : closeAt(pts, startS);
-      Object.assign(row, { start: iso(startS), open: side(realOpen(pts), a, b), close: side(close, a, b), points: pts.length });
+      Object.assign(row, { start: iso(startS), startSource: actual ? 'actual' : 'scheduled', open: side(realOpen(pts), a, b), close: actual ? side(close, a, b) : null, points: pts.length });
       row.tradedByPlayer = await flowOf(row, startS, get);
     } catch (err) { row.why = String(err.message || err).slice(0, 120); }
     rows.push(row);
@@ -127,13 +135,16 @@ async function main() {
   const flags = Object.values(JSON.parse(fs.readFileSync(boardPath, 'utf8')).flags || {});
   const board = flags.filter((f) => f && f.key && f.p1 && f.p2 && String(f.date) >= cutDay).map((f) => ({ id: String(f.key), p1: f.p1, p2: f.p2, date: f.date }));
   const startOf = (m) => cardStartMs(m, berlinWallMs);
+  const starts = new Map();
+  try { for (const r of JSON.parse(fs.readFileSync(arg('--starts', 'captured-closes-pinnacle.json'), 'utf8')).rows || []) if (r && r.trueStart) starts.set(String(r.eventKey), Date.parse(r.trueStart)); } catch { /* no file: every row is 'scheduled', no closes */ }
+  const actualOf = (ek) => (starts.has(String(ek)) ? starts.get(String(ek)) : NaN);
   const out = { generatedAt: new Date().toISOString(), days, cards: board.length, venues: {}, rows: [] };
   for (const [name, fn] of [['polymarket', polyRows], ['kalshi', kalshiRows]]) {
     try {
-      const v = await fn(board, startOf, cutoffMs);
+      const v = await fn(board, startOf, cutoffMs, getJson, actualOf);
       out.rows.push(...v.rows);
       const has = (k, max) => v.rows.filter((r) => r[k] && (max == null || (r[k].res != null && r[k].res <= max))).length;
-      out.venues[name] = { listed: v.listed, joined: v.rows.length, ambiguous: v.ambiguous, failed: v.rows.filter((r) => r.why).length,
+      out.venues[name] = { listed: v.listed, joined: v.rows.length, ambiguous: v.ambiguous, failed: v.rows.filter((r) => r.why).length, actualStart: v.rows.filter((r) => r.startSource === 'actual').length,
         open: has('open'), close: has('close'), closeWithin5Min: has('close', 300), closeWithin30Min: has('close', 1800) };
     } catch (e) { out.venues[name] = { error: String(e.message || e).slice(0, 200) }; console.log(`::warning::${name}: ${out.venues[name].error}`); }
     console.log(name, JSON.stringify(out.venues[name]));
