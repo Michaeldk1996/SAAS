@@ -1,8 +1,8 @@
 {
  "_meta": {
   "task": "TEN-103 — api-tennis-native DNA ratings; TEN-319 — daily rebuild off the deployed roster, true percentiles",
-  "generatedAt": "2026-12-12T22:41:40.337Z",
-  "source": "api-tennis box scores, ATP main-tour singles (event_type 265), 2024-03-06..2026-12-12 — NO Sackmann/TML",
+  "generatedAt": "2026-12-13T07:44:33.028Z",
+  "source": "api-tennis box scores, ATP main-tour singles (event_type 265), 2024-03-06..2026-12-13 — NO Sackmann/TML",
   "scopes": {
    "last52": "matches within 364d of player's most-recent match (last52From..latestMatch)",
    "sinceBase": "all data since 2024-03-06 (shown as \"Since Mar 2024\")"
@@ -18,7 +18,7 @@
   "roster": {
    "source": "deployed",
    "from": "player-index.json hasProfile (names: player-profiles.json, else profiles/<key>.json)",
-   "fetchedAt": "2026-12-12T22:13:03.919Z",
+   "fetchedAt": "2026-12-13T07:20:26.451Z",
    "players": 746
   },
   "rosterSize": 746,
@@ -6970,12 +6970,12 @@
     "2025-12-24",
     "2026-12-02"
    ],
-   "fixturesSeen": 12839,
+   "fixturesSeen": 12840,
    "playerMatchesIngested": 21934,
    "playerMatchesWithoutSurface": 626,
    "distinctPlayersInCorpus": 744
   },
-  "wallClockMs": 44159
+  "wallClockMs": 33804
  },
  "players": [
   {
