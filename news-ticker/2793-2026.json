@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-13T19:39:18.634Z",
+ "updatedAt": "2026-12-13T20:02:32.510Z",
  "items": [
   {
    "id": "conditions-2793-2026-12-13",
@@ -11,17 +11,48 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-13T19:28:43.114Z",
+   "timestamp": "2026-12-13T19:47:38.998Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 15 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 54 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "571a8add1c25dce5",
+   "sourceHash": "89b7f39b1d8cf551",
    "publishedAt": "2026-12-13T17:53:58.387Z",
-   "revisedAt": "2026-12-13T19:39:18.634Z",
-   "revision": 5
+   "revisedAt": "2026-12-13T20:02:32.510Z",
+   "revision": 6
+  },
+  {
+   "id": "quote-50d659b388bbc3",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": "17463",
+   "player": "M. Landaluce",
+   "opponent": "Dar. Blanch",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T17:45:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating Dar. Blanch",
+   "eventKey": "12186363",
+   "won": true,
+   "text": "It was a fantastic day. The whole week was excellent for me",
+   "originalText": "Es war ein fantastischer Tag. Die ganze Woche war für mich hervorragend",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/next-gen-atp-finals-martin-landaluce-sichert-sich-den-titel",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On winning the Next Gen ATP Finals title",
+   "setting": "in his interview after beating Blanch in the final",
+   "sourceHash": "13056a165157cb46",
+   "publishedAt": "2026-12-13T20:02:32.510Z"
   },
   {
    "id": "report-12186363",
@@ -42,7 +73,7 @@
     "endedAt": "2026-12-13T17:39:41.751Z"
    },
    "category": "Statistics",
-   "text": "Landaluce beat Blanch for the 2nd time in 2 meetings, 4-0, 4-2, 3-4, 4-2 in the final.\n\nLandaluce: W: 19 / UE: 16 | DR: 1.78\n\nBlanch: W: 23 / UE: 0 | DR: 0.56",
+   "text": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way.\n\nLandaluce: W: 19 / UE: 16 | DR: 1.78\n\nBlanch: W: 23 / UE: 0 | DR: 0.56",
    "ms": {
     "a": "M. Landaluce",
     "b": "Dar. Blanch",
@@ -104,7 +135,7 @@
      ]
     ]
    },
-   "baseText": "Landaluce beat Blanch for the 2nd time in 2 meetings, 4-0, 4-2, 3-4, 4-2 in the final.",
+   "baseText": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way.",
    "rating": [
     "Landaluce: W: 19 / UE: 16 | DR: 1.78",
     "Blanch: W: 23 / UE: 0 | DR: 0.56"
@@ -115,6 +146,22 @@
     "We do not know the reason.",
     "Maybe something to follow up for the next tournaments of Blanch."
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-13T16:10:00.000Z",
+    "sheetHash": "e8c9425e489584aa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 18641,
+     "output": 3212,
+     "calls": 1
+    },
+    "body": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way."
+   },
    "fields": {
     "score": "4-0, 4-2, 3-4, 4-2",
     "round": "final",
@@ -181,10 +228,10 @@
    "sourceUrl": "pbp/12186363.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "b2d91872e1ed54f7",
+   "sourceHash": "892c583e982e46cc",
    "publishedAt": "2026-12-13T17:53:58.387Z",
-   "revisedAt": "2026-12-13T19:39:18.634Z",
-   "revision": 2
+   "revisedAt": "2026-12-13T20:02:32.510Z",
+   "revision": 3
   },
   {
    "id": "conditions-2793-2026-12-12",
