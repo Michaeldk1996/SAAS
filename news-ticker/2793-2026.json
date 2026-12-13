@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-13T07:32:04.399Z",
+ "updatedAt": "2026-12-13T08:13:22.678Z",
  "items": [
   {
    "id": "conditions-2793-2026-12-12",
@@ -42,7 +42,7 @@
     "endedAt": "2026-12-12T21:32:39.789Z"
    },
    "category": "Statistics",
-   "text": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.\n\nBlanch: W: 20 / UE: 13 | DR: 1.10\n\nKumstat: W: 26 / UE: 29 | DR: 0.91",
+   "text": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.\n\nBlanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10\n\nKumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91",
    "ms": {
     "a": "Dar. Blanch",
     "b": "J. Kumstat",
@@ -72,6 +72,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.2,
+      8.9,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      36,
+      40,
+      "%"
+     ],
+     [
       "1st serve in",
       57,
       63,
@@ -88,6 +100,18 @@
       66,
       50,
       "%"
+     ],
+     [
+      "Return quality",
+      6.2,
+      6,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      33,
+      21,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -112,9 +136,72 @@
    },
    "baseText": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.",
    "rating": [
-    "Blanch: W: 20 / UE: 13 | DR: 1.10",
-    "Kumstat: W: 26 / UE: 29 | DR: 0.91"
+    "Blanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10",
+    "Kumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 7.2,
+     "serveQuality": 8.9,
+     "unreturnedPct": 40,
+     "firstInPct": 63,
+     "firstWonPct": 80,
+     "secondWonPct": 50,
+     "secondSpeed": 172,
+     "returnQuality": 6,
+     "fhWinners": 11,
+     "bhWinners": 4,
+     "fhUnforced": 18,
+     "bhUnforced": 8,
+     "forcedErrors": 20,
+     "baselineWon": 21,
+     "under9Won": 60,
+     "over9Won": 4,
+     "bpWon": [
+      1,
+      3
+     ],
+     "netWon": [
+      13,
+      19
+     ]
+    },
+    "p2": {
+     "performance": 7.6,
+     "serveQuality": 8.2,
+     "unreturnedPct": 36,
+     "firstInPct": 57,
+     "firstWonPct": 77,
+     "secondWonPct": 66,
+     "secondSpeed": 166,
+     "returnQuality": 6.2,
+     "fhWinners": 13,
+     "bhWinners": 2,
+     "fhUnforced": 4,
+     "bhUnforced": 8,
+     "forcedErrors": 25,
+     "baselineWon": 33,
+     "under9Won": 67,
+     "over9Won": 2,
+     "bpWon": [
+      2,
+      5
+     ],
+     "netWon": [
+      5,
+      9
+     ]
+    },
+    "postedAt": "2026-12-12T21:57:13.000Z",
+    "readAt": "2026-12-13T07:55:06.188Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131871019480633370",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 0
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -167,10 +254,10 @@
    "sourceUrl": "pbp/12186216.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "f5c632fbdb7a0de4",
+   "sourceHash": "cc6da8c6106501fd",
    "publishedAt": "2026-12-12T21:46:32.023Z",
-   "revisedAt": "2026-12-13T02:44:19.564Z",
-   "revision": 3
+   "revisedAt": "2026-12-13T08:13:22.678Z",
+   "revision": 4
   },
   {
    "id": "report-12186217",
@@ -191,7 +278,7 @@
     "endedAt": "2026-12-12T19:50:19.094Z"
    },
    "category": "Statistics",
-   "text": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.\n\nLandaluce: W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: W: 13 / UE: 28 | DR: 0.69",
+   "text": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.\n\nLandaluce: performance rating 8.0 | W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: performance rating 6.9 | W: 13 / UE: 28 | DR: 0.69",
    "ms": {
     "a": "M. Landaluce",
     "b": "R. Sakamoto",
@@ -221,6 +308,18 @@
       "dr"
      ],
      [
+      "Serve quality",
+      8.8,
+      8.5,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      36,
+      28,
+      "%"
+     ],
+     [
       "1st serve in",
       71,
       64,
@@ -237,6 +336,18 @@
       60,
       50,
       "%"
+     ],
+     [
+      "Return quality",
+      7.9,
+      7.2,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      45,
+      28,
+      "0"
      ],
      [
       "Ratio W/UE",
@@ -261,9 +372,72 @@
    },
    "baseText": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.",
    "rating": [
-    "Landaluce: W: 18 / UE: 16 | DR: 1.44",
-    "Sakamoto: W: 13 / UE: 28 | DR: 0.69"
+    "Landaluce: performance rating 8.0 | W: 18 / UE: 16 | DR: 1.44",
+    "Sakamoto: performance rating 6.9 | W: 13 / UE: 28 | DR: 0.69"
    ],
+   "shotStats": {
+    "p1": {
+     "performance": 8,
+     "serveQuality": 8.8,
+     "unreturnedPct": 36,
+     "firstInPct": 71,
+     "firstWonPct": 80,
+     "secondWonPct": 60,
+     "secondSpeed": 162,
+     "returnQuality": 7.9,
+     "fhWinners": 7,
+     "bhWinners": 4,
+     "fhUnforced": 12,
+     "bhUnforced": 8,
+     "forcedErrors": 25,
+     "baselineWon": 45,
+     "under9Won": 74,
+     "over9Won": 5,
+     "bpWon": [
+      3,
+      5
+     ],
+     "netWon": [
+      1,
+      4
+     ]
+    },
+    "p2": {
+     "performance": 6.9,
+     "serveQuality": 8.5,
+     "unreturnedPct": 28,
+     "firstInPct": 64,
+     "firstWonPct": 70,
+     "secondWonPct": 50,
+     "secondSpeed": 176,
+     "returnQuality": 7.2,
+     "fhWinners": 12,
+     "bhWinners": 4,
+     "fhUnforced": 14,
+     "bhUnforced": 16,
+     "forcedErrors": 29,
+     "baselineWon": 28,
+     "under9Won": 63,
+     "over9Won": 1,
+     "bpWon": [
+      0,
+      3
+     ],
+     "netWon": [
+      14,
+      17
+     ]
+    },
+    "postedAt": "2026-12-12T21:46:58.000Z",
+    "readAt": "2026-12-13T07:55:06.188Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131868439056879652",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 5
+    }
+   },
    "composed": {
     "version": 4,
     "rules": 8,
@@ -345,10 +519,10 @@
    "sourceUrl": "pbp/12186217.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "85ca63a479762679",
+   "sourceHash": "24247552d886633c",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T00:56:42.637Z",
-   "revision": 3
+   "revisedAt": "2026-12-13T08:13:22.678Z",
+   "revision": 4
   },
   {
    "id": "conditions-2793-2026-12-11",
