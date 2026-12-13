@@ -31,7 +31,9 @@ const MEAN_SHARE = 0.625;
 // tour players' first five matches back, 2000-2025: 95 points short after 90-180 days (1,049 matches), 111 after
 // 180-365 (483), 206 after a year or more (122). Applied once, at the first match back, and only from June 2024:
 // before that the pool has no Challenger results, so a gap there may be a spell on the Challenger tour.
-const BREAK_DAYS = 90, BREAK_COST = 100, LONG_BREAK_DAYS = 365, LONG_BREAK_COST = 200, BREAK_FROM = '2024-06-01';
+// Half of the measured size (owner 13 Dec 2026, "Agree" to a lighter cost): at full size the rating predicted worse
+// (0.6255 against 0.6234 with no cost, 5,396 tour matches 2025-2026); at half it predicts the same (0.6235).
+const BREAK_DAYS = 90, BREAK_COST = 50, LONG_BREAK_DAYS = 365, LONG_BREAK_COST = 100, BREAK_FROM = '2024-06-01';
 const MIN_MATCHES = 20, ACTIVE_DAYS = 365, MIN_RECENT = 10,   // listed = 20 matches in all and 10 in the last 52 weeks
   IDLE_RESET_DAYS = 3 * 365, DEDUP_DAYS = 16;
 

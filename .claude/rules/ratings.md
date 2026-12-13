@@ -16,7 +16,8 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   Challenger match from 1 Mar 2024 — then the season results cache):
   each update is scaled by the winner's share of games, shown on the weekly list's scale. Listed = 20 matches in all
   and 10 in the last 52 weeks. The games share is divided by its average (0.625), so an ordinary win moves the rating
-  like a normal Elo. A break of 90+ days costs 100 points, 200 after a year, charged once: while the player is away, and
+  like a normal Elo. A break of 90+ days costs 50 points, 100 after a year (half the measured size: at full size the rating predicted
+  worse, at half the same as with none), charged once: while the player is away, and
   from the first match back (sized on our own
   history; from June 2024 only). Both owner 13 Dec 2026, after Draper and Dimitrov sat far too high. The line under the board title
   reads "Elo (games won), results to <date>"; the "?" says Challenger matches count from March 2024 only. A missing file = dashes. The switch
