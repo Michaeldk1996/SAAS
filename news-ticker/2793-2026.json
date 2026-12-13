@@ -2,7 +2,7 @@
  "tournament": "Next Gen Finals - Jeddah",
  "tournamentKey": "2793",
  "season": "2026",
- "updatedAt": "2026-12-13T20:42:18.714Z",
+ "updatedAt": "2026-12-13T21:02:29.614Z",
  "items": [
   {
    "id": "conditions-2793-2026-12-13",
@@ -11,17 +11,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-13T20:31:22.614Z",
+   "timestamp": "2026-12-13T20:51:37.922Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 15 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 54 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "1b5b61aeb81dc02e",
+   "sourceHash": "6a55fba592b5d785",
    "publishedAt": "2026-12-13T17:53:58.387Z",
-   "revisedAt": "2026-12-13T20:42:18.714Z",
-   "revision": 8
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 9
   },
   {
    "id": "quote-50d659b388bbc3",
@@ -180,7 +180,7 @@
       "baseline": 63,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      },
      {
       "player": "winner",
@@ -189,10 +189,10 @@
       "value": 86,
       "won": 37,
       "total": 43,
-      "baseline": 72,
+      "baseline": 73,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      },
      {
       "player": "winner",
@@ -201,10 +201,10 @@
       "value": 35,
       "won": 17,
       "total": 49,
-      "baseline": 25,
+      "baseline": 26,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      }
     ],
     "winner": {
@@ -228,10 +228,10 @@
    "sourceUrl": "pbp/12186363.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "892c583e982e46cc",
+   "sourceHash": "83bb1f12d0adf165",
    "publishedAt": "2026-12-13T17:53:58.387Z",
-   "revisedAt": "2026-12-13T20:02:32.510Z",
-   "revision": 3
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 4
   },
   {
    "id": "conditions-2793-2026-12-12",
@@ -705,7 +705,7 @@
       "baseline": 63,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      },
      {
       "player": "winner",
@@ -713,11 +713,7 @@
       "metric": "firstWon",
       "value": 80,
       "won": 40,
-      "total": 50,
-      "baseline": 72,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 22
+      "total": 50
      },
      {
       "player": "winner",
@@ -748,10 +744,10 @@
    "sourceUrl": "pbp/12186217.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "24247552d886633c",
+   "sourceHash": "eca4d1af417003a6",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T17:53:58.387Z",
-   "revision": 6
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 7
   },
   {
    "id": "conditions-2793-2026-12-11",
@@ -1337,10 +1333,10 @@
       "value": 39,
       "won": 14,
       "total": 36,
-      "baseline": 25,
+      "baseline": 26,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      }
     ],
     "winner": {
@@ -1364,10 +1360,10 @@
    "sourceUrl": "pbp/12185251.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "7b7c30e7c8e72712",
+   "sourceHash": "e14601480980418c",
    "publishedAt": "2026-12-11T20:23:24.004Z",
-   "revisedAt": "2026-12-13T17:53:58.387Z",
-   "revision": 7
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 8
   },
   {
    "id": "report-12185248",
@@ -2193,7 +2189,7 @@
       "baseline": 63,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      },
      {
       "player": "winner",
@@ -2232,10 +2228,10 @@
    "sourceUrl": "pbp/12185252.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "b785c02c64098d7b",
+   "sourceHash": "bedf353d29823c3e",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-13T19:39:18.634Z",
-   "revision": 8
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 9
   },
   {
    "id": "report-12185247",
@@ -3196,21 +3192,31 @@
     "standouts": [
      {
       "player": "winner",
-      "tone": "good",
+      "tone": null,
       "metric": "firstIn",
       "value": 79,
       "baseline": 63,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      },
      {
       "player": "winner",
-      "tone": "good",
+      "tone": null,
       "metric": "firstWon",
       "value": 65,
       "won": 24,
-      "total": 37
+      "total": 37,
+      "baseline": 73,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 23
+     },
+     {
+      "player": "winner",
+      "tone": "bad",
+      "metric": "watch",
+      "of": "firstWon"
      },
      {
       "player": "winner",
@@ -3222,7 +3228,7 @@
       "baseline": 50,
       "scope": "last52",
       "surface": "Hard",
-      "n": 22
+      "n": 23
      }
     ],
     "winner": {
@@ -3246,10 +3252,10 @@
    "sourceUrl": "pbp/12185245.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "93e5de2c6977e569",
+   "sourceHash": "784f5bd5ba22f379",
    "publishedAt": "2026-12-09T22:11:07.418Z",
-   "revisedAt": "2026-12-13T17:53:58.387Z",
-   "revision": 8
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 9
   },
   {
    "id": "report-12185244",
