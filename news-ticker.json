@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T02:22:58.599Z",
+ "generatedAt": "2026-12-13T02:44:19.564Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,8 @@
     "report": 14,
     "fact": 4
    },
-   "latestTimestamp": "2026-12-13T02:11:19.365Z",
-   "updatedAt": "2026-12-13T02:22:58.599Z"
+   "latestTimestamp": "2026-12-13T02:30:27.910Z",
+   "updatedAt": "2026-12-13T02:44:19.564Z"
   },
   {
    "key": "mto",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-13T02:11:19.365Z",
+   "timestamp": "2026-12-13T02:30:27.910Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "baf3e4b735183a13",
+   "sourceHash": "8536162b57b2550e",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T02:22:58.599Z",
-   "revision": 17,
+   "revisedAt": "2026-12-13T02:44:19.564Z",
+   "revision": 18,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -245,7 +245,7 @@
     "endedAt": "2026-12-12T21:32:39.789Z"
    },
    "category": "Statistics",
-   "text": "Blanch beat Kumstat in their first meeting, 1-4, 4-1, 4-3, 4-2 in the semi-finals.\n\nBlanch: W: 20 / UE: 13 | DR: 1.10\n\nKumstat: W: 26 / UE: 29 | DR: 0.91",
+   "text": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.\n\nBlanch: W: 20 / UE: 13 | DR: 1.10\n\nKumstat: W: 26 / UE: 29 | DR: 0.91",
    "ms": {
     "a": "Dar. Blanch",
     "b": "J. Kumstat",
@@ -313,11 +313,30 @@
      ]
     ]
    },
-   "baseText": "Blanch beat Kumstat in their first meeting, 1-4, 4-1, 4-3, 4-2 in the semi-finals.",
+   "baseText": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.",
    "rating": [
     "Blanch: W: 20 / UE: 13 | DR: 1.10",
     "Kumstat: W: 26 / UE: 29 | DR: 0.91"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-12T20:10:00.000Z",
+    "sheetHash": "2046d164e669846c",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37926,
+     "output": 3376,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-3\" is not on the sheet"
+    ],
+    "body": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final."
+   },
    "fields": {
     "score": "1-4, 4-1, 4-3, 4-2",
     "round": "semi-finals",
@@ -351,10 +370,10 @@
    "sourceUrl": "pbp/12186216.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "94e78411b57bf324",
+   "sourceHash": "f5c632fbdb7a0de4",
    "publishedAt": "2026-12-12T21:46:32.023Z",
-   "revisedAt": "2026-12-12T22:26:49.477Z",
-   "revision": 2,
+   "revisedAt": "2026-12-13T02:44:19.564Z",
+   "revision": 3,
    "file": "news-ticker/2793-2026.json"
   },
   {
