@@ -1,6 +1,6 @@
 // Elo (games won): the pure builder behind elo-games.json (tools/build-games-elo.mjs).
 import assert from 'node:assert/strict';
-import { buildGamesElo, eloKey } from './build-games-elo.mjs';
+import { buildGamesElo, eloKey, archiveResult } from './build-games-elo.mjs';
 
 assert.equal(eloKey('Félix Auger-Aliassime'), 'aliassime|f');
 assert.equal(eloKey('A. de Minaur'), eloKey('Alex de Minaur'));
@@ -21,10 +21,17 @@ assert.equal(r.elo['wide|a'].all.rank, 1);
 assert.ok(r.elo['wide|a'].hard && !r.elo['wide|a'].clay, 'a surface figure needs 10 matches on that surface');
 assert.ok(!r.bySurnameElo.wide && !r.bySurnameElo.close, 'a shared surname is never a fallback');
 
-// under 20 matches, or no match in the last 365 days: not listed
+// under 20 matches, or under 10 in the last 52 weeks: not listed
 const thin = buildGamesElo([...rows, { date: '2026-03-25', w: 'Eli New', l: 'Adam Wide', gw: 12, gl: 4, surface: 'hard' },
   ...Array.from({ length: 25 }, (_, i) => ({ date: `2024-01-${String(i + 1).padStart(2, '0')}`, w: 'Finn Gone', l: 'Gus Gone', gw: 12, gl: 6, surface: 'hard' }))], null);
 assert.ok(!thin.elo['new|e'] && !thin.elo['gone|f'] && thin.elo['wide|a']);
+
+// our own archive: a set's score is its last game's running score; an unfinished match is no result
+const set = (a, b) => ({ games: [{ score: '1 - 0' }, { score: a + ' - ' + b }] });
+assert.deepEqual(archiveResult({ tn: 'ATP Rome', sets: [set(4, 6), set(6, 3), set(6, 7)] }), { p1won: false, pairs: [[6, 4], [3, 6], [7, 6]] });
+assert.equal(archiveResult({ tn: 'ATP Rome', sets: [set(6, 4), set(2, 1)] }), null, 'retired in the second set');
+assert.equal(archiveResult({ tn: 'Wimbledon', sets: [set(6, 4), set(6, 4)] }), null, 'two sets do not win a Grand Slam match');
+assert.ok(archiveResult({ tn: 'Wimbledon', q: true, sets: [set(6, 4), set(6, 4)] }), 'its qualifying is best of three');
 
 // retirements-by-score never reach the builder; a match under 12 games (unfinished) is dropped here
 assert.equal(buildGamesElo([{ date: '2026-01-01', w: 'A B', l: 'C D', gw: 3, gl: 0 }], null).count, 0);
@@ -36,7 +43,7 @@ assert.equal(few.elo['wide|a'].all.rating, r.elo['wide|a'].all.rating);
 const many = [], curMany = { elo: {} };
 for (let p = 0; p < 40; p++) for (let i = 0; i < 25; i++) many.push({ date: `2026-02-${String(i + 1).padStart(2, '0')}`, w: `P${p} Win${p}`, l: `Q${p} Lose${p}`, gw: 12, gl: 2 + (p % 5) });
 const base = buildGamesElo(many, null);
-Object.keys(base.elo).forEach((k, i) => { curMany.elo[k] = { all: { rating: 1900 + i } }; });
+Object.keys(base.elo).forEach((k, i) => { curMany.elo[k] = { all: { rating: 1900 + i, rank: i + 1 } }; });
 const scaled = buildGamesElo(many, curMany), vals = Object.values(scaled.elo).map(x => x.all.rating);
 const mean = vals.reduce((t, v) => t + v, 0) / vals.length, want = Object.values(curMany.elo).reduce((t, v) => t + v.all.rating, 0) / vals.length;
 assert.ok(Math.abs(mean - want) < 1, 'rescaled to the weekly list’s mean');

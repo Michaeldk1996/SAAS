@@ -12,9 +12,11 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   board lists its rows on both. **Test:** `test-ten262.mjs` "eloDash" (mutant: the Last 52 gate back).
 - **Elo switch: Elo · Elo (games won)** (owner 13 Dec 2026), on the board head of Overview and Elo, right of the board
   pills, same pill look. "Elo" (default) is the weekly Tennis Abstract list. "Elo (games won)" is our own rating
-  (`elo-games.json`, `tools/build-games-elo.mjs`, built in the daily styles refresh from TML + the season results cache):
-  each update is scaled by the winner's share of games, shown on the weekly list's scale. Tour level only, no Challengers:
-  the line under the board title ("Elo (games won): tour matches only, results to <date>") and the "?" say so. A missing file = dashes. The switch
+  (`elo-games.json`, `tools/build-games-elo.mjs`, built in the daily styles refresh from TML to early 2024, then our own `boxscore-archive/` — every ATP and
+  Challenger match from 1 Mar 2024 — then the season results cache):
+  each update is scaled by the winner's share of games, shown on the weekly list's scale. Listed = 20 matches in all
+  and 10 in the last 52 weeks. The line under the board title
+  reads "Elo (games won), results to <date>"; the "?" says Challenger matches count from March 2024 only. A missing file = dashes. The switch
   moves the board and the compare card only; no other page and **not the model** reads this rating. Tested 13 Dec 2026 on
   6,517 matches: it predicts no better than the weekly Elo; kept as a view, retest end of January 2027.
   **Test:** `tools/test-games-elo.mjs`.

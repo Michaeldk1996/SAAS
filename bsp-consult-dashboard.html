@@ -29788,7 +29788,7 @@ window.DatabaseTab = (function(){
   // Elo (games won): what it is, how far it reaches, and its known gap (no Challenger results).
   function ratEloGamesNote(){
     if(!ELOG) return 'Elo (games won) has not been built yet.';
-    return 'Elo (games won) is our own rating from tour-level results through '+ELOG.through+': a win by a wide games margin moves it more than a narrow one. Challenger matches are not counted, so newer players can sit too low.';
+    return 'Elo (games won) is our own rating from our match results through '+ELOG.through+': a win by a wide games margin moves it more than a narrow one. Tour matches count from 2000, Challenger matches from March 2024.';
   }
 
   // Column dictionaries. `k` is the path inside the scope node; a column with
@@ -31353,7 +31353,7 @@ window.DatabaseTab = (function(){
     var board=state.ratBoard, card=el('div','db2-card db2-rboard');
     var pool = board==='overview' ? ratPool() : ratBoardPool(board);
     var head=el('div','db2-rbhead');
-    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+' · all players'+((board==='overview'||board==='elo') && state.ratElo==='games' ? ' · Elo (games won): tour matches only'+(ELOG?', results to '+esc(ELOG.through):', not built yet') : '')+'</div>'));
+    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+' · all players'+((board==='overview'||board==='elo') && state.ratElo==='games' ? ' · Elo (games won)'+(ELOG?', results to '+esc(ELOG.through):': not built yet') : '')+'</div>'));
     var hr=el('div','db2-rbhr'), trk=el('span','db2-track db2-rbtrack');
     DB2_RBOARDS.forEach(function(t){ var b=el('button','db2-pill db2-rbpill'+(board===t[0]?' on':''), t[1]); b.type='button';
       b.onclick=function(){ state.ratBoard=t[0]; state.r2Sort=null; state.r2Dir='desc'; render(); }; trk.appendChild(b); });
