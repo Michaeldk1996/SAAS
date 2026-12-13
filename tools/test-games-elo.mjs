@@ -42,6 +42,9 @@ assert.ok(archiveResult({ tn: 'Wimbledon', q: true, sets: [set(6, 4), set(6, 4)]
   // ten wins after the return win part of it back, so the gaps are smaller than 100 / 200
   assert.ok(near - half >= 20 && near - half <= 100, 'a 6-month break: ' + (near - half));
   assert.ok(near - year > near - half && near - year <= 200, 'a year out costs more: ' + (near - year));
+  // away right now: the cost shows before the comeback (the last match of the pool is someone else's, 5 months on)
+  const idle = [...mk('2025-04-20'), ...Array.from({ length: 25 }, (_, i) => ({ date: `2025-09-${String(i + 1).padStart(2, '0')}`, w: 'Ned Busy', l: 'Oto Busy', gw: 12, gl: 6 }))];
+  assert.equal(near - buildGamesElo(idle, null).elo['away|h'].all.rating, 100, 'out for 5 months, not back yet');
   assert.equal(buildGamesElo(mk('2025-04-20').map(m => ({ ...m, date: m.date.replace('2025', '2023') })), null).elo['away|h'].all.rating,
     buildGamesElo(mk('2025-09-20').map(m => ({ ...m, date: m.date.replace('2025', '2023') })), null).elo['away|h'].all.rating, 'no deduction before June 2024');
 }

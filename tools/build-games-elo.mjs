@@ -73,6 +73,13 @@ export function buildGamesElo(rows, current) {
     for (const p of [W, L]) if (p.n.all >= MIN_MATCHES && p.r.all > p.peak) { p.peak = p.r.all; p.peakMonth = m.date.slice(0, 7); }
   }
   if (!through) return { through: null, count: 0, elo: {}, bySurnameElo: {}, names: {} };
+  // A player who is away right now carries the break cost already (owner 13 Dec 2026: Korda 20th, out since March).
+  // Every build starts from zero, so the first match back charges it once, not twice.
+  const end = day(through);
+  if (through >= BREAK_FROM) for (const p of P.values()) {
+    const cost = end - p.last < BREAK_DAYS ? 0 : end - p.last < LONG_BREAK_DAYS ? BREAK_COST : LONG_BREAK_COST;
+    if (cost) for (const s of Object.keys(p.r)) p.r[s] -= cost;
+  }
   const live = [...P].filter(([, p]) => p.n.all >= MIN_MATCHES && p.days.filter(d => day(through) - d <= ACTIVE_DAYS).length >= MIN_RECENT);
   // a surface figure = half overall, half that surface alone (the weekly list blends the same way); 10+ matches there
   const raw = (p, s) => (s === 'all' ? p.r.all : (p.n[s] || 0) >= 10 ? (p.r.all + p.r[s]) / 2 : null);
