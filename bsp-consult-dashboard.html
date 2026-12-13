@@ -29413,7 +29413,7 @@ window.DatabaseTab = (function(){
       // showRankBand as built-but-never-mounted, so no state key is minted.
       // These live in freshState, not at module level, because a second mount
       // must not inherit or overwrite the standalone page's compare set.
-      ratSurf:'All', ratScope:'last52', ratBoard:'overview', ratSel:[], ratQ:'',
+      ratSurf:'All', ratScope:'last52', ratBoard:'overview', ratElo:'ta', ratSel:[], ratQ:'',
       ratSortKey:'elo', ratSortDir:'desc',
       // TEN-260 Part A.2 · Mental Edge view: 'atp' | 'chall' | 'both'. The
       // founder's ruled default is ATP + Challenger as a simple sum of counts.
@@ -29609,12 +29609,12 @@ window.DatabaseTab = (function(){
   // Both are loaded lazily, on first paint of the Ratings tab only, for the same
   // reason database-yield-players.json is lazy: the base page payload is the
   // bottleneck and a reader who never opens this tab must not pay for it.
-  var RAT_URL='./surface-ratings.json', ELO_URL='./elo-ratings.json', RETIRED_URL='./retired-players.json';
+  var RAT_URL='./surface-ratings.json', ELO_URL='./elo-ratings.json', ELOG_URL='./elo-games.json', RETIRED_URL='./retired-players.json';
   // RETIRED: name -> true for every entry in retired-players.json (TEN-254
   // ruling 4, built TEN-260 Part A.1), or null when the file did not load.
   // null is NOT "nobody retired": the board says the list failed rather than
   // quietly putting retired players back on it.
-  var RAT=null, ELO=null, RETIRED=null, ratPromise=null;
+  var RAT=null, ELO=null, ELOG=null, RETIRED=null, ratPromise=null;
   function loadRatings(){
     if(ratPromise) return ratPromise;
     ratPromise = Promise.all([
@@ -29626,8 +29626,10 @@ window.DatabaseTab = (function(){
       fetch(ELO_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
       // Its own failure domain too: a missing list must not take the board down,
       // and it must not be read as an empty list either (see RETIRED above).
-      fetch(RETIRED_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
-    ]).then(function(a){ RAT=a[0]; ELO=a[1]; RETIRED=ratRetiredSet(a[2]); return a; })
+      fetch(RETIRED_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+      // Elo (games won), owner 13 Dec 2026: our own second rating (tools/build-games-elo.mjs). Missing = dashes.
+      fetch(ELOG_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(a){ RAT=a[0]; ELO=a[1]; RETIRED=ratRetiredSet(a[2]); ELOG=a[3]; return a; })
       .catch(function(e){ ratPromise=null; throw e; });   // transient failures stay retryable
     return ratPromise;
   }
@@ -29651,11 +29653,12 @@ window.DatabaseTab = (function(){
   // for tokens the scrape itself proved unique (bySurnameElo is built that way),
   // so it cannot silently hand one player another player's rating.
   function ratEloRec(name){
-    if(!ELO) return null;
+    var E = state.ratElo==='games' ? ELOG : ELO;   // the Elo switch on the board head picks the store
+    if(!E) return null;
     var k=ratEloKey(name);
-    if(k && ELO.elo && ELO.elo[k]) return ELO.elo[k];
+    if(k && E.elo && E.elo[k]) return E.elo[k];
     var t=ratLastTok(name);
-    if(t && ELO.bySurnameElo && ELO.bySurnameElo[t]) return ELO.bySurnameElo[t];
+    if(t && E.bySurnameElo && E.bySurnameElo[t]) return E.bySurnameElo[t];
     return null;
   }
 
@@ -29782,6 +29785,11 @@ window.DatabaseTab = (function(){
   // column as a 52-week figure.
   // TEN-399 R2 item 2: one short line.
   var ELO_CAVEAT='Elo is this week\u2019s rating from a weekly external list (Tennis Abstract), the same figure on Last 52 weeks and Career.';
+  // Elo (games won): what it is, how far it reaches, and its known gap (no Challenger results).
+  function ratEloGamesNote(){
+    if(!ELOG) return 'Elo (games won) has not been built yet.';
+    return 'Elo (games won) is our own rating from tour-level results through '+ELOG.through+': a win by a wide games margin moves it more than a narrow one. Challenger matches are not counted, so newer players can sit too low.';
+  }
 
   // Column dictionaries. `k` is the path inside the scope node; a column with
   // `k:null` is NOT WIRED - we hold no field for it - and every one of its cells
@@ -31345,12 +31353,19 @@ window.DatabaseTab = (function(){
     var board=state.ratBoard, card=el('div','db2-card db2-rboard');
     var pool = board==='overview' ? ratPool() : ratBoardPool(board);
     var head=el('div','db2-rbhead');
-    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+' · all players</div>'));
+    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+' · all players'+((board==='overview'||board==='elo') && state.ratElo==='games' ? ' · Elo (games won): tour matches only'+(ELOG?', results to '+esc(ELOG.through):', not built yet') : '')+'</div>'));
     var hr=el('div','db2-rbhr'), trk=el('span','db2-track db2-rbtrack');
     DB2_RBOARDS.forEach(function(t){ var b=el('button','db2-pill db2-rbpill'+(board===t[0]?' on':''), t[1]); b.type='button';
       b.onclick=function(){ state.ratBoard=t[0]; state.r2Sort=null; state.r2Dir='desc'; render(); }; trk.appendChild(b); });
     hr.appendChild(trk);
-    hr.appendChild(el('span','db2-q db2-q16','?')).title='Elo is this week’s rating from a weekly external list (Tennis Abstract), the same on Last 52 weeks and Career. Serve, return and under-pressure are built from our ATP match archive, with Challenger matches added for players thin at tour level. Higher is better in every column. Click a column head to sort. Press + on a row to compare up to four players. Matches is the number of matches behind the serve rating. Players under '+RAT_GATE+' matches and retired players are not listed.';
+    // Elo switch (owner 13 Dec 2026): the weekly list, or our own Elo that counts games won. Only where Elo shows.
+    if(board==='overview' || board==='elo'){
+      var etrk=el('span','db2-track db2-rbtrack'); etrk.setAttribute('data-rat-elosw','1');
+      [['ta','Elo'],['games','Elo (games won)']].forEach(function(t){ var b=el('button','db2-pill db2-rbpill'+(state.ratElo===t[0]?' on':''), t[1]); b.type='button';
+        b.onclick=function(){ state.ratElo=t[0]; render(); }; etrk.appendChild(b); });
+      hr.appendChild(etrk);
+    }
+    hr.appendChild(el('span','db2-q db2-q16','?')).title=(state.ratElo==='games' ? ratEloGamesNote()+' ' : '')+'Elo is this week’s rating from a weekly external list (Tennis Abstract), the same on Last 52 weeks and Career. Serve, return and under-pressure are built from our ATP match archive, with Challenger matches added for players thin at tour level. Higher is better in every column. Click a column head to sort. Press + on a row to compare up to four players. Matches is the number of matches behind the serve rating. Players under '+RAT_GATE+' matches and retired players are not listed.';
     head.appendChild(hr); card.appendChild(head);
     card.appendChild(board==='overview' ? db2RatOverview(pool) : db2RatBoard(pool, board));
     col.appendChild(card);
@@ -31658,7 +31673,7 @@ window.DatabaseTab = (function(){
     // assume one n backs all four.
     var note=ratSliceNote(ELO?null:['Elo (the scraped Elo store did not load)'],'matches on record');
     note.innerHTML += '<br>'+esc('n is the serve-stat match count.')+
-      '<br>'+esc(ELO_CAVEAT);
+      '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ELO_CAVEAT);
     wrap.appendChild(note);
     return wrap;
   }
@@ -31778,7 +31793,7 @@ window.DatabaseTab = (function(){
     // Elo is a current snapshot: Career shows today's rating and Last 52 is a
     // dash (TEN-262). Say it on the board that shows Elo rather than leaving the
     // reader to infer it.
-    if(board==='elo') lnote.innerHTML += '<br>'+esc(ELO_CAVEAT);
+    if(board==='elo') lnote.innerHTML += '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ELO_CAVEAT);
     wrap.appendChild(lnote);
     return wrap;
   }

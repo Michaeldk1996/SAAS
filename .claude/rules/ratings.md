@@ -10,6 +10,14 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   "rating that are every week updated, we have those ratings, they should be there"; replaces TEN-262 ruling 1 and the
   2026-11-17 dash): the weekly Elo list is a current rating, so Last 52 weeks and Career print the same figure, the Elo
   board lists its rows on both. **Test:** `test-ten262.mjs` "eloDash" (mutant: the Last 52 gate back).
+- **Elo switch: Elo · Elo (games won)** (owner 13 Dec 2026), on the board head of Overview and Elo, right of the board
+  pills, same pill look. "Elo" (default) is the weekly Tennis Abstract list. "Elo (games won)" is our own rating
+  (`elo-games.json`, `tools/build-games-elo.mjs`, built in the daily styles refresh from TML + the season results cache):
+  each update is scaled by the winner's share of games, shown on the weekly list's scale. Tour level only, no Challengers:
+  the line under the board title ("Elo (games won): tour matches only, results to <date>") and the "?" say so. A missing file = dashes. The switch
+  moves the board and the compare card only; no other page and **not the model** reads this rating. Tested 13 Dec 2026 on
+  6,517 matches: it predicts no better than the weekly Elo; kept as a view, retest end of January 2027.
+  **Test:** `tools/test-games-elo.mjs`.
 - **Boards: Overview · Elo · Serve · Return · Under pressure** — the Mental Edge board, its view pills, the 200-point
   ranking minimum and its count line are gone with it (the design has none).
 - The board lists the whole gated field while players are compared. **Locked design 2026-11-26** (replaces the 2026-11-18

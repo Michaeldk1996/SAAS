@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Elo (games won) — owner 13 Dec 2026: a second rating for Database → Ratings, behind a switch next to the weekly
+// Tennis Abstract Elo. Same Elo, but every update is scaled by the winner's share of the games played (Weighted Elo,
+// Angelini et al. 2022): a 6-1 6-2 win moves both ratings more than a 7-6 7-6 win.
+// The model does NOT read this file. Tested 13 Dec 2026 on 6,517 matches: it predicts no better than the weekly Elo;
+// the owner keeps it as a view and retests at the end of January 2027.
+//
+// Pool = tml-cache/<year>.csv (tour level, 2000 →) + tml-cache/apitennis-<season>.json (the live season; the TML
+// mirror stops mid-January). Retirements and walkovers are skipped. No Challenger results: newer players sit too low,
+// and the page says so.
+// shortcut: players are keyed surname|initial, a key idle for 3+ years starts again as a new player; upgrade to real
+// player ids if two active players ever share a key.
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SURFS = ['hard', 'clay', 'grass'];
+const NOT_A_RECORD = /laver cup|hopman cup|ultimate tennis showdown|\buts\b|six kings|exhibition|kooyong|mubadala|next gen/i;
+const MIN_MATCHES = 20, ACTIVE_DAYS = 365, IDLE_RESET_DAYS = 3 * 365, DEDUP_DAYS = 16;
+
+export function eloKey(name) {
+  const p = String(name || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '')
+    .replace(/[.\-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  return p.length < 2 ? null : p[p.length - 1] + '|' + p[0][0];
+}
+const day = iso => Date.parse(iso + 'T00:00:00Z') / 86400000;
+
+// rows: [{ date:'YYYY-MM-DD', w, l (names), gw, gl (games won by winner / loser), surface }], any order.
+// current: elo-ratings.json (optional) — the result is put on its scale (same mean and spread over shared players).
+export function buildGamesElo(rows, current) {
+  const P = new Map();
+  const get = (k, d) => {
+    let p = P.get(k);
+    if (!p || d - p.last > IDLE_RESET_DAYS) { p = { r: { all: 1500 }, n: { all: 0 }, peak: 1500, peakMonth: null, last: d, name: null }; P.set(k, p); }
+    return p;
+  };
+  const sorted = rows.filter(m => m.date && m.gw + m.gl >= 12).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.seq || 0) - (b.seq || 0)));
+  let through = null;
+  for (const m of sorted) {
+    const kw = eloKey(m.w), kl = eloKey(m.l);
+    if (!kw || !kl || kw === kl) continue;
+    const d = day(m.date), W = get(kw, d), L = get(kl, d), share = m.gw / (m.gw + m.gl);
+    for (const s of ['all', SURFS.includes(m.surface) ? m.surface : null]) {
+      if (!s) continue;
+      const rw = W.r[s] ?? 1500, rl = L.r[s] ?? 1500, nw = W.n[s] || 0, nl = L.n[s] || 0;
+      const miss = (1 - 1 / (1 + 10 ** ((rl - rw) / 400))) * share;
+      W.r[s] = rw + 250 / (nw + 5) ** 0.4 * miss; L.r[s] = rl - 250 / (nl + 5) ** 0.4 * miss;
+      W.n[s] = nw + 1; L.n[s] = nl + 1;
+    }
+    W.last = L.last = d; W.name = m.w; L.name = m.l; through = m.date;
+    for (const p of [W, L]) if (p.n.all >= MIN_MATCHES && p.r.all > p.peak) { p.peak = p.r.all; p.peakMonth = m.date.slice(0, 7); }
+  }
+  if (!through) return { through: null, count: 0, elo: {}, bySurnameElo: {}, names: {} };
+  const live = [...P].filter(([, p]) => p.n.all >= MIN_MATCHES && day(through) - p.last <= ACTIVE_DAYS);
+  // a surface figure = half overall, half that surface alone (the weekly list blends the same way); 10+ matches there
+  const raw = (p, s) => (s === 'all' ? p.r.all : (p.n[s] || 0) >= 10 ? (p.r.all + p.r[s]) / 2 : null);
+  const cur = (current && current.elo) || {};
+  const scale = {};
+  for (const s of ['all', ...SURFS]) {
+    const pairs = live.map(([k, p]) => [raw(p, s), cur[k] && cur[k][s] && cur[k][s].rating]).filter(x => x[0] != null && typeof x[1] === 'number');
+    const mean = a => a.reduce((t, v) => t + v, 0) / a.length, sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
+    const a = pairs.map(x => x[0]), b = pairs.map(x => x[1]);
+    scale[s] = pairs.length >= 30 && sd(a) > 0 ? { m0: mean(a), m1: mean(b), k: sd(b) / sd(a) } : { m0: 0, m1: 0, k: 1 };
+  }
+  const put = (v, s) => (v == null ? null : Math.round(scale[s].m1 + (v - scale[s].m0) * scale[s].k));
+  const elo = {}, names = {};
+  for (const [k, p] of live) {
+    const rec = { peak: { rating: put(p.peak, 'all'), month: p.peakMonth } };
+    for (const s of ['all', ...SURFS]) { const v = put(raw(p, s), s); if (v != null) rec[s] = { rating: v }; }
+    elo[k] = rec; names[k] = p.name;
+  }
+  for (const s of ['all', ...SURFS]) Object.values(elo).filter(r => r[s]).sort((a, b) => b[s].rating - a[s].rating).forEach((r, i) => { r[s].rank = i + 1; });
+  const bySurname = {}, seen = {};
+  for (const k of Object.keys(elo)) { const t = k.split('|')[0]; seen[t] = (seen[t] || 0) + 1; bySurname[t] = elo[k]; }
+  for (const t of Object.keys(seen)) if (seen[t] > 1) delete bySurname[t];   // a shared surname never hands over another player's rating
+  return { through, count: live.length, elo, bySurnameElo: bySurname, names };
+}
+
+function csvRows(text) {
+  const out = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); out.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); out.push(row); }
+  return out;
+}
+function gamesOf(pairs) {   // [[winnerGames, loserGames], ...] → totals, or null when a set is unreadable
+  let gw = 0, gl = 0;
+  for (const [a, b] of pairs) { const x = parseInt(a, 10), y = parseInt(b, 10); if (!Number.isFinite(x) || !Number.isFinite(y)) return null; gw += x; gl += y; }
+  return { gw, gl };
+}
+
+function readPool() {
+  const dir = join(ROOT, 'tml-cache'), rows = [];
+  if (!existsSync(dir)) return rows;
+  const tmlPairs = new Map();
+  for (const f of readdirSync(dir).filter(f => /^\d{4}\.csv$/.test(f)).sort()) {
+    const all = csvRows(readFileSync(join(dir, f), 'utf8')), h = all[0] || [], ix = n => h.indexOf(n);
+    const [iD, iN, iW, iL, iS, iSf, iT] = ['tourney_date', 'match_num', 'winner_name', 'loser_name', 'score', 'surface', 'tourney_name'].map(ix);
+    for (const r of all.slice(1)) {
+      const score = r[iS] || '', d = r[iD] || '';
+      if (d.length !== 8 || !r[iW] || !r[iL] || /W\/O|RET|DEF|ABN|ABD|Walkover/i.test(score) || NOT_A_RECORD.test(r[iT] || '')) continue;
+      const g = gamesOf(score.split(/\s+/).filter(Boolean).map(s => (s.match(/^(\d+)-(\d+)/) || []).slice(1)));
+      if (!g) continue;
+      const date = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`;
+      rows.push({ date, seq: Number(r[iN]) || 0, w: r[iW], l: r[iL], ...g, surface: String(r[iSf] || '').toLowerCase() });
+      const pk = [eloKey(r[iW]), eloKey(r[iL])].sort().join('~'); (tmlPairs.get(pk) || tmlPairs.set(pk, []).get(pk)).push(day(date));
+    }
+  }
+  const surfFile = join(ROOT, 'tournament-surfaces.json');
+  const surf = existsSync(surfFile) ? (JSON.parse(readFileSync(surfFile, 'utf8')).surfaces || {}) : {};
+  for (const f of readdirSync(dir).filter(f => /^apitennis-\d{4}\.json$/.test(f)).sort()) {
+    for (const r of JSON.parse(readFileSync(join(dir, f), 'utf8')).fixtures || []) {
+      if (r.status !== 'Finished' || !r.winner || !r.date || !r.p1 || !r.p2 || NOT_A_RECORD.test(r.tournament || '')) continue;
+      const d = day(r.date), pk = [eloKey(r.p1), eloKey(r.p2)].sort().join('~');
+      if ((tmlPairs.get(pk) || []).some(t => Math.abs(t - d) <= DEDUP_DAYS)) continue;   // TML already has this match
+      const g = gamesOf((r.sets || []).map(s => (r.winner === '1' ? [s[0], s[1]] : [s[1], s[0]]).map(v => String(v).split('.')[0])));
+      if (!g) continue;
+      rows.push({ date: r.date, seq: 1e6, w: r.winner === '1' ? r.p1 : r.p2, l: r.winner === '1' ? r.p2 : r.p1, ...g, surface: surf[String(r.tournament_key)] || null });
+    }
+  }
+  return rows;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const rows = readPool(), curFile = join(ROOT, 'elo-ratings.json');
+  const res = buildGamesElo(rows, existsSync(curFile) ? JSON.parse(readFileSync(curFile, 'utf8')) : null);
+  // never replace a good file with a thin one (a missing results cache)
+  if (res.count < 150) { console.error(`build-games-elo: only ${res.count} rated players from ${rows.length} matches; keeping the last file.`); process.exit(1); }
+  writeFileSync(join(ROOT, 'elo-games.json'), JSON.stringify({
+    generatedAt: new Date().toISOString(), through: res.through, tourLevelOnly: true,
+    method: 'Elo where each update is scaled by the winner’s share of games won; tour-level matches since 2000, no Challengers; shown on the weekly Elo list’s scale',
+    count: res.count, elo: res.elo, bySurnameElo: res.bySurnameElo, names: res.names,
+  }));
+  console.log(`build-games-elo: ${res.count} players from ${rows.length} matches, through ${res.through}.`);
+}

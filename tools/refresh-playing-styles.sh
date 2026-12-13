@@ -99,6 +99,10 @@ node tools/fetch-apitennis-fixtures.js || echo "WARN: api fixture fetch failed; 
 
 node tools/build-matchup-matrix.js
 
+# Elo (games won), owner 13 Dec 2026: Database → Ratings' second Elo, built from the same results pool (TML + the
+# season cache fetched above). NON-FATAL: a thin pool keeps the last file.
+node tools/build-games-elo.mjs || echo "WARN: build-games-elo failed; keeping the last elo-games.json"
+
 # Break/Hold heatmap shard (TEN-107, founder GO 2026-09-02: roster split).
 # harvest-holdbreak.js populates the DEDICATED apitennis-holdbreak-cache/ (own
 # roster rank<=400, NO TML exclusion, rolling 24M) that build-holdbreak.js then
@@ -179,6 +183,7 @@ for attempt in 1 2 3; do
   # so stage them alongside. -A picks up shards deleted when a player drops out.
   git add playing-styles.json matchup-matrix.json holdbreak.json situational.json
   [ -f holdbreak-52w.json ] && git add holdbreak-52w.json
+  [ -f elo-games.json ] && git add elo-games.json
   git add -A style-meetings-index.json style-meetings
   ELAPSED_NOW=$(( $(date +%s) - START_EPOCH ))
   HUMAN_NOW=$(printf '%dm%02ds' $(( ELAPSED_NOW / 60 )) $(( ELAPSED_NOW % 60 )))
