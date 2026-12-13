@@ -23,6 +23,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SURFS = ['hard', 'clay', 'grass'];
 const NOT_A_RECORD = /laver cup|hopman cup|ultimate tennis showdown|\buts\b|six kings|exhibition|kooyong|mubadala|next gen/i;
+// The winner's share of games averages 0.625, so the raw share would make every rating move 37% slower than a normal
+// Elo (owner 13 Dec 2026: Dimitrov still 38th after an 11-19 season). Divided by the average, an ordinary win moves
+// the rating like a normal Elo, a wide win more, a narrow win less.
+const MEAN_SHARE = 0.625;
+// A long break costs rating (owner 13 Dec 2026: Draper still top 15 after months out). Sized on our own history,
+// tour players' first five matches back, 2000-2025: 95 points short after 90-180 days (1,049 matches), 111 after
+// 180-365 (483), 206 after a year or more (122). Applied once, at the first match back, and only from June 2024:
+// before that the pool has no Challenger results, so a gap there may be a spell on the Challenger tour.
+const BREAK_DAYS = 90, BREAK_COST = 100, LONG_BREAK_DAYS = 365, LONG_BREAK_COST = 200, BREAK_FROM = '2024-06-01';
 const MIN_MATCHES = 20, ACTIVE_DAYS = 365, MIN_RECENT = 10,   // listed = 20 matches in all and 10 in the last 52 weeks
   IDLE_RESET_DAYS = 3 * 365, DEDUP_DAYS = 16;
 
@@ -47,7 +56,12 @@ export function buildGamesElo(rows, current) {
   for (const m of sorted) {
     const kw = eloKey(m.w), kl = eloKey(m.l);
     if (!kw || !kl || kw === kl) continue;
-    const d = day(m.date), W = get(kw, d), L = get(kl, d), share = m.gw / (m.gw + m.gl);
+    const d = day(m.date), W = get(kw, d), L = get(kl, d);
+    if (m.date >= BREAK_FROM) for (const p of [W, L]) {
+      const cost = !p.n.all || d - p.last < BREAK_DAYS ? 0 : d - p.last < LONG_BREAK_DAYS ? BREAK_COST : LONG_BREAK_COST;
+      if (cost) for (const s of Object.keys(p.r)) p.r[s] -= cost;
+    }
+    const share = m.gw / (m.gw + m.gl) / MEAN_SHARE;
     for (const s of ['all', SURFS.includes(m.surface) ? m.surface : null]) {
       if (!s) continue;
       const rw = W.r[s] ?? 1500, rl = L.r[s] ?? 1500, nw = W.n[s] || 0, nl = L.n[s] || 0;
@@ -121,7 +135,7 @@ export function archiveResult(e) {
   return { p1won: w1 > w2, pairs: sc.map(x => (w1 > w2 ? x : [x[1], x[0]])) };
 }
 
-function readPool() {
+export function readPool() {
   const dir = join(ROOT, 'tml-cache'), rows = [];
   const tmlPairs = new Map();   // every pair already in the pool, with its dates
   const seenNear = (pk, d) => (tmlPairs.get(pk) || []).some(t => Math.abs(t - d) <= DEDUP_DAYS);

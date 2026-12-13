@@ -15,7 +15,9 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   (`elo-games.json`, `tools/build-games-elo.mjs`, built in the daily styles refresh from TML to early 2024, then our own `boxscore-archive/` — every ATP and
   Challenger match from 1 Mar 2024 — then the season results cache):
   each update is scaled by the winner's share of games, shown on the weekly list's scale. Listed = 20 matches in all
-  and 10 in the last 52 weeks. The line under the board title
+  and 10 in the last 52 weeks. The games share is divided by its average (0.625), so an ordinary win moves the rating
+  like a normal Elo. A break of 90+ days costs 100 points at the first match back, 200 after a year (sized on our own
+  history; from June 2024 only). Both owner 13 Dec 2026, after Draper and Dimitrov sat far too high. The line under the board title
   reads "Elo (games won), results to <date>"; the "?" says Challenger matches count from March 2024 only. A missing file = dashes. The switch
   moves the board and the compare card only; no other page and **not the model** reads this rating. Tested 13 Dec 2026 on
   6,517 matches: it predicts no better than the weekly Elo; kept as a view, retest end of January 2027.
