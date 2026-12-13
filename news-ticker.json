@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T00:37:52.966Z",
+ "generatedAt": "2026-12-13T00:56:42.637Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,8 @@
     "report": 14,
     "fact": 4
    },
-   "latestTimestamp": "2026-12-13T00:22:42.726Z",
-   "updatedAt": "2026-12-13T00:37:52.966Z"
+   "latestTimestamp": "2026-12-13T00:45:11.449Z",
+   "updatedAt": "2026-12-13T00:56:42.637Z"
   },
   {
    "key": "mto",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-13T00:22:42.726Z",
+   "timestamp": "2026-12-13T00:45:11.449Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "623299e80d3c300a",
+   "sourceHash": "e90b8dd3b629fa1d",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T00:37:52.966Z",
-   "revision": 12,
+   "revisedAt": "2026-12-13T00:56:42.637Z",
+   "revision": 13,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -376,7 +376,7 @@
     "endedAt": "2026-12-12T19:50:19.094Z"
    },
    "category": "Statistics",
-   "text": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.\n\nLandaluce: W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: W: 13 / UE: 28 | DR: 0.69",
+   "text": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.\n\nLandaluce: W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: W: 13 / UE: 28 | DR: 0.69",
    "ms": {
     "a": "M. Landaluce",
     "b": "R. Sakamoto",
@@ -444,11 +444,31 @@
      ]
     ]
    },
-   "baseText": "Landaluce beat Sakamoto in their first meeting, 4-0, 3-4, 4-2, 4-3 in the semi-finals.",
+   "baseText": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.",
    "rating": [
     "Landaluce: W: 18 / UE: 16 | DR: 1.44",
     "Sakamoto: W: 13 / UE: 28 | DR: 0.69"
    ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-12T18:10:00.000Z",
+    "sheetHash": "97c0fff9111f9bfa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37660,
+     "output": 3430,
+     "calls": 2
+    },
+    "retryWhy": [
+     "\"career\" — nothing on the sheet says it",
+     "\"never broken\" without the serving performance it belongs to"
+    ],
+    "body": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final."
+   },
    "fields": {
     "score": "4-0, 3-4, 4-2, 4-3",
     "round": "semi-finals",
@@ -510,10 +530,10 @@
    "sourceUrl": "pbp/12186217.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "ed96e36a1bf036d2",
+   "sourceHash": "85ca63a479762679",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-12T22:26:49.477Z",
-   "revision": 2,
+   "revisedAt": "2026-12-13T00:56:42.637Z",
+   "revision": 3,
    "file": "news-ticker/2793-2026.json"
   },
   {
