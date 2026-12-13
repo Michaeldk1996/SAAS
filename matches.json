@@ -1971,7 +1971,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "3-4, 3-4, 4-2, 1-4",
+      "display": "3-4(5), 3-4(5), 4-2, 1-4",
       "sets": [
         {
           "p1": 3,
@@ -8160,7 +8160,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-1, 4-2, 4-3",
+      "display": "4-1, 4-2, 4-3(4), 3-2",
       "sets": [
         {
           "p1": 4,
@@ -8173,9 +8173,13 @@
         {
           "p1": 4,
           "p2": 3
+        },
+        {
+          "p1": 3,
+          "p2": 2
         }
       ],
-      "p1Sets": 3,
+      "p1Sets": 4,
       "p2Sets": 0,
       "winner": "p1"
     },
@@ -11370,7 +11374,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-3, 4-2, 4-1",
+      "display": "4-3(2), 4-2, 4-1",
       "sets": [
         {
           "p1": 4,
@@ -14703,7 +14707,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-1, 2-4, 4-3, 4-3",
+      "display": "4-1, 2-4, 4-3(5), 4-3(5)",
       "sets": [
         {
           "p1": 4,
@@ -17962,7 +17966,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "3-4, 2-4, 1-4",
+      "display": "3-4(4), 2-4, 1-4",
       "sets": [
         {
           "p1": 3,
@@ -24902,7 +24906,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "4-3, 4-0, 4-3",
+      "display": "4-3(9), 4-0, 4-3(3)",
       "sets": [
         {
           "p1": 4,
