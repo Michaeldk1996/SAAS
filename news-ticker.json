@@ -1,6 +1,20 @@
 {
- "generatedAt": "2026-12-13T17:36:25.141Z",
+ "generatedAt": "2026-12-13T17:53:58.387Z",
  "tournaments": [
+  {
+   "key": "2793",
+   "season": "2026",
+   "name": "Next Gen Finals - Jeddah",
+   "file": "news-ticker/2793-2026.json",
+   "items": 23,
+   "byType": {
+    "conditions": 4,
+    "report": 15,
+    "fact": 4
+   },
+   "latestTimestamp": "2026-12-13T17:43:42.396Z",
+   "updatedAt": "2026-12-13T17:53:58.387Z"
+  },
   {
    "key": "mto",
    "season": "2026",
@@ -11,20 +25,6 @@
     "status": 9
    },
    "latestTimestamp": "2026-12-13T16:30:49+00:00",
-   "updatedAt": "2026-12-13T17:36:25.141Z"
-  },
-  {
-   "key": "2793",
-   "season": "2026",
-   "name": "Next Gen Finals",
-   "file": "news-ticker/2793-2026.json",
-   "items": 21,
-   "byType": {
-    "conditions": 3,
-    "report": 14,
-    "fact": 4
-   },
-   "latestTimestamp": "2026-12-13T06:41:42.123Z",
    "updatedAt": "2026-12-13T17:36:25.141Z"
   },
   {
@@ -207,6 +207,186 @@
  ],
  "latest": [
   {
+   "id": "conditions-2793-2026-12-13",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-13T17:43:42.396Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals - Jeddah after 15 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.5 aces a match, 0 of 53 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "168a5ec071e22243",
+   "publishedAt": "2026-12-13T17:53:58.387Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "report-12186363",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "17463",
+   "player": "M. Landaluce",
+   "opponent": "Dar. Blanch",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "final",
+   "eventKey": "12186363",
+   "timestamp": "2026-12-13T17:39:41.751Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-13T17:39:41.751Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce beat Blanch in their first meeting, 4-0, 4-2, 3-4, 4-2 in the final.\n\nLandaluce: W: 19 / UE: 16 | DR: 1.78\n\nBlanch: W: 23 / UE: 0 | DR: 0.56",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "Dar. Blanch",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.78,
+      0.56,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      73,
+      71,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      86,
+      65,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      56,
+      50,
+      "%"
+     ],
+     [
+      "Winners / point",
+      0.15,
+      0.18,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.13,
+      0,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce beat Blanch in their first meeting, 4-0, 4-2, 3-4, 4-2 in the final.",
+   "rating": [
+    "Landaluce: W: 19 / UE: 16 | DR: 1.78",
+    "Blanch: W: 23 / UE: 0 | DR: 0.56"
+   ],
+   "mto": [
+    "Physically, it is something to follow.",
+    "Blanch took a medical timeout at 1–2 in the second set.",
+    "We do not know the reason.",
+    "Maybe something to follow up for the next tournaments of Blanch."
+   ],
+   "fields": {
+    "score": "4-0, 4-2, 3-4, 4-2",
+    "round": "final",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 73,
+      "baseline": 63,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 22
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 86,
+      "won": 37,
+      "total": 43,
+      "baseline": 72,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 22
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 35,
+      "won": 17,
+      "total": 49,
+      "baseline": 25,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 22
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 19,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 7,
+     "winners": 23,
+     "unforcedErrors": 0,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186363.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "f2fd2a37c8d472ec",
+   "publishedAt": "2026-12-13T17:53:58.387Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
    "id": "mto-day-2026-12-13",
    "type": "status",
    "category": "Injuries",
@@ -234,20 +414,20 @@
    "id": "conditions-2793-2026-12-12",
    "type": "conditions",
    "category": "Conditions",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "timestamp": "2026-12-13T06:41:42.123Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "741858ded7a0665f",
+   "sourceHash": "9bce26fb8e96a6db",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 33,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 34,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -257,7 +437,7 @@
    "opponentId": "38839",
    "player": "Dar. Blanch",
    "opponent": "J. Kumstat",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -481,10 +661,10 @@
    "sourceUrl": "pbp/12186216.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "325e3aab39312516",
+   "sourceHash": "cc6da8c6106501fd",
    "publishedAt": "2026-12-12T21:46:32.023Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 5,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -494,7 +674,7 @@
    "opponentId": "37897",
    "player": "M. Landaluce",
    "opponent": "R. Sakamoto",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -747,10 +927,10 @@
    "sourceUrl": "pbp/12186217.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "143fb4927005443c",
+   "sourceHash": "24247552d886633c",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 5,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -789,20 +969,20 @@
    "id": "conditions-2793-2026-12-11",
    "type": "conditions",
    "category": "Conditions",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "timestamp": "2026-12-11T23:26:11.481Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "5cae9d0ebacf89cf",
+   "sourceHash": "bd7ad53bc8ebc35c",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 38,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 39,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -896,7 +1076,7 @@
    "opponentId": "32558",
    "player": "Dar. Blanch",
    "opponent": "J. J. Schwaerzler",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -1132,10 +1312,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "0f0629d7af0fc02f",
+   "sourceHash": "fe0c88f1066c1f4f",
    "publishedAt": "2026-12-11T22:20:59.673Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 8,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 9,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1197,7 +1377,7 @@
    "opponentId": "38264",
    "player": "M. Landaluce",
    "opponent": "F. Cina",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -1425,10 +1605,10 @@
    "sourceUrl": "pbp/12185251.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "c0daea964ab3a9e1",
+   "sourceHash": "7b7c30e7c8e72712",
    "publishedAt": "2026-12-11T20:23:24.004Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 6,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 7,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1552,7 +1732,7 @@
    "opponentId": "68751",
    "player": "R. Sakamoto",
    "opponent": "M. Kouame",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -1815,10 +1995,10 @@
    "sourceUrl": "pbp/12185248.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "3b364f088b7de202",
+   "sourceHash": "8bf7c1f6be17371a",
    "publishedAt": "2026-12-11T15:38:25.274Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 7,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 8,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1828,7 +2008,7 @@
    "opponentId": "69812",
    "player": "J. Kumstat",
    "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -2074,30 +2254,30 @@
    "sourceUrl": "pbp/12185250.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "a25dcdfac6ae34b0",
+   "sourceHash": "7440338851a725a8",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 5,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 6,
    "file": "news-ticker/2793-2026.json"
   },
   {
    "id": "conditions-2793-2026-12-10",
    "type": "conditions",
    "category": "Conditions",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "timestamp": "2026-12-11T08:14:20.801Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 8 matches: service games held 80% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.8 aces a match, 0 of 28 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 8 matches: service games held 80% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.8 aces a match, 0 of 28 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "53c7bff6a6281f35",
+   "sourceHash": "e4f3db7b54a4d95f",
    "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 47,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 48,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -2259,7 +2439,7 @@
    "opponentId": "17463",
    "player": "M. Landaluce",
    "opponent": "Dar. Blanch",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -2499,10 +2679,10 @@
    "sourceUrl": "pbp/12185252.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "7429ee12eb2cfc33",
+   "sourceHash": "594c21876da786a5",
    "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 6,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 7,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -2512,7 +2692,7 @@
    "opponentId": "38264",
    "player": "J. J. Schwaerzler",
    "opponent": "F. Cina",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -2739,10 +2919,10 @@
    "sourceUrl": "pbp/12185247.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "d4661e931f7aa55f",
+   "sourceHash": "3907a471ea9d3c32",
    "publishedAt": "2026-12-10T20:40:32.887Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 6,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 7,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -2967,7 +3147,7 @@
    "opponentId": "68751",
    "player": "J. Kumstat",
    "opponent": "M. Kouame",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -3213,10 +3393,10 @@
    "sourceUrl": "pbp/12185249.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "f33f731d5ec8ec72",
+   "sourceHash": "b6b28b9370077c0c",
    "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 4,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 5,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -3270,7 +3450,7 @@
    "opponentId": "69812",
    "player": "R. Sakamoto",
    "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -3517,10 +3697,10 @@
    "sourceUrl": "pbp/12185253.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "04874b3c945b6cf7",
+   "sourceHash": "be2f89c2cb467498",
    "publishedAt": "2026-12-10T14:30:38.384Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 7,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 8,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -3628,297 +3808,6 @@
    "sourceHash": "2a2dfcd50b1b256f",
    "publishedAt": "2026-12-09T23:58:00.162Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-fed966343e59e2",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T22:18:43.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "In the second set I had a slight physical dip, I couldn’t go as hard as in the first, … He started playing better and gained more and more confidence.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals/blanch-comes-back-from-a-set-and-a-3-0-deficit-to-beat-cina-at-next-gen-atp-finals-868196.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his physical dip in the second set",
-   "setting": "after his loss to Blanch at the Next Gen ATP Finals",
-   "sourceHash": "5a259b550a11b151",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185245",
-   "type": "report",
-   "playerId": "39864",
-   "opponentId": "32558",
-   "player": "M. Landaluce",
-   "opponent": "J. J. Schwaerzler",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185245",
-   "timestamp": "2026-12-09T21:48:47.315Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T21:48:47.315Z"
-   },
-   "category": "Statistics",
-   "text": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.\n\nLandaluce: performance rating 7.7 | W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: performance rating 6.4 | W: 7 / UE: 19 | DR: 0.65",
-   "ms": {
-    "a": "M. Landaluce",
-    "b": "J. J. Schwaerzler",
-    "sets": [
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      2
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.54,
-      0.65,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.7,
-      7.8,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      51,
-      30,
-      "%"
-     ],
-     [
-      "1st serve in",
-      79,
-      45,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      65,
-      68,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      80,
-      37,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.6,
-      4.4,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      24,
-      25,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      0.67,
-      0.37,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.13,
-      0.07,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.19,
-      0.2,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.",
-   "rating": [
-    "Landaluce: performance rating 7.7 | W: 12 / UE: 18 | DR: 1.54",
-    "Schwaerzler: performance rating 6.4 | W: 7 / UE: 19 | DR: 0.65"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.7,
-     "serveQuality": 8.7,
-     "unreturnedPct": 51,
-     "firstInPct": 79,
-     "firstWonPct": 65,
-     "secondWonPct": 80,
-     "secondSpeed": 163,
-     "returnQuality": 6.6,
-     "fhWinners": 8,
-     "bhWinners": 1,
-     "fhUnforced": 11,
-     "bhUnforced": 7,
-     "forcedErrors": 15,
-     "baselineWon": 24,
-     "under9Won": 51,
-     "over9Won": 5,
-     "bpWon": [
-      4,
-      10
-     ],
-     "netWon": [
-      5,
-      6
-     ]
-    },
-    "p2": {
-     "performance": 6.4,
-     "serveQuality": 7.8,
-     "unreturnedPct": 30,
-     "firstInPct": 45,
-     "firstWonPct": 68,
-     "secondWonPct": 37,
-     "secondSpeed": 176,
-     "returnQuality": 4.4,
-     "fhWinners": 4,
-     "bhWinners": 1,
-     "fhUnforced": 10,
-     "bhUnforced": 7,
-     "forcedErrors": 25,
-     "baselineWon": 25,
-     "under9Won": 37,
-     "over9Won": 3,
-     "bpWon": [
-      1,
-      5
-     ],
-     "netWon": [
-      0,
-      2
-     ]
-    },
-    "postedAt": "2026-12-09T23:18:15.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2130804245850886653",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 1
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-09T20:40:00.000Z",
-    "sheetHash": "5bbbdac264aaf69b",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 1,
-    "runs": 1,
-    "usage": {
-     "input": 18845,
-     "output": 2533,
-     "calls": 1
-    },
-    "body": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler."
-   },
-   "fields": {
-    "score": "4-1, 4-2, 4-2",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstIn",
-      "value": 79,
-      "baseline": 63,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 22
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 65,
-      "won": 24,
-      "total": 37
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "ret2Won",
-      "value": 63,
-      "won": 17,
-      "total": 27,
-      "baseline": 50,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 22
-     }
-    ],
-    "winner": {
-     "aces": 2,
-     "winners": 12,
-     "unforcedErrors": 18,
-     "breakPointsSaved": 4,
-     "breakPointsFaced": 5,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 2,
-     "winners": 7,
-     "unforcedErrors": 19,
-     "breakPointsSaved": 6,
-     "breakPointsFaced": 10,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185245.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "76a70bd894c5a0af",
-   "publishedAt": "2026-12-09T22:11:07.418Z",
-   "revisedAt": "2026-12-13T17:36:25.141Z",
-   "revision": 7,
-   "file": "news-ticker/2793-2026.json"
   }
  ]
 }
