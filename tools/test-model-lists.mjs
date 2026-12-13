@@ -13,10 +13,10 @@ const flag = (side, edge) => ({ type: 'Sharp Value', side, price: 2.4, book: 'Pn
 test('confidence: shown model chance 70%+ AND sharp market 70%+, highest first', () => {
   const L = edgeListPick([{ m: M('a'), e: E(0.72, 0.71) }, { m: M('b'), e: E(0.80, 0.69) }, { m: M('c'), e: E(0.69, 0.80) }, { m: M('d'), e: E(0.15, 0.2) }, { m: M('e'), e: E(0.70, 0.70) }]);
   assert.deepEqual(L.conf.map((r) => [r.m.id, r.s]), [['d', 'p2'], ['a', 'p1'], ['e', 'p1']]);
-  assert.deepEqual([EDGE_LIST.model, EDGE_LIST.market, EDGE_LIST.strong], [0.70, 0.70, 0.05]);
+  assert.deepEqual([EDGE_LIST.model, EDGE_LIST.market, EDGE_LIST.strong], [0.70, 0.70, 0.08]);
 });
-test('value: only the run\'s own Sharp Value flag; Strong from 5 pts; favourite by the market; biggest first', () => {
-  const L = edgeListPick([{ m: M('a'), e: E(0.45, 0.40, [flag('p1', 0.05)]) }, { m: M('b'), e: E(0.60, 0.56, [flag('p1', 0.04), { type: 'Soft Book Value', side: 'p2', edge: 0.2 }]) },
+test('value: only the run\'s own Sharp Value flag; Strong from 8 pts; favourite by the market; biggest first', () => {
+  const L = edgeListPick([{ m: M('a'), e: E(0.48, 0.40, [flag('p1', 0.08)]) }, { m: M('b'), e: E(0.61, 0.56, [flag('p1', 0.05), { type: 'Soft Book Value', side: 'p2', edge: 0.2 }]) },
     { m: M('c'), e: E(0.60, 0.40) }]);
   assert.deepEqual(L.val.map((r) => [r.m.id, r.s, r.strong, r.fav]), [['a', 'p1', true, false], ['b', 'p1', false, true]]);
 });

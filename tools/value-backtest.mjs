@@ -30,7 +30,7 @@ const SETTLE = require(path.join(ROOT, 'settlement.js'));
 const PICKS = require(path.join(ROOT, 'picks-core.js'));
 const PHB = require(path.join(ROOT, 'price-history-box.js'));
 
-export const SHARP_VALUE_MIN = 0.03;   // h2h-model/config.js value.sharpEdge, the Model page's "Sharp Value" (read below)
+export const SHARP_VALUE_MIN = 0.05;   // h2h-model/config.js value.sharpEdge, the Model page's "Sharp Value" (read below)
 const num = x => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
 const px = x => { const n = num(x); return n != null && n >= 1.01 ? n : null; };
 const r6 = x => (x == null ? null : Math.round(x * 1e6) / 1e6);

@@ -163,8 +163,9 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   Best price = the higher of the sharp price and the page's Best soft. In the 12 Dec 2026 replay these are, one for one,
   the "unsoftened 75%" picks: 132 picks, 81.1% won, average price 1.22 (about break-even: a list of likely winners).
 - **Value** = the run's own Sharp Value flag (`stage3.flags`, never recomputed, so a row always agrees with the match's
-  verdict pill), biggest first; **Strong** from 5 pts; Role = favourite / underdog by the sharp price. Replay: 326 picks,
-  the sharp price moved 0.41 pts toward them by the start.
+  verdict pill), biggest first; **Strong** from 8 pts; Role = favourite / underdog by the sharp price. Replay at the 5-pt
+  threshold (owner 2026-12-13, was 3 pts: the 164 picks at 3–5 pts returned nothing and the close did not move): 156 picks,
+  the sharp price moved 0.85 pts toward them by the start.
 - **Off both lists:** no sharp price in the run (no flag at that stage), no model run, a started or finished match,
   doubles, team events (Davis Cup, Next Gen, Laver Cup, United Cup). No value flag against a soft book.
 - The two track-record lines are fixed text from that replay (`EDGE_LIST_REC`); change them only with a new measurement.
@@ -216,7 +217,7 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   "Stage 3 soft reference".
 - **Verdict pills = the model's own flags** (`stage3.flags`, never recomputed) **plus the prediction market** (founder
   2026-11-21, "Also prediction markets!"): Prediction market value = adjusted fair probability − the prediction market's
-  no-vig probability (`edgePredOf`, Polymarket else Kalshi, live) ≥ 3pp (`EDGE_PRED_EDGE` = `value.sharpEdge`); order
+  no-vig probability (`edgePredOf`, Polymarket else Kalshi, live) ≥ 5pp (`EDGE_PRED_EDGE` = `value.sharpEdge`); order
   Sharp value → Prediction market value → Soft book value (green) on the flagged side, Market side (grey) on the other; no flag = No value, red on the side with the larger engine edge,
   grey on the other (the prediction edge counts in that comparison). A typed odd moves only its own gap. **Test:**
   `tools/test-model-layers-1119.js` "value verdict".

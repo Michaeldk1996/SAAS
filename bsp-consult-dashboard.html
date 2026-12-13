@@ -12694,10 +12694,10 @@ function edgeRenderRail(){
 // Confidence = the shown fair chance ≥ 70% AND the sharp no-vig chance ≥ 70% (the replay's "raw 75%" picks, one for one).
 // Value = the run's own Sharp Value flag (stage3.flags, never recomputed: the match page's verdict), Strong at ≥ 5 pts.
 // No sharp price in the run = on neither list. Singles only; team events out. Track records: the 12 Dec 2026 replay.
-const EDGE_LIST = { model: 0.70, market: 0.70, strong: 0.05 };
+const EDGE_LIST = { model: 0.70, market: 0.70, strong: 0.08 };   // Strong 5 → 8 pts when Value moved 3 → 5 (13 Dec 2026)
 const EDGE_LIST_SKIP = /davis|next gen|laver|united/i;
 const EDGE_LIST_REC = { conf: 'Past results of this rule: <b>132 picks · 81.1% won · average price 1.22</b>',
-  val: 'Past results of this rule: <b>326 picks</b> · the sharp price moved <b>0.41 pts</b> toward them by the start' };
+  val: 'Past results of this rule: <b>156 picks</b> · the sharp price moved <b>0.85 pts</b> toward them by the start' };
 function edgeListPick(items){
   const conf = [], val = [];
   (items || []).forEach(({ m, e }) => {
@@ -12738,7 +12738,7 @@ function edgeListsHtml(){
   const conf = L.conf.map(r => { const b = best(r); return row(r, `<span class="r sm-mono">${pct(r.model)}</span><span class="r sm-mono">${pct(r.market)}</span><span class="r"><span class="sm-mono">${mxOddsTxt(b.price)}</span> <span class="sm-ls-b">${edgeEsc(b.name)}</span></span>`); });
   const val = L.val.map(r => row(r, `<span><span class="sm-tag">${r.fav ? 'Favourite' : 'Underdog'}</span></span><span class="r sm-mono">${pct(r.model)}</span><span class="r"><span class="sm-mono">${mxOddsTxt(r.price)}</span> <span class="sm-ls-b">${edgeEsc(edgeBookName(r.book))}</span></span><span class="r sm-ls-val">${r.strong ? '<span class="sm-ls-strong">Strong</span>' : ''}<span class="sm-ep pos">+${(r.edge * 100).toFixed(1)} pts</span></span>`));
   return card('Confidence', 'Most likely winners among the upcoming matches', EDGE_LIST_REC.conf, 'c', '<span>Player</span><span>Match</span><span class="r">Model</span><span class="r">Market</span><span class="r">Best price</span>', conf, 'No match meets the rule right now: model 70% or more and sharp market 70% or more.')
-    + card('Value', 'The model rates them at least 3 pts above the sharp price', EDGE_LIST_REC.val, 'v', '<span>Player</span><span>Match</span><span>Role</span><span class="r">Model</span><span class="r">Sharp price</span><span class="r">Value</span>', val, 'No match carries a sharp value flag right now.')
+    + card('Value', 'The model rates them at least 5 pts above the sharp price', EDGE_LIST_REC.val, 'v', '<span>Player</span><span>Match</span><span>Role</span><span class="r">Model</span><span class="r">Sharp price</span><span class="r">Value</span>', val, 'No match carries a sharp value flag right now.')
     + '<span class="sm-ls-rec">18+ · Bet responsibly · Past results do not promise future results.</span>';
 }
 
@@ -12985,12 +12985,12 @@ function edgeLayersHtml(e, names, keys){
 }
 
 // ── Fair price & value ─────────────────────────────────────────────────────
-// Verdicts are the model's own flags (stage3.flags, the live thresholds: Sharp Value ≥ 3% vs Pinnacle no-vig, Soft
+// Verdicts are the model's own flags (stage3.flags, the live thresholds: Sharp Value ≥ 5% vs Pinnacle no-vig, Soft
 // Book Value ≥ 5% vs the best soft price), never recomputed here; a typed odd moves only its own gap.
 // Prediction market value (founder 2026-11-21, "Also prediction markets!"): the adjusted fair probability minus the
 // prediction market's no-vig probability (edgePredOf: Polymarket, else Kalshi, read live), flagged at the Sharp Value
-// threshold (EDGE_PRED_EDGE = h2h-model config value.sharpEdge, 3%). Order: Sharp value, then this, then Soft book value.
-const EDGE_PRED_EDGE = 0.03;
+// threshold (EDGE_PRED_EDGE = h2h-model config value.sharpEdge, 5%). Order: Sharp value, then this, then Soft book value.
+const EDGE_PRED_EDGE = 0.05;
 function edgePredEdge(m, prob, s){
   const pr = m ? edgePredOf(m) : null, nv = pr ? edgeNoVig(pr.now, s) : null;
   return prob != null && nv != null ? prob - nv : null;

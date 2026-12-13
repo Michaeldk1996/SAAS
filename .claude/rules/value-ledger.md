@@ -39,8 +39,8 @@ yet (founder: tiers or marks on the match card / Model page come later, once the
   the start; every close is stored with its gap.
 
 ## Not the Model page's "value" (report, don't resolve)
-The Model page's chip reads `h2h-model/config.js` `value.sharpEdge` 0.03 ("Sharp Value": fair prob − Pinnacle vig-free prob
-≥ 3pp) and `value.softEdge` 0.05 ("Soft Book Value": fair prob − 1/best soft price ≥ 5pp) — probability gaps, not the
+The Model page's chip reads `h2h-model/config.js` `value.sharpEdge` 0.05 ("Sharp Value": fair prob − Pinnacle vig-free prob
+≥ 5pp, owner 2026-12-13, was 3pp) and `value.softEdge` 0.05 ("Soft Book Value": fair prob − 1/best soft price ≥ 5pp) — probability gaps, not the
 ledger's expected-value edge vs bet105. Which applies on screen is Michael's call.
 
 ## Historical backtest — reconstructed from records, never in the ledger (Michael 2026-11-01)
