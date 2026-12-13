@@ -44,7 +44,10 @@ const day = iso => Date.parse(iso + 'T00:00:00Z') / 86400000;
 
 // rows: [{ date:'YYYY-MM-DD', w, l (names), gw, gl (games won by winner / loser), surface }], any order.
 // current: elo-ratings.json (optional) — the result is put on its scale (same mean and spread over shared players).
-export function buildGamesElo(rows, current) {
+// opt (tests and the January retest only): { weighted:false } = plain Elo, { meanShare:1 } = raw games share,
+// { breaks:false } = no break cost, { watch(m, W, L) } = called before each match is counted (walk-forward checks).
+export function buildGamesElo(rows, current, opt = {}) {
+  const o = { weighted: true, meanShare: MEAN_SHARE, breaks: true, watch: null, ...opt };
   const P = new Map();
   const get = (k, d) => {
     let p = P.get(k);
@@ -57,11 +60,12 @@ export function buildGamesElo(rows, current) {
     const kw = eloKey(m.w), kl = eloKey(m.l);
     if (!kw || !kl || kw === kl) continue;
     const d = day(m.date), W = get(kw, d), L = get(kl, d);
-    if (m.date >= BREAK_FROM) for (const p of [W, L]) {
+    if (o.breaks && m.date >= BREAK_FROM) for (const p of [W, L]) {
       const cost = !p.n.all || d - p.last < BREAK_DAYS ? 0 : d - p.last < LONG_BREAK_DAYS ? BREAK_COST : LONG_BREAK_COST;
       if (cost) for (const s of Object.keys(p.r)) p.r[s] -= cost;
     }
-    const share = m.gw / (m.gw + m.gl) / MEAN_SHARE;
+    if (o.watch) o.watch(m, W, L);
+    const share = o.weighted ? m.gw / (m.gw + m.gl) / o.meanShare : 1;
     for (const s of ['all', SURFS.includes(m.surface) ? m.surface : null]) {
       if (!s) continue;
       const rw = W.r[s] ?? 1500, rl = L.r[s] ?? 1500, nw = W.n[s] || 0, nl = L.n[s] || 0;
@@ -76,7 +80,7 @@ export function buildGamesElo(rows, current) {
   // A player who is away right now carries the break cost already (owner 13 Dec 2026: Korda 20th, out since March).
   // Every build starts from zero, so the first match back charges it once, not twice.
   const end = day(through);
-  if (through >= BREAK_FROM) for (const p of P.values()) {
+  if (o.breaks && through >= BREAK_FROM) for (const p of P.values()) {
     const cost = end - p.last < BREAK_DAYS ? 0 : end - p.last < LONG_BREAK_DAYS ? BREAK_COST : LONG_BREAK_COST;
     if (cost) for (const s of Object.keys(p.r)) p.r[s] -= cost;
   }
@@ -157,7 +161,7 @@ export function readPool() {
       const g = gamesOf(score.split(/\s+/).filter(Boolean).map(s => (s.match(/^(\d+)-(\d+)/) || []).slice(1)));
       if (!g) continue;
       const date = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`;
-      rows.push({ date, seq: Number(r[iN]) || 0, w: r[iW], l: r[iL], ...g, surface: String(r[iSf] || '').toLowerCase() });
+      rows.push({ tier: 'tour', date, seq: Number(r[iN]) || 0, w: r[iW], l: r[iL], ...g, surface: String(r[iSf] || '').toLowerCase() });
       const pk = [eloKey(r[iW]), eloKey(r[iL])].sort().join('~'); (tmlPairs.get(pk) || tmlPairs.set(pk, []).get(pk)).push(day(date));
     }
   }
@@ -170,7 +174,7 @@ export function readPool() {
       if (!e.p1 || !e.p2 || !e.d || NOT_A_RECORD.test(e.tn || '')) continue;
       const res = archiveResult(e), g = res && gamesOf(res.pairs), d = day(e.d), pk = [eloKey(e.p1), eloKey(e.p2)].sort().join('~');
       if (!g || seenNear(pk, d)) continue;
-      rows.push({ date: e.d, seq: 5e5, w: res.p1won ? e.p1 : e.p2, l: res.p1won ? e.p2 : e.p1, ...g, surface: surf[String(e.tk)] || null });
+      rows.push({ tier: f.startsWith('265') ? 'tour' : 'chall', id, p1won: res.p1won, date: e.d, seq: 5e5, w: res.p1won ? e.p1 : e.p2, l: res.p1won ? e.p2 : e.p1, ...g, surface: surf[String(e.tk)] || null });
       fresh.push([pk, d]);
     }
   }
@@ -182,7 +186,7 @@ export function readPool() {
       if (seenNear(pk, d)) continue;   // TML or our archive already has this match
       const g = gamesOf((r.sets || []).map(s => (r.winner === '1' ? [s[0], s[1]] : [s[1], s[0]]).map(v => String(v).split('.')[0])));
       if (!g) continue;
-      rows.push({ date: r.date, seq: 1e6, w: r.winner === '1' ? r.p1 : r.p2, l: r.winner === '1' ? r.p2 : r.p1, ...g, surface: surf[String(r.tournament_key)] || null });
+      rows.push({ tier: 'tour', date: r.date, seq: 1e6, w: r.winner === '1' ? r.p1 : r.p2, l: r.winner === '1' ? r.p2 : r.p1, ...g, surface: surf[String(r.tournament_key)] || null });
     }
   }
   return rows;
