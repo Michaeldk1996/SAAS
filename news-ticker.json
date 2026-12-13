@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T04:32:58.414Z",
+ "generatedAt": "2026-12-13T04:52:11.707Z",
  "tournaments": [
   {
    "key": "2793",
@@ -12,8 +12,21 @@
     "report": 14,
     "fact": 4
    },
-   "latestTimestamp": "2026-12-13T04:18:09.707Z",
-   "updatedAt": "2026-12-13T04:32:58.414Z"
+   "latestTimestamp": "2026-12-13T04:40:22.612Z",
+   "updatedAt": "2026-12-13T04:52:11.707Z"
+  },
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 342,
+   "byType": {
+    "quote": 272,
+    "digest": 70
+   },
+   "latestTimestamp": "2026-12-12T17:09:25.000Z",
+   "updatedAt": "2026-12-13T04:52:11.707Z"
   },
   {
    "key": "mto",
@@ -26,19 +39,6 @@
    },
    "latestTimestamp": "2026-12-11T20:40:13+00:00",
    "updatedAt": "2026-12-12T03:40:02.749Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 341,
-   "byType": {
-    "digest": 70,
-    "quote": 271
-   },
-   "latestTimestamp": "2026-12-11T16:00:56.000Z",
-   "updatedAt": "2026-12-11T22:20:59.673Z"
   },
   {
    "key": "article-facts",
@@ -57,12 +57,12 @@
    "season": "2026",
    "name": "Instagram",
    "file": "news-ticker/instagram-2026.json",
-   "items": 47,
+   "items": 52,
    "byType": {
-    "instagram": 47
+    "instagram": 52
    },
    "latestTimestamp": "2026-12-10T15:10:08+0000",
-   "updatedAt": "2026-12-12T12:25:50.533Z"
+   "updatedAt": "2026-12-13T04:52:11.707Z"
   },
   {
    "key": "injuries",
@@ -213,17 +213,17 @@
    "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-13T04:18:09.707Z",
+   "timestamp": "2026-12-13T04:40:22.612Z",
    "timestampKind": "observed (last match of the day)",
    "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 49 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "a5b8219b699fa6b1",
+   "sourceHash": "b704af44d613627f",
    "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-13T04:32:58.414Z",
-   "revision": 23,
+   "revisedAt": "2026-12-13T04:52:11.707Z",
+   "revision": 24,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -554,6 +554,38 @@
    "revisedAt": "2026-12-13T00:56:42.637Z",
    "revision": 3,
    "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "quote-5c3ad6b2fae763",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-12T17:09:25.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "get back into form a little",
+   "originalText": "volver un poco a la forma",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261212/1004262263/alcaraz-fija-prioridad-2027-preparado.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how the São Paulo exhibition helps his form",
+   "setting": "in São Paulo, before his exhibition against Guto Miguel",
+   "sourceHash": "88ec3cd6124c765e",
+   "publishedAt": "2026-12-13T04:52:11.707Z",
+   "file": "news-ticker/tour-2026.json"
   },
   {
    "id": "conditions-2793-2026-12-11",
@@ -3941,26 +3973,6 @@
    "revisedAt": "2026-12-12T21:46:32.023Z",
    "revision": 5,
    "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "ig-18118201817160135",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "1762",
-   "player": "Tabur",
-   "timestamp": "2026-12-09T18:48:21+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "That's a wrap on this great 2026 season. Best career ranking, first title on the ATP Challenger circuit, a first match on the centre court at Roland-Garros and Pro A finalist with the club. A year rich in experience, work and learning. Thanks to my team and my sponsors for the work and the daily support. On to 2027.",
-   "originalText": "Clap de fin sur cette belle saison 2026 🎬\nMeilleur classement en carrière, premier titre sur le circuit atpchallenger , un premier match sur le central de rolandgarros et finaliste de Pro A avec le club.tennis.clermontois 🔥\nUne année riche en expérience, en travail et en apprentissage ⚔️\nMerci à mon équipe ainsi qu’à mes sponsors babolat et Beesbusy pour le travail et le soutien au quotidien 🤝\nCap sur 2027 🚣\n#ladalleangevine",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DgvQkB5APeK/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "dc8e9c1fb44958a2",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
