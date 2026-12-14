@@ -395,6 +395,25 @@ test('archive: a first price corrected by more than half within 15 minutes is a 
   assert.equal(p.st.lastA.tiles[0].val, '2', 'the swapped row is not a drop'); assert.doesNotMatch(p.st.lastA.tiles[1].val, /78/);
 });
 
+test('archive filters (owner 2026-12-14): Result (All / Won / Lost) and move size (any / sharp 2+ pts / strong 5+ pts) — the size filter also sets the tiles, so the yield reads for sharp moves only', async () => {
+  const big = { ...AR('x').sharp, drop: 20, pts: 6 }, small = { ...AR('x').sharp, drop: 4, pts: 1 };
+  const p = boot({ archive: { ...ARCH, rows: [AR('s1', { sharp: big }), AR('s2', { sharp: big, won: false }), AR('s3', { sharp: small, won: false }), AR('s4', { sharp: { ...small, pts: 3 } })] } });
+  await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
+  const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows), tr = (l) => v().tracks.find((t) => t.label === l);
+  assert.equal(JSON.stringify(tr('Result').opts.map((o) => o.label)), JSON.stringify(['All results', 'Won', 'Lost']));
+  assert.equal(JSON.stringify(tr('Move size').opts.map((o) => o.label)), JSON.stringify(['Any size', 'Sharp moves', 'Strong moves']));
+  assert.equal(rows().length, 4);
+  tr('Result').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2); assert.ok(rows().every((r) => r.res === 'Lost')); assert.match(v().countLine, / · losers only$/);
+  assert.equal(v().tiles[2].on, true, 'the Won tile is lit for either result'); assert.equal(v().tiles[0].val, '4', 'the tiles keep the full list');
+  tr('Result').opts[1].onClick(); await p.flush(); assert.ok(rows().every((r) => r.res === 'Won')); assert.equal(rows().length, 2);
+  tr('Result').opts[0].onClick(); await p.flush(); assert.equal(rows().length, 4);
+  tr('Move size').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 3, '2 pts or more'); assert.equal(v().tiles[0].val, '3', 'the tiles follow the size'); assert.match(v().countLine, / · sharp moves only$/);
+  tr('Move size').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2, '5 pts or more'); assert.match(v().countLine, / · strong moves only$/);
+  assert.doesNotMatch(p.root.innerHTML, /Strong moves only</, 'the old single button is gone');
+  tr('Books').opts[1].onClick(); await p.flush();
+  assert.equal(JSON.stringify(tr('Move size').opts.map((o) => o.label)), JSON.stringify(['Any size', '2+ pts', '5+ pts']), 'soft books: no "sharp" wording');
+});
+
 test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Won after the move keeps the winners, Yield lists each bet with its result in units; Moves logged resets', async () => {
   const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows);

@@ -1130,7 +1130,6 @@
       <span data-dc-click="${H(v.oddsToggle)}" title="The price when the selection opened, on the books picked at the left" style="display:flex; align-items:center; gap:8px; height:33px; box-sizing:border-box; padding:0 11px; border-radius:10px; background:${E(v.oChipBg)}; border:1px solid ${E(v.oChipBd)}; font-size:12.5px; white-space:nowrap; cursor:pointer; transition:background .14s ease, border-color .14s ease;" class="dxa2"><span style="font-weight:600; color:var(--do2-grey);">Opening odds</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:700; color:${E(v.oValC)};">${E(v.oddsVal)}</span><span style="font-size:10px; color:var(--do2-grey);">▾</span></span>
       ${v.oddsOpen?`<span data-dc-click="${H(v.oddsClose)}" style="position:fixed; inset:0; z-index:20;"></span><div data-aoddsmenu style="position:absolute; left:0; top:calc(100% + 6px); z-index:21; width:270px; box-sizing:border-box; display:flex; flex-direction:column; gap:2px; padding:8px; border-radius:12px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); box-shadow:0 16px 36px var(--do3-shadow-a50);">${(v.oddsOpts||[]).map((o)=>`<span data-dc-click="${H(o.onClick)}" style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:8px 10px; border-radius:8px; font-size:13px; cursor:pointer; transition:background .14s ease; background:${E(o.mBg)}; font-weight:${E(o.mW)}; color:${E(o.mC)};" class="dxa3">${E(o.label)}<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:11.5px; font-weight:500; color:var(--do2-grey);">${E(o.sub)}</span></span>`).join('')}<span style="display:flex; align-items:center; gap:8px; margin-top:6px; padding:10px 10px 4px; border-top:1px solid var(--do2-edge-8); font-size:12.5px; color:var(--do2-grey);">Custom<input value="${E(v.oMin)}" data-dc-change="${H(v.onMin)}" placeholder="from" title="Lowest opening odds, for example 1.70" inputMode="decimal" maxLength="5" style="width:58px; height:31px; box-sizing:border-box; padding:0 6px; border-radius:8px; background:var(--do2-track); border:1px solid ${E(v.oBd)}; outline:none; text-align:center; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:700; color:var(--do2-text);">to<input value="${E(v.oMax)}" data-dc-change="${H(v.onMax)}" placeholder="to" title="Highest opening odds, for example 1.95" inputMode="decimal" maxLength="5" style="width:58px; height:31px; box-sizing:border-box; padding:0 6px; border-radius:8px; background:var(--do2-track); border:1px solid ${E(v.oBd)}; outline:none; text-align:center; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:700; color:var(--do2-text);"></span></div>`:''}
     </div>
-    <span data-dc-click="${H(v.strong.onClick)}" title="Only moves of 5 pts implied or more" style="margin-left:auto; padding:7px 11px; border-radius:10px; font-size:12.5px; line-height:17px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease; font-weight:${E(v.strong.w)}; color:${E(v.strong.c)}; background:${E(v.strong.bg)}; border:1px solid ${E(v.strong.bd)};" class="dxa4">Strong moves only</span>
   </div>
 
   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
@@ -1146,7 +1145,7 @@
   <div style="display:flex; flex-direction:column; gap:14px; padding:16px 18px 18px; border-radius:16px; background:var(--do2-card); border:1px solid var(--do2-hair);">
     <span style="font-size:12.5px; color:var(--do2-grey); padding:0 2px;">${E(v.countLine)}</span>
     ${v.isEmpty?`
-      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:48px 20px; text-align:center; border-radius:12px; background:var(--do2-inner); border:1px solid var(--do2-hair);"><span style="font-size:15px; font-weight:700;">No moves match these filters</span><span style="font-size:13px; color:var(--do2-grey);">Widen the period or the opening odds, or turn off "Strong moves only".</span></div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:48px 20px; text-align:center; border-radius:12px; background:var(--do2-inner); border:1px solid var(--do2-hair);"><span style="font-size:15px; font-weight:700;">No moves match these filters</span><span style="font-size:13px; color:var(--do2-grey);">Widen the period or the opening odds, or set Result and Move size back to all.</span></div>
     `:''}
     <div style="overflow-x:auto;">
       <div style="min-width:866px; display:flex; flex-direction:column; gap:14px;">
@@ -1626,7 +1625,7 @@
   // series; founder 2026-11-28: "Bet105 is Pinnacle with a margin"), named so everywhere the file says Pinnacle. A close
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
   var ARCH_SHARP = 'Pinnacle';
-  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, strong: false, band: 'all', oMin: '', oMax: '', open: null, tip: null, oddsMenu: false }; }
+  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, min: 0, band: 'all', oMin: '', oMax: '', open: null, tip: null, oddsMenu: false }; }
   function archLoad() {
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
     st.archLoading = true;
@@ -1675,7 +1674,10 @@
       { label: 'Books', opts: [['sharp', 'Sharp'], ['soft', 'Soft']].map(function (x) { return seg(x[1], sideK === x[0], function () { setA({ side: x[0] }); }); }) },
       { label: 'Period', opts: [[7, '7 days'], [30, '30 days'], [90, '90 days']].map(function (x) { return seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); }) },
       { label: 'Tier', opts: ['All', 'ATP', 'Challenger', 'ITF'].map(function (x) { return seg(x === 'All' ? 'All tiers' : x, A.tier === x, function () { setA({ tier: x }); }); }) },
-      { label: 'Order', opts: [['day', 'By day'], ['big', 'Biggest first']].map(function (x) { return seg(x[1], A.view === x[0], function () { setA({ view: x[0] }); }); }) }];
+      { label: 'Order', opts: [['day', 'By day'], ['big', 'Biggest first']].map(function (x) { return seg(x[1], A.view === x[0], function () { setA({ view: x[0] }); }); }) },
+      // owner 2026-12-14: Result shows the winners or the losers; Move size keeps the sharp (2+ pts) or strong (5+ pts) moves and sets the tiles too
+      { label: 'Result', opts: [[null, 'All results'], ['won', 'Won'], ['lost', 'Lost']].map(function (x) { return seg(x[1], x[0] ? A.focus === x[0] : A.focus !== 'won' && A.focus !== 'lost', function () { setA({ focus: x[0] }); }); }) },
+      { label: 'Move size', opts: [[0, 'Any size'], [2, sideK === 'sharp' ? 'Sharp moves' : '2+ pts'], [5, sideK === 'sharp' ? 'Strong moves' : '5+ pts']].map(function (x) { return seg(x[1], (A.min || 0) === x[0], function () { setA({ min: x[0] }); }); }) }];
     var BANDS = [['all', 'All', 'Every opening price', 0, 99], ['fav', 'Favourites', 'Opened under 1.70', 0, 1.6999], ['mid', 'Around evens', 'Opened from 1.70 to 2.20', 1.70, 2.20], ['dog', 'Underdogs', 'Opened above 2.20', 2.2001, 99]];
     var num = function (v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) && x > 1 ? x : null; };
     var custom = A.band === 'custom', cMin = num(A.oMin), cMax = num(A.oMax), bd = BANDS.filter(function (b) { return b[0] === A.band; })[0] || BANDS[0];
@@ -1686,7 +1688,7 @@
     var rows = (arch && arch.rows) || [];
     var list = rows.filter(function (r) {
       var m = r[sideK], t = Date.parse(r.scheduledAt || r.startAt);
-      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.strong || m.pts >= 5) && m.o >= lo && m.o <= hi;
+      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.min || m.pts >= A.min) && m.o >= lo && m.o <= hi;
     });
     var nm = function (r, n) { return HELP.shortName(n); };
     var ev = function (r) { return r.event ? HELP.eventName(r.event) : ''; };
@@ -1703,7 +1705,7 @@
         res: (r.won ? 'Won' : 'Lost') + (A.focus === 'yield' && m.mv ? ' ' + plStr(plOf(r)) : ''), resC: r.won ? T.text : T.grey, resSq: r.won ? T.green : T.red, score: r.score || '—', sep: i ? T.e6 : 'transparent' };
     };
     var byDrop = function (a, b) { return b[sideK].drop - a[sideK].drop; };
-    var groups, shown = A.focus === 'won' ? list.filter(function (r) { return r.won; }) : list;   // the tiles keep the full list's figures
+    var groups, shown = A.focus === 'won' || A.focus === 'lost' ? list.filter(function (r) { return r.won === (A.focus === 'won'); }) : list;   // the tiles keep the full list's figures
     if (A.focus === 'yield') {
       var bets = list.filter(function (r) { return r[sideK].mv; }).sort(function (a, b) { return fx(b) - fx(a); });
       groups = bets.length ? [{ title: 'Backing after the move', sub: bets.length + (bets.length === 1 ? ' bet' : ' bets') + ' · ' + plStr(bets.reduce(function (a, r) { return a + plOf(r); }, 0)), topLbl: '', top: '', rows: bets.map(row) }] : [];
@@ -1726,8 +1728,8 @@
       { cap: 'Yield backing after the move', val: priced.length >= 5 ? (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%' : '—', c: priced.length < 5 ? T.dim2 : y >= 0 ? T.green : T.red,
         sub: priced.length >= 5 ? '1u on each, at the price right after the biggest move' : 'Under 5 moves, too few to read' }];
     // owner 2026-12-13: the tiles are buttons — each shows its own moves in the list below; a second click (or Moves logged) puts the list back
-    var tileOn = [!A.focus && A.view !== 'big', !A.focus && A.view === 'big', A.focus === 'won', A.focus === 'yield'];
-    var tileGo = [{ focus: null, view: 'day' }, { focus: null, view: A.view === 'big' && !A.focus ? 'day' : 'big' }, { focus: A.focus === 'won' ? null : 'won' }, { focus: A.focus === 'yield' ? null : 'yield' }];
+    var tileOn = [!A.focus && A.view !== 'big', !A.focus && A.view === 'big', A.focus === 'won' || A.focus === 'lost', A.focus === 'yield'];
+    var tileGo = [{ focus: null, view: 'day' }, { focus: null, view: A.view === 'big' && !A.focus ? 'day' : 'big' }, { focus: A.focus === 'won' || A.focus === 'lost' ? null : 'won' }, { focus: A.focus === 'yield' ? null : 'yield' }];
     var tileTip = ['Show every move, by day', 'Order the list biggest first', 'Show only the selections that won', 'Show each bet with its result'];
     tiles.forEach(function (t, i) { t.on = tileOn[i]; t.bd = i && tileOn[i] ? T.e22 : 'var(--do2-hair)'; t.tip = tileTip[i]; t.onClick = function () { setA(tileGo[i]); }; });
     var SUB = { all: 'any', fav: 'under 1.70', mid: '1.70 – 2.20', dog: 'above 2.20' };
@@ -1744,9 +1746,8 @@
       oddsOpts: oddsOpts, oMin: A.oMin, oMax: A.oMax, onMin: typed('oMin'), onMax: typed('oMax'), oBd: custom ? T.e22 : T.e10,
       hasM: !!mb, m: mb || { sharp: {}, soft: {}, tip: {} }, closeM: function () { setA({ open: null, tip: null }); }, stop: function (e) { e.stopPropagation(); },
       tracks: tracks, tiles: tiles, groups: groups, isEmpty: !!(arch && arch.rows) && n === 0, dropHead: (sideK === 'sharp' ? 'Sharp' : 'Soft') + ' drop',
-      strong: { onClick: function () { setA({ strong: !A.strong }); }, w: A.strong ? 700 : 600, c: A.strong ? T.text : T.grey, bg: A.strong ? T.lift : T.track, bd: A.strong ? T.e14 : T.e10 },
       countLine: !arch ? 'Loading moves…' : arch.failed ? 'The archive could not be loaded just now.' :
-        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : 'soft books, average') + oddsLbl + (A.strong ? ' · strong only' : '') + (A.focus === 'won' ? ' · winners only' : ''),
+        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : 'soft books, average') + oddsLbl + (A.min >= 5 ? ' · strong moves only' : A.min >= 2 ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · winners only' : A.focus === 'lost' ? ' · losers only' : ''),
     };
   }
   // the row's box (the file's `m`): the step strip, the price history (recorded prices joined straight), both readings
