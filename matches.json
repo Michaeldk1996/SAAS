@@ -17,7 +17,7 @@
       "p1": 1.53,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "bestOdds": {
       "p1": {
@@ -28,7 +28,7 @@
         "price": 2.69,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -1953,10 +1953,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -3297,7 +3297,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.222Z"
+      "seenAt": "2026-12-13T23:59:02.536Z"
     },
     "pinClose": {
       "p1": 1.485,
@@ -3353,7 +3353,7 @@
       "p1": 2,
       "p2": 1.72,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "bestOdds": {
       "p1": {
@@ -3364,7 +3364,7 @@
         "price": 1.81,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -5130,10 +5130,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -6008,7 +6008,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.536Z"
     },
     "pinClose": {
       "p1": 1.8,
@@ -6047,7 +6047,7 @@
       "p1": 1.5,
       "p2": 2.5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "bestOdds": {
       "p1": {
@@ -6058,7 +6058,7 @@
         "price": 2.65,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -6068,17 +6068,29 @@
     "p1Key": 39864,
     "p2Key": 17463,
     "h2h": {
-      "p1Wins": 0,
+      "p1Wins": 1,
       "p2Wins": 0,
-      "record": "0-0",
-      "matches": []
+      "record": "1-0",
+      "matches": [
+        {
+          "date": "2026-12-13",
+          "tournament": "Next Gen Finals - Jeddah",
+          "round": "ATP Next Gen Finals - Reggio Calabria - Final",
+          "surface": "hard",
+          "p1Won": true,
+          "result": "3 - 1",
+          "qualifying": false,
+          "eventKey": 12186363,
+          "level": "ATP"
+        }
+      ]
     },
     "p1SurfaceWinRate": 58.4,
     "p2SurfaceWinRate": 58,
     "p1Rank": 71,
     "p2Rank": 150,
     "p1RecentForm": 60,
-    "p2RecentForm": 60,
+    "p2RecentForm": 50,
     "p1RecentFormMatches": null,
     "p2RecentFormMatches": null,
     "p1SeasonSurface": {
@@ -6174,9 +6186,16 @@
           ]
         },
         "hard": {
-          "won": 14,
+          "won": 15,
           "lost": 15,
           "matches": [
+            {
+              "opponent": "Dar. Blanch",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": true
+            },
             {
               "opponent": "R. Sakamoto",
               "result": "3 - 1",
@@ -6643,8 +6662,15 @@
         },
         "hard": {
           "won": 4,
-          "lost": 7,
+          "lost": 8,
           "matches": [
+            {
+              "opponent": "M. Landaluce",
+              "result": "1 - 3",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": false
+            },
             {
               "opponent": "J. Kumstat",
               "result": "3 - 1",
@@ -7156,7 +7182,7 @@
         "year": "2026",
         "allTier": true,
         "total": {
-          "won": 36,
+          "won": 37,
           "lost": 32
         },
         "clay": {
@@ -7164,7 +7190,7 @@
           "lost": 9
         },
         "hard": {
-          "won": 22,
+          "won": 23,
           "lost": 19
         },
         "grass": {
@@ -7173,7 +7199,7 @@
         },
         "indoor": {
           "total": {
-            "won": 6,
+            "won": 7,
             "lost": 7
           },
           "clay": {
@@ -7181,14 +7207,14 @@
             "lost": 1
           },
           "hard": {
-            "won": 6,
+            "won": 7,
             "lost": 6
           },
           "grass": null
         },
         "atp": {
           "total": {
-            "won": 24,
+            "won": 25,
             "lost": 24
           },
           "clay": {
@@ -7196,7 +7222,7 @@
             "lost": 5
           },
           "hard": {
-            "won": 14,
+            "won": 15,
             "lost": 15
           },
           "grass": {
@@ -7205,12 +7231,12 @@
           },
           "indoor": {
             "total": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "clay": null,
             "hard": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "grass": null
@@ -7246,7 +7272,7 @@
             "grass": null
           }
         },
-        "rows": 68,
+        "rows": 69,
         "atpOnly": false,
         "te": true
       },
@@ -7549,7 +7575,7 @@
         "allTier": true,
         "total": {
           "won": 42,
-          "lost": 33
+          "lost": 34
         },
         "clay": {
           "won": 10,
@@ -7557,7 +7583,7 @@
         },
         "hard": {
           "won": 27,
-          "lost": 22
+          "lost": 23
         },
         "grass": {
           "won": 5,
@@ -7566,19 +7592,19 @@
         "indoor": {
           "total": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "clay": null,
           "hard": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "grass": null
         },
         "atp": {
           "total": {
             "won": 8,
-            "lost": 11
+            "lost": 12
           },
           "clay": {
             "won": 3,
@@ -7586,7 +7612,7 @@
           },
           "hard": {
             "won": 4,
-            "lost": 7
+            "lost": 8
           },
           "grass": {
             "won": 1,
@@ -7595,12 +7621,12 @@
           "indoor": {
             "total": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "clay": null,
             "hard": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "grass": null
           }
@@ -7635,7 +7661,7 @@
             "grass": null
           }
         },
-        "rows": 75,
+        "rows": 76,
         "atpOnly": false,
         "te": true
       },
@@ -7868,19 +7894,27 @@
     ],
     "p1TournamentHistory": {
       "editionsPlayed": 1,
-      "totalWon": 1,
+      "totalWon": 2,
       "totalLost": 0,
-      "longMatches": 1,
-      "longMatchesPlayed": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
       "longMatchPct": 100,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
-          "won": 1,
+          "matchCount": 2,
+          "won": 2,
           "lost": 0,
-          "roundReached": "Semi-finals",
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "Dar. Blanch",
+              "round": "Final",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "R. Sakamoto",
@@ -7896,18 +7930,26 @@
     "p2TournamentHistory": {
       "editionsPlayed": 1,
       "totalWon": 1,
-      "totalLost": 0,
-      "longMatches": 1,
-      "longMatchesPlayed": 1,
+      "totalLost": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
       "longMatchPct": 100,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
+          "matchCount": 2,
           "won": 1,
-          "lost": 0,
-          "roundReached": "Semi-finals",
+          "lost": 1,
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "M. Landaluce",
+              "round": "Final",
+              "won": false,
+              "result": "1 - 3",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "J. Kumstat",
@@ -7923,121 +7965,121 @@
     "extraStats": {
       "last52Weeks": {
         "p1": {
-          "matchCount": 50,
+          "matchCount": 51,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.3,
-            "Service:1st Serve Points Won": 70.4,
+            "Service:Double Faults": 4.2,
+            "Service:1st Serve Points Won": 70.7,
             "Service:2nd Serve Points Won": 51.2,
-            "Service:Break Points Saved": 61.9,
-            "Return:Break Points Converted": 39.8,
-            "Points:Winners": 25.4,
-            "Points:Unforced Errors": 33.6,
-            "Points:Service Points Won": 63.4,
+            "Service:Break Points Saved": 61.7,
+            "Return:Break Points Converted": 40.7,
+            "Points:Winners": 25.2,
+            "Points:Unforced Errors": 33.2,
+            "Points:Service Points Won": 63.6,
             "Points:Return Points Won": 36.3,
-            "Points:Total Points Won": 49.9
+            "Points:Total Points Won": 50
           },
           "samples": {
-            "Service:Aces": 50,
-            "Service:Double Faults": 50,
-            "Service:1st Serve Points Won": 2666,
-            "Service:2nd Serve Points Won": 1567,
-            "Service:Break Points Saved": 302,
-            "Return:Break Points Converted": 284,
-            "Points:Winners": 43,
-            "Points:Unforced Errors": 43,
-            "Points:Service Points Won": 4234,
-            "Points:Return Points Won": 4200,
-            "Points:Total Points Won": 8434
+            "Service:Aces": 51,
+            "Service:Double Faults": 51,
+            "Service:1st Serve Points Won": 2709,
+            "Service:2nd Serve Points Won": 1583,
+            "Service:Break Points Saved": 303,
+            "Return:Break Points Converted": 290,
+            "Points:Winners": 44,
+            "Points:Unforced Errors": 44,
+            "Points:Service Points Won": 4293,
+            "Points:Return Points Won": 4269,
+            "Points:Total Points Won": 8562
           }
         },
         "p2": {
-          "matchCount": 18,
+          "matchCount": 19,
           "stats": {
             "Service:Aces": 5.3,
-            "Service:Double Faults": 2.4,
-            "Service:1st Serve Points Won": 73.5,
+            "Service:Double Faults": 2.3,
+            "Service:1st Serve Points Won": 72.9,
             "Service:2nd Serve Points Won": 50.1,
-            "Service:Break Points Saved": 54.1,
-            "Return:Break Points Converted": 29.7,
+            "Service:Break Points Saved": 50.7,
+            "Return:Break Points Converted": 30.7,
             "Points:Winners": 22.8,
-            "Points:Unforced Errors": 26.6,
-            "Points:Service Points Won": 64.1,
-            "Points:Return Points Won": 33.8,
-            "Points:Total Points Won": 48.7
+            "Points:Unforced Errors": 25.2,
+            "Points:Service Points Won": 64,
+            "Points:Return Points Won": 33.3,
+            "Points:Total Points Won": 48.4
           },
           "samples": {
-            "Service:Aces": 18,
-            "Service:Double Faults": 18,
-            "Service:1st Serve Points Won": 712,
-            "Service:2nd Serve Points Won": 487,
-            "Service:Break Points Saved": 61,
-            "Return:Break Points Converted": 74,
-            "Points:Winners": 17,
-            "Points:Unforced Errors": 17,
-            "Points:Service Points Won": 1196,
-            "Points:Return Points Won": 1243,
-            "Points:Total Points Won": 2439
+            "Service:Aces": 19,
+            "Service:Double Faults": 19,
+            "Service:1st Serve Points Won": 761,
+            "Service:2nd Serve Points Won": 507,
+            "Service:Break Points Saved": 67,
+            "Return:Break Points Converted": 75,
+            "Points:Winners": 18,
+            "Points:Unforced Errors": 18,
+            "Points:Service Points Won": 1265,
+            "Points:Return Points Won": 1302,
+            "Points:Total Points Won": 2567
           }
         }
       },
       "surface": {
         "p1": {
-          "matchCount": 44,
+          "matchCount": 45,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.6,
-            "Service:1st Serve Points Won": 71.4,
-            "Service:2nd Serve Points Won": 49.4,
-            "Service:Break Points Saved": 61.5,
-            "Return:Break Points Converted": 38.3,
+            "Service:Double Faults": 4.5,
+            "Service:1st Serve Points Won": 71.7,
+            "Service:2nd Serve Points Won": 49.5,
+            "Service:Break Points Saved": 61.3,
+            "Return:Break Points Converted": 39.3,
             "Points:Winners": 22.6,
-            "Points:Unforced Errors": 31.1,
-            "Points:Service Points Won": 63.4,
-            "Points:Return Points Won": 36.1,
-            "Points:Total Points Won": 49.7
+            "Points:Unforced Errors": 30.7,
+            "Points:Service Points Won": 63.7,
+            "Points:Return Points Won": 36.2,
+            "Points:Total Points Won": 49.8
           },
           "samples": {
-            "Service:Aces": 44,
-            "Service:Double Faults": 44,
-            "Service:1st Serve Points Won": 2204,
-            "Service:2nd Serve Points Won": 1274,
-            "Service:Break Points Saved": 265,
-            "Return:Break Points Converted": 261,
-            "Points:Winners": 37,
-            "Points:Unforced Errors": 37,
-            "Points:Service Points Won": 3479,
-            "Points:Return Points Won": 3528,
-            "Points:Total Points Won": 7007
+            "Service:Aces": 45,
+            "Service:Double Faults": 45,
+            "Service:1st Serve Points Won": 2247,
+            "Service:2nd Serve Points Won": 1290,
+            "Service:Break Points Saved": 266,
+            "Return:Break Points Converted": 267,
+            "Points:Winners": 38,
+            "Points:Unforced Errors": 38,
+            "Points:Service Points Won": 3538,
+            "Points:Return Points Won": 3597,
+            "Points:Total Points Won": 7135
           }
         },
         "p2": {
-          "matchCount": 17,
+          "matchCount": 18,
           "stats": {
-            "Service:Aces": 7.2,
-            "Service:Double Faults": 2.6,
-            "Service:1st Serve Points Won": 75.6,
-            "Service:2nd Serve Points Won": 53.1,
-            "Service:Break Points Saved": 65.8,
-            "Return:Break Points Converted": 31.9,
+            "Service:Aces": 7.1,
+            "Service:Double Faults": 2.4,
+            "Service:1st Serve Points Won": 75,
+            "Service:2nd Serve Points Won": 53,
+            "Service:Break Points Saved": 62.4,
+            "Return:Break Points Converted": 32.9,
             "Points:Winners": 23.3,
-            "Points:Unforced Errors": 25.6,
-            "Points:Service Points Won": 66.7,
-            "Points:Return Points Won": 29.8,
-            "Points:Total Points Won": 48.6
+            "Points:Unforced Errors": 24.1,
+            "Points:Service Points Won": 66.4,
+            "Points:Return Points Won": 29.5,
+            "Points:Total Points Won": 48.3
           },
           "samples": {
-            "Service:Aces": 17,
-            "Service:Double Faults": 17,
-            "Service:1st Serve Points Won": 747,
-            "Service:2nd Serve Points Won": 499,
-            "Service:Break Points Saved": 79,
-            "Return:Break Points Converted": 72,
-            "Points:Winners": 16,
-            "Points:Unforced Errors": 16,
-            "Points:Service Points Won": 1218,
-            "Points:Return Points Won": 1170,
-            "Points:Total Points Won": 2388
+            "Service:Aces": 18,
+            "Service:Double Faults": 18,
+            "Service:1st Serve Points Won": 796,
+            "Service:2nd Serve Points Won": 519,
+            "Service:Break Points Saved": 85,
+            "Return:Break Points Converted": 73,
+            "Points:Winners": 17,
+            "Points:Unforced Errors": 17,
+            "Points:Service Points Won": 1287,
+            "Points:Return Points Won": 1229,
+            "Points:Total Points Won": 2516
           }
         }
       },
@@ -8142,10 +8184,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -9447,7 +9489,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.536Z"
     },
     "pinClose": {
       "p1": 1.5,
@@ -9496,7 +9538,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "bestOdds": {
       "p1": {
@@ -9507,7 +9549,7 @@
         "price": 3.15,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-13T06:41:27.847Z"
+      "seenAt": "2026-12-13T23:58:45.449Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -11356,10 +11398,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -12629,7 +12671,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.536Z"
     },
     "pinClose": {
       "p1": 1.446,
@@ -12679,7 +12721,7 @@
       "p1": 1.57,
       "p2": 2.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "bestOdds": {
       "p1": {
@@ -12690,7 +12732,7 @@
         "price": 2.52,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -12709,7 +12751,7 @@
     "p2SurfaceWinRate": 48.1,
     "p1Rank": 150,
     "p2Rank": 169,
-    "p1RecentForm": 60,
+    "p1RecentForm": 50,
     "p2RecentForm": 20,
     "p1RecentFormMatches": null,
     "p2RecentFormMatches": null,
@@ -12765,8 +12807,15 @@
         },
         "hard": {
           "won": 4,
-          "lost": 7,
+          "lost": 8,
           "matches": [
+            {
+              "opponent": "M. Landaluce",
+              "result": "1 - 3",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": false
+            },
             {
               "opponent": "J. Kumstat",
               "result": "3 - 1",
@@ -13803,7 +13852,7 @@
         "allTier": true,
         "total": {
           "won": 42,
-          "lost": 33
+          "lost": 34
         },
         "clay": {
           "won": 10,
@@ -13811,7 +13860,7 @@
         },
         "hard": {
           "won": 27,
-          "lost": 22
+          "lost": 23
         },
         "grass": {
           "won": 5,
@@ -13820,19 +13869,19 @@
         "indoor": {
           "total": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "clay": null,
           "hard": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "grass": null
         },
         "atp": {
           "total": {
             "won": 8,
-            "lost": 11
+            "lost": 12
           },
           "clay": {
             "won": 3,
@@ -13840,7 +13889,7 @@
           },
           "hard": {
             "won": 4,
-            "lost": 7
+            "lost": 8
           },
           "grass": {
             "won": 1,
@@ -13849,12 +13898,12 @@
           "indoor": {
             "total": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "clay": null,
             "hard": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "grass": null
           }
@@ -13889,7 +13938,7 @@
             "grass": null
           }
         },
-        "rows": 75,
+        "rows": 76,
         "atpOnly": false,
         "te": true
       },
@@ -14442,18 +14491,26 @@
     "p1TournamentHistory": {
       "editionsPlayed": 1,
       "totalWon": 1,
-      "totalLost": 0,
-      "longMatches": 1,
-      "longMatchesPlayed": 1,
+      "totalLost": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
       "longMatchPct": 100,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
+          "matchCount": 2,
           "won": 1,
-          "lost": 0,
-          "roundReached": "Semi-finals",
+          "lost": 1,
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "M. Landaluce",
+              "round": "Final",
+              "won": false,
+              "result": "1 - 3",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "J. Kumstat",
@@ -14470,32 +14527,32 @@
     "extraStats": {
       "last52Weeks": {
         "p1": {
-          "matchCount": 18,
+          "matchCount": 19,
           "stats": {
             "Service:Aces": 5.3,
-            "Service:Double Faults": 2.4,
-            "Service:1st Serve Points Won": 73.5,
+            "Service:Double Faults": 2.3,
+            "Service:1st Serve Points Won": 72.9,
             "Service:2nd Serve Points Won": 50.1,
-            "Service:Break Points Saved": 54.1,
-            "Return:Break Points Converted": 29.7,
+            "Service:Break Points Saved": 50.7,
+            "Return:Break Points Converted": 30.7,
             "Points:Winners": 22.8,
-            "Points:Unforced Errors": 26.6,
-            "Points:Service Points Won": 64.1,
-            "Points:Return Points Won": 33.8,
-            "Points:Total Points Won": 48.7
+            "Points:Unforced Errors": 25.2,
+            "Points:Service Points Won": 64,
+            "Points:Return Points Won": 33.3,
+            "Points:Total Points Won": 48.4
           },
           "samples": {
-            "Service:Aces": 18,
-            "Service:Double Faults": 18,
-            "Service:1st Serve Points Won": 712,
-            "Service:2nd Serve Points Won": 487,
-            "Service:Break Points Saved": 61,
-            "Return:Break Points Converted": 74,
-            "Points:Winners": 17,
-            "Points:Unforced Errors": 17,
-            "Points:Service Points Won": 1196,
-            "Points:Return Points Won": 1243,
-            "Points:Total Points Won": 2439
+            "Service:Aces": 19,
+            "Service:Double Faults": 19,
+            "Service:1st Serve Points Won": 761,
+            "Service:2nd Serve Points Won": 507,
+            "Service:Break Points Saved": 67,
+            "Return:Break Points Converted": 75,
+            "Points:Winners": 18,
+            "Points:Unforced Errors": 18,
+            "Points:Service Points Won": 1265,
+            "Points:Return Points Won": 1302,
+            "Points:Total Points Won": 2567
           }
         },
         "p2": {
@@ -14530,32 +14587,32 @@
       },
       "surface": {
         "p1": {
-          "matchCount": 17,
+          "matchCount": 18,
           "stats": {
-            "Service:Aces": 7.2,
-            "Service:Double Faults": 2.6,
-            "Service:1st Serve Points Won": 75.6,
-            "Service:2nd Serve Points Won": 53.1,
-            "Service:Break Points Saved": 65.8,
-            "Return:Break Points Converted": 31.9,
+            "Service:Aces": 7.1,
+            "Service:Double Faults": 2.4,
+            "Service:1st Serve Points Won": 75,
+            "Service:2nd Serve Points Won": 53,
+            "Service:Break Points Saved": 62.4,
+            "Return:Break Points Converted": 32.9,
             "Points:Winners": 23.3,
-            "Points:Unforced Errors": 25.6,
-            "Points:Service Points Won": 66.7,
-            "Points:Return Points Won": 29.8,
-            "Points:Total Points Won": 48.6
+            "Points:Unforced Errors": 24.1,
+            "Points:Service Points Won": 66.4,
+            "Points:Return Points Won": 29.5,
+            "Points:Total Points Won": 48.3
           },
           "samples": {
-            "Service:Aces": 17,
-            "Service:Double Faults": 17,
-            "Service:1st Serve Points Won": 747,
-            "Service:2nd Serve Points Won": 499,
-            "Service:Break Points Saved": 79,
-            "Return:Break Points Converted": 72,
-            "Points:Winners": 16,
-            "Points:Unforced Errors": 16,
-            "Points:Service Points Won": 1218,
-            "Points:Return Points Won": 1170,
-            "Points:Total Points Won": 2388
+            "Service:Aces": 18,
+            "Service:Double Faults": 18,
+            "Service:1st Serve Points Won": 796,
+            "Service:2nd Serve Points Won": 519,
+            "Service:Break Points Saved": 85,
+            "Return:Break Points Converted": 73,
+            "Points:Winners": 17,
+            "Points:Unforced Errors": 17,
+            "Points:Service Points Won": 1287,
+            "Points:Return Points Won": 1229,
+            "Points:Total Points Won": 2516
           }
         },
         "p2": {
@@ -14689,10 +14746,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -15988,7 +16045,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 1.595,
@@ -16037,7 +16094,7 @@
       "p1": 2.1,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "bestOdds": {
       "p1": {
@@ -16048,7 +16105,7 @@
         "price": 1.75,
         "bookmaker": "Sbo"
       },
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -17948,10 +18005,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -19428,7 +19485,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 2.36,
@@ -19484,7 +19541,7 @@
       "p1": 1.14,
       "p2": 5,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "bestOdds": {
       "p1": {
@@ -19495,7 +19552,7 @@
         "price": 5.8,
         "bookmaker": "Betano"
       },
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -21210,10 +21267,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -22834,7 +22891,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 1.18,
@@ -22890,7 +22947,7 @@
       "p1": 1.33,
       "p2": 3.25,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "bestOdds": {
       "p1": {
@@ -22901,7 +22958,7 @@
         "price": 3.84,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:34.222Z"
+      "seenAt": "2026-12-13T23:58:53.158Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -23017,9 +23074,16 @@
           ]
         },
         "hard": {
-          "won": 14,
+          "won": 15,
           "lost": 15,
           "matches": [
+            {
+              "opponent": "Dar. Blanch",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": true
+            },
             {
               "opponent": "R. Sakamoto",
               "result": "3 - 1",
@@ -23963,7 +24027,7 @@
         "year": "2026",
         "allTier": true,
         "total": {
-          "won": 36,
+          "won": 37,
           "lost": 32
         },
         "clay": {
@@ -23971,7 +24035,7 @@
           "lost": 9
         },
         "hard": {
-          "won": 22,
+          "won": 23,
           "lost": 19
         },
         "grass": {
@@ -23980,7 +24044,7 @@
         },
         "indoor": {
           "total": {
-            "won": 6,
+            "won": 7,
             "lost": 7
           },
           "clay": {
@@ -23988,14 +24052,14 @@
             "lost": 1
           },
           "hard": {
-            "won": 6,
+            "won": 7,
             "lost": 6
           },
           "grass": null
         },
         "atp": {
           "total": {
-            "won": 24,
+            "won": 25,
             "lost": 24
           },
           "clay": {
@@ -24003,7 +24067,7 @@
             "lost": 5
           },
           "hard": {
-            "won": 14,
+            "won": 15,
             "lost": 15
           },
           "grass": {
@@ -24012,12 +24076,12 @@
           },
           "indoor": {
             "total": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "clay": null,
             "hard": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "grass": null
@@ -24053,7 +24117,7 @@
             "grass": null
           }
         },
-        "rows": 68,
+        "rows": 69,
         "atpOnly": false,
         "te": true
       },
@@ -24640,19 +24704,27 @@
     ],
     "p1TournamentHistory": {
       "editionsPlayed": 1,
-      "totalWon": 1,
+      "totalWon": 2,
       "totalLost": 0,
-      "longMatches": 1,
-      "longMatchesPlayed": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
       "longMatchPct": 100,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
-          "won": 1,
+          "matchCount": 2,
+          "won": 2,
           "lost": 0,
-          "roundReached": "Semi-finals",
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "Dar. Blanch",
+              "round": "Final",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "R. Sakamoto",
@@ -24669,32 +24741,32 @@
     "extraStats": {
       "last52Weeks": {
         "p1": {
-          "matchCount": 50,
+          "matchCount": 51,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.3,
-            "Service:1st Serve Points Won": 70.4,
+            "Service:Double Faults": 4.2,
+            "Service:1st Serve Points Won": 70.7,
             "Service:2nd Serve Points Won": 51.2,
-            "Service:Break Points Saved": 61.9,
-            "Return:Break Points Converted": 39.8,
-            "Points:Winners": 25.4,
-            "Points:Unforced Errors": 33.6,
-            "Points:Service Points Won": 63.4,
+            "Service:Break Points Saved": 61.7,
+            "Return:Break Points Converted": 40.7,
+            "Points:Winners": 25.2,
+            "Points:Unforced Errors": 33.2,
+            "Points:Service Points Won": 63.6,
             "Points:Return Points Won": 36.3,
-            "Points:Total Points Won": 49.9
+            "Points:Total Points Won": 50
           },
           "samples": {
-            "Service:Aces": 50,
-            "Service:Double Faults": 50,
-            "Service:1st Serve Points Won": 2666,
-            "Service:2nd Serve Points Won": 1567,
-            "Service:Break Points Saved": 302,
-            "Return:Break Points Converted": 284,
-            "Points:Winners": 43,
-            "Points:Unforced Errors": 43,
-            "Points:Service Points Won": 4234,
-            "Points:Return Points Won": 4200,
-            "Points:Total Points Won": 8434
+            "Service:Aces": 51,
+            "Service:Double Faults": 51,
+            "Service:1st Serve Points Won": 2709,
+            "Service:2nd Serve Points Won": 1583,
+            "Service:Break Points Saved": 303,
+            "Return:Break Points Converted": 290,
+            "Points:Winners": 44,
+            "Points:Unforced Errors": 44,
+            "Points:Service Points Won": 4293,
+            "Points:Return Points Won": 4269,
+            "Points:Total Points Won": 8562
           }
         },
         "p2": {
@@ -24729,32 +24801,32 @@
       },
       "surface": {
         "p1": {
-          "matchCount": 44,
+          "matchCount": 45,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.6,
-            "Service:1st Serve Points Won": 71.4,
-            "Service:2nd Serve Points Won": 49.4,
-            "Service:Break Points Saved": 61.5,
-            "Return:Break Points Converted": 38.3,
+            "Service:Double Faults": 4.5,
+            "Service:1st Serve Points Won": 71.7,
+            "Service:2nd Serve Points Won": 49.5,
+            "Service:Break Points Saved": 61.3,
+            "Return:Break Points Converted": 39.3,
             "Points:Winners": 22.6,
-            "Points:Unforced Errors": 31.1,
-            "Points:Service Points Won": 63.4,
-            "Points:Return Points Won": 36.1,
-            "Points:Total Points Won": 49.7
+            "Points:Unforced Errors": 30.7,
+            "Points:Service Points Won": 63.7,
+            "Points:Return Points Won": 36.2,
+            "Points:Total Points Won": 49.8
           },
           "samples": {
-            "Service:Aces": 44,
-            "Service:Double Faults": 44,
-            "Service:1st Serve Points Won": 2204,
-            "Service:2nd Serve Points Won": 1274,
-            "Service:Break Points Saved": 265,
-            "Return:Break Points Converted": 261,
-            "Points:Winners": 37,
-            "Points:Unforced Errors": 37,
-            "Points:Service Points Won": 3479,
-            "Points:Return Points Won": 3528,
-            "Points:Total Points Won": 7007
+            "Service:Aces": 45,
+            "Service:Double Faults": 45,
+            "Service:1st Serve Points Won": 2247,
+            "Service:2nd Serve Points Won": 1290,
+            "Service:Break Points Saved": 266,
+            "Return:Break Points Converted": 267,
+            "Points:Winners": 38,
+            "Points:Unforced Errors": 38,
+            "Points:Service Points Won": 3538,
+            "Points:Return Points Won": 3597,
+            "Points:Total Points Won": 7135
           }
         },
         "p2": {
@@ -24888,10 +24960,10 @@
           "dow": "Sun",
           "label": "Dec 13",
           "code": 51,
-          "hi": 30,
+          "hi": 31,
           "lo": 24,
-          "rain": 4,
-          "wind": 13,
+          "rain": 35,
+          "wind": 15,
           "humidity": 71,
           "isMatch": false,
           "available": true
@@ -26307,7 +26379,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 1.296,
@@ -26363,7 +26435,7 @@
       "p1": 1.3,
       "p2": 3.4,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:39.276Z"
+      "seenAt": "2026-12-13T23:58:58.099Z"
     },
     "bestOdds": {
       "p1": {
@@ -26374,7 +26446,7 @@
         "price": 3.88,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:39.276Z"
+      "seenAt": "2026-12-13T23:58:58.099Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -26394,7 +26466,7 @@
     "p1Rank": 163,
     "p2Rank": 150,
     "p1RecentForm": 70,
-    "p2RecentForm": 60,
+    "p2RecentForm": 50,
     "p1RecentFormMatches": null,
     "p2RecentFormMatches": null,
     "p1SeasonSurface": {
@@ -26936,8 +27008,15 @@
         },
         "hard": {
           "won": 4,
-          "lost": 7,
+          "lost": 8,
           "matches": [
+            {
+              "opponent": "M. Landaluce",
+              "result": "1 - 3",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": false
+            },
             {
               "opponent": "J. Kumstat",
               "result": "3 - 1",
@@ -27747,7 +27826,7 @@
         "allTier": true,
         "total": {
           "won": 42,
-          "lost": 33
+          "lost": 34
         },
         "clay": {
           "won": 10,
@@ -27755,7 +27834,7 @@
         },
         "hard": {
           "won": 27,
-          "lost": 22
+          "lost": 23
         },
         "grass": {
           "won": 5,
@@ -27764,19 +27843,19 @@
         "indoor": {
           "total": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "clay": null,
           "hard": {
             "won": 10,
-            "lost": 6
+            "lost": 7
           },
           "grass": null
         },
         "atp": {
           "total": {
             "won": 8,
-            "lost": 11
+            "lost": 12
           },
           "clay": {
             "won": 3,
@@ -27784,7 +27863,7 @@
           },
           "hard": {
             "won": 4,
-            "lost": 7
+            "lost": 8
           },
           "grass": {
             "won": 1,
@@ -27793,12 +27872,12 @@
           "indoor": {
             "total": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "clay": null,
             "hard": {
               "won": 3,
-              "lost": 1
+              "lost": 2
             },
             "grass": null
           }
@@ -27833,7 +27912,7 @@
             "grass": null
           }
         },
-        "rows": 75,
+        "rows": 76,
         "atpOnly": false,
         "te": true
       },
@@ -28094,18 +28173,26 @@
     "p2TournamentHistory": {
       "editionsPlayed": 1,
       "totalWon": 1,
-      "totalLost": 0,
-      "longMatches": 1,
-      "longMatchesPlayed": 1,
+      "totalLost": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
       "longMatchPct": 100,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
+          "matchCount": 2,
           "won": 1,
-          "lost": 0,
-          "roundReached": "Semi-finals",
+          "lost": 1,
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "M. Landaluce",
+              "round": "Final",
+              "won": false,
+              "result": "1 - 3",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "J. Kumstat",
@@ -28150,32 +28237,32 @@
           }
         },
         "p2": {
-          "matchCount": 18,
+          "matchCount": 19,
           "stats": {
             "Service:Aces": 5.3,
-            "Service:Double Faults": 2.4,
-            "Service:1st Serve Points Won": 73.5,
+            "Service:Double Faults": 2.3,
+            "Service:1st Serve Points Won": 72.9,
             "Service:2nd Serve Points Won": 50.1,
-            "Service:Break Points Saved": 54.1,
-            "Return:Break Points Converted": 29.7,
+            "Service:Break Points Saved": 50.7,
+            "Return:Break Points Converted": 30.7,
             "Points:Winners": 22.8,
-            "Points:Unforced Errors": 26.6,
-            "Points:Service Points Won": 64.1,
-            "Points:Return Points Won": 33.8,
-            "Points:Total Points Won": 48.7
+            "Points:Unforced Errors": 25.2,
+            "Points:Service Points Won": 64,
+            "Points:Return Points Won": 33.3,
+            "Points:Total Points Won": 48.4
           },
           "samples": {
-            "Service:Aces": 18,
-            "Service:Double Faults": 18,
-            "Service:1st Serve Points Won": 712,
-            "Service:2nd Serve Points Won": 487,
-            "Service:Break Points Saved": 61,
-            "Return:Break Points Converted": 74,
-            "Points:Winners": 17,
-            "Points:Unforced Errors": 17,
-            "Points:Service Points Won": 1196,
-            "Points:Return Points Won": 1243,
-            "Points:Total Points Won": 2439
+            "Service:Aces": 19,
+            "Service:Double Faults": 19,
+            "Service:1st Serve Points Won": 761,
+            "Service:2nd Serve Points Won": 507,
+            "Service:Break Points Saved": 67,
+            "Return:Break Points Converted": 75,
+            "Points:Winners": 18,
+            "Points:Unforced Errors": 18,
+            "Points:Service Points Won": 1265,
+            "Points:Return Points Won": 1302,
+            "Points:Total Points Won": 2567
           }
         }
       },
@@ -28210,32 +28297,32 @@
           }
         },
         "p2": {
-          "matchCount": 17,
+          "matchCount": 18,
           "stats": {
-            "Service:Aces": 7.2,
-            "Service:Double Faults": 2.6,
-            "Service:1st Serve Points Won": 75.6,
-            "Service:2nd Serve Points Won": 53.1,
-            "Service:Break Points Saved": 65.8,
-            "Return:Break Points Converted": 31.9,
+            "Service:Aces": 7.1,
+            "Service:Double Faults": 2.4,
+            "Service:1st Serve Points Won": 75,
+            "Service:2nd Serve Points Won": 53,
+            "Service:Break Points Saved": 62.4,
+            "Return:Break Points Converted": 32.9,
             "Points:Winners": 23.3,
-            "Points:Unforced Errors": 25.6,
-            "Points:Service Points Won": 66.7,
-            "Points:Return Points Won": 29.8,
-            "Points:Total Points Won": 48.6
+            "Points:Unforced Errors": 24.1,
+            "Points:Service Points Won": 66.4,
+            "Points:Return Points Won": 29.5,
+            "Points:Total Points Won": 48.3
           },
           "samples": {
-            "Service:Aces": 17,
-            "Service:Double Faults": 17,
-            "Service:1st Serve Points Won": 747,
-            "Service:2nd Serve Points Won": 499,
-            "Service:Break Points Saved": 79,
-            "Return:Break Points Converted": 72,
-            "Points:Winners": 16,
-            "Points:Unforced Errors": 16,
-            "Points:Service Points Won": 1218,
-            "Points:Return Points Won": 1170,
-            "Points:Total Points Won": 2388
+            "Service:Aces": 18,
+            "Service:Double Faults": 18,
+            "Service:1st Serve Points Won": 796,
+            "Service:2nd Serve Points Won": 519,
+            "Service:Break Points Saved": 85,
+            "Return:Break Points Converted": 73,
+            "Points:Winners": 17,
+            "Points:Unforced Errors": 17,
+            "Points:Service Points Won": 1287,
+            "Points:Return Points Won": 1229,
+            "Points:Total Points Won": 2516
           }
         }
       },
@@ -30300,7 +30387,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 1.291,
@@ -30349,7 +30436,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2026-12-13T06:41:39.276Z"
+      "seenAt": "2026-12-13T23:58:58.099Z"
     },
     "bestOdds": {
       "p1": {
@@ -30360,7 +30447,7 @@
         "price": 3.24,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2026-12-13T06:41:39.276Z"
+      "seenAt": "2026-12-13T23:58:58.099Z"
     },
     "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Semi-finals",
     "qualifying": false,
@@ -30476,9 +30563,16 @@
           ]
         },
         "hard": {
-          "won": 14,
+          "won": 15,
           "lost": 15,
           "matches": [
+            {
+              "opponent": "Dar. Blanch",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": true
+            },
             {
               "opponent": "R. Sakamoto",
               "result": "3 - 1",
@@ -31471,7 +31565,7 @@
         "year": "2026",
         "allTier": true,
         "total": {
-          "won": 36,
+          "won": 37,
           "lost": 32
         },
         "clay": {
@@ -31479,7 +31573,7 @@
           "lost": 9
         },
         "hard": {
-          "won": 22,
+          "won": 23,
           "lost": 19
         },
         "grass": {
@@ -31488,7 +31582,7 @@
         },
         "indoor": {
           "total": {
-            "won": 6,
+            "won": 7,
             "lost": 7
           },
           "clay": {
@@ -31496,14 +31590,14 @@
             "lost": 1
           },
           "hard": {
-            "won": 6,
+            "won": 7,
             "lost": 6
           },
           "grass": null
         },
         "atp": {
           "total": {
-            "won": 24,
+            "won": 25,
             "lost": 24
           },
           "clay": {
@@ -31511,7 +31605,7 @@
             "lost": 5
           },
           "hard": {
-            "won": 14,
+            "won": 15,
             "lost": 15
           },
           "grass": {
@@ -31520,12 +31614,12 @@
           },
           "indoor": {
             "total": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "clay": null,
             "hard": {
-              "won": 4,
+              "won": 5,
               "lost": 4
             },
             "grass": null
@@ -31561,7 +31655,7 @@
             "grass": null
           }
         },
-        "rows": 68,
+        "rows": 69,
         "atpOnly": false,
         "te": true
       },
@@ -32205,19 +32299,27 @@
     ],
     "p1TournamentHistory": {
       "editionsPlayed": 2,
-      "totalWon": 1,
+      "totalWon": 2,
       "totalLost": 3,
-      "longMatches": 3,
-      "longMatchesPlayed": 4,
-      "longMatchPct": 75,
+      "longMatches": 4,
+      "longMatchesPlayed": 5,
+      "longMatchPct": 80,
       "years": [
         {
           "year": "2026",
-          "matchCount": 1,
-          "won": 1,
+          "matchCount": 2,
+          "won": 2,
           "lost": 0,
-          "roundReached": "Semi-finals",
+          "roundReached": "Final",
           "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "Dar. Blanch",
+              "round": "Final",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186363
+            },
             {
               "date": "2026-12-12",
               "opponent": "R. Sakamoto",
@@ -32290,32 +32392,32 @@
     "extraStats": {
       "last52Weeks": {
         "p1": {
-          "matchCount": 50,
+          "matchCount": 51,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.3,
-            "Service:1st Serve Points Won": 70.4,
+            "Service:Double Faults": 4.2,
+            "Service:1st Serve Points Won": 70.7,
             "Service:2nd Serve Points Won": 51.2,
-            "Service:Break Points Saved": 61.9,
-            "Return:Break Points Converted": 39.8,
-            "Points:Winners": 25.4,
-            "Points:Unforced Errors": 33.6,
-            "Points:Service Points Won": 63.4,
+            "Service:Break Points Saved": 61.7,
+            "Return:Break Points Converted": 40.7,
+            "Points:Winners": 25.2,
+            "Points:Unforced Errors": 33.2,
+            "Points:Service Points Won": 63.6,
             "Points:Return Points Won": 36.3,
-            "Points:Total Points Won": 49.9
+            "Points:Total Points Won": 50
           },
           "samples": {
-            "Service:Aces": 50,
-            "Service:Double Faults": 50,
-            "Service:1st Serve Points Won": 2666,
-            "Service:2nd Serve Points Won": 1567,
-            "Service:Break Points Saved": 302,
-            "Return:Break Points Converted": 284,
-            "Points:Winners": 43,
-            "Points:Unforced Errors": 43,
-            "Points:Service Points Won": 4234,
-            "Points:Return Points Won": 4200,
-            "Points:Total Points Won": 8434
+            "Service:Aces": 51,
+            "Service:Double Faults": 51,
+            "Service:1st Serve Points Won": 2709,
+            "Service:2nd Serve Points Won": 1583,
+            "Service:Break Points Saved": 303,
+            "Return:Break Points Converted": 290,
+            "Points:Winners": 44,
+            "Points:Unforced Errors": 44,
+            "Points:Service Points Won": 4293,
+            "Points:Return Points Won": 4269,
+            "Points:Total Points Won": 8562
           }
         },
         "p2": {
@@ -32350,32 +32452,32 @@
       },
       "surface": {
         "p1": {
-          "matchCount": 44,
+          "matchCount": 45,
           "stats": {
             "Service:Aces": 5.5,
-            "Service:Double Faults": 4.6,
-            "Service:1st Serve Points Won": 71.4,
-            "Service:2nd Serve Points Won": 49.4,
-            "Service:Break Points Saved": 61.5,
-            "Return:Break Points Converted": 38.3,
+            "Service:Double Faults": 4.5,
+            "Service:1st Serve Points Won": 71.7,
+            "Service:2nd Serve Points Won": 49.5,
+            "Service:Break Points Saved": 61.3,
+            "Return:Break Points Converted": 39.3,
             "Points:Winners": 22.6,
-            "Points:Unforced Errors": 31.1,
-            "Points:Service Points Won": 63.4,
-            "Points:Return Points Won": 36.1,
-            "Points:Total Points Won": 49.7
+            "Points:Unforced Errors": 30.7,
+            "Points:Service Points Won": 63.7,
+            "Points:Return Points Won": 36.2,
+            "Points:Total Points Won": 49.8
           },
           "samples": {
-            "Service:Aces": 44,
-            "Service:Double Faults": 44,
-            "Service:1st Serve Points Won": 2204,
-            "Service:2nd Serve Points Won": 1274,
-            "Service:Break Points Saved": 265,
-            "Return:Break Points Converted": 261,
-            "Points:Winners": 37,
-            "Points:Unforced Errors": 37,
-            "Points:Service Points Won": 3479,
-            "Points:Return Points Won": 3528,
-            "Points:Total Points Won": 7007
+            "Service:Aces": 45,
+            "Service:Double Faults": 45,
+            "Service:1st Serve Points Won": 2247,
+            "Service:2nd Serve Points Won": 1290,
+            "Service:Break Points Saved": 266,
+            "Return:Break Points Converted": 267,
+            "Points:Winners": 38,
+            "Points:Unforced Errors": 38,
+            "Points:Service Points Won": 3538,
+            "Points:Return Points Won": 3597,
+            "Points:Total Points Won": 7135
           }
         },
         "p2": {
@@ -34189,7 +34291,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2026-12-13T06:41:42.223Z"
+      "seenAt": "2026-12-13T23:59:02.537Z"
     },
     "pinClose": {
       "p1": 1.381,
@@ -34225,6 +34327,3007 @@
       "edgeVsPinnacleP1": -0.1306,
       "edgeVsPinnacleP2": 0.1306,
       "ts": "2026-12-12T10:09:02.005Z"
+    }
+  },
+  {
+    "id": "past-12186363",
+    "day": "past",
+    "date": "2026-12-13",
+    "time": "17:10",
+    "p1": "M. Landaluce",
+    "p2": "Dar. Blanch",
+    "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/39864_m-landaluce.jpg",
+    "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/17463_d-blanch.jpg",
+    "tour": "ATP Next Gen Finals",
+    "tourBadge": "ATP",
+    "surface": "hard",
+    "style": "TBD",
+    "value": null,
+    "odds": {
+      "p1": 1.28,
+      "p2": 3.5,
+      "bookmaker": "bet365",
+      "seenAt": "2026-12-13T23:59:00.694Z"
+    },
+    "bestOdds": {
+      "p1": {
+        "price": 1.33,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 3.91,
+        "bookmaker": "Pncl"
+      },
+      "seenAt": "2026-12-13T23:59:00.694Z"
+    },
+    "tournamentRound": "ATP Next Gen Finals - Reggio Calabria - Final",
+    "qualifying": false,
+    "boardQualifying": false,
+    "qualifyingRound": null,
+    "qualifyingBasis": null,
+    "p1Key": 39864,
+    "p2Key": 17463,
+    "h2h": {
+      "p1Wins": 1,
+      "p2Wins": 0,
+      "record": "1-0",
+      "matches": [
+        {
+          "date": "2026-12-10",
+          "tournament": "Next Gen Finals - Jeddah",
+          "round": null,
+          "surface": "hard",
+          "p1Won": true,
+          "result": "3 - 0",
+          "qualifying": false,
+          "eventKey": 12185252,
+          "level": "ATP"
+        }
+      ]
+    },
+    "p1SurfaceWinRate": 58.4,
+    "p2SurfaceWinRate": 58,
+    "p1Rank": 71,
+    "p2Rank": 150,
+    "p1RecentForm": 60,
+    "p2RecentForm": 50,
+    "p1RecentFormMatches": null,
+    "p2RecentFormMatches": null,
+    "p1SeasonSurface": {
+      "atp": {
+        "clay": {
+          "won": 7,
+          "lost": 5,
+          "matches": [
+            {
+              "opponent": "M. Soto",
+              "result": "2 - 0",
+              "tournament": "ATP Davis Cup - World Group",
+              "date": "2026-09-20",
+              "won": true
+            },
+            {
+              "opponent": "J. M. Cerundolo",
+              "result": "2 - 3",
+              "tournament": "French Open",
+              "date": "2026-05-30",
+              "won": false
+            },
+            {
+              "opponent": "V. Kopriva",
+              "result": "3 - 2",
+              "tournament": "French Open",
+              "date": "2026-05-28",
+              "won": true
+            },
+            {
+              "opponent": "J. C. Prado Angelo",
+              "result": "3 - 2",
+              "tournament": "French Open",
+              "date": "2026-05-26",
+              "won": true
+            },
+            {
+              "opponent": "D. Medvedev",
+              "result": "1 - 2",
+              "tournament": "Rome",
+              "date": "2026-05-14",
+              "won": false
+            },
+            {
+              "opponent": "H. Medjedovic",
+              "result": "2 - 0",
+              "tournament": "Rome",
+              "date": "2026-05-12",
+              "won": true
+            },
+            {
+              "opponent": "M. Bellucci",
+              "result": "2 - 0",
+              "tournament": "Rome",
+              "date": "2026-05-11",
+              "won": true
+            },
+            {
+              "opponent": "M. Cilic",
+              "result": "2 - 0",
+              "tournament": "Rome",
+              "date": "2026-05-09",
+              "won": true
+            },
+            {
+              "opponent": "A. Pellegrino",
+              "result": "1 - 2",
+              "tournament": "Rome",
+              "date": "2026-05-05",
+              "won": false
+            },
+            {
+              "opponent": "C. O'Connell",
+              "result": "2 - 0",
+              "tournament": "Rome",
+              "date": "2026-05-04",
+              "won": true
+            },
+            {
+              "opponent": "A. Walton",
+              "result": "0 - 2",
+              "tournament": "Madrid",
+              "date": "2026-04-23",
+              "won": false
+            },
+            {
+              "opponent": "L. Musetti",
+              "result": "0 - 2",
+              "tournament": "Barcelona",
+              "date": "2026-04-14",
+              "won": false
+            }
+          ]
+        },
+        "hard": {
+          "won": 15,
+          "lost": 15,
+          "matches": [
+            {
+              "opponent": "Dar. Blanch",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": true
+            },
+            {
+              "opponent": "R. Sakamoto",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-12",
+              "won": true
+            },
+            {
+              "opponent": "F. Cina",
+              "result": "3 - 0",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-11",
+              "won": true
+            },
+            {
+              "opponent": "Dar. Blanch",
+              "result": "3 - 0",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-10",
+              "won": true
+            },
+            {
+              "opponent": "J. J. Schwaerzler",
+              "result": "3 - 0",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-09",
+              "won": true
+            },
+            {
+              "opponent": "T. Machac",
+              "result": "0 - 2",
+              "tournament": "Paris",
+              "date": "2026-10-31",
+              "won": false
+            },
+            {
+              "opponent": "A. Zverev",
+              "result": "1 - 2",
+              "tournament": "Vienna",
+              "date": "2026-10-27",
+              "won": false
+            },
+            {
+              "opponent": "S. Wawrinka",
+              "result": "1 - 2",
+              "tournament": "Lyon (France) - Qualification",
+              "date": "2026-10-21",
+              "won": false
+            },
+            {
+              "opponent": "J-L. Struff",
+              "result": "0 - 2",
+              "tournament": "Shanghai",
+              "date": "2026-10-08",
+              "won": false
+            },
+            {
+              "opponent": "M. Trungelliti",
+              "result": "1 - 2",
+              "tournament": "Beijing",
+              "date": "2026-09-28",
+              "won": false
+            },
+            {
+              "opponent": "J. Fearnley",
+              "result": "2 - 3",
+              "tournament": "US Open",
+              "date": "2026-08-31",
+              "won": false
+            },
+            {
+              "opponent": "M. Bellucci",
+              "result": "1 - 2",
+              "tournament": "Winston-Salem",
+              "date": "2026-08-23",
+              "won": false
+            },
+            {
+              "opponent": "T. A. Tirante",
+              "result": "0 - 2",
+              "tournament": "Cincinnati",
+              "date": "2026-08-17",
+              "won": false
+            },
+            {
+              "opponent": "M. Arnaldi",
+              "result": "2 - 1",
+              "tournament": "Cincinnati",
+              "date": "2026-08-15",
+              "won": true
+            },
+            {
+              "opponent": "J. Draper",
+              "result": "2 - 0",
+              "tournament": "Cincinnati",
+              "date": "2026-08-13",
+              "won": true
+            },
+            {
+              "opponent": "N. Mejia",
+              "result": "1 - 2",
+              "tournament": "Montreal",
+              "date": "2026-08-03",
+              "won": false
+            },
+            {
+              "opponent": "M. Zheng",
+              "result": "0 - 2",
+              "tournament": "Los Cabos",
+              "date": "2026-07-29",
+              "won": false
+            },
+            {
+              "opponent": "J. Lehecka",
+              "result": "0 - 2",
+              "tournament": "Miami",
+              "date": "2026-03-25",
+              "won": false
+            },
+            {
+              "opponent": "S. Korda",
+              "result": "2 - 1",
+              "tournament": "Miami",
+              "date": "2026-03-24",
+              "won": true
+            },
+            {
+              "opponent": "K. Khachanov",
+              "result": "2 - 0",
+              "tournament": "Miami",
+              "date": "2026-03-22",
+              "won": true
+            },
+            {
+              "opponent": "L. Darderi",
+              "result": "2 - 1",
+              "tournament": "Miami",
+              "date": "2026-03-21",
+              "won": true
+            },
+            {
+              "opponent": "M. Giron",
+              "result": "2 - 0",
+              "tournament": "Miami",
+              "date": "2026-03-19",
+              "won": true
+            },
+            {
+              "opponent": "M. McDonald",
+              "result": "2 - 0",
+              "tournament": "Miami",
+              "date": "2026-03-17",
+              "won": true
+            },
+            {
+              "opponent": "T. A. Tirante",
+              "result": "2 - 1",
+              "tournament": "Miami",
+              "date": "2026-03-17",
+              "won": true
+            },
+            {
+              "opponent": "S. Shimabukuro",
+              "result": "1 - 2",
+              "tournament": "ATP Indian Wells",
+              "date": "2026-03-03",
+              "won": false
+            },
+            {
+              "opponent": "A. Blockx",
+              "result": "2 - 0",
+              "tournament": "ATP Indian Wells",
+              "date": "2026-03-02",
+              "won": true
+            },
+            {
+              "opponent": "C. Chidekh",
+              "result": "1 - 2",
+              "tournament": "Montpellier",
+              "date": "2026-02-01",
+              "won": false
+            },
+            {
+              "opponent": "S. Travaglia",
+              "result": "1 - 2",
+              "tournament": "Australian Open",
+              "date": "2026-01-14",
+              "won": false
+            },
+            {
+              "opponent": "C. H. Tseng",
+              "result": "2 - 0",
+              "tournament": "Australian Open",
+              "date": "2026-01-13",
+              "won": true
+            },
+            {
+              "opponent": "A. Cazaux",
+              "result": "0 - 2",
+              "tournament": "Brisbane",
+              "date": "2026-01-03",
+              "won": false
+            }
+          ]
+        },
+        "grass": {
+          "won": 2,
+          "lost": 4,
+          "matches": [
+            {
+              "opponent": "S. Kwon",
+              "result": "0 - 3",
+              "tournament": "Wimbledon",
+              "date": "2026-06-29",
+              "won": false
+            },
+            {
+              "opponent": "J-L. Struff",
+              "result": "1 - 2",
+              "tournament": "Mallorca",
+              "date": "2026-06-22",
+              "won": false
+            },
+            {
+              "opponent": "T. Atmane",
+              "result": "1 - 2",
+              "tournament": "Halle",
+              "date": "2026-06-15",
+              "won": false
+            },
+            {
+              "opponent": "T. Gentzsch",
+              "result": "2 - 0",
+              "tournament": "Halle",
+              "date": "2026-06-14",
+              "won": true
+            },
+            {
+              "opponent": "T. Fritz",
+              "result": "1 - 2",
+              "tournament": "Stuttgart",
+              "date": "2026-06-11",
+              "won": false
+            },
+            {
+              "opponent": "P. Herbert",
+              "result": "2 - 1",
+              "tournament": "Stuttgart",
+              "date": "2026-06-08",
+              "won": true
+            }
+          ]
+        }
+      },
+      "chitf": {
+        "clay": {
+          "won": 4,
+          "lost": 4,
+          "matches": [
+            {
+              "opponent": "D. Lajovic",
+              "result": "0 - 2",
+              "tournament": "Seville",
+              "date": "2026-09-08",
+              "won": false
+            },
+            {
+              "opponent": "E. Quinn",
+              "result": "1 - 2",
+              "tournament": "Aix en Provence",
+              "date": "2026-04-30",
+              "won": false
+            },
+            {
+              "opponent": "D. Jade",
+              "result": "2 - 1",
+              "tournament": "Aix en Provence",
+              "date": "2026-04-28",
+              "won": true
+            },
+            {
+              "opponent": "R. Collignon",
+              "result": "0 - 2",
+              "tournament": "Monza",
+              "date": "2026-04-11",
+              "won": false
+            },
+            {
+              "opponent": "H. Gaston",
+              "result": "2 - 0",
+              "tournament": "Monza",
+              "date": "2026-04-10",
+              "won": true
+            },
+            {
+              "opponent": "M. Cecchinato",
+              "result": "2 - 0",
+              "tournament": "Monza",
+              "date": "2026-04-09",
+              "won": true
+            },
+            {
+              "opponent": "F. Arnaboldi",
+              "result": "2 - 1",
+              "tournament": "Monza",
+              "date": "2026-04-07",
+              "won": true
+            },
+            {
+              "opponent": "M. Kukushkin",
+              "result": "0 - 2",
+              "tournament": "Oeiras 2",
+              "date": "2026-01-27",
+              "won": false
+            }
+          ]
+        },
+        "hard": {
+          "won": 8,
+          "lost": 4,
+          "matches": [
+            {
+              "opponent": "M. Bellucci",
+              "result": "1 - 2",
+              "tournament": "Jinan",
+              "date": "2026-10-18",
+              "won": false
+            },
+            {
+              "opponent": "L. Draxl",
+              "result": "2 - 0",
+              "tournament": "Jinan",
+              "date": "2026-10-17",
+              "won": true
+            },
+            {
+              "opponent": "K. Smith",
+              "result": "2 - 1",
+              "tournament": "Jinan",
+              "date": "2026-10-16",
+              "won": true
+            },
+            {
+              "opponent": "J. Cui",
+              "result": "2 - 0",
+              "tournament": "Jinan",
+              "date": "2026-10-14",
+              "won": true
+            },
+            {
+              "opponent": "I. Simakin",
+              "result": "2 - 0",
+              "tournament": "Jinan",
+              "date": "2026-10-13",
+              "won": true
+            },
+            {
+              "opponent": "M. McDonald",
+              "result": "1 - 2",
+              "tournament": "Cap Cana",
+              "date": "2026-03-11",
+              "won": false
+            },
+            {
+              "opponent": "J. Pinnington Jones",
+              "result": "2 - 0",
+              "tournament": "Cap Cana",
+              "date": "2026-03-10",
+              "won": true
+            },
+            {
+              "opponent": "C. Wong",
+              "result": "2 - 1",
+              "tournament": "Cap Cana",
+              "date": "2026-03-10",
+              "won": true
+            },
+            {
+              "opponent": "J. Kym",
+              "result": "0 - 2",
+              "tournament": "Lille",
+              "date": "2026-02-19",
+              "won": false
+            },
+            {
+              "opponent": "F. Misolic",
+              "result": "1 - 0",
+              "tournament": "Lille",
+              "date": "2026-02-17",
+              "won": true
+            },
+            {
+              "opponent": "C. Tabur",
+              "result": "0 - 2",
+              "tournament": "Pau",
+              "date": "2026-02-12",
+              "won": false
+            },
+            {
+              "opponent": "O. Prihodko",
+              "result": "2 - 1",
+              "tournament": "Pau",
+              "date": "2026-02-10",
+              "won": true
+            }
+          ]
+        },
+        "grass": {
+          "won": 0,
+          "lost": 0,
+          "matches": []
+        }
+      }
+    },
+    "p2SeasonSurface": {
+      "atp": {
+        "clay": {
+          "won": 3,
+          "lost": 3,
+          "matches": [
+            {
+              "opponent": "L. Pavlovic",
+              "result": "0 - 2",
+              "tournament": "French Open",
+              "date": "2026-05-22",
+              "won": false
+            },
+            {
+              "opponent": "T. Schoolkate",
+              "result": "2 - 0",
+              "tournament": "French Open",
+              "date": "2026-05-20",
+              "won": true
+            },
+            {
+              "opponent": "T. Skatov",
+              "result": "2 - 0",
+              "tournament": "French Open",
+              "date": "2026-05-19",
+              "won": true
+            },
+            {
+              "opponent": "B. Bonzi",
+              "result": "0 - 2",
+              "tournament": "Madrid",
+              "date": "2026-04-20",
+              "won": false
+            },
+            {
+              "opponent": "J. Pinnington Jones",
+              "result": "0 - 2",
+              "tournament": "Houston",
+              "date": "2026-03-29",
+              "won": false
+            },
+            {
+              "opponent": "G. A. Olivieri",
+              "result": "2 - 1",
+              "tournament": "Houston",
+              "date": "2026-03-28",
+              "won": true
+            }
+          ]
+        },
+        "hard": {
+          "won": 4,
+          "lost": 8,
+          "matches": [
+            {
+              "opponent": "M. Landaluce",
+              "result": "1 - 3",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-13",
+              "won": false
+            },
+            {
+              "opponent": "J. Kumstat",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-12",
+              "won": true
+            },
+            {
+              "opponent": "J. J. Schwaerzler",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-11",
+              "won": true
+            },
+            {
+              "opponent": "M. Landaluce",
+              "result": "0 - 3",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-10",
+              "won": false
+            },
+            {
+              "opponent": "F. Cina",
+              "result": "3 - 1",
+              "tournament": "Next Gen Finals - Jeddah",
+              "date": "2026-12-09",
+              "won": true
+            },
+            {
+              "opponent": "T. Fritz",
+              "result": "0 - 3",
+              "tournament": "US Open",
+              "date": "2026-09-01",
+              "won": false
+            },
+            {
+              "opponent": "R. Hijikata",
+              "result": "0 - 2",
+              "tournament": "Winston-Salem",
+              "date": "2026-08-24",
+              "won": false
+            },
+            {
+              "opponent": "A. Vukic",
+              "result": "0 - 2",
+              "tournament": "Cincinnati",
+              "date": "2026-08-13",
+              "won": false
+            },
+            {
+              "opponent": "C. Wong",
+              "result": "0 - 2",
+              "tournament": "Los Cabos",
+              "date": "2026-07-28",
+              "won": false
+            },
+            {
+              "opponent": "A. Fils",
+              "result": "0 - 2",
+              "tournament": "Miami",
+              "date": "2026-03-21",
+              "won": false
+            },
+            {
+              "opponent": "J-L. Struff",
+              "result": "2 - 1",
+              "tournament": "Miami",
+              "date": "2026-03-19",
+              "won": true
+            },
+            {
+              "opponent": "D. Prizmic",
+              "result": "0 - 2",
+              "tournament": "ATP Indian Wells",
+              "date": "2026-03-02",
+              "won": false
+            }
+          ]
+        },
+        "grass": {
+          "won": 1,
+          "lost": 1,
+          "matches": [
+            {
+              "opponent": "D. Sweeny",
+              "result": "1 - 1",
+              "tournament": "Wimbledon",
+              "date": "2026-06-24",
+              "won": false
+            },
+            {
+              "opponent": "F. C. Jianu",
+              "result": "2 - 0",
+              "tournament": "Wimbledon",
+              "date": "2026-06-22",
+              "won": true
+            }
+          ]
+        }
+      },
+      "chitf": {
+        "clay": {
+          "won": 7,
+          "lost": 4,
+          "matches": [
+            {
+              "opponent": "J. Pinnington Jones",
+              "result": "1 - 2",
+              "tournament": "Oeiras 6",
+              "date": "2026-05-11",
+              "won": false
+            },
+            {
+              "opponent": "J. Faria",
+              "result": "0 - 2",
+              "tournament": "Mauthausen",
+              "date": "2026-05-02",
+              "won": false
+            },
+            {
+              "opponent": "M. Donald",
+              "result": "2 - 0",
+              "tournament": "Mauthausen",
+              "date": "2026-05-01",
+              "won": true
+            },
+            {
+              "opponent": "H. Gaston",
+              "result": "2 - 1",
+              "tournament": "Mauthausen",
+              "date": "2026-04-29",
+              "won": true
+            },
+            {
+              "opponent": "J. Rodionov",
+              "result": "2 - 1",
+              "tournament": "Mauthausen",
+              "date": "2026-04-27",
+              "won": true
+            },
+            {
+              "opponent": "D. Glinka",
+              "result": "0 - 2",
+              "tournament": "Tallahassee",
+              "date": "2026-04-17",
+              "won": false
+            },
+            {
+              "opponent": "D. E. Galan",
+              "result": "2 - 1",
+              "tournament": "Tallahassee",
+              "date": "2026-04-14",
+              "won": true
+            },
+            {
+              "opponent": "Y. Wu",
+              "result": "0 - 2",
+              "tournament": "Sarasota",
+              "date": "2026-04-11",
+              "won": false
+            },
+            {
+              "opponent": "H. Dellien",
+              "result": "2 - 0",
+              "tournament": "Sarasota",
+              "date": "2026-04-10",
+              "won": true
+            },
+            {
+              "opponent": "D. Ajdukovic",
+              "result": "2 - 0",
+              "tournament": "Sarasota",
+              "date": "2026-04-09",
+              "won": true
+            },
+            {
+              "opponent": "F. A. Gomez",
+              "result": "1 - 0",
+              "tournament": "Sarasota",
+              "date": "2026-04-07",
+              "won": true
+            }
+          ]
+        },
+        "hard": {
+          "won": 23,
+          "lost": 15,
+          "matches": [
+            {
+              "opponent": "L. Draxl",
+              "result": "1 - 2",
+              "tournament": "Drummondville",
+              "date": "2026-11-21",
+              "won": false
+            },
+            {
+              "opponent": "S. Banerjee",
+              "result": "2 - 0",
+              "tournament": "Drummondville",
+              "date": "2026-11-19",
+              "won": true
+            },
+            {
+              "opponent": "C. Sinclair",
+              "result": "2 - 0",
+              "tournament": "Drummondville",
+              "date": "2026-11-17",
+              "won": true
+            },
+            {
+              "opponent": "A. Gray",
+              "result": "0 - 2",
+              "tournament": "Knoxville",
+              "date": "2026-11-10",
+              "won": false
+            },
+            {
+              "opponent": "B. Shick",
+              "result": "0 - 2",
+              "tournament": "Charlottesville",
+              "date": "2026-11-04",
+              "won": false
+            },
+            {
+              "opponent": "A. Fenty",
+              "result": "2 - 0",
+              "tournament": "Charlottesville",
+              "date": "2026-11-03",
+              "won": true
+            },
+            {
+              "opponent": "L. Draxl",
+              "result": "1 - 2",
+              "tournament": "Sioux Falls",
+              "date": "2026-10-31",
+              "won": false
+            },
+            {
+              "opponent": "M. Krueger",
+              "result": "2 - 1",
+              "tournament": "Sioux Falls",
+              "date": "2026-10-30",
+              "won": true
+            },
+            {
+              "opponent": "S. Gorzny",
+              "result": "2 - 0",
+              "tournament": "Sioux Falls",
+              "date": "2026-10-28",
+              "won": true
+            },
+            {
+              "opponent": "J. Brooksby",
+              "result": "0 - 2",
+              "tournament": "Fort Worth (Usa)",
+              "date": "2026-10-25",
+              "won": false
+            },
+            {
+              "opponent": "S. Jong",
+              "result": "2 - 0",
+              "tournament": "Fort Worth (Usa)",
+              "date": "2026-10-24",
+              "won": true
+            },
+            {
+              "opponent": "M. Rottgering",
+              "result": "2 - 0",
+              "tournament": "Fort Worth (Usa)",
+              "date": "2026-10-23",
+              "won": true
+            },
+            {
+              "opponent": "D. Milavsky",
+              "result": "2 - 0",
+              "tournament": "Fort Worth (Usa)",
+              "date": "2026-10-21",
+              "won": true
+            },
+            {
+              "opponent": "A. Pedrico Kravtsov",
+              "result": "2 - 0",
+              "tournament": "Fort Worth (Usa)",
+              "date": "2026-10-20",
+              "won": true
+            },
+            {
+              "opponent": "D. Dietrich",
+              "result": "0 - 2",
+              "tournament": "Columbus",
+              "date": "2026-10-02",
+              "won": false
+            },
+            {
+              "opponent": "D. Milavsky",
+              "result": "2 - 1",
+              "tournament": "Columbus",
+              "date": "2026-09-30",
+              "won": true
+            },
+            {
+              "opponent": "P. Maloney",
+              "result": "2 - 0",
+              "tournament": "Columbus",
+              "date": "2026-09-29",
+              "won": true
+            },
+            {
+              "opponent": "A. Andrade",
+              "result": "1 - 2",
+              "tournament": "San Diego 2 (Usa) - Qualification",
+              "date": "2026-09-24",
+              "won": false
+            },
+            {
+              "opponent": "J.J. Wolf",
+              "result": "2 - 1",
+              "tournament": "San Diego 2 (Usa) - Qualification",
+              "date": "2026-09-23",
+              "won": true
+            },
+            {
+              "opponent": "M. Mmoh",
+              "result": "2 - 1",
+              "tournament": "Tiburon",
+              "date": "2026-09-21",
+              "won": true
+            },
+            {
+              "opponent": "M. Zheng",
+              "result": "2 - 0",
+              "tournament": "Tiburon",
+              "date": "2026-09-19",
+              "won": true
+            },
+            {
+              "opponent": "B. Nakashima",
+              "result": "2 - 0",
+              "tournament": "Tiburon",
+              "date": "2026-09-18",
+              "won": true
+            },
+            {
+              "opponent": "F. A. Gomez",
+              "result": "2 - 0",
+              "tournament": "Tiburon",
+              "date": "2026-09-17",
+              "won": true
+            },
+            {
+              "opponent": "S. Kozlov",
+              "result": "2 - 1",
+              "tournament": "Tiburon",
+              "date": "2026-09-16",
+              "won": true
+            },
+            {
+              "opponent": "L. Harris",
+              "result": "0 - 2",
+              "tournament": "Cancun 2",
+              "date": "2026-08-20",
+              "won": false
+            },
+            {
+              "opponent": "M. Lajal",
+              "result": "1 - 2",
+              "tournament": "Bloomfield Hills",
+              "date": "2026-07-21",
+              "won": false
+            },
+            {
+              "opponent": "B. Tomic",
+              "result": "1 - 2",
+              "tournament": "Lincoln",
+              "date": "2026-07-15",
+              "won": false
+            },
+            {
+              "opponent": "B. Harris",
+              "result": "1 - 2",
+              "tournament": "Phoenix",
+              "date": "2026-03-12",
+              "won": false
+            },
+            {
+              "opponent": "T. Atmane",
+              "result": "2 - 0",
+              "tournament": "Phoenix",
+              "date": "2026-03-10",
+              "won": true
+            },
+            {
+              "opponent": "A. Bolt",
+              "result": "0 - 2",
+              "tournament": "Brisbane 2",
+              "date": "2026-02-13",
+              "won": false
+            },
+            {
+              "opponent": "A. Weber",
+              "result": "2 - 0",
+              "tournament": "Brisbane 2",
+              "date": "2026-02-11",
+              "won": true
+            },
+            {
+              "opponent": "C. Denolly",
+              "result": "2 - 0",
+              "tournament": "Brisbane 2",
+              "date": "2026-02-09",
+              "won": true
+            },
+            {
+              "opponent": "P. Marinkov",
+              "result": "1 - 2",
+              "tournament": "Brisbane",
+              "date": "2026-02-03",
+              "won": false
+            },
+            {
+              "opponent": "Y. H. Hsu",
+              "result": "1 - 2",
+              "tournament": "Phan Thiet 2",
+              "date": "2026-01-28",
+              "won": false
+            },
+            {
+              "opponent": "C. Ferguson",
+              "result": "2 - 0",
+              "tournament": "Phan Thiet 2",
+              "date": "2026-01-27",
+              "won": true
+            },
+            {
+              "opponent": "D. Michalski",
+              "result": "1 - 2",
+              "tournament": "Phan Thiet",
+              "date": "2026-01-23",
+              "won": false
+            },
+            {
+              "opponent": "M. Ribecai",
+              "result": "2 - 1",
+              "tournament": "Phan Thiet",
+              "date": "2026-01-21",
+              "won": true
+            },
+            {
+              "opponent": "Y. H. Hsu",
+              "result": "2 - 1",
+              "tournament": "Phan Thiet",
+              "date": "2026-01-20",
+              "won": true
+            }
+          ]
+        },
+        "grass": {
+          "won": 3,
+          "lost": 3,
+          "matches": [
+            {
+              "opponent": "J. Fearnley",
+              "result": "0 - 2",
+              "tournament": "Newport",
+              "date": "2026-07-10",
+              "won": false
+            },
+            {
+              "opponent": "G. Johns",
+              "result": "2 - 1",
+              "tournament": "Newport",
+              "date": "2026-07-09",
+              "won": true
+            },
+            {
+              "opponent": "M. Cassone",
+              "result": "2 - 1",
+              "tournament": "Newport",
+              "date": "2026-07-08",
+              "won": true
+            },
+            {
+              "opponent": "Z. Zhang",
+              "result": "1 - 2",
+              "tournament": "Nottingham",
+              "date": "2026-06-15",
+              "won": false
+            },
+            {
+              "opponent": "J. Fearnley",
+              "result": "0 - 2",
+              "tournament": "Ilkley",
+              "date": "2026-06-13",
+              "won": false
+            },
+            {
+              "opponent": "H. Rocha",
+              "result": "2 - 1",
+              "tournament": "Ilkley",
+              "date": "2026-06-12",
+              "won": true
+            }
+          ]
+        }
+      }
+    },
+    "p1Yearly": [
+      {
+        "year": "2026",
+        "allTier": true,
+        "total": {
+          "won": 37,
+          "lost": 32
+        },
+        "clay": {
+          "won": 11,
+          "lost": 9
+        },
+        "hard": {
+          "won": 23,
+          "lost": 19
+        },
+        "grass": {
+          "won": 3,
+          "lost": 4
+        },
+        "indoor": {
+          "total": {
+            "won": 7,
+            "lost": 7
+          },
+          "clay": {
+            "won": 0,
+            "lost": 1
+          },
+          "hard": {
+            "won": 7,
+            "lost": 6
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 25,
+            "lost": 24
+          },
+          "clay": {
+            "won": 7,
+            "lost": 5
+          },
+          "hard": {
+            "won": 15,
+            "lost": 15
+          },
+          "grass": {
+            "won": 3,
+            "lost": 4
+          },
+          "indoor": {
+            "total": {
+              "won": 5,
+              "lost": 4
+            },
+            "clay": null,
+            "hard": {
+              "won": 5,
+              "lost": 4
+            },
+            "grass": null
+          }
+        },
+        "chitf": {
+          "total": {
+            "won": 12,
+            "lost": 8
+          },
+          "clay": {
+            "won": 4,
+            "lost": 4
+          },
+          "hard": {
+            "won": 8,
+            "lost": 4
+          },
+          "grass": null,
+          "indoor": {
+            "total": {
+              "won": 2,
+              "lost": 3
+            },
+            "clay": {
+              "won": 0,
+              "lost": 1
+            },
+            "hard": {
+              "won": 2,
+              "lost": 2
+            },
+            "grass": null
+          }
+        },
+        "rows": 69,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2025",
+        "allTier": true,
+        "total": {
+          "won": 37,
+          "lost": 32
+        },
+        "clay": {
+          "won": 6,
+          "lost": 10
+        },
+        "hard": {
+          "won": 23,
+          "lost": 18
+        },
+        "grass": {
+          "won": 8,
+          "lost": 4
+        },
+        "indoor": {
+          "total": {
+            "won": 5,
+            "lost": 7
+          },
+          "clay": null,
+          "hard": {
+            "won": 5,
+            "lost": 7
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 10,
+            "lost": 15
+          },
+          "clay": {
+            "won": 1,
+            "lost": 6
+          },
+          "hard": {
+            "won": 7,
+            "lost": 8
+          },
+          "grass": {
+            "won": 2,
+            "lost": 1
+          },
+          "indoor": {
+            "total": {
+              "won": 0,
+              "lost": 5
+            },
+            "clay": null,
+            "hard": {
+              "won": 0,
+              "lost": 5
+            },
+            "grass": null
+          }
+        },
+        "chitf": {
+          "total": {
+            "won": 27,
+            "lost": 17
+          },
+          "clay": {
+            "won": 5,
+            "lost": 4
+          },
+          "hard": {
+            "won": 16,
+            "lost": 10
+          },
+          "grass": {
+            "won": 6,
+            "lost": 3
+          },
+          "indoor": {
+            "total": {
+              "won": 5,
+              "lost": 2
+            },
+            "clay": null,
+            "hard": {
+              "won": 5,
+              "lost": 2
+            },
+            "grass": null
+          }
+        },
+        "rows": 69,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2024",
+        "allTier": true,
+        "total": {
+          "won": 42,
+          "lost": 24
+        },
+        "clay": {
+          "won": 13,
+          "lost": 11
+        },
+        "hard": {
+          "won": 29,
+          "lost": 13
+        },
+        "grass": null,
+        "indoor": {
+          "total": {
+            "won": 7,
+            "lost": 5
+          },
+          "clay": {
+            "won": 1,
+            "lost": 1
+          },
+          "hard": {
+            "won": 6,
+            "lost": 4
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 1,
+            "lost": 3
+          },
+          "clay": {
+            "won": 0,
+            "lost": 2
+          },
+          "hard": {
+            "won": 1,
+            "lost": 1
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "chitf": {
+          "total": {
+            "won": 41,
+            "lost": 21
+          },
+          "clay": {
+            "won": 13,
+            "lost": 9
+          },
+          "hard": {
+            "won": 28,
+            "lost": 12
+          },
+          "grass": null,
+          "indoor": {
+            "total": {
+              "won": 7,
+              "lost": 5
+            },
+            "clay": {
+              "won": 1,
+              "lost": 1
+            },
+            "hard": {
+              "won": 6,
+              "lost": 4
+            },
+            "grass": null
+          }
+        },
+        "rows": 66,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2023",
+        "allTier": true,
+        "total": {
+          "won": 26,
+          "lost": 27
+        },
+        "clay": {
+          "won": 15,
+          "lost": 17
+        },
+        "hard": {
+          "won": 11,
+          "lost": 10
+        },
+        "grass": null,
+        "indoor": null,
+        "atp": {
+          "total": {
+            "won": 0,
+            "lost": 3
+          },
+          "clay": {
+            "won": 0,
+            "lost": 3
+          },
+          "hard": null,
+          "grass": null,
+          "indoor": null
+        },
+        "chitf": {
+          "total": {
+            "won": 26,
+            "lost": 24
+          },
+          "clay": {
+            "won": 15,
+            "lost": 14
+          },
+          "hard": {
+            "won": 11,
+            "lost": 10
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "rows": 53,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2022",
+        "allTier": true,
+        "total": {
+          "won": 0,
+          "lost": 2
+        },
+        "clay": null,
+        "hard": {
+          "won": 0,
+          "lost": 2
+        },
+        "grass": null,
+        "indoor": {
+          "total": {
+            "won": 0,
+            "lost": 1
+          },
+          "clay": null,
+          "hard": {
+            "won": 0,
+            "lost": 1
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 0,
+            "lost": 1
+          },
+          "clay": null,
+          "hard": {
+            "won": 0,
+            "lost": 1
+          },
+          "grass": null,
+          "indoor": {
+            "total": {
+              "won": 0,
+              "lost": 1
+            },
+            "clay": null,
+            "hard": {
+              "won": 0,
+              "lost": 1
+            },
+            "grass": null
+          }
+        },
+        "chitf": {
+          "total": {
+            "won": 0,
+            "lost": 1
+          },
+          "clay": null,
+          "hard": {
+            "won": 0,
+            "lost": 1
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "rows": 2,
+        "atpOnly": false,
+        "te": true
+      }
+    ],
+    "p2Yearly": [
+      {
+        "year": "2026",
+        "allTier": true,
+        "total": {
+          "won": 42,
+          "lost": 34
+        },
+        "clay": {
+          "won": 10,
+          "lost": 7
+        },
+        "hard": {
+          "won": 27,
+          "lost": 23
+        },
+        "grass": {
+          "won": 5,
+          "lost": 4
+        },
+        "indoor": {
+          "total": {
+            "won": 10,
+            "lost": 7
+          },
+          "clay": null,
+          "hard": {
+            "won": 10,
+            "lost": 7
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 8,
+            "lost": 12
+          },
+          "clay": {
+            "won": 3,
+            "lost": 3
+          },
+          "hard": {
+            "won": 4,
+            "lost": 8
+          },
+          "grass": {
+            "won": 1,
+            "lost": 1
+          },
+          "indoor": {
+            "total": {
+              "won": 3,
+              "lost": 2
+            },
+            "clay": null,
+            "hard": {
+              "won": 3,
+              "lost": 2
+            },
+            "grass": null
+          }
+        },
+        "chitf": {
+          "total": {
+            "won": 34,
+            "lost": 22
+          },
+          "clay": {
+            "won": 7,
+            "lost": 4
+          },
+          "hard": {
+            "won": 23,
+            "lost": 15
+          },
+          "grass": {
+            "won": 4,
+            "lost": 3
+          },
+          "indoor": {
+            "total": {
+              "won": 7,
+              "lost": 5
+            },
+            "clay": null,
+            "hard": {
+              "won": 7,
+              "lost": 5
+            },
+            "grass": null
+          }
+        },
+        "rows": 76,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2025",
+        "allTier": true,
+        "total": {
+          "won": 40,
+          "lost": 22
+        },
+        "clay": {
+          "won": 2,
+          "lost": 3
+        },
+        "hard": {
+          "won": 38,
+          "lost": 19
+        },
+        "grass": null,
+        "indoor": {
+          "total": {
+            "won": 7,
+            "lost": 5
+          },
+          "clay": null,
+          "hard": {
+            "won": 7,
+            "lost": 5
+          },
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 4,
+            "lost": 4
+          },
+          "clay": {
+            "won": 0,
+            "lost": 1
+          },
+          "hard": {
+            "won": 4,
+            "lost": 3
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "chitf": {
+          "total": {
+            "won": 36,
+            "lost": 18
+          },
+          "clay": {
+            "won": 2,
+            "lost": 2
+          },
+          "hard": {
+            "won": 34,
+            "lost": 16
+          },
+          "grass": null,
+          "indoor": {
+            "total": {
+              "won": 7,
+              "lost": 5
+            },
+            "clay": null,
+            "hard": {
+              "won": 7,
+              "lost": 5
+            },
+            "grass": null
+          }
+        },
+        "rows": 62,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2024",
+        "allTier": true,
+        "total": {
+          "won": 24,
+          "lost": 19
+        },
+        "clay": {
+          "won": 8,
+          "lost": 9
+        },
+        "hard": {
+          "won": 16,
+          "lost": 10
+        },
+        "grass": null,
+        "indoor": {
+          "total": {
+            "won": 0,
+            "lost": 1
+          },
+          "clay": {
+            "won": 0,
+            "lost": 1
+          },
+          "hard": null,
+          "grass": null
+        },
+        "atp": {
+          "total": {
+            "won": 0,
+            "lost": 2
+          },
+          "clay": {
+            "won": 0,
+            "lost": 1
+          },
+          "hard": {
+            "won": 0,
+            "lost": 1
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "chitf": {
+          "total": {
+            "won": 24,
+            "lost": 17
+          },
+          "clay": {
+            "won": 8,
+            "lost": 8
+          },
+          "hard": {
+            "won": 16,
+            "lost": 9
+          },
+          "grass": null,
+          "indoor": {
+            "total": {
+              "won": 0,
+              "lost": 1
+            },
+            "clay": {
+              "won": 0,
+              "lost": 1
+            },
+            "hard": null,
+            "grass": null
+          }
+        },
+        "rows": 43,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2023",
+        "allTier": true,
+        "total": {
+          "won": 7,
+          "lost": 7
+        },
+        "clay": {
+          "won": 7,
+          "lost": 5
+        },
+        "hard": {
+          "won": 0,
+          "lost": 2
+        },
+        "grass": null,
+        "indoor": null,
+        "atp": null,
+        "chitf": {
+          "total": {
+            "won": 7,
+            "lost": 7
+          },
+          "clay": {
+            "won": 7,
+            "lost": 5
+          },
+          "hard": {
+            "won": 0,
+            "lost": 2
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "rows": 14,
+        "atpOnly": false,
+        "te": true
+      },
+      {
+        "year": "2022",
+        "allTier": true,
+        "total": {
+          "won": 10,
+          "lost": 8
+        },
+        "clay": {
+          "won": 3,
+          "lost": 4
+        },
+        "hard": {
+          "won": 7,
+          "lost": 4
+        },
+        "grass": null,
+        "indoor": null,
+        "atp": null,
+        "chitf": {
+          "total": {
+            "won": 10,
+            "lost": 8
+          },
+          "clay": {
+            "won": 3,
+            "lost": 4
+          },
+          "hard": {
+            "won": 7,
+            "lost": 4
+          },
+          "grass": null,
+          "indoor": null
+        },
+        "rows": 18,
+        "atpOnly": false,
+        "te": true
+      }
+    ],
+    "p1TournamentHistory": {
+      "editionsPlayed": 2,
+      "totalWon": 2,
+      "totalLost": 3,
+      "longMatches": 4,
+      "longMatchesPlayed": 5,
+      "longMatchPct": 80,
+      "years": [
+        {
+          "year": "2026",
+          "matchCount": 2,
+          "won": 2,
+          "lost": 0,
+          "roundReached": "Final",
+          "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "Dar. Blanch",
+              "round": "Final",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186363
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "R. Sakamoto",
+              "round": "Semi-finals",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186217
+            }
+          ]
+        },
+        {
+          "year": "2025",
+          "matchCount": 3,
+          "won": 0,
+          "lost": 3,
+          "roundReached": "Round Robin",
+          "matches": [
+            {
+              "date": "",
+              "opponent": "R. Jodar",
+              "round": "Round Robin",
+              "won": false,
+              "result": "0 - 3"
+            },
+            {
+              "date": "",
+              "opponent": "L. Tien",
+              "round": "Round Robin",
+              "won": false,
+              "result": "1 - 3"
+            },
+            {
+              "date": "",
+              "opponent": "N. Budkov Kjaer",
+              "round": "Round Robin",
+              "won": false,
+              "result": "1 - 3"
+            }
+          ]
+        }
+      ]
+    },
+    "p2TournamentHistory": {
+      "editionsPlayed": 1,
+      "totalWon": 1,
+      "totalLost": 1,
+      "longMatches": 2,
+      "longMatchesPlayed": 2,
+      "longMatchPct": 100,
+      "years": [
+        {
+          "year": "2026",
+          "matchCount": 2,
+          "won": 1,
+          "lost": 1,
+          "roundReached": "Final",
+          "matches": [
+            {
+              "date": "2026-12-13",
+              "opponent": "M. Landaluce",
+              "round": "Final",
+              "won": false,
+              "result": "1 - 3",
+              "eventKey": 12186363
+            },
+            {
+              "date": "2026-12-12",
+              "opponent": "J. Kumstat",
+              "round": "Semi-finals",
+              "won": true,
+              "result": "3 - 1",
+              "eventKey": 12186216
+            }
+          ]
+        }
+      ]
+    },
+    "extraStats": {
+      "last52Weeks": {
+        "p1": {
+          "matchCount": 51,
+          "stats": {
+            "Service:Aces": 5.5,
+            "Service:Double Faults": 4.2,
+            "Service:1st Serve Points Won": 70.7,
+            "Service:2nd Serve Points Won": 51.2,
+            "Service:Break Points Saved": 61.7,
+            "Return:Break Points Converted": 40.7,
+            "Points:Winners": 25.2,
+            "Points:Unforced Errors": 33.2,
+            "Points:Service Points Won": 63.6,
+            "Points:Return Points Won": 36.3,
+            "Points:Total Points Won": 50
+          },
+          "samples": {
+            "Service:Aces": 51,
+            "Service:Double Faults": 51,
+            "Service:1st Serve Points Won": 2709,
+            "Service:2nd Serve Points Won": 1583,
+            "Service:Break Points Saved": 303,
+            "Return:Break Points Converted": 290,
+            "Points:Winners": 44,
+            "Points:Unforced Errors": 44,
+            "Points:Service Points Won": 4293,
+            "Points:Return Points Won": 4269,
+            "Points:Total Points Won": 8562
+          }
+        },
+        "p2": {
+          "matchCount": 19,
+          "stats": {
+            "Service:Aces": 5.3,
+            "Service:Double Faults": 2.3,
+            "Service:1st Serve Points Won": 72.9,
+            "Service:2nd Serve Points Won": 50.1,
+            "Service:Break Points Saved": 50.7,
+            "Return:Break Points Converted": 30.7,
+            "Points:Winners": 22.8,
+            "Points:Unforced Errors": 25.2,
+            "Points:Service Points Won": 64,
+            "Points:Return Points Won": 33.3,
+            "Points:Total Points Won": 48.4
+          },
+          "samples": {
+            "Service:Aces": 19,
+            "Service:Double Faults": 19,
+            "Service:1st Serve Points Won": 761,
+            "Service:2nd Serve Points Won": 507,
+            "Service:Break Points Saved": 67,
+            "Return:Break Points Converted": 75,
+            "Points:Winners": 18,
+            "Points:Unforced Errors": 18,
+            "Points:Service Points Won": 1265,
+            "Points:Return Points Won": 1302,
+            "Points:Total Points Won": 2567
+          }
+        }
+      },
+      "surface": {
+        "p1": {
+          "matchCount": 45,
+          "stats": {
+            "Service:Aces": 5.5,
+            "Service:Double Faults": 4.5,
+            "Service:1st Serve Points Won": 71.7,
+            "Service:2nd Serve Points Won": 49.5,
+            "Service:Break Points Saved": 61.3,
+            "Return:Break Points Converted": 39.3,
+            "Points:Winners": 22.6,
+            "Points:Unforced Errors": 30.7,
+            "Points:Service Points Won": 63.7,
+            "Points:Return Points Won": 36.2,
+            "Points:Total Points Won": 49.8
+          },
+          "samples": {
+            "Service:Aces": 45,
+            "Service:Double Faults": 45,
+            "Service:1st Serve Points Won": 2247,
+            "Service:2nd Serve Points Won": 1290,
+            "Service:Break Points Saved": 266,
+            "Return:Break Points Converted": 267,
+            "Points:Winners": 38,
+            "Points:Unforced Errors": 38,
+            "Points:Service Points Won": 3538,
+            "Points:Return Points Won": 3597,
+            "Points:Total Points Won": 7135
+          }
+        },
+        "p2": {
+          "matchCount": 18,
+          "stats": {
+            "Service:Aces": 7.1,
+            "Service:Double Faults": 2.4,
+            "Service:1st Serve Points Won": 75,
+            "Service:2nd Serve Points Won": 53,
+            "Service:Break Points Saved": 62.4,
+            "Return:Break Points Converted": 32.9,
+            "Points:Winners": 23.3,
+            "Points:Unforced Errors": 24.1,
+            "Points:Service Points Won": 66.4,
+            "Points:Return Points Won": 29.5,
+            "Points:Total Points Won": 48.3
+          },
+          "samples": {
+            "Service:Aces": 18,
+            "Service:Double Faults": 18,
+            "Service:1st Serve Points Won": 796,
+            "Service:2nd Serve Points Won": 519,
+            "Service:Break Points Saved": 85,
+            "Return:Break Points Converted": 73,
+            "Points:Winners": 17,
+            "Points:Unforced Errors": 17,
+            "Points:Service Points Won": 1287,
+            "Points:Return Points Won": 1229,
+            "Points:Total Points Won": 2516
+          }
+        }
+      },
+      "surfaceLabel": "hard",
+      "courtSpeedRecord": null
+    },
+    "venue": {
+      "city": "Jeddah",
+      "country": "SA",
+      "category": "Next Gen Finals",
+      "indoor": true
+    },
+    "courtSpeed": null,
+    "weather": null,
+    "live": false,
+    "liveStatus": null,
+    "liveScore": null,
+    "liveGameScore": null,
+    "liveServer": null,
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": {
+      "display": "4-0, 4-2, 3-4(4), 4-2",
+      "sets": [
+        {
+          "p1": 4,
+          "p2": 0
+        },
+        {
+          "p1": 4,
+          "p2": 2
+        },
+        {
+          "p1": 3,
+          "p2": 4
+        },
+        {
+          "p1": 4,
+          "p2": 2
+        }
+      ],
+      "p1Sets": 3,
+      "p2Sets": 1,
+      "winner": "p1"
+    },
+    "retired": false,
+    "walkover": false,
+    "matchStats": {
+      "p1": {
+        "Service:Aces": 7,
+        "Service:Double Faults": 0,
+        "Service:1st serve percentage": 73,
+        "Service:1st serve points won": 86,
+        "Service:2nd serve points won": 56.3,
+        "Service:Break Points Saved": 0,
+        "Return:1st return points won": 34.7,
+        "Return:2nd return points won": 50,
+        "Return:Break Points Converted": 83.3,
+        "Points:Winners": 19,
+        "Points:Unforced errors": 16,
+        "Points:Total Points Won": 57,
+        "Points:Service Points Won": 78,
+        "Points:Return Points Won": 39.1,
+        "Games:Service games won": 90.9,
+        "Games:Return games won": 45.5,
+        "Points:Net points won": 60,
+        "raw": {
+          "Service:1st serve points won": {
+            "won": 37,
+            "total": 43
+          },
+          "Service:2nd serve points won": {
+            "won": 9,
+            "total": 16
+          },
+          "Service:Break Points Saved": {
+            "won": 0,
+            "total": 1
+          },
+          "Return:1st return points won": {
+            "won": 17,
+            "total": 49
+          },
+          "Return:2nd return points won": {
+            "won": 10,
+            "total": 20
+          },
+          "Return:Break Points Converted": {
+            "won": 5,
+            "total": 6
+          },
+          "Points:Total Points Won": {
+            "won": 73,
+            "total": 128
+          },
+          "Points:Service Points Won": {
+            "won": 46,
+            "total": 59
+          },
+          "Points:Return Points Won": {
+            "won": 27,
+            "total": 69
+          },
+          "Games:Service games won": {
+            "won": 10,
+            "total": 11
+          },
+          "Games:Return games won": {
+            "won": 5,
+            "total": 11
+          },
+          "Points:Net points won": {
+            "won": 3,
+            "total": 5
+          }
+        },
+        "wue": {
+          "winners": 19,
+          "unforcedErrors": 16,
+          "ratio": 1.19,
+          "source": "api-tennis"
+        }
+      },
+      "p2": {
+        "Service:Aces": 5,
+        "Service:Double Faults": 0,
+        "Service:1st serve percentage": 71,
+        "Service:1st serve points won": 65.3,
+        "Service:2nd serve points won": 50,
+        "Service:Break Points Saved": 16.7,
+        "Return:1st return points won": 14,
+        "Return:2nd return points won": 43.8,
+        "Return:Break Points Converted": 100,
+        "Points:Winners": 23,
+        "Points:Unforced errors": 0,
+        "Points:Total Points Won": 43,
+        "Points:Service Points Won": 60.9,
+        "Points:Return Points Won": 22,
+        "Games:Service games won": 54.5,
+        "Games:Return games won": 9.1,
+        "Points:Net points won": 81.8,
+        "raw": {
+          "Service:1st serve points won": {
+            "won": 32,
+            "total": 49
+          },
+          "Service:2nd serve points won": {
+            "won": 10,
+            "total": 20
+          },
+          "Service:Break Points Saved": {
+            "won": 1,
+            "total": 6
+          },
+          "Return:1st return points won": {
+            "won": 6,
+            "total": 43
+          },
+          "Return:2nd return points won": {
+            "won": 7,
+            "total": 16
+          },
+          "Return:Break Points Converted": {
+            "won": 1,
+            "total": 1
+          },
+          "Points:Total Points Won": {
+            "won": 55,
+            "total": 128
+          },
+          "Points:Service Points Won": {
+            "won": 42,
+            "total": 69
+          },
+          "Points:Return Points Won": {
+            "won": 13,
+            "total": 59
+          },
+          "Games:Service games won": {
+            "won": 6,
+            "total": 11
+          },
+          "Games:Return games won": {
+            "won": 1,
+            "total": 11
+          },
+          "Points:Net points won": {
+            "won": 9,
+            "total": 11
+          }
+        },
+        "wue": {
+          "winners": 23,
+          "unforcedErrors": 0,
+          "ratio": null,
+          "source": "api-tennis"
+        }
+      },
+      "wueSource": "api-tennis"
+    },
+    "setStats": {
+      "1": {
+        "p1": {
+          "Service:Aces": 0,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 70,
+          "Service:1st serve points won": 85.7,
+          "Service:2nd serve points won": 66.7,
+          "Service:Break Points Saved": null,
+          "Return:1st return points won": 66.7,
+          "Return:2nd return points won": 66.7,
+          "Return:Break Points Converted": 100,
+          "Points:Winners": null,
+          "Points:Unforced errors": null,
+          "Points:Total Points Won": 72.7,
+          "Points:Service Points Won": 80,
+          "Points:Return Points Won": 66.7,
+          "Games:Service games won": 100,
+          "Games:Return games won": 100,
+          "Points:Net points won": null,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 6,
+              "total": 7
+            },
+            "Service:2nd serve points won": {
+              "won": 2,
+              "total": 3
+            },
+            "Return:1st return points won": {
+              "won": 6,
+              "total": 9
+            },
+            "Return:2nd return points won": {
+              "won": 2,
+              "total": 3
+            },
+            "Return:Break Points Converted": {
+              "won": 2,
+              "total": 2
+            },
+            "Points:Total Points Won": {
+              "won": 16,
+              "total": 22
+            },
+            "Points:Service Points Won": {
+              "won": 8,
+              "total": 10
+            },
+            "Points:Return Points Won": {
+              "won": 8,
+              "total": 12
+            },
+            "Games:Service games won": {
+              "won": 2,
+              "total": 2
+            },
+            "Games:Return games won": {
+              "won": 2,
+              "total": 2
+            }
+          }
+        },
+        "p2": {
+          "Service:Aces": 1,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 75,
+          "Service:1st serve points won": 33.3,
+          "Service:2nd serve points won": 33.3,
+          "Service:Break Points Saved": 0,
+          "Return:1st return points won": 14.3,
+          "Return:2nd return points won": 33.3,
+          "Return:Break Points Converted": null,
+          "Points:Winners": null,
+          "Points:Unforced errors": null,
+          "Points:Total Points Won": 27.3,
+          "Points:Service Points Won": 33.3,
+          "Points:Return Points Won": 20,
+          "Games:Service games won": 0,
+          "Games:Return games won": 0,
+          "Points:Net points won": null,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 3,
+              "total": 9
+            },
+            "Service:2nd serve points won": {
+              "won": 1,
+              "total": 3
+            },
+            "Service:Break Points Saved": {
+              "won": 0,
+              "total": 2
+            },
+            "Return:1st return points won": {
+              "won": 1,
+              "total": 7
+            },
+            "Return:2nd return points won": {
+              "won": 1,
+              "total": 3
+            },
+            "Points:Total Points Won": {
+              "won": 6,
+              "total": 22
+            },
+            "Points:Service Points Won": {
+              "won": 4,
+              "total": 12
+            },
+            "Points:Return Points Won": {
+              "won": 2,
+              "total": 10
+            },
+            "Games:Service games won": {
+              "won": 0,
+              "total": 2
+            },
+            "Games:Return games won": {
+              "won": 0,
+              "total": 2
+            }
+          }
+        }
+      },
+      "2": {
+        "p1": {
+          "Service:Aces": 2,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 64,
+          "Service:1st serve points won": 88.9,
+          "Service:2nd serve points won": 80,
+          "Service:Break Points Saved": null,
+          "Return:1st return points won": 27.3,
+          "Return:2nd return points won": 60,
+          "Return:Break Points Converted": 100,
+          "Points:Winners": 9,
+          "Points:Unforced errors": 6,
+          "Points:Total Points Won": 60,
+          "Points:Service Points Won": 85.7,
+          "Points:Return Points Won": 37.5,
+          "Games:Service games won": 100,
+          "Games:Return games won": 33.3,
+          "Points:Net points won": 100,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 8,
+              "total": 9
+            },
+            "Service:2nd serve points won": {
+              "won": 4,
+              "total": 5
+            },
+            "Return:1st return points won": {
+              "won": 3,
+              "total": 11
+            },
+            "Return:2nd return points won": {
+              "won": 3,
+              "total": 5
+            },
+            "Return:Break Points Converted": {
+              "won": 1,
+              "total": 1
+            },
+            "Points:Total Points Won": {
+              "won": 18,
+              "total": 30
+            },
+            "Points:Service Points Won": {
+              "won": 12,
+              "total": 14
+            },
+            "Points:Return Points Won": {
+              "won": 6,
+              "total": 16
+            },
+            "Games:Service games won": {
+              "won": 3,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 1,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 2,
+              "total": 2
+            }
+          }
+        },
+        "p2": {
+          "Service:Aces": 1,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 69,
+          "Service:1st serve points won": 72.7,
+          "Service:2nd serve points won": 40,
+          "Service:Break Points Saved": 0,
+          "Return:1st return points won": 11.1,
+          "Return:2nd return points won": 20,
+          "Return:Break Points Converted": null,
+          "Points:Winners": 5,
+          "Points:Unforced errors": 0,
+          "Points:Total Points Won": 40,
+          "Points:Service Points Won": 62.5,
+          "Points:Return Points Won": 14.3,
+          "Games:Service games won": 66.7,
+          "Games:Return games won": 0,
+          "Points:Net points won": 66.7,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 8,
+              "total": 11
+            },
+            "Service:2nd serve points won": {
+              "won": 2,
+              "total": 5
+            },
+            "Service:Break Points Saved": {
+              "won": 0,
+              "total": 1
+            },
+            "Return:1st return points won": {
+              "won": 1,
+              "total": 9
+            },
+            "Return:2nd return points won": {
+              "won": 1,
+              "total": 5
+            },
+            "Points:Total Points Won": {
+              "won": 12,
+              "total": 30
+            },
+            "Points:Service Points Won": {
+              "won": 10,
+              "total": 16
+            },
+            "Points:Return Points Won": {
+              "won": 2,
+              "total": 14
+            },
+            "Games:Service games won": {
+              "won": 2,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 0,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 2,
+              "total": 3
+            }
+          }
+        }
+      },
+      "3": {
+        "p1": {
+          "Service:Aces": 3,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 71,
+          "Service:1st serve points won": 80,
+          "Service:2nd serve points won": 33.3,
+          "Service:Break Points Saved": 0,
+          "Return:1st return points won": 26.3,
+          "Return:2nd return points won": 50,
+          "Return:Break Points Converted": 50,
+          "Points:Winners": 6,
+          "Points:Unforced errors": 8,
+          "Points:Total Points Won": 47.8,
+          "Points:Service Points Won": 66.7,
+          "Points:Return Points Won": 32,
+          "Games:Service games won": 66.7,
+          "Games:Return games won": 33.3,
+          "Points:Net points won": 50,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 12,
+              "total": 15
+            },
+            "Service:2nd serve points won": {
+              "won": 2,
+              "total": 6
+            },
+            "Service:Break Points Saved": {
+              "won": 0,
+              "total": 1
+            },
+            "Return:1st return points won": {
+              "won": 5,
+              "total": 19
+            },
+            "Return:2nd return points won": {
+              "won": 3,
+              "total": 6
+            },
+            "Return:Break Points Converted": {
+              "won": 1,
+              "total": 2
+            },
+            "Points:Total Points Won": {
+              "won": 22,
+              "total": 46
+            },
+            "Points:Service Points Won": {
+              "won": 14,
+              "total": 21
+            },
+            "Points:Return Points Won": {
+              "won": 8,
+              "total": 25
+            },
+            "Games:Service games won": {
+              "won": 2,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 1,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 1,
+              "total": 2
+            }
+          }
+        },
+        "p2": {
+          "Service:Aces": 3,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 76,
+          "Service:1st serve points won": 73.7,
+          "Service:2nd serve points won": 50,
+          "Service:Break Points Saved": 50,
+          "Return:1st return points won": 20,
+          "Return:2nd return points won": 66.7,
+          "Return:Break Points Converted": 100,
+          "Points:Winners": 6,
+          "Points:Unforced errors": 0,
+          "Points:Total Points Won": 52.2,
+          "Points:Service Points Won": 68,
+          "Points:Return Points Won": 33.3,
+          "Games:Service games won": 66.7,
+          "Games:Return games won": 33.3,
+          "Points:Net points won": 100,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 14,
+              "total": 19
+            },
+            "Service:2nd serve points won": {
+              "won": 3,
+              "total": 6
+            },
+            "Service:Break Points Saved": {
+              "won": 1,
+              "total": 2
+            },
+            "Return:1st return points won": {
+              "won": 3,
+              "total": 15
+            },
+            "Return:2nd return points won": {
+              "won": 4,
+              "total": 6
+            },
+            "Return:Break Points Converted": {
+              "won": 1,
+              "total": 1
+            },
+            "Points:Total Points Won": {
+              "won": 24,
+              "total": 46
+            },
+            "Points:Service Points Won": {
+              "won": 17,
+              "total": 25
+            },
+            "Points:Return Points Won": {
+              "won": 7,
+              "total": 21
+            },
+            "Games:Service games won": {
+              "won": 2,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 1,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 4,
+              "total": 4
+            }
+          }
+        }
+      },
+      "4": {
+        "p1": {
+          "Service:Aces": 2,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 86,
+          "Service:1st serve points won": 91.7,
+          "Service:2nd serve points won": 50,
+          "Service:Break Points Saved": null,
+          "Return:1st return points won": 30,
+          "Return:2nd return points won": 33.3,
+          "Return:Break Points Converted": 100,
+          "Points:Winners": 4,
+          "Points:Unforced errors": 2,
+          "Points:Total Points Won": 56.7,
+          "Points:Service Points Won": 85.7,
+          "Points:Return Points Won": 31.3,
+          "Games:Service games won": 100,
+          "Games:Return games won": 33.3,
+          "Points:Net points won": 0,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 11,
+              "total": 12
+            },
+            "Service:2nd serve points won": {
+              "won": 1,
+              "total": 2
+            },
+            "Return:1st return points won": {
+              "won": 3,
+              "total": 10
+            },
+            "Return:2nd return points won": {
+              "won": 2,
+              "total": 6
+            },
+            "Return:Break Points Converted": {
+              "won": 1,
+              "total": 1
+            },
+            "Points:Total Points Won": {
+              "won": 17,
+              "total": 30
+            },
+            "Points:Service Points Won": {
+              "won": 12,
+              "total": 14
+            },
+            "Points:Return Points Won": {
+              "won": 5,
+              "total": 16
+            },
+            "Games:Service games won": {
+              "won": 3,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 1,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 0,
+              "total": 1
+            }
+          }
+        },
+        "p2": {
+          "Service:Aces": 0,
+          "Service:Double Faults": 0,
+          "Service:1st serve percentage": 63,
+          "Service:1st serve points won": 70,
+          "Service:2nd serve points won": 66.7,
+          "Service:Break Points Saved": 0,
+          "Return:1st return points won": 8.3,
+          "Return:2nd return points won": 50,
+          "Return:Break Points Converted": null,
+          "Points:Winners": 12,
+          "Points:Unforced errors": 0,
+          "Points:Total Points Won": 43.3,
+          "Points:Service Points Won": 68.8,
+          "Points:Return Points Won": 14.3,
+          "Games:Service games won": 66.7,
+          "Games:Return games won": 0,
+          "Points:Net points won": 75,
+          "raw": {
+            "Service:1st serve points won": {
+              "won": 7,
+              "total": 10
+            },
+            "Service:2nd serve points won": {
+              "won": 4,
+              "total": 6
+            },
+            "Service:Break Points Saved": {
+              "won": 0,
+              "total": 1
+            },
+            "Return:1st return points won": {
+              "won": 1,
+              "total": 12
+            },
+            "Return:2nd return points won": {
+              "won": 1,
+              "total": 2
+            },
+            "Points:Total Points Won": {
+              "won": 13,
+              "total": 30
+            },
+            "Points:Service Points Won": {
+              "won": 11,
+              "total": 16
+            },
+            "Points:Return Points Won": {
+              "won": 2,
+              "total": 14
+            },
+            "Games:Service games won": {
+              "won": 2,
+              "total": 3
+            },
+            "Games:Return games won": {
+              "won": 0,
+              "total": 3
+            },
+            "Points:Net points won": {
+              "won": 3,
+              "total": 4
+            }
+          }
+        }
+      }
+    },
+    "tournamentKey": "2793",
+    "finishedAt": "2026-12-13T23:59:02.441Z",
+    "apiTennisClose": {
+      "p1": 1.28,
+      "p2": 3.5,
+      "book": "bet365",
+      "src": "api-tennis",
+      "noTimestamp": true,
+      "noLagCheck": true,
+      "seenAt": "2026-12-13T23:59:02.537Z"
+    },
+    "oddsMovement": {
+      "chart": {
+        "books": {
+          "Pinnacle +30s": {
+            "p1": [
+              [
+                "2026-12-13T00:30:28.870Z",
+                1.333
+              ],
+              [
+                "2026-12-13T00:35:07.941Z",
+                1.319
+              ],
+              [
+                "2026-12-13T01:08:18.355Z",
+                1.315
+              ],
+              [
+                "2026-12-13T02:16:57.476Z",
+                1.31
+              ],
+              [
+                "2026-12-13T07:18:38.514Z",
+                1.306
+              ],
+              [
+                "2026-12-13T10:19:17.979Z",
+                1.299
+              ],
+              [
+                "2026-12-13T11:16:32.115Z",
+                1.296
+              ],
+              [
+                "2026-12-13T12:34:26.988Z",
+                1.3
+              ],
+              [
+                "2026-12-13T13:41:38.719Z",
+                1.297
+              ],
+              [
+                "2026-12-13T15:11:19.395Z",
+                1.293
+              ],
+              [
+                "2026-12-13T15:57:47.501Z",
+                1.284
+              ],
+              [
+                "2026-12-13T15:57:57.657Z",
+                1.277
+              ],
+              [
+                "2026-12-13T15:58:04.941Z",
+                1.268
+              ],
+              [
+                "2026-12-13T15:58:13.136Z",
+                1.259
+              ],
+              [
+                "2026-12-13T16:01:44.383Z",
+                1.266
+              ],
+              [
+                "2026-12-13T16:01:44.513Z",
+                1.268
+              ],
+              [
+                "2026-12-13T16:02:11.587Z",
+                1.275
+              ]
+            ],
+            "p2": [
+              [
+                "2026-12-13T00:30:28.870Z",
+                3.52
+              ],
+              [
+                "2026-12-13T00:35:07.941Z",
+                3.62
+              ],
+              [
+                "2026-12-13T01:08:18.355Z",
+                3.65
+              ],
+              [
+                "2026-12-13T02:16:57.476Z",
+                3.69
+              ],
+              [
+                "2026-12-13T07:18:38.514Z",
+                3.72
+              ],
+              [
+                "2026-12-13T10:19:17.979Z",
+                3.78
+              ],
+              [
+                "2026-12-13T11:16:32.115Z",
+                3.8
+              ],
+              [
+                "2026-12-13T12:34:26.988Z",
+                3.85
+              ],
+              [
+                "2026-12-13T13:41:38.719Z",
+                3.87
+              ],
+              [
+                "2026-12-13T15:11:19.395Z",
+                3.91
+              ],
+              [
+                "2026-12-13T15:57:47.501Z",
+                4.0
+              ],
+              [
+                "2026-12-13T15:57:57.657Z",
+                4.07
+              ],
+              [
+                "2026-12-13T15:57:57.783Z",
+                4.05
+              ],
+              [
+                "2026-12-13T15:58:04.941Z",
+                4.15
+              ],
+              [
+                "2026-12-13T15:58:13.136Z",
+                4.25
+              ],
+              [
+                "2026-12-13T16:01:44.383Z",
+                4.17
+              ],
+              [
+                "2026-12-13T16:01:44.513Z",
+                4.15
+              ],
+              [
+                "2026-12-13T16:02:11.587Z",
+                4.08
+              ]
+            ]
+          }
+        },
+        "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2026-12-13T16:07:33.000Z"
+          }
+        }
+      }
+    },
+    "pinClose": {
+      "p1": 1.276,
+      "p2": 4.07,
+      "p1At": "2026-12-13T16:08:10.936+00:00",
+      "p2At": "2026-12-13T16:08:10.936+00:00",
+      "source": "Pinnacle close (archive)",
+      "startTs": "2026-12-13T16:09:02+00:00",
+      "startBasis": "oddspapi trueStart (Oddspapi's own close, founder 2026-11-09)",
+      "ageRefTs": "2026-12-13T16:09:02+00:00",
+      "archiveId": 15001,
+      "captured": null,
+      "oddspapiClose": true,
+      "open": {
+        "p1": 1.333,
+        "p2": 3.52,
+        "ts": "2026-12-13T00:30:28.870Z"
+      }
     }
   }
 ]
