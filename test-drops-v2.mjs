@@ -518,7 +518,7 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   assert.equal(m.startLbl, 'First price ' + m.sharp.openAt, 'the sharp book opened first here');
   p.st.arch.rows[0].soft = { ...p.st.arch.rows[0].soft, book: 'bet365', oAt: iso(40), line: [[iso(40), 2.1]].concat(p.st.arch.rows[0].soft.line.slice(1)) }; p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
   const m2 = p.st.lastA.m; assert.equal(m2.soft.lc, 'var(--do2-brand-b365)'); assert.equal(m2.marks[2].logo, 'assets/books/bet365.svg');
-  assert.equal(m2.startLbl, 'First price ' + m2.soft.openAt, 'the soft book opened first: the chart starts there, and says so'); assert.equal(m2.marks[2].left, '0.0%');
+  assert.equal(m2.startLbl, 'First price ' + m2.soft.openAt, 'the soft book opened first: the chart starts there, and says so'); assert.equal(m2.marks[2].left, '3.8%', 'owner 2026-12-14: the earliest opening sits a little after the axis, so the line does not look cut off from an earlier start');
   assert.match(p.root.innerHTML, /data-amodal/);
   const esc = () => { const L = p.sb.sfEscLayers.filter((l) => l.isOpen()).sort((a, b) => b.z - a.z)[0]; if (L) L.close(); };
   esc(); assert.equal(p.st.A.open, null);

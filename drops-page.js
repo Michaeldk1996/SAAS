@@ -1761,7 +1761,8 @@
     var all = []; lines.forEach(function (l) { l.forEach(function (p) { all.push(p); }); });
     var ts = all.map(function (p) { return Date.parse(p[0]); }), vs = all.map(function (p) { return p[1]; });
     var sched = Date.parse(R.startAt || R.scheduledAt), tLast = ts.length ? Math.max.apply(null, ts) : 1;
-    var t0 = ts.length ? Math.min.apply(null, ts) : 0, t1 = isFinite(sched) ? Math.max(sched, tLast) : tLast, span = Math.max(1, t1 - t0);
+    var tA = ts.length ? Math.min.apply(null, ts) : 0, t1 = isFinite(sched) ? Math.max(sched, tLast) : tLast;
+    var t0 = tA - (t1 - tA) * 0.04, span = Math.max(1, t1 - t0);   // owner 2026-12-14: the first price sits a little after the axis, a line starting on it looks cut off
     var verified = !!(sh && sh.c != null) || !!(so && so.c != null);
     var hi = (vs.length ? Math.max.apply(null, vs) : 2) + 0.04, lo = Math.max(1, (vs.length ? Math.min.apply(null, vs) : 1) - 0.04);
     var Y = function (v) { return (hi - v) / (hi - lo) * 200; }, X = function (t) { return (Date.parse(t) - t0) / span * 1000; };
@@ -1802,7 +1803,7 @@
       hasBadge: !!(sh && sh.pts >= 2), bLbl: strong ? 'Strong sharp move' : 'Sharp move', bW: strong ? 700 : 600, bC: strong ? T.white : T.text2, bBg: strong ? T.chipStrong : T.lift, bBd: strong ? T.e22 : T.e14,
       res: R.won ? 'Won' : 'Lost', resC: R.won ? T.text : T.grey, resSq: R.won ? T.green : T.red, score: R.score || '—', sharpName: ARCH_SHARP,
       sharp: sideV(sh, 'Sharp · ' + ARCH_SHARP, bS.edge, T.red), soft: sideV(so, so && so.book !== 'avg' ? 'Soft · ' + so.book : 'Soft · average', bF.edge, T.red),
-      startLbl: ts.length ? 'First price ' + archStamp(new Date(t0).toISOString()) : '',
+      startLbl: ts.length ? 'First price ' + archStamp(new Date(tA).toISOString()) : '',
       lead: R.lagMin != null ? 'soft books followed ' + R.lagMin + 'm later' : 'the soft books did not follow it',
       pl: pl == null ? '—' : (pl < 0 ? '−' : '+') + Math.abs(pl).toFixed(2) + 'u', plC: pl == null ? T.grey : pl >= 0 ? T.green : T.red, backPx: mv ? f2(mv.to) : '—',
       plNote: '1u at the sharp price right after the biggest move · ' + (R.won ? 'won' : 'lost'), tip: tip,
