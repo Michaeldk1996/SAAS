@@ -4,8 +4,8 @@
 // module only renders it.
 // Data rules kept (tournaments.md "Entry list"): a count we never fetched is "—", a real 0 stays 0; a rank the list does
 // not print falls back to the current ATP ranking (hover says so), else "—"; a player with no country reads "—"; a name
-// links to the profile, and its photo shows, only on a trusted key (linkKey); the meta line prints "published —" (no
-// shard holds the list's publication date); ATP rows print the city key (never tourxEventName). Levels are the shard's
+// links to the profile, and its photo shows, only on a trusted key (linkKey); the meta line prints no "published" (no
+// shard holds the list's publication date; owner 2026-12-13); ATP rows print the city key (never tourxEventName). Levels are the shard's
 // own tiers (levelGroup): no mock row is ever drawn — a level with no event that week shows the empty state.
 (function(){
   var S = { week: null, picked: false, q: '', opened: {}, openInit: {}, levels: { atp: true }, tabs: {} };
@@ -44,7 +44,7 @@
     R + '.tt-entry-tiername{ font-size:18px; font-weight:800; letter-spacing:-0.01em; color:var(--tt-white); white-space:nowrap; }',
     R + '.tt-entry-tiermeta{ font-size:13px; color:var(--tt-muted); white-space:nowrap; }',
     // small labels 11.5/600 grey, never caps (BRIEF-COMMON; the export draws caps 10.5 here)
-    R + '.tt-entry-lab{ font-size:11.5px; font-weight:600; color:var(--tt-muted); text-align:right; white-space:nowrap; }',
+    R + '.tt-entry-lab{ font-size:11.5px; font-weight:600; color:var(--tt-muted); text-align:center; white-space:nowrap; }',
     R + '.tt-entry-wrap{ margin:0 14px; border-radius:12px; }',
     R + '.tt-entry-wrap.open{ margin:6px 14px; box-shadow:inset 0 0 0 1px ' + W(12) + '; }',
     R + '.tt-entry-ev{ align-items:center; min-height:60px; box-sizing:border-box; padding:10px; border-top:1px solid ' + W(6) + '; transition:background .12s ease; cursor:default; }',
@@ -58,8 +58,9 @@
     R + '.tt-entry-evname{ font-size:14.5px; font-weight:700; color:var(--tt-white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
     R + '.tt-entry-ev.pending .tt-entry-evname{ color:var(--tt-soft); }',
     R + '.tt-entry-evmeta{ font-size:12px; color:var(--tt-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
-    R + '.tt-entry-n{ font-family:' + M + '; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; color:var(--tt-white); }',
+    R + '.tt-entry-n{ font-family:' + M + '; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; text-align:center; color:var(--tt-white); }',
     R + '.tt-entry-n.none{ color:var(--tt-muted); }',
+    R + '.tt-entry-stat{ display:flex; flex-direction:column; align-items:center; gap:4px; }',
     R + '.tt-entry-cue{ justify-self:end; display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--tt-muted); white-space:nowrap; }',
     R + '.tt-entry-cue svg{ transition:transform .16s ease; }',
     R + '.tt-entry-ev.open .tt-entry-cue svg{ transform:rotate(90deg); }',
@@ -128,7 +129,7 @@
   function monDay(iso){
     if (!iso) return null;
     var d = new Date(String(iso).length === 10 ? iso + 'T00:00:00Z' : iso);
-    return isNaN(d.getTime()) ? null : MONS[d.getUTCMonth()] + ' ' + d.getUTCDate();
+    return isNaN(d.getTime()) ? null : d.getUTCDate() + ' ' + MONS[d.getUTCMonth()];   // day first, like weekLabel
   }
   function cap1(s){ s = String(s || ''); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function sentence(s){ s = String(s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s; }
@@ -208,15 +209,16 @@
     var has = el.hasList(t), id = el.eventId(t), open = has && (searching || !!S.opened[id]);
     var c = t.counts || {};
     // a row we never fetched dashes all three counts (the shard is not trusted to be self-consistent); a real 0 stays 0
-    var cell = function(v){ v = has ? v : null; return '<span class="tt-entry-n' + (v == null ? ' none' : '') + '">' + (v == null ? '—' : esc(v)) + '</span>'; };
-    var meta = [monDay(t.startDate || t.weekStart), t.surface ? cap1(t.surface) : null, 'published —'].filter(Boolean).join(' · ');
+    // owner 2026-12-13: the label sits on its own count in the row (label over number), not in the card head far above it
+    var cell = function(v, lab){ v = has ? v : null; return '<span class="tt-entry-stat"><span class="tt-entry-lab">' + lab + '</span><span class="tt-entry-n' + (v == null ? ' none' : '') + '">' + (v == null ? '—' : esc(v)) + '</span></span>'; };
+    var meta = [monDay(t.startDate || t.weekStart), t.surface ? cap1(t.surface) : null].filter(Boolean).join(' · ');
     var cls = 'tt-entry-grid tt-entry-ev' + (has ? '' : ' pending') + (open ? ' open' : '') + (has && !searching ? ' can' : '');
     return '<div class="tt-entry-wrap' + (open ? ' open' : '') + '">'
       + '<div class="' + cls + '"' + (has && !searching ? ' data-ttentry-ev="' + esc(id) + '"' : '')
         + (has ? '' : ' title="Player names are not loaded for this event yet"') + '>'
       + '<span class="tt-entry-evleft">' + logoHtml(t) + '<span class="tt-entry-evtext"><span class="tt-entry-evname">' + esc(eventName(t)) + '</span>'
-        + '<span class="tt-entry-evmeta" title="No source holds the date this list was published">' + esc(meta) + '</span></span></span>'
-      + cell(c.MD) + cell(c.Q) + cell(c.ALT)
+        + '<span class="tt-entry-evmeta">' + esc(meta) + '</span></span></span>'
+      + cell(c.MD, 'Main draw') + cell(c.Q, 'Qualifying') + cell(c.ALT, 'Alternates')
       + '<span class="tt-entry-cue">' + (has ? CHEV : '<span>Names pending</span>') + '</span>'
       + '</div>'
       + (open ? panelHtml(el, t, id, searching ? hit : null) : '')
@@ -235,8 +237,7 @@
         return eventName(a).localeCompare(eventName(b));
       });
       return '<div class="tt-entry-card">'
-        + '<div class="tt-entry-grid tt-entry-ghead"><span class="tt-entry-tier"><span class="tt-entry-tiername">' + esc(g) + '</span><span class="tt-entry-tiermeta">' + evs.length + (evs.length === 1 ? ' event' : ' events') + '</span></span>'
-          + '<span class="tt-entry-lab">Main draw</span><span class="tt-entry-lab">Qualifying</span><span class="tt-entry-lab">Alternates</span><span></span></div>'
+        + '<div class="tt-entry-grid tt-entry-ghead"><span class="tt-entry-tier"><span class="tt-entry-tiername">' + esc(g) + '</span><span class="tt-entry-tiermeta">' + evs.length + (evs.length === 1 ? ' event' : ' events') + '</span></span></div>'
         + evs.map(function(t){ return eventHtml(el, t, searching, hit); }).join('')
         + '</div>';
     }).join('');

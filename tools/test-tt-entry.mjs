@@ -79,11 +79,15 @@ async function checkStructure(o = {}) {
   if (!/data-ttentry-level="itf"><span class="tt-entry-slabel">ITF<\/span><span class="tt-entry-scount">0</.test(v.weeks)) return 'ITF level count';
   if (v.count !== '1 event · 1 with names loaded') return 'head count: ' + v.count;
   if (!/tt-entry-tiername">Masters<\/span><span class="tt-entry-tiermeta">1 event<\/span>/.test(v.body)) return 'tier card head';
-  if (!/tt-entry-lab">Main draw<\/span><span class="tt-entry-lab">Qualifying<\/span><span class="tt-entry-lab">Alternates</.test(v.body)) return 'column labels';
+  // owner 2026-12-13: each count carries its own label in the event row (label over number); none float in the card head
+  if (!/tt-entry-stat"><span class="tt-entry-lab">Main draw<\/span><span class="tt-entry-n">\d+<\/span><\/span><span class="tt-entry-stat"><span class="tt-entry-lab">Qualifying<\/span><span class="tt-entry-n">\d+<\/span><\/span><span class="tt-entry-stat"><span class="tt-entry-lab">Alternates<\/span><span class="tt-entry-n">\d+</.test(v.body)) return 'a count is not labelled in its own row';
+  if (/tt-entry-ghead">(?:(?!tt-entry-wrap)[\s\S])*tt-entry-lab/.test(v.body)) return 'labels still float in the card head';
   // ATP row = the registry city key ("Paris"), never the sheet name or tourxEventName; logo file from the index
   if (!/tt-entry-evname">Paris</.test(v.body)) return 'ATP row name is not the city key';
   if (!/tt-entry-logo">PAR<img src="\.\/tournament-logos\/paris\.png"/.test(v.body)) return 'logo tile: code under the indexed file';
-  if (!/Nov 2 · Hard · published —/.test(v.body)) return 'meta line "Nov 2 · Hard · published —"';
+  // owner 2026-12-13: day first, like the week chips above it ("2 Nov – 8 Nov")
+  // owner 2026-12-13: no "published —" (no source holds that date, so the label said nothing)
+  if (!/tt-entry-evmeta">2 Nov · Hard</.test(v.body) || /published/.test(v.body.replace(TT.FOOT, ''))) return 'meta line is not "2 Nov · Hard"';
   // first visit: the first event with names opens as ONE ringed block with a list switch, one list at a time
   if (!/tt-entry-wrap open"><div class="tt-entry-grid tt-entry-ev open can"/.test(v.body)) return 'the default event is not open in its ring';
   if (!/data-ttentry-tab="[^"]*#0"><span class="tt-entry-slabel">Main draw<\/span><span class="tt-entry-scount">64</.test(v.body)) return 'list switch: Main draw 64';
@@ -166,11 +170,11 @@ async function checkDashes(o = {}) {
   // a real 0 stays 0 (Montevideo ALT 0)
   S.week = '2026-11-16';
   v = TT._view(m);
-  if (!/Montevideo \(CH 75\)[\s\S]*?tt-entry-n">24<\/span><span class="tt-entry-n">18<\/span><span class="tt-entry-n">0<\/span>/.test(v.body)) return 'Montevideo ALT 0 is not 0';
+  if (!/Montevideo \(CH 75\)[\s\S]*?tt-entry-n">24<\/span>[\s\S]{0,140}?tt-entry-n">18<\/span>[\s\S]{0,140}?tt-entry-n">0<\/span>/.test(v.body)) return 'Montevideo ALT 0 is not 0';
   // a row whose shard carries counts but no sections dashes them (the shard is not trusted)
   const fake = Object.assign({}, m, { tournaments: m.tournaments.concat([{ tour: 'ATP', name: 'Ghost (CH 50)', tier: 'Challenger', weekStart: '2026-11-16', startDate: '2026-11-16', counts: { MD: 32, Q: 16, ALT: 0 }, sections: [] }]) });
   v = TT._view(fake);
-  if (!/Ghost \(CH 50\)[\s\S]*?tt-entry-n none">—<\/span><span class="tt-entry-n none">—<\/span><span class="tt-entry-n none">—</.test(v.body)) return 'a never-fetched row shows the shard counts';
+  if (!/Ghost \(CH 50\)[\s\S]*?tt-entry-n none">—<\/span>[\s\S]{0,140}?tt-entry-n none">—<\/span>[\s\S]{0,140}?tt-entry-n none">—</.test(v.body)) return 'a never-fetched row shows the shard counts';
   // the pinned China Open list (7 Oct): Medvedev, Rublev, Khachanov, Safiullin play under no flag -> "—", never blank
   const china = JSON.parse(readFileSync(join(ROOT, 'tools/fixtures/ten401-f1a/entry-lists-2026-10-07.json'), 'utf8')).chinaOpen;
   const cm = Object.assign({}, m, { tournaments: [Object.assign({}, china, { tour: 'ATP', weekStart: '2026-11-16', tournamentId: 'china-pin' })] });
@@ -248,6 +252,8 @@ function checkCss(mod = MOD) {
   if (!/width:26px; height:26px; border-radius:50%/.test(R('.tt-entry-av'))) return '26px round avatar';
   if (/text-transform:uppercase/.test(ctx.window.TTEntry.CSS)) return 'caps labels';
   if (!/font-size:11\.5px; font-weight:600/.test(R('.tt-entry-lab'))) return 'small labels 11.5/600';
+  // owner 2026-12-13: each count centred under its column label, like the page header's figures
+  if (!/text-align:center/.test(R('.tt-entry-lab')) || !/text-align:center/.test(R('.tt-entry-n'))) return 'counts are not centred under their labels';
   return null;
 }
 
@@ -276,7 +282,7 @@ const unesc = x => x.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCo
 const mm = (src, a, b) => { if (!src.includes(a)) { a = unesc(a); b = unesc(b); } assert.equal(src.split(a).length, 2, 'mutant anchor not unique: ' + a.slice(0, 60)); return src.replace(a, b); };
 const M = (a, b) => ({ mod: mm(MOD, a, b) }), Hm = (a, b) => ({ html: mm(HTML, a, b) });
 const mutants = [
-  [checkStructure, M("'published \\u2014'", "'published 8 Sep 2026'"), 'published date invented'],
+  [checkStructure, M("t.surface ? cap1(t.surface) : null].filter(Boolean)", "t.surface ? cap1(t.surface) : null, 'published 8 Sep 2026'].filter(Boolean)"), 'published date invented'],
   [checkStructure, M("return k || t.city || t.name || '\\u2014';", "return t.name || '\\u2014';"), 'ATP row prints the sheet name'],
   [checkStructure, M("+ ' \\u2013 ' + sun.getDate()", "+ ' - ' + sun.getDate()"), 'week label hyphen'],
   [checkStructure, M("if (first) S.opened[el.eventId(first)] = true;", ""), 'nothing opens by default'],
@@ -287,7 +293,7 @@ const mutants = [
   [checkLevels, M("if (LEVELS.some(function(l){ return nx[l[0]]; })) S.levels = nx;", "S.levels = nx;"), 'all levels can switch off'],
   [checkLevels, M("if (S.q.trim()){ clearQ(); S.levels = {}; S.levels[k] = true; return; }", ""), 'level click keeps the search'],
   [checkLevels, M("var g = EL().levelGroup(t.tier); return g === 'Challenger' ? 'ch' : g === 'ITF' ? 'itf' : 'atp';", "return 'atp';"), 'every row counted as ATP'],
-  [checkDashes, M("var cell = function(v){ v = has ? v : null;", "var cell = function(v){"), 'shard counts trusted on a never-fetched row'],
+  [checkDashes, M("var cell = function(v, lab){ v = has ? v : null;", "var cell = function(v, lab){"), 'shard counts trusted on a never-fetched row'],
   [checkDashes, M("esc(p.country || '\\u2014')", "esc(p.country || '')"), 'blank country'],
   [checkDashes, Hm("    return (Number.isFinite(m) && m > 0) ? { rank: m, src: 'atp' } : null;", "    return null;"), 'no ATP rank fallback'],
   [checkDashes, M("(v == null ? '\\u2014' : esc(v))", "(v == null ? '0' : esc(v))"), 'a missing count reads 0'],

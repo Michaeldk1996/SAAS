@@ -219,7 +219,9 @@
       var n = names && names[s.tab];
       return n ? 'Back to ' + n : 'Back';
     },
-    depth: function () { return stack.length; }
+    depth: function () { return stack.length; },
+    // Where the trail's top lands, without touching the trail (canBack drops it when the tab is not there yet).
+    topDest: function () { return stack.length ? stack[stack.length - 1].dest : null; }
   };
 
   var SfEsc = { Z: Z, handle: handle, topLayer: topLayer, fieldOf: fieldOf, selectorFor: selectorFor };

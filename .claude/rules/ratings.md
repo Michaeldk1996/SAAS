@@ -49,6 +49,13 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   minmax(160px,2.4fr) 60px repeat(3,minmax(80px,1fr)) minmax(112px,1.2fr)`, min 704px; the other boards' grid likewise).
   The "?" text says "Matches is the number of matches behind the serve rating." **Test:** `test-database-v2.mjs`
   "ratingsLocked" pins the 60px grid.
+- **Owner 2026-12-12 ("refine, polish and clean the ratings ui"; the locked layout is kept):** the store's rank 9999 means
+  "no ranking" and is read as none when the list loads (no "#9999" chip on the board, the compare card or the search
+  list); the board's scope line is "259 players · Last 52 weeks · all surfaces" (the constant "· all players" is gone).
+  **A board lists 50 players, then "Show 50 more players"** (owner "Agree", same day; the page was ~14,000px tall): the
+  button is the line box's `.db3-more`, shows the rest when fewer than 50 are left, and a board switch starts at 50
+  again. The sort, the places and the Field median chips still run over the whole gated field.
+  **Test:** `tools/test-db-season-labels.mjs`.
 
 ## Vs pk as the export draws it (founder 2026-11-16, "follow export"; replaces the 2026-09-23 no-colour ruling)
 - **Test:** on the Elo board every `Vs pk` cell (current overall Elo − peak) is signed mono 13px, weight 500 like every figure (locked design 2026-11-26; was 700), muted

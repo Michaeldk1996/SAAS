@@ -44,7 +44,7 @@ const WANT = {
   '.sfh__sub': ['margin:0', 'font-size:13px', 'font-weight:400', 'color:var(--text-soft)', 'white-space:nowrap', 'overflow:hidden', 'text-overflow:ellipsis'],
   '.sfh__tail': ['color:var(--text-label)'],
   '.sfh__stats': ['display:flex', 'align-items:flex-end', 'gap:30px', 'flex:0 0 auto'],
-  '.sfh__stat': ['flex-direction:column', 'align-items:flex-end', 'gap:4px'],
+  '.sfh__stat': ['flex-direction:column', 'align-items:center', 'gap:4px'],   // owner 2026-12-13: every page header centres its figures
   '.sfh__l': ['font-family:var(--font-words)', 'font-size:10.5px', 'font-weight:700', 'letter-spacing:0.10em', 'text-transform:uppercase', 'color:var(--text-label)'],
   '.sfh__v': ['font-family:var(--font-nums)', 'font-size:15px', 'font-weight:700', 'color:var(--text)'],
   '.sfh__v--soft': ['color:var(--text-soft)'],

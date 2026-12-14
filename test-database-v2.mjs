@@ -89,18 +89,6 @@ const CHECKS = {
     if (!/var baseKnown = isPl \? \(opts\.baseKnown!==false\) : true;/.test(fnSource(src, 'bandCard2'))) return 'the Tournament Tour column is withheld under a filter';
     return null;
   },
-  // Founder review 2026-11-18: the Lines field exists under the side / band / archetype / level filters (lines-field-cuts.json).
-  fieldCuts(src) {
-    if (!/db2LnFieldOK\(\) \? lnFieldStats\(state\.lnFmt, spec\[0\], Math\.round\(rate\*1000\)\/1000, name\) : db2LnCutStats\(spec\[0\]\)/.test(fnSource(src, 'db2LnMetric'))) return 'Field under a filter does not read the cuts';
-    const k = new Function('state', 'DB2_LN_ARCH', 'DB2_LN_LEVELS', fnSource(src, 'db2LnCutKey') + '\nreturn db2LnCutKey();');
-    const st = { lnFmt: 'bo3', lnSurf: 'All', lnScope: 'l52', lnSide: 'fav', lnBand: null, lnArch: null, lnLevel: null };
-    if (k(st, ['A'], ['L']) !== 'bo3|All|l52|fav|-') return 'side cut key ' + k(st, ['A'], ['L']);
-    if (k(Object.assign({}, st, { lnBand: 'dog|2', lnArch: 'A' }), ['A'], ['L']) !== 'bo3|All|l52|dog:2|a:0') return 'band + archetype cut key';
-    // founder 2026-11-27 ("Build it!"): archetype + level together have their own cut
-    if (k(Object.assign({}, st, { lnArch: 'A', lnLevel: 'L' }), ['A'], ['L']) !== 'bo3|All|l52|fav|a:0+l:0') return 'no archetype + level cut key';
-    if (!/if\(ai>=0 && li>=0\) Xs\.push\('a:'\+ai\+'\+l:'\+li\);/.test(fnSource(src, 'db2LnCutTally'))) return 'the tally writes no archetype + level cut';
-    return null;
-  },
   // LN_LADDERS stays a literal (build-lines-field.js slices it) and carries the design's ladders.
   ladders(src) {
     const L = new Function(varSource(src, 'LN_LADDERS') + '\n' + varSource(src, 'LN_GROUPS') + '\nreturn {LN_LADDERS, LN_GROUPS};')();
@@ -141,13 +129,10 @@ const CHECKS = {
     if (!/qs\[i\]\.title=/.test(fnSource(src, 'db2FootIntoQ'))) return 'the footnote is not put in the "?"';
     return null;
   },
-  // Field = the field file's median at the format · surface · period slice only; any other filter is a dash.
+  // owner 2026-12-12: the tour field is gone from the page (and its side / band cuts from the data run)
   field(src) {
-    const f = new Function('state', fnSource(src, 'db2LnFieldOK') + '\nreturn db2LnFieldOK;');
-    const ok = s => f(Object.assign({ lnSide: 'all', lnBand: null, lnArch: null, lnLevel: null }, s))();
-    if (!ok({})) return 'no field on the base slice';
-    for (const s of [{ lnSide: 'fav' }, { lnBand: 'fav|0' }, { lnArch: 'Big Server' }, { lnLevel: 'ATP 500' }]) if (ok(s)) return 'a field under ' + JSON.stringify(s);
-    if (!/var fm = fs \? fs\.median : null;/.test(fnSource(src, 'db2LnMetric'))) return 'Field is not the field file median';
+    // owner 2026-12-12: one player is measured against players at his closing price; in every view
+    if (!/fm = X \? X\.exp : null;/.test(fnSource(src, 'db2LnMetric'))) return 'the reference is not the expected cover at his price';
     return null;
   },
   // Ratings: one period, Last 52 weeks first and the default; no Mental Edge board.
@@ -168,14 +153,16 @@ const CHECKS = {
   // The view switch (Database v3, CHANGES §1): Tour · Tournament · Player · Fade finder · Lines · Ratings.
   tabs(src) {
     const m = [...src.matchAll(/<button(?: class="active")? data-dbview="(\w+)">([^<]+)<\/button>/g)].slice(0, 6).map(x => x[2]);
-    if (m.join('|') !== 'Tour|Tournament|Player|Fade finder|Lines|Ratings') return 'tabs ' + m.join(', ');
+    if (m.join('|') !== 'Tour|Tournament|Player|Edge finder|Lines|Ratings') return 'tabs ' + m.join(', ');
     return null;
   },
   // founder 2026-11-20: the Fade finder lists a player from FADE_MIN (5) matches and ranks every listed player.
   fadeFloor(src) {
     if (!/var FADE_MIN=5;/.test(src)) return 'FADE_MIN is not 5';
     const f = fnSource(src, 'db3FadeModel');
-    if (!/\.filter\(function\(k\)\{ return P\[k\]\.n>=FADE_MIN; \}\)/.test(f)) return 'players under 5 matches are listed';
+    // owner 2026-12-12: the floor follows the window (3 on Last 52 weeks, FADE_MIN otherwise)
+    if (!/function db3FadeMin\(win\)\{ return win==='w52' \? 3 : FADE_MIN; \}/.test(src)) return 'the window floor is not 3 / FADE_MIN';
+    if (!/\.filter\(function\(k\)\{ return P\[k\]\.n>=fmin; \}\)/.test(f)) return 'players under the floor are listed';
     if (!/list\.forEach\(function\(x,i\)\{ x\.rank=i\+1; \}\);/.test(f)) return 'a listed player is left unranked';
     return null;
   },
@@ -193,7 +180,8 @@ const CHECKS = {
     if (db2PeriodLabel() !== '2019\u20132023') return 'a range does not read 2019–2023';
     state.period = 'w52';
     if (inPeriod(20251101, anchor) || !inPeriod(20251201, anchor) || db2PeriodLabel() !== 'Last 52 weeks') return 'Last 52 weeks is not the year to the archive end';
-    if (!/\[\['w52','Last 52 weeks'\],\['all','Career'\]\]/.test(src)) return 'no Last 52 weeks · Career switch';
+    // owner 2026-12-12: the switch left the Player filter row (the window sits in the odds band box)
+    if (/\[\['w52','Last 52 weeks'\],\['all','Career'\]\]/.test(src)) return 'the Last 52 weeks · Career switch is back in the Player filters';
     if (/trigger\('Period'/.test(src)) return 'the Period menu is back';
     return null;
   },
@@ -280,7 +268,7 @@ const CHECKS = {
 };
 
 const MUTANTS = [
-  ['fade floor gone', 'fadeFloor', s => s.replace(".filter(function(k){ return P[k].n>=FADE_MIN; })", "")],
+  ['fade floor gone', 'fadeFloor', s => s.replace(".filter(function(k){ return P[k].n>=fmin; })", "")],
   ['period ignores years', 'playerPeriod', s => s.replace("return !(state.yearMin!=null && y<state.yearMin) && !(state.yearMax!=null && y>state.yearMax);", "return true;")],
   ['swing back on the name list', 'swing', s => s.replace("var nm=M.tournaments[r[4]], e=db3CatEntry(nm),", "var nm=M.tournaments[r[4]], e=catalogEntryForNames([nm])||{},")],
   ['band edges inclusive', 'bands', s => s.replace("function db2InBand(B, p){ return p>=B[3]-1e-9 && p<B[4]-1e-9; }", "function db2InBand(B, p){ return p>=B[3]-1e-9 && p<=B[4]+1e-9; }")],
@@ -294,7 +282,7 @@ const MUTANTS = [
   ['min matches ignored', 'fadeLocked', s => s.replace("return P[nm].n>=minN;", "return true;")],
   ['heads do not sort', 'fadeLocked', s => s.replace("var sortK=SK[state.fadeSort]?state.fadeSort:'y';", "var sortK='y';")],
   ['no fade empty state', 'fadeLocked', s => s.replace("'<b>No players match these filters</b>", "'<b>Nothing</b>")],
-  ['median row back', 'ratingsLocked', s => s.replace("    t.appendChild(hd);\n    rows.forEach", "    t.appendChild(hd); t.appendChild(el('div','db2-rmed'));\n    rows.forEach")],
+  ['median row back', 'ratingsLocked', s => s.replace("    t.appendChild(hd);\n    rows.slice(0, db2RatShown()).forEach", "    t.appendChild(hd); t.appendChild(el('div','db2-rmed'));\n    rows.slice(0, db2RatShown()).forEach")],
   ['bold sorted column', 'ratingsLocked', s => s.replace("var v=db2RatOverVal(p,c[0]), s=el('span','db2-rv'+(v==null?' dash':'')", "var v=db2RatOverVal(p,c[0]), s=el('span','db2-rv'+(key===c[0]?' on':'')+(v==null?' dash':'')")],
   ['no sort mark', 'ratingsLocked', s => s.replace("(sorted?(dir==='asc'?'\\u2191':'\\u2193'):'\\u2195')", "(sorted?(dir==='asc'?'\\u2191':'\\u2193'):'')")],
   ['fade window back at 24 months', 'fadeCurrent', s => s.replace("if(rs[i].d>cut12) return true;", "if(rs[i].d>cut24) return true;")],
@@ -305,9 +293,6 @@ const MUTANTS = [
   ['soft gate mutes', 'yieldColour', s => s.replace("var c=hard ? 'var(--db2-muted)' : y>0", "var c=hard||g.n<SOFT_GATE ? 'var(--db2-muted)' : y>0")],
   ['tour column withheld', 'tourUnderFilters', s => s.replace("var baseKnown = isPl ? (opts.baseKnown!==false) : true;", "var baseKnown = isPl ? (opts.baseKnown!==false) : baselineAllowed();")],
   ['tour index unfiltered', 'tourUnderFilters', s => s.replace("if(tbFiltered()) rows=rows.filter", "if(false) rows=rows.filter")],
-  ['no field under a cut', 'fieldCuts', s => s.replace(" : db2LnCutStats(spec[0]);", " : null;")],
-  ['no archetype + level key', 'fieldCuts', s => s.replace("var X = ak && lk ? ak+'+'+lk : ak || lk || '-';", "var X = ak && lk ? null : ak || lk || '-'; if(X===null) return null;")],
-  ['no archetype + level tally', 'fieldCuts', s => s.replace(" if(ai>=0 && li>=0) Xs.push('a:'+ai+'+l:'+li);", "")],
   ['ticks off 1 January', 'dates', s => s.replace("var x=(Date.UTC(y,0,1)-t0)/(t1-t0);", "var x=(Date.UTC(y,6,1)-t0)/(t1-t0);")],
   ['ladder computed', 'ladders', s => s.replace("  var LN_LADDERS = {", "  var LN_LADDERS = (function(){ return {").replace("  var LN_GROUPS = ['Games", "  var LN_GROUPS_X = 1; var LN_GROUPS = ['Games")],
   ['match shape back', 'ladders', s => s.replace("var LN_GROUPS = ['Games handicap','Set handicap','Total games'];", "var LN_GROUPS = ['Games handicap','Set handicap','Total games','Match shape'];")],
@@ -316,7 +301,6 @@ const MUTANTS = [
   ['best band floor 30', 'constants', s => s.replace('var DB2_BEST_MIN=20;', 'var DB2_BEST_MIN=30;')],
   ['vs pk uncoloured', 'constants', s => s.replace("(Math.round(v)>=DB2_VSPK_RED ? ' vspk' : ' vspk red')", "' vspk'")],
   ['footnote under the page', 'footnote', s => s.replace("    body.appendChild(renderCurveCard(rows, isTourn));\n    db2FootIntoQ(body);", "    body.appendChild(renderCurveCard(rows, isTourn));\n    renderFootnote(body);")],
-  ['field under a filter', 'field', s => s.replace("function db2LnFieldOK(){ return state.lnSide==='all' && state.lnBand==null && !state.lnArch && !state.lnLevel; }", "function db2LnFieldOK(){ return true; }")],
   ['ratings open on Career', 'ratings', s => s.replace("ratSurf:'All', ratScope:'last52', ratBoard:'overview'", "ratSurf:'All', ratScope:'career', ratBoard:'overview'")],
   ['mental edge back', 'ratings', s => s.replace("['up','Under pressure']];", "['up','Under pressure'],['mental','Mental Edge']];")],
   ['all matches counted twice', 'compareOnce', s => s.replace("return side==='fav' ? f : side==='dog' ? d : (f+d)/2;", "return side==='fav' ? f : side==='dog' ? d : f+d;")],

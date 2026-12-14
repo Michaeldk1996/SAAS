@@ -1272,7 +1272,7 @@ window.sfEarlyFetch = function (u, init) {
   .sfh.db-headcard .sfh__tail{ white-space:nowrap; }
   .sfh__stats{ display:flex; align-items:flex-end; gap:30px; flex:0 0 auto; }
   .sfh__stats:empty{ display:none; }
-  .sfh__stat{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+  .sfh__stat{ display:flex; flex-direction:column; align-items:center; gap:4px; }   /* owner 2026-12-13: each figure centred under its label on every page */
   .sfh__stats--c .sfh__stat{ align-items:center; }   /* variant: each value centred under its label (Today's Matches, CHANGES_2026-11-11 A3) */
   .sfh__l{ font-family:var(--font-words); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-label); line-height:normal; white-space:nowrap; }
   .sfh__v{ font-family:var(--font-nums); font-size:15px; font-weight:700; color:var(--text); line-height:normal; white-space:nowrap; }
@@ -2276,7 +2276,6 @@ window.sfEarlyFetch = function (u, init) {
 [data-db-root] .db-quick__c,
 [data-db-root] .db2-rrow,
 [data-db-root] .db2-lnrow,
-[data-db-root] .db2-lncmprow,
 .sm-lrg,
 .sm-mvr,
 #aSectionMarketEdge .me-row,
@@ -2340,7 +2339,6 @@ window.sfEarlyFetch = function (u, init) {
 [data-db-root] .db-quick__c:hover,
 [data-db-root] .db2-rrow:hover,
 [data-db-root] .db2-lnrow:hover,
-[data-db-root] .db2-lncmprow:hover,
 .sm-lrg:hover,
 .sm-mvr:hover,
 #aSectionMarketEdge .me-row:hover,
@@ -2404,7 +2402,6 @@ window.sfEarlyFetch = function (u, init) {
 [data-db-root] .db-quick__c:active,
 [data-db-root] .db2-rrow:active,
 [data-db-root] .db2-lnrow:active,
-[data-db-root] .db2-lncmprow:active,
 .sm-lrg:active,
 .sm-mvr:active,
 #aSectionMarketEdge .me-row:active,
@@ -2468,7 +2465,6 @@ window.sfEarlyFetch = function (u, init) {
 [data-db-root] .db-quick__c:hover,
 [data-db-root] .db2-rrow:hover,
 [data-db-root] .db2-lnrow:hover,
-[data-db-root] .db2-lncmprow:hover,
 .sm-lrg:hover,
 .sm-mvr:hover,
 #aSectionMarketEdge .me-row:hover,
@@ -3605,7 +3601,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           <h1 class="sfh__title">Tournaments</h1>
           <p class="sfh__sub">Court speed, conditions and market yields for every event on the calendar.</p>
         </div>
-        <div class="sfh__stats" id="tourxHeadStats" aria-label="Tournaments summary"></div>
+        <div class="sfh__stats sfh__stats--c" id="tourxHeadStats" aria-label="Tournaments summary"></div>
       </div>
       <div class="tourx-sectiontabs" id="tourxSectionTabs"></div>
       <div id="tourxOverlayRoot"></div>
@@ -3738,7 +3734,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
      reference's inline styles (Database.dc.html L44-135), unrounded. ===== */
   [data-db-root] .db3-lr.go{ cursor:pointer; }
   [data-db-root] .db3-lr.go:hover{ /* lift (sf-lift) */  }
-  [data-db-root] .db3-bm small{ display:block; margin-top:4px; font:600 11.5px var(--db-mono); color:var(--db2-ink-2); text-align:right; }
+  [data-db-root] .db3-bm small{ display:block; margin-top:4px; font:600 11.5px var(--db-mono); color:var(--db2-ink-2); text-align:right; white-space:nowrap; }
   [data-db-root]{ line-height:normal; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }   /* as the export renders: line-height normal on every element, antialiased text (without it every glyph draws heavier) */
   [data-db-root]{ --card:var(--db2-card); --inner:var(--db2-inset); --selected:var(--db2-raised);
     --text:var(--db2-ink); --text-soft:var(--db2-ink-2); --text-label:var(--db2-muted);
@@ -3881,7 +3877,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   /* Database v3 (CHANGES §3): the pop-up box (band box, fade box, line box) */
   [data-db-root] .db3-ov{ position:fixed; inset:0; z-index:80; background:color-mix(in srgb, var(--db2-scrim) 72%, transparent); display:flex; align-items:flex-start; justify-content:center; padding:40px 24px; overflow-y:auto; font-family:var(--db-ui); color:var(--db2-ink); line-height:normal; }
   [data-db-root] .db3-ov > .bg{ position:absolute; inset:0; }
-  [data-db-root] .db3-box{ position:relative; width:100%; max-width:900px; background:var(--db2-card); border:1.25px solid var(--db2-h10); border-radius:14px; box-shadow:var(--db2-shadow-box); padding:24px 26px 18px; display:flex; flex-direction:column; gap:16px; }
+  [data-db-root] .db3-box{ position:relative; width:100%; max-width:1000px; background:var(--db2-card); border:1.25px solid var(--db2-h10); border-radius:14px; box-shadow:var(--db2-shadow-box); padding:24px 26px 18px; display:flex; flex-direction:column; gap:16px; }
   [data-db-root] .db3-boxh{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
     position:sticky; top:-40px; z-index:5; background:var(--db2-card); margin:-24px -26px -12px; padding:24px 26px 12px; border-radius:13px 13px 0 0; }   /* the head stays in view (founder 2026-11-28) */
   [data-db-root] .db3-boxh .t{ min-width:0; display:flex; flex-direction:column; gap:6px; }
@@ -3904,7 +3900,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-lh{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:14px 16px 12px; }
   [data-db-root] .db3-lh b{ font-size:15px; font-weight:700; }
   [data-db-root] .db3-lh span{ font-size:12px; color:var(--db2-muted); }
-  [data-db-root] .db3-lr{ display:grid; gap:0 12px; align-items:center; padding:11px 16px; border-top:1px solid var(--db2-h6); font-size:13px; }
+  [data-db-root] .db3-lr{ display:grid; gap:0 12px; align-items:center; padding:8px 16px; border-top:1px solid var(--db2-h6); font-size:13px; }
   [data-db-root] .db3-lr.hd{ padding:9px 16px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-lr:not(.hd):hover{ /* lift (sf-lift) */  }
   [data-db-root] .db3-lr .d, [data-db-root] .db3-lr .rd{ font-family:var(--db-mono); font-size:12px; color:var(--db2-muted); white-space:nowrap; }
@@ -3913,7 +3909,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-lr .m{ min-width:0; white-space:nowrap; }   /* founder 2026-11-26: one line */
   [data-db-root] .db3-lr .m b{ font-weight:700; color:var(--db2-ink); } [data-db-root] .db3-lr .m i{ font-style:normal; color:var(--db2-muted); } [data-db-root] .db3-lr .m span{ color:var(--db2-ink-2); }
   [data-db-root] .db3-lr .pr{ text-align:right; font-family:var(--db-mono); font-weight:700; color:var(--db2-ink); }
-  [data-db-root] .db3-lr .rp{ justify-self:end; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700; }
+  [data-db-root] .db3-lr .rp{ justify-self:end; box-sizing:border-box; min-width:46px; text-align:center; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700; }
   [data-db-root] .db3-lr .rp.w{ color:var(--db2-green); background:color-mix(in srgb, var(--db2-green) 12%, transparent); }
   [data-db-root] .db3-lr .rp.l{ color:var(--db2-red); background:color-mix(in srgb, var(--db2-red) 12%, transparent); }
   [data-db-root] .db3-lr .rt{ text-align:right; font-family:var(--db-mono); font-weight:700; }
@@ -3929,7 +3925,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-ctile .s{ margin-top:3px; font-size:12px; color:var(--db2-muted); }
   [data-db-root] .db3-pcards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr)); gap:16px; align-items:stretch; }
   [data-db-root] .db3-pcard{ background:var(--db2-card); border:1.25px solid var(--db2-h6); border-radius:14px; padding:24px 26px 10px; min-width:0; font-family:var(--db-ui); color:var(--db2-ink); }
-  [data-db-root] .db3-pgh, [data-db-root] .db3-pgr{ display:grid; grid-template-columns:132px minmax(0,1fr) 48px 8px; gap:0 12px; }
+  [data-db-root] .db3-pgh, [data-db-root] .db3-pgr{ display:grid; grid-template-columns:132px minmax(0,1fr) 64px 8px; gap:0 12px; }
   [data-db-root] .db3-pgh{ align-items:baseline; margin-top:20px; padding-bottom:10px; font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); white-space:nowrap; }
   [data-db-root] .db3-pgh > span:first-child{ font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--db2-ink); }
   [data-db-root] .db3-pgr{ align-items:center; min-height:60px; margin:0 -10px; padding:0 10px; border-radius:8px; border-top:1px solid var(--db2-h6); cursor:pointer; }
@@ -3938,12 +3934,15 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   /* Database v3 (CHANGES §8): Lines, stacked cards */
   [data-db-root] .db3-lnstack, [data-db-root] .db2-card.db2-lncard.db3-lnstack{ display:flex; flex-direction:column; gap:16px; background:transparent; border:0; padding:0; box-shadow:none; }
   [data-db-root] .db2-lncard.db3-lnstack > .db2-lnhead{ background:var(--db2-card); border:1.25px solid var(--db2-h6); border-radius:14px; padding:24px 26px; display:flex; align-items:center; flex-wrap:wrap; gap:16px 22px; margin:0; }
-  [data-db-root] .db2-lncard.db3-lnstack > .db2-lnhead > .db2-lnwho{ flex:1 1 280px; }
+  [data-db-root] .db2-lncard.db3-lnstack > .db2-lnhead > .db2-lnwho{ flex:0 1 280px; }   /* three tiles in one row: the name keeps its width, the tiles take the rest */
   [data-db-root] .db3-lntiles{ flex:1 1 480px; min-width:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  [data-db-root] .db3-lntiles:has(> .db3-lntile:nth-child(3)){ flex-basis:680px; }   /* 3 x 220 + gaps: three tiles that cannot sit side by side go under the name, never two over one */
+  [data-db-root] .db3-lntiles:has(> .db3-lntile:nth-child(3) .db2-lncmpp){ flex-basis:750px; }   /* three player tiles under ~245px each go under the title, never two over one; 750 still leaves the "?" beside them at 1024 */
   [data-db-root] .db3-lntile{ cursor:pointer; background:var(--db2-card); border:1px solid var(--db2-h9); border-radius:11px; padding:14px 16px; display:flex; align-items:center; gap:14px; min-width:0; }
   [data-db-root] .db3-lntile:hover{ /* lift (sf-lift) */  border-color:var(--db2-h22); }
   [data-db-root] .db3-lntile.off{ cursor:default; } [data-db-root] .db3-lntile.off:hover{ background:var(--db2-card); border-color:var(--db2-h9); }
   [data-db-root] .db3-lntile .l{ min-width:0; flex:1; }
+  [data-db-root] .db3-lntile .db2-caps{ white-space:nowrap; }
   [data-db-root] .db3-lntile .n{ margin-top:6px; font-size:15px; font-weight:700; color:var(--db2-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   [data-db-root] .db3-lntile .s{ margin-top:2px; font-size:12px; color:var(--db2-muted); }
   [data-db-root] .db3-lntile .r{ flex:none; text-align:right; }
@@ -3955,6 +3954,15 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-lnfam .t span{ font-size:13px; color:var(--db2-muted); }
   [data-db-root] .db3-lnsum{ display:inline-flex; align-items:center; gap:8px; min-height:30px; padding:5px 13px; border-radius:999px; background:var(--db2-layer); border:1px solid var(--db2-h8); font-size:12.5px; line-height:1.4; color:var(--db2-ink-2); text-wrap:pretty; box-sizing:border-box; }
   [data-db-root] .db3-lnsum i{ flex:none; width:6px; height:6px; border-radius:50%; }
+  /* owner 2026-12-12: three windows (52 weeks · 24 months · Career); 2px less side padding keeps the Lines filters on one line at 1440 */
+  [data-db-root] .db2-track.db2-lntrack button{ padding-left:11px; padding-right:11px; }
+  [data-db-root] .db3-lnbox{ background:var(--db2-card); border:1.25px solid var(--db2-h6); border-radius:14px; overflow:hidden; }
+  [data-db-root] .db3-lnbox > .db3-lnfam{ background:transparent; border:0; border-bottom:1.25px solid var(--db2-h6); border-radius:0; padding:20px 26px; }
+  /* the 1.25px gap over the hairline colour draws the divider between the two sides, side by side or stacked */
+  [data-db-root] .db3-lnbox > .db3-lncards{ gap:1.25px; align-items:stretch; background:var(--db2-h6); }
+  [data-db-root] .db3-lnbox .db3-bcard{ border:0; border-radius:0; padding-top:20px; }
+  [data-db-root] .db3-lnbox .db3-bhead .t b{ font-size:15px; }
+  [data-db-root] .db3-lnbox .db3-lnrow{ flex:0 0 auto; }
   [data-db-root] .db3-lncards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:16px; align-items:start; }
   [data-db-root] .db3-lnrow{ min-height:60px; gap:0 12px; }
   [data-db-root] .db3-lnrow .bet{ font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--db2-ink); white-space:nowrap; }
@@ -4010,6 +4018,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db3-fr .pn{ font-size:10px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-ink-2); }
   [data-db-root] .db3-fr .td{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--db2-muted); cursor:pointer; }
   [data-db-root] .db3-fr .td:hover{ color:var(--db2-ink); }
+  [data-db-root] .db3-fr .td.en{ cursor:default; } [data-db-root] .db3-fr .td.en:hover{ color:var(--db2-muted); } [data-db-root] .db3-fr .td.en::before{ background:var(--db2-dim); }
   [data-db-root] .db3-fr .td::before{ content:''; flex:none; width:6px; height:6px; border-radius:50%; background:var(--db2-blue); }
   [data-db-root] .db3-fr .td b{ font-family:var(--db-mono); font-size:11px; font-weight:500; color:var(--db2-ink-2); }
   [data-db-root] .db3-fr .st{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; }
@@ -4067,6 +4076,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-sumside.r{ justify-content:flex-end; text-align:right; }
   [data-db-root] .db2-logo{ flex:none; width:44px; height:44px; box-sizing:border-box; border-radius:10px; background:var(--db2-inset); border:1px solid var(--db2-h8); overflow:hidden; position:relative; }
   [data-db-root] .db2-logo.round{ border-radius:50%; }
+  [data-db-root] .db2-logo.ring{ border:2px solid var(--ring); }
   [data-db-root] .db2-logo img{ position:relative; width:100%; height:100%; object-fit:cover; display:block; }
   /* founder review 2026-11-18: a logo gets breathing room inside its tile (6px inset, contained, never stretched) */
   [data-db-root] .db2-logo img.db2-tlogo{ position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px); object-fit:contain; background:transparent; }
@@ -4368,7 +4378,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-lncards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:16px; align-items:start; }
   [data-db-root] .db2-lncardc{ background:var(--db2-inset); border:1.25px solid var(--db2-h6); border-radius:12px; padding:18px 20px 8px; min-width:0; }
   [data-db-root] .db2-lncols{ display:grid; gap:0 9px; margin-top:18px; padding:0 8px 9px; font-family:var(--db-ui); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--db2-muted); }
-  [data-db-root] .db2-lncols .r, [data-db-root] .db2-lncmph2 .r{ text-align:right; }
+  [data-db-root] .db2-lncols .r{ text-align:right; }
   [data-db-root] .db2-lnrow{ cursor:pointer; display:grid; gap:0 9px; align-items:center; padding:13px 8px; border-radius:0; border-top:1px solid var(--db2-h6); transition:background .15s; }
   [data-db-root] .db2-lnrow:hover{ /* lift (sf-lift) */  }
   [data-db-root] .db2-lnrow.open{ background:color-mix(in srgb, var(--db2-blue) 10%, transparent); box-shadow:inset 0 0 0 1px var(--db2-blue); border-radius:8px; }
@@ -4401,28 +4411,20 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   [data-db-root] .db2-mxr{ text-align:right; font-size:12.5px; font-weight:700; }
   [data-db-root] .db2-mxempty{ padding:14px 0; border-top:1px solid var(--db2-h5); font-size:12.5px; color:var(--db2-muted); }
   [data-db-root] .db2-lnfoot{ padding:14px 4px 0; font-size:12px; color:var(--db2-muted); }
-  [data-db-root] .db2-lncmpsc{ overflow-x:auto; }
-  [data-db-root] .db2-lncmph{ display:grid; gap:12px; padding:16px 8px 0; }
-  [data-db-root] .db2-lncmpp{ grid-column:span 2; display:flex; align-items:center; justify-content:flex-end; gap:8px; padding-bottom:9px; border-bottom:1px solid color-mix(in srgb, var(--db2-white) 14%, transparent); text-decoration:none; white-space:nowrap; min-width:0; }
+  [data-db-root] .db2-lncmpsc{ overflow-x:auto; margin:0 -10px; padding:0 10px; }   /* room for the rows' own -10px hover edge, so nothing scrolls sideways at full width */
+  [data-db-root] .db2-lncmpp{ display:inline-flex; align-items:center; gap:8px; max-width:100%; text-decoration:none; white-space:nowrap; min-width:0; }
   [data-db-root] .db2-lncmpp .db-av{ flex:none; position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; box-sizing:border-box; border-radius:50%;
     background:var(--db2-raised); border:1px solid var(--db2-h16); font-family:var(--db-mono); font-size:9.5px; font-weight:700; color:var(--db2-ink); }
   [data-db-root] .db2-lncmpp .db-av img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   [data-db-root] .db2-lncmpn{ font-size:13.5px; font-weight:800; letter-spacing:-0.01em; color:var(--db2-ink); overflow:hidden; text-overflow:ellipsis; }
-  [data-db-root] .db2-lncmph2{ display:grid; gap:12px; padding:9px 8px 0; }
-  [data-db-root] .db2-lncmph2 .db2-caps{ white-space:nowrap; }
-  [data-db-root] .db2-lncmpfam{ display:flex; align-items:baseline; gap:10px; padding:20px 8px 9px; border-bottom:1px solid var(--db2-h10); }
-  [data-db-root] .db2-lncmpfam span:first-child{ font-size:14.5px; font-weight:700; letter-spacing:-0.005em; color:var(--db2-ink); }
-  [data-db-root] .db2-lncmpfam span + span{ font-size:12px; color:var(--db2-muted); }
-  [data-db-root] .db2-lncmprow{ cursor:pointer; display:grid; gap:12px; align-items:center; padding:9px 8px; border-radius:8px; border-bottom:1px solid var(--db2-h5); }
-  [data-db-root] .db2-lncmprow:hover{ /* lift (sf-lift) */  }
-  [data-db-root] .db2-lncmprow.open{ background:color-mix(in srgb, var(--db2-blue) 8%, transparent); }
-  [data-db-root] .db2-lncmpl{ display:flex; align-items:center; gap:9px; min-width:0; font-size:13.5px; font-weight:600; color:var(--db2-ink); white-space:nowrap; }
-  [data-db-root] .db2-lncmpl span:last-child{ overflow:hidden; text-overflow:ellipsis; }
-  [data-db-root] .db2-lncmpchev{ flex:none; width:6px; height:6px; box-sizing:border-box; border-right:1.5px solid var(--db2-blue); border-bottom:1.5px solid var(--db2-blue); transform:rotate(-45deg); transition:transform .18s; }
-  [data-db-root] .db2-lncmpchev.on{ transform:rotate(45deg); }
-  [data-db-root] .db2-lncmprate{ cursor:pointer; text-align:right; font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:14.5px; }
   [data-db-root] .db2-lncmpd{ cursor:pointer; text-align:right; font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; }
-  [data-db-root] .db2-lncmpf{ text-align:right; font-family:var(--db-mono); font-variant-numeric:tabular-nums; font-size:12.5px; color:var(--db2-muted); }
+  [data-db-root] .db3-bcard.db3-lncmp{ padding-top:16px; }
+  [data-db-root] .db3-lncmph, [data-db-root] .db3-lncmprow{ display:grid; gap:0 20px; align-items:center; }
+  [data-db-root] .db3-lncmph{ margin-top:0; padding-bottom:12px; } [data-db-root] .db3-lncmph > span + span{ padding-left:20px; min-width:0; }
+  [data-db-root] .db3-lncmpc{ align-self:stretch; display:grid; grid-template-columns:minmax(84px,1fr) minmax(96px,1fr); gap:0 14px; align-items:center; min-width:0; padding-left:20px; border-left:1px solid var(--db2-h6); text-align:right; }
+  [data-db-root] .db3-lncmpc.hd{ border-left-color:transparent; }
+  [data-db-root] .db2-lnhead > div:first-child:not(.db2-lnwho){ flex:0 0 auto; }
+  [data-db-root] .db3-lntile.off .db2-lncmpp + .s{ margin-top:8px; } [data-db-root] .db3-lntile.off .d{ color:var(--db2-muted); }
   /* TEN-242 phase 2: an ID selector cannot match the embedded mount, whose body
      is addressed by data-db. Both forms, one rule. */
   #dbBody, [data-db="body"]{ display:flex; flex-direction:column; gap:22px; }
@@ -4879,7 +4881,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           <button class="active" data-dbview="tour">Tour</button>
           <button data-dbview="tournaments">Tournament</button>
           <button data-dbview="players">Player</button>
-          <button data-dbview="fade">Fade finder</button>
+          <button data-dbview="fade">Edge finder</button>
           <button data-dbview="lines">Lines</button>
           <button data-dbview="ratings">Ratings</button>
         </div>
@@ -5199,6 +5201,11 @@ window.EntryListsTab = (function(){
 </script>
 
 <!-- HEAD TO HEAD TAB (full comparison page — rendered by window.H2HPage) -->
+<!-- owner 2026-12-13: the one Back link. sfBackSync moves it to the top of the page the app itself jumped to (Head to
+     Head, Tournaments, the Model) and names the page it returns to; same return as Esc. The profile keeps its own link. -->
+<style>#sfBack{ align-items:center; gap:8px; margin:28px 0 -20px 32px; padding:6px 12px 6px 8px; border-radius:8px; font-size:13.5px; font-weight:600; color:var(--text-label); text-decoration:none; transition:color .15s, background-color .15s; }
+#sfBack:hover{ color:var(--text); background:color-mix(in srgb, var(--text) 6%, transparent); }</style>
+<a href="#" id="sfBack" hidden onclick="event.preventDefault(); sfBack();" style="display:none;"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-5 5 5 5"/></svg><span id="sfBackLabel">Back</span></a>
 <div class="tabpage" data-page="h2h">
   <div id="h2hRoot"></div>
 </div>
@@ -5494,9 +5501,6 @@ window.EntryListsTab = (function(){
   .sm-mk-px{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:500; color:var(--sm-soft); }
   .sm-mk .sm-row.now .sm-mk-px{ font-weight:700; color:var(--sm-text); }
   .sm-mk .sm-row.now .sm-bk-l{ font-weight:700; color:var(--sm-text); }
-  .sm-mk-line{ font-size:12px; color:var(--sm-muted); }
-  .sm-mk-line .sm-mono{ font-family:'IBM Plex Mono', monospace; }
-  .sm-mk-line .sm-mk-v{ color:var(--sm-soft); }
 
   /* 3 · value layers */
   .sm-vl-cov{ display:flex; flex-direction:column; gap:10px; }
@@ -5526,6 +5530,7 @@ window.EntryListsTab = (function(){
   /* owner 2026-12-01: the two figure columns are 66px (were 46) so "−22.0pp" no longer runs into the shift pill */
   .sm-vl .sm-cs, .sm-lrg{ grid-template-columns:minmax(14px,1fr) 76px 66px minmax(92px,240px) 66px 76px minmax(14px,1fr); gap:6px; }
   .sm-lr{ display:flex; flex-direction:column; border-top:1px solid color-mix(in srgb, var(--sm-white) 6%, transparent); background:transparent; box-shadow:none; transition:box-shadow .3s ease, background .2s ease; min-width:400px; }
+  .sm-lr.open{ background:color-mix(in srgb, var(--sm-white) 2.5%, transparent); }   /* the open layer and its panel read as one block (2026-12-12) */
   .sm-lr.flash{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sm-white) 35%, transparent); }
   .sm-lrg{ display:grid; align-items:center; padding:12px 14px; text-align:center; cursor:pointer; }
   .sm-lrg:hover{ /* lift (sf-lift) */  }
@@ -5558,7 +5563,12 @@ window.EntryListsTab = (function(){
 
   /* 4 · fair price & value */
   .sm-fp .sm-cs, .sm-fp .sm-row{ grid-template-columns:minmax(0,1fr) 76px 64px minmax(92px,200px) 64px 76px minmax(0,1fr); gap:6px; }
-  .sm-fp .sm-row{ padding:10px 14px; }
+  /* Owner 2026-12-12 polish: on a desktop-wide page the three face-to-face tables share one column grid, and figures and sub-lines stay on one line. */
+  @media (min-width:1200px){
+    .sm-mk .sm-cs, .sm-mk .sm-row, .sm-vl .sm-cs, .sm-lrg, .sm-fp .sm-cs, .sm-fp .sm-row{ grid-template-columns:minmax(14px,1fr) 76px 84px minmax(104px,300px) 84px 76px minmax(14px,1fr); gap:8px; }
+    .sm-rt{ white-space:nowrap; }
+  }
+  .sm-fp .sm-row{ padding:12px 14px; }
   .sm-fp-who{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
   .sm-ich-s.b .sm-fp-who{ align-items:flex-end; text-align:right; }
   .sm-fp-who .sm-plink{ font-size:15px; font-weight:800; line-height:1.2; overflow-wrap:anywhere; }
@@ -5566,7 +5576,6 @@ window.EntryListsTab = (function(){
   .sm-vd.pos{ color:var(--sm-pos); background:color-mix(in srgb, var(--sm-pos) 12%, transparent); }
   .sm-vd.pos.strong{ color:var(--sm-card); background:var(--sm-pos); }
   .sm-vd.neg{ color:var(--sm-neg); background:color-mix(in srgb, var(--sm-neg) 12%, transparent); }
-  .sm-fp .sm-ich-c .sm-mono{ font-size:11px; }
   .sm-odd{ width:100%; min-width:0; background:var(--sm-raised); border:1px solid color-mix(in srgb, var(--sm-white) 10%, transparent); border-radius:9px; padding:7px 2px; color:var(--sm-text); font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:700; text-align:center; outline:none; transition:border-color .14s ease; }
   .sm-odd:hover{ border-color:color-mix(in srgb, var(--sm-white) 22%, transparent) !important; }
   .sm-odd:focus{ border-color:var(--sm-blue) !important; }
@@ -5809,11 +5818,26 @@ function sfDetailBackLabel(){
   document.querySelectorAll('#mainNav button[data-tab]').forEach(b => { const n = b.getAttribute('aria-label'); if (n) names[b.dataset.tab] = n; });
   return (globalThis.SfNav && SfNav.backLabel(names)) || 'Back to Players';
 }
+// The Back link (owner 2026-12-13): on when the app's own jump landed on the page in front (opened from Reports, the
+// Draw, a profile, the Model, News), off once the reader picks a page himself. Asked after the tab has changed.
+function sfBackSync(){
+  const a = document.getElementById('sfBack'); if (!a) return;
+  const pg = document.querySelector('.tabpage.active');
+  const on = !!(pg && pg.dataset.page !== 'players' && globalThis.SfNav && SfNav.topDest() === pg.dataset.page);
+  a.hidden = !on; a.style.display = on ? 'inline-flex' : 'none';
+  if (!on) return;
+  if (a.parentNode !== pg) pg.prepend(a);
+  document.getElementById('sfBackLabel').textContent = sfDetailBackLabel();
+}
+function sfBack(){ if (globalThis.SfNav && SfNav.canBack()) SfNav.back(); setTimeout(sfBackSync, 0); }
+window.sfH2HBackSync = sfBackSync;
+if (globalThis.SfNav) { const push = SfNav.push; SfNav.push = function(d){ push.call(SfNav, d); setTimeout(sfBackSync, 0); }; }   // every jump, whichever page starts it
 document.getElementById('mainNav').addEventListener('click', e => {
   const btn = e.target.closest('button[data-tab]');
   if (!btn) return;
   if (e.isTrusted) { sfCloseOverlays(); if (globalThis.SfNav) SfNav.clear(); }   // the reader's own click starts a fresh trail
   else if (globalThis.SfNav) SfNav.preNav();   // the app's own jump: remember where it jumped from, before the tab changes
+  setTimeout(sfBackSync, 0);
   // TEN-384 fx2 item 2: leaving the page cancels a profile mount still waiting on its first paint.
   if (typeof pp2CancelPendingMount === 'function') pp2CancelPendingMount();
   document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
@@ -12281,6 +12305,60 @@ function edgeBestSoft(m, side){
   edgeSoftBooks(m).forEach(k => { const q = m.bookNow[k]; if (!best || q[side] > best.price) best = { key: k, name: edgeBookName(k), price: q[side], now: q, open: edgeQuote(m.bookOpens, k) }; });
   return best;
 }
+// ── Market context books (owner 2026-12-12) ────────────────────────────────
+// The Model page's Soft and Sharp rows read the match's lazy odds shard (odds/{eventKey}.json → chart.books, the
+// change-only pre-match series build-chart-books.py writes every 15 min), not the api-tennis record above: api-tennis
+// first sees a match 9–17 h after Bet365 / Superbet open (measured 10–11 Dec). First point = open, last point = now.
+// Soft = Bet365, Superbet only when Bet365 has no price. Sharp = "Pinnacle": Pinnacle's own captured series, else
+// Bet105 with its fixed cut removed (÷ EDGE_B105_K). Open and now always come from the one book; both legs or nothing.
+const edgeShardLast = {};
+const EDGE_SOFT_SERIES = [['Bet365 (odds-api.io)', 'Bet365'], ['Superbet', 'Superbet']];
+const EDGE_SHARP_SERIES = [['Pinnacle +30s', false], ['Bet105', true]];   // [series, is Bet105: ÷ EDGE_B105_K (read at call time, it is declared below)]
+function edgeShardOf(m){
+  if (!m || typeof _oddsShards === 'undefined' || typeof eventKeyOfMatch !== 'function') return null;
+  // The last good file stays on screen while the 5-minute re-read is in flight, and when it fails.
+  const ek = String(eventKeyOfMatch(m) || ''), d = _oddsShards[ek];
+  if (d) edgeShardLast[ek] = d;
+  return d || edgeShardLast[ek] || null;
+}
+function edgeSeriesQuote(shard, label, k){
+  const s = shard && shard.chart && shard.chart.books && shard.chart.books[label];
+  const leg = a => (Array.isArray(a) ? a : []).filter(pt => Array.isArray(pt) && Number(pt[1]) >= 1.01 && isFinite(Date.parse(pt[0])));
+  const a = leg(s && s.p1), b = leg(s && s.p2);
+  if (!a.length || !b.length) return null;
+  const later = (x, y) => (Date.parse(x) >= Date.parse(y) ? x : y), px = pt => Number(pt[1]) / (k || 1);
+  const at = (x, y) => ({ p1: px(x), p2: px(y), seenAt: later(x[0], y[0]) });
+  return { open: at(a[0], b[0]), now: at(a[a.length - 1], b[b.length - 1]) };
+}
+function edgeSoftBook(m){
+  const sh = edgeShardOf(m);
+  for (const [label, name] of EDGE_SOFT_SERIES){ const q = edgeSeriesQuote(sh, label); if (q) return { key: label, name, open: q.open, now: q.now }; }
+  return null;
+}
+function edgeSharpLine(m){
+  const h = m && edgeB105Hist[m.id];
+  for (const sh of [edgeShardOf(m), h && h.shard])
+    for (const [label, b105] of EDGE_SHARP_SERIES){ const q = edgeSeriesQuote(sh, label, b105 ? EDGE_B105_K : 1); if (q) return { name: 'Pinnacle', source: label, open: q.open, now: q.now }; }
+  return null;
+}
+// Owner 2026-12-12 ("there once we catch it"): the 15-minute file reaches the site up to an hour late, so while it holds
+// no sharp line the page reads the Bet105 recorder's own rows (the price-history box's source), once a minute at most.
+const edgeB105Hist = {};   // match id → { at, shard: the rows in the file's shape }
+function edgeB105HistShard(payload, m, PH, startMs){
+  const leg = s => PH.changesOnly(PH.sideRows(payload, ocsNameKey(m[s]), ocsNameKey).filter(r => !isFinite(startMs) || r.at <= startMs)).map(r => [new Date(r.at).toISOString(), r.price]);
+  return { chart: { books: { Bet105: { p1: leg('p1'), p2: leg('p2') } } } };
+}
+function edgeEnsureB105Hist(m, id){
+  const PH = typeof window !== 'undefined' ? window.PriceHistoryBox : null, h = edgeB105Hist[id];
+  if (!m || m.finalScore || !PH || typeof PH.fetchHistory !== 'function' || typeof ocsKeyOf !== 'function') return;
+  if ((h && Date.now() - h.at < 60e3) || EDGE_SHARP_SERIES.some(x => edgeSeriesQuote(edgeShardOf(m), x[0]))) return;
+  const e = edgeB105Hist[id] = { at: Date.now(), shard: h ? h.shard : null };
+  Promise.resolve(PH.fetchHistory(ocsKeyOf(m))).then(p => {
+    if (!p) return;
+    e.shard = edgeB105HistShard(p, m, PH, typeof cardStartMs === 'function' ? cardStartMs(m) : NaN);
+    if (edgeSeriesQuote(e.shard, 'Bet105') && edgeCurrentId === id) renderEdgeModel(id);
+  }).catch(() => {});
+}
 // The model's Pinnacle anchor is api-tennis's 'Pncl' quote (h2h-model/price.js apiTennisPinnacle). Its read time is the
 // pipeline's last read (bookNow.Pncl.seenAt); the feed itself carries no clock.
 const EDGE_PIN_STALE_MIN = 120;   // founder 2026-11-01: a Pinnacle read older than 120 min dashes the model price.
@@ -12511,6 +12589,7 @@ function edgeDqText(a){
   if (q === 'Good') return 'The inputs behind this layer are complete for both players in this match.';
   if (q === 'Medium' && a.applied) return 'The sample behind this layer is thin for at least one player in this match.';
   if (edgeNotThisFormat(a)) return 'The layer does not apply to a best-of-three match.';
+  if (edgeNeverMet(a)) return 'The two players have never met, so this layer does not apply to this match.';
   if (q === 'Medium') return 'The layer is switched off by a model rule for every match, not by missing data.';
   return 'This match has no usable input for this layer.';
 }
@@ -12518,12 +12597,14 @@ function edgeNumHtml(text){
   return String(text == null ? '' : text).split(/([+−]?\d[\d.,%/]*)/g)   // a sign belongs to its figure (R2 fix 3)
     .map((seg, i) => (i % 2 === 1) ? `<span class="em-mono">${edgeEsc(seg)}</span>` : edgeEsc(seg)).join('');
 }
+// Owner 2026-12-12: layers with data first, then the ones with no data for this match, then the Not applicable ones.
+function edgeLayerTier(a){ return edgeNa(a) ? 2 : (a.applied || edgeEven(a)) ? 0 : 1; }
 function edgeLayerRows(e, names, keys){
   return edgeVisibleAdjs(e.stage2.adjustments).map(a => {
     const w = edgeWeightTag(a.maxMagnitude);
     const cell = !a.applied && a.key === 'styleMatchup' && !!names && edgeStylesKnown(names, keys);
     return { a, w, q: edgeQuality(a), cell, mag: Math.abs(a.deltaP1 || 0) };
-  }).sort((x, y) => (x.w.rank - y.w.rank) || (y.mag - x.mag));
+  }).sort((x, y) => (edgeLayerTier(x.a) - edgeLayerTier(y.a)) || (x.w.rank - y.w.rank) || (y.mag - x.mag));
 }
 
 // Style matchup (R1 fix 4): both players' step-9 labels and the Playing Styles pair cell (the same cell, the same
@@ -12574,7 +12655,7 @@ function edgeSetHeader(e){
   const q = document.getElementById('edgeHeadQ'); if (!q) return;
   let total = (e && e.stage2 && e.stage2.adjustments) ? e.stage2.adjustments.length : 0;
   if (!total) Object.values((modelOutput && modelOutput.matches) || {}).forEach(x => { if (x && x.ok && x.stage2) total = Math.max(total, (x.stage2.adjustments || []).length); });
-  q.title = `The model starts from a base price (Elo, blended 50/50 with Pinnacle’s price when one is confirmed), then folds in ${total || 'its'} value layers. The adjusted fair price is compared with Pinnacle and the best soft book.`;
+  q.title = `The model starts from its own base price, then folds in ${total || 'its'} value layers. The adjusted fair price is compared with the soft book, Pinnacle and the prediction market.`;
 }
 
 // ── Shared pieces (one component each) ─────────────────────────────────────
@@ -12591,7 +12672,8 @@ function smHead(title, scope, right, cls){
 function smName(name, key, cls){ return edgeHasProfile(key) ? `<a class="sm-plink ${cls || ''}" onclick="openPlayerProfileFromMatch('${edgeJs(key)}')">${edgeEsc(name)}</a>` : `<span class="${cls || ''}">${edgeEsc(name)}</span>`; }
 // A sub line only breaks after a separator: inside a part, spaces and hyphens do not break (handoff README).
 function smNb(s){ return String(s).split(' · ').map(x => edgeEsc(x).replace(/ /g, '\u00a0').replace(/-/g, '\u2011')).join('\u00a0· '); }
-function smPP(v){ const p = edgePP(v); return { t: p.t, c: p.c === 'em-pos' ? 'pos' : p.c === 'em-neg' ? 'neg' : p.t === '—' ? '' : 'zero' }; }
+function smPP(v, blank){ if (blank) return { t: '', c: '' };   // no price at all: an empty cell, like Market context (owner 2026-12-12)
+  const p = edgePP(v); return { t: p.t, c: p.c === 'em-pos' ? 'pos' : p.c === 'em-neg' ? 'neg' : p.t === '—' ? '' : 'zero' }; }
 
 // ── Match rail ─────────────────────────────────────────────────────────────
 // The same list as Today's Matches (getFiltered: same feed, same order, same count), grouped by tournament in the
@@ -12747,7 +12829,7 @@ function edgeListsHtml(){
 function edgeEmptyCard(msg){ return `<div class="sm-card"><span class="sm-empty">${edgeEsc(msg)}</span></div>`; }
 function edgeReasonText(e){
   const r = (e && e.reason) ? String(e.reason) : '';
-  if (/elo/i.test(r)) return 'Not enough data to run the model on this match: one of the players has no Elo rating on file yet (usually a lower-tier or first-time entrant). The model runs as soon as the data exists.';
+  if (/elo/i.test(r)) return 'Not enough data to run the model on this match: one of the players has too little match history on file yet (usually a lower-tier or first-time entrant). The model runs as soon as the data exists.';
   if (/engine error/i.test(r)) return 'The model could not be computed for this match. It retries on the next pipeline run.';
   return 'The model could not be run for this match yet. It runs every 15 minutes as new data arrives.';
 }
@@ -12756,8 +12838,23 @@ function edgeReasonText(e){
 function edgeGoH2H(ev, a, b){
   if (ev) ev.preventDefault();
   try { sessionStorage.setItem('stn_h2h_pair', JSON.stringify([a, b])); } catch (x) {}   // the H2H page reads [a, b] (xReadHandover)
+  edgeHistPush();   // the step first: Head to Head then writes its pair into the address of the new step, not the Model's
   if (typeof sfGoToH2H === 'function') sfGoToH2H(a, b);
+  if (globalThis.SfNav) SfNav.push('h2h');   // the app's own trail: Esc and Back return to the Model
 }
+// Owner 2026-12-12: Match card and Head to Head opened from the Model leave one browser step, so Back returns to the
+// Model. Back closes the card, else follows the app's trail; a step nothing answers to any more is passed through.
+let edgeHist = 0;
+function edgeHistPush(){ try { history.pushState({ sfEdge: 1 }, ''); edgeHist++; } catch (x) {} }
+function edgeOpenCard(id){ edgeHistPush(); openAnalysisModal(id); }   // the step first: the card then writes its own link into the address
+function edgeOnPop(){
+  if (!edgeHist) return;
+  edgeHist--;
+  if (typeof sfAnalysisModalState === 'function' && sfAnalysisModalState()) closeAnalysisModal();
+  else if (globalThis.SfNav && SfNav.canBack()) SfNav.back();
+  else history.back();
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('popstate', edgeOnPop);
 function edgeMatchHeadHtml(m, e){
   if (!m && !e) return '';
   const id = (m && m.id) || (e && e.match && e.match.id);
@@ -12780,7 +12877,7 @@ function edgeMatchHeadHtml(m, e){
   const tag = (l, v) => `<span class="sm-tag"><span class="l">${l}</span><span class="v">${edgeEsc(v || '—')}</span></span>`;
   const pairLink = (keys.p1 != null && keys.p2 != null)
     ? `<a href="?a=${encodeURIComponent(keys.p1)}&amp;b=${encodeURIComponent(keys.p2)}" onclick="edgeGoH2H(event,'${edgeJs(keys.p1)}','${edgeJs(keys.p2)}')">Head to Head <span class="c">›</span></a>` : '';
-  const card = (m && id && typeof openAnalysisModal === 'function') ? `<a onclick="openAnalysisModal('${edgeJs(id)}')">Match card <span class="c">›</span></a>` : '';
+  const card = (m && id && typeof openAnalysisModal === 'function') ? `<a onclick="edgeOpenCard('${edgeJs(id)}')">Match card <span class="c">›</span></a>` : '';
   return `
     <div class="sm-card sm-mh">
       <div class="sm-mh-g">${side('p1')}<span class="sm-caps sm-mh-vs">vs</span>${side('p2')}</div>
@@ -12789,13 +12886,13 @@ function edgeMatchHeadHtml(m, e){
     </div>`;
 }
 function edgeSetMkView(v){ edgeMkView = v; renderEdgeModel(edgeCurrentId); }
-// The soft book of a side, with a typed Best soft price folded into its own book's pair (typed odds stay on screen).
+// The soft book's current pair, with a typed Soft price folded into its side (typed odds stay on screen).
 function edgeSoftNow(m, s){
-  const soft = edgeBestSoft(m, s); if (!soft) return null;
+  const soft = edgeSoftBook(m); if (!soft) return null;
   const typed = edgeParseOdd((edgeOddEdits[edgeCurrentId] || {})['soft:' + s]);
   return typed ? Object.assign({}, soft.now, { [s]: typed }) : soft.now;
 }
-// Prediction market (founder 2026-11-20, CHANGELOG §1–2): Polymarket, else Kalshi — whichever lists the match — from the
+// Prediction market (founder 2026-11-20, CHANGELOG §1–2; owner 2026-12-12: Kalshi first): Kalshi, else Polymarket — from the
 // Market Signal's per-minute table (market_live_current). A contract price (0..1) reads as decimal odds at the ask, the
 // price a buyer pays (the mid when no ask), so its margin = the two asks − 1. Open = the first read we recorded (`first`);
 // now = the current read (a row frozen at the start keeps its last pre-start read). Both players must be priced.
@@ -12810,7 +12907,7 @@ function edgePredOf(m){
     const x = px(a[0]), y = px(b[0]);
     return x && y ? { p1: 1 / x, p2: 1 / y } : null;
   };
-  for (const [venue, name] of [['polymarket', 'Polymarket'], ['kalshi', 'Kalshi']]){
+  for (const [venue, name] of [['kalshi', 'Kalshi'], ['polymarket', 'Polymarket']]){
     const r = mktLive.byEvent[ek + '|' + venue];
     const now = r && pair(r.outcomes);
     if (!now) continue;
@@ -12829,36 +12926,32 @@ function edgeMarketHtml(m, e, names, keys, noModel, notes){
   // noModel (R1 fix 14): no model price for this match — the book rows only; no model base, edges read —.
   const st1 = (!noModel && e && e.stage1) || {};
   const base = { p1: st1.baseP1, p2: st1.baseP2 };
-  const sharp = edgeSharp(m);
+  const sharp = edgeSharpLine(m), soft = edgeSoftBook(m);
   const pct = edgeMkView === 'pct';
-  const softA = edgeBestSoft(m, 'p1'), softB = edgeBestSoft(m, 'p2'), soft = { p1: softA, p2: softB };
-  const one = softA && softB && softA.key === softB.key;
+  // A row with no price (the book has not opened, or its odds file has not landed) reads "Not open yet": no dash, no edge.
+  const NONE = 'Not open yet';
   const cell = (q, s) => {
-    const v = !q ? '—' : (pct ? (edgeNoVig(q, s) * 100).toFixed(1) + '%' : mxOddsTxt(q[s]));
-    const d = (q && base[s] != null) ? smPP((base[s] - edgeNoVig(q, s)) * 100) : { t: '—', c: '' };
+    if (!q) return { v: '', d: { t: '', c: '' } };
+    const v = pct ? (edgeNoVig(q, s) * 100).toFixed(1) + '%' : mxOddsTxt(q[s]);
+    const d = base[s] != null ? smPP((base[s] - edgeNoVig(q, s)) * 100) : { t: '—', c: '' };
     return { v, d };
   };
   const move = (o, n) => (o && n) ? smPP((edgeNoVig(n, 'p1') - edgeNoVig(o, 'p1')) * 100).t : null;
-  const softNow = { p1: edgeSoftNow(m, 'p1'), p2: edgeSoftNow(m, 'p2') };
-  const books2 = (a, b) => !softA && !softB ? 'no soft book' : (one ? a : [softA ? a : '—', softB ? b : '—'].join(' / '));
   const marg = q => edgeMargin(q);
-  const softOpenSub = !softA && !softB ? 'no soft book'
-    : (one ? `${softA.name} · margin ${marg(softA.open)}` : `${softA ? softA.name : '—'} / ${softB ? softB.name : '—'} · margin ${softA ? marg(softA.open) : '—'} / ${softB ? marg(softB.open) : '—'}`);
-  const softNowSub = !softA && !softB ? 'no soft book'
-    : (one ? [move(softA.open, softNow.p1) ? `${names.p1} ${move(softA.open, softNow.p1)} since open` : null, `margin ${marg(softNow.p1)}`].filter(Boolean).join(' · ')
-           : `margin ${softA ? marg(softNow.p1) : '—'} / ${softB ? marg(softNow.p2) : '—'}`);
-  const sn = sharp ? sharp.name : 'Pinnacle';
-  const pinOpenSub = sharp && sharp.open ? `${edgeClock(sharp.open.seenAt, 'stamp') || '—'} · margin ${marg(sharp.open)}` : 'not quoted';
-  const pinNowSub = sharp && sharp.now ? [move(sharp.open, sharp.now) ? `${names.p1} ${move(sharp.open, sharp.now)} since open` : null, `margin ${marg(sharp.now)}`].filter(Boolean).join(' · ') : 'not quoted';
+  const stamp = q => edgeClock(q && q.seenAt, 'stamp') || '—';
+  const openSub = b => b ? `${b.name} · ${stamp(b.open)} · margin ${marg(b.open)}` : NONE;
+  const nowSub = (b, n1) => b ? [move(b.open, n1) ? `${names.p1} ${move(b.open, n1)} since open` : null, `margin ${marg(n1)}`].filter(Boolean).join(' · ') : NONE;
+  const softNow = { p1: edgeSoftNow(m, 'p1'), p2: edgeSoftNow(m, 'p2') };
   const pred = edgePredOf(m), predNow = pred ? { p1: edgePredNow(pred, 'p1'), p2: edgePredNow(pred, 'p2') } : { p1: null, p2: null };
-  const predOpenSub = !pred ? 'not listed' : (pred.open ? `${pred.name} · margin ${marg(pred.open)}` : `${pred.name} · no first read stored`);
-  const predNowSub = !pred ? 'not listed' : [pred.open && move(pred.open, predNow.p1) ? `${names.p1} ${move(pred.open, predNow.p1)} since open` : null, `margin ${marg(predNow.p1)}`].filter(Boolean).join(' · ');
+  const predOpenSub = !pred ? NONE : (pred.open ? `${pred.name} · margin ${marg(pred.open)}` : `${pred.name} · no first read stored`);
+  const predNowSub = !pred ? NONE : [pred.open && move(pred.open, predNow.p1) ? `${names.p1} ${move(pred.open, predNow.p1)} since open` : null, `margin ${marg(predNow.p1)}`].filter(Boolean).join(' · ');
+  const both = q => ({ p1: q || null, p2: q || null });
   const rows = [
-    { l: 'Soft open', sub: softOpenSub, q: { p1: softA ? softA.open : null, p2: softB ? softB.open : null } },
-    { l: 'Soft now', sub: softNowSub, q: softNow, now: true },
-    { l: `${sn} open`, sub: pinOpenSub, q: { p1: sharp ? sharp.open : null, p2: sharp ? sharp.open : null } },
-    { l: `${sn} now`, sub: pinNowSub, q: { p1: sharp ? sharp.now : null, p2: sharp ? sharp.now : null }, now: true },
-    { l: 'Prediction open', sub: predOpenSub, q: { p1: pred && pred.open, p2: pred && pred.open } },
+    { l: 'Soft open', sub: openSub(soft), q: both(soft && soft.open) },
+    { l: 'Soft now', sub: nowSub(soft, softNow.p1), q: softNow, now: true },
+    { l: 'Sharp open', sub: openSub(sharp), q: both(sharp && sharp.open) },
+    { l: 'Sharp now', sub: nowSub(sharp, sharp && sharp.now), q: both(sharp && sharp.now), now: true },
+    { l: 'Prediction open', sub: predOpenSub, q: both(pred && pred.open) },
     { l: 'Prediction now', sub: predNowSub, q: predNow, now: true },
   ].map(r => {
     const a = cell(r.q.p1, 'p1'), b = cell(r.q.p2, 'p2');
@@ -12873,15 +12966,12 @@ function edgeMarketHtml(m, e, names, keys, noModel, notes){
   };
   const alt = noModel ? '— · —' : (pct ? `${odd('p1')} · ${odd('p2')}` : `${p('p1')} · ${p('p2')}`);
   const unit = pct ? 'No-vig implied probability · switch to Odds for decimal prices' : 'Decimal odds · switch to Implied % for no-vig probabilities';
-  const softM = [softA, softB].filter(Boolean).filter((b, i, a) => a.findIndex(x => x.key === b.key) === i).map(b => `${marg(b.open)} (${b.name})`).join(' / ');
   const pinRead = edgePinRead(m);
   const help = `${unit}. Edge = the model base probability minus the no-vig probability of the book; green = the model has the player shorter than the book.`
-    + (sharp && sharp.now ? ` ${sharp.name} margin ${marg(sharp.now)}` : '') + (softM ? `, soft margin at open ${softM}` : '') + '.'
-    + (pinRead ? ` The model anchors to Pinnacle’s quote from api-tennis, read ${edgeClock(pinRead, 'full')}.` : '')
+    + ` Soft = ${soft ? soft.name : 'Bet365'}’s own prices${soft && soft.name !== 'Bet365' ? ' (Bet365 has none)' : ', Superbet when Bet365 has none'}; Sharp = Pinnacle. Open = the book’s first recorded price, now = its latest.`
+    + (sharp ? ` Pinnacle margin ${marg(sharp.now)}.` : '') + (soft ? ` ${soft.name} margin at open ${marg(soft.open)}.` : '')
     + (pred ? ` Prediction market: ${pred.name}’s contract prices at the ask, as decimal odds; open = the first price Stennisfy recorded${pred.open ? ' (' + edgeClock(pred.open.seenAt, 'stamp') + ')' : ''}, now = read ${edgeClock(pred.readAt, 'full')}${pred.frozen ? ', the last read before the start' : ''}.` : '');
   const seg = (v, l, tip) => `<button type="button" class="sm-sw-t sm-seg${edgeMkView === v ? ' on' : ''}" role="tab" title="${tip}" onclick="edgeSetMkView('${v}')">${l}</button>`;
-  const opened = sharp && sharp.open ? edgeClock(sharp.open.seenAt, 'stamp') : null;
-  const softNames = books2(softA ? softA.name : '', softB ? softB.name : '');
   return `
     <div class="sm-card sm-mk">
       ${smHead('Market context', 'Match winner · the model base price against each book' + ((notes && notes.length) ? ' · ' + edgeEsc(notes.join(' · ')) : ''),
@@ -12891,7 +12981,6 @@ function edgeMarketHtml(m, e, names, keys, noModel, notes){
         <div class="sm-cs"><span></span><span title="Model base probability minus the book's probability with the margin removed">Edge</span><span>${pct ? 'Implied' : 'Odds'}</span><span>Book</span><span>${pct ? 'Implied' : 'Odds'}</span><span>Edge</span><span></span></div>
         ${rows}
       </div>
-      <span class="sm-mk-line">Soft book ${edgeEsc(softNames)} · market opened <span class="sm-mono">${edgeEsc(opened || '—')}</span>${pred ? ` · prediction market <span class="sm-mk-v">${edgeEsc(pred.name)}</span>` : ''}</span>
     </div>`;
 }
 
@@ -12917,10 +13006,12 @@ function edgeJumpLayer(key){
 }
 // Quality on this page: the live rule (edgeQuality) — Good / Medium / Poor — except a layer switched off by a model rule
 // or not played in this format, which reads "Not applicable" (grey), as the handoff draws it.
-function edgeNa(a){ return !!(a && (a.gated || edgeNotThisFormat(a))); }
+// Owner 2026-12-12: two players who never met have no head-to-head, so the H2H layer is Not applicable (it moved nothing before either).
+function edgeNeverMet(a){ return !!(a && a.key === 'h2h' && !a.applied && /^No prior meetings/.test(String(a.detail || ''))); }
+function edgeNa(a){ return !!(a && (a.gated || edgeNotThisFormat(a) || edgeNeverMet(a))); }
 function edgeQKey(a){ if (edgeNa(a)) return 'na'; const q = edgeQuality(a); return q === 'Good' ? 'good' : q === 'Medium' ? 'med' : 'poor'; }
 const EDGE_QWORD = { good: 'Good', med: 'Medium', poor: 'Poor', na: 'Not applicable' };
-function edgeNaWhy(a){ return edgeNotThisFormat(a) ? 'best of 3' : 'switched off'; }
+function edgeNaWhy(a){ return edgeNotThisFormat(a) ? 'best of 3' : edgeNeverMet(a) ? 'never met' : 'switched off'; }
 function edgeLayerView(r, names){
   const a = r.a, qk = edgeQKey(a), na = qk === 'na';
   const has = !na && (!!a.applied || edgeEven(a));
@@ -12960,7 +13051,7 @@ function edgeLayersHtml(e, names, keys){
       const why = a.key === 'styleMatchup' ? edgeStyleWhy(names, keys, a.applied) : edgeWhyText(a, names);
       const det = open ? `<div class="sm-lp"><div class="sm-lp-in">
           <span class="sm-lp-c"><span class="sm-caps">Why</span><span class="sm-lp-why">${edgeEsc(why || '—')}</span></span>
-          <span class="sm-lp-chips"><span class="sm-lp-p nw">${edgeEsc(v.r.w.word)} weight</span><span class="sm-lp-p">${edgeEsc(v.fav)}</span><span class="sm-lp-st q-${v.qk}">${EDGE_QWORD[v.qk]}</span></span>
+          <span class="sm-lp-chips">${v.na ? '' : `<span class="sm-lp-p nw">${edgeEsc(v.r.w.word)} weight</span><span class="sm-lp-p">${edgeEsc(v.fav)}</span>`}<span class="sm-lp-st q-${v.qk}">${EDGE_QWORD[v.qk]}</span></span>
           <span class="sm-lp-c"><span class="sm-caps">Data quality</span><span class="sm-lp-dq">${edgeEsc(v.r.cell ? 'The model doesn’t read playing styles yet.' : edgeDqText(a))}</span></span>
         </div></div>` : '';
       return `<div class="sm-lr${open ? ' open' : ''}${edgeLayerFlash === a.key ? ' flash' : ''}" id="emLayer-${edgeEsc(a.key)}">
@@ -12990,7 +13081,7 @@ function edgeLayersHtml(e, names, keys){
 // Verdicts are the model's own flags (stage3.flags, the live thresholds: Sharp Value ≥ 5% vs Pinnacle no-vig, Soft
 // Book Value ≥ 5% vs the best soft price), never recomputed here; a typed odd moves only its own gap.
 // Prediction market value (founder 2026-11-21, "Also prediction markets!"): the adjusted fair probability minus the
-// prediction market's no-vig probability (edgePredOf: Polymarket, else Kalshi, read live), flagged at the Sharp Value
+// prediction market's no-vig probability (edgePredOf: Kalshi, else Polymarket, read live), flagged at the Sharp Value
 // threshold (EDGE_PRED_EDGE = h2h-model config value.sharpEdge, 5%). Order: Sharp value, then this, then Soft book value.
 // One badge family (owner 2026-12-12, as in the phone app): whichever book gives the value, the badge reads "Value", or
 // "Strong value" (filled green) when that book's gap is 8.0 points or more as printed; every other side reads "No value".
@@ -13027,38 +13118,38 @@ function edgeOddInput(el, id, tile, side){
   const out = document.getElementById(`emGap-${tile}-${side}`);
   if (out){ out.textContent = g.t; out.className = 'sm-ep ' + g.c; }
 }
-function edgeB105Cell(bl, s){ return bl && bl.live ? mxOddsTxt(bl[s]) : '—'; }
-function edgeB105Gap(bl, s, prob){ return smPP((bl && bl.live && prob != null) ? Math.round(prob * 1000) / 10 - bl.nv[s] * 100 : null); }
+// Owner 2026-12-12: one Pinnacle row on the price of now: the live stream, else the latest recorded price (rec).
+function edgeB105Cell(bl, s, rec){ return bl && bl.live ? mxOddsTxt(bl[s]) : rec ? mxOddsTxt(rec[s]) : ''; }
+function edgeB105Gap(bl, s, prob, rec){ return smPP((bl && bl.live && prob != null) ? Math.round(prob * 1000) / 10 - bl.nv[s] * 100 : rec ? edgeGapOf(prob, rec[s]) : null, !(bl && bl.live) && !rec); }
 function edgeFairHtml(m, e, names, keys){
   const st3 = e.stage3 || {}, fair = st3.fair || {};
-  const sharp = edgeSharp(m);
+  const sharp = edgeSharpLine(m), soft = edgeSoftBook(m);
   const edits = edgeOddEdits[edgeCurrentId] || {};
   const netPP = ((e.stage2 && e.stage2.totalDeltaP1) || 0) * 100, netZero = Math.round(Math.abs(netPP) * 10) === 0;
   const netWho = netPP >= 0 ? names.p1 : names.p2;
   const b105 = edgeB105Line(m);
   const prob = s => fair[s] && fair[s].prob != null ? fair[s].prob : null;
-  edgeB105Ctx = { id: m && m.id, fair: { p1: prob('p1'), p2: prob('p2') } };
+  const rec = sharp ? sharp.now : null;
+  edgeB105Ctx = { id: m && m.id, fair: { p1: prob('p1'), p2: prob('p2') }, rec };
   const vd = edgeVerdicts(e, m);
   const head = s => `<div class="sm-ich-s ${s === 'p1' ? 'a' : 'b'}"><div class="sm-ich-w">${smAv(names[s], keys[s], 38, s === 'p1')}<span class="sm-fp-who">${smName(names[s], keys[s])}<span class="sm-vd ${vd[s].c}">${edgeEsc(vd[s].t)}</span></span></div>`
     + `<span class="sm-ich-big" title="Adjusted fair odd: the model base price after the value layers. No margin.">${fair[s] && fair[s].odds != null ? (typeof sfOdds === 'function' ? sfOdds(fair[s].odds, Number(fair[s].odds).toFixed(2)) : Number(fair[s].odds).toFixed(2)) : '—'}</span></div>`;
   const field = (kind, s, def) => {
     const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def, true) : '');
-    return `<input type="text" inputmode="decimal" class="sm-odd" title="Edit to check another price" aria-label="${kind === 'soft' ? 'Best soft' : kind === 'pred' ? 'Prediction market' : (sharp ? sharp.name : 'Pinnacle')} odd for ${edgeEsc(names[s])}" value="${edgeEsc(raw)}" oninput="edgeOddInput(this,'${edgeJs(edgeCurrentId)}','${kind}','${s}')">`;
+    return `<input type="text" inputmode="decimal" class="sm-odd" title="Edit to check another price" aria-label="${kind === 'soft' ? 'Soft' : kind === 'pred' ? 'Prediction market' : 'Pinnacle'} odd for ${edgeEsc(names[s])}" value="${edgeEsc(raw)}" oninput="edgeOddInput(this,'${edgeJs(edgeCurrentId)}','${kind}','${s}')">`;
   };
   const gap = (kind, s, def) => {
     const raw = edits[kind + ':' + s] != null ? edits[kind + ':' + s] : (def != null ? mxOddsTxt(def, true) : '');
-    const g = smPP(edgeGapOf(prob(s), edgeParseOdd(raw)));
+    const g = smPP(edgeGapOf(prob(s), edgeParseOdd(raw)), raw === '');
     return `<span class="sm-ep ${g.c}" id="emGap-${kind}-${s}">${g.t}</span>`;
   };
-  const softA = edgeBestSoft(m, 'p1'), softB = edgeBestSoft(m, 'p2');
-  const softName = !softA && !softB ? 'no soft book' : (softA && softB && softA.key === softB.key ? softA.name : `${softA ? softA.name : '—'} / ${softB ? softB.name : '—'}`);
-  const sd = { p1: softA ? softA.price : null, p2: softB ? softB.price : null };
-  const pd = { p1: sharp && sharp.now ? sharp.now.p1 : null, p2: sharp && sharp.now ? sharp.now.p2 : null };
-  const po = s => sharp && sharp.open ? mxOddsTxt(sharp.open[s]) : '—';
+  // Owner 2026-12-12: the same books as Market context — Soft = Bet365 (else Superbet), Pinnacle, Kalshi (else Polymarket).
+  const NONE = 'Not open yet';
+  const openOf = b => b && b.open ? `open ${mxOddsTxt(b.open.p1)} · ${mxOddsTxt(b.open.p2)}` : null;
+  const sd = { p1: soft ? soft.now.p1 : null, p2: soft ? soft.now.p2 : null };
   const pred = edgePredOf(m), pdm = { p1: pred ? pred.now.p1 : null, p2: pred ? pred.now.p2 : null };
-  const pro = s => pred && pred.open ? mxOddsTxt(pred.open[s]) : '—';
-  const b105Row = s => `<span class="sm-b105" id="emB105-v-${s}" onmouseenter="edgeB105In(this,'${s}')" onmouseleave="edgeB105Out()">${edgeB105Cell(b105, s)}</span>`;
-  const b105Gap = s => { const g = edgeB105Gap(b105, s, prob(s)); return `<span class="sm-ep ${g.c}" id="emB105-g-${s}">${g.t}</span>`; };
+  const b105Row = s => `<span class="sm-b105" id="emB105-v-${s}" onmouseenter="edgeB105In(this,'${s}')" onmouseleave="edgeB105Out()">${edgeB105Cell(b105, s, rec)}</span>`;
+  const b105Gap = s => { const g = edgeB105Gap(b105, s, prob(s), rec); return `<span class="sm-ep ${g.c}" id="emB105-g-${s}">${g.t}</span>`; };
   const surf = edgeCap((m && m.surface) || (e.match && e.match.surface) || '');
   const pctOf = s => prob(s) != null ? (prob(s) * 100).toFixed(1) + '%' : '—';
   // Founder 2026-11-27: a price the rank-tier ceiling capped says so — the layers beyond the cap did not move it.
@@ -13066,18 +13157,17 @@ function edgeFairHtml(m, e, names, keys){
   const capAt = rc.clamped && rc.ceil != null ? (fcv && fcv.applied && fcv.tierCeil != null ? fcv.tierCeil : rc.ceil) : null;
   const capPill = capAt != null ? `<span class="sm-pill">Capped at <span class="sm-mono b">${(capAt * 100).toFixed(1)}%</span></span>` : '';
   const capHelp = capAt != null ? ` Capped: a favourite between two top-50 players is held at ${(capAt * 100).toFixed(1)}% (one top-50 player: higher), so layers past that point do not move the price, and the underdog carries no value verdict.` : '';
-  const help = 'Gap = adjusted fair probability minus the probability implied by the book price. Green means the book pays more than our fair price. Badges: Value = the model flags this side against a book; Strong value = that book’s gap is 8 points or more; No value = no flag. The Best soft, Pinnacle and Prediction market odds are fields: type another price to see its gap to our fair price; the badge is the model’s own and does not change. The second Pinnacle row is Pinnacle’s live price with its margin removed and is not editable.';
+  const help = 'Gap = adjusted fair probability minus the probability implied by the book price. Green means the book pays more than our fair price. Badges: Value = the model flags this side against a book; Strong value = that book’s gap is 8 points or more; No value = no flag. Every row is on the price of now and follows the books as they move. The Soft and Prediction market odds are fields: type another price to see its gap to our fair price; the badge is the model’s own and does not change. The Pinnacle row is Pinnacle’s price of now (the live price when there is one, else the latest recorded) and is not editable.';
   return `
     <div class="sm-card sm-fp">
       ${smHead('Fair price &amp; value', `Adjusted model price against the market${surf ? ' · ' + edgeEsc(surf) : ''}`,
         `<span class="sm-pill">Net adjustment <span class="sm-mono b">${netZero ? '0.0 pts' : '+' + Math.abs(netPP).toFixed(1) + ' pts'}</span>${netZero ? '' : ` toward <span class="w">${edgeEsc(netWho)}</span>`}</span>${capPill}${smQ(help + capHelp)}`)}
       <div class="sm-ic"><div class="sm-scroll">
-        <div class="sm-ich">${head('p1')}<div class="sm-ich-c"><span class="sm-caps">Adjusted fair</span><span class="sm-mono">${pctOf('p1')}</span><span class="sm-mono">${pctOf('p2')}</span></div>${head('p2')}</div>
+        <div class="sm-ich">${head('p1')}<div class="sm-ich-c"><span class="sm-caps">Adjusted fair</span><span class="sm-mono">${pctOf('p1')} · ${pctOf('p2')}</span></div>${head('p2')}</div>
         <div class="sm-cs"><span></span><span title="Adjusted fair probability minus the probability implied by the book price">Gap</span><span>Odds</span><span>Book</span><span>Odds</span><span>Gap</span><span></span></div>
-        <div class="sm-row"><span></span>${gap('soft', 'p1', sd.p1)}${field('soft', 'p1', sd.p1)}<span class="sm-bk"><span class="sm-bk-l">Best soft</span><span class="sm-bk-s">${edgeEsc(softName)}</span></span>${field('soft', 'p2', sd.p2)}${gap('soft', 'p2', sd.p2)}<span></span></div>
-        <div class="sm-row"><span></span>${gap('pin', 'p1', pd.p1)}${field('pin', 'p1', pd.p1)}<span class="sm-bk"><span class="sm-bk-l">${(typeof bookLogoHtml === 'function' ? bookLogoHtml(sharp ? sharp.name : 'Pinnacle') : '')}${edgeEsc(sharp ? sharp.name : 'Pinnacle')}</span><span class="sm-bk-s sm-mono nw">open ${po('p1')} · ${po('p2')}</span></span>${field('pin', 'p2', pd.p2)}${gap('pin', 'p2', pd.p2)}<span></span></div>
-        <div class="sm-row"><span></span>${gap('pred', 'p1', pdm.p1)}${field('pred', 'p1', pdm.p1)}<span class="sm-bk"><span class="sm-bk-l">Prediction market</span><span class="sm-bk-s">${edgeEsc(pred ? pred.name : 'not listed')} · <span class="sm-mono nw">open ${pro('p1')} · ${pro('p2')}</span></span></span>${field('pred', 'p2', pdm.p2)}${gap('pred', 'p2', pdm.p2)}<span></span></div>
-        <div class="sm-row"><span></span>${b105Gap('p1')}${b105Row('p1')}<span class="sm-bk" title="${edgeEsc(edgeB105Tip(b105, m))}"><span class="sm-bk-l">${(typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '')}Pinnacle</span></span>${b105Row('p2')}${b105Gap('p2')}<span></span></div>
+        <div class="sm-row"><span></span>${gap('soft', 'p1', sd.p1)}${field('soft', 'p1', sd.p1)}<span class="sm-bk"><span class="sm-bk-l">Soft</span><span class="sm-bk-s">${soft ? `${edgeEsc(soft.name)} · <span class="sm-mono nw">${openOf(soft)}</span>` : NONE}</span></span>${field('soft', 'p2', sd.p2)}${gap('soft', 'p2', sd.p2)}<span></span></div>
+        <div class="sm-row"><span></span>${b105Gap('p1')}${b105Row('p1')}<span class="sm-bk" title="${edgeEsc(edgeB105Tip(b105, m))}"><span class="sm-bk-l">${(typeof bookLogoHtml === 'function' ? bookLogoHtml('Pinnacle') : '')}Pinnacle</span>${sharp ? `<span class="sm-bk-s sm-mono nw">${openOf(sharp)}</span>` : b105 && b105.live ? '' : `<span class="sm-bk-s">${NONE}</span>`}</span>${b105Row('p2')}${b105Gap('p2')}<span></span></div>
+        <div class="sm-row"><span></span>${gap('pred', 'p1', pdm.p1)}${field('pred', 'p1', pdm.p1)}<span class="sm-bk"><span class="sm-bk-l">Prediction market</span><span class="sm-bk-s">${pred ? edgeEsc(pred.name) + (openOf(pred) ? ` · <span class="sm-mono nw">${openOf(pred)}</span>` : '') : NONE}</span></span>${field('pred', 'p2', pdm.p2)}${gap('pred', 'p2', pdm.p2)}<span></span></div>
       </div></div>
     </div>`;
 }
@@ -13090,8 +13180,8 @@ function edgeB105Paint(){
   const bl = edgeB105Line(m);
   ['p1', 'p2'].forEach(s => {
     const v = document.getElementById('emB105-v-' + s), g = document.getElementById('emB105-g-' + s);
-    if (v) v.textContent = edgeB105Cell(bl, s);
-    if (g){ const x = edgeB105Gap(bl, s, c.fair[s]); g.textContent = x.t; g.className = 'sm-ep ' + x.c; }
+    if (v) v.textContent = edgeB105Cell(bl, s, c.rec);
+    if (g){ const x = edgeB105Gap(bl, s, c.fair[s], c.rec); g.textContent = x.t; g.className = 'sm-ep ' + x.c; }
   });
 }
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('kiblnow:change', edgeB105Paint);
@@ -13237,6 +13327,26 @@ function edgeAnalysisHtml(m, e, id, free){
 // ── Main render ────────────────────────────────────────────────────────────
 // Every figure is the pipeline's model run (model-output.json) or the match's odds record; nothing is sampled.
 let edgePredAsked = 0;
+// The shown match's odds shard (Market context / Fair price books): asked for once, again when the read is over
+// EDGE_SHARD_TTL_MS old (the file is rewritten every 15 min), and the page repaints when it lands.
+const EDGE_SHARD_TTL_MS = 5 * 60e3;
+const edgeShardAt = {};
+function edgeEnsureShard(m, id){
+  if (!m || typeof loadOddsShard !== 'function' || typeof eventKeyOfMatch !== 'function') return;
+  const ek = String(eventKeyOfMatch(m) || '');
+  if (!ek || (edgeShardAt[ek] && Date.now() - edgeShardAt[ek] < EDGE_SHARD_TTL_MS)) return;
+  const again = !!edgeShardAt[ek];
+  edgeShardAt[ek] = Date.now();
+  if (again && typeof forgetOddsShard === 'function') forgetOddsShard({ id: m.id });   // a copy: the board's own match keeps its loaded flag
+  Promise.resolve(loadOddsShard(ek)).then(d => { if ((d || again) && edgeCurrentId === id) renderEdgeModel(id); }).catch(() => {});
+}
+// Owner 2026-12-12: the page refreshes by itself. Each repaint re-asks the price sources at their own pace (prediction
+// markets and the Bet105 recorder once a minute, the price file every 5 minutes), so a new price shows without a click.
+function edgeAutoTick(){
+  if (!edgeCurrentId || document.hidden || !document.querySelector('.tabpage.active[data-page="edge"]') || document.querySelector('.sm-pop:not([hidden])')) return;
+  renderEdgeModel(edgeCurrentId);
+}
+if (typeof window !== 'undefined' && typeof setInterval === 'function') setInterval(edgeAutoTick, 60e3);
 function renderEdgeModel(id){
   const body = document.getElementById('edgeBody');
   if (!body) return;
@@ -13250,6 +13360,8 @@ function renderEdgeModel(id){
   }
   const e = modelOutput.matches && modelOutput.matches[id];
   const m = matches.find(x => x.id === id) || null;
+  edgeEnsureShard(m, id);
+  edgeEnsureB105Hist(m, id);
   const names0 = { p1: edgePlayerName(m, e, 'p1'), p2: edgePlayerName(m, e, 'p2') };
   const keys0 = { p1: edgePlayerKey(m, e, 'p1'), p2: edgePlayerKey(m, e, 'p2') };
   // R1 fix 14: a match with no model price keeps its header and Market context (book rows only — never an Elo-only
@@ -13264,11 +13376,7 @@ function renderEdgeModel(id){
   const pinAt = edgePinRead(m);
   const notes = [];
   if (Number.isFinite(startMsGate) && startMsGate <= Date.now()) notes.push('pre-match price, the match has started');
-  // Owner 2026-12-12: with no Pinnacle quote the base anchors on Bet105's, else Bet365's, first price (state 1).
-  const anchorBook = e.stage1 && e.stage1.baseState && e.stage1.baseState.anchorBook;
-  if (gateState === 1 && anchorBook) notes.push('base anchored on ' + anchorBook + '’s first price, no Pinnacle line yet');
-  else if (gateState !== 2) notes.push('Elo-only base, no Pinnacle line yet');
-  else if (EDGE_PIN_STALE_MIN != null && pinAt && Date.now() - Date.parse(pinAt) > EDGE_PIN_STALE_MIN * 60000) notes.push('Pinnacle read ' + edgeAgeText(Date.now() - Date.parse(pinAt)) + ' ago');
+  else if (EDGE_PIN_STALE_MIN != null && pinAt && Date.now() - Date.parse(pinAt) > EDGE_PIN_STALE_MIN * 60000) notes.push('Sharp price read ' + edgeAgeText(Date.now() - Date.parse(pinAt)) + ' ago');
   edgeSetHeader(e);
   const names = { p1: edgePlayerName(m, e, 'p1'), p2: edgePlayerName(m, e, 'p2') };
   const keys = { p1: edgePlayerKey(m, e, 'p1'), p2: edgePlayerKey(m, e, 'p2') };
@@ -15216,7 +15324,7 @@ function buildH2HSection(m){ return maH2HV2(m); }
 // median 596 - so `full` is the only branch that fires today, by a factor of 5.
 //
 // BE HONEST ABOUT WHY. build-tournament-market.js OMITS any event under
-// MIN_MATCHES = 30, so a thin event reaches this page as ABSENCE (mkt === null,
+// MIN_MATCHES = 20 (30 until 2026-12-13), so a thin event reaches this page as ABSENCE (mkt === null,
 // handled by the em-dash path above) and never as a small n. The gate is
 // therefore dormant by construction of the upstream builder, not merely by
 // today's data - it would only start firing if that floor dropped below 10.
@@ -15650,7 +15758,7 @@ const SF_EVENT_NAMES = {
 };
 // Spellings TournamentIdentity does not fold onto a registry key (keyed by TournamentIdentity.identityKey).
 const SF_EVENT_ALIAS = { 'tour finals': 'Turin', 'atp finals': 'Turin', 'nitto atp finals': 'Turin', 'canada masters': 'Montreal',
-  'queen s club': 'London', 's hertogenbosch': 'Hertogenbosch', 'next gen finals': 'Jeddah' };
+  'queen s club': 'London', 's hertogenbosch': 'Hertogenbosch', 'next gen finals': 'Jeddah', 'next gen finals jeddah': 'Jeddah' };
 // TEN-402 r3 fix 2: a name outside the registry that reads right only WITH its "ATP" word. The cleaner strips "ATP " from
 // every feed name, so the ATP Cup (2020–2022; Zverev's 3–6 profile row) printed "Cup". Keyed by the cleaned name, lower
 // case. Display only: the row's data name stays "Cup".
@@ -24256,8 +24364,8 @@ const TOURNAMENT_CATALOG = [
   { name: 'Lyon', category: 'ATP 250', surface: 'clay', indoor: false, country: 'FR', pointsKey: null },   // no 2026 edition: points-to-defend's lyon-* is the October event
   // Round 2 item 1.1 (founder 2026-10-25): Lyon October 2026 — a new event (api-tennis 14763, Hard (Indoor)), no lineage
   // to the clay Lyon above; Brussels — the European Open since 2025 (its own editions, never Antwerp's).
-  { name: 'Lyon (France)', category: 'ATP 250', surface: 'hard', indoor: true, country: 'FR', tournamentKeys: ['14763'], firstEdition: 2026, pointsKey: 'lyon', listUnrated: true },
-  { name: 'Brussels', category: 'ATP 250', surface: 'hard', indoor: true, country: 'BE', tournamentKeys: ['3669'], listUnrated: true },
+  { name: 'Lyon (France)', category: 'ATP 250', surface: 'hard', indoor: true, country: 'FR', tournamentKeys: ['14763'], firstEdition: 2026, pointsKey: 'lyon', listUnrated: true, altitude: 191 },   // LDLC Arena, Décines-Charpieu (EU-DEM ground height)
+  { name: 'Brussels', category: 'ATP 250', surface: 'hard', indoor: true, country: 'BE', tournamentKeys: ['3669'], listUnrated: true, altitude: 75 },   // Brussels Expo, Heysel (EU-DEM ground height; the site slopes 72–83 m)
   { name: 'Gstaad', category: 'ATP 250', surface: 'clay', indoor: false, country: 'CH' },
   { name: 'Bastad', category: 'ATP 250', surface: 'clay', indoor: false, country: 'SE' },
   { name: 'Newport', category: 'ATP 250', surface: 'grass', indoor: false, country: 'US' },
@@ -24288,6 +24396,8 @@ const TOURNAMENT_CITY = { 'Lyon (France)': 'Lyon', 'Australian Open': 'Melbourne
 const TOURNAMENT_COUNTRY_SHORT = { GB: 'UK', US: 'USA', AE: 'UAE' };
 function tournamentLocation(cat){
   if (!cat || !cat.name) return null;
+  // shortcut: the Next Gen Finals keep the data key "Jeddah" (2023-2025) but are played in Italy from 2026; make the catalog year-aware if a second event moves
+  if (cat.name === 'Jeddah') return 'Reggio Calabria, Italy';
   const city = TOURNAMENT_CITY[cat.name] || cat.name;
   let country = cat.country ? TOURNAMENT_COUNTRY_SHORT[cat.country] || null : null;
   if (!country && cat.country) { try { country = new Intl.DisplayNames(['en'], { type: 'region' }).of(cat.country); } catch (e) { country = null; } }
@@ -25687,6 +25797,22 @@ function tourxQuoteClean(qt){
     out.text = parts.join(' ');
   }
   out.text = out.text.replace(/^(?:[,;:]|\.(?!\.))\s*/, '').replace(/\s+/g, ' ').trim();   // a lone leading ". " — an ellipsis stays
+  // owner 2026-12-13: no dashes in a shown note; each one becomes the punctuation that reads best there. A number range
+  // keeps a hyphen; two dashes in one sentence (an aside) are commas; before a full clause a full stop; before a list or
+  // an instruction a colon; else a comma. Punctuation only, the words stay the player's.
+  out.text = out.text.replace(/(\d)\s*[—–]\s*(\d)/g, '$1-$2').replace(/(?:[^.!?…]|\.(?=\d))*(?:[.!?…]+|$)/g, sen => {   // a decimal point does not end a sentence
+    const D = /\s*[—–]\s*|\s+-\s+/g, n = (sen.match(D) || []).length;
+    if (n !== 1) return sen.replace(D, ', ');
+    return sen.replace(D, (m, at) => {
+      const rest = sen.slice(at + m.length), seg = rest.split(/[,;:.!?…]/)[0].trim();
+      if (/^(?:and|but|so|because|which|especially|even|with|like|kind of|still|both|coming|very|definitely|or|as|although|while)\b/i.test(seg)) return ', ';
+      if (/^(?:I|it|we|you|they|he|she|there|this|that|these|those|here|sometimes)\b/i.test(seg)
+        || /\b(?:is|are|was|were|am|has|have|had|can|could|will|would|do|does|did|made|gives|allows|affects|spins|suits)\b|n[’\x27]t\b|[’\x27](?:s|re|ve|m|ll|d)\b/.test(seg)) return '.\u0001';
+      if (/^(?:take|introduce)\b/.test(seg) || /^[A-Z]/.test(seg) || (seg.split(/\s+/).length <= 3 && rest.slice(rest.indexOf(seg) + seg.length, rest.indexOf(seg) + seg.length + 1) === ',')) return ': ';
+      return ', ';
+    });
+  }).replace(/\u0001\s*(\S)/g, (m, c) => ' ' + c.toUpperCase()).replace(/\u0001/g, '')
+    .replace(/([,;:!?…])\s*,\s*/g, '$1 ').replace(/^,\s*|,\s*$/g, '').replace(/\s+/g, ' ').trim();
   if (/[\x22“”]/.test(out.text)) out.unsafe.push('quote mark left inside');
   let ctx = lead || saidCtx || dlCtx;
   if (/^On\b/.test(ctx)) ctx = 'o' + ctx.slice(1);
@@ -29598,8 +29724,10 @@ window.DatabaseTab = (function(){
   // ---------- data ----------
   function loadBase(){
     if(basePromise) return basePromise;
-    basePromise = fetch(BASE_URL,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .then(function(j){ RAW=j; DATA=dbFigureView(j); M=j.meta; return j; })
+    // owner 2026-12-12: the day the archive file was last rebuilt (its Last-Modified) decides "updates pending"
+    basePromise = fetch(BASE_URL,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status);
+        var lm=Date.parse((r.headers && r.headers.get && r.headers.get('last-modified'))||'');   // a reply with no headers (older browsers' cache, the tests' stub) just has no date
+        return r.json().then(function(j){ RAW=j; DATA=dbFigureView(j); M=j.meta; if(!isNaN(lm)) M.servedAt=new Date(lm).toISOString(); return j; }); })
       .catch(function(e){ basePromise=null; throw e; });   // a transient failure must stay retryable
     return basePromise;
   }
@@ -29635,7 +29763,8 @@ window.DatabaseTab = (function(){
       fetch(RETIRED_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
       // Elo (games won), owner 13 Dec 2026: our own second rating (tools/build-games-elo.mjs). Missing = dashes.
       fetch(ELOG_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
-    ]).then(function(a){ RAT=a[0]; ELO=a[1]; RETIRED=ratRetiredSet(a[2]); ELOG=a[3]; return a; })
+    ]).then(function(a){ RAT=a[0]; (RAT.players||[]).forEach(function(p){ if(p.rank>=9999) p.rank=null; });   // the store's 9999 = no ranking: never shown as a rank chip
+      ELO=a[1]; RETIRED=ratRetiredSet(a[2]); ELOG=a[3]; return a; })
       .catch(function(e){ ratPromise=null; throw e; });   // transient failures stay retryable
     return ratPromise;
   }
@@ -30348,7 +30477,7 @@ window.DatabaseTab = (function(){
   }
   function resetFilters(){
     state.levels=null; state.surfaces=null; state.rounds=null; state.swings=null; state.circuits=null;
-    state.fadeMode='fade'; state.fadeRole='all'; state.fadeQ=''; state.fadePin=null; state.fadeAll=false; state.fadeTop=0; state.fadeMin=''; state.fadeSort='y';
+    state.fadeMode='fade'; state.fadeRole='all'; state.fadeQ=''; state.fadePin=null; state.fadeAll=false; state.fadeTop=0; state.fadeMin=''; state.fadeSort='y'; state.fadeWin='w52'; state.fadePlay='all';
     if(state.view==='fade' && M && M.rounds.indexOf('1st Round')>=0) state.rounds=new Set([M.rounds.indexOf('1st Round')]);   // CHANGES §7.1
     state.yearMin=null; state.yearMax=null;
     state.tq=''; state.pq=''; state.menu=null; state.menuQ='';
@@ -30408,7 +30537,7 @@ window.DatabaseTab = (function(){
       box.appendChild(chip);
     });
     if(o.picks.length>=o.cap){
-      box.appendChild(el('span','db-capnote',esc(o.capNote)));
+      if(o.capNote) box.appendChild(el('span','db-capnote',esc(o.capNote)));
     } else {
       var inp=el('input'); inp.type='text';
       inp.placeholder = o.picks.length ? o.placeholder2 : o.placeholder;
@@ -30536,13 +30665,16 @@ window.DatabaseTab = (function(){
       if(lvOpts) zR.appendChild(trigger('Level', countOf(state.levels, lvOpts), !!state.levels, 'level', function(){ return multiMenu(lvOpts, state.levels, function(s){state.levels=s;}); }, function(){ state.levels=null; }));
       zR.appendChild(trigger('Surface', countOf(state.surfaces, allOpts(M.surfaces)), !!state.surfaces, 'surface', function(){ return multiMenu(allOpts(M.surfaces), state.surfaces, function(s){state.surfaces=s;}); }, function(){ state.surfaces=null; }));
       // locked design 2026-11-26: Fade finder only, a single-pick Rank (this week's ATP ranking); the picked one again clears it
+      if(state.view==='fade') zR.appendChild(trigger('Playing', state.fadePlay==='soon'?'Today or tomorrow':state.fadePlay==='entered'?'Entered':'All', !!state.fadePlay && state.fadePlay!=='all', 'play', function(){
+        return singleMenu([['soon','Match today or tomorrow'],['entered','Entered in a tournament']], state.fadePlay||'all', function(v){ state.fadePlay = state.fadePlay===v ? 'all' : v; state.fadeAll=false; }); }, function(){ state.fadePlay='all'; }));
       if(state.view==='fade') zR.appendChild(trigger('Rank', state.fadeTop?'Top '+state.fadeTop:'All', !!state.fadeTop, 'rank', function(){
         return singleMenu([[25,'Top 25'],[50,'Top 50'],[100,'Top 100']], state.fadeTop||0, function(v){ state.fadeTop = state.fadeTop===v ? 0 : v; state.fadeAll=false; }); }, function(){ state.fadeTop=0; }));
       var rdOpts=roundOpts();   // null => dictionary moved; drop the control and the filter with it
       if(!rdOpts) state.rounds=null;
       if(rdOpts) zR.appendChild(trigger('Round', countOf(state.rounds, rdOpts), !!state.rounds, 'round', function(){ return multiMenu(rdOpts, state.rounds, function(s){state.rounds=s;}, true); }, function(){ state.rounds=null; }));
       zR.appendChild(trigger('Swing', countOf(state.swings, DB3_SWINGS), !!state.swings, 'swing', function(){ return multiMenu(DB3_SWINGS, state.swings, function(s){state.swings=s;}); }, function(){ state.swings=null; }));
-      zR.appendChild(yearControl());
+      // owner 2026-12-12: no Years on the Edge finder (its window switch covers time); a pick from another view is cleared
+      if(state.view==='fade'){ state.yearMin=null; state.yearMax=null; } else zR.appendChild(yearControl());
     } else if(state.view==='tournaments' && !(I && I.lockSubject)){
       // TEN-399 item 5 · Compare events. The subject is the chips-and-search box: the
       // event chip sits INSIDE the box (so a long name never adds a row to the bar and
@@ -30565,9 +30697,8 @@ window.DatabaseTab = (function(){
         onPick:function(e){ addTournPick(e); state.tq=''; },
         onRemove:function(label){ removeTournPick(label); }
       }));
-      var lvOptsT=tourLevelOpts(); if(!lvOptsT) state.levels=null;
-      if(lvOptsT) zR.appendChild(trigger('Level', countOf(state.levels, lvOptsT), !!state.levels, 'level', function(){ return multiMenu(lvOptsT, state.levels, function(s){state.levels=s;}); }, function(){ state.levels=null; }));
-      zR.appendChild(trigger('Surface', countOf(state.surfaces, allOpts(M.surfaces)), !!state.surfaces, 'surface', function(){ return multiMenu(allOpts(M.surfaces), state.surfaces, function(s){state.surfaces=s;}); }, function(){ state.surfaces=null; }));
+      // owner 2026-12-12: no Level and no Surface here, the picked event already fixes both; a Tour-view pick is cleared
+      state.levels=null; state.surfaces=null;
       var rdOptsT=roundOpts();
       if(!rdOptsT) state.rounds=null;
       if(rdOptsT) zR.appendChild(trigger('Round', countOf(state.rounds, rdOptsT), !!state.rounds, 'round', function(){ return multiMenu(rdOptsT, state.rounds, function(s){state.rounds=s;}, true); }, function(){ state.rounds=null; }));
@@ -30600,7 +30731,7 @@ window.DatabaseTab = (function(){
       // ("Two players maximum"), then Surface · Period · Tournament · Side. The design has no Level control here.
       var _picks=[state.player, state.player2].filter(Boolean);
       zL.appendChild(chipSearch({
-        picks:_picks, cap:2, capNote:'Two players maximum', noun:'player',
+        picks:_picks, cap:2, noun:'player',   // owner 2026-12-12: no cap note here, it pushed the filters onto a second line
         placeholder:'Search players\u2026', placeholder2:'Compare with\u2026', query:state.pq,
         pending:!playerIndex,
         onInput:function(v){ state.pq=v; },
@@ -30614,17 +30745,10 @@ window.DatabaseTab = (function(){
       var SURF=[[null,'All']].concat(M.surfaces.map(function(s,i){return [i,s];}));
       zR.appendChild(trigger('Surface', state.psurf==null?'All':M.surfaces[state.psurf], state.psurf!=null, 'psurf', function(){
         return singleMenu(SURF, state.psurf, function(v){ state.psurf=v; }, false); }));
-      // founder design 2026-11-20: the Period menu is replaced by the Fade finder's Years range + a Last 52 weeks · Career
-      // switch. Career (default) resets the years; Last 52 weeks greys the years; picking a year turns both off.
-      var yc=yearControl(); if(state.period==='w52') yc.classList.add('dim'); zR.appendChild(yc);
-      var yMoved=state.yearMin!=null || state.yearMax!=null, pw=el('div','db3-psw');
-      [['w52','Last 52 weeks'],['all','Career']].forEach(function(o){
-        var on = o[0]==='w52' ? state.period==='w52' : state.period!=='w52' && !yMoved;
-        var b=el('button', on?'on':null, o[1]); b.type='button'; b.setAttribute('aria-pressed', on?'true':'false');
-        b.onclick=function(){ state.period=o[0]; if(o[0]==='all'){ state.yearMin=null; state.yearMax=null; } render(); };
-        pw.appendChild(b);
-      });
-      zR.appendChild(pw);
+      // owner 2026-12-12: the Last 52 weeks · Career switch left this row (one line of filters); the window now sits in the
+      // odds band box (db3BandBox). A saved Last 52 weeks pick is dropped so it never filters the page unseen.
+      state.period='all';
+      zR.appendChild(yearControl());
       state.plevel=null;
       var lvP=tourLevelOpts(); if(!lvP) state.plevs=null;
       if(lvP) zR.appendChild(trigger('Level', countOf(state.plevs, lvP), !!state.plevs, 'plev', function(){ return multiMenu(lvP, state.plevs, function(st){ state.plevs=st; }); }, function(){ state.plevs=null; }));
@@ -31359,10 +31483,10 @@ window.DatabaseTab = (function(){
     var board=state.ratBoard, card=el('div','db2-card db2-rboard');
     var pool = board==='overview' ? ratPool() : ratBoardPool(board);
     var head=el('div','db2-rbhead');
-    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+' · all players'+((board==='overview'||board==='elo') && state.ratElo==='games' ? ' · Elo (games won)'+(ELOG?', results to '+esc(ELOG.through):': not built yet') : '')+'</div>'));
+    head.appendChild(el('div','', '<div class="db2-ttl">Player ratings</div><div class="db2-sub">'+fmtInt(pool.length)+' '+(pool.length===1?'player':'players')+' · '+db2RatPeriod()+' · '+db2RatSurfWord()+((board==='overview'||board==='elo') && state.ratElo==='games' ? ' · Elo (games won)'+(ELOG?', results to '+esc(ELOG.through):': not built yet') : '')+'</div>'));
     var hr=el('div','db2-rbhr'), trk=el('span','db2-track db2-rbtrack');
     DB2_RBOARDS.forEach(function(t){ var b=el('button','db2-pill db2-rbpill'+(board===t[0]?' on':''), t[1]); b.type='button';
-      b.onclick=function(){ state.ratBoard=t[0]; state.r2Sort=null; state.r2Dir='desc'; render(); }; trk.appendChild(b); });
+      b.onclick=function(){ state.ratBoard=t[0]; state.ratShow=0; state.r2Sort=null; state.r2Dir='desc'; render(); }; trk.appendChild(b); });
     hr.appendChild(trk);
     // Elo switch (owner 13 Dec 2026): the weekly list, or our own Elo that counts games won. Only where Elo shows.
     if(board==='overview' || board==='elo'){
@@ -31387,6 +31511,14 @@ window.DatabaseTab = (function(){
   function db2HeadPlayer(){ return el('span','db2-rh db2-rhp','<span>Player</span><span class="m">Field median</span>'); }
   // owner 2026-12-01: the head reads "Matches" (was "n"); its column is 60px (was 40) on both boards
   function db2HeadN(med){ return el('span','db2-rh db2-rhn','<span>Matches</span>'+db2MedChip(med)); }
+  // owner 2026-12-12: a board lists 50 players, then "Show 50 more players"; sorting and medians use the whole field
+  var DB2_RAT_PAGE=50;
+  function db2RatShown(){ return state.ratShow || DB2_RAT_PAGE; }
+  function db2RatMore(sc, total){
+    var left=total-db2RatShown(); if(left<=0) return;
+    var mo=el('div','db3-more','Show '+Math.min(DB2_RAT_PAGE, left)+' more '+(left===1?'player':'players'));
+    mo.onclick=function(){ state.ratShow=db2RatShown()+DB2_RAT_PAGE; render(); }; sc.appendChild(mo);
+  }
   function db2RatOverview(pool){
     var cols=[['elo','Elo','Elo, current surface'],['serve','Serve','Serve rating'],['return','Return','Return rating'],['up','Under pressure','Under-pressure rating']];
     var key=state.r2Sort||'elo', dir=state.r2Dir||'desc';
@@ -31401,7 +31533,7 @@ window.DatabaseTab = (function(){
     cols.forEach(function(c){ var m=db2Med(pool.map(function(p){ return db2RatOverVal(p,c[0]); }));
       hd.appendChild(db2SortHead(c[1], c[0], c[2], key===c[0], dir, function(){ state.r2Dir = key===c[0] ? (dir==='desc'?'asc':'desc') : 'desc'; state.r2Sort=c[0]; render(); }, m==null?'—':String(Math.round(m)), true)); });
     t.appendChild(hd);
-    rows.forEach(function(o,i){
+    rows.slice(0, db2RatShown()).forEach(function(o,i){
       var p=o.p, on=state.ratSel.indexOf(p.name)>=0, r=el('div','db2-rrow'+(on?' on':'')); r.style.gridTemplateColumns=tpl;
       r.appendChild(db2PickBtn(p));
       r.appendChild(el('span','db2-rrank'+(i<3?' top':''),String(i+1)));
@@ -31410,7 +31542,7 @@ window.DatabaseTab = (function(){
       cols.forEach(function(c){ var v=db2RatOverVal(p,c[0]), s=el('span','db2-rv'+(v==null?' dash':''), v==null?'—':String(Math.round(v))); s.title=c[2]+' · '+p.name; r.appendChild(s); });
       t.appendChild(r);
     });
-    sc.appendChild(t); return sc;
+    sc.appendChild(t); db2RatMore(sc, rows.length); return sc;
   }
   function db2RatBoard(pool, board){
     var B=RAT_BOARDS[board], key=state.r2Sort||'rtg', dir=state.r2Dir||'desc';
@@ -31430,7 +31562,7 @@ window.DatabaseTab = (function(){
     heads.forEach(function(c){ var m=db2Med(pool.map(function(p){ return valOf(p,c.k); }));
       hd.appendChild(db2SortHead(c.h, c.k, c.full, sortK===c.k, dir, function(){ state.r2Dir = sortK===c.k ? (dir==='desc'?'asc':'desc') : 'desc'; state.r2Sort=c.k; render(); }, fmt(c,m), false)); });
     t.appendChild(hd);
-    rows.forEach(function(o,i){
+    rows.slice(0, db2RatShown()).forEach(function(o,i){
       var p=o.p, on=state.ratSel.indexOf(p.name)>=0, r=el('div','db2-rrow'+(on?' on':'')); r.style.gridTemplateColumns=tpl;
       r.appendChild(db2PickBtn(p));
       r.appendChild(el('span','db2-rrank'+(i<3?' top':''),String(i+1)));
@@ -31442,7 +31574,7 @@ window.DatabaseTab = (function(){
         var s=el('span','db2-rv'+(ci===0?' rtg':'')+(v==null?' dash':'')+(c.sgn && v!=null ? (Math.round(v)>=DB2_VSPK_RED ? ' vspk' : ' vspk red') : ''), fmt(c,v)); s.title=c.full+' · '+p.name; r.appendChild(s); });
       t.appendChild(r);
     });
-    sc.appendChild(t); return sc;
+    sc.appendChild(t); db2RatMore(sc, rows.length); return sc;
   }
   // Compare card (L256-313). One period (the control's); the best of each row white 800, every other cell its gap in red.
   function db2RatCompare(){
@@ -32017,11 +32149,13 @@ window.DatabaseTab = (function(){
   function lnKeyForName(nm){
     try {
       var _ppR = (typeof ppRosterMap === 'function' ? ppRosterMap() : (typeof playerProfiles !== 'undefined' ? playerProfiles : null));
-      if (!_ppR) return null;
-      for (var k in _ppR){
+      for (var k in (_ppR||{})){
         var p=_ppR[k];
         if (p && p.name === nm) return String(k);
       }
+      // the profile file can lack a rated player (Sinner, 12 Dec 2026): the ratings list carries the same key
+      var r=ratRoster().filter(function(x){ return x.name===nm; })[0];
+      if (r && r.key!=null) return String(r.key);
     } catch(e){}
     return null;
   }
@@ -32042,9 +32176,13 @@ window.DatabaseTab = (function(){
   // TEN-260 · when the field file is loaded, "Last 52" is ITS cutoff, so the
   // subject's rate and the field it is ranked in are cut on the same day. The
   // pipeline rebuilds the file every tick, so this is at most one tick old.
-  function lnCutoff(){ return (LNF && LNF.l52Cutoff) || new Date(Date.now() - 364*864e5).toISOString().slice(0,10); }
+  // owner 2026-12-12: 'l24' = the last 24 months (728 days), cut from the field file's own date like the 52 weeks
+  function lnCutoff(scope){
+    if(scope==='l24') return (LNF && LNF.l24Cutoff) || new Date(Date.now() - 728*864e5).toISOString().slice(0,10);
+    return (LNF && LNF.l52Cutoff) || new Date(Date.now() - 364*864e5).toISOString().slice(0,10);
+  }
   function lnPartition(rows, surf, scope){
-    var cut = scope==='l52' ? lnCutoff() : null;
+    var cut = scope==='l52' || scope==='l24' ? lnCutoff(scope) : null;
     var scoped = rows.filter(function(r){
       if (r && (r.walkover || r.unconfirmed)) return false;   // founder 2026-10-22: listed elsewhere, never a Lines match
       if (cut && !(r.date && String(r.date) >= cut)) return false;
@@ -32174,6 +32312,12 @@ window.DatabaseTab = (function(){
   var DB2_LN_FULL=10;                  // a rate at full weight from 10 matches (5-9 muted, under LN_MIN_N a dash)
   function db2LnFam(f){ return f.replace('Games','Game'); }
   function db2LnIsL(lab){ return lab.charAt(0)==='−' || lab.indexOf('over')===0; }
+  // owner 2026-12-12: as favourite nobody is offered a +handicap on him (as underdog, a −handicap); totals always count
+  function db2LnPlayable(fam, lab, side){
+    if(fam==='Total games' || side==='all' || !side || (side==='fav') === db2LnIsL(lab)) return true;
+    // measured on 3,016 Bet105 matches (12 Dec 2026): near even money the other side's game line is offered, up to 1.5
+    return fam==='Games handicap' && db2LnMag(lab)<=1.5;
+  }
   function db2LnMag(lab){ return parseFloat(lab.replace(/[^0-9.]/g,' ').trim()); }
   function db2LnBet(fam, lab){ var v=db2LnMag(lab), L=db2LnIsL(lab); return fam==='Total games' ? (L?'Over ':'Under ')+v : (L?'−':'+')+v; }
   function db2LnLevelOf(r){
@@ -32204,12 +32348,13 @@ window.DatabaseTab = (function(){
   function db2LnFilterCount(){ return (state.lnSurf!=='All'?1:0)+(state.lnBand!=null?1:0)+(state.lnArch?1:0)+(state.lnLevel?1:0)+DB2_LN_FAMS.filter(function(f){ return state.lnHide[f]; }).length; }
   function db2LnPool(name, rows){
     var pools=lnPools(rows||[], state.lnSurf, state.lnScope), pool=pools.byFmt[state.lnFmt]||[];
-    var needPx=db2LnNeedsPx(), px=needPx ? db2LnPrice(name, rows||[]) : null, bd=db2LnBandDef();
-    if(needPx && !px) return { pending:true, pool:[] };
+    var needPx=db2LnNeedsPx(), px=db2LnPrice(name, rows||[]), bd=db2LnBandDef();   // every match needs its closing price: the comparison is by price
+    if(!px) return { pending:true, pool:[] };
     var lvlOk = state.lnLevel && ((state.lnFmt==='bo5') === (state.lnLevel==='Grand Slam')) ? state.lnLevel : null;
     var out=pool.filter(function(r){
+      var q=px.get(r); if(!q) return false;
       if(needPx){
-        var q=px.get(r); if(!q || q.p===q.op) return false;
+        if(q.p===q.op) return false;
         var fav=q.p<q.op;
         if(state.lnSide==='fav' && !fav) return false;
         if(state.lnSide==='dog' && fav) return false;
@@ -32222,64 +32367,55 @@ window.DatabaseTab = (function(){
     });
     return { pending:false, pool:out };
   }
-  function db2LnFieldOK(){ return state.lnSide==='all' && state.lnBand==null && !state.lnArch && !state.lnLevel; }
-  // Founder review 2026-11-18 ("Field / Edge empty under As favourite: not normal, fix it"): the field under the side, price
-  // band, opponent archetype and level filters. lines-field-cuts.json (tools/build-lines-field-cuts.mjs, pipeline) runs
-  // db2LnCutTally below over every roster player in headless Chrome, so a cut is counted by the page's own join, archetype
-  // and level rules. Cut key = fmt|surf|scope|P|X: P = fav / dog / fav:i / dog:i (the band, DB2_BANDS index), X = - /
-  // a:i (DB2_LN_ARCH) / l:i (DB2_LN_LEVELS). Archetype AND level together have no cut: a dash. Loaded only while a cut is on.
-  var LNC=null, lncPromise=null, LNC_URL='./lines-field-cuts.json';
-  function loadLinesFieldCuts(){
-    if(LNC) return Promise.resolve(LNC);
-    if(lncPromise) return lncPromise;
-    lncPromise=fetch(LNC_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(j && j.cuts) LNC=j; lncPromise=null; return LNC; }).catch(function(){ lncPromise=null; return null; });
-    return lncPromise;
+  // owner 2026-12-12 ("a favourite like Zverev will always do better than the field"): each line is measured against players
+  // at the same closing match price. DB2_LN_PXT[fmt].t[bucket][i] = cover per mille of line labels[i] over every roster
+  // player's priced matches (-1 under 30 matches); bucket = his no-margin win chance in steps of 5 points.
+  // shortcut: a fixed measurement (12 Dec 2026, DatabaseTab.lnPxTally over the roster), re-measure when the archive has grown a season.
+  var DB2_LN_PXT={"bo3":{"labels":["−1 games","−1.5 games","−2 games","−2.5 games","−3 games","−3.5 games","−4 games","−4.5 games","−5.5 games","−6.5 games","+1 games","+1.5 games","+2 games","+2.5 games","+3 games","+3.5 games","+4 games","+4.5 games","+5.5 games","+6.5 games","−1.5 sets","+1.5 sets","over 20","over 20.5","over 21","over 21.5","over 22","over 22.5","over 23","over 23.5","over 24","over 24.5","under 20","under 20.5","under 21","under 21.5","under 22","under 22.5","under 23","under 23.5","under 24","under 24.5"],"t":[[36,36,24,24,24,24,12,12,12,12,36,36,37,48,51,108,117,181,337,542,24,193,338,313,278,265,218,205,165,157,146,145,662,687,722,735,782,795,835,843,854,855],[63,62,55,55,37,36,26,26,18,13,81,91,96,140,150,208,231,309,465,655,36,260,430,392,355,335,301,286,255,244,236,234,570,608,645,665,699,714,745,756,764,766],[111,110,90,88,65,63,39,38,20,12,140,151,158,194,210,269,314,412,566,702,69,311,505,465,431,405,346,314,283,271,258,254,495,535,569,595,654,686,717,729,742,746],[160,156,130,127,106,103,68,65,38,18,203,222,234,274,300,361,420,502,644,780,92,388,569,524,494,465,418,385,348,329,320,316,431,476,506,535,582,615,652,671,680,684],[201,196,166,160,125,120,83,79,47,26,252,279,295,335,368,425,485,549,694,796,118,462,611,562,534,503,464,429,396,374,367,362,389,438,466,497,536,571,604,626,633,638],[257,250,219,211,171,163,114,108,67,39,322,346,364,394,435,488,554,606,729,831,155,531,643,595,571,539,503,467,432,405,395,389,357,405,429,461,497,533,568,595,605,611],[295,287,258,247,208,198,146,137,80,42,355,376,398,430,472,518,589,639,747,842,186,549,640,587,562,530,492,456,424,400,390,383,360,413,438,470,508,544,576,600,610,617],[357,346,316,302,256,241,178,165,105,60,426,444,468,495,538,575,647,687,792,874,223,610,665,612,590,559,520,479,449,424,414,406,335,388,410,441,480,521,551,576,586,594],[411,397,367,350,303,282,215,197,124,73,483,501,527,550,595,626,697,727,816,890,259,661,677,624,603,571,535,493,462,435,425,418,323,376,397,429,465,507,538,565,575,582],[462,445,415,393,348,324,256,233,153,87,531,548,576,596,643,670,743,768,844,905,292,697,684,628,608,577,539,494,465,440,431,425,316,372,392,423,461,506,535,560,569,575],[515,495,469,446,398,367,295,266,183,113,585,599,629,647,694,715,778,796,867,927,338,736,683,631,610,578,541,498,466,438,428,420,317,369,390,422,459,502,534,562,572,580],[553,535,510,485,442,408,336,300,201,122,626,639,671,686,732,749,809,823,889,937,370,765,672,619,596,563,525,483,452,426,418,411,328,381,404,437,475,517,548,574,582,589],[617,598,575,544,501,458,389,345,234,147,679,689,720,732,775,788,844,855,908,946,425,800,650,598,575,543,505,467,435,411,400,393,350,402,425,457,495,533,565,589,600,607],[673,653,633,599,560,510,446,394,276,179,730,738,765,774,811,819,868,875,924,959,471,828,626,580,554,521,483,447,413,389,378,371,374,420,446,479,517,553,587,611,622,629],[721,698,684,653,621,567,506,444,318,201,777,783,809,815,852,859,901,905,942,968,519,861,601,551,524,494,457,426,394,373,361,355,399,449,476,506,543,574,606,627,639,645],[794,769,756,716,691,633,583,512,369,248,837,840,861,865,895,899,931,933,961,979,582,901,563,518,488,459,421,392,361,343,332,327,437,482,512,541,579,608,639,657,668,673],[838,819,811,775,755,694,649,567,425,291,876,878,897,900,918,920,947,949,970,985,652,922,507,467,436,412,366,339,308,295,285,282,493,533,564,588,634,661,692,705,715,718],[918,907,904,871,862,806,779,682,545,395,936,936,944,944,956,957,972,973,984,991,758,960,406,374,337,319,271,253,229,221,208,205,594,626,663,681,729,747,771,779,792,795],[954,945,944,921,917,879,867,792,662,513,968,968,971,971,979,979,986,987,993,998,841,982,291,272,230,218,182,174,151,147,137,136,709,728,770,782,818,826,849,853,863,864],[970,966,966,966,965,936,931,862,734,562,980,980,983,983,990,990,997,997,997,997,862,987,268,249,201,189,157,152,128,125,119,118,732,751,799,811,843,848,872,875,881,882]]},"bo5":{"labels":["−2.5 games","−3.5 games","−4.5 games","−5.5 games","−6.5 games","−7.5 games","+2.5 games","+3.5 games","+4.5 games","+5.5 games","+6.5 games","+7.5 games","−2.5 sets","+2.5 sets","over 34.5","over 37.5","over 40.5","under 34.5","under 37.5","under 40.5"],"t":[[18,18,18,6,6,6,42,42,48,125,202,286,6,274,232,137,101,768,863,899],[31,25,20,14,8,6,70,84,134,204,277,389,0,361,333,232,140,667,768,860],[76,61,42,37,24,20,161,188,232,325,423,545,27,489,445,364,279,555,636,721],[95,88,77,58,40,27,212,260,305,377,456,565,32,565,515,427,337,485,573,663],[188,148,120,99,73,42,325,355,426,511,584,645,54,614,548,471,367,452,529,633],[185,154,125,96,55,43,346,397,459,543,666,750,53,671,615,517,425,385,483,575],[244,208,164,137,91,62,368,432,502,575,637,728,84,712,612,539,432,388,461,568],[331,301,251,189,152,94,457,494,554,605,683,789,124,731,609,503,416,391,497,584],[325,280,242,204,149,109,502,547,597,654,744,803,152,773,626,521,424,374,479,576],[416,382,319,256,186,114,587,615,678,744,792,849,151,823,688,580,464,312,420,536],[422,391,325,273,210,155,586,632,684,739,796,871,184,805,638,526,417,362,474,583],[537,496,437,366,283,209,684,717,755,793,848,895,247,843,589,470,378,411,530,622],[535,495,444,384,292,204,685,713,759,808,854,898,275,884,606,502,424,394,498,576],[648,593,522,444,363,249,763,801,847,872,908,935,300,906,597,509,400,403,491,600],[672,632,565,486,383,276,827,860,891,910,950,965,328,950,600,512,409,400,488,591],[729,705,638,564,473,399,848,881,905,924,937,963,456,954,501,427,319,499,573,681],[818,769,724,653,547,407,922,924,936,942,962,980,453,971,516,427,318,484,573,682],[840,817,771,685,558,431,919,935,952,963,977,983,500,979,460,367,265,540,633,735],[930,922,883,799,717,578,971,977,984,992,994,998,654,990,318,232,148,682,768,852],[964,964,956,908,845,765,984,984,988,996,996,996,785,996,179,112,76,821,888,924]]}};
+  // the main game line Bet105 hung at each bucket (median of 5,751 main lines, 24 Oct - 12 Dec 2026): an estimate, best of 3 only
+  var DB2_LN_OWN=[7.5,7,6,5.5,5,4.5,3.5,3,2,1,-1,-2,-3,-3.5,-4,-5,-5.5,-6,-7,-7.5];
+  function db2LnBk(q){ var a=1/q.p, b=1/q.op; return Math.min(19, Math.floor(a/(a+b)*20)); }
+  function db2LnPxIdx(fmt, label){ var T=DB2_LN_PXT[fmt]; return T ? T.labels.indexOf(label) : -1; }
+  // his cover and the expected cover over the same matches: those with a closing price and enough comparison matches
+  function db2LnExp(pool, spec, px){
+    var T=DB2_LN_PXT[state.lnFmt], i=db2LnPxIdx(state.lnFmt, spec[0]); if(!px || i<0) return null;
+    var n=0, hit=0, e=0;
+    pool.forEach(function(r){
+      var q=px.get(r), h=q && lnHit(r, spec[1], spec[2]); if(!h || h.hit===null) return;
+      var row=T.t[db2LnBk(q)], v=row ? row[i] : -1; if(!(v>=0)) return;
+      n++; if(h.hit) hit++; e+=v/10;
+    });
+    return n ? { n:n, hit:hit, exp:e/n } : null;
   }
-  function db2LnCutKey(){
-    var P = state.lnBand!=null ? state.lnBand.replace('|',':') : state.lnSide!=='all' ? state.lnSide : 'all';
-    // founder 2026-11-27 ("Build it!"): archetype and level together have their own cut, X = a:i+l:j
-    var ak = state.lnArch ? 'a:'+DB2_LN_ARCH.indexOf(state.lnArch) : null, lk = state.lnLevel ? 'l:'+DB2_LN_LEVELS.indexOf(state.lnLevel) : null;
-    var X = ak && lk ? ak+'+'+lk : ak || lk || '-';
-    return state.lnFmt+'|'+state.lnSurf+'|'+state.lnScope+'|'+P+'|'+X;
+  // his record against the line his match price implies: { w, l, p } (p = pushes)
+  function db2LnOwn(pool, px){
+    if(state.lnFmt!=='bo3' || !px) return null;
+    var o={ w:0, l:0, p:0 };
+    pool.forEach(function(r){ var q=px.get(r), h=q && lnHit(r, 'gm', DB2_LN_OWN[db2LnBk(q)]); if(!h) return; if(h.hit===null) o.p++; else if(h.hit) o.w++; else o.l++; });
+    return o.w+o.l+o.p ? o : null;
   }
-  function db2LnCutStats(label){
-    if(!LNC){ loadLinesFieldCuts().then(function(j){ if(j) render(); }); return null; }
-    var k=db2LnCutKey(); if(k && /\|dog:\d/.test(k) && LNC.dogBands!==DB2_BANDS.dog.length) return null;   // a file built on other underdog bands
-    var sl=k && LNC.cuts[k], d=sl && sl[label];
-    return d ? { median:d[0], size:d[1], rank:null } : null;
-  }
-  // One player's tally under every cut: { key: { lineLabel: [hit, n] } }, voids out (lnHit). Exported for the builder.
-  function db2LnCutTally(name, rows){
-    var px=db2LnPrice(name, rows||[]); if(!px) return null;
-    var out={}, cut=lnCutoff(), pools=lnPools(rows||[], 'All', 'career');
+  // the generator of DB2_LN_PXT: adds one player's priced matches to acc[fmt][bucket][i] = [hit, n]
+  function db2LnPxTally(name, rows, acc){
+    var px=db2LnPrice(name, rows||[]); if(!px) return false;
+    var pools=lnPools(rows||[], 'All', 'career');
     ['bo3','bo5'].forEach(function(fmt){
+      var specs=[]; DB2_LN_FAMS.forEach(function(f){ specs=specs.concat(LN_LADDERS[fmt][f]||[]); });
+      var A=acc[fmt]=acc[fmt]||{ labels:specs.map(function(x){ return x[0]; }), t:[] };
       pools.byFmt[fmt].forEach(function(r){
-        var q=px.get(r), Ps=[], Xs=['-'];
-        if(q && q.p!==q.op){ var sd=q.p<q.op?'fav':'dog'; Ps.push(sd); DB2_BANDS[sd].forEach(function(B,i){ if(db2InBand(B,q.p)) Ps.push(sd+':'+i); }); }
-        var ai=DB2_LN_ARCH.indexOf(db2LnArchOf(r)), li=DB2_LN_LEVELS.indexOf(db2LnLevelOf(r));
-        if(ai>=0) Xs.push('a:'+ai); if(li>=0) Xs.push('l:'+li); if(ai>=0 && li>=0) Xs.push('a:'+ai+'+l:'+li);
-        var surfs=['All'], sf=String(r.surface||'').toLowerCase(); ['Hard','Clay','Grass'].forEach(function(S){ if(S.toLowerCase()===sf) surfs.push(S); });
-        var scopes=['career']; if(r.date && String(r.date)>=cut) scopes.push('l52');
-        var hits=[]; LN_GROUPS.forEach(function(g){ (LN_LADDERS[fmt][g]||[]).forEach(function(spec){ var h=lnHit(r, spec[1], spec[2]); if(h && h.hit!==null) hits.push([spec[0], h.hit?1:0]); }); });
-        ['all'].concat(Ps).forEach(function(P){ Xs.forEach(function(X){ if(P==='all' && X==='-') return;
-          surfs.forEach(function(S){ scopes.forEach(function(sc){
-            var c=out[fmt+'|'+S+'|'+sc+'|'+P+'|'+X] || (out[fmt+'|'+S+'|'+sc+'|'+P+'|'+X]={});
-            hits.forEach(function(h){ var t=c[h[0]]||(c[h[0]]=[0,0]); t[0]+=h[1]; t[1]++; });
-          }); }); }); });
+        var q=px.get(r); if(!q) return; var b=db2LnBk(q), row=A.t[b]=A.t[b]||[];
+        specs.forEach(function(x,i){ var h=lnHit(r, x[1], x[2]); if(!h || h.hit===null) return; var c=row[i]=row[i]||[0,0]; c[1]++; if(h.hit) c[0]++; });
       });
     });
-    return out;
+    return true;
   }
   function db2LnMetric(pool, spec, name){
     var L=lnLine(pool, spec[1], spec[2]), n=L.n, rate=n ? L.hit/n*100 : null;
     var g = n===0 ? 'zero' : n<LN_MIN_N ? 'hard' : n<DB2_LN_FULL ? 'soft' : 'full';
-    var fs = rate==null ? null : db2LnFieldOK() ? lnFieldStats(state.lnFmt, spec[0], Math.round(rate*1000)/1000, name) : db2LnCutStats(spec[0]);
-    var fm = fs ? fs.median : null;
+    var X = rate==null ? null : db2LnExp(pool, spec, DB2_LN_PX[name]), fm = X ? X.exp : null;
     var show = g==='full' || g==='soft';
-    var delta = (show && fm!=null) ? (Math.round(rate*10)/10 - Math.round(fm*10)/10) : null;
+    var delta = (show && fm!=null) ? (Math.round(X.hit/X.n*100*10)/10 - Math.round(fm*10)/10) : null;
     return { spec:spec, n:n, hit:L.hit, voids:L.voids||0, rate:rate, g:g, show:show, field:fm, delta:delta, dv: delta,   /* founder 2026-11-18: comparison works on a small sample too (5-9 matches, muted) */
-             rank: fs ? fs.rank : null, size: fs ? fs.size : null, marg: L.margN ? L.marg/L.margN : null };
+             rank: null, size: X ? X.n : null, marg: L.margN ? L.marg/L.margN : null };
   }
   function db2LnPills(items, cur, onPick){
     var t=el('span','db2-track db2-lntrack');
@@ -32290,7 +32426,7 @@ window.DatabaseTab = (function(){
   // The filter row's right half (pills, Filters button, full-width panel). Called from renderFilters.
   function db2LnFilterRow(zR){
     zR.appendChild(db2LnPills([['bo3','Bo3'],['bo5','Bo5']], state.lnFmt, function(v){ state.lnFmt=v; if(state.lnLevel && ((v==='bo5')!==(state.lnLevel==='Grand Slam'))) state.lnLevel=null; }));
-    zR.appendChild(db2LnPills([['l52','Last 52 weeks'],['career','Career']], state.lnScope, function(v){ state.lnScope=v; }));
+    zR.appendChild(db2LnPills([['l52','Last 52 weeks'],['l24','Last 24 months'],['career','Career']], state.lnScope, function(v){ state.lnScope=v; }));
     zR.appendChild(db2LnPills([['all','All matches'],['fav','As favourite'],['dog','As underdog']], state.lnSide, function(v){ state.lnSide=v; state.lnBand=null; }));
     var n=db2LnFilterCount(), open=state.menu==='lnAll';
     var fb=el('button','db2-fbtn'+(open||n?' on':'')+(n?' dirty':'')); fb.type='button'; fb.setAttribute('data-menu','1');
@@ -32342,13 +32478,14 @@ window.DatabaseTab = (function(){
     ft.appendChild(rs); ft.appendChild(dn); p.appendChild(ft);
     return p;
   }
+  function db2LnScopeTxt(){ return state.lnScope==='l52' ? 'last 52 weeks' : state.lnScope==='l24' ? 'last 24 months' : 'career'; }
   function db2LnSub(nLines){
     var bd=db2LnBandDef();
     var ftxt=[bd ? bd.B[0].toLowerCase()+' '+(typeof sfOdds === 'function' ? sfOdds(+bd.B[1], bd.B[1], true) : bd.B[1])+(bd.B[2]==='+'?' +':' – '+(typeof sfOdds === 'function' ? sfOdds(+bd.B[2], bd.B[2], true) : bd.B[2])) : '', state.lnArch ? 'against '+state.lnArch : '', state.lnLevel||''].filter(Boolean).map(function(x){ return ' · '+x; }).join('');
-    return nLines+' lines · '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' · '+(state.lnSurf==='All'?'all surfaces':state.lnSurf.toLowerCase())+' · '+
-      (state.lnScope==='l52'?'last 52 weeks':'career')+' · '+(state.lnSide==='all'?'all matches':state.lnSide==='fav'?'as favourite':'as underdog')+ftxt;
+    return nLines+' lines · '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+(state.lnSurf==='All'?'':' · '+state.lnSurf.toLowerCase())+' · '+
+      db2LnScopeTxt()+(state.lnSide==='all'?'':state.lnSide==='fav'?' · as favourite':' · as underdog')+ftxt;
   }
-  var DB2_LN_HELP='How often the player covered each line. Lines are written as a bookmaker lists them: handicap lines read −2.5 or +2.5 under their family name, totals read Over or Under. Cover is his share of matches that covered the line; Field is the median cover of the tour field on that line, under the same filters (a player is in the field from '+LN_MIN_N+' matches on the line; the field size is on hover; archetype and level together have no field); Edge is Cover minus Field, in points. Lines are worked out from set scores, not from settled bets. Best of 3 and best of 5 are counted apart. A rate needs '+LN_MIN_N+' matches and is muted under '+DB2_LN_FULL+'. Click a line to see the matches behind it. Hover a row for his rank and average margin.';
+  var DB2_LN_HELP='How often the player covered each line. Lines are written as a bookmaker lists them: handicap lines read −2.5 or +2.5 under their family name, totals read Over or Under. Cover is his share of matches that covered the line; Expected is how often players at the same closing match price covered that line, averaged over his matches, so a strong favourite is measured against equally strong favourites; Edge is Cover minus Expected, in points. Against his own line counts his matches against the main game line his price implies, an estimate. Two players side by side are each measured against their own prices. Lines are worked out from set scores, not from settled bets. Best of 3 and best of 5 are counted apart. A rate needs '+LN_MIN_N+' matches and is muted under '+DB2_LN_FULL+'. Click a line to see the matches behind it. Hover a row for his average margin.';
   function db2LnMatches(pool, spec, fam){
     var rows=pool.map(function(r){ var h=lnHit(r, spec[1], spec[2]); return { r:r, ok: h ? h.hit : false }; })   // ok: true / false / null (push, void)
       .sort(function(a,b){ return String(b.r.date).localeCompare(String(a.r.date)); });
@@ -32398,7 +32535,7 @@ window.DatabaseTab = (function(){
       // owner 2026-12-01: the same centred start box as the Player view, with the four best-ranked players of the
       // ratings list (this week's standings, never a hand-picked list) as one-click starts
       var lp=el('div','db-prompt');
-      lp.innerHTML='<h3>Choose a player</h3><p>Search above to pick a player, and this tab will show how often he covered each handicap and total games line, against the field.</p>';
+      lp.innerHTML='<h3>Choose a player</h3><p>Search above to pick a player, and this tab will show how often he covered each handicap and total games line, against players at the same match price.</p>';
       var lq=((RAT && RAT.players)||[]).filter(function(x){ return x.rank!=null; }).sort(function(x,y){ return x.rank-y.rank; }).slice(0,4);
       if(lq.length) lp.appendChild(db2QuickPl(lq.map(function(x){ return { n:x.name, key:x.key, label:db2Disp(x.name) }; }),
         function(n){ state.lnSel=[n]; state.lnQ=''; render(); }));
@@ -32409,8 +32546,7 @@ window.DatabaseTab = (function(){
     var host=el('div'); card.appendChild(host);
     host.appendChild(el('div','db2-sub','Loading match rows…'));
     if(typeof playerStyles!=='undefined' && !playerStyles.byKey && typeof loadPlayerStyles==='function' && !DB2_LN_PX.__styles){ DB2_LN_PX.__styles=1; loadPlayerStyles().then(function(){ use(inst); if(state.view==='lines') render(); }); }
-    var needPx=db2LnNeedsPx();
-    var jp = needPx && (typeof _sfDbJoinSt==='undefined' || _sfDbJoinSt!=='ready') && typeof sfDbJoinLoad==='function' ? sfDbJoinLoad() : null;
+    var jp = (typeof _sfDbJoinSt==='undefined' || _sfDbJoinSt!=='ready') && typeof sfDbJoinLoad==='function' ? sfDbJoinLoad() : null;
     Promise.all([loadLinesField(), jp].concat(picks.map(function(nm){ var k=lnKeyForName(nm); return k ? loadCareerHistory(k) : Promise.resolve(null); })))
       .then(function(rs){
         use(inst); if(state.view!=='lines' || state.lnSel.slice(0,3).join('\u0001')!==want) return;
@@ -32420,15 +32556,15 @@ window.DatabaseTab = (function(){
   function db2LnPaint(card, host, players){
     var fams=DB2_LN_FAMS.filter(function(f){ return !state.lnHide[f]; });
     var P=players.map(function(p){ var pl=db2LnPool(p.nm, p.rows); return { nm:p.nm, pool:pl.pool, pending:pl.pending, rat:ratRoster().filter(function(x){ return x.name===p.nm; })[0] || null }; });
-    var nLines=fams.reduce(function(s,f){ return s+(LN_LADDERS[state.lnFmt][f]||[]).length; },0);
     var cmp=P.length>1;
+    var nLines=fams.reduce(function(n,f){ return n+(LN_LADDERS[state.lnFmt][f]||[]).filter(function(s){ return db2LnPlayable(f, s[0], state.lnSide); }).length; },0);
     var head=el('div','db2-lnhead');
     if(cmp) head.appendChild(el('div','', '<div class="db2-ttl db2-ttl2">Line coverage</div><div class="db2-sub db2-lnsub">'+P.length+' players · '+esc(db2LnSub(nLines))+'</div>'));
     else {
       var p0=P[0], who=el('div','db2-lnwho');
       who.innerHTML=(p0.rat ? ratAvatar(p0.rat,false) : '<span class="db-av">'+esc(ratInitials(p0.nm))+'</span>').replace(/class="db-av[^"]*"/,'class="db-av db2-lnav"');
       var tx=el('div','db2-lnwt'), a=el('a','db2-lnnm', esc(p0.nm)+' <span>'+(p0.rat && p0.rat.rank!=null?'#'+p0.rat.rank:'')+'</span>'); a.href='#'; a.onclick=function(ev){ ev.preventDefault(); ratOpenPlayer(p0.nm); };
-      tx.appendChild(a); tx.appendChild(el('div','db2-sub db2-lnsub','Line coverage · '+esc(db2LnSub(nLines))));
+      tx.appendChild(a); tx.appendChild(el('div','db2-sub db2-lnsub',esc(db2LnSub(nLines))));
       who.appendChild(tx); head.appendChild(who);
     }
     var pend=P.some(function(p){ return p.pending; });
@@ -32437,67 +32573,77 @@ window.DatabaseTab = (function(){
     card.insertBefore(head, host);
     if(pend){ host.appendChild(el('div','db2-sub db2-lnwait','Loading closing prices…')); return; }
     if(!cmp){ card.classList.add('db3-lnstack'); host.className='db3-lnstack'; db2LnSingle(host, P[0], fams); }
-    else { host.className='db3-card'; db2LnCompare(host, P, fams); }
+    else { card.classList.add('db3-lnstack'); host.className='db3-lnstack'; db2LnCompare(host, P, fams, head); }
   }
   // Database v3 (CHANGES §8): one player = stacked cards. The two field tiles sit in the head card (db2LnPaint); per family a
   // header card with the summary pill, then two section cards (Minus / Plus lines, Over / Under); a row = line · the edge
-  // line with its pp chip · cover over "field n%" · record · ›. A line click opens the line box; nothing opens inside the list.
+  // line with its pts chip · cover over "expected n%" · record · ›. A line click opens the line box; nothing opens inside the list.
   function db2LnTiles(p, fams){
     var G=fams.map(function(f){ return { fam:f, rows:(LN_LADDERS[state.lnFmt][f]||[]).map(function(spec){ return db2LnMetric(p.pool, spec, p.nm); }) }; });
-    var rated=[]; G.forEach(function(g){ g.rows.forEach(function(m){ if(m.dv!=null) rated.push({g:g, m:m}); }); });
+    var rated=[]; G.forEach(function(g){ g.rows.forEach(function(m){ if(m.dv!=null && db2LnPlayable(g.fam, m.spec[0], state.lnSide)) rated.push({g:g, m:m}); }); });
     var tg=el('div','db3-lntiles');
     if(rated.length>=2){
       var hi=rated.reduce(function(x,r){ return r.m.dv>x.m.dv?r:x; }), lo=rated.reduce(function(x,r){ return r.m.dv<x.m.dv?r:x; });
-      [['Most above the field',hi],['Most below the field',lo]].forEach(function(t){
+      [['Most above his price',hi],['Most below his price',lo]].forEach(function(t){
         var m=t[1].m, fam=t[1].g.fam, d=m.delta;
         var tl=el('div','db3-lntile','<div class="l"><div class="db2-caps">'+t[0]+'</div><div class="n">'+(fam==='Total games'?'':db2LnFam(fam)+' ')+db2LnBet(fam, m.spec[0])+'</div>'+
-          '<div class="s" title="Field median over '+m.size+' players (n='+m.size+')">'+m.hit+'–'+(m.n-m.hit)+' · field '+m.field.toFixed(1)+'%</div></div>'+
+          '<div class="s" title="Players at the same closing match price, over '+m.size+' of his matches">'+m.hit+'–'+(m.n-m.hit)+' · expected '+m.field.toFixed(1)+'%</div></div>'+
           '<div class="r"><div class="v">'+m.rate.toFixed(1)+'%</div><div class="d" style="color:'+lnSgnCol(d)+'">'+lnSgn(d)+' pts</div></div><span class="db3-chev" style="font-size:15px">›</span>');
         tl.onclick=function(){ db3LineBox(p, fam, m.spec, tl); }; tg.appendChild(tl);
       });
     } else {
       // no field under these filters (or under two rated lines): the tiles keep their place with dashes, never a guess
-      ['Most above the field','Most below the field'].forEach(function(c){
-        tg.appendChild(el('div','db3-lntile off','<div class="l"><div class="db2-caps">'+c+'</div><div class="n">\u2014</div><div class="s">No field to compare under these filters</div></div><div class="r"><div class="v">\u2014</div><div class="d">&nbsp;</div></div>'));
+      ['Most above his price','Most below his price'].forEach(function(c){
+        tg.appendChild(el('div','db3-lntile off','<div class="l"><div class="db2-caps">'+c+'</div><div class="n">\u2014</div><div class="s">Too few priced matches under these filters</div></div><div class="r"><div class="v">\u2014</div><div class="d">&nbsp;</div></div>'));
       });
     }
+    // idea 2: one verdict on the player, against the line his match price implies (an estimate, so it says so)
+    var o=db2LnOwn(p.pool, DB2_LN_PX[p.nm]), dec=o ? o.w+o.l : 0;
+    tg.appendChild(el('div','db3-lntile off','<div class="l"><div class="db2-caps">Against his own line</div><div class="n">'+(dec?o.w+'–'+o.l:'\u2014')+'</div>'+
+      '<div class="s" title="The main game line is rebuilt from his closing match price, as Bet105 hung it in late 2026. An estimate, not a settled bet.">'+(state.lnFmt!=='bo3'?'Best of 3 only':'estimated line'+(o && o.p?' \u00b7 '+o.p+(o.p===1?' push':' pushes'):''))+'</div></div>'+
+      '<div class="r"><div class="v">'+(dec?(o.w/dec*100).toFixed(1)+'%':'\u2014')+'</div><div class="d" style="color:var(--db2-muted)">covered</div></div>'));
     return tg;
   }
-  function db3EdgeLine(d){
-    var w = d==null ? 0 : Math.min(46, 5+Math.abs(d)*2.4), c = d==null ? 'var(--db2-muted)' : lnSgnCol(d);
-    return '<div class="db3-yl"><u style="left:'+(d!=null && d<0 ? 50-w : 50)+'%;width:'+w+'%;background:'+c+'"></u><span style="color:'+c+'">'+(d==null?'\u2013':lnSgn(d)+' pts')+'</span></div>';
+  // owner 2026-12-12: the bar starts past its own label (14%, as db3YieldLine) and is scaled to the family's biggest edge
+  function db3EdgeLine(d, scale){
+    var w = d==null ? 0 : 14+Math.min(Math.abs(d)/(scale||20),1)*32, c = d==null ? 'var(--db2-muted)' : lnSgnCol(d);
+    return '<div class="db3-yl"><u style="left:'+(d!=null && d<0 ? 50-w : 50).toFixed(1)+'%;width:'+w.toFixed(1)+'%;background:'+c+'"></u><span style="color:'+c+'">'+(d==null?'\u2013':lnSgn(d)+' pts')+'</span></div>';
   }
   function db2LnSingle(host, p, fams){
-    var SCP=' \u00b7 '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' \u00b7 '+(state.lnScope==='l52'?'last 52 weeks':'career');
+    var SCP=' \u00b7 '+(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' \u00b7 '+db2LnScopeTxt();
     fams.forEach(function(fam){
-      var rowsAll=(LN_LADDERS[state.lnFmt][fam]||[]).map(function(spec){ return db2LnMetric(p.pool, spec, p.nm); });
+      // owner 2026-12-12: as favourite / as underdog only the lines that side can be bet on are listed
+      var rowsAll=(LN_LADDERS[state.lnFmt][fam]||[]).filter(function(spec){ return db2LnPlayable(fam, spec[0], state.lnSide); }).map(function(spec){ return db2LnMetric(p.pool, spec, p.nm); });
       var gn=rowsAll.reduce(function(x,m){ return Math.max(x,m.n); },0);
-      var rt=rowsAll.filter(function(m){ return m.dv!=null; }), top=rt.length ? rt.reduce(function(x,m){ return m.dv>x.dv?m:x; }) : null;
-      var sum = !top ? '' : top.dv>0 ? 'Above the field on '+rt.filter(function(m){ return m.dv>0; }).length+' of '+rt.length+' lines \u00b7 biggest edge at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)'
-        : 'No line above the field \u00b7 closest to the field at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)';
-      host.appendChild(el('div','db3-lnfam','<span class="t"><b>'+db2LnFam(fam)+'</b><span>'+rowsAll.length+' lines \u00b7 '+gn+' matches</span></span>'+
+      var edgeSc=rowsAll.reduce(function(x,m){ return m.show && m.delta!=null ? Math.max(x, Math.abs(m.delta)) : x; }, 10);   // floor 10 pts: a +2 edge never fills the track
+      var rt=rowsAll.filter(function(m){ return m.dv!=null && db2LnPlayable(fam, m.spec[0], state.lnSide); }), top=rt.length ? rt.reduce(function(x,m){ return m.dv>x.dv?m:x; }) : null;
+      var sum = !top ? '' : top.dv>0 ? 'Above his price on '+rt.filter(function(m){ return m.dv>0; }).length+' of '+rt.length+(rt.length===1?' line':' lines')+' \u00b7 biggest edge at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)'
+        : 'No line above his price \u00b7 closest at '+db2LnBet(fam, top.spec[0])+' ('+lnSgn(top.delta)+' pts)';
+      var box=el('div','db3-lnbox');   // owner 2026-12-12: one box per section, its two sides inside
+      box.appendChild(el('div','db3-lnfam','<span class="t"><b>'+db2LnFam(fam)+'</b><span>'+rowsAll.length+(rowsAll.length===1?' line':' lines')+' \u00b7 '+gn+' matches</span></span>'+
         (sum?'<span class="db3-lnsum"><i style="background:'+(top.dv>0?'var(--db2-green)':'var(--db2-red)')+'"></i>'+esc(sum)+'</span>':'')));
       var lw=Math.max(48, Math.ceil(((fam==='Total games'?6:1) + rowsAll.reduce(function(x,m){ return Math.max(x, String(db2LnMag(m.spec[0])).length); },0))*9.1+2));
       var cols=lw+'px minmax(70px,1fr) 88px 58px 8px', grid=el('div','db3-lncards');
       [[true, fam==='Total games'?'Over':'Minus lines'],[false, fam==='Total games'?'Under':'Plus lines']].forEach(function(cd){
         var rows=rowsAll.filter(function(m){ return db2LnIsL(m.spec[0])===cd[0]; }).sort(function(a,b){ return db2LnMag(a.spec[0])-db2LnMag(b.spec[0]); });
         var rr=rows.filter(function(m){ return m.dv!=null; }), av=rr.length ? rr.reduce(function(s2,m){ return s2+m.dv; },0)/rr.length : null;
+        if(!rows.length) return;   // a side with no bettable line draws no card
         var c=el('div','db3-bcard');
         c.innerHTML='<div class="db3-bhead"><span class="t"><b>'+cd[1]+'</b><span>'+rows.length+(rows.length===1?' line':' lines')+SCP+'</span></span>'+
-          '<span class="a"><b style="color:'+(av==null?'var(--db2-muted)':lnSgnCol(av))+'">'+(av==null?'\u2013':lnSgn(av)+' pts')+'</b><span>average edge on the field</span></span></div>';
-        var hh=el('div','db3-bcols','<span>Line</span><span style="text-align:center">Edge on the field</span><span style="text-align:right">Cover</span><span style="text-align:right">Record</span><span></span>'); hh.style.gridTemplateColumns=cols; c.appendChild(hh);
+          '<span class="a"><b style="color:'+(av==null?'var(--db2-muted)':lnSgnCol(av))+'">'+(av==null?'\u2013':lnSgn(av)+' pts')+'</b><span>average edge on his price</span></span></div>';
+        var hh=el('div','db3-bcols','<span>Line</span><span style="text-align:center">Edge on his price</span><span style="text-align:right">Cover</span><span style="text-align:right">Record</span><span></span>'); hh.style.gridTemplateColumns=cols; c.appendChild(hh);
         rows.forEach(function(m){
           var r=el('div','db3-brow db3-lnrow'); r.style.gridTemplateColumns=cols;
-          r.title=p.nm+' \u00b7 '+db2LnBet(fam, m.spec[0])+' \u00b7 '+(m.n ? 'covered '+m.hit+' of '+m.n+' matches'+(m.g==='soft'?' (small sample)':m.g==='hard'?' (fewer than '+LN_MIN_N+' matches, no rate shown)':'')+(m.size!=null?' \u00b7 field median over '+m.size+' players':'')+(m.rank==null?'':' \u00b7 ranked '+m.rank+' of '+m.size)+(m.marg==null?'':' \u00b7 average margin '+lnSgn(m.marg)+(fam==='Set handicap'?' sets':' games')) : 'no matches on record');
-          r.innerHTML='<span class="bet">'+db2LnBet(fam, m.spec[0])+'</span>'+db3EdgeLine(m.show?m.delta:null)+
-            '<span class="cv"><b style="font-weight:'+(m.g==='full'?700:500)+';color:'+(m.show?(m.g==='full'?'var(--db2-ink)':'var(--db2-muted)'):'color-mix(in srgb, var(--db2-muted) 55%, transparent)')+'">'+(m.show?m.rate.toFixed(1)+'%':'\u2013')+'</b><span>field '+(m.field==null?'\u2013':m.field.toFixed(1)+'%')+'</span></span>'+
+          r.title=p.nm+' \u00b7 '+db2LnBet(fam, m.spec[0])+' \u00b7 '+(m.n ? 'covered '+m.hit+' of '+m.n+' matches'+(m.g==='soft'?' (small sample)':m.g==='hard'?' (fewer than '+LN_MIN_N+' matches, no rate shown)':'')+(m.size!=null?' \u00b7 compared with players at the same price over '+m.size+' matches':'')+(m.rank==null?'':' \u00b7 ranked '+m.rank+' of '+m.size)+(m.marg==null?'':' \u00b7 average margin '+lnSgn(m.marg)+(fam==='Set handicap'?' sets':' games')) : 'no matches on record');
+          r.innerHTML='<span class="bet">'+db2LnBet(fam, m.spec[0])+'</span>'+db3EdgeLine(m.show?m.delta:null, edgeSc)+
+            '<span class="cv"><b style="font-weight:'+(m.g==='full'?700:500)+';color:'+(m.show?(m.g==='full'?'var(--db2-ink)':'var(--db2-muted)'):'color-mix(in srgb, var(--db2-muted) 55%, transparent)')+'">'+(m.show?m.rate.toFixed(1)+'%':'\u2013')+'</b><span>expected '+(m.field==null?'\u2013':m.field.toFixed(1)+'%')+'</span></span>'+
             '<span class="rec">'+(m.n?m.hit+'\u2013'+(m.n-m.hit):'\u2013')+'</span><span class="db3-chev" style="text-align:right">\u203a</span>';
           r.onclick=function(){ db3LineBox(p, fam, m.spec, r); };
           c.appendChild(r);
         });
         grid.appendChild(c);
       });
-      host.appendChild(grid);
+      box.appendChild(grid); host.appendChild(box);
     });
   }
   // The line box (CHANGES §8.3): band box anatomy; four tiles + "Matches on this line" with All · Covered · Missed, 12 + 12 more.
@@ -32511,9 +32657,9 @@ window.DatabaseTab = (function(){
     var valHead = fam==='Games handicap' ? 'Games' : fam==='Total games' ? 'Total' : 'Sets', COLS='76px minmax(0,1.2fr) minmax(0,1.2fr) 36px 124px 56px 76px';
     var tiles=[
       ['Cover rate', m.show?m.rate.toFixed(1)+'%':'\u2014', m.show?'var(--db2-ink)':'var(--db2-muted)', m.n ? m.hit+' of '+m.n+' matches'+(m.voids?' \u00b7 '+m.voids+' void':'') : 'No matches on record'],
-      ['Field median', m.field==null?'\u2014':m.field.toFixed(1)+'%', 'var(--db2-ink)', m.size!=null?'median of '+m.size+' players':'No field under these filters'],
-      ['Edge on the field', m.delta==null?'\u2014':lnSgn(m.delta)+' pts', m.delta==null?'var(--db2-muted)':lnSgnCol(m.delta), 'cover rate against the field'],
-      ['Rank', m.rank!=null?m.rank+' of '+m.size:'\u2014', 'var(--db2-ink)', 'by cover rate on this line']];
+      ['Expected at his price', m.field==null?'\u2014':m.field.toFixed(1)+'%', 'var(--db2-ink)', m.field!=null?'players at the same closing price':'Too few priced matches'],
+      ['Edge on his price', m.delta==null?'\u2014':lnSgn(m.delta)+' pts', m.delta==null?'var(--db2-muted)':lnSgnCol(m.delta), 'cover rate against the expected'],
+      ['Compared on', m.field!=null?m.size+' matches':'\u2014', 'var(--db2-ink)', 'with a closing match price']];
     var ov=el('div','db3-ov'), bx=el('div','db3-box'); ov.innerHTML='<div class="bg"></div>';
     bx.innerHTML='<div class="db3-boxh"><span class="t" style="flex-direction:row;align-items:center;gap:14px">'+db3Ava(p.nm,44,12).replace('class="db3-ava"','class="db3-ava ava44"')+
       '<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px"><span class="nm">'+esc(p.nm)+'</span><span class="db3-pill" style="padding:3px 10px;font-family:var(--db-mono);font-size:12.5px;font-weight:700;color:var(--db2-ink)">'+esc(bet)+'</span></span>'+
@@ -32546,43 +32692,47 @@ window.DatabaseTab = (function(){
     items.forEach(function(t){ var b=el('button', cur===t[0]?'on':null, t[1]); b.type='button'; b.onclick=function(e){ e.stopPropagation(); onPick(t[0]); }; sw.appendChild(b); });
     return sw;
   }
-  function db2LnCompare(host, P, fams){
-    var cols='minmax(110px,1.2fr) '+P.map(function(){ return 'repeat(2,minmax(62px,1fr))'; }).join(' ')+' 58px';
-    var sc=el('div','db2-lncmpsc'), t=el('div'); t.style.minWidth=(110+P.length*136+58+(P.length*2+1)*12)+'px';
-    var h1=el('div','db2-lncmph'); h1.style.gridTemplateColumns=cols; h1.appendChild(el('span'));
-    P.forEach(function(p){ var a=el('a','db2-lncmpp'); a.href='#'; a.title=p.nm; a.onclick=function(ev){ ev.preventDefault(); ratOpenPlayer(p.nm); };
-      a.innerHTML=(p.rat ? ratAvatar(p.rat,true) : '<span class="db-av db-av26">'+esc(ratInitials(p.nm))+'</span>')+'<span class="db2-lncmpn">'+esc(p.nm)+'</span>'; h1.appendChild(a); });
-    h1.appendChild(el('span')); t.appendChild(h1);
-    var h2=el('div','db2-lncmph2'); h2.style.gridTemplateColumns=cols; h2.appendChild(el('span','db2-caps','Line'));
-    P.forEach(function(){ h2.appendChild(el('span','db2-caps r','Rate')); h2.appendChild(el('span','db2-caps r','Vs field')); });
-    h2.appendChild(el('span','db2-caps r','Field')); t.appendChild(h2);
-    var open=state.lnOpen;
-    fams.forEach(function(f){
-      var specs=LN_LADDERS[state.lnFmt][f]||[], ms=P.map(function(p){ return specs.map(function(s){ return db2LnMetric(p.pool, s, p.nm); }); });
-      var gn=0; ms.forEach(function(a){ a.forEach(function(m){ gn=Math.max(gn,m.n); }); });
-      t.appendChild(el('div','db2-lncmpfam','<span>'+db2LnFam(f)+'</span><span>'+specs.length+' lines · '+gn+' matches</span>'));
-      specs.forEach(function(spec, si){
-        var K=f+'|'+spec[0], isOpen=!!(open && open.k===K), op=isOpen ? (P.filter(function(p){ return p.nm===open.p; })[0] || P[0]) : null;
-        var each=P.map(function(p,pi){ return ms[pi][si]; }), best=Math.max.apply(null, each.map(function(m){ return m.show ? m.rate : -1; }));
-        var fld=null; each.forEach(function(m){ if(fld==null && m.field!=null) fld=m.field; });
-        var r=el('div','db2-lncmprow'+(isOpen?' open':'')); r.style.gridTemplateColumns=cols;
-        r.appendChild(el('span','db2-lncmpl','<span>'+db2LnBet(f, spec[0])+'</span>'));
-        each.forEach(function(m, pi){
-          var lead=m.show && m.rate===best;
-          var a=el('span','db2-lncmprate', m.show ? m.rate.toFixed(1)+'%' : '–'); a.style.fontWeight=lead?800:500;
-          a.style.color = !m.show ? 'color-mix(in srgb, var(--db2-muted) 55%, transparent)' : lead ? 'var(--db2-ink)' : 'var(--db2-ink-2)';
-          var d=el('span','db2-lncmpd', m.delta==null ? '–' : lnSgn(m.delta)+' pts'); d.style.color = m.delta==null ? 'color-mix(in srgb, var(--db2-muted) 55%, transparent)' : lnSgnCol(m.delta);
-          var tip=P[pi].nm+' · '+f+' · '+db2LnBet(f, spec[0])+' · '+(m.n ? m.hit+' of '+m.n : 'no matches on record');
-          a.title=tip; d.title=tip;
-          var go=function(e){ e.stopPropagation(); db3LineBox(P[pi], f, spec, r); };   // Database v3 (CHANGES §8): a cell opens the line box
-          a.onclick=go; d.onclick=go; r.appendChild(a); r.appendChild(d);
-        });
-        r.appendChild(el('span','db2-lncmpf', fld==null ? '–' : fld.toFixed(1)+'%'));
-        r.onclick=function(){ db3LineBox(P[0], f, spec, r); };
-        t.appendChild(r);
-      });
+  // owner 2026-12-12 ("3 is good!", picked from five live versions): two or three players in the one-player view's own
+  // parts. The head card gets one tile per player (average edge, lines above his price); per family one box, each player
+  // in his own column behind a hairline: cover over "expected n%", then the edge. A cell opens the line box for that player.
+  function db2LnCompare(host, P, fams, head){
+    var SCP=(state.lnFmt==='bo3'?'Best of 3':'Best of 5')+' · '+db2LnScopeTxt();
+    var who=function(p){ var a=el('a','db2-lncmpp'); a.href='#'; a.title=p.nm; a.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); ratOpenPlayer(p.nm); };
+      a.innerHTML=(p.rat ? ratAvatar(p.rat,true) : '<span class="db-av db-av26">'+esc(ratInitials(p.nm))+'</span>')+'<span class="db2-lncmpn">'+esc(p.nm)+'</span>'; return a; };
+    var M=fams.map(function(f){ var specs=(LN_LADDERS[state.lnFmt][f]||[]).filter(function(s){ return db2LnPlayable(f, s[0], state.lnSide); });
+      return { f:f, specs:specs, ms:P.map(function(p){ return specs.map(function(s){ return db2LnMetric(p.pool, s, p.nm); }); }) }; });
+    var tg=el('div','db3-lntiles');
+    P.forEach(function(p, pi){
+      var r=[], mx=0; M.forEach(function(g){ g.ms[pi].forEach(function(m){ if(m.dv!=null){ r.push(m.dv); mx=Math.max(mx, m.n); } }); });
+      var A=r.length ? { v:r.reduce(function(x,d){ return x+d; },0)/r.length, up:r.filter(function(d){ return d>0; }).length, n:r.length, mx:mx } : null;
+      var tl=el('div','db3-lntile off','<div class="l"><div class="s">'+(A?'Above his price on '+A.up+' of '+A.n+' lines'+(A.mx<DB2_LN_FULL ? '<br>Small sample \u00b7 '+A.mx+(A.mx===1?' match':' matches') : ''):'Too few priced matches')+'</div></div>'+
+        '<div class="r"><div class="v" style="color:'+(A?lnSgnCol(A.v):'var(--db2-muted)')+'">'+(A?lnSgn(A.v)+' pts':'—')+'</div><div class="d">average edge</div></div>');
+      tl.firstChild.insertBefore(who(p), tl.firstChild.firstChild); tg.appendChild(tl);
     });
-    sc.appendChild(t); host.appendChild(sc);
+    head.insertBefore(tg, head.lastChild);
+    var dim='color-mix(in srgb, var(--db2-muted) 55%, transparent)';
+    M.forEach(function(g){
+      var f=g.f, gn=0; g.ms.forEach(function(a){ a.forEach(function(m){ gn=Math.max(gn,m.n); }); });
+      var lw=Math.max(48, Math.ceil(((f==='Total games'?6:1) + g.specs.reduce(function(x,sp){ return Math.max(x, String(db2LnMag(sp[0])).length); },0))*9.1+2));
+      var rc=lw+'px '+P.map(function(){ return 'minmax(0,1fr)'; }).join(' ');
+      var box=el('div','db3-lnbox');
+      box.appendChild(el('div','db3-lnfam','<span class="t"><b>'+db2LnFam(f)+'</b><span>'+g.specs.length+(g.specs.length===1?' line':' lines')+' · '+gn+' matches · '+SCP+'</span></span>'));
+      var c=el('div','db3-bcard db3-lncmp'), sc=el('div','db2-lncmpsc'), t=el('div'); t.style.minWidth=(lw+P.length*230)+'px';
+      var h1=el('div','db3-lncmph'); h1.style.gridTemplateColumns=rc; h1.appendChild(el('span'));
+      P.forEach(function(p){ var x=el('span'); x.appendChild(who(p)); h1.appendChild(x); }); t.appendChild(h1);
+      var h2=el('div','db3-bcols db3-lncmph'); h2.style.gridTemplateColumns=rc; h2.appendChild(el('span','','Line'));
+      P.forEach(function(){ h2.appendChild(el('span','db3-lncmpc hd','<span>Cover</span><span>Edge on his price</span>')); }); t.appendChild(h2);
+      g.specs.forEach(function(sp, si){
+        var r=el('div','db3-brow db3-lnrow db3-lncmprow'); r.style.gridTemplateColumns=rc; r.appendChild(el('span','bet', db2LnBet(f, sp[0])));
+        P.forEach(function(p, pi){ var m=g.ms[pi][si];
+          var x=el('span','db3-lncmpc','<span class="cv"><b style="font-weight:'+(m.g==='full'?700:500)+';color:'+(m.show?(m.g==='full'?'var(--db2-ink)':'var(--db2-muted)'):dim)+'">'+(m.show?m.rate.toFixed(1)+'%':'–')+'</b><span>expected '+(m.field==null?'–':m.field.toFixed(1)+'%')+'</span></span>'+
+            '<span class="db2-lncmpd" style="color:'+(m.delta==null?dim:lnSgnCol(m.delta))+'">'+(m.delta==null?'–':lnSgn(m.delta)+' pts')+'</span>');
+          x.title=p.nm+' · '+f+' · '+db2LnBet(f, sp[0])+' · '+(m.n ? m.hit+' of '+m.n : 'no matches on record')+(m.field==null?'':' · expected '+m.field.toFixed(1)+'% at his prices');
+          x.onclick=function(e){ e.stopPropagation(); db3LineBox(p, f, sp, r); }; r.appendChild(x); });
+        r.onclick=function(){ db3LineBox(P[0], f, sp, r); }; t.appendChild(r);
+      });
+      sc.appendChild(t); c.appendChild(sc); box.appendChild(c); host.appendChild(box);
+    });
   }
 
   function renderLinesV1(body){
@@ -32893,14 +33043,14 @@ window.DatabaseTab = (function(){
       // TEN-262 founder ruling (option A, 2026-09-23): never "settled on" (reads as bet settlement).
       // TEN-403 R1 item 7: one plain sentence (no bold run), years with an en dash; a behind archive
       // (dbArchiveStale) appends "· updates pending" to the grey tail.
-      var stale = dbArchiveStale(M.dateRange[1], Date.now());
+      var stale = dbArchiveStale(M.servedAt || M.dateRange[1], Date.now());
       // founder 2026-10-30: the ATP main draw is Pinnacle prices only — the sentence names Bet365 only while a Database row is on it
       sub.innerHTML='Historical yield by odds band from our own ATP closing-line archive — '+
         esc(M.books[0])+' closing'+(M.bookCounts && !M.bookCounts[M.books[1]] ? ' only' : ', else '+esc(M.books[1]))+', per match, '+y0+'\u2013'+y1+'.'+
         (stale ? ' <span class="sfh__tail">· updates pending</span>' : '');
     }
     if(fr){
-      fr.className='sfh__stats';   // TEN-403: the 35b header stats
+      fr.className='sfh__stats sfh__stats--c';   // TEN-403: the 35b header stats
       fr.innerHTML=dbHeadStats().map(function(s){
         return '<div class="sfh__stat"><span class="sfh__l">'+s[0]+'</span><span class="sfh__v'+(s[0]==='Updated'?' sfh__v--soft':'')+'">'+esc(s[1])+'</span></div>';
       }).join('');
@@ -33062,6 +33212,8 @@ window.DatabaseTab = (function(){
   // box (§3). A shown yield is green / red at every sample size; under HARD_GATE (30) the chip is a grey dash.
   // mode: 'tour' | 'tourn' | 'player'. opts: { fade, baseKnown, baseAll, baseFor, player, evName }
   function db3OddsHtml(B){ return '<span>'+(typeof sfOdds === 'function' ? sfOdds(+B[1], B[1], true) : B[1])+'</span>'+(B[2]==='+' ? '<i>+</i>' : '<i>\u2013</i><span>'+(typeof sfOdds === 'function' ? sfOdds(+B[2], B[2], true) : B[2])+'</span>'); }
+  // the Fade finder's bar scale: the largest yield on screen, never under 20% (owner 2026-12-12)
+  function db3BarScale(ys){ return Math.max.apply(null, [20].concat(ys.map(function(y){ return Math.abs(y)*100; }))); }
   function db3YieldLine(g, scale, dp){
     var hard=!g || !g.n, y=hard?0:g.yield*100, w=hard||Math.abs(y)<0.005 ? 0 : 14+Math.min(Math.abs(y)/(scale||30),1)*32;
     var c=hard ? 'var(--db2-muted)' : y>0 ? 'var(--db2-green)' : y<0 ? 'var(--db2-red)' : 'var(--db2-muted)';
@@ -33190,19 +33342,19 @@ window.DatabaseTab = (function(){
     var root=db3Root(from);
     var old=root.querySelector(':scope > .db3-ov'), keep=old ? old.scrollTop : 0; if(old) (old._close ? old._close() : old.remove());
     function sg(v,d,u){ return (v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(d)+u; }
-    var ms=spec.ms, shown=Math.min(ms.length, 12+(more||0)*12), COLS=db3BoxCols(0,0);
+    var ms=spec.ms, shown=Math.min(ms.length, 12+(more||0)*12), noEv=!!spec.noEv, COLS=db3BoxCols(0,0,noEv);
     var ov=el('div','db3-ov'), bx=el('div','db3-box');
     ov.innerHTML='<div class="bg"></div>';
     bx.innerHTML=spec.head+
       '<div class="db3-tiles">'+spec.tiles.map(function(t){ return '<div class="db3-tile"><span class="l">'+esc(t[0])+'</span><span class="v" style="color:'+t[2]+'">'+t[1]+'</span><span class="s">'+esc(t[3])+'</span></div>'; }).join('')+'</div>'+
       '<div class="db3-list"><div><div class="db3-lh"><b>'+esc(spec.listTitle)+'</b><span>Showing '+fmtInt(shown)+' of '+fmtInt(spec.n)+' \u00b7 newest first</span></div>'+
-      '<div class="db3-lr hd" style="grid-template-columns:'+COLS+'"><span>Date</span><span>Match</span><span>Event</span><span>Rd</span><span>Score</span><span style="text-align:right">Price</span><span style="text-align:right">Result</span><span style="text-align:right">Return</span></div>'+
+      '<div class="db3-lr hd" style="grid-template-columns:'+COLS+'"><span>Date</span><span>Match</span>'+(noEv?'':'<span>Event</span>')+'<span>Rd</span><span>Score</span><span style="text-align:right">Price</span><span style="text-align:right">Result</span><span style="text-align:right">Return</span></div>'+
       ms.slice(0,shown).map(function(m){ var c=m.won?'var(--db2-green)':'var(--db2-red)';
         return '<div class="db3-lr go" role="button" tabindex="0" title="Open the match stats" data-mi="'+ms.indexOf(m)+'" style="grid-template-columns:'+COLS+'"><span class="d">'+db3Date(m.d)+'</span><span class="m"><b>'+esc(m.backed||'\u2014')+'</b><i> v </i><span>'+esc(m.opp||'\u2014')+'</span></span>'+
-          '<span class="ev">'+esc(m.ev||'\u2014')+'</span><span class="rd">'+esc(DB3_RD[m.rd]||m.rd||'\u2014')+'</span><span class="sc"></span>'+
+          (noEv?'':'<span class="ev">'+esc(m.ev||'\u2014')+'</span>')+'<span class="rd">'+esc(DB3_RD[m.rd]||m.rd||'\u2014')+'</span><span class="sc"></span>'+
           '<span class="pr">'+fmtP(m.p)+'</span><span class="rp '+(m.won?'w':'l')+'">'+(m.won?'Won':'Lost')+'</span><span class="rt" style="color:'+c+'">'+(m.won?sg(m.p-1,2,'%'):'\u22121.00%')+'</span></div>'; }).join('')+
       (shown<ms.length?'<div class="db3-more">Show 12 more matches</div>':'')+'</div></div>';
-    ov.appendChild(bx); root.appendChild(ov); ov.scrollTop=keep;
+    bx._noEv=noEv; ov.appendChild(bx); root.appendChild(ov); ov.scrollTop=keep;
     var close=db3Opened(ov);
     ov.querySelector('.bg').onclick=close; bx.querySelector('.db3-close').onclick=close;
     var mo=bx.querySelector('.db3-more'); if(mo) mo.onclick=function(){ db3OpenBox(spec, from, (more||0)+1); };
@@ -33214,15 +33366,19 @@ window.DatabaseTab = (function(){
   }
   // founder 2026-11-26: every match row sits on one line. The Match and Score cells never wrap; every row (and the head)
   // takes the widest of them as its track, so the columns stay aligned; the list scrolls sideways when the box is too narrow.
-  function db3BoxCols(mw, sw){ return '76px '+(mw?'minmax('+mw+'px,1.5fr)':'minmax(0,1.5fr)')+' minmax(48px,1fr) 36px '+Math.max(104,sw||0)+'px 50px 62px 62px'; }
+  function db3BoxCols(mw, sw, noEv){ return '76px '+(mw?'minmax('+mw+'px,1.5fr)':'minmax(0,1.5fr)')+(noEv?'':' minmax(48px,1fr)')+' 36px '+Math.max(104,sw||0)+'px 50px 62px 62px'; }
   function db3FitCols(bx){
     // the text's own width (a Range), never the cell's, so a widened track never feeds back into the next fit
     var rows=bx.querySelectorAll('.db3-lr'), mw=0, sw=0, rg=document.createRange();
     function tw(n){ if(!n) return 0; rg.selectNodeContents(n); return rg.getBoundingClientRect().width; }
     Array.prototype.forEach.call(rows, function(r){ mw=Math.max(mw, tw(r.querySelector('.m'))); sw=Math.max(sw, tw(r.querySelector('.sc'))); });
-    var cols=db3BoxCols(Math.ceil(mw), Math.ceil(sw));
+    var noEv=!!bx._noEv, cols=db3BoxCols(Math.ceil(mw), Math.ceil(sw), noEv);
     Array.prototype.forEach.call(rows, function(r){ r.style.gridTemplateColumns=cols; });
-    var inner=bx.querySelector('.db3-list > div'); if(inner) inner.style.minWidth=Math.max(700, 76+Math.ceil(mw)+48+36+Math.max(104,Math.ceil(sw))+50+62+62+7*12+32)+'px';
+    var need=Math.max(700, 76+Math.ceil(mw)+(noEv?0:48+12)+36+Math.max(104,Math.ceil(sw))+50+62+62+6*12+32);
+    var inner=bx.querySelector('.db3-list > div'); if(inner) inner.style.minWidth=need+'px';
+    // owner 2026-12-12: the box grows to the width its list needs, so nothing is read by scrolling sideways (the overlay
+    // keeps 24px each side, so it never passes the screen)
+    bx.style.maxWidth=Math.max(1000, need+54)+'px';
   }
   function db3FillScore(cell, m, bx){
     if(!cell) return;
@@ -33233,20 +33389,36 @@ window.DatabaseTab = (function(){
       db3FitCols(bx);
     }, function(){ cell.textContent='\u2014'; cell.title='The match record could not load'; });
   }
-  function db3BandBox(ctx, from){
-    if(!NAMES && !ctx.player){ loadNames().then(function(){ db3BandBox(ctx, from); }); }
-    var b=ctx.res.bands[ctx.bi], B=b.def, g=b.agg, n=g?g.n:0, ok=n>0, small=ok && n<HARD_GATE;
-    var ms=(b.vs||[]).map(function(v){ return db3MatchOf(v, ctx); }).sort(function(x,y){ return y.d-x.d; });
+  // The window switch of the odds band box (owner 2026-12-12): Last 52 weeks · Last 24 months · Career. A window recomputes
+  // the tiles, the rank and the list from the band's matches inside it; Career is the page's own figures, untouched.
+  function db3WinCut(win, end){ var ed=+String(end).replace(/-/g,''); return win==='w52' ? ed-10000 : win==='y2' ? ed-20000 : 0; }
+  function db3WinStats(ms){
+    if(!ms.length) return null;
+    var a=ms.map(function(m){ return m.p; }).sort(function(x,y){ return x-y; }), k=a.length>>1, pr=0, w=0;
+    ms.forEach(function(m){ pr+=m.won?m.p-1:-1; if(m.won) w++; });
+    return { n:ms.length, wins:w, yield:pr/ms.length, median:a.length%2 ? a[k] : (a[k-1]+a[k])/2 };
+  }
+  function db3BandBox(ctx, from, win){
+    win=win||'all';
+    if(!NAMES && !ctx.player){ loadNames().then(function(){ db3BandBox(ctx, from, win); }); }
+    var cut=db3WinCut(win, M.dateRange[1]);
+    function msOf(x){ var l=(x.vs||[]).map(function(v){ return db3MatchOf(v, ctx); }); return cut ? l.filter(function(m){ return m.d>cut; }) : l; }
+    function aggOf(x){ return cut ? db3WinStats(msOf(x)) : x.agg; }
+    var b=ctx.res.bands[ctx.bi], B=b.def, ms=msOf(b).sort(function(x,y){ return y.d-x.d; });
+    var g=aggOf(b), n=g?g.n:0, ok=n>0, small=ok && n<HARD_GATE;
     var wins=ms.filter(function(m){ return m.won; }).length, wr=n?wins/n:0, imp=g&&g.median?1/g.median:null;
-    var ranked=ctx.res.bands.map(function(x,i){ return { i:i, y:x.agg?x.agg.yield:0, n:x.agg?x.agg.n:0 }; }).filter(function(x){ return x.n>0; }).sort(function(p,q){ return q.y-p.y; });
+    var ranked=ctx.res.bands.map(function(x,i){ var a=aggOf(x); return { i:i, y:a?a.yield:0, n:a?a.n:0 }; }).filter(function(x){ return x.n>0; }).sort(function(p,q){ return q.y-p.y; });
     var rk=ranked.findIndex(function(x){ return x.i===ctx.bi; })+1, low=ctx.title.toLowerCase();
     function sg(v,d,u){ return (v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(d)+u; }
-    db3OpenBox({
+    // owner 2026-12-12: a box of one event drops the Event column (every row would repeat it); the name moves to the sub-line
+    var oneEv=ms.length>0 && ms.every(function(m){ return m.ev===ms[0].ev; });
+    db3OpenBox({ noEv:oneEv,
       head:'<div class="db3-boxh"><span class="t"><span><span class="o">'+db3OddsHtml(B)+'</span><span class="nm">'+esc(B[0])+'</span></span>'+
-        '<span class="sc">'+esc((ctx.evName?ctx.evName+' \u00b7 ':'')+ctx.title+' \u00b7 '+ctx.hint.toLowerCase()+' \u00b7 '+fmtInt(n)+' matches \u00b7 median price '+(g?(g.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(g.median, g.median.toFixed(2)) : g.median.toFixed(2))):'\u2014'))+'</span></span>'+
-        '<button type="button" class="db3-close" title="Close"></button></div>',
+        '<span class="sc">'+esc((ctx.evName?ctx.evName+' \u00b7 ':oneEv&&ms[0].ev?ms[0].ev+' \u00b7 ':'')+ctx.title+' \u00b7 '+ctx.hint.toLowerCase()+(win==='w52'?' \u00b7 last 52 weeks':win==='y2'?' \u00b7 last 24 months':'')+' \u00b7 '+fmtInt(n)+' matches \u00b7 median price '+(g?(g.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(g.median, g.median.toFixed(2)) : g.median.toFixed(2))):'\u2014'))+'</span></span>'+
+        '<span class="db3-fwin"></span><button type="button" class="db3-close" title="Close"></button></div>',
+      wire:function(bx){ bx.querySelector('.db3-fwin').appendChild(db3SwLocal([['w52','Last 52 weeks'],['y2','Last 24 months'],['all','Career']], win, function(v){ db3BandBox(ctx, from, v); })); },
       tiles:[
-        ['Yield', ok?fmtPct(g.yield):'\u2014', ok?(g.yield>0?'var(--db2-green)':g.yield<0?'var(--db2-red)':'var(--db2-ink)'):'var(--db2-muted)', ok?(small?'Small sample: '+fmtInt(n)+' '+dbMatchWord(n):'Flat 1% stake on every match'):'No matches in this band'],
+        ['Yield', ok?fmtPct(g.yield):'\u2014', ok?(g.yield>0?'var(--db2-green)':g.yield<0?'var(--db2-red)':'var(--db2-ink)'):'var(--db2-muted)', ok?(small?'Small sample: '+fmtInt(n)+' '+dbMatchWord(n):'Flat 1% stake on every match'):cut?'No match in this window':'No matches in this band'],
         ['Win rate', ok?(wr*100).toFixed(1)+'%':'\u2014', ok?'var(--db2-ink)':'var(--db2-muted)', ok?fmtInt(wins)+' won \u00b7 '+fmtInt(n-wins)+' lost':fmtInt(n)+' matches'],
         ['Market expected', imp!=null?(imp*100).toFixed(1)+'%':'\u2014', 'var(--db2-ink)', ok&&imp!=null?'Won '+sg((wr-imp)*100,1,' pts')+' against the price':'From the median price '+(g?(g.median==null?'—':(typeof sfOdds === 'function' ? sfOdds(g.median, g.median.toFixed(2)) : g.median.toFixed(2))):'\u2014')],
         ['Rank', rk?rk+' of '+ranked.length:'\u2014', 'var(--db2-ink)', !rk?'No matches in this band':rk===1?'Best '+low+' band':rk===ranked.length?'Worst '+low+' band':'By yield, among '+low+' bands']],
@@ -33292,9 +33464,9 @@ window.DatabaseTab = (function(){
       ss.forEach(function(q,k){
         var f0=q.i0/N, f1=q.i1/N, last=k===ss.length-1;
         var u=el('u'); u.style.left=(f0*100).toFixed(2)+'%'; u.style.width='calc('+((f1-f0)*100).toFixed(2)+'% - '+(last?0:3)+'px)'; sb.appendChild(u);
-        // a year label needs ~34px of its own segment, or it would run into the next one
+        // a year label (4 figures, ~27px) needs 28px of its own segment, or it would run into the next one
         var fRoom=ss[Math.min(k+thin, ss.length)-1].i1/N - f0;   // a thinned label has the room of the years it stands for
-        if(k%thin===0 && (ss.length===1 || fRoom*plotW>=34)){ var t=el('span',null,String(q.y)); t.style.left=((f0+f1)/2*100).toFixed(2)+'%'; sb.appendChild(t); }
+        if(k%thin===0 && (ss.length===1 || fRoom*plotW>=28)){ var t=el('span',null,String(q.y)); t.style.left=((f0+f1)/2*100).toFixed(2)+'%'; sb.appendChild(t); }
       });
       card.appendChild(sb);
     }
@@ -33371,7 +33543,33 @@ window.DatabaseTab = (function(){
     return null;
   }
   var FADE_MIN=5;
+  // owner 2026-12-12: Last 52 weeks lists from 3 matches (four Grand Slams a year: 5 first rounds there never fit in 52 weeks)
+  function db3FadeMin(win){ return win==='w52' ? 3 : FADE_MIN; }
   // retired-players.json as surname|initial keys; null = not loaded (loading, or it failed: the card then says so)
+  // owner 2026-12-12: who plays next. The entry lists (the Tournaments tab's own file): player key -> his earliest event that
+  // has not ended (started at most 6 days ago), Main Draw and Qualifying only (an alternate is not in).
+  function db3EntryIndex(j, todayIso){
+    var out={}, t0=Date.parse(todayIso+'T00:00:00Z')-6*864e5;
+    ((j && j.tournaments)||[]).slice().sort(function(a,b){ return String(a.startDate)<String(b.startDate)?-1:1; }).forEach(function(t){
+      var st=Date.parse(t.startDate+'T00:00:00Z'); if(isNaN(st) || st<t0) return;
+      (t.sections||[]).forEach(function(sec){ if(/alternate|reserve/i.test(sec.title||'')) return;
+        (sec.players||[]).forEach(function(pl){ if(pl.playerKey!=null && !out[pl.playerKey]) out[pl.playerKey]={ ev:t.name, start:t.startDate }; }); });
+    });
+    return out;
+  }
+  var DB3_ENTRIES=null, DB3_ENTRIES_ST=null;
+  function db3EntriesLoad(){
+    if(DB3_ENTRIES_ST) return; DB3_ENTRIES_ST='loading';
+    fetch('./entry_lists_advance.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){ DB3_ENTRIES=db3EntryIndex(j, new Date().toISOString().slice(0,10)); DB3_ENTRIES_ST='ok'; if(state.view==='fade') render(); })
+      .catch(function(){ DB3_ENTRIES_ST='failed'; if(state.view==='fade') render(); });
+  }
+  // his next appearance: a match today or tomorrow, else (unless matchOnly) the event he is entered in
+  function db3Next(name, matchOnly){
+    var td=db3Today(name); if(td) return { td:td };
+    if(matchOnly || !DB3_ENTRIES) return null;
+    var w=db2Who(name), e=w && DB3_ENTRIES[w.key]; return e ? { en:e } : null;
+  }
   var DB3_RETIRED=null, DB3_RETIRED_ST=null;
   function db3NameKey(n, td){
     var s=String(n||'').trim(), sur=td ? db3TdSur(s) : db3CarSur(s);
@@ -33387,15 +33585,18 @@ window.DatabaseTab = (function(){
   function db3FadeModel(){
     var rows=filteredRows(), back=state.fadeMode==='back', role=state.fadeRole||'all', P={};
     var end=M.dateRange[1], ed=+(''+end).replace(/-/g,''), cut24=ed-20000, cut12=ed-10000;
+    // owner 2026-12-12 ("who is hot to fade"): the list is ranked on a window, Last 52 weeks first; the box keeps every match
+    var win=state.fadeWin||'w52', cutW=db3WinCut(win, end), play=state.fadePlay||'all';
     rows.forEach(function(r){
       var nm=NAMES.names[db3RowIx(r)]; if(!nm) return;
       [0,1].forEach(function(k){
         var me=nm[k], op=nm[1-k], won=k===0, isFav=(r[7]===1)===won;   // names[0] = the winner
         if(role==='fav' && !isFav) return; if(role==='dog' && isFav) return;
         var myP=isFav?r[5]:r[6], opP=isFav?r[6]:r[5], bp=back?myP:opP, bw=back?won:!won, pr=bw?bp-1:-1;
-        var x=P[me]||(P[me]={ name:me, n:0, pr:0, bw:0, imp:0, sp:0, n24:0, pr24:0, ms:[] });
-        x.n++; x.pr+=pr; x.bw+=bw?1:0; x.imp+=1/bp; x.sp+=bp;
+        var x=P[me]||(P[me]={ name:me, n:0, pr:0, bw:0, imp:0, sp:0, n24:0, pr24:0, n52:0, pr52:0, ms:[] });
+        if(!cutW || r[0]>cutW){ x.n++; x.pr+=pr; x.bw+=bw?1:0; x.imp+=1/bp; x.sp+=bp; }
         if(r[0]>cut24){ x.n24++; x.pr24+=pr; }
+        if(r[0]>cut12){ x.n52++; x.pr52+=pr; }
         x.ms.push({ d:r[0], backed:back?me:op, opp:back?op:me, ev:db3Ev(r[4]), rd:M.rounds[r[3]], p:bp, op:back?opP:myP, b:r[8], won:bw });
       });
     });
@@ -33407,19 +33608,27 @@ window.DatabaseTab = (function(){
     // founder 2026-11-20: a player is listed from FADE_MIN (5) matches and every listed player is ranked; fewer are not listed.
     // Locked design 2026-11-26: the Rank trigger (this week's ATP ranking, Top 25 / 50 / 100) and the typed Min. matches remove
     // players; the ranks are recounted on what is left; the pill says how many of how many.
-    var topN=state.fadeTop||0, minN=Math.max(0, parseInt(state.fadeMin,10)||0);
-    var base=Object.keys(P).filter(active).filter(function(k){ return P[k].n>=FADE_MIN; });
-    var keep=function(nm){ if(topN){ var w=db2Who(nm); if(!w || w.rank==null || w.rank>topN) return false; } return P[nm].n>=minN; };
-    var list=base.filter(keep).map(function(k){ var x=P[k]; x.y=x.pr/x.n; x.y24=x.n24?x.pr24/x.n24:null; x.vp=x.bw/x.n-x.imp/x.n; x.avg=x.sp/x.n; x.gated=false; return x; })
+    // the second column compares with a window the list is not on: the last 52 weeks on Last 24 months, else 24 months
+    var cmp52=win==='y2';
+    var fmin=db3FadeMin(win), topN=state.fadeTop||0, minN=Math.max(0, parseInt(state.fadeMin,10)||0);
+    var base=Object.keys(P).filter(active).filter(function(k){ return P[k].n>=fmin; });
+    var keep=function(nm){ if(play!=='all' && !db3Next(nm, play==='soon')) return false;
+      if(topN){ var w=db2Who(nm); if(!w || w.rank==null || w.rank>topN) return false; } return P[nm].n>=minN; };
+    var list=base.filter(keep).map(function(k){ var x=P[k]; x.y=x.pr/x.n; x.y24=cmp52 ? (x.n52?x.pr52/x.n52:null) : (x.n24?x.pr24/x.n24:null); x.nc=cmp52?x.n52:x.n24; x.vp=x.bw/x.n-x.imp/x.n; x.avg=x.sp/x.n; x.gated=false; return x; })
       .sort(function(a,b){ return (b.y-a.y) || (b.n-a.n); });
     list.forEach(function(x,i){ x.rank=i+1; });
     // a head click sorts high to low on its column; # stays the yield rank
     var SK={ l24:function(x){ return x.y24==null?-1e9:x.y24; }, vp:function(x){ return x.vp; }, price:function(x){ return x.avg; }, n:function(x){ return x.n; } };
     var sortK=SK[state.fadeSort]?state.fadeSort:'y';
     if(sortK!=='y') list=list.slice().sort(function(a,b){ return (SK[sortK](b)-SK[sortK](a)) || (a.rank-b.rank); });
-    return { list:list, ranked:list.length, all:base.length, topN:topN, minN:minN, sortK:sortK, back:back, role:role, cut12:cut12, cut24:cut24 };
+    return { list:list, ranked:list.length, all:base.length, topN:topN, minN:minN, sortK:sortK, back:back, role:role, cut12:cut12, cut24:cut24, win:win, play:play, fmin:fmin, cmp52:cmp52 };
   }
-  function db3FadeScope(role){
+  // when the list covers: the window; the years only when the member moved them, or on All (owner 2026-12-12)
+  function db3FadeWhen(win){
+    var w=win==='w52'?'last 52 weeks':win==='y2'?'last 24 months':'', moved=state.yearMin!=null || state.yearMax!=null;
+    return [(!w || moved) ? yearRangeTxt('\u2013') : '', w].filter(Boolean).join(' \u00b7 ');
+  }
+  function db3FadeScope(role, win){
     var parts=[];
     if(state.circuits) parts.push(countOf(state.circuits, DB3_CIRCUITS));
     var rd=roundOpts(), lv=tourLevelOpts();
@@ -33427,7 +33636,7 @@ window.DatabaseTab = (function(){
     parts.push(state.levels && lv ? lv.filter(function(o){ return state.levels.has(o[0]); }).map(function(o){ return o[1]; }).join(', ') : 'All levels');
     parts.push(state.surfaces ? M.surfaces.filter(function(_,i){ return state.surfaces.has(i); }).join(', ') : 'All surfaces');
     if(state.swings) parts.push(DB3_SWINGS.filter(function(o){ return state.swings.has(o[0]); }).map(function(o){ return o[1]; }).join(', '));
-    parts.push(yearRangeTxt('\u2013'));
+    parts.push(db3FadeWhen(win));
     if(role==='fav') parts.push('when he is the favourite'); else if(role==='dog') parts.push('when he is the underdog');
     return parts.join(' \u00b7 ');
   }
@@ -33438,23 +33647,23 @@ window.DatabaseTab = (function(){
   }
   function renderFade(body){
     if(!NAMES){ body.appendChild(el('div','db-prompt','<h3>Loading the player archive\u2026</h3>')); loadNames().then(render); return; }
-    db3RetiredLoad();
+    db3RetiredLoad(); db3EntriesLoad();
     if(DB3_RETIRED_ST==='loading'){ body.appendChild(el('div','db-prompt','<h3>Loading the player archive\u2026</h3>')); return; }
     var F=db3FadeModel(), back=F.back, role=F.role;
     function sg(v,d,u){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+u; }
     var card=el('div','db3-fcard');
     var help='Yield of a flat 1% stake '+(back?'on the player':'on his opponent')+' in every match under the chosen filters, at Pinnacle closing prices. '+
-      'A blue dot with a time means he plays today; click it to open the match. Search a player to pin him above the list with his real rank. '+
-      'The list holds current players: a Database match in the 12 months to the archive\u2019s last match, retired players left out. A player needs '+FADE_MIN+' matches under these filters to be listed; every listed player is ranked. '+
+      'The list is ranked on the window you pick: Last 52 weeks, Last 24 months or All. A blue dot with a time means he plays today or tomorrow; click it to open the match. A grey dot names the tournament he is entered in. The Playing filter in the bar above keeps only those players. Search a player to pin him above the list with his real rank. '+
+      'The list holds current players: a Database match in the 12 months to the archive\u2019s last match, retired players left out. A player needs '+F.fmin+' matches under these filters to be listed (3 on Last 52 weeks, 5 otherwise); every listed player is ranked. '+
       'Type your own number in Min. matches to hide every player with fewer matches, so small samples leave the list; leave it empty for no minimum. The Rank filter in the bar above (Top 25, Top 50, Top 100) keeps only players inside this week’s ATP ranking. '+
-      '24 months is the same bet over the 24 months to the archive’s last match ('+fmtDate(M.dateRange[1])+'), to show whether the edge is still alive. '+
+      (F.cmp52?'52 weeks':'24 months')+' is the same bet over the '+(F.cmp52?'52 weeks':'24 months')+' to the archive’s last match ('+fmtDate(M.dateRange[1])+'), to compare with the window you picked. '+
       'Vs price is how many points more often the backed side won than its closing price implied. Click a column head to sort by it, high to low. Click a row to see his matches.';
     var pill = F.minN||F.topN ? fmtInt(F.list.length)+' of '+fmtInt(F.all)+' players'+(F.topN?' · top '+F.topN:'')+(F.minN?' · '+F.minN+'+ matches':'') : fmtInt(F.ranked)+' of '+fmtInt(F.all)+' players ranked';
-    card.innerHTML='<div class="db3-fhead"><span class="db3-tt"><b>'+(back?'Players to back':'Players to fade')+'</b><span>'+esc(db3FadeScope(role))+'</span></span>'+
+    card.innerHTML='<div class="db3-fhead"><span class="db3-tt"><b>'+(back?'Players to back':'Players to fade')+'</b><span>'+esc(db3FadeScope(role, F.win))+'</span></span>'+
       '<span style="flex:none;margin-left:auto;display:flex;align-items:center;gap:10px"><span class="db3-pill">'+esc(pill)+'</span><span class="db2-q" title="'+esc(help)+'">?</span></span></div>';
     var ctl=el('div','db3-fctl'), pin=el('div','db3-pin'), well=el('div','db3-well');
     var pinned=state.fadePin && F.list.filter(function(x){ return x.name===state.fadePin; })[0];
-    if(pinned){ var ch=el('span','db3-chip', db3Ava(pinned.name,20,8.5)+'<span>'+esc(pinned.name)+'</span>'); var xb=el('button','db3-xs'); xb.type='button'; xb.title='Unpin';
+    if(pinned){ var ch=el('span','db3-chip', db3Ava(pinned.name,20,8.5)+'<span>'+esc(db3Nm(pinned.name))+'</span>'); var xb=el('button','db3-xs'); xb.type='button'; xb.title='Unpin';
       xb.onclick=function(e){ e.stopPropagation(); state.fadePin=null; render(); }; ch.appendChild(xb); well.appendChild(ch); }
     var inp=el('input'); inp.type='text'; inp.placeholder=pinned?'Pin another player…':'Search a player to pin…'; inp.value=state.fadeQ||'';
     inp.oninput=function(){ state.fadeQ=inp.value; render(); var n=q('body') && q('body').querySelector('.db3-well input'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } };
@@ -33462,11 +33671,12 @@ window.DatabaseTab = (function(){
     var fq=(state.fadeQ||'').trim().toLowerCase();
     if(fq){ var hits=F.list.filter(function(x){ return x.name.toLowerCase().indexOf(fq)>=0; }).slice(0,8), hp=el('div','db3-hits');
       if(!hits.length) hp.appendChild(el('span',null,'No player matches that.'));
-      hits.forEach(function(x){ var h=el('span',null, db3Ava(x.name,24,9.5)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.name)+'</span><em>#'+x.rank+'</em>');
+      hits.forEach(function(x){ var h=el('span',null, db3Ava(x.name,24,9.5)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(db3Nm(x.name))+'</span><em>#'+x.rank+'</em>');
         h.onmousedown=function(e){ e.preventDefault(); state.fadePin=x.name; state.fadeQ=''; render(); }; hp.appendChild(h); });
       pin.appendChild(hp); }
     ctl.appendChild(pin);
-    var m1=db3Sw([['fade','To fade'],['back','To back']], back?'back':'fade', function(v){ state.fadeMode=v; }); m1.style.marginLeft='auto'; m1.style.flex='none'; ctl.appendChild(m1);
+    var m0=db3Sw([['w52','Last 52 weeks'],['y2','Last 24 months'],['all','All']], F.win, function(v){ state.fadeWin=v; state.fadeAll=false; }); m0.style.marginLeft='auto'; m0.style.flex='none'; ctl.appendChild(m0);
+    var m1=db3Sw([['fade','To fade'],['back','To back']], back?'back':'fade', function(v){ state.fadeMode=v; }); m1.style.flex='none'; ctl.appendChild(m1);
     var m2=db3Sw([['all','All'],['fav','As favourite'],['dog','As underdog']], role, function(v){ state.fadeRole=v; }); m2.style.flex='none'; ctl.appendChild(m2);
     // locked design 2026-11-26: Min. matches is ONE number field the member types in (empty = no minimum)
     var mn=el('span','db3-sw db3-fmin'); mn.title='Minimum matches: hide every player with fewer matches under these filters';
@@ -33477,27 +33687,29 @@ window.DatabaseTab = (function(){
     card.appendChild(ctl);
     if(DB3_RETIRED_ST==='failed') card.appendChild(el('div','db3-few','Retired players could not be excluded just now, so this list may include them.'));
     var tab=el('div','db3-ftab'), inner=el('div'); tab.appendChild(inner);
-    var heads=[['y', back?'Back yield':'Fade yield'], ['l24','24 months'], ['vp','Vs price'], ['price', back?'His price':'Opp. price'], ['n','Matches']];
+    var heads=[['y', back?'Back yield':'Fade yield'], ['l24', F.cmp52?'52 weeks':'24 months'], ['vp','Vs price'], ['price', back?'His price':'Opp. price'], ['n','Matches']];
     var hd=el('div','db3-fr hd','<span>#</span><span>Player</span>');
     heads.forEach(function(h){ var on=F.sortK===h[0], b=el('span','db3-fsort'+(on?' on':''), esc(h[1])+'<i>'+(on?'↓':'↕')+'</i>');
       b.setAttribute('data-fadesort', h[0]); b.title=on?'Sorted by '+h[1]+', high to low':'Sort by '+h[1]+', high to low';
       b.onclick=function(e){ e.stopPropagation(); state.fadeSort=h[0]; state.fadeAll=false; render(); }; hd.appendChild(b); });
     hd.appendChild(el('span')); inner.appendChild(hd);
+    var fsc=db3BarScale(F.list.slice(0, state.fadeAll ? F.list.length : 12).concat(pinned?[pinned]:[]).map(function(x){ return x.y; }));
     function row(x, isPin){
-      var r=el('div','db3-fr'+(isPin?' pin':'')), bw=x.bw/x.n, imp=x.imp/x.n, td=db3Today(x.name, 'today'), top=x.rank && x.rank<=3;
-      var ylr=db3YieldLine({n:x.n, yield:x.y}, 20, 1);
-      var sub = (isPin?'<span class="pn">Pinned</span>':'')+(td?'<span class="td" title="'+esc('Plays '+td.opp+' today at '+td.time+' · '+sfEventName(td.m.tour||''))+'">Today<b>'+esc(td.time)+'</b></span>':'');
+      var r=el('div','db3-fr'+(isPin?' pin':'')), bw=x.bw/x.n, imp=x.imp/x.n, nx=db3Next(x.name), td=nx && nx.td, en=nx && nx.en, top=x.rank && x.rank<=3;
+      var ylr=db3YieldLine({n:x.n, yield:x.y}, fsc, 1);
+      var sub = (isPin?'<span class="pn">Pinned</span>':'')+(td?'<span class="td" title="'+esc('Plays '+td.opp+' '+td.day+' at '+td.time+' · '+sfEventName(td.m.tour||''))+'">'+(td.day==='tomorrow'?'Tomorrow':'Today')+'<b>'+esc(td.time)+'</b></span>':'')+
+        (en?'<span class="td en" title="'+esc('Entered in '+en.ev+', from '+fmtDate(en.start))+'">'+esc(en.ev)+'<b>'+esc(fmtDate(en.start).replace(/ \d{4}$/,''))+'</b></span>':'');
       r.innerHTML='<span class="rk" style="font-weight:'+(top?700:500)+';color:'+(top?'var(--db2-ink)':'var(--db2-muted)')+'">'+x.rank+'</span>'+
-        '<span class="pl">'+db3Ava(x.name,30,10.5)+'<span><span class="nm">'+esc(x.name)+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></span>'+
+        '<span class="pl">'+db3Ava(x.name,30,10.5)+'<span><span class="nm">'+esc(db3Nm(x.name))+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></span>'+
         ylr+
-        '<span class="st"><b style="color:'+(x.y24==null?'var(--db2-muted)':x.y24>0?'var(--db2-green)':x.y24<0?'var(--db2-red)':'var(--db2-muted)')+'">'+(x.y24==null?'—':sg(x.y24*100,1,'%'))+'</b><span>'+fmtInt(x.n24)+' '+dbMatchWord(x.n24)+'</span></span>'+
+        '<span class="st"><b style="color:'+(x.y24==null?'var(--db2-muted)':x.y24>0?'var(--db2-green)':x.y24<0?'var(--db2-red)':'var(--db2-muted)')+'">'+(x.y24==null?'—':sg(x.y24*100,1,'%'))+'</b><span>'+fmtInt(x.nc)+' '+dbMatchWord(x.nc)+'</span></span>'+
         '<span class="st"><b style="color:'+(bw>imp?'var(--db2-green)':bw<imp?'var(--db2-red)':'var(--db2-muted)')+'">'+sg((bw-imp)*100,1,' pts')+'</b><span>'+(back?'won ':'lost ')+Math.round(bw*100)+'% · priced '+Math.round(imp*100)+'%</span></span>'+
         '<span class="pr">'+fmtP(x.avg)+'</span><span class="db3-fn">'+fmtInt(x.n)+'</span>';
       if(isPin){ var xb=el('button','db3-xs'); xb.type='button'; xb.title='Unpin'; xb.style.marginLeft='-4px'; xb.onclick=function(e){ e.stopPropagation(); state.fadePin=null; render(); }; r.appendChild(xb); }
       else r.appendChild(el('span','db3-chev','›'));
-      r.title='See the matches of '+x.name;
+      r.title='See the matches of '+db3Nm(x.name);
       var tdEl=r.querySelector('.td'); if(tdEl && td) tdEl.onclick=function(e){ e.stopPropagation(); if(typeof openAnalysisModal==='function') openAnalysisModal(td.m.id); };
-      r.onclick=function(){ db3FadeBox(x, F, r); };
+      r.onclick=function(){ db3FadeBox(x, F, r, F.win); };
       return r;
     }
     if(pinned) inner.appendChild(row(pinned, true));
@@ -33506,8 +33718,9 @@ window.DatabaseTab = (function(){
     card.appendChild(tab);
     if(!F.list.length){
       // locked design 2026-11-26: the empty state when the filters leave no player
-      var em=el('div','db3-fempty','<b>No players match these filters</b><span>Lower the minimum matches or widen the rank.</span>');
-      var lk=el('span','lnk','Show every player'); lk.onclick=function(){ state.fadeMin=''; state.fadeTop=0; state.fadeAll=false; render(); }; em.appendChild(lk); card.appendChild(em);
+      var thin=F.win!=='all' && !F.minN && !F.topN && F.play==='all';
+      var em=el('div','db3-fempty','<b>No players match these filters</b><span>'+(thin?'Too few matches in the '+(F.win==='w52'?'last 52 weeks':'last 24 months')+' under these filters. Try a longer window.':'Lower the minimum matches or widen the rank.')+'</span>');
+      var lk=el('span','lnk',thin?'Show all years':'Show every player'); lk.onclick=function(){ state.fadeMin=''; state.fadeTop=0; state.fadePlay='all'; state.fadeWin='all'; state.fadeAll=false; render(); }; em.appendChild(lk); card.appendChild(em);
     }
     if(F.list.length>12){ var mo=el('div','db3-fmore', state.fadeAll?'Show the top 12 only':'Show all '+fmtInt(F.list.length)+' players'); mo.onclick=function(){ state.fadeAll=!state.fadeAll; render(); }; card.appendChild(mo); }
     body.appendChild(card);
@@ -33525,19 +33738,19 @@ window.DatabaseTab = (function(){
     var wl={all:'All', w52:'Last 52 weeks', y2:'Last 24 months'};
     db3OpenBox({
       head:'<div class="db3-boxh" style="align-items:center;gap:14px">'+db3Ava(x.name,44,13).replace('class="db3-ava"','class="db3-ava ava44"')+
-        '<span class="t" style="flex:1;gap:5px"><span style="align-items:center;gap:6px 10px"><span class="nm">'+esc(x.name)+'</span><span class="db3-pill" style="padding:3px 10px">'+(back?'Backing him':'Fading him')+'</span></span>'+
-        '<span class="sc">'+esc(db3FadeScope(F.role)+(win!=='all'?' \u00b7 '+wl[win].toLowerCase():'')+' \u00b7 '+fmtInt(n)+' '+dbMatchWord(n))+'</span></span>'+
+        '<span class="t" style="flex:1;gap:5px"><span style="align-items:center;gap:6px 10px"><span class="nm">'+esc(db3Nm(x.name))+'</span><span class="db3-pill" style="padding:3px 10px">'+(back?'Backing him':'Fading him')+'</span></span>'+
+        '<span class="sc">'+esc(db3FadeScope(F.role, win)+' \u00b7 '+fmtInt(n)+' '+dbMatchWord(n))+'</span></span>'+
         '<span class="db3-fwin"></span><button type="button" class="lnk">Open in Player \u203a</button><button type="button" class="db3-close" title="Close"></button></div>',
       tiles:[
         [back?'Yield backing him':'Yield fading him', y==null?'\u2014':sg(y*100,2,'%'), y==null?'var(--db2-muted)':y>0?'var(--db2-green)':y<0?'var(--db2-red)':'var(--db2-ink)',
           !n?'No match in this window':n<HARD_GATE?'Small sample: '+fmtInt(n)+' '+dbMatchWord(n):'Flat 1% stake on '+(back?'him':'his opponent')],
         [back?'He won':'He lost', bw==null?'\u2014':(bw*100).toFixed(1)+'%', 'var(--db2-ink)', 'His record '+fmtInt(hisW)+' won \u00b7 '+fmtInt(n-hisW)+' lost'],
         ['Market expected', imp==null?'\u2014':(imp*100).toFixed(1)+'%', 'var(--db2-ink)', imp==null?'From the average price':sg((bw-imp)*100,1,' pts')+' against the price'],
-        ['Rank', x.rank?x.rank+' of '+F.ranked:'\u2014', 'var(--db2-ink)', x.rank?(back?'Among players to back':'Among players to fade')+(win!=='all'?', whole period':''):'Not listed under '+FADE_MIN+' matches']],
+        ['Rank', x.rank?x.rank+' of '+F.ranked:'\u2014', 'var(--db2-ink)', x.rank?(back?'Among players to back':'Among players to fade')+(win!==F.win?', in the list':''):'Not listed under '+F.fmin+' matches']],
       listTitle:(one?one+' matches':'Matches')+(back?', backing him':', backing his opponent'), n:n, ms:ms,
       wire:function(bx, close){
         bx.querySelector('.lnk').onclick=function(){ close(); state.view='players'; state.player=x.name; state.player2=null; state.stance=back?'back':'fade'; state.pq=''; render(); };
-        var sw=db3SwLocal([['all','All'],['w52','Last 52 weeks'],['y2','Last 24 months']], win, function(v){ db3FadeBox(x, F, from, v); });
+        var sw=db3SwLocal([['w52','Last 52 weeks'],['y2','Last 24 months'],['all','All']], win, function(v){ db3FadeBox(x, F, from, v); });
         bx.querySelector('.db3-fwin').appendChild(sw);
       }
     }, from, 0);
@@ -34426,6 +34639,12 @@ window.DatabaseTab = (function(){
     return DB2_TLOGOS_P;
   }
   function db2TLogoFile(label){ if(!DB2_TLOGOS){ db2TLogosLoad(); return null; } return DB2_TLOGOS[label] || null; }
+  // The mark of a compared subject (owner 2026-12-12): a player's avatar wears a ring in his line colour; an event keeps
+  // its logo and the colour dot beside it. Returned in reading order, logo first.
+  function db2Mark(ev, mode, i){
+    var lg=db2Logo(ev, mode); if(mode==='player'){ lg.classList.add('ring'); lg.style.setProperty('--ring', DB2_SERIES[i].c); return [lg]; }
+    var dot=el('span','db2-dot'); dot.style.background=DB2_SERIES[i].c; return [lg, dot];
+  }
   function db2Logo(ev, mode, extra){
     var box=el('span','db2-logo'+(mode==='player'?' round':'')+(extra?' '+extra:''));
     box.appendChild(el('span','db2-logoph', esc(ev.ph)));
@@ -34449,10 +34668,10 @@ window.DatabaseTab = (function(){
       function sideHead(ev, i, right){
         var d=el('div','db2-sumside'+(right?' r':''));
         var nm=el('div','db2-sumname', '<div class="db2-sumt">'+esc(mode==='player' ? db2Disp(ev.label) : ev.label)+'</div><div class="db2-sums">'+esc(ev.sub)+'</div>');
-        var dot=el('span','db2-dot'); dot.style.background=DB2_SERIES[i].c;
         // Database v3 (CHANGES §5): the compare heads carry no remove button (removal lives in the filter chips)
-        if(!right){ d.appendChild(db2Logo(ev, mode)); d.appendChild(dot); d.appendChild(nm); }
-        else { d.appendChild(nm); d.appendChild(dot); d.appendChild(db2Logo(ev, mode)); }
+        var mk=db2Mark(ev, mode, i);
+        if(!right){ mk.forEach(function(x){ d.appendChild(x); }); d.appendChild(nm); }
+        else { d.appendChild(nm); mk.reverse().forEach(function(x){ d.appendChild(x); }); }
         return d;
       }
       hd.appendChild(sideHead(A,0,false));
@@ -34523,8 +34742,7 @@ window.DatabaseTab = (function(){
       var cards=el('div','db3-pcards');
       evs.forEach(function(e,k){
         var c=el('div','db3-pcard');
-        var hd=el('div','db2-bboxhead'); hd.appendChild(db2Logo(e, mode));
-        var dot=el('span','db2-dot'); dot.style.background=DB2_SERIES[k].c; hd.appendChild(dot);
+        var hd=el('div','db2-bboxhead'); db2Mark(e, mode, k).forEach(function(x){ hd.appendChild(x); });
         hd.appendChild(el('div','db2-sumname','<div class="db2-sumt">'+esc(mode==='player' ? db2Disp(e.label) : e.label)+'</div><div class="db2-sums" style="font-size:13px">Yield by price band</div>'));
         c.appendChild(hd);
         [['fav',PM?'As favourite':'Favourites'],['dog',PM?'As underdog':'Underdogs']].forEach(function(g){
@@ -34563,7 +34781,7 @@ window.DatabaseTab = (function(){
       ord.forEach(function(r){ c+=(e.profit||tcProfit)(r, side); vs.push(c); });
       if(vs.length>N) seasons=db3Seasons(ord.map(D));
       N=Math.max(N, vs.length);
-      return { label:e.label, color:DB2_SERIES[i%4].c, dash:DB2_SERIES[i%4].d, swatch:db2Swatch(i), w:2, vals:vs, n:vs.length };
+      return { label:PM?db3Nm(e.label):e.label, color:DB2_SERIES[i%4].c, dash:DB2_SERIES[i%4].d, swatch:db2Swatch(i), w:2, vals:vs, n:vs.length };
     });
     return db3Chart(series, { cmp:true, N:N, sw:sw, seasons:seasons,
       scope:'Flat 1% stake on '+(side==='fav'?'the favourite':side==='dog'?'the underdog':'both sides')+' of every match, as % of bankroll' });
@@ -34898,7 +35116,7 @@ window.DatabaseTab = (function(){
   // map; a name TOURN_SPLIT shares between events by season needs the row's date, so it reads null here.
   window.sfSponsorCity = function (n) { return Object.prototype.hasOwnProperty.call(TOURN_SPLIT, n) ? null : tdCity(n); };
   return { mount: mount, init: init, instanceCount: function(){ return INSTANCES.length; }, priceRows: priceRows, tdCity: tdCity, swingOf: function(r){ return M ? db3SwingOf(r) : null; },
-    lnCutTally: db2LnCutTally, lnLoadField: loadLinesField, dogBands: DB2_BANDS.dog.length };
+    lnPxTally: db2LnPxTally };
 })();
 </script>
 

@@ -11,7 +11,7 @@ draws.json atomically — ONLY when the content changed (no run stamp in the fil
 Fail-closed (exit 1, file untouched for that event): a sheet that parses to fewer slots than its draw size, a seed in
 no slot without a withdrawal, a fetch error that is not a clean 404 / not-yet-posted placeholder.
 """
-import argparse, datetime, hashlib, json, os, re, sys, tempfile, time, unicodedata, urllib.request
+import argparse, datetime, glob, gzip, hashlib, json, os, re, sys, tempfile, time, unicodedata, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -191,7 +191,8 @@ def backfill(t, today, prev):
     return s <= today <= e and held.get("status") != "posted"
 
 
-ARCHIVE_KEEP = ("feedName", "rounds", "matches", "qualifying")
+# players = the box scores behind the Draw tab's player box (owner 2026-12-13: an archived draw keeps them, ~15 KB an event)
+ARCHIVE_KEEP = ("feedName", "rounds", "matches", "qualifying", "players")
 
 
 def results_for(prog, e):
@@ -204,6 +205,45 @@ def results_for(prog, e):
         if r and not r.get("partial") and any(m.get("roundCode") == "F" and m.get("winner") in (1, 2) for m in r.get("matches") or []):
             return {k: r[k] for k in ARCHIVE_KEEP if k in r}
     return None
+
+
+def load_boxscores():
+    """Every stored box score (boxscore-archive/<tier>-<week>.json.gz), keyed by match key."""
+    box = {}
+    for f in sorted(glob.glob(os.path.join(REPO, "boxscore-archive", "*.json.gz"))):
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            box.update(json.load(fh))
+    return box
+
+
+def backfill_players(archive, load_box):
+    """A draw archived before ARCHIVE_KEEP held `players` (owner 2026-12-13) gets them from the stored box scores: per
+    main-draw match, each side's whole-match figures in the shape the Draw tab's player box reads
+    (players[].rounds[].metrics, as bsp-pipeline.js writes it). A figure the box score lacks stays None. Done once per
+    draw: `players` is then present, even if empty. Returns the ids filled."""
+    todo = [k for k, t in archive["tournaments"].items() if "players" not in (t.get("results") or {"players": 0})]
+    if not todo:
+        return []
+    box = load_box()
+    for k in todo:
+        res, by = archive["tournaments"][k]["results"], {}
+        for m in res.get("matches") or []:
+            b = box.get(str(m.get("eventKey"))) or {}
+            st = b.get("matchStats") or {}
+            for side in ("p1", "p2"):
+                key = str(((m.get(side) or {}).get("playerKey")) or "")
+                bs = "p1" if str(b.get("p1Key")) == key else "p2" if str(b.get("p2Key")) == key else None
+                s = st.get(bs) if key and bs else None
+                if not s:
+                    continue
+                raw = s.get("raw") or {}
+                by.setdefault(key, []).append({"metrics": {
+                    "aces": s.get("Service:Aces"), "firstServeWonPct": s.get("Service:1st serve points won"),
+                    "secondServeWonPct": s.get("Service:2nd serve points won"),
+                    "svHold": raw.get("Games:Service games won"), "retGames": raw.get("Games:Return games won"),
+                    "bpConv": raw.get("Return:Break Points Converted"), "bpSaved": raw.get("Service:Break Points Saved")}})
+        res["players"] = [{"playerKey": pk, "rounds": r} for pk, r in by.items()]
+    return todo
 
 
 def archive_and_prune(out, archive, prog, today, now):
@@ -307,8 +347,11 @@ def main():
     archive = json.load(open(a.archive)) if os.path.exists(a.archive) else {"season": cal["season"], "tournaments": {}}
     n_arch = len(archive["tournaments"])
     moved, held = archive_and_prune(out, archive, prog, today, now)
-    if len(archive["tournaments"]) != n_arch:
+    filled = backfill_players(archive, load_boxscores)
+    if len(archive["tournaments"]) != n_arch or filled:
         write_json(a.archive, archive)
+    for k in filled:
+        print(f"box scores added to archived draw {k}")
     for k in moved:
         print(f"archived {k} {archive['tournaments'][k].get('article')}")
     for k in held:

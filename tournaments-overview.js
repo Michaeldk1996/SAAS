@@ -22,7 +22,8 @@
 // ONE switch (founder 2026-11-16, replacing ruling 4's dashes): 'ta' = the Tennis Abstract figures we hold; 'own' = dashes.
 const TT_SPEED_SOURCE = (root && root.TT_SPEED_SOURCE) || 'ta';
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];   // the design's From / To options
-const MIN_MATCHES = 30;                                        // tournament-market.json minMatches (build-tournament-market.js)
+const MIN_MATCHES = 20;                                        // tournament-market.json minMatches (build-tournament-market.js)
+const SMALL_SAMPLE = 30;                                       // under this the Betting market head says "small sample" (owner 2026-12-13)
 const DASH = '—', MINUS = '−';
 const H = "'Hanken Grotesk',sans-serif", M = "'IBM Plex Mono',monospace";
 const W = n => `color-mix(in srgb, var(--tt-white) ${n}%, transparent)`;
@@ -149,11 +150,13 @@ function hipEventOf(c){
 const span = y => (y && y.length ? (y.length > 1 ? y[0] + '–' + y[y.length - 1] : String(y[0])) : '');
 // 1st serve points won at this event: event-hold.json fsWon / fsPlayed (our box scores, main draw, every surface);
 // how-it-plays.json (hard courts only) only where the hold file has no 1st-serve count for the event.
+// the page's name → the box-score feed's name, where they differ (owner 2026-12-13: Roland Garros showed dashes)
+const HOLD_ALIAS = { 'Roland Garros': 'french open', Turin: 'finals - turin' };
 function holdEventOf(c){
   const d = holdData();
   if (!d || !d.events || !c) return null;
   for (const k of (c.tournamentKeys || [])) if (d.events[k]) return d.events[k];
-  if (d.byName) { const k = d.byName[String(c.name).toLowerCase()]; if (k != null) return d.events[k] || null; }
+  if (d.byName) { const k = d.byName[HOLD_ALIAS[c.name] || String(c.name).toLowerCase()]; if (k != null) return d.events[k] || null; }
   return null;
 }
 function firstServeOf(c){
@@ -251,7 +254,7 @@ const CSS = [
   `${P}.tourx-head.sfh{ background:var(--tt-card); box-shadow:none; border:1.25px solid ${W(6)}; }`,
   `${P}.tourx-head .sfh__sub{ color:var(--tt-muted); }`,
   `${P}.tourx-head .sfh__stats{ align-items:flex-start; }`,
-  `${P}.tourx-head .sfh__stat{ display:block; text-align:right; }`,
+  `${P}.tourx-head .sfh__stat{ display:block; text-align:center; }`,
   `${P}.tourx-head .sfh__l{ display:block; }`,
   `${P}.tourx-head .sfh__v{ display:block; margin-top:6px; color:var(--tt-text); }`,
   `@media (max-width:899px){ ${P}.tourx-head.sfh{ flex-wrap:nowrap; } ${P}.tourx-head .sfh__stats{ flex:none; flex-wrap:nowrap; gap:30px; } ${P}.tourx-head .sfh__stat{ align-items:flex-end; } }`,
@@ -466,6 +469,8 @@ const CSS = [
   `${P}.tt-ov-qwho{ display:flex; align-items:center; gap:12px; min-width:0; }`,
   `${P}.tt-ov-av{ position:relative; overflow:hidden; flex:none; width:36px; height:36px; border-radius:50%; background:var(--tt-inset); border:1px solid ${W(14)}; display:flex; align-items:center; justify-content:center; ${MONO} font-size:11px; font-weight:700; color:var(--tt-soft); }`,
   `${P}.tt-ov-av .sf-ph{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:50%; }`,
+  `${P}.tt-ov-qwho.lnk{ cursor:pointer; } ${P}.tt-ov-qwho.lnk:hover .p{ text-decoration:underline; text-underline-offset:3px; }`,
+  `${P}.tt-ov-qfoot{ align-items:center; } ${P}.tt-ov-qfoot .tt-ov-av{ width:28px; height:28px; font-size:10px; }`,
   `${P}.tt-ov-qn{ min-width:0; display:flex; flex-direction:column; gap:4px; }`,
   `${P}.tt-ov-qn .p{ font-size:13.5px; font-weight:700; color:var(--tt-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }`,
   `${P}.tt-ov-qn .w{ font-size:12px; color:var(--tt-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }`,
@@ -532,7 +537,7 @@ function speedCardHtml(c){
   const rank = sp != null ? ord(1 + S2.rated.filter(v => v > sp).length) : DASH;
   const alt = c.altitude != null ? c.altitude : null;
   const fs = firstServeOf(c), hd = holdOf(c), cpi = cpiOf(c);
-  const kv = (k, v, unit, tip, cx) => `<div class="tt-ov-kv${cx ? ' ctx' : ''}"><span class="k"${cx ? ` data-ovctx="${cx.key}" title="${esc(cx.title)}"` : ''}>${k}${cx ? `<span class="tt-ov-ctx">${esc(cx.cap)} <b>${cx.med}%</b></span>` : ''}</span><span class="v" title="${esc(tip)}"><span class="n${v == null ? ' tt-ov-dash' : ''}">${v == null ? DASH : v}</span><span class="u">${unit}</span></span></div>`;
+  const kv = (k, v, unit, tip, cx) => `<div class="tt-ov-kv${cx ? ' ctx' : ''}"><span class="k"${cx ? ` data-ovctx="${cx.key}" title="${esc(cx.title)}"` : ''}>${k}${cx ? `<span class="tt-ov-ctx">${esc(cx.cap)} <b>${cx.med}%</b></span>` : ''}</span><span class="v" title="${esc(tip)}"><span class="n${v == null ? ' tt-ov-dash' : ''}">${v == null ? DASH : v}</span><span class="u">${v == null ? '' : unit}</span></span></div>`;
   const fsTip = fs ? `1st serve points won at ${c.name}: ${fmtN(fs.num)} of ${fmtN(fs.den)} points (n = ${fmtN(fs.den)} points, ${fmtN(fs.n)} matches, ${fs.span}), both players, main draw. ${cap(fs.src)}.`
     : (holdData() === undefined || st.hip === undefined ? 'Loading' : `No 1st-serve count on file for ${c.name}.`);
   const hdTip = hd ? `Service hold at ${c.name}: ${fmtN(hd.held)} of ${fmtN(hd.games)} service games held (n = ${fmtN(hd.games)}, ${fmtN(hd.matches)} matches, ${hd.span}), both players, main draw. Our own box scores.`
@@ -585,7 +590,7 @@ function speedYearsHtml(c){
     : TT_SPEED_SOURCE === 'ta' ? (st.csh === null ? 'The court-speed history did not load.' : `${SPEED_CREDIT}, season by season; only the years with a reading are plotted.`) : 'No court-speed figure of our own.';
   const sw = cpi ? `<span class="tt-ov-sw">${[['speed', 'Speed index'], ['cpi', 'CPI']].map(m => `<span class="tt-ov-seg${(m[0] === 'cpi') === on ? ' on' : ''}"${m[0] === 'cpi' ? ` title="${esc(CPI_CREDIT)}"` : ''} onclick="TTOverview.metric('${m[0]}')">${m[1]}</span>`).join('')}</span>` : '';
   return `<div class="tt-ov-card tt-ov-yr" title="${esc(tip)}">
-      <div class="tt-ov-yrhd"><span class="l"><span class="tt-ov-t16">${on ? 'Court Pace Index' : 'Court speed'} · ${range}</span>${sw}</span><span class="tt-ov-trend"><span class="w${pts.length > 1 ? '' : ' tt-ov-dash'}">${word}</span>${delta ? `<span class="d" style="color:${dcol};">${delta}</span>` : ''}</span></div>
+      <div class="tt-ov-yrhd"><span class="l"><span class="tt-ov-t16">${on ? 'Court Pace Index' : 'Court speed'} · ${range}</span>${sw}</span>${pts.length > 1 ? `<span class="tt-ov-trend"><span class="w">${word}</span><span class="d" style="color:${dcol};">${delta}</span></span>` : pts.length === 1 ? `<span class="tt-ov-trend"><span class="w tt-ov-dash">Only one edition measured</span></span>` : ''}</div>
       <div class="tt-ov-plot"><span class="ax"></span>${svg}${marks}${empty}</div>
     </div>`;
 }
@@ -613,6 +618,9 @@ function qText(q){ return typeof tourxQuoteText === 'function' ? tourxQuoteText(
 function initialsOf(n){ return String(n || '').replace(/[^A-Za-z. \-]/g, '').split(/[ .\-]+/).filter(Boolean).map(p => p[0]).join('').slice(0, 2).toUpperCase() || DASH; }
 // newest edition first (the lead quote is the latest year's first), never re-ranked by us
 const byYear = list => list.map((q, i) => ({ q, i })).sort((a, b) => (+b.q.year || 0) - (+a.q.year || 0) || a.i - b.i).map(x => x.q);
+// the round photo over the initials (the initials show while a photo is missing), and whether the player has a profile page
+const qAv = q => `<span class="tt-ov-av">${esc(initialsOf(q.player))}${q.playerKey != null && typeof playerPhotoImg === 'function' ? playerPhotoImg(String(q.playerKey), q.player) : ''}</span>`;
+const qProf = q => q.playerKey != null && (typeof newsHasProfile !== 'function' || newsHasProfile(String(q.playerKey)));
 function quotesCardHtml(c){
   const list = byYear(quotesOf(c));
   // No traceable quote: the card keeps its place with a dash — no link, no click, no invented line.
@@ -621,7 +629,7 @@ function quotesCardHtml(c){
   return `<div class="tt-ov-card tt-ov-qcard open tt-ov-seg" data-tt-quotes="${list.length}" onclick="TTOverview.openQuotes()">
       <div class="tt-ov-hd"><span class="tt-ov-t16">What players say</span><span class="tt-ov-lnk">Read all ${list.length} ${chev()}</span></div>
       <div class="tt-ov-ctext">${qText(lead)}</div>
-      <div class="tt-ov-qfoot"><span class="tt-ov-qby">${esc(lead.player)}</span><span class="tt-ov-qmeta">${esc(qMeta(lead))}</span></div>
+      <div class="tt-ov-qfoot">${qAv(lead)}<span class="tt-ov-qby">${esc(lead.player)}</span><span class="tt-ov-qmeta">${esc(qMeta(lead))}</span></div>
     </div>`;
 }
 
@@ -666,10 +674,10 @@ const signCol = v => { const r = Math.round(v * 10) / 10; return r > 0 ? 'var(--
 function marketHtml(c){
   const mk = market();
   const label = mk.state === 'ok' ? mk.label : (allYears() ? 'every edition on record' : (st.yF === st.yT ? st.yF + ' edition' : st.yF + ' to ' + st.yT));
-  const line = `<div class="tt-ov-bm"><span class="tt-ov-bmt"><span class="t">Betting market</span><span class="l">${esc(label)}</span></span>
-      <div class="tt-ov-yrs"><label><span class="tt-ov-lab">From</span>${yearSelect('from', st.yF)}</label><label><span class="tt-ov-lab">To</span>${yearSelect('to', st.yT)}</label>${allYears() ? '' : `<span class="tt-ov-reset tt-ov-seg" onclick="TTOverview.resetYears()">All years</span>`}</div></div>`;
   const a = mk.state === 'ok' ? mk.tours[c.name] : null, base = mk.state === 'ok' ? mk.baseline : null;
   const ok = !!(a && a.n >= MIN_MATCHES && base);
+  const line = `<div class="tt-ov-bm"><span class="tt-ov-bmt"><span class="t">Betting market</span><span class="l">${esc(label)}${ok && a.n < SMALL_SAMPLE ? ' · small sample' : ''}</span></span>
+      <div class="tt-ov-yrs"><label><span class="tt-ov-lab">From</span>${yearSelect('from', st.yF)}</label><label><span class="tt-ov-lab">To</span>${yearSelect('to', st.yT)}</label>${allYears() ? '' : `<span class="tt-ov-reset tt-ov-seg" onclick="TTOverview.resetYears()">All years</span>`}</div></div>`;
   const mktJ = marketData(), mt = mktJ && mktJ.tournaments && mktJ.tournaments[c.name];
   const openable = !!(mt && mt.archiveNames && mt.archiveNames.length);
   const pop = mk.state === 'ok' ? `${mk.span}; Database rows, Pinnacle closing else Bet365 per match; retirements settle on Pinnacle rules` : '';
@@ -680,7 +688,7 @@ function marketHtml(c){
   const roiTile = (label, side, v, avg) => {
     const d = ok ? v - avg : 0;
     const fig = ok ? signed(v, 1) + '%' : pend ? '&nbsp;' : DASH;
-    const cmp = ok ? `<span class="m" style="color:${signCol(d)};">${signed(d, 1)} pts</span> vs tour average` : pend ? '&nbsp;' : DASH;
+    const cmp = ok ? `<span class="m" style="color:${signCol(d)};">${signed(d, 1)} pts</span> vs tour average` : '&nbsp;';   // no figure = the one dash above, not a second
     const tip = 'Flat-stake yield. Click for the graphics by price band.' + (ok ? ` n = ${fmtN(a.n)} matches at ${c.name}, ${pop}. Tour ${signed(avg, 1)}% over ${fmtN(base.n)} matches.` : ' ' + why);
     return `<div class="tt-ov-tile${openable ? ' open tt-ov-seg' : ''}" data-tt-tile="${side}"${openable ? ` onclick="TTOverview.openRoi('${side}')"` : ''} title="${esc(tip)}"><div class="tt-ov-hd"><span class="tt-ov-lab">${label}</span>${openable ? `<span class="go">${chev()}</span>` : ''}</div><div class="tt-ov-tf${ok || pend ? '' : ' tt-ov-dash'}"${pend && !ok ? ' data-tt-pending="1"' : ''}${ok ? ` style="color:${signCol(v)};"` : ''}>${fig}</div><div class="tt-ov-tl">${cmp}</div></div>`;
   };
@@ -694,7 +702,7 @@ function marketHtml(c){
       <div class="tt-ov-hd"><span class="tt-ov-lab">Favourite reliability</span><span class="tt-ov-verdict">${rel ? (d >= 3 ? 'Reliable' : d <= -3 ? 'Upset-prone' : 'Moderate') : ''}</span></div>
       <div class="tt-ov-rel"><span class="f${rel || pend ? '' : ' tt-ov-dash'}"${pend && !rel ? ' data-tt-pending="1"' : ''}>${rel ? fr + '%' : pend ? '&nbsp;' : DASH}</span>${rel ? `<span class="gp" style="${gapCol}">${(d >= 0 ? '+' : MINUS) + Math.abs(d).toFixed(1)} pts</span><span class="vs">vs tour</span>` : ''}</div>
       <div class="tt-ov-rbar" title="Share of matches won by the favourite. The tick marks the tour average.">${rel ? `<span class="fill" style="width:${Math.max(2, Math.min(100, (fr - 50) / 40 * 100)).toFixed(1)}%;"></span><span class="tick" style="left:${Math.max(2, Math.min(98, (tr - 50) / 40 * 100)).toFixed(1)}%;"></span>` : ''}</div>
-      <div class="tt-ov-rfoot"><span>${rk ? ord(rk.rank) + ' of ' + rk.of + ' tournaments' : pend ? '&nbsp;' : DASH}</span><span>${rel ? 'tour ' + tr + '%' : ''}</span></div>
+      <div class="tt-ov-rfoot"><span>${rk ? ord(rk.rank) + ' of ' + rk.of + ' tournaments' : '&nbsp;'}</span><span>${rel ? 'tour ' + tr + '%' : ''}</span></div>
     </div>`;
   return line + `<div class="tt-ov-tiles">${roiTile('Backing favourites', 'fav', a && a.roiFav, base && base.roiFav)}${roiTile('Backing underdogs', 'dog', a && a.roiDog, base && base.roiDog)}${relTile}</div>`;
 }
@@ -708,7 +716,6 @@ function detailHtml(c){
         ${speedCardHtml(c)}
         ${speedYearsHtml(c)}
         <div class="tt-ov-two"><div class="tt-ov-card tt-ov-cond"><div class="tt-ov-t16">Conditions read</div><div class="tt-ov-ctext">${esc(conditionsText(c))}</div></div>${quotesCardHtml(c)}</div>
-        ${wdCardHtml(c)}
         ${marketHtml(c)}
         ${c.hasReport ? `<div><span class="tt-ov-cta tt-ov-seg" onclick="tourxOpenReport('${jsq(c.name)}')">View tournament report ${chev()}</span></div>` : ''}
       </div>
@@ -719,7 +726,7 @@ function render(el){
   injectCss();
   if (el) st.el = el;
   if (!st.el) return;
-  loadHip(); loadHold(); loadCsh(); loadLogos(); loadWd();
+  loadHip(); loadHold(); loadCsh(); loadLogos();   // owner 2026-12-13: no Withdrawals card for now (wdCardHtml / loadWd stay for its return)
   const ts = tstate();
   if (!events().some(t => t.name === ts.tsSel)) ts.tsSel = 'Wimbledon';
   const prevList = st.el.querySelector && st.el.querySelector('.tt-ov-list');
@@ -800,8 +807,8 @@ function quotesBoxHtml(){
   const pill = (k, label) => `<span class="tt-ov-pill tt-ov-seg${st.quoteYear === k ? ' on' : ''}" onclick="TTOverview.quoteYear('${k}')">${label}</span>`;
   const rows = shown.map(q => {
     const ctx = qClean(q).context;
-    const photo = q.playerKey != null && typeof playerPhotoImg === 'function' ? playerPhotoImg(String(q.playerKey), q.player) : '';
-    return `<div class="tt-ov-qrow"><div class="tt-ov-qwho"><span class="tt-ov-av">${esc(initialsOf(q.player))}${photo}</span><span class="tt-ov-qn"><span class="p">${esc(q.player)}</span><span class="w"><span class="y">${esc(q.year || '')}</span>${ctx ? ' · ' + esc(cap(ctx)) : ''}</span></span></div><div class="tt-ov-qt">${qText(q)}</div></div>`;
+    const link = qProf(q) ? ` onclick="TTOverview.openPlayer('${esc(String(q.playerKey))}')" title="Open his profile"` : '';
+    return `<div class="tt-ov-qrow"><div class="tt-ov-qwho${link ? ' lnk' : ''}"${link}>${qAv(q)}<span class="tt-ov-qn"><span class="p">${esc(q.player)}</span><span class="w"><span class="y">${esc(q.year || '')}</span>${ctx ? ' · ' + esc(cap(ctx)) : ''}</span></span></div><div class="tt-ov-qt">${qText(q)}</div></div>`;
   }).join('');
   return `<div class="tt-ov-scrim" data-tourx-scrim="1"><div class="tt-ov-sheet" role="dialog" aria-modal="true" aria-label="What players say" style="max-width:860px;">
       <div class="tt-ov-shd q"><div class="tt-ov-shrow"><div style="flex:1;min-width:0;"><div class="tt-ov-sht">What players say</div><div class="tt-ov-shs">${esc(c.name)} · ${shown.length} ${shown.length === 1 ? 'quote' : 'quotes'} about the courts and conditions</div></div>${closeBtn(true)}</div>
@@ -863,6 +870,7 @@ const api = {
   quoteYear(y){ st.quoteYear = y; renderOverlays(); },
   // the box opens on CPI when the overview chart is on CPI (design onOpenSpeeds)
   openSpeeds(){ const ts = tstate(); st.spMetric = st.ovMetric === 'cpi' && cpiOf(resolve(ts.tsSel)) ? 'cpi' : 'speed'; ts.speedPanel = true; ts.quotesPanel = false; ts.roiPanel = null; renderOverlays(); },
+  openPlayer(key){ if (typeof tourxCloseOverlays === 'function') tourxCloseOverlays(); if (typeof psOpenProfile === 'function') psOpenProfile(String(key)); },
   openQuotes(){ const ts = tstate(); st.quoteYear = 'all'; ts.quotesPanel = true; ts.speedPanel = false; ts.roiPanel = null; renderOverlays(); },
   openRoi(side){ const ts = tstate(); ts.roiPanel = side; ts.speedPanel = false; ts.quotesPanel = false; renderOverlays(); },
   _internals: { aggRows, taggedRows, marketModel, relRank, speedLabel, speedOf, speedYearOf, speedStats, conditionsText, holdOf, firstServeOf, cpiOf, cpiSeries, cpiModel, logoFileOf, tierCode, events, market, state: st,

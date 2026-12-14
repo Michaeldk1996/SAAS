@@ -107,6 +107,43 @@ run_case('delta, then clean, then delta -> rc 0 (strike was reset)', 218, 219, 0
 run_case('  ...clean sweep resets', 219, 219, 0)
 run_case('  ...next delta is strike 1 again, not 2', 219, 220, 0)
 
+# Owner 2026-12-12 (Market context books): a card that is new on the board must reach
+# matches.json on a quiet tick too. build-chart-books.py joins the Bet365 / Superbet lines
+# against that file; before this, a new card waited for the mapping run (measured 11-12 Dec:
+# the two Next Gen semi-finals, on the board 23:26Z, first line 02:30Z).
+def quiet_tick(name, committed, seeded, expect_written):
+    tmp = tempfile.mkdtemp()
+    matches_p = os.path.join(tmp, 'matches.json')
+    json.dump(committed, open(matches_p, 'w'))
+    fmap_p = os.path.join(tmp, 'odds-fixture-map.json')
+    json.dump({'schema': 'odds-fixture-map/1', 'byKey': {'k': {'fixtureId': 'fx1'}}}, open(fmap_p, 'w'))
+    saved = (hist.read_key, hist.log_quota, hist.MATCHES, hist.FIXTURE_MAP_FILE,
+             hist.seed_from_live, hist.write_matches, hist.open_monitor, hist.bsp_alerts)
+    written = []
+    try:
+        hist.read_key = lambda: 'stub-key'
+        hist.log_quota = lambda key, when: 100
+        hist.MATCHES, hist.FIXTURE_MAP_FILE = matches_p, fmap_p
+        hist.seed_from_live = lambda _raw: seeded
+        hist.write_matches = lambda m: written.append(m)
+        hist.open_monitor = lambda *a, **k: []
+        hist.bsp_alerts = None
+        rc = hist.first_appearance()
+    finally:
+        (hist.read_key, hist.log_quota, hist.MATCHES, hist.FIXTURE_MAP_FILE,
+         hist.seed_from_live, hist.write_matches, hist.open_monitor, hist.bsp_alerts) = saved
+    ok = rc == 0 and (len(written) == 1 and written[0] is seeded) == expect_written and (expect_written or not written)
+    print(f'  {"ok  " if ok else "FAIL"} {name}: rc {rc}, {len(written)} write(s)')
+    if not ok:
+        FAILED.append(name)
+
+hist._billed_strike(clear=True)
+OLD = {'id': 'upcoming-1', 'date': '2026-12-11', 'p1': 'A. One', 'p2': 'B. Two'}
+NEW = {'id': 'upcoming-2', 'date': '2026-12-12', 'p1': 'C. Three', 'p2': 'D. Four'}
+quiet_tick('quiet tick, a card new on the board -> matches.json is written', [OLD], [OLD, NEW], True)
+quiet_tick('quiet tick, the same cards as the committed file -> no write', [OLD], [dict(OLD)], False)
+quiet_tick('quiet tick, a card that only flipped upcoming- to past- -> no write', [OLD], [dict(OLD, id='past-1')], False)
+
 if hist.BILLED_RC == 0:
     print('  FAIL BILLED_RC must be non-zero or the run cannot go red')
     FAILED.append('billed-rc-nonzero')

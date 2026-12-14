@@ -439,6 +439,10 @@ check('player box: nine measures v the field from real scores + box-score metric
   const R = ctx.tournamentProgression.drawResults.Paris;
   const met = (aces, f1, s2, hw, ht, rw, rt, bw, bt) => ({ aces, firstServeWonPct: f1, secondServeWonPct: s2, svHold: { won: hw, total: ht }, retGames: { won: rw, total: rt }, bpConv: null,
     bpSaved: bt == null ? null : { won: bw, total: bt } });
+  // owner 2026-12-13: a draw with no box scores at all (archived before the archive kept them) shows no Serve / Return block
+  html({ key: PARIS, pop: { key: '2382', x: 10, y: 10, bot: null, side: 'r', ct: 30 } });
+  const h0 = text(root.innerHTML);
+  ok(/Sets won \d+%/.test(h0) && !/Aces per match|Return games won|Break points/.test(h0), 'no box scores: Results only, no dash blocks');
   R.players = [{ playerKey: '2382', rounds: [{ metrics: met(6, 80, 60, 10, 10, 4, 10, 3, 4) }, { metrics: met(8, 70, 50, 9, 10, 2, 10, 2, 2) }] },
     { playerKey: '2973', rounds: [{ metrics: met(10, 75, 55, 8, 10, 1, 10, 1, 2) }] },
     { playerKey: '430', rounds: [{ metrics: met(2, 65, 45, 6, 10, 3, 10) }] }];
@@ -458,6 +462,24 @@ check('player box: nine measures v the field from real scores + box-score metric
     ok(/position:fixed; z-index:20/.test(root.innerHTML), 'fixed layer');
   } finally { delete R.players; }
 }));
+// owner 2026-12-13 ("refine, clean and polish the tournaments page"): no row or tile that can only hold a dash
+check('tidy: a decided title shows no odds rows; no points list shows no total tile', () => {
+  ok(SRC.includes("${champ ? '' : `<div style=\"flex:1 1 200px; display:flex; flex-direction:column; gap:10px; font-size:13px;\">"), 'champion card: Fair odds / Bookmakers / Ahead of the next only while the title is open');
+  ok(SRC.includes("${n == null ? '' : `<div style=\"display:flex; flex-direction:column; align-items:flex-end; gap:7px;\">"), 'points head: the total tile only with a list');
+  // owner 2026-12-13 (Statistics): "so far" only while the event is still on; the Highest tile breaks into two clean lines
+  ok(SRC.includes("soFar: live && !ev.ended") && !/st\.live \? ' so far'/.test(SRC), 'statistics: a finished edition is not "so far"');
+  ok(SRC.includes("sub: known.length >= 2 ? `in ${hi.y}` : 'needs past editions on file', sub2: known.length >= 2 ? `lowest ${fm(lo.v)} in ${lo.y}` : ''"), 'past editions box: highest / lowest on two lines');
+  // owner 2026-12-13: the favourites / underdogs boxes write a name as the draw does ("C. Norrie", not "Norrie C.")
+  const fl = (SRC.match(/const drawStyle = (n => .*);\n/) || [])[1];
+  ok(!!fl, 'match boxes: drawStyle helper');
+  if (fl) { const f = (0, eval)(fl); ok(f('Norrie C.') === 'C. Norrie' && f('Tirante T.A.') === 'T. A. Tirante' && f('Auger Aliassime F.') === 'F. Auger Aliassime' && f('Struff J.-L.') === 'J.-L. Struff' && f('Fritz') === 'Fritz', 'match boxes: initials first: ' + f('Tirante T.A.')); }
+  ok(SRC.includes('fav: fw ? wN : lN, dog: fw ? lN : wN'), 'match boxes: rows use the draw-style names');
+  // owner 2026-12-13: a five-round draw fits a 1440 screen without a sideways scroll (5 x 220 + 4 x 28 = 1212), so the
+  // final's score is not cut; Champion and Matches played sit centred under their labels like the page header
+  ok(SRC.includes('<div style="flex:1 0 220px; min-width:220px; max-width:320px;">'), 'bracket: 220px columns');
+  ok((SRC.match(/<div style="display:flex; flex-direction:column; align-items:center; gap:6px;"><span style="\$\{LBL\}">(?:Champion|Matches played)<\/span>/g) || []).length === 2, 'open-draw head: figures centred under their labels');
+  ok(SRC.includes("head('No points-to-defend list for this event on file', null)"), 'no list: no total tile');
+});
 check('points to defend: rows, Would be from ranking points, sort tiles (mutant: would-be off by the defended points / sort ignored)', ({ T, html, root, fire }) => {
   const raw = html({ key: PARIS, view: 'pts' }), h = text(raw);
   ok(/Points to defend Points won here in 2025/.test(h) && new RegExp(`Points across ${PROWS.length} players ${PT_TOTAL}`).test(h), 'head: ' + (h.match(/Points across [^A-Z]+/) || [])[0]);

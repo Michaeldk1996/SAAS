@@ -4001,6 +4001,8 @@ check('the all-stores table covers every data store the module reads', () => {
   // careerSplits[key]).
   const NOT_STORES = new Set(['FEATURE_PP2', 'PlayerProfileV2', 'RoundClassify', 'HoldBreakHeatmap', 'MarketEdgeCore', 'HouseRatings', 'sfOverlayClosers',
     'TournamentIdentity', 'marketEdgePending', 'tourHistPending', 'careerSplitsPending', 'sfEscLayers',
+    // owner 2026-12-13: SfNav is the shell's navigation trail (esc-nav.js) the Compare jump pushes to — functions, no rows
+    'SfNav',
     // founder 2026-11-26: holdbreak-52w.json is holdbreak.json's 52-week sibling, built in the same pass on the SAME roster
     // (tools/test-pp6-builders.js), so the holdbreak row's coverage is its coverage
     'holdbreak52']);

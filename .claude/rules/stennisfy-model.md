@@ -81,7 +81,7 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   `oddsMovement.lead = 'Bet105'`: the Kibl chart line, the other chart books as the steam check). Staged, not live: the
   court speed record layer #18 (`courtSpeedRecord.gated`; no gain in the backtest).
 - **Prediction market rows (founder 2026-11-20, handoff CHANGELOG_2026-11-20):** Market context Prediction open / now and
-  a Fair price row, from `market_live_current` (Polymarket, else Kalshi), the ask as decimal odds; open = the first read
+  a Fair price row, from `market_live_current` (Kalshi, else Polymarket — owner 2026-12-12), the ask as decimal odds; open = the first read
   we recorded (`first`, set once by `market_live_push`); a typed field never changes the verdict. **Test:**
   `tools/test-model-layers-1119.js`, `tools/test-market-live-sql.py`. Two-player figures name
   each player ("L. Darderi −8.3pp over 21 matches, S. Tsitsipas −1.7pp over 228"), never "A vs B" unnamed; a court
@@ -89,7 +89,21 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   never the engine's placeholder +0.0pp. Soft scan also skips exchange-named keys (Matchbook, Smarkets, Betdaq). **Data quality** = one
   fixed sentence per state and cause, never naming a different state than its label. **Test:** no ticket number
   ("TEN-…") anywhere in the page's text (founder R3).
-- **Prices** = the match's api-tennis odds record (`bookOpens` first sighting + `seenAt`, `bookNow`). Sharp tile =
+- **Market context / Fair price books (owner 2026-12-12 — replaces the api-tennis books on this page).** Six rows:
+  Soft open · Soft now · Sharp open · Sharp now · Prediction open · Prediction now. **Soft** = Bet365, Superbet only
+  when Bet365 has no price (`EDGE_SOFT_SERIES`). **Sharp** = named "Pinnacle": the `Pinnacle +30s` series, else
+  `Bet105` ÷ `EDGE_B105_K` (`EDGE_SHARP_SERIES`); Bet365 never stands in. **Prediction** = Kalshi, Polymarket only when
+  Kalshi has no price (`edgePredOf`). While the shard holds no sharp line, Sharp reads the Bet105 recorder's own rows (`price_history`, once a minute: `edgeEnsureB105Hist`, owner 2026-12-12), so it shows as soon as we catch it. Source for Soft and Sharp: the match's lazy odds shard (`odds/{eventKey}.json` →
+  `chart.books`, written every 15 min by `build-chart-books.py`; asked for once per match, again after 5 min,
+  `edgeEnsureShard`): first point = open with its time, last point = now. Open and now always come from the one book;
+  both legs or nothing. A row with no price reads **"Not open yet"** — no dash, no edge, never another book's price.
+  1xBet, Betano, Betfair Sportsbook, Marathon and every other api-tennis book are not on this page. Fair price & value
+  uses the same three books (Soft · Pinnacle · Prediction market fields, opening on the book's latest price). **Why:**
+  api-tennis first sees a match 9–17 h after Bet365 / Superbet open (measured 10–11 Dec 2026). **Not changed:** the
+  model (`Pncl` anchor, `bestPrices`, the Soft book value flag) and the match card's Key factors panel, which still use
+  the api-tennis record below. **Test:** `tools/test-market-context-books.mjs`, the "market context" / "fair price"
+  checks in `test-ten418-model.mjs`, the `books:` mutants in `tools/test-ten418-mutants.js`.
+- **Prices (model + Key factors panel)** = the match's api-tennis odds record (`bookOpens` first sighting + `seenAt`, `bookNow`). Sharp tile =
   Pinnacle (`Pncl`), else Bet365 when Pinnacle has no current price. Best soft = the highest current price per player
   across every other book on the record (the foot names them; Betfair Sportsbook and SBOBET are soft per the
   `odds.md` `AODDS_BOOKS` groups; kept by the founder, card 283aa920), never Pinnacle, never the sharp tile's book, **never
@@ -204,9 +218,9 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   **Test:** `test-ten418-model.mjs` (every figure assertion reads " pts").
 - **Sections:** page head · matches rail (244, one tournament dropdown, no search / day switch / Reset) · Match header
   (48 avatars, Tournament · Surface · Round · Format pills, Match card › = the Match analysis modal, Head to Head › =
-  `sfGoToH2H` + `?a=&b=` + sessionStorage `stn_h2h_pair`) · Market context (four rows: Soft open · Soft now · Pinnacle
-  open · Pinnacle now; Bet105 is not a row here) · Value layers (strip, legend, toggle, face-to-face breakdown) · Fair
-  price & value (Best soft · Pinnacle fields, Bet105 read-only with its odds movement pop-up) · Biggest movers. No
+  `sfGoToH2H` + `?a=&b=` + sessionStorage `stn_h2h_pair`) · Market context (six rows: Soft open · Soft now · Sharp
+  open · Sharp now · Prediction open · Prediction now) · Value layers (strip, legend, toggle, face-to-face breakdown) · Fair
+  price & value (Soft · Pinnacle · Prediction market fields, Bet105 read-only with its odds movement pop-up) · Biggest movers. No
   Stennisfy Analysis section while `analysisOn` is off; no Upgrade to Pro.
 - **Quality on this page:** the live rule (Good / Medium / Poor) except a layer switched off by a model rule or not
   played in this format, which reads **Not applicable** (grey). A shift under `EDGE_LEVEL_PP` (0.05pp) is level: no pill,
@@ -217,7 +231,7 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
   "Stage 3 soft reference".
 - **Verdict pills = the model's own flags** (`stage3.flags`, never recomputed) **plus the prediction market** (founder
   2026-11-21, "Also prediction markets!"): Prediction market value = adjusted fair probability − the prediction market's
-  no-vig probability (`edgePredOf`, Polymarket else Kalshi, live) ≥ 5pp (`EDGE_PRED_EDGE` = `value.sharpEdge`); order
+  no-vig probability (`edgePredOf`, Kalshi else Polymarket, live) ≥ 5pp (`EDGE_PRED_EDGE` = `value.sharpEdge`); order
   Sharp value → Prediction market value → Soft book value decides WHICH book gives the value. **One badge family (owner
   2026-12-12, as in the phone app):** the flagged side reads **Value** (green), or **Strong value** (filled green) when
   that book's gap is 8.0 points or more as printed (`EDGE_STRONG_TENTHS`); the other side reads No value (grey). The words
@@ -232,3 +246,10 @@ Founder rulings: TEN-418 card 7a80b6fe, R1 review and R2 review 73f754f9 (2026-1
 - **Bet105 odds movement pop-up:** the Today's Matches data path (`PriceHistoryBox.fetchHistory` → `sideRows` →
   `changesOnly`, cut at the start) on margin-removed prices (÷ `EDGE_B105_K`); 312px, below the odd or above it within
   400px of the bottom, 160 ms leave delay. Today's Matches' own pop-up is untouched.
+- **Value layers order (owner 2026-12-12):** Not applicable layers (switched off, best of 3, and **H2H record when the two never met**: `edgeNeverMet`, sub line "Not applicable · never met") sit at the end of the list and of the strip; just before them come the layers with no data for this match (`edgeLayerTier`: data 0, no data 1, Not applicable 2); inside each group by weight, then shift. Display only: a never-met H2H moved nothing before either. **Test:** `test-ten418-model.mjs` "H2H is Not applicable when the two never met", + 2 mutants.
+- **Fair price & value: three rows, each on the price of now (owner 2026-12-12).** Soft (Bet365, else Superbet), Pinnacle, Prediction market (Kalshi, else Polymarket). The single Pinnacle row is read only: the live Bet105 stream ÷ 0.9956 when it is live (gap against its no-vig), else the latest recorded sharp price from `edgeSharpLine` (gap = fair % − 100 ÷ odd); a stream change repaints it in place, the one-minute tick re-reads the rest. The old typed Pinnacle field and the second Pinnacle row are gone. **Test:** `test-ten418-model.mjs` "Bet105 row" + "fair price: one Soft row", + 2 mutants.
+- **Polish (owner 2026-12-12):** from 1200px wide, Market context, Value layers and Fair price & value share one column grid (`@media (min-width:1200px)`), ratings never wrap, and the Adjusted fair percentages sit on one line like Model base. Narrower widths keep each table's own grid. **Test:** `test-ten418-model.mjs` "polish 2026-12-12".
+- **Clean-up (owner 2026-12-12, Agree):** Market context has no summary line under its rows (it repeated them). In Fair price & value a book with no price shows empty cells, like Market context; a typed field that is emptied still reads —. **Test:** `test-ten418-model.mjs` market context six rows + "a book with no price", + 1 mutant.
+- **The page never says how the model is made (owner 2026-12-12, "it's a secret").** No "Elo-only base, no Pinnacle line yet" on Market context's scope line, no "blended 50/50 with Pinnacle", no "anchors to Pinnacle", no "no Elo rating" in any text or tooltip; the stale note reads "Sharp price read … ago". **Test:** `test-ten418-model.mjs` "never hidden" + "anchor read time", + 1 mutant.
+- **Back from the Model (owner 2026-12-12).** Match card (`edgeOpenCard`) and Head to Head (`edgeGoH2H`) opened from the Model push one browser step (`edgeHistPush`) and, for Head to Head, the app trail (`SfNav.push('h2h')`). Back (`popstate` → `edgeOnPop`) closes the card, else follows the trail, else passes the step through. Everywhere else the app still pushes no history. **Test:** `tools/test-model-back.mjs`.
+- **Layer dropdown (owner 2026-12-12):** a Not applicable layer shows one chip, "Not applicable" (no weight chip, no second copy); the open layer row carries a soft background so row and panel read as one block. **Test:** `test-ten418-model.mjs` "inactive and not-applicable rows".

@@ -105,6 +105,11 @@
   --link:        #5B9BFF;                  /* link text only */
   --pro:         #2F52D6;                  /* Upgrade to Pro button only */
   --pro-text:    #F2F3F7;
+  --signin:      #3E7BFA;                  /* the sign-in page's button only: the website's blue (owner 2026-12-12) */
+  --signin-light: #6AAEFF;                 /* sign-in page: the curve and the light round the app picture */
+  --signin-rim:  #EAF1FF;                  /* sign-in page: the brightest point of that light */
+  --signin-ball: #E6F03C;                  /* sign-in page: the ball at the end of the curve */
+  --signin-shade: rgba(0, 0, 0, 0.45);     /* shadow under the sign-in page's app picture */
   --pos:         #3DD68C;                  /* signed good values, winner pill, W square */
   --neg:         #E0616F;                  /* signed bad values, L square, break outlines */
   --amber:       #E8A84E;                  /* ONLY Stennisfy Model value layers + Trading Report field tiers + Live Interrupted (TEN-417) */

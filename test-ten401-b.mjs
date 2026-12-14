@@ -68,7 +68,7 @@ function checkHeader(src) {
   if (!head) return 'header card markup is gone (or not the 35b .sfh header)';
   if (/tourx-headcap|Season calendar/.test(src)) return 'the caps line above the title came back';
   if (!/<div class="sfh__text">\s*<h1 class="sfh__title">Tournaments<\/h1>\s*<p class="sfh__sub">[^<]+<\/p>/.test(head[1])) return 'title + one sentence are not the 35b header';
-  if (!/<div class="sfh__stats" id="tourxHeadStats"/.test(head[1])) return 'no stats block';
+  if (!/<div class="sfh__stats sfh__stats--c" id="tourxHeadStats"/.test(head[1])) return 'no stats block';
   if (/#tourListView \.tourx-head(?: h1| p)?\{[^}]*(?:padding|font-size)/.test(src)) return 'a page-owned header rule overrides the shared 35b header';
 
   const host = { innerHTML: 'stale' };

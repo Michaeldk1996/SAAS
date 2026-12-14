@@ -32,7 +32,7 @@ const MUTANTS = [
   // design copy and bindings
   ['js', 'the subtitle back to "since they opened"', "Prices that have shortened since we first recorded them.", "Prices that have shortened since they opened."],
   ['js', 'the archive link not drawn', "v.deskPad = '30px 40px 70px 24px'; v.hasArchive = true;", "v.deskPad = '30px 40px 70px 24px'; v.hasArchive = false;"],
-  ['js', 'the archive calls a snapshot a close', "closePx: m.c != null ? f2(m.c) : '—', onOpen:", "closePx: f2(m.c != null ? m.c : m.n), onOpen:"],
+  ['js', 'the archive calls a price after the start a close', "if (Date.parse(p[0]) <= t) c = p[1];", "c = p[1];"],
   ['js', 'the archive lists rises', "      return m && m.drop > 0 && isFinite(t)", "      return m && isFinite(t)"],
   ['js', 'the archive yield under 5 moves', "val: priced.length >= 5 ?", "val: priced.length >= 1 ?"],
   ['js', 'Match analysis offered without a board card', "maD: !mobile && card ? 'flex' : 'none',", "maD: !mobile ? 'flex' : 'none',"],

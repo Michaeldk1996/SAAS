@@ -1247,7 +1247,8 @@ def first_appearance():
         return BILLED_RC
 
 
-    matches = seed_from_live(json.load(open(MATCHES)))
+    committed = json.load(open(MATCHES))
+    matches = seed_from_live(committed)
 
     try:
         fmap = (json.load(open(FIXTURE_MAP_FILE)) or {}).get('byKey') or {}
@@ -1315,6 +1316,12 @@ def first_appearance():
     targets = unopened + refresh + backfill
 
     if not targets:
+        # A card new on the board reaches matches.json on a quiet tick too (owner 2026-12-12):
+        # build-chart-books.py joins the Bet365 / Superbet lines against that file, and the
+        # mapping run can be many hours away. Only then: an unchanged board writes nothing.
+        held = {k for cm in committed for k in match_keys(cm)}
+        if any(not any(k in held for k in match_keys(m)) for m in matches):
+            write_matches(matches)
         print(f'First-appearance sweep: 0 fixture(s) resolvable from cache '
               f'({len(unmapped)} awaiting the hourly mapping run). 0 quota units.')
         return settle(0)

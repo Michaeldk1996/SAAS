@@ -1,8 +1,8 @@
 # Lines tab — Database v3 (founder export 2026-11-18; v2 2026-11-16)
 
 Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` in `bsp-consult-dashboard.html`), to
-`build-lines-field.js` and to `tools/build-lines-field-cuts.mjs`. Design = `design_handoff_database_v3/` (CHANGES §8).
-**Test:** `test-database-v2.mjs` "ladders", "push", "field", "fieldCuts"; `tools/test-lines-field-cuts.mjs`.
+`build-lines-field.js` and to `tools/build-lines-price-table.mjs`. Design = `design_handoff_database_v3/` (CHANGES §8).
+**Test:** `test-database-v2.mjs` "ladders", "push", "field"; `tools/test-db-season-labels.mjs` (price comparison, own line, switch).
 
 ## What the view is (founder 2026-11-16)
 - **Ladders** (`LN_LADDERS`, a literal — `build-lines-field.js` slices it, so the field file follows it on the next data
@@ -13,20 +13,22 @@ Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` 
   (covered–missed); the match list marks it "Void" (grey) and its head counts "· N void". Half lines cannot push. The field
   file is built from the same `lnHit` / `lnLine`, so its rates exclude pushes too. A rate needs LN_MIN_N (5) matches and is
   muted under 10 (DB2_LN_FULL).
-- **Field** = the field median at the slice the view shows: `lines-field.json` (format · surface · period) with no other
-  filter on, else **`lines-field-cuts.json`** under the side (All / As favourite / As underdog), price band, opponent
-  archetype or level filter (founder review 2026-11-18: "Field / Edge empty under As favourite: not normal, fix it";
-  replaces "under any other filter it is an en dash"). Edge = Cover − Field, both as shown. The cut file is tallied by the
-  page's own `DatabaseTab.lnCutTally` (the one price join, the archetype table, the catalogue) over the lines-field roster in
-  headless Chrome by `tools/build-lines-field-cuts.mjs`, a pipeline step after the price guard (best-effort; a failed build
-  ships no file and the field reads a dash under those filters). Cut key `fmt|surf|scope|P|X` (P = fav / dog / fav:i / dog:i,
-  X = - / a:i / l:j / **a:i+l:j**). **Archetype and level together have their own cut** (founder 2026-11-27, "Build it!";
-  replaces "no cut, a dash"): `db2LnCutTally` writes the `a:i+l:j` key for every match that has both, `db2LnCutKey` reads
-  it. Measured 27 Nov (203 players): 910 → 1,360 cuts (539 of them archetype + level), 128 → 170 KB gzip (741 → 1,095 KB
-  raw), build about 1 minute longer (warm local run 37 → 96 s); these fields are small (median 4 players, max 162), the n
-  on every hover as for any cut. A player is in a cut's field from LN_MIN_N (5)
-  matches on that line; **the field size n is on every Field figure's hover** and in the line box. The file is loaded only
-  while such a filter is on (measured 18 Nov: 168 players, 824 cuts, 112 KB gzip, 3:54 to build), so no view loads slower.
+- **Expected, not Field** (owner 2026-12-12: "a favourite like Zverev will always do better than the field"; replaces the
+  field median and the side / band cuts file, whose builder and pipeline step are removed): each line is compared with
+  **players at the same closing match price**. `DB2_LN_PXT[fmt].t[bucket][i]` = cover per mille of ladder line i over every
+  rated player's priced matches (bucket = his no-margin win chance in steps of 5 points; -1 under 30 matches). Expected =
+  the mean of that figure over his own priced matches (`db2LnExp`); Edge = Cover − Expected. A match with no closing price
+  is in no Lines view. The table is a fixed measurement in the page (12 Dec 2026: 272 players, 85,086 Bo3 and 8,029 Bo5
+  priced matches), re-measured by hand with `tools/build-lines-price-table.mjs`; it does not update in the data run.
+- **Against his own line** (same day): the third head tile, his record against the main game line his price implies
+  (`DB2_LN_OWN`, the median Bet105 main line per bucket, 5,751 lines, 24 Oct – 12 Dec 2026). An estimate and labelled so;
+  best of 3 only.
+- **Edge on his price only** (owner 2026-12-12, "Just keep edge on his price"; replaces the same day's "Bars show" switch):
+  the bars, tiles and summaries show the edge; there is no Cover rate view and no `state.lnView`. The plain cover stays
+  as the Cover column of each row. The one-player head's scope line reads "42 lines · Best of 3 · last 52 weeks" (no
+  "Line coverage ·" in front, so it sits on one line at 1440px); a head tile's caption never breaks in two.
+- **A player's matches are found by `lnKeyForName`**: the profile roster first, then the ratings list (`key`). The profile
+  file holds only today's board players and their opponents, so Sinner showed dashes on 12 Dec 2026.
 - **Comparison works on a small sample** (founder review 2026-11-18): Edge prints from 5 matches (muted 5–9), and the two
   answer tiles rank every line with an Edge, not only lines of 10+.
 - **As favourite / As underdog and price bands** (founder 2026-11-16, replacing "The Side control is not built"): the
@@ -35,13 +37,22 @@ Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` 
 - Opponent archetype = the eight locked classifier labels (`playing-styles.json`); Level = the tournament catalogue
   (Grand Slam only under Bo5; Masters 1000 / ATP 500 / ATP 250 only under Bo3). Never colour a cover rate green.
 - **Layout (CHANGES §8):** stacked cards. Head card: 44px avatar (photo) + name 18/800 + grey rank over the scope line |
-  the two tiles "Most above / below the field" | "?". Per family a header card (name over "N lines · N matches" | the summary
+  the tiles "Most above / below his price" and "Against his own line" | "?". Per family a header card (name over "N lines · N matches" | the summary
   pill with a green / red dot), then two section cards "Minus lines" / "Plus lines" ("Over" / "Under"): head title over
-  "N lines · Best of 3 · last 52 weeks" | the average edge 26px over "average edge on the field"; a row (60px) = the line 15px
-  mono | the edge line with its "pts" chip (owner 2026-12-01: "+45.3 pts", never "pp"; `database.md`) | cover over "field n%" | record | ›. **A line click opens the line box** (band box
-  anatomy: avatar + name + the line pill; four tiles Cover rate · Field median · Edge on the field · Rank; "Matches on this
-  line" with All · Covered · Missed, 12 then "Show 12 more matches"). Nothing opens inside the list. Two or three players =
-  one section card holding the flat table; a cell opens the line box for that player.
+  "N lines · Best of 3 · last 52 weeks" | the average edge 26px over "average edge on his price"; a row (60px) = the line 15px
+  mono | the edge line with its "pts" chip (owner 2026-12-01: "+45.3 pts", never "pp"; `database.md`) | cover over "expected n%" | record | ›. **A line click opens the line box** (band box
+  anatomy: avatar + name + the line pill; four tiles Cover rate · Expected at his price · Edge on his price · Compared on; "Matches on this
+  line" with All · Covered · Missed, 12 then "Show 12 more matches"). Nothing opens inside the list. Two or three players
+  (owner 2026-12-12, "3 is good!", picked from five live versions; replaces the flat table) = the one-player view's own
+  parts: the head card "Line coverage" gets one tile per player (photo + name, "Above his price on n of N lines", his
+  average edge); then one box per family, each player in his own column behind a hairline: cover over "expected n%",
+  then the edge (heads Cover · Edge on his price). No bars, no best-edge mark. A cell opens the line box for that player.
+  As favourite / As underdog the comparison lists only the lines that side can be bet on (`db2LnPlayable`: no +6.5 on a
+  favourite; owner 2026-12-12), and the tiles and the head's line count follow. The one-player view does the same
+  (owner "Agree", same day): a side left with no line draws no card (set handicap as favourite = Minus lines only), and a
+  short side keeps its rows together at the top. A tile whose figures rest on fewer than DB2_LN_FULL matches adds "Small sample · n matches" (same day).
+  Three player tiles that would be narrower than ~245px (1280px wide) go on their own row under the title, never two
+  over one (flex-basis 750px; 750 keeps the "?" beside them at 1024px). The one-player head's three tiles do the same at 1024px (flex-basis 680px).
 
 - **Owner 2026-12-01 (approved from a Before / After picture; newer than the "Line coverage" strip):** before a player is
   picked, the view shows the Player view's centred start box (`.db-prompt`): "Choose a player", one sentence, and "Or start
@@ -49,7 +60,10 @@ Applies to the Database tab's Lines view (`renderLines`, `db2Ln*`, `db3LineBox` 
   photo or initials, name as "A. Zverev"). A click picks him as the search would. The pills stay "Bo3 / Bo5": "Best of 3 /
   Best of 5" pushed the Filters button onto a second row at 1280px.
 
-## Field / Vs field / Ranking come from the pipeline file (TEN-260 Part B)
+## The field file (TEN-260 Part B) — no longer shown on the page
+
+**Owner 2026-12-12:** the page reads `lines-field.json` only for the window dates (`l52Cutoff`, `l24Cutoff`). The rest of
+this section describes the file and its build, which still run.
 
 `build-lines-field.js` writes `lines-field.json` every pipeline run: sorted rates per
 format × surface × period × line over every roster player with **≥ 5 matches on that

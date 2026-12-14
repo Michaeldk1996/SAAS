@@ -137,13 +137,17 @@ ok('style matchup: 5pp cap, 3pp once the favoured player is at 80%+ on the base'
   const m = { ek: '9', p1: 'C. Alcaraz', p2: 'F. Cobolli' };
   let f = mk({ '9|kalshi': { outcomes: oc(0.80, 0.22), read_at: 'x' } })(m);
   assert.strictEqual(f.name, 'Kalshi'); assert.ok(Math.abs(f.now.p1 - 1 / 0.80) < 1e-9 && f.open === null, 'decimal odds at the ask; no first read = no open');
-  f = mk({ '9|kalshi': { outcomes: oc(0.80, 0.22) }, '9|polymarket': { outcomes: oc(0.79, 0.23), first: { read_at: 't0', outcomes: oc(0.75, 0.27) } } })(m);
-  assert.strictEqual(f.name, 'Polymarket', 'Polymarket first when both list it');
+  // Owner 2026-12-12: Kalshi first when both list the match; open and now are the one market's.
+  f = mk({ '9|kalshi': { outcomes: oc(0.80, 0.22), first: { read_at: 't1', outcomes: oc(0.77, 0.25) } }, '9|polymarket': { outcomes: oc(0.79, 0.23), first: { read_at: 't0', outcomes: oc(0.75, 0.27) } } })(m);
+  assert.strictEqual(f.name, 'Kalshi', 'Kalshi first when both list it');
+  assert.ok(Math.abs(f.open.p2 - 1 / 0.25) < 1e-9 && f.open.seenAt === 't1', 'open = Kalshi’s own first read, not Polymarket’s earlier one');
+  f = mk({ '9|polymarket': { outcomes: oc(0.79, 0.23), first: { read_at: 't0', outcomes: oc(0.75, 0.27) } } })(m);
+  assert.strictEqual(f.name, 'Polymarket', 'Polymarket only when Kalshi has no price');
   assert.ok(Math.abs(f.open.p2 - 1 / 0.27) < 1e-9 && f.open.seenAt === 't0', 'open = the first read');
   assert.strictEqual(mk({ '9|kalshi': { outcomes: [{ name: 'Carlos Alcaraz', ask: 0.8 }] } })(m), null, 'one player priced = not listed');
   assert.strictEqual(mk({})(m), null);
 }
-ok('prediction market: Polymarket else Kalshi, ask as decimal odds, open = first recorded read');
+ok('prediction market: Kalshi else Polymarket, ask as decimal odds, open = first recorded read');
 
 // --- the value verdict reads the prediction market too (founder 2026-11-21, "Also prediction markets!") ---
 {

@@ -74,6 +74,17 @@ function isSubsequence(small, big) { let j = 0; for (let i = 0; i < big.length &
 
 function checkQuotes(src) {
   const api = quoteApi(src);
+  // owner 2026-12-13: a dash becomes the punctuation that reads best there (full stop, colon or comma); words unchanged
+  for (const [raw, want] of [
+    ['It was difficult conditions — the ball was bouncing a lot.', 'It was difficult conditions. The ball was bouncing a lot.'],
+    ['Certain shots work much better – dropshots, slice.', 'Certain shots work much better: dropshots, slice.'],
+    ['Difficult with altitude – and the ball can fly.', 'Difficult with altitude, and the ball can fly.'],
+    ['Miami, which is quite slow — even though it is a little faster — I went back.', 'Miami, which is quite slow, even though it is a little faster, I went back.'],
+    ['We love it here—the conditions, the people, everything.', 'We love it here: the conditions, the people, everything.'],
+    ['I went to sleep at 2–3 a.m., so it is tough.', 'I went to sleep at 2-3 a.m., so it is tough.'],
+    ['If it would be one surface, it would be clay—fast clay.', 'If it would be one surface, it would be clay, fast clay.'],
+    ['Holds 82% - Aces 0.54 - DF 0.17 - TBs 0.24.', 'Holds 82%, Aces 0.54, DF 0.17, TBs 0.24.'],
+  ]) { const got = api.tourxQuoteClean({ text: raw, player: 'X. Test' }).text; if (got !== want) return 'dash rule: ' + raw + ' → ' + got; }
   // 2026-11-20: a note the cleaner cannot make safe is NOT traceable (never shown), so the safety rule is checked on
   // what the page shows, and every unsafe note must be off the page
   for (const [ev, list] of Object.entries(QUOTES)) for (const q of list.filter(baseTraceable))
@@ -89,6 +100,9 @@ function checkQuotes(src) {
     const words = c.text;
     if (/["“”]/.test(words)) return ev + ' / ' + q.player + ': a quote mark is left inside — narration survived: ' + words.slice(0, 80);
     if (c.unsafe.length) return ev + ' / ' + q.player + ': unsafe ' + c.unsafe.join('; ');
+    // owner 2026-12-13: no dash inside a shown note (a comma instead); the words themselves stay the player's
+    if (/[—–]|\s-\s/.test(words)) return ev + ' / ' + q.player + ': a dash is left in the note: ' + words.slice(0, 80);
+    if (/,\s*,|\s,/.test(words)) return ev + ' / ' + q.player + ': broken punctuation after the dash rule: ' + words.slice(0, 80);
     if (DET.dateline(words)) after.dateline++;
     if (DET.said(words)) after.said++;
     if (/^(?:on|after|ahead of|before|said)\b[^.!?]{0,160}:/i.test(words)) after.leadIn++;

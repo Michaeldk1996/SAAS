@@ -33,6 +33,16 @@ function fn(name) {
 }
 const block = name => { const a = html.indexOf('const ' + name + ' = {'); return html.slice(a, html.indexOf('\n};\n', a) + 3); };
 const HELPERS = [block('MX_BOOK_LABELS'), fn('mxBookLabel'), fn('mxOddsTxt'), fn('mxMovePct'), fn('playerInitials'), fn('newsTz'), fn('newsPlayerName'), fn('mxIsQual'), fn('mxRoundLabel')].join('\n');
+const EK = '12169478';   // FIX.m1's event key
+// The match's odds shard as build-chart-books.py writes it: change-only pre-match series per book, card-oriented.
+const SHARD = {
+  'Superbet': { p1: [['2026-10-08T09:10:00.000Z', 2.85]], p2: [['2026-10-08T09:10:00.000Z', 1.41]] },
+  'Bet365 (odds-api.io)': { p1: [['2026-10-08T10:05:07.000Z', 3], ['2026-10-09T18:00:00.000Z', 2.95]], p2: [['2026-10-08T10:05:07.000Z', 1.4], ['2026-10-09T18:00:00.000Z', 1.42]] },
+  'Pinnacle +30s': { p1: [['2026-10-08T08:30:00.000Z', 2.94], ['2026-10-10T04:40:00.000Z', 3.03]], p2: [['2026-10-08T08:30:00.000Z', 1.44], ['2026-10-10T04:40:00.000Z', 1.43]] },
+  'Bet105': { p1: [['2026-10-08T08:00:00.000Z', 2.9]], p2: [['2026-10-08T08:00:00.000Z', 1.42]] },
+  '1xBet': { p1: [['2026-10-08T09:46:36.323Z', 2.92]], p2: [['2026-10-08T09:46:36.323Z', 1.43]] },
+};
+const OC = (a, b) => [{ name: 'Luciano Darderi', ask: a, mid: a - 0.005 }, { name: 'Stefanos Tsitsipas', ask: b, mid: b - 0.005 }];
 const NOW = Date.parse('2026-10-10T05:00:00Z');   // 3.5 h before the 08:30Z start: inside the 30 h display window
 
 function boot(opts = {}) {
@@ -40,7 +50,7 @@ function boot(opts = {}) {
   const el = id => (els[id] = els[id] || { id, innerHTML: '', textContent: '', className: '' });
   ['edgeBody', 'edgeHeadQ', 'edgeRail'].forEach(el);
   const navBtn = { matches: sel => sel === '.is-locked' && !!opts.free };
-  const calls = { scrollBy: [], scrollIntoView: 0, dd: null, profile: [], b105: {}, pairFor: [] };
+  const calls = { scrollBy: [], scrollIntoView: 0, dd: null, profile: [], b105: {}, pairFor: [], shardLoads: [], forgot: [] };
   const rowEl = { getBoundingClientRect: () => ({ top: 1400, height: 40 }), parentElement: null, classList: { remove() {} }, scrollIntoView() { calls.scrollIntoView++; } };
   const document = {
     getElementById: id => id.startsWith('emB105-') ? (calls.b105[id] = calls.b105[id] || { id, outerHTML: '' }) : (id.startsWith('emLayer-') ? (els.edgeBody.innerHTML.includes(`id="${id}"`) ? rowEl : null) : (els[id] || null)),
@@ -57,7 +67,13 @@ function boot(opts = {}) {
     localStorage: { getItem: k => (k === 'stennisfy.tz' ? 'UTC' : null) },
     getComputedStyle: () => ({ overflowY: 'visible' }), MutationObserver: undefined, console,
     setTimeout: () => 0, clearTimeout() {}, fetch: () => Promise.resolve({ ok: false }),
-    Date: class extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } },
+    // Market context books (owner 2026-12-12): the lazy odds shard of the shown match, keyed by event key.
+    _oddsShards: opts.shard === undefined ? {} : { [EK]: opts.shard === null ? null : { chart: { books: opts.shard } } },
+    forgetOddsShard: m => { calls.forgot.push(m); delete ctx._oddsShards[ctx.eventKeyOfMatch(m)]; },
+    eventKeyOfMatch: m => { const id = String((m && m.id) || ''), i = id.indexOf('-'); return i >= 0 ? id.slice(i + 1) : id; },
+    loadOddsShard: ek => { calls.shardLoads.push(ek); const d = opts.shardLater ? { chart: { books: opts.shardLater } } : null; return Promise.resolve().then(() => { ctx._oddsShards[ek] = d; return d; }); },
+    ...(opts.mkt ? { mktLive: { byEvent: opts.mkt }, mcSigSurKey: n => String(n).toLowerCase().replace(/[^a-z]+/g, ' ').trim().split(' ').filter(t => t.length > 1).pop() } : {}),
+    Date: class extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return ctx.__now || NOW; } },
     matches: opts.noBoard ? [] : board.concat([{ id: 'past-12160000', p1: 'Z. Done', p2: 'Z. Over', tour: 'ATP Shanghai', date: '2026-10-09', time: '10:00' }]), modelOutput: { generatedAt: FIX.generatedAt, matches: { [M.id]: E, [M2.id]: FIX.e2 }, analysisOn: opts.analysisOn === true }, modelOutputLoaded: true,
     state: opts.state, matchesLoadedOnce: opts.loadedOnce !== false, isFinishedMatch: m => /^past-/.test(m.id),
     getFiltered: () => (opts.filtered ? opts.filtered(ctx.state, ctx.matches) : board.slice()), playerProfiles: { 8781: { name: FIX.names.p1 }, 1906: { name: FIX.names.p2 } },
@@ -84,7 +100,7 @@ test('page head: the reference head (title, one line, "?"); the "?" names the la
   const { api, els } = boot();
   api.render();
   assert.match(PAGE, /<h1 class="sm-title">Stennisfy Model<\/h1>\s*<p class="sm-sub">Our fair price for every match, set against the market\.<\/p>/);
-  assert.match(els.edgeHeadQ.title, /then folds in 14 value layers\. The adjusted fair price is compared with Pinnacle and the best soft book\.$/);
+  assert.match(els.edgeHeadQ.title, /then folds in 14 value layers\. The adjusted fair price is compared with the soft book, Pinnacle and the prediction market\.$/);
   assert.ok(!/Model run|Updated/.test(els.edgeHeadQ.title + PAGE), 'no Updated on this page');
   assert.ok(!/class="sfh/.test(PAGE), 'no shared stat header on this page (the reference draws none)');
 });
@@ -118,9 +134,29 @@ test('match header: avatars, shared names, step-9 style + Elo, the four pills, H
 });
 
 // ── market context ────────────────────────────────────────────────────────
-test('market context: Pinnacle else Bet365, best soft never Pinnacle or an exchange; edges = base − the book’s no-vig; four rows', () => {
-  const { api, M } = boot();
+test('market context: six rows — Soft (Bet365, else Superbet), Sharp (Pinnacle), Prediction (Kalshi, else Polymarket) — each book’s own first and latest price', () => {
+  const { api } = boot({ shard: SHARD, mkt: { [EK + '|kalshi']: { outcomes: OC(0.34, 0.69), read_at: '2026-10-10T04:58:00Z', first: { read_at: '2026-10-07T12:00:00Z', outcomes: OC(0.36, 0.67) } },
+    [EK + '|polymarket']: { outcomes: OC(0.30, 0.72), read_at: '2026-10-10T04:58:00Z', first: { read_at: '2026-10-06T12:00:00Z', outcomes: OC(0.31, 0.71) } } } });
   const t = text(api.render());
+  assert.match(t, /LD L\. Darderi 2\.90 Model base 34\.5% · 65\.5% ST S\. Tsitsipas 1\.53 Edge Odds Book Odds Edge \+2\.7 pts 3\.00 Soft open Bet365 · 8 Oct · 10:05 · margin 4\.8% 1\.40 −2\.7 pts \+2\.0 pts 2\.95 Soft now L\. Darderi \+0\.7 pts since open · margin 4\.3% 1\.42 −2\.0 pts \+1\.6 pts 2\.94 Sharp open Pinnacle · 8 Oct · 08:30 · margin 3\.5% 1\.44 −1\.6 pts \+2\.4 pts 3\.03 Sharp now L\. Darderi −0\.8 pts since open · margin 2\.9% 1\.43 −2\.4 pts/);
+  assert.match(t, /Prediction open Kalshi · margin 3\.0% .* Prediction now L\. Darderi −1\.9 pts since open · margin 3\.0%/, 'Kalshi when both list the match — its own first read and its own current read');
+  assert.ok(!/Soft book Bet365|sm-mk-line/.test(api.render() + t), 'no summary line under the rows: it repeated them (owner 2026-12-12)');
+  const mk = t.slice(t.indexOf('Market context'), t.indexOf('Value layers'));
+  for (const gone of ['1xBet', 'Betano', 'Betfair', 'Marathon', 'WilliamHill', 'BetVictor', 'Superbet', 'Bet365 open', 'Bet365 now', 'Pinnacle open', 'Pinnacle now', 'Polymarket'])
+    assert.ok(!mk.includes(gone), `"${gone}" is not on the Market context card`);
+});
+test('market context: the 5-minute re-read keeps the last good prices on screen — while it is in flight and when it fails', async () => {
+  const b = boot({ shard: SHARD });
+  assert.match(text(b.api.render()), /3\.00 Soft open Bet365/);
+  b.ctx.__now = NOW + 6 * 60e3;
+  assert.match(text(b.api.render()), /3\.00 Soft open Bet365 · 8 Oct · 10:05/, 'in flight: the old prices stay');
+  assert.deepEqual(b.calls.shardLoads, [EK, EK]);
+  assert.ok(b.calls.forgot.length === 1 && b.calls.forgot[0] !== b.M && !('_oddsLoaded' in b.calls.forgot[0]), 'the shared match object is not handed to forgetOddsShard');
+  await new Promise(r => setImmediate(r));
+  assert.match(text(b.els.edgeBody.innerHTML), /3\.00 Soft open Bet365 · 8 Oct · 10:05/, 'the re-read failed (null): still the last good prices, not "Not open yet"');
+});
+test('Key factors helpers (match card, not this page): Pinnacle else Bet365; best soft never Pinnacle, the sharp book or an exchange', () => {
+  const { api, M } = boot();
   assert.equal(api.edgeSharp(M).name, 'Pinnacle');
   assert.equal(api.edgeBestSoft(M, 'p1').key, 'bet365', 'Pinnacle 3.01 is the highest quote on Darderi, but it is not a soft book');
   const noPin = JSON.parse(JSON.stringify(M)); delete noPin.bookNow.Pncl; delete noPin.bookOpens.Pncl;
@@ -130,11 +166,35 @@ test('market context: Pinnacle else Bet365, best soft never Pinnacle or an excha
   assert.equal(api.edgeSharp(pulled).name, 'Bet365', 'Pinnacle with no price now falls to Bet365');
   const ex = JSON.parse(JSON.stringify(M)); ex.bookNow['Betfair Exchange'] = { p1: 9.5, p2: 9.5 };
   assert.equal(api.edgeBestSoft(ex, 'p1').key, 'bet365', 'an exchange never counts as a soft book (R2 fix 4)');
-  assert.match(t, /LD L\. Darderi 2\.90 Model base 34\.5% · 65\.5% ST S\. Tsitsipas 1\.53 Edge Odds Book Odds Edge \+2\.7 pts 3\.00 Soft open Bet365 \/ Betano · margin 4\.8% \/ 4\.9% 1\.42 −1\.6 pts \+2\.7 pts 3\.00 Soft now margin 4\.8% \/ 4\.5% 1\.44 −0\.9 pts \+1\.6 pts 2\.94 Pinnacle open 8 Oct · 11:22 · margin 3\.5% 1\.44 −1\.6 pts \+2\.4 pts 3\.03 Pinnacle now L\. Darderi −0\.8 pts since open · margin 2\.9% 1\.43 −2\.4 pts — — Prediction open not listed — — — — Prediction now not listed — — Soft book Bet365 \/ Betano · market opened 8 Oct · 11:22/);
-  api.edgeSetMkView && api.edgeSetMkView('pct');
+});
+test('market context: Superbet only when Bet365 has no price; Polymarket only when Kalshi has none; Bet105 ÷ 0.9956 when Pinnacle +30s has no line', () => {
+  const sh = JSON.parse(JSON.stringify(SHARD)); delete sh['Bet365 (odds-api.io)']; delete sh['Pinnacle +30s'];
+  const t = text(boot({ shard: sh, mkt: { [EK + '|polymarket']: { outcomes: OC(0.30, 0.72), read_at: '2026-10-10T04:58:00Z' } } }).api.render());
+  assert.match(t, /2\.85 Soft open Superbet · 8 Oct · 09:10 · margin 6\.0% 1\.41/);
+  assert.match(t, /2\.91 Sharp open Pinnacle · 8 Oct · 08:00 · margin 4\.4% 1\.43/, '2.90 / 0.9956 = 2.913, 1.42 / 0.9956 = 1.426');
+  assert.match(t, /Prediction open Polymarket · no first read stored/);
+});
+test('market context: a book with no price reads "Not open yet" — no dash, no edge, and never another book’s price', () => {
+  for (const shard of [undefined, null, {}, { '1xBet': SHARD['1xBet'], 'Bet365 (odds-api.io)': { p1: SHARD['Bet365 (odds-api.io)'].p1, p2: [] } }]) {
+    const h = boot({ shard }).api.render();
+    const at = h.indexOf('sm-card sm-mk'), mk = h.slice(at, h.indexOf('sm-card sm-vl', at));
+    const rows = mk.split('<div class="sm-row').slice(1).map(r => text(r.split('</div>')[0]));
+    assert.equal(rows.length, 6);
+    assert.deepEqual(rows.map(r => r.replace(/^now"> ?|^"> ?/, '')), ['Soft open Not open yet', 'Soft now Not open yet', 'Sharp open Not open yet', 'Sharp now Not open yet', 'Prediction open Not open yet', 'Prediction now Not open yet']);
+    for (const gone of ['—', '1xBet', 'Bet365', 'NaN', 'undefined']) assert.ok(!rows.join(' ').includes(gone), `"${gone}"`);
+  }
+});
+test('market context: the shown match’s odds shard is asked for once, and the page repaints when it lands', async () => {
+  const b = boot({ shardLater: SHARD });
+  assert.match(text(b.api.render()), /Soft open Not open yet/);
+  b.api.render();
+  assert.deepEqual(b.calls.shardLoads, [EK], 'one request for two renders');
+  await new Promise(r => setImmediate(r));
+  assert.match(text(b.els.edgeBody.innerHTML), /3\.00 Soft open Bet365 · 8 Oct · 10:05/);
+  assert.deepEqual(b.calls.shardLoads, [EK], 'the repaint does not ask again');
 });
 test('market context: Implied % shows the no-vig % and the model base as %, the odds under "Model base"', () => {
-  const b = boot(); b.api.render(); b.ctx.edgeMkView = 'pct';
+  const b = boot({ shard: SHARD }); b.api.render(); b.ctx.edgeMkView = 'pct';
   vm.runInContext("edgeMkView = 'pct'", b.ctx);
   const t = text(b.api.render());
   assert.match(t, /L\. Darderi 34\.5% Model base 2\.90 · 1\.53 ST S\. Tsitsipas 65\.5% Edge Implied Book Implied Edge \+2\.7 pts 31\.8% Soft open/);
@@ -143,15 +203,39 @@ test('market context: Implied % shows the no-vig % and the model base as %, the 
 });
 test('market context: the anchor read time is in the "?" (Pinnacle from api-tennis, the pipeline read)', () => {
   const h = boot().api.render();
-  assert.match(h, /The model anchors to Pinnacle’s quote from api-tennis, read 10 Oct, 04:49:51\./);
+  assert.doesNotMatch(h, /anchors to Pinnacle|blended 50\/50|Elo-only|no Elo rating/, 'the page never says how the model is made (owner 2026-12-12)');
   const noPin = JSON.parse(JSON.stringify(FIX.m1)); delete noPin.bookNow.Pncl;
   assert.doesNotMatch(boot({ m: noPin }).api.render(), /anchors to Pinnacle’s quote/);
 });
 
 // ── fair price & value ────────────────────────────────────────────────────
-test('fair price: the model’s fair odd and %, gaps from the fair % as printed (R1 fix 6), Pinnacle open in the sub line', () => {
-  const t = text(boot().api.render());
-  assert.match(t, /LD L\. Darderi No value 3\.31 Adjusted fair 30\.2% 69\.8% ST S\. Tsitsipas No value 1\.43 Gap Odds Book Odds Gap −3\.1 pts Best soft Bet365 \/ Betano \+0\.4 pts −2\.8 pts Pinnacle open 2\.94 · 1\.44 −0\.1 pts/);
+test('fair price: one Soft row (Bet365, else Superbet), one Pinnacle row, one Prediction market row (Kalshi first); gaps from the fair % as printed (R1 fix 6)', () => {
+  const mkt = { [EK + '|kalshi']: { outcomes: OC(0.34, 0.69), read_at: '2026-10-10T04:58:00Z', first: { read_at: '2026-10-07T12:00:00Z', outcomes: OC(0.36, 0.67) } },
+    [EK + '|polymarket']: { outcomes: OC(0.30, 0.72), read_at: '2026-10-10T04:58:00Z' } };
+  const h = boot({ shard: SHARD, mkt }).api.render(), t = text(h);
+  assert.match(t, /LD L\. Darderi No value 3\.31 Adjusted fair 30\.2% · 69\.8% ST S\. Tsitsipas No value 1\.43 Gap Odds Book Odds Gap −3\.7 pts Soft Bet365 · open 3\.00 · 1\.40 −0\.6 pts −2\.8 pts 3\.03 Pinnacle open 2\.94 · 1\.44 1\.43 −0\.1 pts −3\.8 pts Prediction market Kalshi · open 2\.78 · 1\.49 \+0\.8 pts/);
+  const fp = h.slice(h.indexOf('sm-card sm-fp'));
+  assert.match(fp, /aria-label="Soft odd for L\. Darderi" value="2\.95"/, 'the Soft field opens on the soft book’s latest price');
+  // Owner 2026-12-12: one Pinnacle row, on the price of now (the live stream, else the latest recorded price); read only.
+  assert.ok(!/aria-label="Pinnacle odd/.test(fp), 'the Pinnacle row is not a typed field');
+  assert.equal((fp.match(/<div class="sm-row">/g) || []).length, 3, 'three rows: Soft, Pinnacle, Prediction market');
+  assert.equal((text(fp).match(/Pinnacle/g) || []).length, 1, 'Pinnacle is named once');
+  assert.match(fp, /aria-label="Prediction market odd for L\. Darderi" value="2\.94"/, 'Kalshi’s ask 0.34 as decimal odds');
+  for (const gone of ['Best soft', 'Betano', '1xBet', 'Polymarket', 'Superbet']) assert.ok(!text(fp).includes(gone), `"${gone}" is not in Fair price & value`);
+});
+test('fair price: a book with no price reads "Not open yet", its fields are empty and its gaps blank; Superbet when Bet365 has none', () => {
+  const h = boot({ shard: {} }).api.render(), fp = h.slice(h.indexOf('sm-card sm-fp')), t = text(fp);
+  assert.match(t, /Gap Odds Book Odds Gap Soft Not open yet Pinnacle Not open yet Prediction market Not open yet/);
+  assert.match(fp, /aria-label="Soft odd for L\. Darderi" value=""/);
+  const sh = JSON.parse(JSON.stringify(SHARD)); delete sh['Bet365 (odds-api.io)'];
+  assert.match(text(boot({ shard: sh }).api.render()), /Soft Superbet · open 2\.85 · 1\.41/);
+});
+test('fair price: a typed Soft odd folds into its side of "Soft now" on Market context — the soft book’s pair, the other side untouched', () => {
+  const { api, els } = boot({ shard: SHARD });
+  api.render();
+  els['emGap-soft-p1'] = { textContent: '', className: '' };
+  api.edgeOddInput({ value: '3.20' }, 'upcoming-12169478', 'soft', 'p1');
+  assert.match(text(api.render()), /3\.20 Soft now L\. Darderi [+−][\d.]+ pts since open · margin [\d.]+% 1\.42/);
 });
 test('fair price: editing an odd re-computes its own gap in place; empty, ≤ 1.00 and non-numbers read —, never NaN', () => {
   const { api, els } = boot();
@@ -189,6 +273,12 @@ test('verdicts: the model’s own flags (live thresholds), one per side; a typed
   assert.match(text(b.api.render()), /S\. Tsitsipas Value/, 'typed odds change gaps only');
   assert.ok(!/stage3\.flags\s*=|flags\.push/.test(BLOCK), 'the page never writes a flag');
 });
+test('polish 2026-12-12: on a desktop-wide page the three face-to-face tables share one column grid; narrow widths keep their own', () => {
+  const blk = html.match(/@media \(min-width:1200px\)\{\s*\.sm-mk \.sm-cs, \.sm-mk \.sm-row, \.sm-vl \.sm-cs, \.sm-lrg, \.sm-fp \.sm-cs, \.sm-fp \.sm-row\{ grid-template-columns:([^;]+); gap:8px; \}\s*\.sm-rt\{ white-space:nowrap; \}/);
+  assert.ok(blk, 'one shared rule for Market context, Value layers and Fair price & value');
+  assert.equal(blk[1], 'minmax(14px,1fr) 76px 84px minmax(104px,300px) 84px 76px minmax(14px,1fr)');
+  assert.ok(html.indexOf(blk[0]) > html.indexOf('.sm-vl .sm-cs, .sm-lrg{ grid-template-columns'), 'it comes after the three narrow grids, so it wins on desktop');
+});
 test('fair price: no step line between base and adjusted fair (founder 2026-11-16: follow the design)', () => {
   assert.ok(!/edgeFairStepTip|calibration \(temperature/.test(BLOCK));
 });
@@ -197,7 +287,11 @@ test('fair price: no step line between base and adjusted fair (founder 2026-11-1
 test('value layers: 14 rows by weight then shift; strip by quality (gated / not this format = Not applicable); legend counts; active = applied', () => {
   const { api, calls } = boot();
   const rows = JSON.parse(JSON.stringify(api.edgeLayerRows(boot().E).map(r => [r.a.key, r.w.word, r.q])));
-  assert.deepEqual(rows.slice(0, 4), [['styleMatchup', 'Highest', 'Poor'], ['subjective', 'Highest', 'Poor'], ['surface', 'High', 'Good'], ['clutch', 'Medium-high', 'Medium']]);
+  // Owner 2026-12-12: layers with data first (by weight then shift), then the no-data ones, then Not applicable.
+  assert.deepEqual(rows.slice(0, 2), [['surface', 'High', 'Good'], ['clutch', 'Medium-high', 'Medium']]);
+  const poor = rows.map(r => r[2] === 'Poor'), firstPoor = poor.indexOf(true);
+  assert.deepEqual(rows.slice(firstPoor, firstPoor + 2), [['styleMatchup', 'Highest', 'Poor'], ['subjective', 'Highest', 'Poor']], 'the no-data rows keep their weight order among themselves');
+  assert.ok(rows.slice(0, firstPoor).every(r => r[2] !== 'Poor'));
   assert.equal(rows.length, 14, 'every engine layer is a row, the format split included (R1 fix 1)');
   let h = api.render();
   assert.match(text(h), /Value layers Data quality behind each adjustment folded into the price 9 of 14 layers active \?/);
@@ -233,13 +327,33 @@ test('value layers: the players’ real figures, the one it favours white, the s
   assert.match(text(row), /Medium-high weight · good data · level/, '0.04 pts counts as level');
   assert.ok(!/sm-sp on/.test(row), 'no pill on a level layer');
 });
+// Owner 2026-12-12: a pair that never met has no head-to-head, so the H2H layer is Not applicable (not a weighted row
+// with no data); and every Not applicable layer sits at the end of the list and of the strip.
+test('value layers: H2H is Not applicable when the two never met; Not applicable layers come last', () => {
+  const ev = JSON.parse(JSON.stringify(FIX.e1));
+  Object.assign(ev.stage2.adjustments.find(x => x.key === 'h2h'), { applied: false, deltaP1: 0, direction: 'neutral', detail: 'No prior meetings' });
+  const { api } = boot({ e: ev });
+  const keys = api.edgeLayerRows(ev).map(r => r.a.key);
+  assert.deepEqual(keys.slice(-3).sort(), ['formatSplit', 'h2h', 'weather'], 'the three Not applicable layers are the last three');
+  const base = boot(); const k0 = base.api.edgeLayerRows(base.E).map(r => r.a.key);
+  assert.deepEqual(k0.slice(-2).sort(), ['formatSplit', 'weather'], 'with a head-to-head on file only the two switched-off layers are last');
+  // Owner 2026-12-12 ("Yes, move them"): layers with no data for this match come after every layer that has data, before the Not applicable ones.
+  const tier = r => r.q === 'Poor' && !r.a.applied ? (api.edgeLayerRows(ev).indexOf(r), 1) : 0;
+  const tiers = api.edgeLayerRows(ev).map(r => keys.slice(-3).includes(r.a.key) ? 2 : tier(r));
+  assert.deepEqual(tiers, tiers.slice().sort(), 'data rows, then no-data rows, then Not applicable: ' + tiers.join(''));
+  assert.ok(tiers.includes(1), 'the fixture has a no-data row');
+  api.edgeToggleLayer('h2h'); api.edgeToggleLayers();
+  const t = text(api.render());
+  assert.match(t, /— H2H record Not applicable · never met — › Why L\. Darderi and S\. Tsitsipas have never met\. Not applicable Data quality The two players have never met, so this layer does not apply to this match\./);
+  assert.match(t, /3 not applicable/);
+});
 test('value layers: inactive and not-applicable rows: dashes, no pill, the reason in the sub line; Why / Data quality are the live texts', () => {
   const { api } = boot();
   api.edgeToggleLayer('formatSplit'); api.edgeToggleLayers();
   let t = text(api.render());
-  assert.match(t, /— Format split \(Bo5\) Not applicable · best of 3 — › Why Best of 3 ?: this layer applies to best-of-five only\. Medium-high weight Not applicable Not applicable Data quality The layer does not apply to a best-of-three match\./);
+  assert.match(t, /— Format split \(Bo5\) Not applicable · best of 3 — › Why Best of 3 ?: this layer applies to best-of-five only\. Not applicable Data quality The layer does not apply to a best-of-three match\./);
   api.edgeToggleLayer('weather');
-  assert.match(text(api.render()), /Weather \/ conditions Not applicable · switched off — › Why Switched off for every match until the match-time fix and an indoor check are both in\. Medium-high weight Not applicable Not applicable Data quality The layer is switched off by a model rule for every match, not by missing data\./);
+  assert.match(text(api.render()), /Weather \/ conditions Not applicable · switched off — › Why Switched off for every match until the match-time fix and an indoor check are both in\. Not applicable Data quality The layer is switched off by a model rule for every match, not by missing data\./);
   api.edgeToggleLayer('subjective');
   assert.match(text(api.render()), /— Match context Highest weight · no analyst note — › Why No match report read or analyst note for this match yet, so the layer stays neutral\. Highest weight No data Poor Data quality/, 'one name: Match context');
   api.edgeToggleLayer('styleMatchup');
@@ -307,7 +421,12 @@ test('Bet105 row: the margin-removed price, read only; gap = the fair % as print
   assert.ok(!/<input/.test(row), 'Bet105 is not editable');
   assert.match(row, /title="Pinnacle\./);
   const st = text(boot({ kibl: B105(3.0, 1.42, false) }).api.render().match(/<span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0]);
-  assert.match(st, /^— — Pinnacle — —$/, 'a stale stream is a dash everywhere');
+  assert.match(st, /^Pinnacle Not open yet$/, 'a stale stream and no recorded price: empty cells, like Market context');
+  // the stream stale or absent: the latest recorded price and its gap; the stream live: the live price wins
+  const rec = text(boot({ shard: SHARD, kibl: B105(3.0, 1.42, false) }).api.render().match(/<span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0]);
+  assert.match(rec, /^−2\.8 pts 3\.03 Pinnacle open 2\.94 · 1\.44 1\.43 −0\.1 pts$/, rec);
+  const liv = text(boot({ shard: SHARD, kibl: B105(3.0, 1.42) }).api.render().match(/<span class="sm-ep[^"]*" id="emB105-g-p1">[\s\S]*?<span><\/span><\/div>/)[0]);
+  assert.match(liv, / 3\.01 Pinnacle open 2\.94 · 1\.44 1\.43 /, liv);
   const mk = h.slice(h.indexOf('sm-card sm-mk'), h.indexOf('sm-card sm-vl'));
   assert.ok(mk.length > 100 && !/bet105/i.test(mk), 'no Bet105 row in Market context (the handoff: four rows)');
 });
@@ -316,15 +435,15 @@ test('Bet105 row: a stream change repaints the two cells and gaps in place; the 
   const { api, els, calls } = boot({ kibl: () => pair });
   api.render();
   const cells = calls.b105;
-  const fairBefore = text(els.edgeBody.innerHTML).match(/Adjusted fair [0-9.]+% [0-9.]+%/)[0];
+  const fairBefore = text(els.edgeBody.innerHTML).match(/Adjusted fair [0-9.]+% · [0-9.]+%/)[0];
   pair = B105(3.2, 1.36);
   els.edgeBody.innerHTML += '<!--sentinel-->';
   api.edgeB105Paint();
   assert.match(els.edgeBody.innerHTML, /<!--sentinel-->$/, 'the body is not re-rendered (an odd being typed survives)');
   assert.equal(cells['emB105-v-p1'].textContent, '3.21'); assert.equal(cells['emB105-v-p2'].textContent, '1.37');
-  assert.equal(text(els.edgeBody.innerHTML).match(/Adjusted fair [0-9.]+% [0-9.]+%/)[0], fairBefore);
+  assert.equal(text(els.edgeBody.innerHTML).match(/Adjusted fair [0-9.]+% · [0-9.]+%/)[0], fairBefore);
   pair = null; api.edgeB105Paint();
-  assert.equal(cells['emB105-v-p1'].textContent, '—', 'the pair gone: a dash');
+  assert.equal(cells['emB105-v-p1'].textContent, '', 'the pair gone: an empty cell');
 });
 test('Bet105 pop-up: the Today’s Matches data path on margin-removed prices; ledger newest first, deltas from the row before', () => {
   const { api } = boot();
@@ -361,21 +480,21 @@ test('never hidden: a stale Pinnacle read, an Elo-only base and a started match 
   const old = JSON.parse(JSON.stringify(FIX.m1)); old.bookNow.Pncl.seenAt = '2026-10-10T01:50:00.000Z';   // 3h 10m before NOW
   let t = text(boot({ m: old, kibl: B105(3.0, 1.42) }).api.render());
   assert.ok(secs(t), 'stale read: every section');
-  assert.match(t, /Match winner · the model base price against each book · Pinnacle read 3h 10m ago/);
+  assert.match(t, /Match winner · the model base price against each book · Sharp price read 3h 10m ago/);
   const edge = min => { const x = JSON.parse(JSON.stringify(FIX.m1)); x.bookNow.Pncl.seenAt = new Date(NOW - min * 60000).toISOString(); return x; };
-  assert.doesNotMatch(text(boot({ m: edge(120) }).api.render()), /Pinnacle read/, 'exactly 120 min: no note');
-  assert.match(text(boot({ m: edge(121) }).api.render()), /Pinnacle read 2h 1m ago/, '121 min: the note');
+  assert.doesNotMatch(text(boot({ m: edge(120) }).api.render()), /Sharp price read/, 'exactly 120 min: no note');
+  assert.match(text(boot({ m: edge(121) }).api.render()), /Sharp price read 2h 1m ago/, '121 min: the note');
   assert.match(html, /^const EDGE_PIN_STALE_MIN = 120;/m);
   const e3 = JSON.parse(JSON.stringify(FIX.e1)); e3.stage1.baseState.state = 3;
   t = text(boot({ e: e3 }).api.render());
   assert.ok(secs(t), 'Elo-only base: every section');
-  assert.match(t, /against each book · Elo-only base, no Pinnacle line yet/);
+  assert.doesNotMatch(t, /Elo-only|no Pinnacle line/, 'the page never says how the model is made (owner 2026-12-12)');
   // owner 2026-12-12: no Pinnacle quote but a first book price = state 1, named; no value verdict at state 1 or 3
   const e1s = JSON.parse(JSON.stringify(FIX.e1)); e1s.stage1.baseState.state = 1; e1s.stage1.baseState.anchorBook = 'Bet105';
   e1s.stage3.flags = [{ type: 'Soft Book Value', side: 'p1' }];
   const b1 = boot({ e: e1s });
-  assert.match(text(b1.api.render()), /against each book · base anchored on Bet105’s first price, no Pinnacle line yet/);
   assert.deepEqual(JSON.parse(JSON.stringify(b1.api.edgeVerdicts(e1s))), { p1: { t: 'No Pinnacle line yet', c: '' }, p2: { t: 'No Pinnacle line yet', c: '' } });
+  assert.doesNotMatch(text(b1.api.render()), /base anchored on|no Pinnacle line/, 'state 1 too: the page never says how the base is made');
   const started = JSON.parse(JSON.stringify(FIX.m1)); started.date = '2026-10-09';
   t = text(boot({ m: started }).api.render());
   assert.ok(secs(t), 'started: every section');

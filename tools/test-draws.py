@@ -137,7 +137,9 @@ rost = os.path.join(tmp, "roster.json")
 json.dump({"players": [{"key": "1093", "name": "Daniil Medvedev", "country": None}]}, open(rost, "w"))
 out = os.path.join(tmp, "draws.json")
 run = lambda *extra: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "draws", "build-draws.py"), "--roster", rost,
-                                     "--calendar", cal, "--pdf-dir", pdfs, "--today", "2026-10-20", "--out", out, *extra],
+                                     "--calendar", cal, "--pdf-dir", pdfs, "--today", "2026-10-20", "--out", out,
+                                     "--archive", os.path.join(tmp, "draws-archive.json"), *extra],   # never the repo's own archive
+                                   
                                     capture_output=True, text=True)
 r1 = run()
 d1 = json.load(open(out)) if os.path.exists(out) else {}
@@ -240,7 +242,26 @@ prog_ = {"tournaments": {}, "drawResults": {"Brussels": FIN, "Almaty": {**FIN, "
 moved, held = B.archive_and_prune(out_, arch_, prog_, _dt.date(2026, 11, 15), "2026-11-15T10:00:00Z")
 check("archive: a finished draw past the 14 days moves to the archive WITH its final results (sheet + matches)",
       moved == ["7485"] and arch_["tournaments"]["7485"]["results"]["matches"] == FIN["matches"] and arch_["tournaments"]["7485"]["main"]["status"] == "posted"
-      and "players" not in arch_["tournaments"]["7485"]["results"] and "7485" not in out_["tournaments"], (moved, held))
+      and arch_["tournaments"]["7485"]["results"].get("players") == FIN["players"] and "scheduled" not in arch_["tournaments"]["7485"]["results"] and "7485" not in out_["tournaments"], (moved, held))
+# owner 2026-12-13: a draw archived without box scores gets them back from the stored box scores (by match key)
+_side = lambda a: {"Service:Aces": a, "Service:1st serve points won": 70, "Service:2nd serve points won": 50,
+                   "raw": {"Games:Service games won": {"won": 9, "total": 10}, "Service:Break Points Saved": {"won": 2, "total": 3}}}
+_arch = {"tournaments": {"1": {"results": {"matches": [
+    {"eventKey": "m1", "p1": {"playerKey": "10"}, "p2": {"playerKey": "20"}},
+    {"eventKey": "m2", "p1": {"playerKey": "30"}, "p2": {"playerKey": "10"}},
+    {"eventKey": "m3", "p1": {"playerKey": "40"}, "p2": {"playerKey": "50"}}]}},
+    "2": {"results": {"matches": [{"eventKey": "m1", "p1": {"playerKey": "10"}, "p2": {"playerKey": "20"}}], "players": [{"playerKey": "kept"}]}}}}
+_box = {"m1": {"p1Key": 10, "p2Key": 20, "matchStats": {"p1": _side(8), "p2": _side(2)}},
+        "m2": {"p1Key": 10, "p2Key": 30, "matchStats": {"p1": _side(4), "p2": _side(1)}}}   # sides the other way round
+_n = B.backfill_players(_arch, lambda: _box)
+_pl = {p["playerKey"]: p["rounds"] for p in _arch["tournaments"]["1"]["results"]["players"]}
+check("archive backfill: box scores by match key, each side to its own player, counts kept as won/total, no figure invented",
+      _n == ["1"] and [r["metrics"]["aces"] for r in _pl["10"]] == [8, 4] and _pl["30"][0]["metrics"]["aces"] == 1
+      and _pl["20"][0]["metrics"]["svHold"] == {"won": 9, "total": 10} and _pl["20"][0]["metrics"]["bpConv"] is None
+      and _pl["20"][0]["metrics"]["firstServeWonPct"] == 70 and "40" not in _pl
+      and _arch["tournaments"]["2"]["results"]["players"] == [{"playerKey": "kept"}], (_n, _pl))
+check("archive backfill: a second run does nothing (and does not load the box scores again)",
+      B.backfill_players(_arch, lambda: 1 / 0) == [])
 check("archive: results without a final are NOT archived and the draw is NOT pruned (never shown back at round 1)",
       held == ["9410"] and "9410" in out_["tournaments"] and "9410" not in arch_["tournaments"])
 check("archive: a never-posted draw is just dropped; a draw inside its 14 days stays in draws.json",

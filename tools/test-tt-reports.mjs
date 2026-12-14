@@ -157,6 +157,24 @@ function run(src) {
   const champ = FX.T.matches.find(m => m.round === FX.T.rounds[FX.T.rounds.length - 1]);
   const champName = (champ.winner === 1 ? champ.p1 : champ.p2).name;
   ok('H2H default pair = the champion first, picker reads "Champion"', h2.includes('tt-rp-pname">' + champName + '<') && h2.includes('tt-rp-preach">Champion<'));
+  // owner 2026-12-13: the Next Gen Finals moved to Italy in 2026; the feed still says "Jeddah", so the event name is printed
+  ok('Next Gen Finals is printed by its name, not the old host city', I.displayOf('Next Gen Finals - Jeddah') === 'Next Gen Finals' && I.displayOf('Next Gen Finals') === 'Next Gen Finals' && I.displayOf('Finals - Turin') === 'Turin' && I.displayOf('Stockholm') === 'Stockholm');
+  ok('the full head to head leaves a way back (the app\'s trail)', /root\.sfGoToH2H\(ka, kb\);\s*if \(root\.SfNav\) root\.SfNav\.push\('h2h'\);[^\n]*\s*if \(typeof root\.sfH2HBackSync === 'function'\) root\.sfH2HBackSync\(\);/.test(SRC));
+  { // owner 2026-12-13: a Back link on every page the app itself jumped to — one shared link, and every Head to Head jump leaves a trail
+    const PAGE = fs.readFileSync(path.join(ROOT, 'bsp-consult-dashboard.html'), 'utf8'), DRAW = fs.readFileSync(path.join(ROOT, 'tournaments-draw.js'), 'utf8'), PP = fs.readFileSync(path.join(ROOT, 'player-profile-v2.js'), 'utf8');
+    ok('one shared Back link, shown on the page the trail lands on (never the profile, which has its own)', /id="sfBack"/.test(PAGE) && !/id="h2hBack"/.test(PAGE) && /SfNav\.topDest\(\) === pg\.dataset\.page/.test(PAGE) && /pg\.dataset\.page !== 'players'/.test(PAGE));
+    ok('the Draw and the profile leave a way back from Head to Head', /sfGoToH2H\(String\(ka\), String\(kb\)\);\s*if \(window\.SfNav\) window\.SfNav\.push\('h2h'\);/.test(DRAW) && /sfGoToH2H\(state\.key, v\);\s*if \(window\.SfNav\) window\.SfNav\.push\('h2h'\);/.test(PP));
+  }
+  // owner 2026-12-13: nobody is "Champion" before the final is played (Jeddah showed two champions after the semi-finals)
+  const envNF = env(() => null); envNF.T = JSON.parse(JSON.stringify(envNF.T));
+  const lastR = envNF.T.rounds[envNF.T.rounds.length - 1], li = envNF.T.rounds.length - 1;
+  envNF.T.matches = envNF.T.matches.filter(m => m.round !== lastR); envNF.T.rounds = envNF.T.rounds.slice(0, li);
+  if (envNF.T.roundLabels) envNF.T.roundLabels = envNF.T.roundLabels.slice(0, li);
+  envNF.T.players.forEach(p => { Object.values(p.data || {}).forEach(a => { if (Array.isArray(a)) a.length = li; }); ['opponents', 'results'].forEach(k => { if (Array.isArray(p[k])) p[k].length = li; }); });
+  const MNF = I.build(envNF);
+  ok('no final in the data yet: no player reads "Champion"', lastR === 'F' && MNF.players.length > 0 && !MNF.players.some(p => p.champion || MNF.reachedLabel(p) === 'Champion'), lastR);
+  const semiW = FX.T.matches.filter(m => m.round === envNF.T.rounds[li - 1]).map(m => (m.winner === 1 ? m.p1 : m.p2).name).sort().join('|');
+  ok('no final yet: the default pair is the two players who won their last round', I.h2hOrder(MNF).slice(0, 2).map(p => p.name).sort().join('|') === semiW, semiW);
   ok('pickers carry a 22px avatar, Swap is a lifted button', /tt-rp-dot[^>]*><\/span><span class="tt-rp-av" style="width:22px;/.test(h2) && /class="tt-rp-swap" data-act="swap"[^>]*>Swap</.test(h2));
   const titles = [...h2.matchAll(/class="tt-rp-hhfig[^"]*" title="([^"]*)"/g)].map(m => m[1]);
   ok('ten stat rows', titles.length === 20, titles.length);
@@ -167,8 +185,9 @@ function run(src) {
   const rows = [...h2.matchAll(/tt-rp-hhrow" data-metric="([^"]+)"><span class="tt-rp-hhfig" title="[^"]*" style="font-weight:(\d+);[^"]*">([^<]+)<\/span>.*?tt-rp-gap"[^>]*>([^<]+)<\/span>.*?tt-rp-hhfig r" title="[^"]*" style="font-weight:(\d+);[^"]*">([^<]+)</g)];
   ok('ten gap chips', rows.length === 10, rows.length);
   const decOf = k => (I.METRICS.find(m => m.key === k).kind === 'rating' ? 0 : I.METRICS.find(m => m.key === k).kind === 'pct' ? 1 : 2);
-  const bad = rows.filter(r => { if (r[3] === '—' || r[6] === '—') return r[4] !== '—'; const d = Number((parseFloat(r[3]) - parseFloat(r[6])).toFixed(decOf(r[1]))); return r[4] !== (d === 0 ? 'Level' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(decOf(r[1]))); });
-  ok('every gap chip = A − B on the printed figures, signed, "Level" when equal', !bad.length, bad.map(r => r.slice(1, 7)));
+  const bad = rows.filter(r => { if (r[3] === '—' || r[6] === '—') return r[4] !== '—'; const d = Number((parseFloat(r[3]) - parseFloat(r[6])).toFixed(decOf(r[1]))); return r[4] !== (d === 0 ? 'Level' : '+' + Math.abs(d).toFixed(decOf(r[1]))); });
+  // owner 2026-12-13: the gap is the leader's margin, always "+", never a minus on the side of the better player
+  ok('every gap chip = the gap on the printed figures with a "+", "Level" when equal', !bad.length, bad.map(r => r.slice(1, 7)));
   const la = rows.filter(r => r[2] === '700').length, lb = rows.filter(r => r[5] === '700').length;
   ok('"Measures led" tally = the rows each player leads', new RegExp(`tt-rp-tallyfig"><span[^>]*>${la}</span><span class="tt-rp-tallydash">–</span><span[^>]*>${lb}<`).test(h2), [la, lb]);
   ok('card head: 44px avatars, "round reached · n matches"', (h2.match(/tt-rp-av" style="width:44px;/g) || []).length === 2 && /tt-rp-h2hmeta">Champion · \d+ matches</.test(h2));
@@ -225,7 +244,7 @@ const MUTANTS = [
   ['the Quarter row on an event without quarters', 'if (M.hasQ) {', 'if (true) {'],
   ['the others back on 55% blue', "r.lead ? 'var(--tt-blue)' : 'var(--tt-past)'", "r.lead ? 'var(--tt-blue)' : 'color-mix(in srgb, var(--tt-blue) 55%, transparent)'"],
   ['a one-match leader', 'const LEAD_MIN = 2;', 'const LEAD_MIN = 1;'],
-  ['an unsigned gap chip', "(gd > 0 ? '+' : '−') + Math.abs(gd).toFixed(dec)", "Math.abs(gd).toFixed(dec)"],
+  ['an unsigned gap chip', "'+' + Math.abs(gd).toFixed(dec)", "Math.abs(gd).toFixed(dec)"],
   ['a group loss read through the draw fallback', "env.roundOutcome && !/^RR\\d/.test(labels[i])", "env.roundOutcome"],
   ['the photo looked up by name', "playerPhotoImg(String(p.key), p.name)", "playerPhotoImg(String(p.name), p.name)"],
   ['the full-H2H button loses the keys', 'data-a="${esc(pa.key || \'\')}"', 'data-a=""'],
