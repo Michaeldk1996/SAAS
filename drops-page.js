@@ -1149,13 +1149,13 @@
       <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:48px 20px; text-align:center; border-radius:12px; background:var(--do2-inner); border:1px solid var(--do2-hair);"><span style="font-size:15px; font-weight:700;">No moves match these filters</span><span style="font-size:13px; color:var(--do2-grey);">Widen the period or the opening odds, or turn off "Strong moves only".</span></div>
     `:''}
     <div style="overflow-x:auto;">
-      <div style="min-width:836px; display:flex; flex-direction:column; gap:14px;">
+      <div style="min-width:866px; display:flex; flex-direction:column; gap:14px;">
         ${(v.groups||[]).map((g)=>`
           <div style="display:flex; flex-direction:column; border-radius:12px; background:var(--do2-inner); border:1px solid var(--do2-hair); overflow:hidden;">
             <div style="display:flex; align-items:baseline; gap:10px; padding:12px 20px 11px;"><span style="font-size:14px; font-weight:700;">${E(g.title)}</span><span style="font-size:12.5px; color:var(--do2-grey);">${E(g.sub)}</span><span style="margin-left:auto; display:flex; align-items:baseline; gap:7px; font-size:12.5px; color:var(--do2-grey); white-space:nowrap;">${E(g.topLbl)}<span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:700; color:var(--do2-text2);">${E(g.top)}</span></span></div>
-            <div style="display:grid; grid-template-columns:118px minmax(0,1fr) 262px 48px 160px; gap:14px; padding:10px 20px; background:var(--do2-card); border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;"><span title="Total drop from the opening price to the closing price">${E(v.dropHead)}</span><span>Selection</span><span>Opened · biggest move</span><span>Closed</span><span>Result</span></div>
+            <div style="display:grid; grid-template-columns:118px minmax(0,1fr) 292px 48px 160px; gap:14px; padding:10px 20px; background:var(--do2-card); border-top:1px solid var(--do2-hair); border-bottom:1px solid var(--do2-hair); font-size:11.5px; font-weight:600; color:var(--do2-grey); white-space:nowrap;"><span title="Total drop from the opening price to the closing price">${E(v.dropHead)}</span><span>Selection</span><span>Opened · biggest move</span><span>Closed</span><span>Result</span></div>
             ${(g.rows||[]).map((r)=>`
-              <div data-arow data-dc-click="${H(r.onOpen)}" title="Show the price movement" style="display:grid; grid-template-columns:118px minmax(0,1fr) 262px 48px 160px; gap:14px; align-items:center; padding:13px 20px; border-top:1px solid ${E(r.sep)}; cursor:pointer; transition:background .14s ease;" class="dxa5">
+              <div data-arow data-dc-click="${H(r.onOpen)}" title="Show the price movement" style="display:grid; grid-template-columns:118px minmax(0,1fr) 292px 48px 160px; gap:14px; align-items:center; padding:13px 20px; border-top:1px solid ${E(r.sep)}; cursor:pointer; transition:background .14s ease;" class="dxa5">
                 <span style="display:flex; flex-direction:column; gap:3px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:20px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; color:var(--do2-red);">${E(r.drop)}<span style="font-size:11px; letter-spacing:0;">%</span></span><span style="font-size:12px; color:var(--do2-grey);">${E(r.pts)}</span></span>
                 <div style="min-width:0; display:flex; align-items:center; gap:12px;"><span style="width:34px; height:34px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; flex:none;">${E(r.ini)}</span><div style="min-width:0; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 9px; min-width:0; flex-wrap:wrap;"><span style="font-size:14.5px; font-weight:700; line-height:1.25;">${E(r.name)}</span>${r.hasBadge?`<span style="flex:none; padding:1px 7px; border-radius:6px; font-size:11px; white-space:nowrap; font-weight:${E(r.bW)}; color:${E(r.bC)}; background:${E(r.bBg)}; border:1px solid ${E(r.bBd)};">${E(r.bLbl)}</span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.meta)}</span></div></div>
                 <span style="display:grid; grid-template-columns:48px auto auto auto; justify-content:start; gap:5px 9px; align-items:baseline; font-size:12px; color:var(--do2-grey);"><span>Opened</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.openAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; font-weight:700; color:var(--do2-text);">${E(r.openPx)}</span><span></span><span>Biggest</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.mvAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.mvFromTo)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; font-weight:700; color:var(--do2-text);">${E(r.mvPct)}</span></span>
@@ -1631,7 +1631,7 @@
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
     st.archLoading = true;
     fetch(ENDPOINT + '/archive.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { st.arch = { rows: Array.isArray(j.rows) ? j.rows : [], at: j.generatedAt || null, got: Date.now() }; })
+      .then(function (j) { st.arch = { rows: (Array.isArray(j.rows) ? j.rows : []).map(function (r) { var o = {}, k; for (k in r) o[k] = r[k]; o.sharp = archFix(r.sharp); o.soft = archFix(r.soft); return o; }), at: j.generatedAt || null, got: Date.now() }; })
       .catch(function () { st.arch = { rows: null, got: Date.now(), failed: true }; })
       .then(function () { st.archLoading = false; render(); });
   }
@@ -1639,6 +1639,21 @@
   function archStamp(iso) { if (!iso) return '—'; var t = Date.parse(iso), p = zp(t); return WD[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()] + ' ' + p.hh + ':' + p.mm; }
   // owner 2026-12-13: the close = the verified close, else the last price recorded up to the scheduled start (prices the
   // record already holds, nothing new stored). No price before the start, or no scheduled time = no close (a dash).
+  // owner 2026-12-14: a first price corrected by more than half within 15 minutes is a posting mistake (a book put the two
+  // players' prices the wrong way round), not a move. The same rule as dropBadOpener in stennisfy-drops/archive.mjs, kept
+  // here so a row the service summarised before it knew the rule is read right too.
+  function archFix(s) {
+    var l = s && s.line; if (!l || l.length < 2) return s || null;
+    var a = l[0], b = l[1]; if (Date.parse(b[0]) - Date.parse(a[0]) > 15 * 60e3 || !(b[1] < a[1] / 2 || b[1] > a[1] * 2)) return s;
+    var line = l.slice(1); if (line.length < 2) return null;
+    var r1 = function (x) { return Math.sign(x) * Math.round(Math.abs(x) * 10 + 1e-9) / 10; };
+    var o = b[1], last = s.c != null ? s.c : s.n, mv = null, out = {}, k;
+    for (var i = 1; i < line.length; i++) { var f = line[i - 1][1], t = line[i][1]; if (t < f && (!mv || (f - t) / f * 100 > mv.p)) mv = { from: f, to: t, at: line[i][0], fromAt: line[i - 1][0], p: (f - t) / f * 100 }; }
+    for (k in s) out[k] = s[k];
+    out.o = o; out.oAt = b[0]; out.line = line; out.drop = r1((o - last) / o * 100); out.pts = r1(r1(100 / last) - r1(100 / o));
+    out.mv = mv ? { from: mv.from, to: mv.to, at: mv.at, fromAt: mv.fromAt, pct: r1(mv.p) } : null;
+    return out;
+  }
   function archClose(s, sched) {
     if (!s) return null; if (s.c != null) return s.c;
     var t = Date.parse(sched), c = null; if (!isFinite(t)) return null;
@@ -1862,7 +1877,7 @@
     render();
   }
 
-  var PURE = { archClose: archClose, archLineTo: archLineTo, smoothMed: smoothMed, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
+  var PURE = { archFix: archFix, archClose: archClose, archLineTo: archLineTo, smoothMed: smoothMed, BOOKS: BOOKS, rd: rd, calc: calc, mvOf: mvOf, buildSelections: buildSelections, pinnacleOf: pinnacleOf,
     movedAtOf: movedAtOf, isUpcoming: isUpcoming, defaults: defaults, passes: passes, view: view, rankOf: rankOf,
     cell: cell, sharpCell: sharpCell, softCell: softCell, softCount: softCount, meterH: meterH,
     isMean: isMean, bigStep: bigStep, shapeSeries: shapeSeries, rowVals3: rowVals3, drawerVals: drawerVals, pageVals: pageVals,

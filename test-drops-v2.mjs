@@ -380,6 +380,21 @@ test('archive: the link opens it; rows by day, drops only, biggest first; tiles 
   assert.match(p.root.innerHTML, />Biggest moves · archive</);
 });
 
+test('archive: a first price corrected by more than half within 15 minutes is a posting mistake (owner 2026-12-14) — the reading starts at the corrected price and the row leaves the list', async () => {
+  const fix = createRequire(import.meta.url)('./drops-page.js').archFix, m = (min) => new Date(Date.parse(iso(40)) + min * 60e3).toISOString();
+  const bad = { o: 5.36, oAt: m(0), c: null, n: 1.16, drop: 78.4, pts: 67.5, mv: { from: 5.36, to: 1.15, at: m(9), fromAt: m(0), pct: 78.5 }, line: [[m(0), 5.36], [m(9), 1.15], [m(300), 1.12], [m(600), 1.16]], src: 'Bet105' };
+  const f = fix(bad);
+  assert.equal(f.o, 1.15); assert.equal(f.oAt, m(9)); assert.equal(f.drop, -0.9); assert.equal(f.line.length, 3); assert.equal(f.src, 'Bet105');
+  assert.equal(JSON.stringify(f.mv), JSON.stringify({ from: 1.15, to: 1.12, at: m(300), fromAt: m(9), pct: 2.6 }), 'the biggest step is found again without the mistake');
+  assert.equal(fix({ ...bad, line: [[m(0), 1.13], [m(9), 5.14], [m(600), 5.39]] }).o, 5.14, 'the other player, the same swap upward');
+  assert.equal(fix({ ...bad, line: [[m(0), 5.36], [m(16), 1.15]] }).o, 5.36, 'after 15 minutes it stands');
+  assert.equal(fix({ ...bad, line: [[m(0), 2.10], [m(9), 1.06]] }).o, 5.36, 'half or less stands');
+  assert.equal(fix({ ...bad, line: [[m(0), 5.36], [m(9), 1.15]] }), null, 'one real price left: no reading');
+  assert.equal(fix(null), null);
+  const p = boot({ archive: { ...ARCH, rows: [...ARCH.rows, AR('swap', { sharp: bad, scheduledAt: iso(50) })] } }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
+  assert.equal(p.st.lastA.tiles[0].val, '2', 'the swapped row is not a drop'); assert.doesNotMatch(p.st.lastA.tiles[1].val, /78/);
+});
+
 test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Won after the move keeps the winners, Yield lists each bet with its result in units; Moves logged resets', async () => {
   const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows);
