@@ -252,7 +252,7 @@ test('box: tiles with their Opening rows, the chart (sharp blue, compared white)
   assert.ok(d.ch.opens.some((o) => o.label.startsWith('Opening 2.10 ')), 'Superbet opened at 2.10');
   const pinBox = d.ch.opens.find((o) => /^Opening 2\.12 /.test(o.label)), sbBox = d.ch.opens.find((o) => o !== pinBox);
   assert.equal(pinBox.logo, 'assets/books/pinnacle.svg'); assert.equal(pinBox.edge, 'var(--do2-brand-pin)', 'the sharp line\'s box wears Pinnacle\'s brand');
-  assert.equal(sbBox.logo, '', 'a book without a logo on file gets none'); assert.equal(sbBox.ink, d.ch.selC);
+  assert.equal(sbBox.logo, 'assets/books/superbet.png', 'owner 2026-12-14: Superbet has its logo too'); assert.equal(sbBox.ink, d.ch.selC);
   assert.equal(d.ch.pinC, 'var(--do2-brand-pin)', 'the Pinnacle line wears Pinnacle orange (owner 2026-12-09)'); assert.equal(d.ch.selC, 'var(--do2-text)', 'a book without a brand keeps the default line colour');
   const q = boot({ lines: FIX.lines.concat([{ ...ATP_LINE, books: { ...ATP_LINE.books, Bet365: { side: [[iso(5), 1.9], [iso(1), 1.44]], other: [], lastSeen: iso(0.1) } } }]) }); await q.start();
   q.st.lastV.rows.find((r) => /Alpha/.test(r.line)).onClick();
@@ -526,7 +526,14 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   assert.match(p.root.innerHTML, /<polyline points="[^"]*" [^>]*style="stroke:var\(--do2-brand-pin\)"/); assert.match(p.root.innerHTML, /data-amark[^>]*><img src="assets\/books\/pinnacle\.svg"/);
   assert.equal(m.startLbl, 'First price ' + m.sharp.openAt, 'the sharp book opened first here');
   p.st.arch.rows[0].soft = { ...p.st.arch.rows[0].soft, book: 'bet365', oAt: iso(40), line: [[iso(40), 2.1]].concat(p.st.arch.rows[0].soft.line.slice(1)) }; p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
+  // owner 2026-12-14: the two book boxes under the chart carry the book's logo in place of the little line
+  assert.equal(m.sharp.logo, 'assets/books/pinnacle.svg'); assert.match(p.root.innerHTML, /<img data-aboxlogo src="assets\/books\/pinnacle\.svg"/);
   const m2 = p.st.lastA.m; assert.equal(m2.soft.lc, 'var(--do2-brand-b365)'); assert.equal(m2.marks[2].logo, 'assets/books/bet365.svg');
+  assert.equal((p.root.innerHTML.match(/data-aboxlogo/g) || []).length, 2, 'both boxes');
+  p.st.arch.rows[0].soft = { ...p.st.arch.rows[0].soft, book: 'Superbet' }; p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
+  assert.equal(p.st.lastA.m.soft.logo, 'assets/books/superbet.png'); assert.ok(fs.existsSync(new URL('./assets/books/superbet.png', import.meta.url)), 'the logo file ships with the site');
+  assert.equal(p.st.lastA.m.soft.lc, 'var(--do2-text)', 'Superbet keeps the default line colour: its red is our colour for a loss');
+  p.st.arch.rows[0].soft = { ...p.st.arch.rows[0].soft, book: 'bet365' }; p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
   assert.equal(m2.startLbl, 'First price ' + m2.soft.openAt, 'the soft book opened first: the chart starts there, and says so'); assert.equal(m2.marks[2].left, '3.8%', 'owner 2026-12-14: the earliest opening sits a little after the axis, so the line does not look cut off from an earlier start');
   assert.match(p.root.innerHTML, /data-amodal/);
   const esc = () => { const L = p.sb.sfEscLayers.filter((l) => l.isOpen()).sort((a, b) => b.z - a.z)[0]; if (L) L.close(); };
