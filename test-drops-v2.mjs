@@ -401,13 +401,13 @@ test('archive filters (owner 2026-12-14): the move kind (All moves / Sharp moves
   await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows), tr = (l) => v().tracks.find((t) => t.label === l);
   assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp', 'Strong sharp']));
-  assert.match(tr('Move').opts[1].tip, /2 to 5 points/); assert.match(tr('Move').opts[2].tip, /5 points or more/);
+  assert.match(tr('Move').opts[1].tip, /win chance by 2% to 5%/); assert.match(tr('Move').opts[2].tip, /win chance by 5% or more/);
   assert.equal(rows().length, 4);
   tr('Move').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 1, 'the Sharp move badge only: 2 to under 5 pts'); assert.equal(rows()[0].bLbl, 'Sharp move');
   assert.equal(v().tiles[0].val, '1', 'the tiles follow the kind'); assert.match(v().countLine, / · sharp moves only$/);
   tr('Move').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2, '5 pts or more'); assert.ok(rows().every((r) => r.bLbl === 'Strong sharp move')); assert.match(v().countLine, / · strong sharp moves only$/);
   assert.doesNotMatch(p.root.innerHTML, /Strong moves only<|Any size|\+ pts</, 'no single button, no size wording');
-  assert.match(p.root.innerHTML, /title="Pinnacle moved 5 points or more/);
+  assert.match(p.root.innerHTML, /title="Pinnacle[^"]*price raised the win chance by 5% or more/);
   tr('Books').opts[2].onClick(); await p.flush();
   assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp', 'Strong sharp']), 'the same words on every Books view: the kind is read on the sharp book');
   assert.equal(rows().length, 2, 'soft drops whose sharp book made a strong move');
@@ -422,7 +422,7 @@ test('archive Books: All / Sharp / Soft (owner 2026-12-14) — All lists a selec
   assert.equal(JSON.stringify(books().opts.map((o) => o.label)), JSON.stringify(['All', 'Sharp', 'Soft']));
   assert.equal(rows().length, 2, 'opens on Sharp, as before');
   books().opts[0].onClick(); await p.flush();
-  assert.equal(JSON.stringify(rows().map((r) => r.drop + ' ' + r.pts)), JSON.stringify(['30.0 +7.0 pts · sharp', '25.0 +6.0 pts · soft', '8.0 +2.0 pts · soft']), 'each once, on its bigger drop; the rise on both is out');
+  assert.equal(JSON.stringify(rows().map((r) => r.drop + ' ' + r.pts)), JSON.stringify(['30.0 chance +7.0% · sharp', '25.0 chance +6.0% · soft', '8.0 chance +2.0% · soft']), 'each once, on its bigger drop; the rise on both is out');
   assert.equal(v().dropHead, 'Drop'); assert.match(v().countLine, /^3 moves on finished matches · sharp and soft books$/); assert.equal(v().tiles[1].val, '30.0%');
   assert.equal(rows().filter((r) => r.hasBadge).length, 1, 'the sharp badge only on a sharp-book row');
   assert.doesNotMatch(p.root.innerHTML, /data-aodds|Opening odds/, 'the Opening odds filter is gone');
@@ -470,7 +470,7 @@ test('archive (owner 2026-12-14): the yield box is named after the Move filter; 
   assert.doesNotMatch(p.root.innerHTML, /data-ahelptip/);
   v().tipHelp(); await p.flush();
   const tip = p.root.innerHTML.match(/<span data-ahelptip[\s\S]*?<\/span><\/span><\/span>/)[0];
-  assert.match(tip, /Sharp move<[\s\S]*Pinnacle moved 2 to 5 points of implied chance/); assert.match(tip, /Strong sharp move<[\s\S]*Pinnacle moved 5 points or more/);
+  assert.match(tip, /Sharp move<[\s\S]*win chance by 2% to 5%/); assert.match(tip, /Strong sharp move<[\s\S]*win chance by 5% or more/); assert.doesNotMatch(tip, /points|pts/);
   p.root._l.mousemove.forEach((f) => f({ target: { closest: () => null } })); await p.flush(); assert.doesNotMatch(p.root.innerHTML, /data-ahelptip/, 'it closes when the pointer leaves');
 });
 
@@ -510,6 +510,15 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   // owner 2026-12-13: Opening and Close badges on the archive chart, as the live box's Opening badge
   assert.equal(JSON.stringify(m.marks.map((k) => k.word + ' ' + k.px)), JSON.stringify(['Opening 2.12', 'Close 1.46', 'Opening 2.10', 'Close 1.50']));
   assert.equal((p.root.innerHTML.match(/data-amark/g) || []).length, 4, 'four badges drawn');
+  // owner 2026-12-14: the box speaks in %, never in points; its lines carry the Dropping Odds page's book colours and logos;
+  // the chart's left label is the chart's own start (the earliest first price), not the sharp book's opening
+  assert.doesNotMatch(p.root.innerHTML, /\d pts\b/); assert.equal(m.sharp.pts, 'chance +21.3%');
+  assert.equal(m.sharp.lc, 'var(--do2-brand-pin)'); assert.equal(m.marks[0].logo, 'assets/books/pinnacle.svg'); assert.equal(m.marks[1].logo, '', 'the logo sits on the Opening badge only');
+  assert.match(p.root.innerHTML, /<polyline points="[^"]*" [^>]*style="stroke:var\(--do2-brand-pin\)"/); assert.match(p.root.innerHTML, /data-amark[^>]*><img src="assets\/books\/pinnacle\.svg"/);
+  assert.equal(m.startLbl, 'First price ' + m.sharp.openAt, 'the sharp book opened first here');
+  p.st.arch.rows[0].soft = { ...p.st.arch.rows[0].soft, book: 'bet365', oAt: iso(40), line: [[iso(40), 2.1]].concat(p.st.arch.rows[0].soft.line.slice(1)) }; p.st.lastA.groups[0].rows[0].onOpen(); await p.flush();
+  const m2 = p.st.lastA.m; assert.equal(m2.soft.lc, 'var(--do2-brand-b365)'); assert.equal(m2.marks[2].logo, 'assets/books/bet365.svg');
+  assert.equal(m2.startLbl, 'First price ' + m2.soft.openAt, 'the soft book opened first: the chart starts there, and says so'); assert.equal(m2.marks[2].left, '0.0%');
   assert.match(p.root.innerHTML, /data-amodal/);
   const esc = () => { const L = p.sb.sfEscLayers.filter((l) => l.isOpen()).sort((a, b) => b.z - a.z)[0]; if (L) L.close(); };
   esc(); assert.equal(p.st.A.open, null);
