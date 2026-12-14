@@ -510,6 +510,15 @@ test('archive box: the step strip, the recorded prices joined straight, the 1u r
   // owner 2026-12-13: Opening and Close badges on the archive chart, as the live box's Opening badge
   assert.equal(JSON.stringify(m.marks.map((k) => k.word + ' ' + k.px)), JSON.stringify(['Opening 2.12', 'Close 1.46', 'Opening 2.10', 'Close 1.50']));
   assert.equal((p.root.innerHTML.match(/data-amark/g) || []).length, 4, 'four badges drawn');
+  // owner 2026-12-14 (polish): Close badges sit in a gutter right of the plot, Opening badges above their line's start (a dot marks it),
+  // the Biggest move chip left the plot for the label under the axis; nothing is drawn on top of a line
+  const cl = m.marks.filter((k) => k.word === 'Close'), op = m.marks.filter((k) => k.word === 'Opening');
+  assert.ok(cl.every((k) => k.left === '100%' && /^translate\(8px/.test(k.tf)), 'Close: right of the plot');
+  assert.ok(Math.abs(parseFloat(cl[0].top) - parseFloat(cl[1].top)) >= 11, 'two Close badges never touch');
+  assert.ok(op.every((k) => /calc\(-100% - 10px\)\)$/.test(k.tf)), 'a falling line: the Opening badge sits above its start');
+  assert.equal((p.root.innerHTML.match(/data-adot/g) || []).length, 2, 'a dot on each line start');
+  assert.match(p.root.innerHTML, /data-amvlbl[^>]*>Biggest move <b[^>]*>−20\.0%<\/b>/); assert.doesNotMatch(p.root.innerHTML, /bottom:8px; transform/, 'no chip inside the plot');
+  assert.ok(parseFloat(m.yMax) > 2.12 + 0.1 && parseFloat(m.yMin) < 1.46, 'head and foot room: no line touches the frame');
   // owner 2026-12-14: the box speaks in %, never in points; its lines carry the Dropping Odds page's book colours and logos;
   // the chart's left label is the chart's own start (the earliest first price), not the sharp book's opening
   assert.doesNotMatch(p.root.innerHTML, /\d pts\b/); assert.equal(m.sharp.pts, 'chance +21.3%');
