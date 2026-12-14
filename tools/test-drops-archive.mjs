@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { summarise, pts, scoreOf, bigStep, createArchiveService } from '../stennisfy-drops/archive.mjs';
+import { summarise, pts, scoreOf, bigStep, dropBadOpener, createArchiveService } from '../stennisfy-drops/archive.mjs';
 import { createDropsService } from '../stennisfy-drops/server.mjs';
 
 const req = createRequire(import.meta.url);
@@ -93,6 +93,22 @@ await t('the SQL: insert-only, decided matches only (no walkover), one api-tenni
   const steps = JSON.parse(read('tools/ten294-steps-install.json')).map((s) => s.name);
   assert.ok(steps.indexOf('install_archive') > steps.indexOf('install'), 'installed after drops_api (it reads lines())');
   assert.match(read('stennisfy-drops/Dockerfile'), /COPY server\.mjs status\.mjs archive\.mjs/);
+});
+
+await t('owner 2026-12-14: a first price corrected by more than half within 15 minutes is a posting mistake, not a move — the line starts at the corrected price', () => {
+  const m = (min) => new Date(T0 + min * 60e3).toISOString(), P = (l) => dropBadOpener(pts(l)).map((p) => p.v);
+  assert.deepEqual(P([[m(0), 5.36], [m(9), 1.15], [m(600), 1.16]]), [1.15, 1.16], 'the favourite posted on the wrong side');
+  assert.deepEqual(P([[m(0), 1.13], [m(9), 5.14], [m(600), 5.39]]), [5.14, 5.39], 'and the other player, the same swap upward');
+  assert.deepEqual(P([[m(0), 5.36], [m(16), 1.15]]), [5.36, 1.15], 'after 15 minutes it stands');
+  assert.deepEqual(P([[m(0), 2.10], [m(9), 1.06]]), [2.10, 1.06], 'half or less stands (1.06 is 49.5% under 2.10)');
+  assert.deepEqual(P([[m(0), 3.00], [m(5), 1.40], [m(9), 1.10]]), [1.40, 1.10], 'only the first price is ever dropped');
+  assert.deepEqual(P([[m(0), 2.0]]), [2.0]);
+  const rec = { ...REC, books: { ...REC.books, Bet105: { side: [[m(0), 5.36], [m(9), 1.15], [m(300), 1.12]], other: [] } } };
+  const r = summarise(rec, null);
+  assert.equal(r.sharp.o, 1.16, 'opens at the corrected price (1.15 / 0.9956)'); assert.equal(r.sharp.oAt, m(9)); assert.ok(r.sharp.drop < 5, 'no 78% move');
+  assert.equal(r.sharp.line.length, 2);
+  assert.equal(summarise({ ...rec, books: { ...rec.books, Bet105: { side: [[m(0), 5.36], [m(9), 1.15]], other: [] } } }, null).sharp, null, 'one real price left: no sharp reading');
+  assert.equal(summarise({ ...REC, pin: [[m(0), 6.11], [m(2), 1.14], [m(300), 1.15]] }, null).sharp.o, 1.14, 'Pinnacle\'s own series follows the same rule');
 });
 
 await t('founder 2026-12-11: the sharp reading is Pinnacle\'s own Oddspapi series when captured (its real opener at its real time); one price or none -> Bet105 / 0.9956', () => {
