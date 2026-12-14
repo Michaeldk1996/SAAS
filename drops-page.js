@@ -1674,7 +1674,6 @@
       { label: 'Books', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (x) { return seg(x[1], sideK === x[0], function () { setA({ side: x[0] }); }); }) },
       { label: 'Period', opts: [[7, '7 days'], [30, '30 days'], [90, '90 days']].map(function (x) { return seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); }) },
       { label: 'Tier', opts: ['All', 'ATP', 'Challenger', 'ITF'].map(function (x) { return seg(x === 'All' ? 'All tiers' : x, A.tier === x, function () { setA({ tier: x }); }); }) },
-      { label: 'Order', opts: [['day', 'By day'], ['big', 'Biggest first']].map(function (x) { return seg(x[1], A.view === x[0], function () { setA({ view: x[0] }); }); }) },
       // owner 2026-12-14: Result = the winners or the losers; Move = the two badges, read on the sharp book (Sharp move 2 to under 5 pts, Strong sharp move 5+). Both set the list and the tiles
       { label: 'Result', opts: [[null, 'All results'], ['won', 'Won'], ['lost', 'Lost']].map(function (x) { return seg(x[1], x[0] ? A.focus === x[0] : A.focus !== 'won' && A.focus !== 'lost', function () { setA({ focus: x[0] }); }); }) },
       { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp moves', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp moves', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) }];

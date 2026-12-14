@@ -447,6 +447,8 @@ test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest 
   assert.match(v().groups[0].sub, /^2 bets · −0\.40u$/);
   v().tiles[0].onClick(); await p.flush(); assert.equal(p.st.A.focus, null); assert.equal(p.st.A.view, 'day'); assert.equal(rows().length, 2);
   assert.match(p.root.innerHTML, /data-atile/);
+  assert.equal(JSON.stringify(v().tracks.map((t) => t.label)), JSON.stringify(['Books', 'Period', 'Tier', 'Result', 'Move']), 'owner 2026-12-14: no By day / Biggest first buttons, the Biggest move tile does it');
+  assert.doesNotMatch(p.root.innerHTML, />By day<|>Biggest first</);
 });
 
 test('archive box: the step strip, the recorded prices joined straight, the 1u result at the price after the biggest move; Escape closes it; back returns', async () => {
