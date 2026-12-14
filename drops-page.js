@@ -1622,12 +1622,18 @@
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
   var ARCH_SHARP = 'Pinnacle';
   function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, kind: null, open: null, tip: null }; }
+  // owner 2026-12-14: the archive stays when the feed is down. Each good answer is kept in this browser; with the feed
+  // silent the page shows that copy at once, marked "saved copy", and swaps in the live one when it answers again.
+  var ARCH_KEY = 'stennisfy.drops.archive';
+  function archRows(j) { return (Array.isArray(j.rows) ? j.rows : []).map(function (r) { var o = {}, k; for (k in r) o[k] = r[k]; o.sharp = archFix(r.sharp); o.soft = archFix(r.soft); return o; }); }
+  function archSaved() { try { var j = JSON.parse(localStorage.getItem(ARCH_KEY) || 'null'); return j && Array.isArray(j.rows) ? { rows: archRows(j), at: j.generatedAt || null, got: 0, saved: true } : null; } catch (e) { return null; } }
   function archLoad() {
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
     st.archLoading = true;
+    if (!st.arch) st.arch = archSaved();
     fetch(ENDPOINT + '/archive.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { st.arch = { rows: (Array.isArray(j.rows) ? j.rows : []).map(function (r) { var o = {}, k; for (k in r) o[k] = r[k]; o.sharp = archFix(r.sharp); o.soft = archFix(r.soft); return o; }), at: j.generatedAt || null, got: Date.now() }; })
-      .catch(function () { st.arch = { rows: null, got: Date.now(), failed: true }; })
+      .then(function (j) { st.arch = { rows: archRows(j), at: j.generatedAt || null, got: Date.now() }; try { localStorage.setItem(ARCH_KEY, JSON.stringify({ rows: j.rows, generatedAt: j.generatedAt })); } catch (e) { /* storage full or refused: the live copy still shows */ } })
+      .catch(function () { if (st.arch && st.arch.rows) st.arch.got = Date.now(); else st.arch = { rows: null, got: Date.now(), failed: true }; })
       .then(function () { st.archLoading = false; render(); });
   }
   function archDay(t) { var p = zp(t); return WD[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()] + ' ' + p.d + ' ' + MON[p.m]; }
@@ -1734,7 +1740,7 @@
       hasM: !!mb, m: mb || { sharp: {}, soft: {}, tip: {} }, closeM: function () { setA({ open: null, tip: null }); }, stop: function (e) { e.stopPropagation(); },
       tracks: tracks, tiles: tiles, groups: groups, isEmpty: !!(arch && arch.rows) && n === 0, dropHead: sideK === 'all' ? 'Drop' : (sideK === 'sharp' ? 'Sharp' : 'Soft') + ' drop',
       countLine: !arch ? 'Loading moves…' : arch.failed ? 'The archive could not be loaded just now.' :
-        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.kind === 'strong' ? ' · strong sharp moves only' : A.kind === 'sharp' ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · won only' : A.focus === 'lost' ? ' · lost only' : ''),
+        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.kind === 'strong' ? ' · strong sharp moves only' : A.kind === 'sharp' ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · won only' : A.focus === 'lost' ? ' · lost only' : '') + (arch.saved ? ' · saved copy of ' + archStamp(arch.at) + ', the live feed is not answering' : ''),
     };
   }
   // the row's box (the file's `m`): the step strip, the price history (recorded prices joined straight), both readings

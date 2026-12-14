@@ -434,6 +434,20 @@ test('archive Books: All / Sharp / Soft (owner 2026-12-14) — All lists a selec
   assert.doesNotMatch(p.root.innerHTML, /data-aodds|Opening odds/, 'the Opening odds filter is gone');
 });
 
+test('archive stays when the feed is down (owner 2026-12-14): the last copy this browser loaded is shown, marked as a saved copy; with no copy it says so', async () => {
+  const mem = {}, store = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
+  const a = boot({ archive: ARCH }); a.sb.localStorage = store; await a.start(); a.st.lastV.openArchive(a.ev); await a.flush();
+  assert.equal(a.st.lastA.tiles[0].val, '2'); assert.doesNotMatch(a.st.lastA.countLine, /saved copy/);
+  assert.ok(mem['stennisfy.drops.archive'], 'a good answer is kept in this browser');
+  const b = boot({}); b.sb.localStorage = store; await b.start(); b.st.lastV.openArchive(b.ev); await b.flush();
+  assert.equal(b.st.lastA.tiles[0].val, '2', 'the feed gives no archive: the saved copy is on screen');
+  assert.equal(b.st.lastA.groups.length, 2); assert.match(b.st.lastA.countLine, /^2 moves on finished matches · .* · saved copy of \w{3} \d\d:\d\d, the live feed is not answering$/);
+  const c = boot({}); c.sb.localStorage = { getItem: () => null, setItem() {} }; await c.start(); c.st.lastV.openArchive(c.ev); await c.flush();
+  assert.equal(c.st.lastA.countLine, 'The archive could not be loaded just now.', 'nothing saved: the plain message');
+  const d = boot({ archive: ARCH }); d.sb.localStorage = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('full'); } }; await d.start(); d.st.lastV.openArchive(d.ev); await d.flush();
+  assert.equal(d.st.lastA.tiles[0].val, '2', 'a browser that refuses storage still shows the live archive');
+});
+
 test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Won after the move keeps the winners, Yield lists each bet with its result in units; Moves logged resets', async () => {
   const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows);
