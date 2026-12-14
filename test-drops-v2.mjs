@@ -370,7 +370,7 @@ test('archive: the link opens it; rows by day, drops only, biggest first; tiles 
   p.st.lastV.openArchive(p.ev); await p.flush();
   const v = p.st.lastA;
   assert.equal(v.groups.length, 2, 'two days in the last 7 (the 20-day record and the rise are out)');
-  assert.equal(v.tiles[0].val, '2'); assert.equal(v.tiles[2].val, '50%'); assert.equal(v.tiles[2].sub, '1 of 2 selections won');
+  assert.equal(v.tiles[0].val, '2'); assert.equal(v.tiles[2].cap, 'Results after the move'); assert.equal(v.tiles[2].val, '50% won'); assert.equal(v.tiles[2].sub, '1 won · 1 lost');
   assert.equal(v.tiles[3].val, '—', 'under 5 moves: no yield');
   assert.match(v.countLine, /^2 moves on finished matches · sharp books \(Pinnacle\)$/);
   v.tracks[1].opts[1].onClick(); await p.flush();
@@ -405,9 +405,8 @@ test('archive filters (owner 2026-12-14): Result (All / Won / Lost) and the move
   assert.match(tr('Move').opts[1].tip, /2 to 5 points/); assert.match(tr('Move').opts[2].tip, /5 points or more/);
   assert.equal(rows().length, 4);
   tr('Result').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2); assert.ok(rows().every((r) => r.res === 'Lost')); assert.match(v().countLine, /^2 moves .* · lost only$/);
-  assert.equal(v().tiles[2].on, true, 'the Won tile is lit for either result');
-  assert.equal(v().tiles[0].val, '2', 'the tiles follow the result'); assert.equal(v().tiles[2].val, '0%'); assert.equal(v().tiles[2].sub, '0 of 2 selections won');
-  tr('Result').opts[1].onClick(); await p.flush(); assert.ok(rows().every((r) => r.res === 'Won')); assert.equal(rows().length, 2); assert.equal(v().tiles[2].val, '100%');
+  assert.equal(v().tiles[0].val, '2', 'the tiles follow the result'); assert.equal(v().tiles[2].val, '0% won'); assert.equal(v().tiles[2].sub, '0 won · 2 lost');
+  tr('Result').opts[1].onClick(); await p.flush(); assert.ok(rows().every((r) => r.res === 'Won')); assert.equal(rows().length, 2); assert.equal(v().tiles[2].val, '100% won');
   tr('Result').opts[0].onClick(); await p.flush(); assert.equal(rows().length, 4);
   tr('Move').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 1, 'the Sharp move badge only: 2 to under 5 pts'); assert.equal(rows()[0].bLbl, 'Sharp move');
   assert.equal(v().tiles[0].val, '1', 'the tiles follow the kind'); assert.match(v().countLine, / · sharp moves only$/);
@@ -448,14 +447,14 @@ test('archive stays when the feed is down (owner 2026-12-14): the last copy this
   assert.equal(d.st.lastA.tiles[0].val, '2', 'a browser that refuses storage still shows the live archive');
 });
 
-test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Won after the move keeps the winners, Yield lists each bet with its result in units; Moves logged resets', async () => {
+test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Results after the move shows every result (owner 2026-12-14: won and lost come from the Result filter), Yield lists each bet with its result in units; Moves logged resets', async () => {
   const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows);
   v().tiles[1].onClick(); await p.flush(); assert.equal(p.st.A.view, 'big'); assert.equal(v().tiles[1].on, true);
   v().tiles[1].onClick(); await p.flush(); assert.equal(p.st.A.view, 'day', 'a second click puts it back');
-  v().tiles[2].onClick(); await p.flush(); assert.equal(p.st.A.focus, 'won');
-  assert.equal(rows().length, 1); assert.ok(rows().every((r) => r.res === 'Won'), 'winners only'); assert.match(v().countLine, / · won only$/);
-  assert.equal(v().tiles[2].sub, '1 of 1 selections won', 'the tiles follow the result');
+  v().tracks.find((t) => t.label === 'Result').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 1); assert.match(v().countLine, / · won only$/);
+  v().tiles[2].onClick(); await p.flush(); assert.equal(p.st.A.focus, null, 'the box puts every result back');
+  assert.equal(rows().length, 2); assert.equal(v().tiles[2].sub, '1 won · 1 lost'); assert.doesNotMatch(p.root.innerHTML, /Won after the move/);
   v().tiles[3].onClick(); await p.flush(); assert.equal(p.st.A.focus, 'yield'); assert.equal(v().groups.length, 1);
   assert.equal(JSON.stringify(rows().map((r) => r.res)), JSON.stringify(['Won +0.60u', 'Lost −1.00u']), 'newest first, each with its result at the price after the move');
   assert.match(v().groups[0].sub, /^2 bets · −0\.40u$/);

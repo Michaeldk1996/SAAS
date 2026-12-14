@@ -1723,13 +1723,13 @@
     var tiles = [
       { cap: 'Moves logged', val: arch && arch.rows ? String(n) : '—', c: T.text, sub: 'last ' + A.days + ' days · ' + bookLbl },
       { cap: 'Biggest move', val: top ? rd(top).drop.toFixed(1) + '%' : '—', c: top ? T.red : T.dim2, sub: top ? nm(top, top.side) + ' · ' + archDay(fx(top)) + ' · ' + f2(rd(top).o) + ' → ' + (function (c) { return f2(c != null ? c : rd(top).n); })(archClose(rd(top), top.scheduledAt)) : 'No move in this period' },
-      { cap: 'Won after the move', val: n ? Math.round(won / n * 100) + '%' : '—', c: T.text, sub: n ? won + ' of ' + n + ' selections won' : '' },
+      { cap: 'Results after the move', val: n ? Math.round(won / n * 100) + '% won' : '—', c: T.text, sub: n ? won + ' won · ' + (n - won) + ' lost' : '' },
       { cap: 'Yield backing after the move', val: priced.length >= 5 ? (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%' : '—', c: priced.length < 5 ? T.dim2 : y >= 0 ? T.green : T.red,
         sub: priced.length >= 5 ? '1u on each, at the price right after the biggest move' : 'Under 5 moves, too few to read' }];
     // owner 2026-12-13: the tiles are buttons — each shows its own moves in the list below; a second click (or Moves logged) puts the list back
-    var tileOn = [!A.focus && A.view !== 'big', !A.focus && A.view === 'big', A.focus === 'won' || A.focus === 'lost', A.focus === 'yield'];
-    var tileGo = [{ focus: null, view: 'day' }, { focus: null, view: A.view === 'big' && !A.focus ? 'day' : 'big' }, { focus: A.focus === 'won' || A.focus === 'lost' ? null : 'won' }, { focus: A.focus === 'yield' ? null : 'yield' }];
-    var tileTip = ['Show every move, by day', 'Order the list biggest first', 'Show only the selections that won', 'Show each bet with its result'];
+    var tileOn = [!A.focus && A.view !== 'big', !A.focus && A.view === 'big', false, A.focus === 'yield'];
+    var tileGo = [{ focus: null, view: 'day' }, { focus: null, view: A.view === 'big' && !A.focus ? 'day' : 'big' }, { focus: null }, { focus: A.focus === 'yield' ? null : 'yield' }];
+    var tileTip = ['Show every move, by day', 'Order the list biggest first', 'Show every result, won and lost', 'Show each bet with its result'];
     tiles.forEach(function (t, i) { t.on = tileOn[i]; t.bd = i && tileOn[i] ? T.e22 : 'var(--do2-hair)'; t.tip = tileTip[i]; t.onClick = function () { setA(tileGo[i]); }; });
     var R = A.open ? rows.filter(function (r) { return r.key === A.open; })[0] : null;
     var mb = R ? archBox(R, set, setA) : null;
