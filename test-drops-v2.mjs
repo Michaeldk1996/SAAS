@@ -410,8 +410,23 @@ test('archive filters (owner 2026-12-14): Result (All / Won / Lost) and move siz
   tr('Move size').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 3, '2 pts or more'); assert.equal(v().tiles[0].val, '3', 'the tiles follow the size'); assert.match(v().countLine, / · sharp moves only$/);
   tr('Move size').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2, '5 pts or more'); assert.match(v().countLine, / · strong moves only$/);
   assert.doesNotMatch(p.root.innerHTML, /Strong moves only</, 'the old single button is gone');
-  tr('Books').opts[1].onClick(); await p.flush();
+  tr('Books').opts[2].onClick(); await p.flush();
   assert.equal(JSON.stringify(tr('Move size').opts.map((o) => o.label)), JSON.stringify(['Any size', '2+ pts', '5+ pts']), 'soft books: no "sharp" wording');
+});
+
+test('archive Books: All / Sharp / Soft (owner 2026-12-14) — All lists a selection once, on the book group where it dropped more; no Opening odds filter', async () => {
+  const S = AR('x').sharp, so = (drop, pts) => ({ ...AR('x').soft, drop, pts });
+  const p = boot({ archive: { ...ARCH, rows: [AR('m1', { sharp: { ...S, drop: 10, pts: 3 }, soft: so(25, 6) }), AR('m2', { sharp: { ...S, drop: 30, pts: 7 }, soft: so(5, 1) }),
+    AR('m3', { sharp: { ...S, drop: -2, pts: -1 }, soft: so(8, 2) }), AR('m4', { sharp: { ...S, drop: -2, pts: -1 }, soft: so(-1, -1) })] } });
+  await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
+  const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows), books = () => v().tracks.find((t) => t.label === 'Books');
+  assert.equal(JSON.stringify(books().opts.map((o) => o.label)), JSON.stringify(['All', 'Sharp', 'Soft']));
+  assert.equal(rows().length, 2, 'opens on Sharp, as before');
+  books().opts[0].onClick(); await p.flush();
+  assert.equal(JSON.stringify(rows().map((r) => r.drop + ' ' + r.pts)), JSON.stringify(['30.0 +7.0 pts · sharp', '25.0 +6.0 pts · soft', '8.0 +2.0 pts · soft']), 'each once, on its bigger drop; the rise on both is out');
+  assert.equal(v().dropHead, 'Drop'); assert.match(v().countLine, /^3 moves on finished matches · sharp and soft books$/); assert.equal(v().tiles[1].val, '30.0%');
+  assert.equal(rows().filter((r) => r.hasBadge).length, 1, 'the sharp badge only on a sharp-book row');
+  assert.doesNotMatch(p.root.innerHTML, /data-aodds|Opening odds/, 'the Opening odds filter is gone');
 });
 
 test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, Won after the move keeps the winners, Yield lists each bet with its result in units; Moves logged resets', async () => {
