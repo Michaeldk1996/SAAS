@@ -406,6 +406,7 @@ Replaces round 7's "(!!!)" thresholds (9 points / 20 aces) and its 50-match expe
   between namesakes the one ranked in the top 200 (`RANK_TIE`); still two = unresolved, never a guess. The text names him
   by surname; brothers keep their source's initials ("F. Cerundolo", "JM Cerundolo").
 - **Not read:** @Tennisform (TennisForm's own account; founder ruling, no TennisForm text).
+- **Owner 2026-12-13: the Overview card below is not drawn for now** ("not needed for now"; the code stays).
 - **On the tournament page** (Overview, a "Withdrawals" card under Conditions / What players say; no design drawn, the
   quotes card's tokens — DESIGN GAP): this event's latest edition on record (`city` or event name), newest first, each
   with the reason or "No reason given", the date and the replacement. Loading = no figure; none on record = a dash.

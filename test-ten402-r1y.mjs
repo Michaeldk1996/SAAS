@@ -203,6 +203,7 @@ test('fix 7: the Tournament card location = "City, Country" ("London, UK", "New 
   assert.equal(loc('Roland Garros'), 'Paris, France'); assert.equal(loc('Australian Open'), 'Melbourne, Australia');
   assert.equal(loc('Monte Carlo'), 'Monte Carlo, Monaco'); assert.equal(loc('Dubai'), 'Dubai, UAE'); assert.equal(loc('Shanghai'), 'Shanghai, China');
   assert.equal(loc('Hong Kong'), 'Hong Kong', 'a country named for its city prints once');
+  assert.equal(loc('Jeddah'), 'Reggio Calabria, Italy', 'owner 2026-12-13: the Next Gen Finals host from 2026');
   assert.equal(T.tournamentLocation(null), null, 'not in the catalog → the card prints "—"');
   // the city is the pipeline's TOURNAMENT_VENUE_HINTS city for every catalog event, bar its geocoding stand-ins
   const a = PIPE.indexOf('const TOURNAMENT_VENUE_HINTS = {'), b = PIPE.indexOf('\n};', a);

@@ -1933,6 +1933,8 @@ def td_event_key(a):
     " - Qualification" (round 2 item 1.1: api-tennis names the Lyon (France) MAIN draw "Lyon (France) - Qualification").
     ONE key for the edition lookup and the draw-size table, so a new event's K (its R32 / R16 labels) is found."""
     key = re.sub(r'^ATP\s+', '', str(a.get('tournament_name') or '')).strip()
+    # owner 2026-12-12: api-tennis names the season finals "ATP Finals - Turin"; the alias table keys it by city ("Turin")
+    key = re.sub(r'^Finals\s*-\s*', '', key).strip()
     return re.sub(r'\s*-\s*Qualification$', '', key, flags=re.I).strip()
 
 
@@ -2105,6 +2107,9 @@ def td_feed_rows(export_rows, td_rows, alias, pin_stop, table_names=None, catalo
         if not meta:
             rep['noTdEdition'] += 1; continue
         rnd = td_round(a.get('tournament_round'), meta['K'])
+        # owner 2026-12-12: the ATP Finals' group matches carry no round at api-tennis; Tennis-Data calls them Round Robin
+        if not rnd and meta.get('series') == 'Masters Cup':
+            rnd = 'Round Robin'
         if not rnd:
             rep['qualifyingOrRound'] += 1; continue
         first_won = a['event_winner'] == 'First Player'

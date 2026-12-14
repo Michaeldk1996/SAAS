@@ -100,6 +100,8 @@ test('fix 2: every vocabulary of an event prints the one name (the founder\'s li
   for (const [name, spellings] of Object.entries(want)) for (const s of spellings) assert.equal(NAMES.sfEventName(s), name, s);
   // a registry event with no event name of its own (an ATP 250) prints the registry's name
   assert.equal(NAMES.sfEventName('ATP Umag'), 'Umag');
+  // owner 2026-12-13: the feed's "Next Gen Finals - Jeddah" (played in Italy from 2026) prints the event's name, never the old city
+  for (const s of ['Next Gen Finals - Jeddah', 'ATP Next Gen Finals - Jeddah', 'Next Gen Finals']) assert.equal(NAMES.sfEventName(s), 'Next Gen ATP Finals', s);
   assert.equal(NAMES.sfEventName("'s-Hertogenbosch"), 'Hertogenbosch');
 });
 test('fix 2: a name the Tournaments registry does not hold keeps its own (cleaned) name — never a guess', () => {

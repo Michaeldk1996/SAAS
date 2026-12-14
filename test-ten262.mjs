@@ -434,7 +434,7 @@ const STALE = {
 // Matches = meta.used (the one join, unfiltered), Seasons = the seasons the rows hold.
 STALE.stats = function (src) {
   const p = paintChrome(src, '2026-09-13', '2026-09-23');
-  if (p.cls !== 'sfh__stats') return 'stats container class: ' + p.cls;   // TEN-403: the 35b header stat row
+  if (p.cls !== 'sfh__stats sfh__stats--c') return 'stats container class: ' + p.cls;   // owner 2026-12-12: each value centred under its label   // TEN-403: the 35b header stat row
   const got = p.stats.map(s => s.l + '=' + s.v).join(' · ');
   if (got !== 'Matches=40,972 · Seasons=17 · Updated=13 Sep 2026') return 'header stats: ' + got;
   const p27 = paintChrome(src, '2027-03-01', '2027-03-05');

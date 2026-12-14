@@ -135,6 +135,14 @@ t('C1 select and contenteditable only blur; a checkbox is not a field', () => {
   W.document.activeElement = W.el('INPUT', { type: 'checkbox', value: 'on' });
   assert.strictEqual(W.press().act, 'none');
 });
+t('the Back link asks where the trail lands without changing it (topDest)', () => {
+  const W = world();
+  const H = hooks(W, { tab: 'matches' });
+  assert.strictEqual(W.win.SfNav.topDest(), null);
+  W.win.SfNav.push('h2h');                       // the tab has not changed yet: asking must not drop the trail
+  assert.strictEqual(W.win.SfNav.topDest(), 'h2h');
+  assert.strictEqual(W.win.SfNav.depth(), 1);
+});
 t('C2 Esc in a field never navigates, even with a detail trail', () => {
   const W = world();
   const H = hooks(W, { tab: 'matches' });
@@ -339,13 +347,15 @@ t('F3 esc-nav.js loads in <head>, before every other script that registers a key
   assert.ok(at > 0 && at < HTML.indexOf('</head>'), 'in <head>');
   assert.ok(at < HTML.indexOf('document.addEventListener(\'keydown\''), 'before the first inline keydown listener');
 });
-t('F4 the profile Back link goes through sfDetailBack; no pushState (browser Back unchanged)', () => {
+t('F4 the profile Back link goes through sfDetailBack; no pushState but the Model\'s back step', () => {
   // the legacy profile and its own Back link were retired 2026-10-21; v2's is the only profile Back link
   assert.ok(!/function buildPlayerProfileHtml\(/.test(HTML), 'the legacy profile (and its Back link) is retired');
   const v2 = fs.readFileSync(path.join(ROOT, 'player-profile-v2.js'), 'utf8');
   assert.ok(/kind === 'back'\) \{[\s\S]{0,300}window\.sfDetailBack\(\)/.test(v2), 'v2 Back link');
   for (const f of [HTML_FILE, ...new Set(scripts)]) {
-    assert.ok(!/history\.pushState/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f} has no pushState`);
+    // owner 2026-12-12: the one exception is the Model's own back step (edgeHistPush: Match card / Head to Head opened from the Model)
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8').replace("function edgeHistPush(){ try { history.pushState({ sfEdge: 1 }, ''); edgeHist++; } catch (x) {} }", '');
+    assert.ok(!/history\.pushState/.test(src), `${f} has no pushState outside the Model's back step`);
   }
 });
 

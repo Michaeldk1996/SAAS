@@ -500,7 +500,9 @@ module.exports = {
   // ---- Stage 3: value detection --------------------------------------
   value: {
     // Edge = fairProb - marketImplied (vig-removed). Flag thresholds:
-    sharpEdge: 0.03,   // >= 3% edge vs Pinnacle (vig-removed) => Sharp Value
+    // Owner 2026-12-13: 3 → 5 pts. Replay 19 Jul-21 Nov 2026: the 164 picks at 3-5 pts returned +0.2% (±21.2) and
+    // Pinnacle's close did not move toward them (+0.02 pts); from 5 pts it moved +0.85 pts (±0.48, 146 picks).
+    sharpEdge: 0.05,   // >= 5% edge vs Pinnacle (vig-removed) => Sharp Value
     softEdge: 0.05,    // >= 5% edge vs best soft book price   => Soft Book Value
     // Books treated as "sharp" for the fair-market reference
     sharpBooks: ['Pinnacle', 'Pncl'],

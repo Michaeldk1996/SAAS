@@ -95,7 +95,7 @@ const eloBox = { eloRatings: elo };
 vm.createContext(eloBox);
 vm.runInContext(grab('psEloNorm') + '\n' + grab('tourxRating') + '\nthis.rating = tourxRating;', eloBox);
 // Database → Ratings path (DatabaseTab ratEloRec + ratVal 'elo.all'), sliced from the page: same file, same keys.
-const dbBox = { ELO: elo };
+const dbBox = { ELO: elo, state: {} };   // state.ratElo unset = the weekly list (the Elo switch default)
 vm.createContext(dbBox);
 vm.runInContext(grab('ratEloKey') + '\n' + grab('ratLastTok') + '\n' + grab('ratEloRec') + '\nthis.rec = ratEloRec;', dbBox);
 const names = Object.keys(elo.elo).slice(0, 60).map(k => { const [sur, ini] = k.split('|'); return ini.toUpperCase() + '. ' + sur.replace(/\b\w/g, c => c.toUpperCase()); });

@@ -37,7 +37,7 @@ const Settlement = require('./settlement.js');   // founder 2026-10-25: the two 
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'tournament-market.json');
-const MIN_MATCHES = 30;
+const MIN_MATCHES = 20;   // owner 2026-12-13 (was 30): a first edition (27 matches in a 28-player draw) shows its figures; the page marks < 30 "small sample"
 
 // Dashboard tournament name -> every archive `tournament` string it has shipped
 // under (sponsor names change season to season). Only high-confidence joins are

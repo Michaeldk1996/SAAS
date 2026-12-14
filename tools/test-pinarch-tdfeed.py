@@ -202,5 +202,21 @@ check('ruling 4: best of 5 at a Grand Slam only', [r['bestof'] for r in sf_ if r
 n0, r0 = P.td_feed_rows(NE, tdn, {}, '2026-01-13')
 check('control: without the tables a new event is not added (the pre-ruling behaviour)', not [r for r in n0 if r['kind'] == 'add'] and r0['noTdEdition'] == 3 and r0['team'] == 1, r0)
 check('ruling 4: the real catalog parses (Madrid ATP 1000, Wimbledon Grand Slam)', P.parse_catalog(open(os.path.join(ROOT, 'bsp-consult-dashboard.html')).read()).get('Madrid') == 'ATP 1000')
+# Owner 2026-12-12: the ATP Finals. api-tennis names the event "ATP Finals - Turin" (the alias table knows it as "Turin" ->
+# Tennis-Data's "Masters Cup") and gives its group matches no round; all 15 matches of 2026 were dropped as "no edition".
+# Mutation: drop the "Finals - " strip in td_event_key, or the Round Robin rule -> the group match is not added -> red.
+tdf = tdn + [dict(zip(H.split(','), l.split(','))) for l in [
+    '2025-11-10,Masters Cup,Masters Cup,Indoor,Hard,Round Robin,3,Aaa A.,Bbb B.,1,2,Completed,1.5,2.6,1.5,2.6',
+    '2025-11-16,Masters Cup,Masters Cup,Indoor,Hard,The Final,3,Aaa A.,Ccc C.,1,2,Completed,1.5,2.6,1.5,2.6']]
+FN = [dict(eventKey=61 + i, date='2026-11-1%d' % (5 + i), p1Name='F%d. A' % i, p2Name='F%d. B' % i, p1=1.6, p2=2.4, label='from Pinnacle history',
+           apiTennis=api(tournament_name='ATP Finals - Turin', tournament_round=rnd))
+      for i, rnd in enumerate(['', 'ATP Finals - Turin - Semi-finals', 'ATP Finals - Turin - Final'])]
+ff, fr_ = P.td_feed_rows(FN, tdf, {'Turin': ['Masters Cup']}, '2026-01-13')
+fa = [r for r in ff if r['kind'] == 'add']
+check('ATP Finals: the group match is a Round Robin row, the semi-final and final keep their rounds, all filed under Masters Cup',
+      [r['round'] for r in fa] == ['Round Robin', 'Semifinals', 'The Final'] and all(r['tournament'] == 'Masters Cup' and r['series'] == 'Masters Cup' for r in fa)
+      and fr_['noTdEdition'] == 0, (fa, fr_))
+check('ATP Finals: an unknown round at any other event is still dropped (never a guessed Round Robin)',
+      not [r for r in P.td_feed_rows([dict(FN[0], apiTennis=api(tournament_round=''))], td, alias, '2026-01-13')[0] if r['kind'] == 'add'])
 print(f'\ntest-pinarch-tdfeed: {passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)

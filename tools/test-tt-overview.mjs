@@ -99,10 +99,15 @@ const CHECKS = {
     const retStand = (DB.retRows || []).filter((r, i) => yrs(r) >= 2023 && yrs(r) <= 2025 && Settlement.betCounts({ comment: DB.retComment[i], fs: DB.retFs[i] })).length;
     if (m.baseline.n !== exp + retStand) return `baseline n ${m.baseline.n} != rows in 2023–2025 ${exp + retStand}`;
     const w = m.tours.Wimbledon;
-    if (!w || w.n >= MKT.tournaments.Wimbledon.n || w.n < 30) return 'Wimbledon 2023–2025 is not its own population: ' + JSON.stringify(w);
+    if (!w || w.n >= MKT.tournaments.Wimbledon.n || w.n < 20) return 'Wimbledon 2023–2025 is not its own population: ' + JSON.stringify(w);
     const r = B.I.relRank(m, 'Wimbledon');
-    const exR = 1 + Object.values(m.tours).filter(a => a.n >= 30 && a.favRel > w.favRel).length;
-    if (!r || r.rank !== exR || r.of !== Object.values(m.tours).filter(a => a.n >= 30).length) return 'rank not over the window: ' + JSON.stringify(r);
+    const exR = 1 + Object.values(m.tours).filter(a => a.n >= 20 && a.favRel > w.favRel).length;
+    if (!r || r.rank !== exR || r.of !== Object.values(m.tours).filter(a => a.n >= 20).length) return 'rank not over the window: ' + JSON.stringify(r);
+    // one season: some events fall under the 20-match minimum and leave the rank's field (else the floor is untested)
+    const m1 = B.I.marketModel(DB, MKT, Settlement, 2024, 2024), all1 = Object.values(m1.tours).filter(a => a && a.favRel != null), in1 = all1.filter(a => a.n >= 20);
+    const r1 = B.I.relRank(m1, 'Wimbledon');
+    if (in1.length === all1.length) return 'no 2024 event under 20 matches: the floor check is vacuous';
+    if (!r1 || r1.of !== in1.length) return 'one-season rank not over the 20+ events: ' + JSON.stringify(r1) + ' v ' + in1.length;
     return null;
   },
   'the rendered window tiles read the window model (never the all-years figure)'(B){
@@ -111,7 +116,7 @@ const CHECKS = {
     const m = B.I.marketModel(DB, MKT, Settlement, 2024, 2024), w = m.tours.Wimbledon;
     B.T.resetYears();
     if (!/2024 edition/.test(h)) return 'label is not "2024 edition"';
-    if (!w || w.n < 30) return h.includes('—') ? null : 'a thin window must dash';
+    if (!w || w.n < 20) return h.includes('—') ? null : 'a thin window must dash';
     const fav = (w.roiFav > 0 ? '+' : w.roiFav < 0 ? '−' : '') + Math.abs(w.roiFav).toFixed(1) + '%';
     return h.includes(fav) ? null : `fav yield ${fav} not printed for the 2024 window`;
   },
@@ -142,6 +147,17 @@ const CHECKS = {
     if (!/title="Court-speed index/.test(card)) return 'no court-speed hover';
     if (/Tennis Abstract|tennisabstract|courtspeed/i.test(card)) return 'the speed source is named on the page (founder 2026-11-26: never)';
     if (!new RegExp('>' + B2.I.speedLabel(as) + '<').test(card)) return 'band word is not the 4-band label';
+    return null;
+  },
+  // owner 2026-12-13: the box scores file Roland Garros under "French Open" and Turin under "Finals - Turin"
+  'Roland Garros and Turin find their serve figures under the feed name'(B){
+    for (const [page, feed] of [['Roland Garros', 'french open'], ['Turin', 'finals - turin']]) {
+      const e = HOLD.events[HOLD.byName[feed]], c = B.I.events().find(t => t.name === page);
+      if (!e || !c) return 'vacuous: ' + page;
+      const h = B.I.holdOf(c), f = B.I.firstServeOf(c);
+      if (!h || h.games !== e.games) return page + ': no service hold';
+      if (e.fsPlayed > 0 && (!f || f.den !== e.fsPlayed)) return page + ': no 1st-serve figure';
+    }
     return null;
   },
   'service hold = event-hold.json held / games, n on hover'(B){
@@ -176,7 +192,7 @@ const CHECKS = {
     const r = Math.round(w.roiFav * 10) / 10, want = r > 0 ? 'var(--tt-green)' : r < 0 ? 'var(--tt-red)' : 'var(--tt-muted)';
     if (!fav.includes('style="color:' + want + ';"')) return 'fav yield colour is not its own sign (' + want + ')';
     if (!/vs tour average/.test(fav)) return 'gap line is not "… vs tour average"';
-    const of = Object.values(MKT.tournaments).filter(a => a.n >= 30).length, rank = 1 + Object.values(MKT.tournaments).filter(a => a.n >= 30 && a.favRel > w.favRel).length;
+    const of = Object.values(MKT.tournaments).filter(a => a.n >= 20).length, rank = 1 + Object.values(MKT.tournaments).filter(a => a.n >= 20 && a.favRel > w.favRel).length;
     const ordn = n => n + (['th', 'st', 'nd', 'rd'][((n % 100) - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
     if (!text(h).includes(`${ordn(rank)} of ${of} tournaments`)) return `rank line is not "${ordn(rank)} of ${of} tournaments"`;
     if (!h.includes('n = ' + w.n.toLocaleString('en-US'))) return 'yield n missing from the hover';
@@ -329,5 +345,25 @@ for (const [label, mut] of MUTANTS) {
   console.log((f.length ? 'ok   mutant caught: ' : 'FAIL mutant survived: ') + label);
   if (!f.length) failed++;
 }
+// owner 2026-12-13: no Withdrawals card on the Overview (the feed and its builders stay); header figures centred
+for (const [label, bad] of [
+  ['the Overview draws no Withdrawals card', /\$\{wdCardHtml\(c\)\}/.test(MOD_SRC) || /loadCsh\(\); loadLogos\(\); loadWd\(\);/.test(MOD_SRC)],
+  ['a missing figure is one dash: no unit beside it', !MOD_SRC.includes('<span class="u">${v == null ? \'\' : unit}</span>')],
+  ['one speed reading: a short note, never a trend or a dash', !MOD_SRC.includes("pts.length === 1 ? `<span class=\"tt-ov-trend\"><span class=\"w tt-ov-dash\">Only one edition measured</span></span>` : ''")],
+  ['a market tile with no figure is one dash, not two', /pend \? '&nbsp;' : DASH;\n    const tip/.test(MOD_SRC) || /' tournaments' : pend \? '&nbsp;' : DASH\}/.test(MOD_SRC)],
+  // owner 2026-12-13: a first edition shows its market figures (27 matches in a 28-player draw): the minimum is 20, and under 30 the head says so
+  ['the market minimum is 20 matches on the page and in the builder', !/const MIN_MATCHES = 20;/.test(MOD_SRC) || !/const MIN_MATCHES = 20;/.test(fs.readFileSync(path.join(ROOT, 'build-tournament-market.js'), 'utf8'))],
+  ['under 30 matches the Betting market head says small sample', !MOD_SRC.includes("${ok && a.n < SMALL_SAMPLE ? ' · small sample' : ''}") || !/const SMALL_SAMPLE = 30;/.test(MOD_SRC)],
+  // owner 2026-12-13: Lyon (France) is played at the LDLC Arena, Décines-Charpieu: 191 m (EU-DEM ground height at the arena)
+  ['Lyon (France) carries its venue altitude', !/name: 'Lyon \(France\)'[^}]*altitude: 191[,} ]/.test(DASH_SRC)],
+  // owner 2026-12-13: Brussels is played at Brussels Expo (Palais 12 / Palais 5), Heysel: about 75 m (EU-DEM; the site slopes, 72 to 83 m)
+  ['Brussels carries its venue altitude', !/name: 'Brussels'[^}]*altitude: 75[,} ]/.test(DASH_SRC)],
+  // owner 2026-12-13: the lead quote on the card carries the player's photo; a name in the box opens his profile
+  ['the quote card shows the lead player photo', !MOD_SRC.includes('<div class="tt-ov-qfoot">${qAv(lead)}<span class="tt-ov-qby">')],
+  ['a name in the quotes box opens the player profile', !MOD_SRC.includes('onclick="TTOverview.openPlayer(\'${esc(String(q.playerKey))}\')"') || !/openPlayer\(key\)\{[^}]*psOpenProfile\(String\(key\)\)/.test(MOD_SRC) || !MOD_SRC.includes('const qProf = q => q.playerKey != null && (typeof newsHasProfile !== \'function\' || newsHasProfile(String(q.playerKey)));')],
+  ['the header figures are centred under their labels', !/<div class="sfh__stats sfh__stats--c" id="tourxHeadStats"/.test(DASH_SRC)],
+  // owner 2026-12-13: the page's own rule pushed the figures right although the shared header centres them
+  ['the Tournaments header rule centres its figures', !MOD_SRC.includes('.tourx-head .sfh__stat{ display:block; text-align:center; }')],
+]) { console.log((bad ? 'FAIL ' : 'ok   ') + label); if (bad) failed++; }
 console.log(`\ntest-tt-overview: ${Object.keys(CHECKS).length} checks, ${MUTANTS.length} mutants, ${failed} failed`);
 process.exit(failed ? 1 : 0);

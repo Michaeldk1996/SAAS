@@ -17507,6 +17507,7 @@
     if (kind === 'cmp-pick' || kind === 'h2h-open') {
       state.cmpOpen = false; state.cmpQ = '';
       if (typeof window.sfGoToH2H === 'function') window.sfGoToH2H(state.key, v);
+      if (window.SfNav) window.SfNav.push('h2h');   // the app's trail: Esc and the Back link return to this profile
       return;
     }
     if (kind === 'watch') { if (typeof window.pp2ToggleWatch === 'function') window.pp2ToggleWatch(state.key); repaint(); return; }

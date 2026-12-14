@@ -7,7 +7,7 @@
 <script src="./theme.js"></script>
 <link rel="stylesheet" href="./tokens.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stennisfy · Log in or sign up</title>
+<title>Stennisfy · Sign in</title>
 <link rel="icon" type="image/png" href="assets/ring-transparent.png">
 <script src="analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=block" rel="stylesheet">
 <!--
   6-DIGIT EMAIL CODE (founder 2026-11-24: option (b), a real typed code)
-  "Continue with email" -> Stennisfy.sendCode emails a code from noreply@stennisfy.com (stennisfy-auth
+  The website's sign-in page (stennisfy.com/signin.html) asks for the email; the code comes from noreply@stennisfy.com (stennisfy-auth
   Worker at auth.stennisfy.com, SendGrid). "Verify" -> Stennisfy.signInWithCode signs in with a Firebase
-  custom token; same email = same account as a password sign-up; a new email gets a 'free' profile.
-  The password sign-in / sign-up stays reachable ("Use a password instead").
+  custom token; a new email gets a 'free' profile. This page has one job: entering that code (owner 2026-12-12).
 -->
 <style>
   :root{
@@ -28,7 +27,7 @@
   }
   *{ box-sizing:border-box; }
   html,body{ height:100%; }
-  html{ background:var(--page-bg); }   /* founder S6: the page glow, on the root only */
+  html{ background:var(--page); }   /* owner 2026-12-12: flat, as stennisfy.com/signin (the app's page glow is not on this page) */
   body{ margin:0; background:transparent; color:var(--text); font-family:var(--font-ui); -webkit-font-smoothing:antialiased; }
   a{ color:var(--link); text-decoration:none; }
   ::selection{ background:color-mix(in srgb, var(--bar) 30%, transparent); }
@@ -47,27 +46,6 @@
   .h1{ margin:0; font-size:34px; font-weight:800; letter-spacing:-0.01em; line-height:1.12; color:var(--text); }
   .sub{ margin:12px 0 0; font-size:15px; color:var(--text-label); line-height:1.45; }
 
-  .flabel{ display:block; font-size:13px; color:var(--text-label); margin:30px 0 9px; }
-
-  .inp{ width:100%; height:52px; background:var(--inner); border:1px solid var(--edge-16);
-    border-radius:var(--r-control); padding:0 16px; color:var(--text); font-family:var(--font-ui); font-size:15px; outline:none; }
-  .inp::placeholder{ color:var(--text-label); }
-  .inp:focus{ border-color:var(--edge-24); }   /* focus = border only; no glow/shadow/lift */
-  .inp.err{ border-color:var(--neg); }
-  /* B1: kill browser autofill's near-white fill / dark text — field looks identical typed or autofilled */
-  .inp:-webkit-autofill,
-  .inp:-webkit-autofill:hover,
-  .inp:-webkit-autofill:focus,
-  .inp:-webkit-autofill:active{
-    -webkit-text-fill-color:var(--text);
-    -webkit-box-shadow:0 0 0 1000px var(--inner) inset;
-    box-shadow:0 0 0 1000px var(--inner) inset;
-    caret-color:var(--text);
-    font-family:var(--font-ui);
-    transition:background-color 99999s ease-in-out 0s;
-  }
-  .inp:-webkit-autofill{ border:1px solid var(--edge-16); }
-  .inp:-webkit-autofill:focus{ border:1px solid var(--edge-24); }
   .field-err{ display:block; min-height:0; margin-top:8px; font-size:13px; color:var(--neg); }
 
   /* a sanctioned solid button (email-step Continue + code-step Verify). One fill (--pro)
@@ -79,34 +57,9 @@
   .btn-solid.loading{ opacity:0.60; cursor:default; }        /* loading = 60%, no spinner */
   .btn-solid svg{ display:block; }
 
-  .divider{ display:flex; align-items:center; gap:16px; margin:24px 0; }
-  .divider .ln{ flex:1; height:1px; background:var(--line); }
-  .divider .tx{ font-size:14px; color:var(--text-label); }
-
-  /* secondary treatment (TEN-376 U4): --inner fill, no edge; 16% white edge on hover */
-  .btn-2{ width:100%; height:52px; border:1px solid transparent; border-radius:var(--r-control);
-    background:var(--inner); color:var(--text); font-family:var(--font-ui); font-size:14.5px; font-weight:600;
-    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; }
-  .btn-2:hover{ border-color:var(--edge-16); }
-  .btn-2 img{ display:block; width:20px; height:20px; }
-  .btn-2 svg{ display:block; }
-
-  .oauth{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
-
   .legal{ margin:26px 0 0; font-size:12.5px; line-height:1.55; color:var(--text-label); max-width:360px; }
   .legal a{ color:var(--text-label); }
 
-  .stores{ display:flex; gap:12px; margin-top:24px; }
-  .store{ display:flex; align-items:center; gap:9px; height:52px; padding:0 16px; border-radius:var(--r-control);
-    border:none; background:transparent; cursor:pointer; padding:0; }
-  .store img{ display:block; height:40px; width:auto; }
-  .store .st{ display:flex; flex-direction:column; line-height:1.05; }
-  .store .st .k{font-family:var(--font-words); font-size:10.5px; letter-spacing:0.10em; color:var(--text-label); text-transform:uppercase; font-weight:700; }
-  .store .st .n{ font-size:14px; font-weight:700; color:var(--text); }
-
-  .pwline{ text-align:center; margin-top:22px; }
-  .pwline a{ font-size:13.5px; color:var(--text-label); font-weight:600; cursor:pointer; }
-  .pwline a:hover{ color:var(--text-soft); }
 
   /* ---- OTP / code step (values from export login.html) ---- */
   .otp{ text-align:center; }
@@ -132,96 +85,65 @@
   .backlink{ display:block; margin-top:10px; font-size:13.5px; color:var(--text-label); cursor:pointer; }
   .backlink:hover{ color:var(--text-soft); }
 
-  /* ---- password fallback step ---- */
-  .fwd-forgot{ display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 9px; }
-  .fwd-forgot .flabel{ margin:0; }
-  .fwd-forgot a{ font-size:13px; color:var(--link); cursor:pointer; }
-  .form-err{ min-height:0; margin:14px 0 0; font-size:13px; color:var(--neg); text-align:center; }
-  .terms{ display:flex; align-items:flex-start; gap:10px; margin-top:18px; cursor:pointer; }
-  .terms .box{ width:18px; height:18px; flex:none; margin-top:1px; border-radius:5px;
-    border:1px solid var(--edge-24); background:var(--inner); display:flex; align-items:center; justify-content:center; }
-  .terms .box.on{ background:var(--pro); border-color:var(--pro); }
-  .terms .box svg{ display:none; } .terms .box.on svg{ display:block; }
-  .terms .tx{ font-size:12.5px; line-height:1.5; color:var(--text-label); }
-
   .hidden{ display:none !important; }
-
-  /* ============ RIGHT PREVIEW PANEL ============ */
-  .panel{ align-self:stretch; background:var(--card); border:1px solid var(--edge-10);
-    border-radius:24px; padding:44px; display:flex; flex-direction:column;
-    min-height:600px; }
-  .panel-top{ margin-top:14%; }
-  /* export card: own fill one shade off the panel, border-data, tighter pad; 16px stack gap */
-  .block{ background:var(--card); border:1px solid var(--edge-10); border-radius:var(--r-card); padding:18px 20px; }
-  .block + .block{ margin-top:16px; }
-
-  /* match card */
-  .mc-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-  .mc-surface{ font-size:11px; font-weight:500; color:var(--text-soft); }
-  .mc-tourn{ font-family:var(--font-data); font-size:11px; color:var(--text-label); }
-  .mc-row{ display:flex; align-items:center; justify-content:space-between; padding:7px 0; }
-  .mc-row + .mc-row{ border-top:1px solid var(--line); }
-  .mc-name{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; }
-  .mc-dash{ width:22px; height:3px; border-radius:2px; flex:none; }
-  .mc-a{ color:var(--text); } .mc-a .mc-dash{ background:var(--bar); }
-  .mc-b{ color:var(--text-soft); } .mc-b .mc-dash{ background:var(--bar-2); }
-  .mc-odds{ font-family:var(--font-data); font-size:17px; font-weight:800; color:var(--text); }
-
-  /* market signal — cap 9px/0.14em; bar single-fill 74% brand + 0.16 remainder (see FLAG in BUILD-NOTES) */
-  .cap{ font-family:var(--font-data); font-size:10.5px; letter-spacing:0.10em; text-transform:uppercase; font-weight:700; color:var(--text-label); }
-  .ms-track{ position:relative; height:9px; border-radius:5px; background:var(--track); margin:13px 0 9px; overflow:hidden; }
-  .ms-fill{ position:absolute; inset:0 auto 0 0; width:74%; background:var(--bar); }
-  .ms-legend{ display:flex; justify-content:space-between; align-items:baseline; }
-  .ms-fav{ font-family:var(--font-data); font-size:11px; color:var(--text); }
-  .ms-fav b{ font-weight:600; }
-  .ms-fav .w{ font-family:var(--font-data); color:var(--text); margin-left:6px; }
-  .ms-under{ font-family:var(--font-data); font-size:11px; color:var(--text-label); }
-
-  /* line movement */
-  .lm-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
-  .lm-cols{ display:flex; gap:24px; }
-  .lm-cols span{ font-family:var(--font-data); font-size:10.5px; letter-spacing:0.10em; text-transform:uppercase; font-weight:700; color:var(--text-label); }
-  .lm-row{ display:grid; grid-template-columns:62px 34px 1fr 54px; align-items:center; gap:10px; }
-  .lm-row + .lm-row{ margin-top:11px; }
-  .lm-book{ font-size:11px; color:var(--text-label); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .lm-open{ font-family:var(--font-data); font-size:11px; color:var(--text-label); }
-  /* movement track paints a filled segment (muted→brand gradient), not a bare line + dot */
-  .lm-mtrack{ position:relative; height:2px; background:linear-gradient(90deg,var(--text-label),var(--bar)); border-radius:2px; }
-  .lm-dot{ position:absolute; top:50%; right:0; transform:translate(50%,-50%); width:8px; height:8px;
-    border-radius:50%; background:var(--bar); }
-  .lm-close{ text-align:right; }
-  .lm-close .p{ display:block; font-family:var(--font-data); font-size:13px; font-weight:700; color:var(--text); }
-  /* Login preview is NOT the Match Analysis Odds tab, so its odds deltas are non-semantic:
-     --muted-2, Plex Mono, both directions. The ▼/▲ glyph is the only thing that encodes
-     direction; the colour encodes nothing. Green/red on odds deltas exists only on the
-     Match Analysis Odds tab (README, authoritative) — see BUILD-NOTES. */
-  .lm-close .d{ display:block; font-family:var(--font-data); font-size:9px; margin-top:1px; color:var(--text-label); }
-  .lm-close .d.pos, .lm-close .d.neg{ color:var(--text-label); }
-
-  /* visualize footer */
-  .panel-foot{ margin-top:auto; padding-top:40px; }
-  .viz-h{ font-size:26px; font-weight:800; letter-spacing:-0.01em; color:var(--link); margin:0 0 12px; }
-  .viz-b{ margin:0; font-size:19px; font-weight:600; line-height:1.5; color:var(--text-soft); max-width:520px; }
-  /* carousel dots: export is uniform width, active differs by COLOUR only (not width) */
-  .dots{ display:flex; gap:8px; margin-top:24px; }
-  .dots i{ width:26px; height:4px; border-radius:3px; background:var(--edge-16); display:block; }
-  .dots i.on{ background:var(--bar); }
 
   /* ============ CODE SCREEN in the look of the stennisfy.com sign-in page (founder 2026-11-25) ============
      People land here straight from stennisfy.com/signin, so this step reads as the same page: one centred column,
      no side panel, the serif headline, a blue pill button,
-     quiet links, the 18+ line. Colours are tokens only. Only the code step changes; the other steps keep the export look. */
-  .wrap.is-code{ grid-template-columns:1fr; }
-  .wrap.is-code .panel{ display:none; }
-  .wrap.is-code .left{ max-width:none; justify-content:flex-start; align-items:center; padding:calc(5vh / var(--sf-z, 1)) 24px 32px; }
-  .wrap.is-code .brand{ margin-bottom:28px; }
+     quiet links, the 18+ line. Colours are tokens only. Owner 2026-12-12: the side panel and the password step are deleted. */
+  .wrap.is-code{ grid-template-columns:1fr; position:relative; overflow:hidden; padding:16px; }
+  /* Owner 2026-12-12 ("check the actual website"): the website's settled sign-in screen — the app picture under the
+     form (top 520px, 1240px wide, fading out at the bottom), its blue 52px pill button, 52px fields. */
+  .signin-bg{ position:absolute; inset:0; pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg, var(--text) 88%, transparent 100%); mask-image:linear-gradient(180deg, var(--text) 88%, transparent 100%); }
+  .signin-shot{ position:absolute; top:520px; left:50%; translate:-50% 0; width:min(1240px,94vw); height:auto; border-radius:14px;
+    box-shadow:0 0 0 1px var(--edge-16), 0 30px 60px -12px var(--signin-shade), 0 18px 36px -18px var(--signin-shade); }
+  /* The website's animation, value for value: the curve draws itself, the ball lands, the light runs round the app
+     picture, then curve and ball fade. Desktop only and only when motion is allowed, as on the website. */
+  .signin-curve{ position:absolute; left:0; top:560px; width:100%; height:320px; overflow:visible; }
+  .signin-area{ fill:url(#signin-fade); }
+  .signin-s1{ stop-color:var(--signin); stop-opacity:0.4; } .signin-s2{ stop-color:var(--signin); stop-opacity:0; }
+  .signin-line{ fill:none; stroke:var(--signin-light); stroke-width:3; stroke-linecap:round;
+    filter:drop-shadow(0 0 8px color-mix(in srgb, var(--signin) 90%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--signin) 55%, transparent)); }
+  .signin-dot{ position:absolute; left:96.5%; top:656px; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
+    background:var(--signin-ball); box-shadow:0 0 18px 4px color-mix(in srgb, var(--signin-ball) 40%, transparent); }
+  .signin-rim, .signin-halo{ display:none; }
+  @property --signin-run{ syntax:"<percentage>"; inherits:false; initial-value:0%; }
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes signin-in{ from{ opacity:0; transform:translateY(12px); } }
+    .wrap.is-code .otp{ animation:signin-in 0.5s cubic-bezier(0.4,0,0.2,1) both; }
+    .signin-shot{ animation:signin-in 0.7s cubic-bezier(0.4,0,0.2,1) 0.1s both; }
+  }
+  @media (min-width:761px) and (prefers-reduced-motion:no-preference){
+    @keyframes signin-draw{ from{ clip-path:inset(-60px 100% 0 0); } to{ clip-path:inset(-60px -60px 0 0); } }
+    @keyframes signin-land{ from{ opacity:0; scale:0.4; } }
+    @keyframes signin-light{ from{ --signin-run:0%; } to{ --signin-run:240%; } }
+    @keyframes signin-glow{ 0%{ opacity:0; } 30%{ opacity:1; } 55%{ opacity:1; } 100%{ opacity:0; } }
+    @keyframes signin-out{ to{ opacity:0; } }
+    .signin-curve{ animation:signin-draw 1.8s cubic-bezier(0.4,0,0.2,1) 0.2s both, signin-out 1.2s ease 3.8s forwards; }
+    .signin-dot{ animation:signin-land 0.4s cubic-bezier(0.4,0,0.2,1) 1.9s both, signin-out 1.2s ease 3.8s forwards; }
+    .signin-rim, .signin-halo{ display:block; position:absolute; left:50%; translate:-50% 0; aspect-ratio:1440 / 900; pointer-events:none; }
+    .signin-halo{ top:520px; width:min(1240px,94vw); border-radius:14px;
+      box-shadow:0 0 34px 2px color-mix(in srgb, var(--signin-light) 28%, transparent), 0 0 110px 14px color-mix(in srgb, var(--signin) 30%, transparent); animation:signin-glow 4.4s ease-in-out 3.4s both; }
+    .signin-rim{ top:519px; width:calc(min(1240px,94vw) + 2px); border-radius:15px;
+      background:radial-gradient(circle at 100% 17.5%, var(--signin-rim) 0, color-mix(in srgb, var(--signin-light) 90%, transparent) calc(var(--signin-run) * 0.12),
+        color-mix(in srgb, var(--signin) 60%, transparent) calc(var(--signin-run) * 0.32), color-mix(in srgb, var(--signin) 42%, transparent) calc(var(--signin-run) * 0.5), transparent var(--signin-run));
+      animation:signin-light 1.6s cubic-bezier(0.3,0.6,0.2,1) 2.1s both; }
+  }
+  @media (max-width:760px){
+    .signin-shot{ top:530px; width:300px; border-radius:10px; }
+    .signin-curve{ top:470px; height:260px; } .signin-line{ stroke-width:2; }
+    .signin-dot{ top:548px; }
+  }
+  .wrap.is-code .left{ position:relative; z-index:1; max-width:none; justify-content:flex-start; align-items:center; padding:24px 32px; }
+  .wrap.is-code .brand{ margin-bottom:calc(3vh / var(--sf-z, 1)); }
   .wrap.is-code .otp{ width:100%; max-width:380px; }
   .wrap.is-code .mailglyph{ display:none; }
   .wrap.is-code .otp .h1{ font-family:'Source Serif 4',serif; font-size:40px; font-weight:600; line-height:44px; letter-spacing:0; }
   .wrap.is-code .otp .sub{ margin-top:12px; font-size:14px; line-height:20px; }
   .wrap.is-code .codes{ gap:8px; margin:24px 0 20px; }
   .wrap.is-code .code{ width:48px; height:56px; border-radius:12px; font-size:24px; font-weight:500; }
-  .wrap.is-code .btn-solid{ height:48px; margin-top:4px; border-radius:999px; font-size:16px; font-weight:500; }   /* fill: the sanctioned --pro blue of .btn-solid (founder 2026-11-25: blue, as the sign-in page's button) */
+  .wrap.is-code .btn-solid{ height:52px; margin-top:4px; border-radius:999px; font-size:16px; font-weight:500; background:var(--signin); color:var(--text); }   /* the website's sign-in button */
   .wrap.is-code .resend{ margin-top:28px; padding-top:24px; border-top:1px solid var(--line); font-size:14px; }
   .wrap.is-code .resend a{ color:var(--text); font-weight:500; text-decoration:underline; text-decoration-color:var(--edge-24); text-underline-offset:4px; }
   .wrap.is-code .backlink{ margin-top:12px; font-size:14px; }
@@ -230,8 +152,6 @@
 
   @media (max-width:1000px){
     .wrap{ grid-template-columns:1fr; row-gap:32px; padding:32px 24px; }
-    .panel{ min-height:0; order:2; }
-    .panel-top{ margin-top:0; }
     .brand{ margin-bottom:36px; }
   }
   @media (max-width:480px){   /* code screen on a phone: the column uses the full width and the six boxes share it */
@@ -241,53 +161,21 @@
 </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap is-code">
+    <div class="signin-bg" aria-hidden="true">
+      <svg class="signin-curve" viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <defs><linearGradient id="signin-fade" x1="0" y1="0" x2="0" y2="1"><stop class="signin-s1" offset="0"/><stop class="signin-s2" offset="1"/></linearGradient></defs>
+        <path class="signin-area" d="M0,240 C40,238 60,180 110,170 C170,158 210,215 290,220 C400,227 450,275 560,270 C660,265 700,225 780,230 C850,234 880,250 910,235 C935,222 950,170 965,120 L965,400 L0,400 Z"/><path class="signin-line" vector-effect="non-scaling-stroke" d="M0,240 C40,238 60,180 110,170 C170,158 210,215 290,220 C400,227 450,275 560,270 C660,265 700,225 780,230 C850,234 880,250 910,235 C935,222 950,170 965,120"/>
+      </svg>
+      <span class="signin-dot"></span><span class="signin-halo"></span><span class="signin-rim"></span>
+      <img class="signin-shot" src="assets/signin-board.jpg" alt="" width="1440" height="900">
+    </div>
 
     <!-- ================= LEFT ================= -->
     <div class="left">
       <div class="brand">
         <img src="assets/logo-dark-transparent.png" alt="Stennisfy">
       </div>
-
-      <!-- ---- STEP: email ---- -->
-      <section id="stepEmail">
-        <h1 class="h1">Log in or sign up</h1>
-        <p class="sub">We'll send you a code you can use to log in.</p>
-
-        <label class="flabel" for="email">Enter your email</label>
-        <input class="inp" type="email" id="email" placeholder="Email" autocomplete="email" oninput="onEmailInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();continueEmail();}">
-        <span class="field-err" id="emailErr"></span>
-
-        <button type="button" class="btn-solid" id="continueBtn" onclick="continueEmail()" disabled>
-          <span id="continueLbl">Continue with email</span>
-          <svg id="continueArrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-
-        <div class="divider"><span class="ln"></span><span class="tx">or</span><span class="ln"></span></div>
-
-        <button type="button" class="btn-2" onclick="socialStub('Phone sign-in')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 2.5H4.2A1.7 1.7 0 0 0 2.5 4.4c0 8.9 7.2 16.1 16.1 16.1a1.7 1.7 0 0 0 1.9-1.7v-2.4a1.7 1.7 0 0 0-1.5-1.7l-2.7-.4a1.7 1.7 0 0 0-1.6.7l-1 1.4a13 13 0 0 1-5.4-5.4l1.4-1a1.7 1.7 0 0 0 .7-1.6l-.4-2.7a1.7 1.7 0 0 0-1.7-1.5Z"/></svg>
-          Use phone instead
-        </button>
-
-        <div class="oauth">
-          <button type="button" class="btn-2" onclick="socialStub('Google sign-in')" aria-label="Continue with Google">
-            <img src="assets/brand/google-g.svg" alt="">
-          </button>
-          <button type="button" class="btn-2" onclick="socialStub('Apple sign-in')" aria-label="Continue with Apple">
-            <img src="assets/brand/apple-white.png" alt="">
-          </button>
-        </div>
-
-        <div class="pwline" style="margin-top:20px"><a onclick="goStep('password')">Use a password instead</a></div>
-
-        <p class="legal">By continuing you agree to our <a href="#" onclick="return legal(event)">Terms</a> and <a href="#" onclick="return legal(event)">Privacy Policy</a>. Model insights are for informational purposes only.</p>
-
-        <div class="stores">
-          <div class="store" onclick="socialStub('App Store')"><img src="assets/brand/app-store-badge.svg" alt="Download on the App Store"></div>
-          <div class="store" onclick="socialStub('Google Play')"><img src="assets/brand/google-play-badge.png" alt="Get it on Google Play"></div>
-        </div>
-      </section>
 
       <!-- ---- STEP: code / OTP ---- -->
       <section id="stepCode" class="otp hidden">
@@ -314,115 +202,23 @@
         <p class="legal18">18+ only. Bet responsibly.</p>
       </section>
 
-      <!-- ---- STEP: password fallback (real working Firebase login) ---- -->
-      <section id="stepPassword" class="hidden">
-        <h1 class="h1" id="pwTitle">Sign in with a password</h1>
-        <p class="sub" id="pwSub">Enter your email and password to reach your board.</p>
-
-        <label class="flabel hidden" id="nameLbl" for="pwName">Full name</label>
-        <input class="inp hidden" type="text" id="pwName" placeholder="Alex Bekkers" autocomplete="name">
-        <span class="field-err hidden" id="pwNameErr"></span>
-
-        <label class="flabel" for="pwEmail">Email</label>
-        <input class="inp" type="email" id="pwEmail" placeholder="you@email.com" autocomplete="email">
-        <span class="field-err" id="pwEmailErr"></span>
-
-        <div class="fwd-forgot">
-          <label class="flabel" for="pwPass">Password</label>
-          <a id="pwForgot" onclick="forgotPassword()">Forgot?</a>
-        </div>
-        <input class="inp" type="password" id="pwPass" placeholder="Your password" autocomplete="current-password">
-        <span class="field-err" id="pwPassErr"></span>
-
-        <div class="terms hidden" id="pwTerms" onclick="toggleTerms()">
-          <span class="box" id="pwTermsBox"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <span class="tx">I agree to the Terms and understand model insights are informational only, not betting advice.</span>
-        </div>
-
-        <button type="button" class="btn-solid" id="pwSubmit" onclick="submitPassword()"><span id="pwSubmitLbl">Sign in</span></button>
-        <p class="form-err" id="pwFormErr"></p>
-
-        <div class="pwline"><span style="color:var(--text-label);font-size:13.5px" id="pwSwitchText">New here?</span> <a id="pwSwitchLink" onclick="togglePwMode()">Create an account</a></div>
-        <a class="backlink" onclick="goStep('email')">&lsaquo; Back to email code</a>
-      </section>
     </div>
 
-    <!-- ================= RIGHT PREVIEW PANEL ================= -->
-    <div class="panel">
-      <div class="panel-top">
-        <!-- match card -->
-        <div class="block">
-          <div class="mc-head">
-            <span class="mc-surface">Grass</span>
-            <span class="mc-tourn">Wimbledon · SF</span>
-          </div>
-          <div class="mc-row">
-            <span class="mc-name mc-a"><span class="mc-dash"></span>J. Sinner</span>
-            <span class="mc-odds">1.34</span>
-          </div>
-          <div class="mc-row">
-            <span class="mc-name mc-b"><span class="mc-dash"></span>C. Alcaraz</span>
-            <span class="mc-odds">3.46</span>
-          </div>
-        </div>
-
-        <!-- market signal -->
-        <div class="block">
-          <span class="cap">Market signal</span>
-          <div class="ms-track"><span class="ms-fill"></span></div>
-          <div class="ms-legend">
-            <span class="ms-fav"><b>74%</b><span class="w">favourite</span></span>
-            <span class="ms-under">26%</span>
-          </div>
-        </div>
-
-        <!-- line movement -->
-        <div class="block">
-          <div class="lm-head">
-            <span class="cap">Line movement</span>
-            <span class="lm-cols"><span>OPEN</span><span>CLOSE</span></span>
-          </div>
-          <div class="lm-row">
-            <span class="lm-book">Pinnacle</span>
-            <span class="lm-open">1.42</span>
-            <span class="lm-mtrack"><span class="lm-dot"></span></span>
-            <span class="lm-close"><span class="p">1.34</span><span class="d pos">▼−0.08</span></span>
-          </div>
-          <div class="lm-row">
-            <span class="lm-book">Bet365</span>
-            <span class="lm-open">3.20</span>
-            <span class="lm-mtrack"><span class="lm-dot"></span></span>
-            <span class="lm-close"><span class="p">3.46</span><span class="d neg">▲+0.26</span></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-foot">
-        <h2 class="viz-h">Visualize the edge</h2>
-        <p class="viz-b">Live odds across six books, model signals, playing-style matchups and line movement — to understand every pick.</p>
-        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
   </div>
 
   <script src="auth.js"></script>
   <script>
     /* ---------------- step machine ---------------- */
     var currentEmail = '';
-    var pwMode = 'signin';       // 'signin' | 'signup'
-    var termsChecked = false;
 
     function qp(name){ var m=new RegExp('[?&]'+name+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1]):null; }
 
-    // The email step lives on stennisfy.com now (founder 2026-11-28: the old "Log in or sign up" form is retired).
-    // Any other host (tests, previews) keeps the old form. localhost:8850 serves a copy of the site's pages under /www/.
-    var NEW_SIGNIN = location.hostname === 'app.stennisfy.com' ? 'https://stennisfy.com/' : location.host === 'localhost:8850' ? '/www/' : '';
+    // The email step is the website's sign-in page (founder 2026-11-28; owner 2026-12-12: the old form is deleted, so
+    // every host goes there). localhost:8850 serves a copy of the site's pages under /www/.
+    var NEW_SIGNIN = location.host === 'localhost:8850' ? '/www/' : 'https://stennisfy.com/';
     function goStep(step){
-      if (step === 'email' && NEW_SIGNIN){ location.replace(NEW_SIGNIN + (qp('mode') === 'signup' ? 'signup.html' : 'signin.html')); return; }
-      ['stepEmail','stepCode','stepPassword'].forEach(function(id){
-        document.getElementById(id).classList.toggle('hidden', id !== 'step'+cap(step));
-      });
-      document.querySelector('.wrap').classList.toggle('is-code', step === 'code');   // the code step wears the sign-in page look
+      if (step === 'email'){ location.replace(NEW_SIGNIN + (qp('mode') === 'signup' ? 'signup.html' : 'signin.html')); return; }
+      document.getElementById('stepCode').classList.remove('hidden');
       if (step === 'code'){
         document.getElementById('codeEmail').textContent = currentEmail || 'your email';
         clearCodes();
@@ -430,50 +226,8 @@
         updateVerify();   // Verify starts disabled until all six digits are present
         var first = document.querySelector('#codes .code'); if (first) first.focus();
       }
-      if (step === 'password'){
-        if (currentEmail && !document.getElementById('pwEmail').value) document.getElementById('pwEmail').value = currentEmail;
-        var f = document.getElementById(currentEmail ? 'pwPass' : 'pwEmail'); if (f) f.focus();
-      }
-      if (step === 'email'){
-        var e = document.getElementById('email'); if (e) e.focus();
-      }
-    }
-    function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
-
-    /* ---------------- email step ---------------- */
-    function onEmailInput(){
-      var v = document.getElementById('email').value.trim();
-      var btn = document.getElementById('continueBtn');
-      btn.disabled = !(window.Stennisfy && Stennisfy.isValidEmail(v));
-      document.getElementById('emailErr').textContent = '';
-      document.getElementById('email').classList.remove('err');
     }
 
-    function continueEmail(){
-      var el = document.getElementById('email');
-      var v = el.value.trim();
-      if (!(window.Stennisfy && Stennisfy.isValidEmail(v))){
-        document.getElementById('emailErr').textContent = 'Enter a valid email address.';
-        el.classList.add('err'); el.focus();
-        return;
-      }
-      currentEmail = v;
-      // loading state: disabled + 60% opacity + label, NO spinner.
-      var btn = document.getElementById('continueBtn');
-      btn.disabled = true; btn.classList.add('loading');
-      document.getElementById('continueLbl').textContent = 'Sending code…';
-      document.getElementById('continueArrow').style.display = 'none';
-      function reset(){
-        btn.classList.remove('loading'); btn.disabled = false;
-        document.getElementById('continueLbl').textContent = 'Continue with email';
-        document.getElementById('continueArrow').style.display = '';
-      }
-      Stennisfy.sendCode(v).then(function(){ reset(); clearCodes(); goStep('code'); })
-        .catch(function(err){ reset(); document.getElementById('emailErr').textContent = err.message; el.classList.add('err'); });
-    }
-
-    function socialStub(what){ alert((what||'This') + ' is coming soon.'); }
-    function legal(e){ e.preventDefault(); alert('Terms & Privacy Policy coming soon.'); return false; }
 
     /* ---------------- code step ---------------- */
     function codeInputs(){ return Array.prototype.slice.call(document.querySelectorAll('#codes .code')); }
@@ -544,81 +298,10 @@
         .catch(function(err){ note.style.color = ''; note.textContent = err.message; });
     }
 
-    /* ---------------- password fallback (real Firebase auth) ---------------- */
-    function togglePwMode(){
-      pwMode = (pwMode === 'signin') ? 'signup' : 'signin';
-      var isSignup = pwMode === 'signup';
-      document.getElementById('pwTitle').textContent = isSignup ? 'Create your account' : 'Sign in with a password';
-      document.getElementById('pwSub').textContent = isSignup
-        ? 'Free for 7 days — no card charged until the trial ends.'
-        : 'Enter your email and password to reach your board.';
-      document.getElementById('pwSubmitLbl').textContent = isSignup ? 'Start free trial' : 'Sign in';
-      document.getElementById('pwSwitchText').textContent = isSignup ? 'Already have an account?' : 'New here?';
-      document.getElementById('pwSwitchLink').textContent = isSignup ? 'Sign in' : 'Create an account';
-      document.getElementById('pwPass').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
-      document.getElementById('pwPass').placeholder = isSignup ? 'At least 8 characters' : 'Your password';
-      ['nameLbl','pwName','pwTerms'].forEach(function(id){ document.getElementById(id).classList.toggle('hidden', !isSignup); });
-      document.getElementById('pwForgot').style.display = isSignup ? 'none' : '';
-      clearPwErrors();
-    }
-    function toggleTerms(){ termsChecked = !termsChecked; document.getElementById('pwTermsBox').classList.toggle('on', termsChecked); }
-    function clearPwErrors(){
-      ['pwNameErr','pwEmailErr','pwPassErr','pwFormErr'].forEach(function(id){ document.getElementById(id).textContent=''; });
-      ['pwName','pwEmail','pwPass'].forEach(function(id){ document.getElementById(id).classList.remove('err'); });
-    }
-
-    function submitPassword(){
-      clearPwErrors();
-      var isSignup = pwMode === 'signup';
-      var email = document.getElementById('pwEmail').value.trim();
-      var pass = document.getElementById('pwPass').value;
-      var ok = true;
-      if (!(window.Stennisfy && Stennisfy.isValidEmail(email))){ document.getElementById('pwEmailErr').textContent='Enter a valid email address.'; document.getElementById('pwEmail').classList.add('err'); ok=false; }
-
-      if (isSignup){
-        var name = document.getElementById('pwName').value.trim();
-        if (!name){ document.getElementById('pwNameErr').textContent='Enter your full name.'; document.getElementById('pwName').classList.add('err'); ok=false; }
-        if (pass.length < 8){ document.getElementById('pwPassErr').textContent='At least 8 characters.'; document.getElementById('pwPass').classList.add('err'); ok=false; }
-        if (!termsChecked){ document.getElementById('pwFormErr').textContent='Please accept the terms to continue.'; ok=false; }
-        if (!ok) return;
-        setBusy('pwSubmit','pwSubmitLbl','Creating account…');
-        Stennisfy.signUp({ name:name, email:email, password:pass, plan:'free' })
-          .then(function(){ location.href='verify.html'; })
-          .catch(function(err){ clearBusy('pwSubmit','pwSubmitLbl','Start free trial'); document.getElementById('pwFormErr').textContent = err.message; });
-      } else {
-        if (!pass){ document.getElementById('pwPassErr').textContent='Enter your password.'; document.getElementById('pwPass').classList.add('err'); ok=false; }
-        if (!ok) return;
-        setBusy('pwSubmit','pwSubmitLbl','Signing in…');
-        Stennisfy.signIn(email, pass)
-          .then(function(u){ location.href = (u && u.emailVerified) ? './' : 'verify.html'; })
-          .catch(function(err){
-            clearBusy('pwSubmit','pwSubmitLbl','Sign in');
-            document.getElementById('pwFormErr').textContent = err.message;
-            if (/password/i.test(err.message)) document.getElementById('pwPass').classList.add('err');
-            if (/email|account/i.test(err.message)) document.getElementById('pwEmail').classList.add('err');
-          });
-      }
-    }
-    function setBusy(btnId,lblId,txt){ var b=document.getElementById(btnId); b.disabled=true; b.classList.add('loading'); document.getElementById(lblId).textContent=txt; }
-    function clearBusy(btnId,lblId,txt){ var b=document.getElementById(btnId); b.disabled=false; b.classList.remove('loading'); document.getElementById(lblId).textContent=txt; }
-
-    function forgotPassword(){
-      clearPwErrors();
-      var el = document.getElementById('pwEmail');
-      var email = el.value.trim();
-      var fe = document.getElementById('pwFormErr');
-      if (!(window.Stennisfy && Stennisfy.isValidEmail(email))){ document.getElementById('pwEmailErr').textContent='Enter your email above, then tap “Forgot?” for a reset link.'; el.classList.add('err'); el.focus(); return; }
-      var link = document.getElementById('pwForgot'); link.textContent='Sending…';
-      Stennisfy.sendPasswordReset(email).then(function(){ fe.style.color='var(--pos)'; fe.textContent='Reset link sent to '+email; link.textContent='Forgot?'; })
-        .catch(function(err){ fe.style.color=''; fe.textContent=(err&&err.message)||'Could not send a reset link.'; link.textContent='Forgot?'; });
-    }
-
     /* ---------------- init ---------------- */
     (function init(){
-      var qe = qp('email'); if (qe) { currentEmail = qe; document.getElementById('email').value = qe; }
-      onEmailInput();
-      var step = qp('step');
-      if (step === 'code' || step === 'password') goStep(step); else goStep('email');
+      var qe = qp('email'); if (qe) currentEmail = qe;
+      goStep(qp('step') === 'code' ? 'code' : 'email');   // owner 2026-12-12: the password step is deleted
     })();
   </script>
 </body>

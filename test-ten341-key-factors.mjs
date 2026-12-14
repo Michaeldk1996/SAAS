@@ -496,31 +496,32 @@ test('Model: the Model page\'s fair odd + probability, its verdict, best soft (n
   setup(); S.model = { matches: { 'up-3': RUN } };
   const h = box(match(Object.assign({ id: 'up-3' }, BOOKS)), 'model'), t = text(h);
   assert.match(head(h), /^Stennisfy Model \? Adjusted model price against the market · Hard · net adjustment \+2\.7 pts toward C\. Alcaraz ›$/);
-  assert.match(t, /J\. Sinner J\. Sinner Sharp value Adjusted fair odd · 62\.9% 1\.59 Best soft book \+2\.7 pts 1\.66 At Unibet Pinnacle −1\.6 pts 1\.55 Open 1\.63 · −4\.9%/,
+  assert.match(t, /J\. Sinner J\. Sinner Value Adjusted fair odd · 62\.9% 1\.59 Best soft book \+2\.7 pts 1\.66 At Unibet Pinnacle −1\.6 pts 1\.55 Open 1\.63 · −4\.9%/,
     '62.9 − 100/1.66 = +2.7pp; 62.9 − 100/1.55 = −1.6pp; the move on the printed prices');
-  assert.match(t, /C\. Alcaraz C\. Alcaraz Market side Adjusted fair odd · 37\.1% 2\.70 Best soft book −2\.1 pts 2\.55 At Bet365 Pinnacle −1\.4 pts 2\.60 Open 2\.49 · \+4\.4%$/,
+  assert.match(t, /C\. Alcaraz C\. Alcaraz No value Adjusted fair odd · 37\.1% 2\.70 Best soft book −2\.1 pts 2\.55 At Bet365 Pinnacle −1\.4 pts 2\.60 Open 2\.49 · \+4\.4%$/,
     'Bet365 is a soft book when Pinnacle holds the sharp tile; the exchange\'s 2.90 never');
   assert.doesNotMatch(t, /1\.80|2\.90|SHARP VALUE|NO VALUE/);
-  assert.match(h, /color:var\(--ma2-green\);[^>]*>Sharp value</, 'a value flag is green');
+  assert.match(h, /color:var\(--ma2-green\);[^>]*>Value</, 'a value flag is green');
   assert.match(h, /^<div class="seg ma2-tile kf2-box" data-kf="model" role="button" tabindex="0" onclick="openEdgeModelFromMatch\('up-3'\)"/, 'the box opens the Model page for this match');
   assert.equal((h.match(/onclick=/g) || []).length, 1, 'nothing inside the box opens anything else (Q18)');
 });
 // Founder 2026-11-21 ("Also prediction markets!"): no bookmaker flag, the prediction market 3pp under the fair → its own verdict.
-test('Model: a prediction-market value reads "Prediction market value"; no flag and no market → "No value"', () => {
+test('Model: a prediction-market value reads "Strong value" at 10 points, filled green; no flag and no market → "No value"', () => {
   setup();
   const run = { ok: true, stage2: { totalDeltaP1: 0 }, stage3: { fair: { p1: { prob: 0.6, odds: 1.67 }, p2: { prob: 0.4, odds: 2.5 } }, flags: [], sharp: { edge: { p1: 0.01, p2: -0.01 } } } };
   S.model = { matches: { 'upcoming-555': run } };
   const oc = (a, b) => [{ name: 'Jannik Sinner', ask: a }, { name: 'Carlos Alcaraz', ask: b }];
   S.mkt = { byEvent: { '555|polymarket': { outcomes: oc(0.5, 0.5) } }, beatAt: NaN };
   const m = match({ id: 'upcoming-555' });
-  assert.match(text(box(m, 'model')), /J\. Sinner J\. Sinner Prediction market value .* C\. Alcaraz C\. Alcaraz Market side/);
+  assert.match(text(box(m, 'model')), /J\. Sinner J\. Sinner Strong value .* C\. Alcaraz C\. Alcaraz No value/);
+  assert.match(box(m, 'model'), /color:var\(--ma2-card\); background:var\(--ma2-green\);[^>]*>Strong value</, 'Strong value is the filled green badge');
   assert.match(head(box(m, 'model')), /net adjustment 0\.0 pts ›$/, 'a zero net adjustment names no player');
   S.mkt = { byEvent: {}, beatAt: NaN };
   assert.match(text(box(m, 'model')), /J\. Sinner J\. Sinner No value .* C\. Alcaraz C\. Alcaraz No value/);
 });
 test('Model: the draw store\'s copy when model-output.json no longer holds the match; no ok run → the note, still a link', () => {
   setup(); S.store = { matches: { 'past-31': { model: RUN } } };
-  assert.match(text(box(match(Object.assign({ id: 'past-31' }, BOOKS)), 'model')), /Sharp value Adjusted fair odd · 62\.9% 1\.59/);
+  assert.match(text(box(match(Object.assign({ id: 'past-31' }, BOOKS)), 'model')), /Value Adjusted fair odd · 62\.9% 1\.59/);
   const e = box(match({ id: 'up-4' }), 'model');
   assert.match(text(e), /› The model has not published an adjusted fair price for this match yet\.$/);
   assert.doesNotMatch(text(e), /value/i);

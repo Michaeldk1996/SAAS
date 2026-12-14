@@ -32,7 +32,8 @@ DNA box uses the 5-axis DNA data; walkovers never count on this tab).
 - **The box is the Model page's own figures** (founder brief 2026-11-23, item a; replaces the frozen `m.valueSnapshot`,
   the 0.5pp flag and the dashed best-soft gap of 2026-08-02 / Q11): `model-output.json` (else the draw store's copy) —
   the run's adjusted fair odd and probability, the page's verdict (`edgeVerdicts`: the run's flags — Sharp value ≥ 3% vs
-  Pinnacle, Soft book value ≥ 5% — then prediction-market value), its best soft book (`edgeBestSoft`: never Pinnacle, the
+  Pinnacle, Soft book value ≥ 5% — then prediction-market value; printed as Value / Strong value / No value, owner
+  2026-12-12), its best soft book (`edgeBestSoft`: never Pinnacle, the
   sharp tile's book or an exchange) and its sharp tile (`edgeSharp`: Pinnacle, else Bet365) with open → now and the move;
   every gap `edgeGapOf(prob, odd)` in pp, written "x.x pts" (owner 2026-12-01, `modal-analysis.md` item 8). Scope line: surface · the run's net adjustment toward the player it favours.
   **Test:** for a board match the box's fair odds, verdict words, best-soft book and both gaps equal the Model page's

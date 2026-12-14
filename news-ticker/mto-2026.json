@@ -2,8 +2,31 @@
  "tournament": "Medical timeouts",
  "tournamentKey": "mto",
  "season": "2026",
- "updatedAt": "2026-12-12T03:40:02.749Z",
+ "updatedAt": "2026-12-13T17:36:25.141Z",
  "items": [
+  {
+   "id": "mto-day-2026-12-13",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-13T16:30:49+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Dar. Blanch",
+   "playerId": "17463",
+   "players": [
+    {
+     "key": "17463",
+     "name": "Dar. Blanch"
+    }
+   ],
+   "text": "Medical timeouts on 13 Dec: Dar. Blanch, 1–2 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "72a61c2ce509301e",
+   "publishedAt": "2026-12-13T17:36:25.141Z"
+  },
   {
    "id": "mto-day-2026-12-11",
    "type": "status",

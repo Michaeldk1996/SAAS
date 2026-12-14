@@ -975,10 +975,10 @@ jobs:
           cp bsp-consult-dashboard.html _site/bsp-consult-dashboard.html
           cp auth.html account.html funnel.html verify.html auth.js analytics.js _site/
           # TEN-285: the 12a logo (sidebar) and ring mark (icon-only slots). Required.
-          mkdir -p _site/assets && cp assets/logo-dark-transparent.png assets/ring-transparent.png _site/assets/
+          mkdir -p _site/assets && cp assets/logo-dark-transparent.png assets/ring-transparent.png _site/assets/ && cp assets/signin-board.jpg _site/assets/
           # TEN-376 U4: official provider marks, unmodified (auth page). Assets, not UI code: no colour lint here.
           mkdir -p _site/assets/brand && cp assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png _site/assets/brand/
-          mkdir -p _site/assets/books && cp assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png _site/assets/books/
+          mkdir -p _site/assets/books && cp assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png assets/books/superbet.png _site/assets/books/
           # Page speed (2026-11-07): the two web fonts, self-hosted (OFL). Required.
           mkdir -p _site/assets/fonts && cp assets/fonts/*.woff2 assets/fonts/OFL-*.txt _site/assets/fonts/
           # TEN-107 Live tab: the standalone Live page reads the Supabase live_snapshot
@@ -1243,6 +1243,7 @@ jobs:
           # archetype rosters, and the self-computed matchup matrix. Committed but
           # not copied = silent 404 (Elo pill degrades; the Styles tab goes empty).
           cp elo-ratings.json _site/ 2>/dev/null || true
+          cp elo-games.json _site/ 2>/dev/null || true   # Elo (games won) switch on Database → Ratings
           # Step 15: Today's Matches Market read 30-day line (build-captured-pinnacle.js; never committed)
           cp market-read-30d.json _site/ 2>/dev/null || true
           # TEN-263 D-12: dated Elo snapshots for the Form tab's opponent Elo (at the match date).
@@ -1447,9 +1448,9 @@ jobs:
                    tournaments-overview.js tournaments-entry.js tournaments-reports.js tournaments-draw.js tournaments-tab.css h2h-page.css news-page.css match-analysis-v2.css match-analysis-v2.js \
                    sharp-drops-core.js sharp-drops-page.js sharp-drops-page.css \
                    bettracker-math.js bettracker-store.js bettracker-page.js bettracker-page.css bettracker-import.js bettracker-cloud.js bettracker-seed.js \
-                   assets/logo-dark-transparent.png assets/ring-transparent.png \
+                   assets/logo-dark-transparent.png assets/ring-transparent.png assets/signin-board.jpg \
                    assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png \
-                   assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png; do
+                   assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png assets/books/superbet.png; do
             [ -s "_site/$f" ] || { echo "MISSING from _site: $f"; exit 1; }
           done
           # style-meetings-index.json gates the "vs this style" detail list exactly
@@ -1758,17 +1759,6 @@ jobs:
             echo "close-coverage: written"
           else
             echo "::error title=Close coverage report did not run::tools/close-coverage.mjs exited non-zero; no _site/close-coverage.json this run (the data-alarms watch reports the missing file)"
-          fi
-
-      # Founder review 2026-11-18 (Database Lines: "Field / Edge empty under As favourite, fix it"): the Lines field under the
-      # side / price band / opponent archetype / level filters, tallied by the page's own DatabaseTab.lnCutTally over the
-      # lines-field roster in headless Chrome. Best-effort: with no file those filters show the field as a dash, as before.
-      - name: Lines field under the side / band / archetype / level filters (best-effort)
-        run: |
-          if CHROME_BIN=google-chrome node tools/build-lines-field-cuts.mjs --site _site --out _site/lines-field-cuts.json; then
-            echo "lines-field-cuts: written"
-          else
-            echo "::error title=Lines field cuts not built::tools/build-lines-field-cuts.mjs exited non-zero; no _site/lines-field-cuts.json this run (the Lines field reads a dash under those filters)"
           fi
 
       # Founder 2026-10-28: the guard above checks Market edge on 2026 and a 1-in-10 player sample. This report compares

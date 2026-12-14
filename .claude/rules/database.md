@@ -6,7 +6,7 @@ then `README.md` / `CHARTS.md`), pixel for pixel, identical colours** — the fo
 the live page the same day. It replaces the v2 export of 2026-11-16 where they differ. The design's own colours are
 `--db2-*` in `tokens.css` (`--db2-layer` #121521, `--db2-hover` #171B28 added 2026-11-18), mapped onto the foundation surfaces
 inside every mount (`[data-db-root]`). Ratings and Lines rules: `ratings.md`, `lines.md`. **Test:** `test-database-v2.mjs`
-(each rule with a mutant), `test-ten399-database-frame.mjs` (bar + chart), `tools/test-lines-field-cuts.mjs`.
+(each rule with a mutant), `test-ten399-database-frame.mjs` (bar + chart), `tools/test-db-season-labels.mjs`.
 
 ## Price join — one join, no seam
 - **Test:** every row of `database-yield.json` is priced on a Pinnacle price, per match (founder ruling 2026-10-30, replacing

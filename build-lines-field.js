@@ -64,14 +64,14 @@ function varSource(src, name) {
   }
   throw new Error('unbalanced slicing ' + name);
 }
-function loadLineLogic(htmlSrc, cutoff) {
+function loadLineLogic(htmlSrc, cutoff, cutoff24) {
   let code = '';
   for (const v of ['LN_LADDERS', 'LN_GROUPS', 'LN_MIN_N']) code += varSource(htmlSrc, v) + '\n';
   for (const f of ['lnCutoff', 'lnPartition', 'lnFormat', 'lnHit', 'lnLine', 'lnPools', 'lnRate', 'lnRound3']) code += fnSource(htmlSrc, f) + '\n';
   // lnCutoff() prefers LNF.l52Cutoff - hand it THIS build's cutoff, which is the
   // value the page will then read back out of the file.
   const fn = new Function('LNF', code + '\nreturn {LN_LADDERS, LN_GROUPS, LN_MIN_N, lnCutoff, lnPools, lnLine, lnRate, lnRound3};');
-  return fn({ l52Cutoff: cutoff });
+  return fn({ l52Cutoff: cutoff, l24Cutoff: cutoff24 });
 }
 
 // ── inputs ──────────────────────────────────────────────────────────────────
@@ -93,7 +93,9 @@ async function pool(items, n, fn) {
 
 async function main() {
   const cutoff = opt('--cutoff', new Date(Date.now() - 364 * 864e5).toISOString().slice(0, 10));
-  const L = loadLineLogic(fs.readFileSync(HTML, 'utf8'), cutoff);
+  // the 24 months window ends where the 52 weeks one does, and reaches 364 days further back
+  const cutoff24 = new Date(Date.parse(cutoff + 'T00:00:00Z') - 364 * 864e5).toISOString().slice(0, 10);
+  const L = loadLineLogic(fs.readFileSync(HTML, 'utf8'), cutoff, cutoff24);
   if (L.lnCutoff() !== cutoff) throw new Error('the sliced lnCutoff does not honour the file cutoff');
 
   const ratings = await readJson('surface-ratings.json');
@@ -135,7 +137,7 @@ async function main() {
   });
   if (failed.length) throw new Error(failed.length + ' career-history shard(s) failed: ' + failed.slice(0, 5).join('; '));
 
-  const SURF = ['All', 'Hard', 'Clay', 'Grass'], SCOPE = ['career', 'l52'], FMT = ['bo3', 'bo5'];
+  const SURF = ['All', 'Hard', 'Clay', 'Grass'], SCOPE = ['career', 'l24', 'l52'], FMT = ['bo3', 'bo5'];
   const slices = {}; let lines = 0, emptyLines = 0;
   for (const surf of SURF) for (const scope of SCOPE) {
     const pools = resolved.map(nm => L.lnPools(rowsByName[nm] || [], surf, scope));
@@ -158,6 +160,7 @@ async function main() {
     _doc: 'TEN-260 Part B. Sorted coverage rates (percent, 3dp) per format|surface|period and line, over every roster player with >= minN matches on that line at that slice. Built by build-lines-field.js from the dashboard\'s own line functions. Field = median, Vs field = rate - median, Ranking = 1 + rates strictly above / field size.',
     builtAt: new Date().toISOString(),
     l52Cutoff: cutoff,
+    l24Cutoff: cutoff24,
     minN: L.LN_MIN_N,
     source: { rosterSize: roster.length, resolved: resolved.length, unresolved, shardless: resolved.filter(nm => !(rowsByName[nm] || []).length).length,
               storeSize: ratings.players.length, retiredExcluded },

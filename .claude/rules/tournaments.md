@@ -124,7 +124,12 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
 - **Every n is on hover.** A figure that rests on a sample carries its count and population in its `title` ("n = 1,949");
   none prints it beside the figure. **Test:** `tools/test-tt-overview.mjs` "service hold … n on hover", "ROI … " (yield n
   in the hover); `tools/test-tt-reports.mjs` "the hover states n".
-- **Floors.** Betting-market tiles: an event under `minMatches` 30 priced (`tournament-market.json`) is a dash. Draw
+- **Floors.** Betting-market tiles: an event under `minMatches` **20** priced (`tournament-market.json`) is a dash
+  (owner 2026-12-13, was 30: "members would like to know how favourites and underdogs did in a first edition"; a
+  28-player draw has 27 matches). Under 30 (`SMALL_SAMPLE`) the Betting market head adds "· small sample"; the n stays
+  in the hover. The reliability rank counts every event at the minimum. The live archive is rebuilt on every pipeline
+  run (Tennis-Data + our Pinnacle closes), so a new event's matches are there within the week; the committed copy in a
+  checkout is the drop-in job's and can be months behind — check the live file before calling the archive stale. Draw
   Statistics: below 15 matches a % is a dash, its count in the hover. **Test:** `tools/test-tt-overview.mjs` "a window
   recomputes …" (n ≥ 30) and "no market = dashes, never 0"; `tools/test-tt-draw.mjs` "statistics … floor".
 - **The betting market = the Database's rows.** `tournament-market.json` (`build-tournament-market.js`) pools
@@ -187,7 +192,9 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   1st serve points won · Service hold) · speed by year · Conditions read beside What players say · Betting market with
   From / To native year selects (2020–2026) · three tiles Backing favourites · Backing underdogs · Favourite reliability.
   No Upsets tile.
-- **Altitude** = `COURT_CONDITIONS.altitude`. **1st serve points won** = `event-hold.json` `fsWon` / `fsPlayed` (our box
+- **Altitude** = `COURT_CONDITIONS.altitude`; an unrated catalog row carries its own (`altitude:` on the `TOURNAMENT_CATALOG`
+  row): Lyon (France) = 191 m, the LDLC Arena in Décines-Charpieu (owner 2026-12-13; EU-DEM ground height at the arena). Brussels = 75 m, Brussels Expo on the
+  Heysel (same day, same source; the site slopes, 72 to 83 m). **1st serve points won** = `event-hold.json` `fsWon` / `fsPlayed` (our box
   scores, main draw, every edition, EVERY surface, both players only where both carry the count; founder 2026-11-20 "every
   tournament"), else `how-it-plays.json` `past.metrics.firstServeWon`; neither → "—". **Service hold** = `event-hold.json` held /
   games (our box scores, main draw, every edition on file); no box score → "—". **Test:** `tools/test-tt-overview.mjs`
@@ -209,7 +216,9 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   (importer `playerMatch` `entrant`, `tools/quotes/quote-speaker.cjs`) and a year. A note whose lead-in names its speaker as
   the opponent, names another registry event and not its own (`tourxQuoteOtherEvent`), or is on `TOURX_QUOTE_EXCLUDE` (hand-
   reviewed, a reason per entry) is not traceable. A note prints the player's words only (`tourxQuoteClean`: no dateline, no
-  "said X", the lead-in goes to the meta line; words never rewritten); the CSV and `tournament-quotes.json` stay verbatim.
+  "said X", the lead-in goes to the meta line; words never rewritten; owner 2026-12-13: no dash inside a note. Each one prints
+  as the punctuation that reads best there: a full stop before a full clause, a colon before a list or instruction, commas
+  for an aside (two dashes in one sentence) and otherwise; a number range keeps a hyphen. Punctuation only); the CSV and `tournament-quotes.json` stay verbatim.
   An event with no traceable note shows the card with "—" and no click. The box's year pills carry the speed index
   ("Speed —" in a year with no reading). **Test:** `test-ten401-f1a.mjs` f1.1 + "hand-reviewed exclusions", `test-ten242-rulings.mjs`
   "TEN-401 Data 3 / L3", `tools/test-quote-speaker.js`, `tools/test-tt-overview.mjs` "quotes".
@@ -290,9 +299,71 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   from `playing-styles.json` + style-meetings; the win chance is the Stennisfy chance (above); every warning a dash.
 - *Open (not ruled):* played bracket matches carry no closing-price hover.
 
+## Owner 2026-12-13 ("refine, clean and polish the tournaments page"; the locked layout is kept)
+- **No row or tile that can only hold a dash.** Outright chances on a decided title (the Champion card): the player and
+  "100%" only; Fair odds · Bookmakers · Ahead of the next show while the title is open. Points to defend with no list
+  on file: the title and the sentence only, no "Points across — players" tile.
+- **An Entry list card's date reads day first**, "14 Dec · Clay · published —", like the week chips above it.
+- **Test:** `tools/test-tt-draw.mjs` "tidy", `tools/test-tt-entry.mjs` (structure).
+- **Same day, Overview** (owner: "centre the values of the header", "remove the withdrawals card … not needed for now"):
+  the header figures (Events · This week · Updated) sit centred under their labels (`sfh__stats--c`, as on Today's
+  Matches and the Database). **The Overview draws no Withdrawals card** (the feed, `wdCardHtml` and `loadWd` stay for its
+  return; the News page is unchanged). A missing figure is ONE dash: no unit beside it ("Altitude —", not "— m"), no
+  trend dash on a speed card with one reading (it reads "Only one edition measured" in the trend's place, muted), no second dash under a Betting market tile that has no figure.
+  **Test:** `tools/test-tt-overview.mjs` (the last five lines of checks), `test-ten401-b.mjs` header.
+
 ## Money is % of bankroll, never units (founder 2026-12-11)
 - **The Backing favourites / Backing underdogs box prints every return as % of bankroll at a flat 1% stake**, the
   Player Profile's scale (`player-profile.md` "Backing him = % of bankroll"): the Profit tile ("+3.25%" over "N bets ·
   flat 1% stake"), the sub-line ("Flat 1% stake on every favourite · +3.25% of bankroll over N matches"), each row's
   Return (a win at 1.13 = +0.13%, a loss −1.00%) and Best winner. The Yield tile is unchanged. **Test:** no "unit" or
   "units" anywhere in the box or its hover texts; the rows' returns sum to the Profit tile.
+
+- **Page header figures (owner 2026-12-13):** every page header centres each figure under its label (`.sfh__stat`
+  `align-items:center`; the Tournaments header's own rule is `text-align:center`). **Test:** `test-ten403-header.mjs`,
+  `tools/test-tt-overview.mjs`.
+- **What players say, photo and profile link (owner 2026-12-13, a trial "to see how it looks"):** the Overview card's lead
+  quote carries the player's round photo (28 px, initials underneath) beside his name; in the box a player's photo and name
+  open his profile (`TTOverview.openPlayer`, only when he has a profile page) and close the box. **Test:**
+  `tools/test-tt-overview.mjs`.
+- **Serve figures, feed names (owner 2026-12-13):** `event-hold.json` files Roland Garros under "French Open" and Turin
+  under "Finals - Turin"; the Overview looks them up through `HOLD_ALIAS` (`holdEventOf`). An event with no box scores since
+  2024 (Sydney, Pune, Cordoba, …) keeps its dashes. **Test:** `tools/test-tt-overview.mjs` "feed name".
+- **Entry list counts (owner 2026-12-13):** the Main draw / Qualifying / Alternates labels and their counts are centred in
+  their columns (`.tt-entry-lab`, `.tt-entry-n` `text-align:center`), like the page header's figures. **Test:**
+  `tools/test-tt-entry.mjs` CSS check.
+- **Entry list event row (owner 2026-12-13, replaces the 2026-11-15 "published —" ruling and the column labels in the card
+  head):** the meta line is "date · surface" with no "published"; each count carries its own label in the row, label over
+  number (`.tt-entry-stat`: Main draw, Qualifying, Alternates), and the card head shows only the level and its event count.
+  **Test:** `tools/test-tt-entry.mjs` structure + the "published date invented" mutant.
+- **Draw bracket width (owner 2026-12-13):** a round column is 220 px at least (was 232), so a five-round draw (R32 to the
+  final: 5 x 220 + 4 x 28 = 1212) fits a 1440 screen with no sideways scroll and the final's score is not cut. The open-draw
+  head's Champion and Matches played sit centred under their labels. **Test:** `tools/test-tt-draw.mjs` "tidy".
+- **Player box on an archived draw (owner 2026-12-13):** `tools/draws/build-draws.py` `ARCHIVE_KEEP` now keeps `players` (the box
+  scores), so a draw archived from now on keeps its Serve / Return figures. The seven draws archived before that have none: the
+  box leaves out a block no player of the draw has a figure for (Results only) instead of rows of dashes. Pipeline change:
+  live only after a publish. **Tests:** `tools/test-draws.py` archive check, `tools/test-tt-draw.mjs` player box.
+- **Old archived draws get their box scores back (owner 2026-12-13, "it's data we have"):** `build-draws.py`
+  `backfill_players` fills `results.players` of an archived draw that has none from `boxscore-archive/` (by match key, whole-match
+  figures, a missing figure stays empty), once per draw. On a copy of the live archive all 7 draws fill (every player with a
+  played match). Runs in the draws job: live only after a publish. **Test:** `tools/test-draws.py` archive backfill.
+- **Draw Statistics, past-editions box (owner 2026-12-13):** "so far" follows the year only while the event is still on
+  (`soFar = live && !ev.ended`); the Highest tile reads on two lines ("in 2024" / "lowest 17.2% in 2023"). **Test:**
+  `tools/test-tt-draw.mjs` "tidy".
+- **Names in the favourites / underdogs boxes (owner 2026-12-13):** written as the draw writes them ("C. Norrie"): the draw's own
+  name when the match is found in it, else the Database name turned round (`drawStyle`). **Test:** `tools/test-tt-draw.mjs` "tidy".
+- **Reports "Champion" (owner 2026-12-13):** only the winner of the final (round `F`) reads "Champion"; while the final is not in
+  the data the label is the round reached, and the head-to-head default pair is the players who won their last round (the
+  finalists). Was: the winner of the last round on file, so Jeddah showed two champions. **Test:** `tools/test-tt-reports.mjs`.
+- **Reports, owner 2026-12-13:** (1) the Next Gen Finals is printed by its name, never the feed's old host city "Jeddah"
+  (2026: Reggio Calabria, Italy) — `displayOf`; (2) the head-to-head gap chip is always "+" (the leader's margin, on his side;
+  replaces the signed A minus B of 2026-11-20); (3) "Open the full head to head" pushes the app's trail (`SfNav.push('h2h')`)
+  and the Head to Head page shows a "Back to Tournaments" link (`#h2hBack`, `sfH2HBackSync`), also when opened from the Model.
+  **Test:** `tools/test-tt-reports.mjs`.
+- **Next Gen Finals host, owner 2026-12-13:** the data key stays "Jeddah" (2023-2025 history); `tournamentLocation` prints
+  "Reggio Calabria, Italy" for it (Head to Head Tournament card). The catalog country (SA: flags) and the pipeline venue
+  are NOT year-aware and unchanged. **Test:** `test-ten402-r1y.mjs`.
+- **Back link, owner 2026-12-13:** ONE shared link (`#sfBack`, `sfBackSync`) shows at the top of the page the app itself
+  jumped to (Head to Head, Tournaments, the Model) and names where it returns; never on the profile (own link), never after
+  the reader's own menu click. Every jump must `SfNav.push(dest)` (Reports, Draw, profile → Head to Head do). `SfNav.topDest()`
+  asks without dropping the trail. **Tests:** `tools/test-tt-reports.mjs`, `tools/test-esc-nav.js`.

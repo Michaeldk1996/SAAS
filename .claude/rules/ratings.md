@@ -10,6 +10,20 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   "rating that are every week updated, we have those ratings, they should be there"; replaces TEN-262 ruling 1 and the
   2026-11-17 dash): the weekly Elo list is a current rating, so Last 52 weeks and Career print the same figure, the Elo
   board lists its rows on both. **Test:** `test-ten262.mjs` "eloDash" (mutant: the Last 52 gate back).
+- **Elo switch: Elo · Elo (games won)** (owner 13 Dec 2026), on the board head of Overview and Elo, right of the board
+  pills, same pill look. "Elo" (default) is the weekly Tennis Abstract list. "Elo (games won)" is our own rating
+  (`elo-games.json`, `tools/build-games-elo.mjs`, built in the daily styles refresh from TML to early 2024, then our own `boxscore-archive/` — every ATP and
+  Challenger match from 1 Mar 2024 — then the season results cache):
+  each update is scaled by the winner's share of games, shown on the weekly list's scale. Listed = 20 matches in all
+  and 10 in the last 52 weeks. The games share is divided by its average (0.625), so an ordinary win moves the rating
+  like a normal Elo. A break of 90+ days costs 50 points, 100 after a year (half the measured size: at full size the rating predicted
+  worse, at half the same as with none), charged once: while the player is away, and
+  from the first match back (sized on our own
+  history; from June 2024 only). Both owner 13 Dec 2026, after Draper and Dimitrov sat far too high. The line under the board title
+  reads "Elo (games won), results to <date>"; the "?" says Challenger matches count from March 2024 only. A missing file = dashes. The switch
+  moves the board and the compare card only; no other page and **not the model** reads this rating. Tested 13 Dec 2026 on
+  6,517 matches: it predicts no better than the weekly Elo; kept as a view, retest end of January 2027.
+  **Test:** `tools/test-games-elo.mjs`.
 - **Boards: Overview · Elo · Serve · Return · Under pressure** — the Mental Edge board, its view pills, the 200-point
   ranking minimum and its count line are gone with it (the design has none).
 - The board lists the whole gated field while players are compared. **Locked design 2026-11-26** (replaces the 2026-11-18
@@ -35,6 +49,13 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   minmax(160px,2.4fr) 60px repeat(3,minmax(80px,1fr)) minmax(112px,1.2fr)`, min 704px; the other boards' grid likewise).
   The "?" text says "Matches is the number of matches behind the serve rating." **Test:** `test-database-v2.mjs`
   "ratingsLocked" pins the 60px grid.
+- **Owner 2026-12-12 ("refine, polish and clean the ratings ui"; the locked layout is kept):** the store's rank 9999 means
+  "no ranking" and is read as none when the list loads (no "#9999" chip on the board, the compare card or the search
+  list); the board's scope line is "259 players · Last 52 weeks · all surfaces" (the constant "· all players" is gone).
+  **A board lists 50 players, then "Show 50 more players"** (owner "Agree", same day; the page was ~14,000px tall): the
+  button is the line box's `.db3-more`, shows the rest when fewer than 50 are left, and a board switch starts at 50
+  again. The sort, the places and the Field median chips still run over the whole gated field.
+  **Test:** `tools/test-db-season-labels.mjs`.
 
 ## Vs pk as the export draws it (founder 2026-11-16, "follow export"; replaces the 2026-09-23 no-colour ruling)
 - **Test:** on the Elo board every `Vs pk` cell (current overall Elo − peak) is signed mono 13px, weight 500 like every figure (locked design 2026-11-26; was 700), muted

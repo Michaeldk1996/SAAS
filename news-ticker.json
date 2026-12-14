@@ -1,44 +1,69 @@
 {
- "generatedAt": "2026-12-12T12:25:50.533Z",
+ "generatedAt": "2026-12-14T09:02:52.834Z",
  "tournaments": [
   {
    "key": "2793",
    "season": "2026",
-   "name": "Next Gen Finals",
+   "name": "Next Gen Finals - Jeddah",
    "file": "news-ticker/2793-2026.json",
-   "items": 18,
+   "items": 24,
    "byType": {
-    "conditions": 2,
-    "fact": 4,
-    "report": 12
+    "conditions": 4,
+    "quote": 1,
+    "report": 15,
+    "fact": 4
    },
-   "latestTimestamp": "2026-12-11T23:26:11.481Z",
-   "updatedAt": "2026-12-12T03:57:08.472Z"
-  },
-  {
-   "key": "mto",
-   "season": "2026",
-   "name": "Medical timeouts",
-   "file": "news-ticker/mto-2026.json",
-   "items": 8,
-   "byType": {
-    "status": 8
-   },
-   "latestTimestamp": "2026-12-11T20:40:13+00:00",
-   "updatedAt": "2026-12-12T03:40:02.749Z"
+   "latestTimestamp": "2026-12-13T23:59:02.441Z",
+   "updatedAt": "2026-12-14T01:00:41.457Z"
   },
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 341,
+   "items": 356,
    "byType": {
-    "digest": 70,
-    "quote": 271
+    "digest": 72,
+    "quote": 284
    },
-   "latestTimestamp": "2026-12-11T16:00:56.000Z",
-   "updatedAt": "2026-12-11T22:20:59.673Z"
+   "latestTimestamp": "2026-12-13T20:10:00.000Z",
+   "updatedAt": "2026-12-14T09:02:52.834Z"
+  },
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 57,
+   "byType": {
+    "instagram": 57
+   },
+   "latestTimestamp": "2026-12-13T18:39:51+0000",
+   "updatedAt": "2026-12-14T09:02:52.834Z"
+  },
+  {
+   "key": "mto",
+   "season": "2026",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2026.json",
+   "items": 9,
+   "byType": {
+    "status": 9
+   },
+   "latestTimestamp": "2026-12-13T16:30:49+00:00",
+   "updatedAt": "2026-12-13T17:36:25.141Z"
+  },
+  {
+   "key": "injuries",
+   "season": "2026",
+   "name": "Injury watch",
+   "file": "news-ticker/injuries-2026.json",
+   "items": 13,
+   "byType": {
+    "status": 13
+   },
+   "latestTimestamp": "2026-12-12T13:02:45+0000",
+   "updatedAt": "2026-12-14T09:02:52.834Z"
   },
   {
    "key": "article-facts",
@@ -51,30 +76,6 @@
    },
    "latestTimestamp": "2026-12-10T16:35:46.000Z",
    "updatedAt": "2026-12-11T05:09:06.504Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 47,
-   "byType": {
-    "instagram": 47
-   },
-   "latestTimestamp": "2026-12-10T15:10:08+0000",
-   "updatedAt": "2026-12-12T12:25:50.533Z"
-  },
-  {
-   "key": "injuries",
-   "season": "2026",
-   "name": "Injury watch",
-   "file": "news-ticker/injuries-2026.json",
-   "items": 13,
-   "byType": {
-    "status": 13
-   },
-   "latestTimestamp": "2026-12-02T12:15:19+0000",
-   "updatedAt": "2026-12-12T12:25:50.533Z"
   },
   {
    "key": "3120",
@@ -207,23 +208,1453 @@
  ],
  "latest": [
   {
-   "id": "conditions-2793-2026-12-11",
+   "id": "conditions-2793-2026-12-13",
    "type": "conditions",
    "category": "Conditions",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
-   "timestamp": "2026-12-11T23:26:11.481Z",
+   "timestamp": "2026-12-13T23:59:02.441Z",
    "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 41 sets to a tiebreak. Indoors.",
+   "text": "Next Gen Finals - Jeddah after 15 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 54 sets to a tiebreak. Indoors.",
    "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "5cae9d0ebacf89cf",
+   "sourceHash": "a7b695dca5bfaf13",
+   "publishedAt": "2026-12-13T17:53:58.387Z",
+   "revisedAt": "2026-12-14T01:00:41.457Z",
+   "revision": 20,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "digest-125d16bd66a71d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2838",
+   "player": "B. Nakashima",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-13T20:10:00.000Z",
+   "members": [
+    "quote-17108cb63c4e15",
+    "quote-b061e4f5cd9fe0"
+   ],
+   "memberHash": "2d23c83b627c8f9b",
+   "digestedAt": "2026-12-14T08:45:24.400Z",
+   "blocks": [
+    {
+     "label": "on winning the UTS Gothenburg title",
+     "text": "When you win the title, there's no better feeling, especially when you're the last person standing and you walk up the steps and you lift the trophy. Even after I knew I was going to be the year-end No. 1, I was still trying to do my best to win the title here.",
+     "from": [
+      "quote-b061e4f5cd9fe0"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "0707ceeac4644b96",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-17108cb63c4e15",
+   "type": "quote",
+   "playerId": "2838",
+   "opponentId": null,
+   "player": "B. Nakashima",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T20:10:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "There is no better feeling than winning a title … Even after I knew that I would be number one at the end of the year, I continued to give my best to win the title here.",
+   "originalText": "Es gibt kein schöneres Gefühl, als einen Titel zu gewinnen … Selbst nachdem ich wusste, dass ich zum Jahresende die Nummer eins sein würde, habe ich weiterhin mein Bestes gegeben, um hier den Titel zu gewinnen.",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/uts-goeteborg-brandon-nakashima-raeumt-doppelt-ab",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On winning the UTS Göteborg title",
+   "setting": "after beating Humbert in the UTS Göteborg final",
+   "sourceHash": "eae06b2f50654c80",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "ig-18034107725860243",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "team",
+   "playerId": "1902",
+   "player": "Rinderknech",
+   "timestamp": "2026-12-13T18:39:51+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "When I came to see you a year and a half ago at RG 25, I was at that point in my career where the doubts were great. That day, thanks to you and your wonderful family, you reached out to me and decided to help me. Not only did you find the words for me to regain the rage to fight, but above all the pleasure of being on the tennis court as I have always had since the first day. My best career ranking so far, 24th in the world, a Masters 1000 final, second week at a Grand Slam, always selected with France, 11 top 20 wins together but above all lots of shared emotions. Today, our paths separate, but the friendship remains. I am your number one supporter. THANK YOU MY FRIEND for this year and a half. I now have a new mountain to climb, with ever steeper slopes. I know that my total good faith and my innocence will be proven and that I will continue to do what I love most. I wish us lots of Rinder-Pouille matches in 2027.",
+   "originalText": "Lorsque je suis venu te voir, il y a un an et demi à RG 25, j’en étais à ce stade de ma carrière où les hésitations étaient grandes. \nCe jour-là, grâce à toi et à ta magnifique famille, tu m’as tendu la main et as décidé de m’aider.\nNon seulement tu as trouvé les mots pour que je retrouve la rage de me battre, mais surtout le plaisir d’être sur le court de tennis comme je l’ai toujours eu depuis le premier jour.\nMon meilleur classement en carrière jusqu’ici, 24e mondial, finale en Masters 1000, deuxième semaine en Grand Chelem, toujours sélectionné avec la France, 11 top 20 ensemble mais surtout plein d’émotions partagées. \nAujourd’hui, nos chemins se séparent, mais l’amitié reste.\nJe suis ton premier supporter. \nMERCI MON AMI pour cette année et demi 😘\n\nJ’ai maintenant une nouvelle montagne à franchir, avec des pentes toujours plus fortes. Je sais que ma totale bonne foi et mon innocence seront prouvées et que je continuerai à faire ce que j’aime le plus. \nJe nous souhaite pleins de matches Rinder-Pouille en 2027 😍 lucaspouille",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg5d6WntaqA/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "8dedce4d763b175d",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "digest-d68ac231546c15",
+   "type": "digest",
+   "version": 1,
+   "playerId": "39864",
+   "player": "M. Landaluce",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-13T18:06:00.000Z",
+   "members": [
+    "quote-2a1752c508ebe3",
+    "quote-33d5d0141b194a",
+    "quote-356616ff9e64d8",
+    "quote-523121e987183c",
+    "quote-cf98e7f654aaa0"
+   ],
+   "memberHash": "b3531a2419f19b59",
+   "digestedAt": "2026-12-14T08:45:24.400Z",
+   "blocks": [
+    {
+     "label": "after winning the NextGen Finals final",
+     "text": "Darwin started a bit tense, and I got better and better.",
+     "from": [
+      "quote-2a1752c508ebe3"
+     ]
+    },
+    {
+     "label": "on congratulating his opponent On his season",
+     "text": "You were a pain in the a** in this tournament and this year, so I can't imagine how good you are going to be in the next tournaments. I wish you a lot of luck for 2027. I know you are going to do great. You are playing really good, so keep the work. Keep doing this well and be humble like you are. You are a great guy, so congratulations.",
+     "from": [
+      "quote-356616ff9e64d8"
+     ]
+    },
+    {
+     "label": "on his grandmother who died during last year's event",
+     "text": "Last year we had a bit of a problem. My grandma passed away during this tournament. But it is not to be sad. We have to celebrate her. She was 100 years old. I am really proud of her, of the family she brought and I want you guys to give her a big round of applause.",
+     "from": [
+      "quote-523121e987183c"
+     ]
+    },
+    {
+     "label": "on family mattering more than his victories",
+     "text": "The least important thing is the victories. The most important thing is having them, having the process and mentality we all got. We're a team, but in a big world, we're united. It's really emotional and really satisfying to work with them and to have that family, so that's the main reward.",
+     "from": [
+      "quote-33d5d0141b194a"
+     ]
+    },
+    {
+     "label": "on hearing his name at big tournaments",
+     "text": "I love to hear my name in the big tournaments.",
+     "from": [
+      "quote-cf98e7f654aaa0"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "d20d540ae26b684c",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "revisedAt": "2026-12-14T09:02:52.834Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-2a1752c508ebe3",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T18:06:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Darwin started a bit tense, and I got better and better,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "SuperSport",
+   "sourceUrl": "https://supersport.com/tennis/news/3cb5f2d0-c50b-4eb6-9c35-2b934449fd0d/-proud-landaluce-wins-atp-s-nextgen-finals-title",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how the NextGen Finals final unfolded",
+   "setting": "after beating Blanch in the NextGen Finals final in Reggio Calabria",
+   "sourceHash": "1aa6406ef971db25",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-cf98e7f654aaa0",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T18:06:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I love to hear my name in the big tournaments,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "SuperSport",
+   "sourceUrl": "https://supersport.com/tennis/news/3cb5f2d0-c50b-4eb6-9c35-2b934449fd0d/-proud-landaluce-wins-atp-s-nextgen-finals-title",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On hearing his name at big tournaments",
+   "setting": "after beating Blanch in the NextGen Finals in Reggio Calabria",
+   "sourceHash": "2740b6a1cde36811",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "revisedAt": "2026-12-14T09:02:52.834Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-b061e4f5cd9fe0",
+   "type": "quote",
+   "playerId": "2838",
+   "opponentId": null,
+   "player": "B. Nakashima",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T17:46:20.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When you win the title, there’s no better feeling, especially when you’re the last person standing and you walk up the steps and you lift the trophy, … Even after I knew I was going to be the year-end No. 1, I was still trying to do my best to win the title here.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/uts-news/nakashima-beats-humbert-in-uts-gothenburg-final-on-the-day-he-is-crowned-2026-uts-champion-868350.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On still chasing the Gothenburg title after clinching No. 1",
+   "setting": "after beating Humbert in the UTS Gothenburg final",
+   "sourceHash": "c198687fdb8eae97",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-50d659b388bbc3",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": "17463",
+   "player": "M. Landaluce",
+   "opponent": "Dar. Blanch",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T17:45:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating Dar. Blanch",
+   "eventKey": "12186363",
+   "won": true,
+   "text": "It was a fantastic day. The whole week was excellent for me",
+   "originalText": "Es war ein fantastischer Tag. Die ganze Woche war für mich hervorragend",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/next-gen-atp-finals-martin-landaluce-sichert-sich-den-titel",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On winning the Next Gen ATP Finals title",
+   "setting": "in his interview after beating Blanch in the final",
+   "sourceHash": "13056a165157cb46",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "quote-40c29ad35aa73f",
+   "type": "quote",
+   "playerId": "1852",
+   "opponentId": null,
+   "player": "V. Vacherot",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T17:40:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think he is world No. 1! He won his two Grand Slam titles. At Roland Garros, granted, Carlos Alcaraz wasn't there, but Jannik Sinner was. At the US Open, Jannik Sinner wasn't there, but Carlos Alcaraz was,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/credit-to-him-for-never-getting-injured-valentin-vacherot-defends-zverev-amid-alcaraz-and-sinner-comparisons",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On whether Zverev deserves his No. 1 ranking",
+   "setting": "in an interview at the Bourg-de-Péage tournament on December 12",
+   "sourceHash": "83d754ee3dbf2df4",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "report-12186363",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "17463",
+   "player": "M. Landaluce",
+   "opponent": "Dar. Blanch",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "final",
+   "eventKey": "12186363",
+   "timestamp": "2026-12-13T17:39:41.751Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-13T17:39:41.751Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way.\n\nLandaluce: W: 19 / UE: 16 | DR: 1.78\n\nBlanch: W: 23 / UE: 0 | DR: 0.56",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "Dar. Blanch",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.78,
+      0.56,
+      "dr"
+     ],
+     [
+      "1st serve in",
+      73,
+      71,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      86,
+      65,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      56,
+      50,
+      "%"
+     ],
+     [
+      "Winners / point",
+      0.15,
+      0.18,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.13,
+      0,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way.",
+   "rating": [
+    "Landaluce: W: 19 / UE: 16 | DR: 1.78",
+    "Blanch: W: 23 / UE: 0 | DR: 0.56"
+   ],
+   "mto": [
+    "Physically, it is something to follow.",
+    "Blanch took a medical timeout at 1–2 in the second set.",
+    "We do not know the reason.",
+    "Maybe something to follow up for the next tournaments of Blanch."
+   ],
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-13T16:10:00.000Z",
+    "sheetHash": "e8c9425e489584aa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 1,
+    "runs": 1,
+    "usage": {
+     "input": 18641,
+     "output": 3212,
+     "calls": 1
+    },
+    "body": "Landaluce was broken only once in the whole final, and his serve carried him to a 4–0, 4–2, 3–4, 4–2 win over Blanch and his first tour-level title at the Next Gen Finals. Blanch was playing the first tour-level final of his career.\n\nLandaluce started at full speed. He broke for 2–0, broke again for 4–0 and took the first set without losing a game. The second set was closer and stayed on serve until 3–2, when Landaluce broke to take it 4–2. Blanch fought back and won the third 4–3. Landaluce answered straight away in the fourth: he broke for 2–1, kept that lead and took the set 4–2.\n\nFor me, his first serve made the difference on this indoor hard court. Landaluce landed 73% of his first serves, well above his 63% average on hard, and won 86% of his first-serve points. Blanch rarely had a way into his service games. Afterwards Landaluce was clearly delighted with both the final and his week: \"It was a fantastic day. The whole week was excellent for me\"\n\nBlanch called the physio early in the second set.\n\nA solid win, with a dominance ratio of 1.78. Despite losing a set, Landaluce dominated on points. The one doubt was the third set, and he settled it at once with the early break in the fourth. He had stopped in the semi-finals in Jeddah, Jinan and Monza, and this time he went all the way."
+   },
+   "fields": {
+    "score": "4-0, 4-2, 3-4, 4-2",
+    "round": "final",
+    "retired": false,
+    "h2h": {
+     "a": 2,
+     "b": 0,
+     "n": 2
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 73,
+      "baseline": 63,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 23
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 86,
+      "won": 37,
+      "total": 43,
+      "baseline": 73,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 23
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret1Won",
+      "value": 35,
+      "won": 17,
+      "total": 49,
+      "baseline": 26,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 23
+     }
+    ],
+    "winner": {
+     "aces": 7,
+     "winners": 19,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 0,
+     "breakPointsFaced": 1,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 5,
+     "winners": 23,
+     "unforcedErrors": 0,
+     "breakPointsSaved": 1,
+     "breakPointsFaced": 6,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186363.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "83bb1f12d0adf165",
+   "publishedAt": "2026-12-13T17:53:58.387Z",
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 4,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "mto-day-2026-12-13",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2026-12-13T16:30:49+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Dar. Blanch",
+   "playerId": "17463",
+   "players": [
+    {
+     "key": "17463",
+     "name": "Dar. Blanch"
+    }
+   ],
+   "text": "Medical timeouts on 13 Dec: Dar. Blanch, 1–2 in set 2.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "72a61c2ce509301e",
+   "publishedAt": "2026-12-13T17:36:25.141Z",
+   "file": "news-ticker/mto-2026.json"
+  },
+  {
+   "id": "quote-9b6c8c5626fda3",
+   "type": "quote",
+   "playerId": "1105",
+   "opponentId": null,
+   "player": "U. Humbert",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T14:31:04.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I saw the clock, and I know you can play from five seconds, so at nine, I served and won the point. He didn’t like it, but I play to win too. That’s the game.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/uts-news/humbert-crushes-auger-aliassime-to-reach-uts-gothenburg-final-nakashima-crowned-year-end-no-1-868337.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On serving quickly to beat the buzzer race",
+   "setting": "after his semi-final win over Auger-Aliassime at UTS Gothenburg",
+   "sourceHash": "14f70d38d562f7ab",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-35639afd01cd44",
+   "type": "quote",
+   "playerId": "39913",
+   "opponentId": null,
+   "player": "A. Blockx",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T14:08:04.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Yesterday, I think it was all a bit too much at once, … I had to get used a bit to the conditions. Holger played really, really well, I think almost a perfect match. I didn’t worry too much. I was like, maybe I have to use my cards a bit better or play different in certain moments. And today, I think I handled that a lot better.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/uts-news/blockx-bounces-back-to-claim-first-uts-win-against-griekspoor-in-gothenburg-868325.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On bouncing back from his UTS debut loss",
+   "setting": "after beating Griekspoor at UTS Gothenburg on Sunday",
+   "sourceHash": "a37f0d33fe055b28",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "ig-18137199463704680",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "reaction",
+   "playerId": "38839",
+   "player": "Kumstat",
+   "timestamp": "2026-12-13T10:37:20+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "An unforgettable week at the Next Gen Finals. Not the ending I wanted, but a lot to take with me. Well played, Darwin Blanch. Thanks to my team and to the ATP Tour for an amazing experience. Thank you all for the support. Thanks everyone for the support. Back to work.",
+   "originalText": "An unforgettable week at nextgenfinals. Not the ending I wanted, but a lot to take with me. Well played blanchdarwin.\n\nThanks to my team and to atptour for an amazing experience.\n\nThank you all for the support ❤️\nDíky všem za podporu 🇨🇿\n\nBack to work 💪\n\n📸 atptour nextgenfinals",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg4rjP_iPdk/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "9d689663d30f2e0f",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "quote-54d88ab0fa0937",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T09:27:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I missed the clay-court season this year, so I'm really looking forward to it now",
+   "originalText": "Ich habe dieses Jahr die Sandplatzsaison verpasst, daher freue ich mich jetzt sehr auf sie",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/carlos-alcaraz-gewinnt-showkampf-und-verraet-ziele-fuer-die-neue-saison",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On returning to clay after missing this year's swing",
+   "settingTried": true,
+   "sourceHash": "2aa6c248c5c9f571",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "conditions-2793-2026-12-12",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-13T06:41:42.123Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals - Jeddah after 14 matches: service games held 81% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.4 aces a match, 0 of 50 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "9b581ffea08c9d05",
+   "publishedAt": "2026-12-12T20:21:36.106Z",
+   "revisedAt": "2026-12-13T19:39:18.634Z",
+   "revision": 35,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "quote-cbb27ede263a0c",
+   "type": "quote",
+   "playerId": "358",
+   "opponentId": null,
+   "player": "N. Borges",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T06:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Please, stop complaining.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/stan-wawrinkas-farewell-takes-hilarious-turn-as-nuno-borges-finds-himself-being-penalised-by-his-girlfriend",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "92d70c2c9a2644ed",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "topic": "On people complaining",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-33d5d0141b194a",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The least important thing is the victories, … The most important thing is having them [family], having the process and mentality we all got. We're a team, but in a big world, we're united. It's really emotional and really satisying to work with them and to have that family, so that's the main reward.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/landaluce-blanch-next-gen-atp-finals-2026-final-sunday",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On family mattering more than his victories",
+   "sourceHash": "a2263ced61e2a2ef",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-356616ff9e64d8",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "You were a pain in the a** in this tournament and this year, so I can’t imagine how good you are going to be in the next tournaments, … I wish you a lot of luck for 2027. I know you are going to do great. You are playing really good, so keep the work. Keep doing this well and be humble like you are. You are a great guy, so congratulations.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/landaluce-next-gen-atp-finals-2026-reaction-sunday",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On congratulating and praising his opponent's season",
+   "sourceHash": "5aa565814e1896dc",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-523121e987183c",
+   "type": "quote",
+   "playerId": "39864",
+   "opponentId": null,
+   "player": "M. Landaluce",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-13T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Last year we had a bit of a problem. My grandma passed away during this tournament. But it is not to be sad, … We have to celebrate her. She was 100 years old. I am really proud of her, of the family she brought and I want you guys to give her a big round of applause.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/landaluce-next-gen-atp-finals-2026-reaction-sunday",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his grandmother who died during last year's tournament",
+   "sourceHash": "e5d3e8d4a37a133b",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "report-12186216",
+   "type": "report",
+   "playerId": "17463",
+   "opponentId": "38839",
+   "player": "Dar. Blanch",
+   "opponent": "J. Kumstat",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12186216",
+   "timestamp": "2026-12-12T21:32:39.789Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-12T21:32:39.789Z"
+   },
+   "category": "Statistics",
+   "text": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.\n\nBlanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10\n\nKumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91",
+   "ms": {
+    "a": "Dar. Blanch",
+    "b": "J. Kumstat",
+    "sets": [
+     [
+      1,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.1,
+      0.91,
+      "dr"
+     ],
+     [
+      "Serve quality",
+      8.2,
+      8.9,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      36,
+      40,
+      "%"
+     ],
+     [
+      "1st serve in",
+      57,
+      63,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      77,
+      81,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      66,
+      50,
+      "%"
+     ],
+     [
+      "Return quality",
+      6.2,
+      6,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      33,
+      21,
+      "0"
+     ],
+     [
+      "Ratio W/UE",
+      1.54,
+      0.9,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.15,
+      0.2,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.1,
+      0.22,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.",
+   "rating": [
+    "Blanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10",
+    "Kumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91"
+   ],
+   "shotStats": {
+    "p1": {
+     "performance": 7.2,
+     "serveQuality": 8.9,
+     "unreturnedPct": 40,
+     "firstInPct": 63,
+     "firstWonPct": 80,
+     "secondWonPct": 50,
+     "secondSpeed": 172,
+     "returnQuality": 6,
+     "fhWinners": 11,
+     "bhWinners": 4,
+     "fhUnforced": 18,
+     "bhUnforced": 8,
+     "forcedErrors": 20,
+     "baselineWon": 21,
+     "under9Won": 60,
+     "over9Won": 4,
+     "bpWon": [
+      1,
+      3
+     ],
+     "netWon": [
+      13,
+      19
+     ]
+    },
+    "p2": {
+     "performance": 7.6,
+     "serveQuality": 8.2,
+     "unreturnedPct": 36,
+     "firstInPct": 57,
+     "firstWonPct": 77,
+     "secondWonPct": 66,
+     "secondSpeed": 166,
+     "returnQuality": 6.2,
+     "fhWinners": 13,
+     "bhWinners": 2,
+     "fhUnforced": 4,
+     "bhUnforced": 8,
+     "forcedErrors": 25,
+     "baselineWon": 33,
+     "under9Won": 67,
+     "over9Won": 2,
+     "bpWon": [
+      2,
+      5
+     ],
+     "netWon": [
+      5,
+      9
+     ]
+    },
+    "postedAt": "2026-12-12T21:57:13.000Z",
+    "readAt": "2026-12-13T07:55:06.188Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131871019480633370",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 0
+    }
+   },
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-12T20:10:00.000Z",
+    "sheetHash": "2046d164e669846c",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37926,
+     "output": 3376,
+     "calls": 2
+    },
+    "retryWhy": [
+     "score \"3-3\" is not on the sheet"
+    ],
+    "body": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final."
+   },
+   "fields": {
+    "score": "1-4, 4-1, 4-3, 4-2",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "facts": {
+     "fromSetDown": true
+    },
+    "winner": {
+     "aces": 5,
+     "winners": 20,
+     "unforcedErrors": 13,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 11,
+     "winners": 26,
+     "unforcedErrors": 29,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186216.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "cc6da8c6106501fd",
+   "publishedAt": "2026-12-12T21:46:32.023Z",
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 6,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "ig-18054259736817462",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "comeback",
+   "playerId": "567",
+   "player": "Nava",
+   "timestamp": "2026-12-12T21:30:11+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Happy to be back on court. See you soon",
+   "originalText": "Happy to be back on court🤟🏼see you soon",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg3ReDumGCV/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "f949af1bf0ab217f",
+   "publishedAt": "2026-12-13T20:02:32.510Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "report-12186217",
+   "type": "report",
+   "playerId": "39864",
+   "opponentId": "37897",
+   "player": "M. Landaluce",
+   "opponent": "R. Sakamoto",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "stage": "main draw",
+   "round": "semi-finals",
+   "eventKey": "12186217",
+   "timestamp": "2026-12-12T19:50:19.094Z",
+   "timestampKind": "observed",
+   "observed": {
+    "endedAt": "2026-12-12T19:50:19.094Z"
+   },
+   "category": "Statistics",
+   "text": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.\n\nLandaluce: performance rating 8.0 | W: 18 / UE: 16 | DR: 1.44\n\nSakamoto: performance rating 6.9 | W: 13 / UE: 28 | DR: 0.69",
+   "ms": {
+    "a": "M. Landaluce",
+    "b": "R. Sakamoto",
+    "sets": [
+     [
+      4,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "rows": [
+     [
+      "Dominance ratio",
+      1.44,
+      0.69,
+      "dr"
+     ],
+     [
+      "Serve quality",
+      8.8,
+      8.5,
+      "1"
+     ],
+     [
+      "Unreturned serves",
+      36,
+      28,
+      "%"
+     ],
+     [
+      "1st serve in",
+      71,
+      64,
+      "%"
+     ],
+     [
+      "1st serve points won",
+      80,
+      70,
+      "%"
+     ],
+     [
+      "2nd serve points won",
+      60,
+      50,
+      "%"
+     ],
+     [
+      "Return quality",
+      7.9,
+      7.2,
+      "1"
+     ],
+     [
+      "Baseline points won",
+      45,
+      28,
+      "0"
+     ],
+     [
+      "Ratio W/UE",
+      1.13,
+      0.46,
+      "2"
+     ],
+     [
+      "Winners / point",
+      0.13,
+      0.09,
+      "2"
+     ],
+     [
+      "Unforced / point",
+      0.11,
+      0.2,
+      "2",
+      1
+     ]
+    ]
+   },
+   "baseText": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final.",
+   "rating": [
+    "Landaluce: performance rating 8.0 | W: 18 / UE: 16 | DR: 1.44",
+    "Sakamoto: performance rating 6.9 | W: 13 / UE: 28 | DR: 0.69"
+   ],
+   "shotStats": {
+    "p1": {
+     "performance": 8,
+     "serveQuality": 8.8,
+     "unreturnedPct": 36,
+     "firstInPct": 71,
+     "firstWonPct": 80,
+     "secondWonPct": 60,
+     "secondSpeed": 162,
+     "returnQuality": 7.9,
+     "fhWinners": 7,
+     "bhWinners": 4,
+     "fhUnforced": 12,
+     "bhUnforced": 8,
+     "forcedErrors": 25,
+     "baselineWon": 45,
+     "under9Won": 74,
+     "over9Won": 5,
+     "bpWon": [
+      3,
+      5
+     ],
+     "netWon": [
+      1,
+      4
+     ]
+    },
+    "p2": {
+     "performance": 6.9,
+     "serveQuality": 8.5,
+     "unreturnedPct": 28,
+     "firstInPct": 64,
+     "firstWonPct": 70,
+     "secondWonPct": 50,
+     "secondSpeed": 176,
+     "returnQuality": 7.2,
+     "fhWinners": 12,
+     "bhWinners": 4,
+     "fhUnforced": 14,
+     "bhUnforced": 16,
+     "forcedErrors": 29,
+     "baselineWon": 28,
+     "under9Won": 63,
+     "over9Won": 1,
+     "bpWon": [
+      0,
+      3
+     ],
+     "netWon": [
+      14,
+      17
+     ]
+    },
+    "postedAt": "2026-12-12T21:46:58.000Z",
+    "readAt": "2026-12-13T07:55:06.188Z",
+    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
+    "sourceUrl": "https://x.com/ATP_Entry/status/2131868439056879652",
+    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
+    "wue": {
+     "compared": 4,
+     "maxDiff": 5
+    }
+   },
+   "composed": {
+    "version": 4,
+    "rules": 8,
+    "at": "2026-12-12T18:10:00.000Z",
+    "sheetHash": "97c0fff9111f9bfa",
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "tries": 2,
+    "runs": 1,
+    "usage": {
+     "input": 37660,
+     "output": 3430,
+     "calls": 2
+    },
+    "retryWhy": [
+     "\"career\" — nothing on the sheet says it",
+     "\"never broken\" without the serving performance it belongs to"
+    ],
+    "body": "Landaluce made a perfect start against Sakamoto, was pulled back to one set all and then took the next two sets to win 4–0, 3–4, 4–2, 4–3 and reach the final of the Next Gen Finals.\n\nThe first set was all his. He broke for 2–0, broke again for 4–0 and did not drop a game. Sakamoto answered in the second. Nobody broke, both players held all the way to the tiebreak, and Sakamoto won it to level at one set all.\n\nLandaluce reacted straight away. He broke in the opening game of the third set and served it out 4–2. The fourth set had no break either, but this time Landaluce was the better player in the tiebreak and closed out the match.\n\nFor me, his serve is what carried him through the middle of the match. Sakamoto never got a look at his first serve: Landaluce landed 71% of them and won 80% of his first-serve points, well above his usual 72%. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA solid win, with a 1.44 dominance ratio: despite the four sets, Landaluce dominated on points. He came to this event after reaching the semi-finals in Jinan and in Monza, and this time he has gone one step further, into his first tour-level final."
+   },
+   "fields": {
+    "score": "4-0, 3-4, 4-2, 4-3",
+    "round": "semi-finals",
+    "retired": false,
+    "h2h": {
+     "a": 1,
+     "b": 0,
+     "n": 1
+    },
+    "standouts": [
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstIn",
+      "value": 71,
+      "baseline": 63,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 23
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "firstWon",
+      "value": 80,
+      "won": 40,
+      "total": 50
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "breakPoints",
+      "saved": 3,
+      "faced": 3
+     }
+    ],
+    "winner": {
+     "aces": 8,
+     "winners": 18,
+     "unforcedErrors": 16,
+     "breakPointsSaved": 3,
+     "breakPointsFaced": 3,
+     "breakPointsSource": "box score"
+    },
+    "loser": {
+     "aces": 2,
+     "winners": 13,
+     "unforcedErrors": 28,
+     "breakPointsSaved": 2,
+     "breakPointsFaced": 5,
+     "breakPointsSource": "box score"
+    }
+   },
+   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
+   "sourceUrl": "pbp/12186217.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "eca4d1af417003a6",
+   "publishedAt": "2026-12-12T20:21:36.106Z",
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 7,
+   "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "ig-18099966650276685",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "reaction",
+   "playerId": "38264",
+   "player": "Cina",
+   "timestamp": "2026-12-12T17:58:37+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "A special experience at the Next Gen Finals. Not the result I was hoping for, but a lot to take away from this week! Thank you all for the incredible support, it was wonderful playing in Italy. Thanks to my team and to the organization. Time to get back to work and come back stronger next season.",
+   "originalText": "A special experience at the Next Gen Finals. Not the result I was hoping for, but a lot to take away from this week! Thank you all for the incredible support, it was wonderful playing in Italy 🇮🇹❤️\nThanks to my team ❤️ and to the organization nextgenfinals \n\nTime to get back to work and come back stronger next season 💪🏻",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg25QazAF6g/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "8a8d5c57791bca99",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "quote-5c3ad6b2fae763",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-12T17:09:25.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "get back into form a little",
+   "originalText": "volver un poco a la forma",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261212/1004262263/alcaraz-fija-prioridad-2027-preparado.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how the São Paulo exhibition helps his form",
+   "setting": "in São Paulo, before his exhibition against Guto Miguel",
+   "sourceHash": "88ec3cd6124c765e",
+   "publishedAt": "2026-12-13T04:52:11.707Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "ig-18228011821341976",
+   "type": "instagram",
+   "category": "Injuries",
+   "topic": "injury",
+   "playerId": "1096",
+   "player": "Majchrzak",
+   "timestamp": "2026-12-12T13:02:45+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Tennis Show - whoever wasn't with us yesterday has something to regret! Last evening I had the chance to try myself in a completely new role - this time as the umpire of a doubles match between my national team colleagues - so you understand that the players were very demanding 😂 The Polish Tennis Association created a great event, both for us, the people who had the chance to co-create it, and for the fans. I'm glad I could be part of it and thank you for coming in such numbers and for the amazing atmosphere. I also had the chance to meet an exceptional artist, Przemysław Kozłowski, who made me a tennis racquet out of matches. It's incredible how many beautiful things can come from passion, patience and commitment. Thank you for this meeting and the remarkable gift, which will certainly find a special place in my home. It is exactly such gestures and meetings that have the greatest value. And I'm going back to rehabilitation and working consistently so that at the next events I can appear in my favourite role - as a player 🎾",
+   "originalText": "LOTTO Tennis Show- ten, kogo wczoraj z nami zabrakło, ma czego żałować!\n\nPodczas wczorajszego wieczoru miałem okazję sprawdzić się w zupełnie nowej roli- tym razem jako sędzia spotkania deblowego moich kolegów z reprezentacji- więc sami rozumiecie, że zawodnicy byli bardzo wymagający 😂 \n\nPolski Związek Tenisowy i LOTTO stworzyli świetne wydarzenie, zarówno dla nas, osób, które miały okazję je współtworzyć, jak i dla kibiców. Cieszę się, że mogłem być jego częścią i dziękuję Wam za tak liczną obecność i niesamowitą atmosferę.\n\nMiałem również okazję poznać wyjątkowego artystę Przemysława Kozłowskiego, który przygotował dla mnie rakietę tenisową wykonaną z zapałek. Niesamowite, ile pięknych rzeczy może powstać z pasji, cierpliwości i zaangażowania. Dziękuję za to spotkanie i niezwykły prezent, który z pewnością znajdzie wyjątkowe miejsce w moim domu. To właśnie takie gesty i spotkania mają największą wartość.\n\nA ja wracam do rehabilitacji i konsekwentnie pracuję nad tym, żeby podczas kolejnych wydarzeń pojawić się już w swojej ulubionej roli- zawodnika🎾\n\npzt_tenis lotto.pl totalizator_sportowy ministerstwo_sportuiturystyki tenismagazyn nowalijkapl royalwatch.pl [ambasador/ płatne współprace] \n\n📸 michaljedrzejewskiphotographer",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg2XZhfjWJG/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "c32a403d266ebe21",
+   "publishedAt": "2026-12-14T09:02:52.834Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "injury-1096-2026-10-18",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Majchrzak",
+   "playerId": "1096",
+   "players": [
+    {
+     "key": "1096",
+     "name": "Majchrzak"
+    }
+   ],
+   "timestamp": "2026-12-12T13:02:45+0000",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "wd-2026-european-open-1096",
+    "ig-18403809370165729",
+    "ig-18121138327826902",
+    "ig-18228011821341976"
+   ],
+   "head": "Injury watch, Majchrzak: 4 signs in 8 weeks",
+   "lines": [
+    "18 Oct, Brussels: withdrew (knee).",
+    "24 Nov: wrote on Instagram: \"One day at a time\".",
+    "2 Dec: wrote on Instagram: \"I am using my free time during the rehabilitation period to develop new skills\".",
+    "12 Dec: wrote on Instagram: \"Tennis Show - whoever wasn't with us yesterday has something to regret\"."
+   ],
+   "text": "Injury watch, Majchrzak: 4 signs in 8 weeks. 18 Oct, Brussels: withdrew (knee). 24 Nov: wrote on Instagram: \"One day at a time\". 2 Dec: wrote on Instagram: \"I am using my free time during the rehabilitation period to develop new skills\". 12 Dec: wrote on Instagram: \"Tennis Show - whoever wasn't with us yesterday has something to regret\".",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "633d82270e137fec",
+   "publishedAt": "2026-12-09T23:58:00.162Z",
+   "revisedAt": "2026-12-14T09:02:52.834Z",
+   "revision": 1,
+   "file": "news-ticker/injuries-2026.json"
+  },
+  {
+   "id": "conditions-2793-2026-12-11",
+   "type": "conditions",
+   "category": "Conditions",
+   "tournament": "Next Gen Finals - Jeddah",
+   "tournamentKey": "2793",
+   "season": "2026",
+   "timestamp": "2026-12-11T23:26:11.481Z",
+   "timestampKind": "observed (last match of the day)",
+   "text": "Next Gen Finals - Jeddah after 12 matches: service games held 80% (earlier editions 79%), first-serve points won 75% (earlier editions 73%), 12.3 aces a match, 0 of 42 sets to a tiebreak. Indoors.",
+   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "bef49fed90c26ec4",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-12T02:23:15.389Z",
-   "revision": 36,
+   "revisedAt": "2026-12-13T19:39:18.634Z",
+   "revision": 40,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -317,7 +1748,7 @@
    "opponentId": "32558",
    "player": "Dar. Blanch",
    "opponent": "J. J. Schwaerzler",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -553,10 +1984,10 @@
    "sourceUrl": "pbp/12185246.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "0f0629d7af0fc02f",
+   "sourceHash": "fe0c88f1066c1f4f",
    "publishedAt": "2026-12-11T22:20:59.673Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 6,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 9,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -618,7 +2049,7 @@
    "opponentId": "38264",
    "player": "M. Landaluce",
    "opponent": "F. Cina",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -819,10 +2250,10 @@
       "value": 39,
       "won": 14,
       "total": 36,
-      "baseline": 25,
+      "baseline": 26,
       "scope": "last52",
       "surface": "Hard",
-      "n": 21
+      "n": 23
      }
     ],
     "winner": {
@@ -846,10 +2277,10 @@
    "sourceUrl": "pbp/12185251.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "95a7fc5ff87fa0f2",
+   "sourceHash": "e14601480980418c",
    "publishedAt": "2026-12-11T20:23:24.004Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 4,
+   "revisedAt": "2026-12-13T21:02:29.614Z",
+   "revision": 8,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -973,7 +2404,7 @@
    "opponentId": "68751",
    "player": "R. Sakamoto",
    "opponent": "M. Kouame",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -1179,9 +2610,9 @@
       "tone": null,
       "metric": "firstIn",
       "value": 54,
-      "baseline": 62,
+      "baseline": 63,
       "scope": "last52",
-      "surface": "All",
+      "surface": "Hard",
       "n": 15
      },
      {
@@ -1193,7 +2624,7 @@
       "total": 28,
       "baseline": 73,
       "scope": "last52",
-      "surface": "All",
+      "surface": "Hard",
       "n": 15
      },
      {
@@ -1201,6 +2632,18 @@
       "tone": "bad",
       "metric": "watch",
       "of": "firstIn"
+     },
+     {
+      "player": "winner",
+      "tone": "good",
+      "metric": "ret2Won",
+      "value": 54,
+      "won": 14,
+      "total": 26,
+      "baseline": 44,
+      "scope": "last52",
+      "surface": "Hard",
+      "n": 15
      }
     ],
     "winner": {
@@ -1224,10 +2667,10 @@
    "sourceUrl": "pbp/12185248.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "53cc77e0f4d18e86",
+   "sourceHash": "8bf7c1f6be17371a",
    "publishedAt": "2026-12-11T15:38:25.274Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 5,
+   "revisedAt": "2026-12-13T17:53:58.387Z",
+   "revision": 8,
    "file": "news-ticker/2793-2026.json"
   },
   {
@@ -1237,7 +2680,7 @@
    "opponentId": "69812",
    "player": "J. Kumstat",
    "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
+   "tournament": "Next Gen Finals - Jeddah",
    "tournamentKey": "2793",
    "season": "2026",
    "stage": "main draw",
@@ -1483,2599 +2926,9 @@
    "sourceUrl": "pbp/12185250.json",
    "language": "en",
    "translated": false,
-   "sourceHash": "a25dcdfac6ae34b0",
+   "sourceHash": "7440338851a725a8",
    "publishedAt": "2026-12-11T14:14:24.316Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 3,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "conditions-2793-2026-12-10",
-   "type": "conditions",
-   "category": "Conditions",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "timestamp": "2026-12-11T08:14:20.801Z",
-   "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 8 matches: service games held 80% (earlier editions 79%), first-serve points won 74% (earlier editions 73%), 12.8 aces a match, 0 of 28 sets to a tiebreak. Indoors.",
-   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "53c7bff6a6281f35",
-   "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 45,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "holds-2793-2026-12-10",
-   "type": "fact",
-   "category": "Facts of the week",
-   "tournament": "Next Gen Finals - Jeddah",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "timestamp": "2026-12-11T08:14:20.801Z",
-   "timestampKind": "observed (last match of the day)",
-   "player": "Kumstat",
-   "playerId": "38839",
-   "players": [
-    {
-     "key": "38839",
-     "name": "Kumstat"
-    },
-    {
-     "key": "39864",
-     "name": "Landaluce"
-    },
-    {
-     "key": "17463",
-     "name": "Dar. Blanch"
-    },
-    {
-     "key": "38264",
-     "name": "Cina"
-    },
-    {
-     "key": "69812",
-     "name": "Basile"
-    },
-    {
-     "key": "37897",
-     "name": "Sakamoto"
-    },
-    {
-     "key": "32558",
-     "name": "Schwaerzler"
-    },
-    {
-     "key": "68751",
-     "name": "Kouame"
-    }
-   ],
-   "text": "Service holds at the Next Gen Finals - Jeddah so far, the field: Kumstat 16/16, Landaluce 17/18, Dar. Blanch 17/20, Cina 19/24, Basile 17/22, Sakamoto 11/16, Schwaerzler 13/19, Kouame 15/22 (the field 80%).",
-   "basis": "our box scores this week",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "0f990e79c9ec74eb",
-   "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-11T09:13:58.379Z",
-   "revision": 32,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-72e57202f2c1ec",
-   "type": "quote",
-   "playerId": "2846",
-   "opponentId": null,
-   "player": "F. Tiafoe",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-11T04:40:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Tommy and I have fought great battles on the tennis court … Now we'll see who adapts better to pickleball",
-   "originalText": "Tommy y yo hemos librado grandes batallas en la pista de tenis … Ahora veremos quién se adapta mejor al pickleball",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Mundo Deportivo",
-   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261211/1004261681/frances-tiafoe-tommy-paul-desafian-partido-pickleball.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On facing Tommy Paul at the Pickleball Slam",
-   "settingTried": true,
-   "sourceHash": "3253e95af5d3d018",
-   "publishedAt": "2026-12-11T22:20:59.673Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-f88642706148cc",
-   "type": "quote",
-   "playerId": "1894",
-   "opponentId": null,
-   "player": "T. Paul",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-11T04:40:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Frances and I have played some memorable matches over the years, but I have a feeling this one is going to be just as close. She may be bluffing now, but we'll see who everyone is talking about when the last point is played",
-   "originalText": "Frances y yo hemos disputado algunos partidos memorables a lo largo de los años, pero tengo la sensación de que este va a ser igual de reñido. Puede que ahora esté fanfarroneando, pero ya veremos de quién habla todo el mundo cuando se juegue el último punto",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Mundo Deportivo",
-   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261211/1004261681/frances-tiafoe-tommy-paul-desafian-partido-pickleball.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his pickleball match against Frances Tiafoe",
-   "setting": "in a statement announcing the Pickleball Slam in California",
-   "sourceHash": "0c9bd1bfee6cd02a",
-   "publishedAt": "2026-12-11T22:20:59.673Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-edb1bdabf4f775",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T22:32:33.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "These are matches that are decided on a few points. I was less consistent on serve: I’m working on it and I have to improve.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals/landaluce-beats-blanch-to-reach-next-gen-atp-finals-semi-finals-as-schwaerzler-knocks-out-cina-868246.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his narrow loss and inconsistent serve",
-   "setting": "after his loss to Schwaerzler at the Next Gen ATP Finals",
-   "sourceHash": "74bd1be0a9018da6",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185252",
-   "type": "report",
-   "playerId": "39864",
-   "opponentId": "17463",
-   "player": "M. Landaluce",
-   "opponent": "Dar. Blanch",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185252",
-   "timestamp": "2026-12-10T21:55:58.316Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-10T21:55:58.316Z"
-   },
-   "category": "Statistics",
-   "text": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour.\n\nLandaluce: performance rating 8.3 | W: 18 / UE: 12 | DR: 1.23\n\nBlanch: performance rating 7.4 | W: 19 / UE: 15 | DR: 0.81",
-   "ms": {
-    "a": "M. Landaluce",
-    "b": "Dar. Blanch",
-    "sets": [
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      3
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.23,
-      0.81,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.8,
-      9.1,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      33,
-      28,
-      "%"
-     ],
-     [
-      "1st serve in",
-      78,
-      81,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      78,
-      72,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      46,
-      33,
-      "%"
-     ],
-     [
-      "Return quality",
-      7.8,
-      7.4,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      33,
-      27,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.5,
-      1.27,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.17,
-      0.18,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.11,
-      0.14,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour.",
-   "rating": [
-    "Landaluce: performance rating 8.3 | W: 18 / UE: 12 | DR: 1.23",
-    "Blanch: performance rating 7.4 | W: 19 / UE: 15 | DR: 0.81"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 8.3,
-     "serveQuality": 8.8,
-     "unreturnedPct": 33,
-     "firstInPct": 78,
-     "firstWonPct": 78,
-     "secondWonPct": 46,
-     "secondSpeed": 166,
-     "returnQuality": 7.8,
-     "fhWinners": 8,
-     "bhWinners": 3,
-     "fhUnforced": 9,
-     "bhUnforced": 2,
-     "forcedErrors": 17,
-     "baselineWon": 33,
-     "under9Won": 52,
-     "over9Won": 7,
-     "bpWon": [
-      2,
-      4
-     ],
-     "netWon": [
-      6,
-      7
-     ]
-    },
-    "p2": {
-     "performance": 7.4,
-     "serveQuality": 9.1,
-     "unreturnedPct": 28,
-     "firstInPct": 81,
-     "firstWonPct": 72,
-     "secondWonPct": 33,
-     "secondSpeed": 169,
-     "returnQuality": 7.4,
-     "fhWinners": 11,
-     "bhWinners": 2,
-     "fhUnforced": 6,
-     "bhUnforced": 8,
-     "forcedErrors": 26,
-     "baselineWon": 27,
-     "under9Won": 46,
-     "over9Won": 2,
-     "bpWon": [
-      0,
-      3
-     ],
-     "netWon": [
-      7,
-      9
-     ]
-    },
-    "postedAt": "2026-12-11T15:02:58.000Z",
-    "readAt": "2026-12-12T03:38:58.975Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2131404380217721058",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 1
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-10T20:45:00.000Z",
-    "sheetHash": "468e18f9ee87e097",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 37340,
-     "output": 4947,
-     "calls": 2
-    },
-    "retryWhy": [
-     "4 percentages and quality figures (at most 3: one number per idea, never two numbers for the same thing)",
-     "\"never broken\" without the serving performance it belongs to"
-    ],
-    "body": "Blanch never found a way through Landaluce's serve at the Next Gen Finals in Jeddah, and one break in each of the first two sets was enough for Landaluce to win 4–1, 4–2, 4–3.\n\nLandaluce arrived in good form, after reaching the semi-finals in Jinan and in Monza. Blanch was playing the event for the first time. The first set stayed on serve until Landaluce broke for 3–1, and he held from there to take it 4–1. In the second he broke in the very first game, and that single break carried him to 4–2.\n\nThe third set was the closest of the match, with no break on either side. Landaluce kept holding thanks to his first serve, which went in time after time. Across the match he landed 78% of his first serves, well above his usual level on hard. He took the third set 4–3.\n\nFor me, the real step forward this week is what Landaluce did once that first serve was in. In his first match against Schwaerzler it gave him far fewer free points. Here he won 78% of his first-serve points. He served particularly well and was never broken, saving all three break points he faced (3/3).\n\nA clear win, with the trend going the right way: his serve looks sharper from one match to the next, and that gives him a strong base for the rest of the week in Jeddah. He plays Cina in his next match, a player he has never met on the tour."
-   },
-   "fields": {
-    "score": "4-1, 4-2, 4-3",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstIn",
-      "value": 78,
-      "baseline": 63,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 21
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 78,
-      "won": 36,
-      "total": 46
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "breakPoints",
-      "saved": 3,
-      "faced": 3
-     }
-    ],
-    "winner": {
-     "aces": 7,
-     "winners": 18,
-     "unforcedErrors": 12,
-     "breakPointsSaved": 3,
-     "breakPointsFaced": 3,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 5,
-     "winners": 19,
-     "unforcedErrors": 15,
-     "breakPointsSaved": 2,
-     "breakPointsFaced": 4,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185252.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "fdbb4e6f67050526",
-   "publishedAt": "2026-12-10T22:24:07.673Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 4,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "report-12185247",
-   "type": "report",
-   "playerId": "32558",
-   "opponentId": "38264",
-   "player": "J. J. Schwaerzler",
-   "opponent": "F. Cina",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185247",
-   "timestamp": "2026-12-10T20:21:26.351Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-10T20:21:26.351Z"
-   },
-   "category": "Statistics",
-   "text": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve.\n\nSchwaerzler: performance rating 7.4 | W: 32 / UE: 25 | DR: 1.02\n\nCina: performance rating 7.3 | W: 22 / UE: 28 | DR: 0.98",
-   "ms": {
-    "a": "J. J. Schwaerzler",
-    "b": "F. Cina",
-    "sets": [
-     [
-      4,
-      3
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      2,
-      4
-     ],
-     [
-      4,
-      1
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.02,
-      0.98,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.8,
-      7.8,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      37,
-      25,
-      "%"
-     ],
-     [
-      "1st serve in",
-      60,
-      68,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      73,
-      69,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      47,
-      46,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.6,
-      6.8,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      34,
-      32,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.28,
-      0.79,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.21,
-      0.15,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.17,
-      0.19,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve.",
-   "rating": [
-    "Schwaerzler: performance rating 7.4 | W: 32 / UE: 25 | DR: 1.02",
-    "Cina: performance rating 7.3 | W: 22 / UE: 28 | DR: 0.98"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.3,
-     "serveQuality": 7.8,
-     "unreturnedPct": 25,
-     "firstInPct": 68,
-     "firstWonPct": 69,
-     "secondWonPct": 46,
-     "secondSpeed": 163,
-     "returnQuality": 6.8,
-     "fhWinners": 13,
-     "bhWinners": 6,
-     "fhUnforced": 16,
-     "bhUnforced": 11,
-     "forcedErrors": 16,
-     "baselineWon": 32,
-     "under9Won": 68,
-     "over9Won": 7,
-     "bpWon": [
-      2,
-      6
-     ],
-     "netWon": [
-      20,
-      24
-     ]
-    },
-    "p2": {
-     "performance": 7.4,
-     "serveQuality": 8.8,
-     "unreturnedPct": 37,
-     "firstInPct": 60,
-     "firstWonPct": 73,
-     "secondWonPct": 47,
-     "secondSpeed": 169,
-     "returnQuality": 6.6,
-     "fhWinners": 13,
-     "bhWinners": 5,
-     "fhUnforced": 13,
-     "bhUnforced": 10,
-     "forcedErrors": 28,
-     "baselineWon": 34,
-     "under9Won": 73,
-     "over9Won": 3,
-     "bpWon": [
-      3,
-      4
-     ],
-     "netWon": [
-      8,
-      9
-     ]
-    },
-    "postedAt": "2026-12-11T15:01:36.000Z",
-    "readAt": "2026-12-12T03:38:58.975Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2131404038440620342",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 0
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-10T18:40:00.000Z",
-    "sheetHash": "b08084aace04e122",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 1,
-    "runs": 1,
-    "usage": {
-     "input": 18788,
-     "output": 2960,
-     "calls": 1
-    },
-    "body": "Schwaerzler is off to a winning start at his first Next Gen Finals after beating Cina 4–3, 4–3, 2–4, 4–1 in Jeddah, in a match where very little separated the two players. He had played only 6 tour-level main-draw matches before this one, but he came in with two titles this season, in Grodzisk Mazowiecki and Kigali.\n\nThe first two sets were decided without a single break. Both players held all the way to the tiebreak each time, and both times it was Schwaerzler who won it to take the set 4–3.\n\nCina was not done yet. The third set stayed on serve until he broke for 4–2 and took it, his first real chance of getting back into the match.\n\nWhat I liked most is how Schwaerzler answered in the fourth set. He broke in the opening game and Cina broke straight back, but Schwaerzler broke again right away for 2–1. One more break for 4–1 and he served it out, after taking 3 of his 4 break points in the fourth set.\n\nA mentally strong win from Schwaerzler, who reacted at once each time Cina came at him, in a match as close as the 1.02 dominance ratio shows. Next is Blanch, who beat Cina in four sets after losing the first, in what will be their first meeting on the tour. Blanch won 85% of his first-serve points against Cina, so his serve is the first thing Schwaerzler will have to solve."
-   },
-   "fields": {
-    "score": "4-3, 4-3, 2-4, 4-1",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "winnersErrors",
-      "winners": 32,
-      "unforcedErrors": 25
-     }
-    ],
-    "winner": {
-     "aces": 14,
-     "winners": 32,
-     "unforcedErrors": 25,
-     "breakPointsSaved": 4,
-     "breakPointsFaced": 6,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 3,
-     "winners": 22,
-     "unforcedErrors": 28,
-     "breakPointsSaved": 1,
-     "breakPointsFaced": 4,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185247.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "d4661e931f7aa55f",
-   "publishedAt": "2026-12-10T20:40:32.887Z",
-   "revisedAt": "2026-12-12T03:57:08.472Z",
-   "revision": 4,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-b954c19311e31b",
-   "type": "quote",
-   "playerId": "1759",
-   "opponentId": null,
-   "player": "A. Fils",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T17:25:17.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Ivanisevic helps me so much every day, on and off the court … After that complicated 2025 I had to change everything",
-   "originalText": "Ivanisevic mi aiuta moltissimo ogni giorno, dentro e fuori dal campo … Dopo quel 2025 complicato dovevo cambiare tutto",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/10/fils-a-mauritius-condizioni-perfette-per-prepararsi-per-laustralian-open-nel-2027-vorrei-tornare-a-torino/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "33a29f2528c8556f",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "topic": "On Ivanisevic's help after a difficult 2025",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d8f410eb883f99",
-   "type": "quote",
-   "playerId": "372",
-   "opponentId": null,
-   "player": "F. Cobolli",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T16:50:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Since that final… I have a lot more supporters and I do a lot more things every day",
-   "originalText": "Depuis cette finale…j’ai beau­coup plus de suppor­ters et je fais beau­coup plus de choses chaque jour",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "We Love Tennis",
-   "sourceUrl": "https://www.welovetennis.fr/atp/cobolli-explique-que-sa-vie-a-change-depuis-sa-finale-a-roland-garros-depuis-cette-finalejai-beaucoup-plus-de-supporters-et-je-fais-beaucoup-plus-de-choses-chaque-jour",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On how his Roland-Garros final changed his life",
-   "settingTried": true,
-   "sourceHash": "e4f72efe1d1f39c3",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "artfact-1105-has-a-new-coach-greg-rusedski",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "coach",
-   "playerId": "1105",
-   "player": "humbert",
-   "timestamp": "2026-12-10T16:35:46.000Z",
-   "timestampKind": "published (first article)",
-   "text": "humbert has a new coach, Greg Rusedski.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/humbert-picks-rusedski-to-chase-the-top-10-i-really-wanted-a-left-hander-868227.html",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "1a13a93f05033a86",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "digest-8d3bbe47819e5b",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1105",
-   "player": "U. Humbert",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-10T16:35:46.000Z",
-   "members": [
-    "quote-8e4b31c3f92751",
-    "quote-d8c9a73d5670d4"
-   ],
-   "memberHash": "9e6801cacc02365c",
-   "digestedAt": "2026-12-11T04:45:06.933Z",
-   "blocks": [
-    {
-     "label": "on hiring Greg Rusedski as his new coach",
-     "text": "He's my new coach, and he's in the team with me now. Jérémy stopped after Stockholm, so I had to find a new coach quite quickly, and it's not that easy to find the right person. A dinner in England during Wimbledon. He told me: I'm available, I can be there on Monday. If you want big goals and to prepare next season, now is the time to work on things.",
-     "from": [
-      "quote-d8c9a73d5670d4",
-      "quote-8e4b31c3f92751"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "91f3b0516243d7af",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-8e4b31c3f92751",
-   "type": "quote",
-   "playerId": "1105",
-   "opponentId": null,
-   "player": "U. Humbert",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T16:35:46.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "a dinner in England during Wimbledon. … He told me: ‘I’m available, I can be there on Monday.’ If you want big goals and to prepare next season, now is the time to work on things,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/humbert-picks-rusedski-to-chase-the-top-10-i-really-wanted-a-left-hander-868227.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On hiring Greg Rusedski as his new coach",
-   "setting": "in Gothenburg ahead of UTS, in December 2026",
-   "sourceHash": "006d6d5fb8820856",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d8c9a73d5670d4",
-   "type": "quote",
-   "playerId": "1105",
-   "opponentId": null,
-   "player": "U. Humbert",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T16:35:46.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "He’s my new coach, and he’s in the team with me now, … Jérémy stopped after Stockholm, so I had to find a new coach quite quickly, and it’s not that easy to find the right person.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/humbert-picks-rusedski-to-chase-the-top-10-i-really-wanted-a-left-hander-868227.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On hiring Greg Rusedski as his new coach",
-   "setting": "in Gothenburg ahead of the UTS event",
-   "sourceHash": "09b9ad43ddd5fdbc",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-df993edbb3710f",
-   "type": "quote",
-   "playerId": "38839",
-   "opponentId": null,
-   "player": "J. Kumstat",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T15:57:50.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Both matches were good on my part. In every set there were key points that I could have lost, but I won them, which is important in this scoring system, … I feel comfortable and I'm trying to enjoy it here,",
-   "originalText": "Oba zápasy byly z mé strany dobré. V každém setu byly klíčové míčky, které jsem mohl prohrát, ale získal jsem je, což je v tomhle systému počítání důležité, … Cítím se příjemně a snažím se to tady užít,",
-   "language": "cs",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "CT sport",
-   "sourceUrl": "https://sport.ceskatelevize.cz/clanek/tenis/kumstat-se-na-turnaji-mistru-u20-probojoval-do-semifinale-160385",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his two wins at the U20 Finals",
-   "settingTried": true,
-   "sourceHash": "bea381e4c9256d33",
-   "publishedAt": "2026-12-11T05:09:06.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185249",
-   "type": "report",
-   "playerId": "38839",
-   "opponentId": "68751",
-   "player": "J. Kumstat",
-   "opponent": "M. Kouame",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185249",
-   "timestamp": "2026-12-10T15:32:59.890Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-10T15:32:59.890Z"
-   },
-   "category": "Statistics",
-   "text": "Kumstat has now won both of his matches at his first Next Gen Finals, after beating Kouame 4–0, 4–1, 4–2. That is a lot for a player who had played just 1 tour-level main-draw match before this one.\n\nHis form did not come from nowhere, though. He came to Jeddah with titles in Prague, Hamburg and Liberec and a 42–18 record this season, and it showed from the first game. He broke for 2–0 and again for 4–0, and Kouame did not win a game in the first set.\n\nThe second set went the same way. One break for 2–0 put Kumstat in front, and he served it out 4–1. The third was the only set where Kouame stayed with him for a while, until Kumstat broke for 2–1 and held the rest of the way to take it 4–2.\n\nFor me, the serve was the whole story of this match. Kouame never got a look at Kumstat's first serve: Kumstat won 92% of his first-serve points and lost only 8 points on serve all match. After 17 aces against Sakamoto in his first match, this was another day when his serve did most of the work. He was also very sharp at the net, winning 9 of 10 points there.\n\nKouame called the physio in the middle of the second set.\n\nAll in all, Kumstat won it on serve, and it was a clean, dominant win, with a dominance ratio of 2.31. After two straight-sets wins this week, he looks in really good shape and will be difficult to beat. Basile is next. The two have never met on the tour, and finding a way to break that serve will be Basile's first problem.\n\nKumstat: performance rating 8.1 | W: 16 / UE: 10 | DR: 2.31\n\nKouame: performance rating 6.5 | W: 10 / UE: 15 | DR: 0.43",
-   "ms": {
-    "a": "J. Kumstat",
-    "b": "M. Kouame",
-    "sets": [
-     [
-      4,
-      0
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      2
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      2.31,
-      0.43,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      9.2,
-      7.1,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      42,
-      19,
-      "%"
-     ],
-     [
-      "1st serve in",
-      60,
-      51,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      92,
-      71,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      63,
-      35,
-      "%"
-     ],
-     [
-      "Return quality",
-      7.5,
-      6,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      17,
-      14,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.6,
-      0.67,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.2,
-      0.12,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.12,
-      0.19,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Kumstat has now won both of his matches at his first Next Gen Finals, after beating Kouame 4–0, 4–1, 4–2. That is a lot for a player who had played just 1 tour-level main-draw match before this one.\n\nHis form did not come from nowhere, though. He came to Jeddah with titles in Prague, Hamburg and Liberec and a 42–18 record this season, and it showed from the first game. He broke for 2–0 and again for 4–0, and Kouame did not win a game in the first set.\n\nThe second set went the same way. One break for 2–0 put Kumstat in front, and he served it out 4–1. The third was the only set where Kouame stayed with him for a while, until Kumstat broke for 2–1 and held the rest of the way to take it 4–2.\n\nFor me, the serve was the whole story of this match. Kouame never got a look at Kumstat's first serve: Kumstat won 92% of his first-serve points and lost only 8 points on serve all match. After 17 aces against Sakamoto in his first match, this was another day when his serve did most of the work. He was also very sharp at the net, winning 9 of 10 points there.\n\nKouame called the physio in the middle of the second set.\n\nAll in all, Kumstat won it on serve, and it was a clean, dominant win, with a dominance ratio of 2.31. After two straight-sets wins this week, he looks in really good shape and will be difficult to beat. Basile is next. The two have never met on the tour, and finding a way to break that serve will be Basile's first problem.",
-   "rating": [
-    "Kumstat: performance rating 8.1 | W: 16 / UE: 10 | DR: 2.31",
-    "Kouame: performance rating 6.5 | W: 10 / UE: 15 | DR: 0.43"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 6.5,
-     "serveQuality": 7.1,
-     "unreturnedPct": 19,
-     "firstInPct": 51,
-     "firstWonPct": 71,
-     "secondWonPct": 35,
-     "secondSpeed": 168,
-     "returnQuality": 6,
-     "fhWinners": 5,
-     "bhWinners": 5,
-     "fhUnforced": 3,
-     "bhUnforced": 8,
-     "forcedErrors": 19,
-     "baselineWon": 14,
-     "under9Won": 29,
-     "over9Won": 1,
-     "bpWon": [
-      0,
-      1
-     ],
-     "netWon": [
-      6,
-      9
-     ]
-    },
-    "p2": {
-     "performance": 8.1,
-     "serveQuality": 9.2,
-     "unreturnedPct": 42,
-     "firstInPct": 60,
-     "firstWonPct": 92,
-     "secondWonPct": 63,
-     "secondSpeed": 169,
-     "returnQuality": 7.5,
-     "fhWinners": 9,
-     "bhWinners": 1,
-     "fhUnforced": 3,
-     "bhUnforced": 5,
-     "forcedErrors": 10,
-     "baselineWon": 17,
-     "under9Won": 49,
-     "over9Won": 1,
-     "bpWon": [
-      4,
-      8
-     ],
-     "netWon": [
-      10,
-      11
-     ]
-    },
-    "postedAt": "2026-12-10T16:20:17.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2131061447887126709",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 0
-    }
-   },
-   "mto": [
-    "Physically, it is something to follow.",
-    "Kouame took a medical timeout at 1–4 in the second set.",
-    "We do not know the reason.",
-    "Maybe something to follow up for the next tournaments of Kouame."
-   ],
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-10T14:35:00.000Z",
-    "sheetHash": "a6c565dec6682bbb",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 38769,
-     "output": 3506,
-     "calls": 2
-    },
-    "retryWhy": [
-     "10 unforced errors in a long match: under 0.22 a point it says nothing",
-     "the next opponent with no view: his latest result and an angle for the next match, never just \"Up next: X\""
-    ],
-    "body": "Kumstat has now won both of his matches at his first Next Gen Finals, after beating Kouame 4–0, 4–1, 4–2. That is a lot for a player who had played just 1 tour-level main-draw match before this one.\n\nHis form did not come from nowhere, though. He came to Jeddah with titles in Prague, Hamburg and Liberec and a 42–18 record this season, and it showed from the first game. He broke for 2–0 and again for 4–0, and Kouame did not win a game in the first set.\n\nThe second set went the same way. One break for 2–0 put Kumstat in front, and he served it out 4–1. The third was the only set where Kouame stayed with him for a while, until Kumstat broke for 2–1 and held the rest of the way to take it 4–2.\n\nFor me, the serve was the whole story of this match. Kouame never got a look at Kumstat's first serve: Kumstat won 92% of his first-serve points and lost only 8 points on serve all match. After 17 aces against Sakamoto in his first match, this was another day when his serve did most of the work. He was also very sharp at the net, winning 9 of 10 points there.\n\nKouame called the physio in the middle of the second set.\n\nAll in all, Kumstat won it on serve, and it was a clean, dominant win, with a dominance ratio of 2.31. After two straight-sets wins this week, he looks in really good shape and will be difficult to beat. Basile is next. The two have never met on the tour, and finding a way to break that serve will be Basile's first problem."
-   },
-   "fields": {
-    "score": "4-0, 4-1, 4-2",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "longestRun": {
-      "side": "p2",
-      "n": 7,
-      "set": 1,
-      "from": {
-       "me": 0,
-       "opp": 0
-      },
-      "afterBeingBroken": false,
-      "toTheEnd": false
-     }
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "servePointsLost",
-      "value": 8,
-      "total": 40
-     }
-    ],
-    "winner": {
-     "aces": 6,
-     "winners": 16,
-     "unforcedErrors": 10,
-     "breakPointsSaved": 1,
-     "breakPointsFaced": 1,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 0,
-     "winners": 10,
-     "unforcedErrors": 15,
-     "breakPointsSaved": 4,
-     "breakPointsFaced": 8,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185249.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "f33f731d5ec8ec72",
-   "publishedAt": "2026-12-10T16:02:10.568Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 2,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "mto-day-2026-12-10",
-   "type": "status",
-   "category": "Injuries",
-   "timestamp": "2026-12-10T15:17:33+00:00",
-   "timestampKind": "observed (last call of the day)",
-   "player": "Kouame",
-   "playerId": "68751",
-   "players": [
-    {
-     "key": "68751",
-     "name": "Kouame"
-    }
-   ],
-   "text": "Medical timeouts on 10 Dec: Kouame, 1–4 in set 2.",
-   "basis": "MTO archive (live calls)",
-   "sourceName": "Stennisfy MTO archive",
-   "sourceUrl": "mto-matches.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "630f30c0c5c1c57d",
-   "publishedAt": "2026-12-10T15:19:26.046Z",
-   "file": "news-ticker/mto-2026.json"
-  },
-  {
-   "id": "ig-17986606920010079",
-   "type": "instagram",
-   "category": "Injuries",
-   "topic": "injury",
-   "playerId": "412",
-   "player": "De Jong",
-   "timestamp": "2026-12-10T15:10:08+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "One month after the surgeries and we're back walking :)",
-   "originalText": "One month after the surgeries and we’re back walking :)♿️🎮",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DgxcYpUFums/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "71a0947f6716aadd",
-   "publishedAt": "2026-12-11T22:20:59.673Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "report-12185253",
-   "type": "report",
-   "playerId": "37897",
-   "opponentId": "69812",
-   "player": "R. Sakamoto",
-   "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185253",
-   "timestamp": "2026-12-10T14:14:00.142Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-10T14:14:00.142Z"
-   },
-   "category": "Statistics",
-   "text": "Sakamoto's first match at the Next Gen Finals turned into a clear 4–3, 4–2, 4–1 win over Basile, who was also making his debut in Jeddah.\n\nThe first set could easily have gone the other way. Each player broke once, and Sakamoto only edged it 4–3. That was the last time Basile was really in the match.\n\nIn the second set nobody broke until 3–2, when Sakamoto broke for 4–2 to take it. The third went the same way: on serve until 2–1, then a break for 3–1, and Sakamoto served it out 4–1.\n\nFor me, what made this win so comfortable after the first set was his serve. Sakamoto lost only 10 points on serve in the whole match and won 84% of his first-serve points. When he came forward it worked too, with 10 of 12 points won at the net. The one weak spot was the errors: Sakamoto gave a lot away, with 22 unforced errors, and against a stronger opponent that many could cost him a set.\n\nAll in all, a dominant debut, with a dominance ratio of 1.87, from a player who came to Jeddah after semi-finals in Matsuyama, New Delhi and Brisbane 2. The comparison with his next opponent is interesting. Kouame also beat Basile, but he needed five sets after losing the first and faced 8 break points against him. Sakamoto was far more at ease on serve against the same player, and he now gets Kouame in his next match.\n\nSakamoto: performance rating 7.7 | W: 23 / UE: 22 | DR: 1.87\n\nBasile: performance rating 6.2 | W: 5 / UE: 20 | DR: 0.54",
-   "ms": {
-    "a": "R. Sakamoto",
-    "b": "P. Basile",
-    "sets": [
-     [
-      4,
-      3
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      1
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.87,
-      0.54,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      9.3,
-      7.9,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      40,
-      37,
-      "%"
-     ],
-     [
-      "1st serve in",
-      65,
-      65,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      84,
-      66,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      71,
-      53,
-      "%"
-     ],
-     [
-      "Return quality",
-      5.1,
-      6.4,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      27,
-      19,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.05,
-      0.25,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.24,
-      0.05,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.23,
-      0.21,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Sakamoto's first match at the Next Gen Finals turned into a clear 4–3, 4–2, 4–1 win over Basile, who was also making his debut in Jeddah.\n\nThe first set could easily have gone the other way. Each player broke once, and Sakamoto only edged it 4–3. That was the last time Basile was really in the match.\n\nIn the second set nobody broke until 3–2, when Sakamoto broke for 4–2 to take it. The third went the same way: on serve until 2–1, then a break for 3–1, and Sakamoto served it out 4–1.\n\nFor me, what made this win so comfortable after the first set was his serve. Sakamoto lost only 10 points on serve in the whole match and won 84% of his first-serve points. When he came forward it worked too, with 10 of 12 points won at the net. The one weak spot was the errors: Sakamoto gave a lot away, with 22 unforced errors, and against a stronger opponent that many could cost him a set.\n\nAll in all, a dominant debut, with a dominance ratio of 1.87, from a player who came to Jeddah after semi-finals in Matsuyama, New Delhi and Brisbane 2. The comparison with his next opponent is interesting. Kouame also beat Basile, but he needed five sets after losing the first and faced 8 break points against him. Sakamoto was far more at ease on serve against the same player, and he now gets Kouame in his next match.",
-   "rating": [
-    "Sakamoto: performance rating 7.7 | W: 23 / UE: 22 | DR: 1.87",
-    "Basile: performance rating 6.2 | W: 5 / UE: 20 | DR: 0.54"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.7,
-     "serveQuality": 9.3,
-     "unreturnedPct": 40,
-     "firstInPct": 65,
-     "firstWonPct": 84,
-     "secondWonPct": 71,
-     "secondSpeed": 172,
-     "returnQuality": 5.1,
-     "fhWinners": 8,
-     "bhWinners": 5,
-     "fhUnforced": 12,
-     "bhUnforced": 10,
-     "forcedErrors": 14,
-     "baselineWon": 27,
-     "under9Won": 56,
-     "over9Won": 1,
-     "bpWon": [
-      3,
-      6
-     ],
-     "netWon": [
-      10,
-      12
-     ]
-    },
-    "p2": {
-     "performance": 6.2,
-     "serveQuality": 7.9,
-     "unreturnedPct": 37,
-     "firstInPct": 65,
-     "firstWonPct": 66,
-     "secondWonPct": 53,
-     "secondSpeed": 162,
-     "returnQuality": 6.4,
-     "fhWinners": 3,
-     "bhWinners": 0,
-     "fhUnforced": 10,
-     "bhUnforced": 10,
-     "forcedErrors": 14,
-     "baselineWon": 19,
-     "under9Won": 40,
-     "over9Won": 0,
-     "bpWon": [
-      1,
-      3
-     ],
-     "netWon": [
-      1,
-      2
-     ]
-    },
-    "postedAt": "2026-12-10T16:18:21.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2131060963226841274",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 1
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-10T13:10:00.000Z",
-    "sheetHash": "98eba21b548a12a7",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 1,
-    "runs": 1,
-    "usage": {
-     "input": 18820,
-     "output": 2807,
-     "calls": 1
-    },
-    "body": "Sakamoto's first match at the Next Gen Finals turned into a clear 4–3, 4–2, 4–1 win over Basile, who was also making his debut in Jeddah.\n\nThe first set could easily have gone the other way. Each player broke once, and Sakamoto only edged it 4–3. That was the last time Basile was really in the match.\n\nIn the second set nobody broke until 3–2, when Sakamoto broke for 4–2 to take it. The third went the same way: on serve until 2–1, then a break for 3–1, and Sakamoto served it out 4–1.\n\nFor me, what made this win so comfortable after the first set was his serve. Sakamoto lost only 10 points on serve in the whole match and won 84% of his first-serve points. When he came forward it worked too, with 10 of 12 points won at the net. The one weak spot was the errors: Sakamoto gave a lot away, with 22 unforced errors, and against a stronger opponent that many could cost him a set.\n\nAll in all, a dominant debut, with a dominance ratio of 1.87, from a player who came to Jeddah after semi-finals in Matsuyama, New Delhi and Brisbane 2. The comparison with his next opponent is interesting. Kouame also beat Basile, but he needed five sets after losing the first and faced 8 break points against him. Sakamoto was far more at ease on serve against the same player, and he now gets Kouame in his next match."
-   },
-   "fields": {
-    "score": "4-3, 4-2, 4-1",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "servePointsLost",
-      "value": 10,
-      "total": 48
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 84,
-      "won": 26,
-      "total": 31,
-      "baseline": 73,
-      "scope": "last52",
-      "surface": "All",
-      "n": 15
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "ret1Won",
-      "value": 34,
-      "won": 11,
-      "total": 32,
-      "baseline": 23,
-      "scope": "last52",
-      "surface": "All",
-      "n": 15
-     }
-    ],
-    "winner": {
-     "aces": 10,
-     "winners": 23,
-     "unforcedErrors": 22,
-     "breakPointsSaved": 2,
-     "breakPointsFaced": 3,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 1,
-     "winners": 5,
-     "unforcedErrors": 20,
-     "breakPointsSaved": 3,
-     "breakPointsFaced": 6,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185253.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "b3862804f06e8adc",
-   "publishedAt": "2026-12-10T14:30:38.384Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 5,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-8de834eb07911c",
-   "type": "quote",
-   "playerId": "68751",
-   "opponentId": null,
-   "player": "M. Kouame",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-10T12:39:50.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I think that for the first time in my life I was able to save so many match points",
-   "originalText": "Ich glaube, dass ich zum ersten Mal in meinem Leben so viele Matchbälle abwehren konnte",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennis MAGAZIN",
-   "sourceUrl": "https://www.tennismagazin.de/news/irrer-atp-rekord-kouame-wehrt-acht-maetchbaelle-ab/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On saving eight match points against Basile",
-   "setting": "after his opening win over Basile at the Next Gen ATP Finals",
-   "sourceHash": "811c0647154136dc",
-   "publishedAt": "2026-12-11T22:20:59.673Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-370e8ce1efc505",
-   "type": "digest",
-   "version": 1,
-   "playerId": "38264",
-   "player": "F. Cina",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-09T22:18:43.000Z",
-   "members": [
-    "quote-4b24aebc82b10f",
-    "quote-fed966343e59e2"
-   ],
-   "memberHash": "15f17535b830d38a",
-   "digestedAt": "2026-12-09T23:23:59.266Z",
-   "blocks": [
-    {
-     "label": "on his aggressive start",
-     "text": "I started well, I was very aggressive.",
-     "from": [
-      "quote-4b24aebc82b10f"
-     ]
-    },
-    {
-     "label": "on his physical dip in the second set",
-     "text": "In the second set I had a slight physical dip, I couldn't go as hard as in the first. He started playing better and gained more and more confidence.",
-     "from": [
-      "quote-fed966343e59e2"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "9a1f0d0864290676",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-4b24aebc82b10f",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T22:18:43.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I started well, I was very aggressive,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals/blanch-comes-back-from-a-set-and-a-3-0-deficit-to-beat-cina-at-next-gen-atp-finals-868196.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his aggressive start in",
-   "settingTried": true,
-   "sourceHash": "2a2dfcd50b1b256f",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-fed966343e59e2",
-   "type": "quote",
-   "playerId": "38264",
-   "opponentId": null,
-   "player": "F. Cina",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T22:18:43.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "In the second set I had a slight physical dip, I couldn’t go as hard as in the first, … He started playing better and gained more and more confidence.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/next-gen-atp-finals/blanch-comes-back-from-a-set-and-a-3-0-deficit-to-beat-cina-at-next-gen-atp-finals-868196.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his physical dip in the second set",
-   "setting": "after his loss to Blanch at the Next Gen ATP Finals",
-   "sourceHash": "5a259b550a11b151",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185245",
-   "type": "report",
-   "playerId": "39864",
-   "opponentId": "32558",
-   "player": "M. Landaluce",
-   "opponent": "J. J. Schwaerzler",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185245",
-   "timestamp": "2026-12-09T21:48:47.315Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T21:48:47.315Z"
-   },
-   "category": "Statistics",
-   "text": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.\n\nLandaluce: performance rating 7.7 | W: 12 / UE: 18 | DR: 1.54\n\nSchwaerzler: performance rating 6.4 | W: 7 / UE: 19 | DR: 0.65",
-   "ms": {
-    "a": "M. Landaluce",
-    "b": "J. J. Schwaerzler",
-    "sets": [
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      2
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.54,
-      0.65,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.7,
-      7.8,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      51,
-      30,
-      "%"
-     ],
-     [
-      "1st serve in",
-      79,
-      45,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      65,
-      68,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      80,
-      37,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.6,
-      4.4,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      24,
-      25,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      0.67,
-      0.37,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.13,
-      0.07,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.19,
-      0.2,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler.",
-   "rating": [
-    "Landaluce: performance rating 7.7 | W: 12 / UE: 18 | DR: 1.54",
-    "Schwaerzler: performance rating 6.4 | W: 7 / UE: 19 | DR: 0.65"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.7,
-     "serveQuality": 8.7,
-     "unreturnedPct": 51,
-     "firstInPct": 79,
-     "firstWonPct": 65,
-     "secondWonPct": 80,
-     "secondSpeed": 163,
-     "returnQuality": 6.6,
-     "fhWinners": 8,
-     "bhWinners": 1,
-     "fhUnforced": 11,
-     "bhUnforced": 7,
-     "forcedErrors": 15,
-     "baselineWon": 24,
-     "under9Won": 51,
-     "over9Won": 5,
-     "bpWon": [
-      4,
-      10
-     ],
-     "netWon": [
-      5,
-      6
-     ]
-    },
-    "p2": {
-     "performance": 6.4,
-     "serveQuality": 7.8,
-     "unreturnedPct": 30,
-     "firstInPct": 45,
-     "firstWonPct": 68,
-     "secondWonPct": 37,
-     "secondSpeed": 176,
-     "returnQuality": 4.4,
-     "fhWinners": 4,
-     "bhWinners": 1,
-     "fhUnforced": 10,
-     "bhUnforced": 7,
-     "forcedErrors": 25,
-     "baselineWon": 25,
-     "under9Won": 37,
-     "over9Won": 3,
-     "bpWon": [
-      1,
-      5
-     ],
-     "netWon": [
-      0,
-      2
-     ]
-    },
-    "postedAt": "2026-12-09T23:18:15.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2130804245850886653",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 1
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-09T20:40:00.000Z",
-    "sheetHash": "5bbbdac264aaf69b",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 1,
-    "runs": 1,
-    "usage": {
-     "input": 18845,
-     "output": 2533,
-     "calls": 1
-    },
-    "body": "Landaluce beat Schwaerzler 4–1, 4–2, 4–2 at the Next Gen Finals in Jeddah, on a day when he kept finding his first serve and never let the match get close. He arrived after reaching the semi-finals in both Jinan and Monza, while Schwaerzler was making his first appearance at the event.\n\nThe first set stayed on serve until 2–1. Landaluce then broke for 3–1 and took it 4–1. The second followed the same path: both players held to 2–2, Landaluce broke for 3–2 at his second chance in that game and closed it out 4–2.\n\nThe third set was the only one where Schwaerzler pushed back. Landaluce broke for 2–1, Schwaerzler broke straight back, and Landaluce answered right away with another break for 3–2. That quick reply took away Schwaerzler's best chance to get back into the match. Landaluce served it out from there, 4–2.\n\nFor me, the difference was how steady Landaluce was from start to finish. He never gave Schwaerzler a set where he looked like the better player, and every time the score was level he was the one who moved ahead. That steadiness also showed on his first serve: he landed 79% of his first serves, far above his 61% average on hard.\n\nA solid win, with a dominance ratio of 1.54, built on simply playing better in every set. Next is Blanch, who lost the first set to Cina before winning in four. Blanch won 85% of his first-serve points in that match, so Landaluce will find breaks harder to come by than he did against Schwaerzler."
-   },
-   "fields": {
-    "score": "4-1, 4-2, 4-2",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstIn",
-      "value": 79,
-      "baseline": 63,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 21
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 65,
-      "won": 24,
-      "total": 37
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "ret2Won",
-      "value": 63,
-      "won": 17,
-      "total": 27,
-      "baseline": 50,
-      "scope": "last52",
-      "surface": "Hard",
-      "n": 21
-     }
-    ],
-    "winner": {
-     "aces": 2,
-     "winners": 12,
-     "unforcedErrors": 18,
-     "breakPointsSaved": 4,
-     "breakPointsFaced": 5,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 2,
-     "winners": 7,
-     "unforcedErrors": 19,
-     "breakPointsSaved": 6,
-     "breakPointsFaced": 10,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185245.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "efa41a59c005ea26",
-   "publishedAt": "2026-12-09T22:11:07.418Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 5,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "report-12185244",
-   "type": "report",
-   "playerId": "17463",
-   "opponentId": "38264",
-   "player": "Dar. Blanch",
-   "opponent": "F. Cina",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185244",
-   "timestamp": "2026-12-09T20:20:16.883Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T20:20:16.883Z"
-   },
-   "category": "Statistics",
-   "text": "Blanch lost the first set to Cina in his first appearance at the Next Gen Finals, then won the next three to beat him 2–4, 4–2, 4–2, 4–3 in Jeddah.\n\nThe first set could easily have gone the other way. Both players held until 3–2, when Cina broke to take it 4–2. Blanch answered quickly in the second. He broke for 2–1, and that one break was enough to level the match.\n\nFrom there Blanch was in front. He broke in the opening game of the third and served it out 4–2. Nobody broke in the fourth, and he won the tiebreak to close out the match 4–3.\n\nFor me, he was simply the better player once he settled in. He won more points than Cina in the short exchanges and in the long rallies, and his forehand was his big weapon. He served very well, with 85% of his first-serve points won, and he was sharp at the net, winning 7 of his 8 points there. That level fits his season: he came to Jeddah after a title in Tiburon and several semi-finals.\n\nNot the easiest start for Blanch, with the first set gone, but the break at 2–1 in the second turned the match and Cina never led again. He plays Landaluce in his next match. Landaluce beat Schwaerzler in straight sets, but he won only 65% of his first-serve points, so Blanch's serve looks like the bigger weapon of the two.\n\nBlanch: performance rating 8.1 | W: 34 / UE: 18 | DR: 1.24\n\nCina: performance rating 6.7 | W: 15 / UE: 21 | DR: 0.80",
-   "ms": {
-    "a": "Dar. Blanch",
-    "b": "F. Cina",
-    "sets": [
-     [
-      2,
-      4
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      2
-     ],
-     [
-      4,
-      3
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.24,
-      0.8,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.9,
-      7.8,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      35,
-      30,
-      "%"
-     ],
-     [
-      "1st serve in",
-      65,
-      71,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      85,
-      65,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      44,
-      59,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.2,
-      7.2,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      34,
-      28,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.89,
-      0.71,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.23,
-      0.1,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.12,
-      0.14,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Blanch lost the first set to Cina in his first appearance at the Next Gen Finals, then won the next three to beat him 2–4, 4–2, 4–2, 4–3 in Jeddah.\n\nThe first set could easily have gone the other way. Both players held until 3–2, when Cina broke to take it 4–2. Blanch answered quickly in the second. He broke for 2–1, and that one break was enough to level the match.\n\nFrom there Blanch was in front. He broke in the opening game of the third and served it out 4–2. Nobody broke in the fourth, and he won the tiebreak to close out the match 4–3.\n\nFor me, he was simply the better player once he settled in. He won more points than Cina in the short exchanges and in the long rallies, and his forehand was his big weapon. He served very well, with 85% of his first-serve points won, and he was sharp at the net, winning 7 of his 8 points there. That level fits his season: he came to Jeddah after a title in Tiburon and several semi-finals.\n\nNot the easiest start for Blanch, with the first set gone, but the break at 2–1 in the second turned the match and Cina never led again. He plays Landaluce in his next match. Landaluce beat Schwaerzler in straight sets, but he won only 65% of his first-serve points, so Blanch's serve looks like the bigger weapon of the two.",
-   "rating": [
-    "Blanch: performance rating 8.1 | W: 34 / UE: 18 | DR: 1.24",
-    "Cina: performance rating 6.7 | W: 15 / UE: 21 | DR: 0.80"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 6.7,
-     "serveQuality": 7.8,
-     "unreturnedPct": 30,
-     "firstInPct": 71,
-     "firstWonPct": 65,
-     "secondWonPct": 59,
-     "secondSpeed": 157,
-     "returnQuality": 7.2,
-     "fhWinners": 11,
-     "bhWinners": 3,
-     "fhUnforced": 12,
-     "bhUnforced": 10,
-     "forcedErrors": 22,
-     "baselineWon": 28,
-     "under9Won": 65,
-     "over9Won": 3,
-     "bpWon": [
-      1,
-      4
-     ],
-     "netWon": [
-      14,
-      23
-     ]
-    },
-    "p2": {
-     "performance": 8.1,
-     "serveQuality": 8.9,
-     "unreturnedPct": 35,
-     "firstInPct": 65,
-     "firstWonPct": 85,
-     "secondWonPct": 44,
-     "secondSpeed": 169,
-     "returnQuality": 6.2,
-     "fhWinners": 17,
-     "bhWinners": 4,
-     "fhUnforced": 8,
-     "bhUnforced": 8,
-     "forcedErrors": 35,
-     "baselineWon": 34,
-     "under9Won": 74,
-     "over9Won": 4,
-     "bpWon": [
-      2,
-      7
-     ],
-     "netWon": [
-      12,
-      14
-     ]
-    },
-    "postedAt": "2026-12-09T23:17:23.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2130804027067691357",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 1
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-09T18:40:00.000Z",
-    "sheetHash": "932d78ae4b2e35d0",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 2,
-    "usage": {
-     "input": 75321,
-     "output": 7499,
-     "calls": 4
-    },
-    "retryWhy": [
-     "score \"3-3\" is not on the sheet",
-     "\"debut\" — nothing on the sheet says it"
-    ],
-    "body": "Blanch lost the first set to Cina in his first appearance at the Next Gen Finals, then won the next three to beat him 2–4, 4–2, 4–2, 4–3 in Jeddah.\n\nThe first set could easily have gone the other way. Both players held until 3–2, when Cina broke to take it 4–2. Blanch answered quickly in the second. He broke for 2–1, and that one break was enough to level the match.\n\nFrom there Blanch was in front. He broke in the opening game of the third and served it out 4–2. Nobody broke in the fourth, and he won the tiebreak to close out the match 4–3.\n\nFor me, he was simply the better player once he settled in. He won more points than Cina in the short exchanges and in the long rallies, and his forehand was his big weapon. He served very well, with 85% of his first-serve points won, and he was sharp at the net, winning 7 of his 8 points there. That level fits his season: he came to Jeddah after a title in Tiburon and several semi-finals.\n\nNot the easiest start for Blanch, with the first set gone, but the break at 2–1 in the second turned the match and Cina never led again. He plays Landaluce in his next match. Landaluce beat Schwaerzler in straight sets, but he won only 65% of his first-serve points, so Blanch's serve looks like the bigger weapon of the two."
-   },
-   "fields": {
-    "score": "2-4, 4-2, 4-2, 4-3",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "fromSetDown": true
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "winnersErrors",
-      "winners": 34,
-      "unforcedErrors": 18
-     }
-    ],
-    "winner": {
-     "aces": 13,
-     "winners": 34,
-     "unforcedErrors": 18,
-     "breakPointsSaved": 3,
-     "breakPointsFaced": 4,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 1,
-     "winners": 15,
-     "unforcedErrors": 21,
-     "breakPointsSaved": 5,
-     "breakPointsFaced": 7,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185244.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "8bf4b68c03f4104e",
-   "publishedAt": "2026-12-09T20:41:03.466Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 4,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "ig-18118201817160135",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "1762",
-   "player": "Tabur",
-   "timestamp": "2026-12-09T18:48:21+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "That's a wrap on this great 2026 season. Best career ranking, first title on the ATP Challenger circuit, a first match on the centre court at Roland-Garros and Pro A finalist with the club. A year rich in experience, work and learning. Thanks to my team and my sponsors for the work and the daily support. On to 2027.",
-   "originalText": "Clap de fin sur cette belle saison 2026 🎬\nMeilleur classement en carrière, premier titre sur le circuit atpchallenger , un premier match sur le central de rolandgarros et finaliste de Pro A avec le club.tennis.clermontois 🔥\nUne année riche en expérience, en travail et en apprentissage ⚔️\nMerci à mon équipe ainsi qu’à mes sponsors babolat et Beesbusy pour le travail et le soutien au quotidien 🤝\nCap sur 2027 🚣\n#ladalleangevine",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DgvQkB5APeK/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "dc8e9c1fb44958a2",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "report-12185243",
-   "type": "report",
-   "playerId": "38839",
-   "opponentId": "37897",
-   "player": "J. Kumstat",
-   "opponent": "R. Sakamoto",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185243",
-   "timestamp": "2026-12-09T16:36:17.996Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T16:36:17.996Z"
-   },
-   "category": "Statistics",
-   "text": "Kumstat beat Sakamoto in their first meeting, 4-1, 4-1, 4-1.\n\nKumstat: W: 23 / UE: 14 | DR: 1.90\n\nSakamoto: W: 6 / UE: 20 | DR: 0.53",
-   "ms": {
-    "a": "J. Kumstat",
-    "b": "R. Sakamoto",
-    "sets": [
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      1
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.9,
-      0.53,
-      "dr"
-     ],
-     [
-      "1st serve in",
-      58,
-      59,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      88,
-      61,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      56,
-      38,
-      "%"
-     ],
-     [
-      "Ratio W/UE",
-      1.64,
-      0.3,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.28,
-      0.07,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.17,
-      0.24,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Kumstat beat Sakamoto in their first meeting, 4-1, 4-1, 4-1.",
-   "rating": [
-    "Kumstat: W: 23 / UE: 14 | DR: 1.90",
-    "Sakamoto: W: 6 / UE: 20 | DR: 0.53"
-   ],
-   "composed": {
-    "version": 4,
-    "sheetHash": "c9f2bba2ae24fa7a",
-    "status": "failed-check",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 38506,
-     "output": 4620,
-     "calls": 2
-    },
-    "failures": [
-     "\"debut\" — nothing on the sheet says it"
-    ],
-    "rejected": "Kumstat gave Sakamoto almost nothing in Jeddah, winning 4–1, 4–1, 4–1 in what was his very first tour-level main-draw match.\n\nIt was also the first Next Gen Finals appearance for both players, but Kumstat came in with plenty of winning behind him: titles in Prague, Hamburg and Liberec this season, and a 42–18 record. That form showed from the opening games. Sakamoto held on for a while in the first set, saving two break points in the second game, but Kumstat took the third and broke for 2–0. That was the moment of the match: from there Sakamoto never got level, and the set went to Kumstat 4–1.\n\nThe rest followed the same way. Kumstat broke in the opening game of the second set, broke again for 4–1 and took it there. In the third he broke early once more and served it out 4–1. Sakamoto gave a lot away, with 20 unforced errors.\n\nFor me, the serve is what made Kumstat so hard to play against. He hit 17 aces, won 88% of his first-serve points and was never broken, saving all 5 break points he faced. That is a strong serving day for a player making his tour-level debut.\n\nA deserved win from Kumstat, built on that first break, which set the tone for the whole match. It was a dominant performance, with a dominance ratio of 1.90. He plays Kouame in his next match. Kouame needed five sets to get past Basile and faced 8 break points, so Kumstat's return should get its chances. Kumstat will want to land more first serves himself, though, after only 58% here."
-   },
-   "fields": {
-    "score": "4-1, 4-1, 4-1",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "longestRun": {
-      "side": "p2",
-      "n": 5,
-      "set": 2,
-      "from": {
-       "me": 2,
-       "opp": 1
-      },
-      "afterBeingBroken": false,
-      "toTheEnd": false
-     }
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "aces",
-      "value": 17
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 88,
-      "won": 22,
-      "total": 25
-     },
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "breakPoints",
-      "saved": 5,
-      "faced": 5
-     }
-    ],
-    "winner": {
-     "aces": 17,
-     "winners": 23,
-     "unforcedErrors": 14,
-     "breakPointsSaved": 5,
-     "breakPointsFaced": 5,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 3,
-     "winners": 6,
-     "unforcedErrors": 20,
-     "breakPointsSaved": 3,
-     "breakPointsFaced": 7,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185243.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "e75f55f8ac8b48e6",
-   "publishedAt": "2026-12-09T17:05:48.075Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
-   "revision": 3,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-5e7c6c479cef54",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-09T16:15:09.395Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I play because I still want to win",
-   "originalText": "Ich spiele, weil ich immer noch gewinnen will",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Sportschau (ARD)",
-   "sourceUrl": "https://www.sportschau.de/tennis/was-djokovic-auch-mit-39-jahre-noch-antreibt,novak-djokovic-australian-open-karriere-100.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On why he keeps playing at 39",
-   "settingTried": true,
-   "sourceHash": "e06edbd366cd0f08",
-   "publishedAt": "2026-12-09T23:58:00.162Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12185242",
-   "type": "report",
-   "playerId": "68751",
-   "opponentId": "69812",
-   "player": "M. Kouame",
-   "opponent": "P. Basile",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": null,
-   "eventKey": "12185242",
-   "timestamp": "2026-12-09T15:26:29.066Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-09T15:26:29.066Z"
-   },
-   "category": "Statistics",
-   "text": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.\n\nKouame: performance rating 7.2 | W: 34 / UE: 36 | DR: 1.10\n\nBasile: performance rating 7.0 | W: 20 / UE: 27 | DR: 0.91",
-   "ms": {
-    "a": "M. Kouame",
-    "b": "P. Basile",
-    "sets": [
-     [
-      2,
-      4
-     ],
-     [
-      2,
-      4
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      4,
-      3
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.1,
-      0.91,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8,
-      8.1,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      34,
-      23,
-      "%"
-     ],
-     [
-      "1st serve in",
-      63,
-      66,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      81,
-      70,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      50,
-      61,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.7,
-      6.2,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      48,
-      46,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      0.94,
-      0.74,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.18,
-      0.11,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.2,
-      0.15,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match.",
-   "rating": [
-    "Kouame: performance rating 7.2 | W: 34 / UE: 36 | DR: 1.10",
-    "Basile: performance rating 7.0 | W: 20 / UE: 27 | DR: 0.91"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.2,
-     "serveQuality": 8,
-     "unreturnedPct": 34,
-     "firstInPct": 63,
-     "firstWonPct": 81,
-     "secondWonPct": 50,
-     "secondSpeed": 166,
-     "returnQuality": 6.7,
-     "fhWinners": 17,
-     "bhWinners": 6,
-     "fhUnforced": 17,
-     "bhUnforced": 19,
-     "forcedErrors": 20,
-     "baselineWon": 48,
-     "under9Won": 87,
-     "over9Won": 8,
-     "bpWon": [
-      2,
-      4
-     ],
-     "netWon": [
-      9,
-      13
-     ]
-    },
-    "p2": {
-     "performance": 7,
-     "serveQuality": 8.1,
-     "unreturnedPct": 23,
-     "firstInPct": 66,
-     "firstWonPct": 70,
-     "secondWonPct": 61,
-     "secondSpeed": 160,
-     "returnQuality": 6.2,
-     "fhWinners": 12,
-     "bhWinners": 6,
-     "fhUnforced": 17,
-     "bhUnforced": 13,
-     "forcedErrors": 30,
-     "baselineWon": 46,
-     "under9Won": 81,
-     "over9Won": 8,
-     "bpWon": [
-      3,
-      8
-     ],
-     "netWon": [
-      11,
-      18
-     ]
-    },
-    "postedAt": "2026-12-09T16:53:59.000Z",
-    "readAt": "2026-12-10T20:18:27.289Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2130707544884810074",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 7
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-09T13:10:00.000Z",
-    "sheetHash": "9f5b1666d299db43",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 37591,
-     "output": 4185,
-     "calls": 2
-    },
-    "retryWhy": [
-     "score \"3-3\" is not on the sheet",
-     "\"never broken\" without the serving performance it belongs to"
-    ],
-    "body": "Two tiebreaks at the end decided a close match in Jeddah: Kouame lost the first two sets to Basile, then came back to win 2–4, 2–4, 4–1, 4–3, 4–3.\n\nIt was the first appearance at this event for both players. Basile had never played a tour-level main-draw match before this one, but he made the much better start. He broke for 1–0 and again for 3–0 on his way to the first set, 4–2. The second stayed on serve until 2–2. Basile needed two break points but finally broke for 3–2 and took it 4–2 as well.\n\nKouame answered at the start of the third. He broke for 2–0 and took the set 4–1. Then the serve took over. In the fourth and in the fifth, both players held all the way to the tiebreak, and Kouame won both of them.\n\nFor me, Kouame's first serve is what turned the match around. Basile got little from it: Kouame won 81% of his first-serve points across the five sets. He was also very effective when he came forward, winning 9 of his 12 points at the net.\n\nA solid win, with a 1.10 dominance ratio, in a match with very little between the two players. The two tiebreaks were where Kouame was better. He came to Jeddah after titles in Brest, Bressuire and Hazebrouck, and this comeback fits a strong season. Sakamoto waits in his next match."
-   },
-   "fields": {
-    "score": "2-4, 2-4, 4-1, 4-3, 4-3",
-    "round": null,
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "fromSetDown": true
-    },
-    "standouts": [
-     {
-      "player": "winner",
-      "tone": "good",
-      "metric": "firstWon",
-      "value": 81,
-      "won": 48,
-      "total": 59,
-      "baseline": 69,
-      "scope": "last52",
-      "surface": "All",
-      "n": 16
-     },
-     {
-      "player": "winner",
-      "tone": null,
-      "metric": "breakPoints",
-      "saved": 5,
-      "faced": 8
-     },
-     {
-      "player": "winner",
-      "tone": "bad",
-      "metric": "winnersErrors",
-      "winners": 34,
-      "unforcedErrors": 36
-     }
-    ],
-    "winner": {
-     "aces": 11,
-     "winners": 34,
-     "unforcedErrors": 36,
-     "breakPointsSaved": 5,
-     "breakPointsFaced": 8,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 7,
-     "winners": 20,
-     "unforcedErrors": 27,
-     "breakPointsSaved": 2,
-     "breakPointsFaced": 4,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12185242.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "cf91515159c084e9",
-   "publishedAt": "2026-12-09T15:56:00.858Z",
-   "revisedAt": "2026-12-11T23:18:47.331Z",
+   "revisedAt": "2026-12-13T17:53:58.387Z",
    "revision": 6,
    "file": "news-ticker/2793-2026.json"
   }

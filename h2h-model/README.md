@@ -46,7 +46,7 @@ can't see rather than double-counting skill ELO already saw.
 **Stage 3 — fair price & value** (`price.js`)
 Fair odds = `1/prob`. Sharp reference = Pinnacle vig-free two-way. Soft
 reference = best available book price. Flags:
-`Sharp Value` when `fairProb − pinnacleVigFree ≥ 3%`;
+`Sharp Value` when `fairProb − pinnacleVigFree ≥ 5%`;
 `Soft Book Value` when `fairProb − softImplied ≥ 5%`.
 
 ---

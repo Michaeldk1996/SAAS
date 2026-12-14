@@ -114,7 +114,8 @@ test('r2.4 Reports (rebuild): the tournament pill prints the city key, as the de
   const tt = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'tournaments-reports.js'), 'utf8');
   // 2026-11-20 handoff rebuild: the pill prints the entry's city (`display` = the key's city, "Finals - Turin" → "Turin").
   assert.match(tt, /data-act="tour" data-v="\$\{esc\(t\.key\)\}">\$\{esc\(t\.display\)\} <span class="tt-rp-pfig">/);
-  assert.match(tt, /const displayOf = key => String\(key\)\.split\(' - '\)\.pop\(\);/);
+  // owner 2026-12-13: the Next Gen Finals prints its own name (not the old city); every other event the last part of its key
+  assert.match(tt, /const displayOf = key => \(\/\^\(\?:ATP \)\?Next Gen Finals\/i\.test\(String\(key\)\) \? 'Next Gen Finals' : String\(key\)\.split\(' - '\)\.pop\(\)\);/);
   assert.doesNotMatch(tt, /tourxEventName|sfEventName/, 'the rebuilt Reports never renames the event');
 });
 

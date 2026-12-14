@@ -115,9 +115,9 @@
           vals.pressurePct[i] = den > 0 ? ((opp.bpConv.total - opp.bpConv.won) + mine.bpConv.won) / den * 100 : null;
         } else vals.pressurePct[i] = null;
       });
-      // Deepest round he reached = his deepest match row (stat-less matches included); champion = won the final.
+      // Deepest round he reached = his deepest match row (stat-less matches included); champion = won the final (round 'F'; the last round on file is not the final while the event is on).
       let reachedIdx = -1, champion = false;
-      matches.forEach(m => { const s = sideOf(m, key); if (!s) return; const i = T.rounds.indexOf(m.round); if (i > reachedIdx) reachedIdx = i; if (i === T.rounds.length - 1 && m.winner === s) champion = true; });
+      matches.forEach(m => { const s = sideOf(m, key); if (!s) return; const i = T.rounds.indexOf(m.round); if (i > reachedIdx) reachedIdx = i; if (m.round === 'F' && m.winner === s) champion = true; });
       T.rounds.forEach((_, i) => { if (p.opponents[i] && i > reachedIdx) reachedIdx = i; });
       const outcome = i => {                                         // true won · false lost · null unknown
         const mt = own[i], s = mt ? sideOf(mt, key) : 0;
@@ -339,10 +339,11 @@
       }
       return 'His last 52 weeks: ' + fmt(y.v, m.kind) + g + ` · ${y.n} matches, ATP main tour, ${y.from} to ${y.to}` + here;
     };
-    // Gap chip (founder 2026-11-20): player one minus player two on the PRINTED figures, signed; "Level" when equal.
+    // Gap chip: the gap on the PRINTED figures, always "+" (owner 2026-12-13: it is the leader's margin, shown on his side in
+    // his colour; was signed player one minus player two); "Level" when equal.
     const dec = m.kind === 'rating' ? 0 : m.kind === 'pct' ? 1 : 2;
     const gd = A.v == null || B.v == null ? null : Number((parseFloat(fa) - parseFloat(fb)).toFixed(dec));
-    const gap = gd == null ? DASH : gd === 0 ? 'Level' : (gd > 0 ? '+' : '−') + Math.abs(gd).toFixed(dec);
+    const gap = gd == null ? DASH : gd === 0 ? 'Level' : '+' + Math.abs(gd).toFixed(dec);
     const gapTip = gd == null || gd === 0 ? '' : `${a.name} ${gd > 0 ? 'above' : 'below'} ${b.name}${lower ? ' (lower is better)' : ''}`;
     const gapC = aLead ? 'var(--tt-blue)' : bLead ? 'var(--tt-white)' : 'var(--tt-muted)';
     const lead = aLead ? `left:${50 - lw}%;width:${lw}%;background:var(--tt-blue);` : bLead ? `left:50%;width:${lw}%;background:var(--tt-text);` : 'left:50%;width:0%;';
@@ -367,7 +368,9 @@
     return `<span class="tt-rp-chip${focused ? ' focus' : ''}"><span class="tt-rp-chipname" data-act="${which === 'pp' ? 'focus' : 'noop'}" data-p="${esc(p.name)}">${avatar(p, 20, 10, 7.5)}${qTag(M, p.q)}${esc(p.last)}</span>`
       + `<span class="tt-rp-chipx" data-act="remove" data-s="${which}" data-p="${esc(p.name)}" title="Remove">✕</span></span>`;
   }
-  function h2hOrder(M) { return M.players.slice().sort((a, b) => (b.champion - a.champion) || (b.reachedIdx - a.reachedIdx)); }
+  // champion first, then the deepest round, then who won it (before the final is played: the two finalists)
+  const wonLast = p => (typeof p.outcome === 'function' && p.outcome(p.reachedIdx) === true ? 1 : 0);
+  function h2hOrder(M) { return M.players.slice().sort((a, b) => (b.champion - a.champion) || (b.reachedIdx - a.reachedIdx) || (wonLast(b) - wonLast(a))); }
   function h2hPair(M) {
     const order = h2hOrder(M), has = n => order.some(p => p.name === n);
     const A = has(S.h2hA) ? S.h2hA : (order[0] && order[0].name);
@@ -468,7 +471,8 @@
     const prog = typeof tournamentProgression !== 'undefined' ? tournamentProgression : null;
     return Object.keys((prog && prog.tournaments) || {}).map(key => ({ key, entry: prog.tournaments[key], last: '' }));
   }
-  const displayOf = key => String(key).split(' - ').pop();
+  // the feed still names the Next Gen Finals after Jeddah; from 2026 it is played in Italy, so the event name is printed
+  const displayOf = key => (/^(?:ATP )?Next Gen Finals/i.test(String(key)) ? 'Next Gen Finals' : String(key).split(' - ').pop());
   const yearOf = e => (e.last && /^\d{4}/.test(e.last)) ? e.last.slice(0, 4) : (typeof tourxReportYear === 'function' ? tourxReportYear() : '');
   function liveEnv(e) {
     const name = e.key, raw = e.entry;
@@ -547,6 +551,8 @@
     const ctry = k => { const pr = (typeof playerProfiles !== 'undefined' && playerProfiles) ? playerProfiles[k] : null; return (pr && (pr.country || pr.countryCode)) || ''; };
     try { sessionStorage.setItem('stn_h2h_pair', JSON.stringify([ka, kb, ctry(ka), ctry(kb)])); } catch (err) { /* storage blocked */ }
     if (typeof root.sfGoToH2H === 'function') root.sfGoToH2H(ka, kb);
+    if (root.SfNav) root.SfNav.push('h2h');   // the app's trail: Esc and the Back link return to this report
+    if (typeof root.sfH2HBackSync === 'function') root.sfH2HBackSync();
   }
   let tipEl = null, bound = false;
   function bind(el) {
@@ -759,5 +765,5 @@ ${P} .tt-rp-arr{ color:var(--tt-blue); }
 `;
 
   root.TTReports = { render, _internals: { build, act, viewHtml: (M, av) => viewHtml(M, av), setModel: M => { model = M; }, state: S, reset: resetPicks,
-    fmt, fmtCell, fmtAvg, surname, dna52, METRICS, HELP, CSS, LEAD_MIN } };
+    fmt, fmtCell, fmtAvg, h2hOrder, displayOf, surname, dna52, METRICS, HELP, CSS, LEAD_MIN } };
 })();

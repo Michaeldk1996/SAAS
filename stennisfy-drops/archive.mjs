@@ -16,6 +16,14 @@ export function pts(list) {
   return (list || []).map((p) => ({ t: Date.parse(p[0]), v: Number(p[1]) }))
     .filter((p) => Number.isFinite(p.t) && Number.isFinite(p.v) && p.v >= 1.01).sort((a, b) => a.t - b.t);
 }
+// owner 2026-12-14: a book that posts a first price and corrects it by more than half within 15 minutes posted a mistake
+// (Bet105 put the two players' prices the wrong way round: 5.36 -> 1.15 in nine minutes). Not a move: the line starts at the fix.
+export const BAD_OPENER_MS = 15 * 60e3;
+export function dropBadOpener(series) {
+  if (series.length < 2) return series;
+  const a = series[0], b = series[1];
+  return b.t - a.t <= BAD_OPENER_MS && (b.v < a.v / 2 || b.v > a.v * 2) ? series.slice(1) : series;
+}
 // the largest single step down from one recorded price to the next (on the 2 dp prices)
 export function bigStep(series) {
   let best = null;
@@ -74,10 +82,10 @@ export function scoreOf(fixture, sideFirst) {
 // one record -> the archive row the page reads
 export function summarise(rec, fixture) {
   const books = rec.books || {}, verified = !!rec.start_at;
-  const own = (b) => pts(books[b] && books[b].side), oth = (b) => pts(books[b] && books[b].other);
+  const own = (b) => dropBadOpener(pts(books[b] && books[b].side)), oth = (b) => pts(books[b] && books[b].other);
   // founder 2026-12-11: the sharp line is Pinnacle's own Oddspapi series (rec.pin, two prices or more: its real opener at
   // its real time), else Pinnacle = Bet105 / 0.9956 (owner 2026-12-07; drops-page.js PIN_LIVE). One source, never spliced.
-  const pin = pts(rec.pin), pinOwn = pin.length > 1;
+  const pin = dropBadOpener(pts(rec.pin)), pinOwn = pin.length > 1;
   const sharp = bookReading(pinOwn ? pin : own('Bet105').map((p) => ({ t: p.t, v: p.v / 0.9956 })), verified);
   const soft = SOFT_BOOKS.map((b) => ({ b, r: bookReading(own(b), verified) })).filter((x) => x.r && x.r.two);
   let softR = null;

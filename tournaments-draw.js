@@ -253,6 +253,7 @@ function goH2H(ka, kb, ca, cb) {
   if (!ka || !kb) return;
   try { sessionStorage.setItem('stn_h2h_pair', JSON.stringify([String(ka), String(kb), ca || '', cb || ''])); } catch (e) { /* private mode */ }
   if (typeof window.sfGoToH2H === 'function') window.sfGoToH2H(String(ka), String(kb));
+  if (window.SfNav) window.SfNav.push('h2h');   // the app's trail: Esc and the Back link return to the draw
 }
 // a segment of a switch track: picked = lifted + 14% edge, white 700; idle = grey 600 (pillS)
 const seg = (label, isOn, onclick, pad, extra) => `<span class="tt-draw-seg" onclick="${onclick || ''}" style="display:inline-flex; align-items:baseline; gap:9px; font-size:12.5px; border-radius:8px; padding:${pad || '6px 13px'}; white-space:nowrap; cursor:pointer; ${isOn ? `color:${C.white}; background:${C.lifted}; border:1px solid ${W(14)}; font-weight:700;` : `color:${C.muted}; background:transparent; border:1px solid transparent; font-weight:600;`} ${extra || ''}">${label}</span>`;
@@ -577,7 +578,7 @@ function statsModel(ev, M) {
   const n1 = have === 5 ? (up >= 4 ? `Playing faster than the tour, ${up} of 5 measures above average` : up <= 1 ? `Playing slower than the tour, ${5 - up} of 5 measures below average` : 'Speed close to the tour average') : '';
   const fd = mkt[0].v != null && mkt[0].tour != null ? mkt[0].v - mkt[0].tour : null;
   const n2 = fd == null ? '' : fd >= 4 ? 'Favourites are holding up better than usual' : fd <= -4 ? 'More upsets than usual' : 'Favourites win about as often as usual';
-  return { live, cy, speed, mkt, n1, n2, fm, dbRows, sets, hev, speedEmpty };
+  return { live, soFar: live && !ev.ended, cy, speed, mkt, n1, n2, fm, dbRows, sets, hev, speedEmpty };
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -759,8 +760,8 @@ function render(el) {
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><span style="font-size:22px; font-weight:800; letter-spacing:-0.015em; line-height:1.1;">${esc(evName(ev))}</span>${chip(stChip)}</div>
       <span style="font-size:13px; color:${C.muted};">${esc([tier, surf].filter(Boolean).join(' · '))} · draw sheet ${esc(fmtWhen(Mm ? Mm.changedAt : ev.draw.contentChangedAt))}</span></div></div>
     <div style="display:flex; align-items:center; gap:16px 36px; flex-wrap:wrap;">`
-    + (champS && S.kind !== 'qual' ? `<div style="display:flex; flex-direction:column; gap:6px;"><span style="${LBL}">Champion</span><span style="font-size:16px; font-weight:700; color:${C.white}; line-height:1.1;">${esc(nameOf(champS))}</span></div>` : '')
-    + `<div style="display:flex; flex-direction:column; gap:6px;"><span style="${LBL}">Matches played</span><span style="${MONO} font-size:16px; font-weight:700; color:${C.white}; line-height:1.1;">${Mm ? pl + ' of ' + tp : DASH}</span></div>`
+    + (champS && S.kind !== 'qual' ? `<div style="display:flex; flex-direction:column; align-items:center; gap:6px;"><span style="${LBL}">Champion</span><span style="font-size:16px; font-weight:700; color:${C.white}; line-height:1.1;">${esc(nameOf(champS))}</span></div>` : '')
+    + `<div style="display:flex; flex-direction:column; align-items:center; gap:6px;"><span style="${LBL}">Matches played</span><span style="${MONO} font-size:16px; font-weight:700; color:${C.white}; line-height:1.1;">${Mm ? pl + ' of ' + tp : DASH}</span></div>`
     + liftBtn(`${S.outCmp ? 'Cancel' : 'Compare two routes'}<span style="color:${C.blue};">›</span>`, on(() => {
         if (S.outCmp) Object.assign(S, { outCmp: false, outA: null, outB: null, outQ: '' });
         else { Object.assign(S, { kind: 'main', outCmp: true, outA: null, outB: null, outQ: '', sel: null, b: null, cmp: false, shut: null, pop: null }); S._focusNext = true; }
@@ -892,7 +893,7 @@ function bracketHtml(ev, M, F) {
         : `<div style="flex:1; height:64px; border:1px dashed ${ring || W(9)}; border-radius:10px;"></div>`;
       return `<div style="flex:1; min-height:0; position:relative; display:flex; align-items:center; opacity:${op}; transition:opacity .16s ease;">${conn}${body}</div>`;
     }).join('');
-    return `<div style="flex:1 0 232px; min-width:232px; max-width:320px;"><div style="display:flex; align-items:baseline; justify-content:space-between; padding:0 2px 12px; border-bottom:1px solid ${W(6)};"><span style="font-size:14px; font-weight:700; color:${R.done === R.total ? C.soft : C.white};">${esc(longOf(R.name))}</span><span style="${MONO} font-size:10.5px; color:${C.muted};">${R.done} of ${R.total}</span></div><div style="display:flex; flex-direction:column; height:${Hpx}px; margin-top:10px;">${slots}</div></div>`;
+    return `<div style="flex:1 0 220px; min-width:220px; max-width:320px;"><div style="display:flex; align-items:baseline; justify-content:space-between; padding:0 2px 12px; border-bottom:1px solid ${W(6)};"><span style="font-size:14px; font-weight:700; color:${R.done === R.total ? C.soft : C.white};">${esc(longOf(R.name))}</span><span style="${MONO} font-size:10.5px; color:${C.muted};">${R.done} of ${R.total}</span></div><div style="display:flex; flex-direction:column; height:${Hpx}px; margin-top:10px;">${slots}</div></div>`;
   }).join('');
   return `<div class="tt-draw-bracket" style="display:flex; gap:28px; margin-top:24px; overflow-x:auto; padding-bottom:6px;">${cols}</div>`;
 }
@@ -930,7 +931,8 @@ function popHtml(ev, M, F, finished) {
   const nm = nameOf(s), prof = hasProfile(p.key) ? on(() => openProfile(p.key)) : '';
   const close = on(() => { S.pop = null; repaint(); });
   const sub = bx.me.m ? `${bx.me.m} ${bx.me.m === 1 ? 'match' : 'matches'} played · against the ${bx.fieldN} players with a match played` : 'No match played in this draw yet';
-  const grps = []; bx.rows.forEach(r => { if (grps.indexOf(r.grp) < 0) grps.push(r.grp); });
+  // a block no player of this draw has a figure for (an old archived draw: no box scores kept) is left out, not drawn as dashes
+  const grps = []; bx.rows.forEach(r => { if (grps.indexOf(r.grp) < 0 && r.f !== DASH) grps.push(r.grp); });
   const GRID = 'grid-template-columns:minmax(0,1.35fr) 46px minmax(96px,1fr) 44px 46px; gap:12px;';
   const body = bx.me.m ? `<div style="padding:14px 18px 12px;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:12px;">
@@ -1263,7 +1265,7 @@ function outrightHtml(ev, M, F) {
       <span style="flex:0 0 100%; display:flex; justify-content:space-between; gap:8px; ${LBL}"><span>${champ ? 'Champion' : 'Most likely winner'}</span><span style="color:${C.blue}; font-weight:700;">${lk ? '›' : ''}</span></span>
       <div style="flex:1 1 200px; display:flex; align-items:center; gap:14px; min-width:0;">${ls ? avatar(lk, nameOf(ls), 44, W(14), 14) : `<span style="flex:none; width:44px; height:44px; box-sizing:border-box; border-radius:50%; background:${C.lifted}; border:1px solid ${W(14)};"></span>`}<div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start; min-width:0;"><span style="max-width:100%; font-size:18px; font-weight:800; color:${C.white}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ls ? esc(nameOf(ls)) : DASH}</span>${L && !champ ? chip('Favourite', C.soft, 'The highest title chance in this draw') : ''}</div></div>
       <span title="${esc(champ ? 'Champion' : L ? 'Title chance · ' + chanceTip(lk, 't') : why)}" style="${MONO} flex:none; font-size:40px; font-weight:700; line-height:1; color:${C.white};">${champ ? '100%' : pctS(lv)}</span>
-      <div style="flex:1 1 200px; display:flex; flex-direction:column; gap:10px; font-size:13px;"><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Fair odds</span><span title="Fair odds = 1 / chance, no margin" style="${MONO} font-weight:700; color:${C.white};">${fairS(lv)}</span></div><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Bookmakers</span>${champ || !lk ? `<span style="${MONO} font-weight:700; color:${C.muted};">${DASH}</span>` : bkCell(lk, 't', 13)}</div><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Ahead of the next</span><span title="${esc(ranked[1] ? 'Title chance points ahead of ' + nameOf(F.byKey.get(ranked[1].k)) : 'Nobody else left with a chance')}" style="${MONO} font-weight:700; color:${C.white};">${ranked[1] ? Math.round((ranked[0].v - ranked[1].v) * 100) + ' points' : DASH}</span></div></div></div>`;
+      ${champ ? '' : `<div style="flex:1 1 200px; display:flex; flex-direction:column; gap:10px; font-size:13px;"><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Fair odds</span><span title="Fair odds = 1 / chance, no margin" style="${MONO} font-weight:700; color:${C.white};">${fairS(lv)}</span></div><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Bookmakers</span>${champ || !lk ? `<span style="${MONO} font-weight:700; color:${C.muted};">${DASH}</span>` : bkCell(lk, 't', 13)}</div><div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:${C.muted};">Ahead of the next</span><span title="${esc(ranked[1] ? 'Title chance points ahead of ' + nameOf(F.byKey.get(ranked[1].k)) : 'Nobody else left with a chance')}" style="${MONO} font-weight:700; color:${C.white};">${ranked[1] ? Math.round((ranked[0].v - ranked[1].v) * 100) + ' points' : DASH}</span></div></div>`}</div>`;
     const G = 'grid-template-columns:minmax(130px,210px) minmax(40px,1fr) 48px 84px 80px; gap:0 12px;';
     const top = ranked[0] ? ranked[0].v : 1;
     const rowR = x => { const s = F.byKey.get(x.k);
@@ -1304,8 +1306,8 @@ function outrightHtml(ev, M, F) {
 function ptsHtml(ev, M, F, pm, finished) {
   const card = inner => `<div style="margin-top:22px; background:${C.inset}; border:1px solid ${W(6)}; border-radius:16px; padding:24px 24px 20px;">${inner}</div>`;
   if (pm === undefined) return card(`<span style="font-size:13px; color:${C.muted};">Loading the points to defend…</span>`);
-  const head = (sub, n, tot) => `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:18px; font-weight:800; color:${C.white};">Points to defend</span><span style="font-size:13px; color:${C.muted};">${esc(sub)}</span></div><div style="display:flex; flex-direction:column; align-items:flex-end; gap:7px;"><span style="${LBL}">Points across ${n} players</span><span style="${MONO} font-size:26px; font-weight:700; line-height:1; color:${C.white};">${tot}</span></div></div>`;
-  if (!pm) return card(head('No points-to-defend list for this event on file', DASH, DASH));
+  const head = (sub, n, tot) => `<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;"><div style="display:flex; flex-direction:column; gap:6px;"><span style="font-size:18px; font-weight:800; color:${C.white};">Points to defend</span><span style="font-size:13px; color:${C.muted};">${esc(sub)}</span></div>${n == null ? '' : `<div style="display:flex; flex-direction:column; align-items:flex-end; gap:7px;"><span style="${LBL}">Points across ${n} players</span><span style="${MONO} font-size:26px; font-weight:700; line-height:1; color:${C.white};">${tot}</span></div>`}</div>`;
+  if (!pm) return card(head('No points-to-defend list for this event on file', null));
   const prior = pm.e.prior && pm.e.prior.season ? pm.e.prior.season : (+String(ev.start).slice(0, 4) - 1);
   const dd = pm.e.dropDate ? new Date(pm.e.dropDate + 'T00:00:00Z') : null;
   const dropW = dd && isFinite(dd) ? `${dd.getUTCDate()} ${MON[dd.getUTCMonth()]}` : DASH;
@@ -1349,7 +1351,7 @@ function statsHtml(ev, M, st) {
     const isOpen = gi === 0 ? S.ed === i : S.stat === t.key;
     const click = gi === 0 ? !!st.hev && t.v != null : st.live && !!t.key;
     const onc = click ? on(() => { if (gi === 0) S.ed = S.ed === i ? null : i; else S.stat = S.stat === t.key ? null : t.key; repaint(); }) : '';
-    const cols = t.cols.map(c => `<div title="${esc(c.y + (c.now && st.live ? ' so far' : '') + ' · ' + st.fm(t, c.v) + (c.n != null ? ' · n = ' + c.n + ' matches' : ''))}" style="height:${c.h}; border-radius:3px 3px 0 0; background:${c.v == null ? 'transparent' : c.now ? C.blue : BAR55};"></div>`).join('');
+    const cols = t.cols.map(c => `<div title="${esc(c.y + (c.now && st.soFar ? ' so far' : '') + ' · ' + st.fm(t, c.v) + (c.n != null ? ' · n = ' + c.n + ' matches' : ''))}" style="height:${c.h}; border-radius:3px 3px 0 0; background:${c.v == null ? 'transparent' : c.now ? C.blue : BAR55};"></div>`).join('');
     const yrs = t.cols.map(c => `<span style="display:flex; justify-content:center; white-space:nowrap; color:${c.now ? C.text : C.muted}; font-weight:${c.now ? 700 : 400};">${String(c.y).slice(2)}</span>`).join('');
     const gl = (lab, title, v, d) => `<span title="${esc(title)}" style="display:flex; align-items:baseline; justify-content:space-between; gap:6px; white-space:nowrap;"><span>${lab}</span><span style="${MONO} font-size:12.5px; font-weight:700; color:${sgnC(d)};">${v}</span></span>`;
     return `<div class="${click ? 'tt-draw-tile' : ''}" onclick="${onc}" style="position:relative; cursor:${click ? 'pointer' : 'default'}; background:${C.card}; border:1px solid ${isOpen ? W(22) : W(6)}; border-radius:11px; padding:16px 16px 14px; display:flex; flex-direction:column; gap:10px; min-width:0;">
@@ -1379,18 +1381,18 @@ function statsHtml(ev, M, st) {
 const sheet = (title, sub, onClose, body) => `<div class="tt-draw-ovl" onclick="${onClose}" style="position:fixed; inset:0; z-index:70; background:${C.scrim66}; display:flex; align-items:center; justify-content:center; padding:24px;">
   <div onclick="event.stopPropagation()" style="width:860px; max-width:100%; max-height:calc(86vh / var(--sf-z, 1)); overflow:auto; box-sizing:border-box; background:${C.card}; border:1px solid ${W(12)}; border-radius:16px; box-shadow:${C.shOverlay}; padding:24px;">
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:sticky; top:-24px; z-index:5; background:${C.card}; margin:-24px -24px -12px; padding:24px 24px 12px;"><div style="display:flex; flex-direction:column; gap:5px; min-width:0;"><span style="font-size:18px; font-weight:800; color:${C.white};">${esc(title)}</span><span style="font-size:13px; color:${C.muted};">${esc(sub)}</span></div>${closeBtn(onClose)}</div>${body}</div></div>`;
-const tiles4 = list => `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-top:20px;">${list.map(t => `<div style="background:${C.inset}; border:1px solid ${W(6)}; border-radius:11px; padding:16px 18px 14px; display:flex; flex-direction:column; align-items:flex-start; gap:9px; text-align:left; min-width:0;"><span style="${LBL}">${esc(t.label)}</span><span${t.title ? ` title="${esc(t.title)}"` : ''} style="${MONO} font-size:22px; font-weight:700; line-height:1; color:${t.color || C.white};">${esc(t.fig)}</span><span style="font-size:12px; color:${C.soft}; text-wrap:balance;">${esc(t.sub)}</span></div>`).join('')}</div>`;
+const tiles4 = list => `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-top:20px;">${list.map(t => `<div style="background:${C.inset}; border:1px solid ${W(6)}; border-radius:11px; padding:16px 18px 14px; display:flex; flex-direction:column; align-items:flex-start; gap:9px; text-align:left; min-width:0;"><span style="${LBL}">${esc(t.label)}</span><span${t.title ? ` title="${esc(t.title)}"` : ''} style="${MONO} font-size:22px; font-weight:700; line-height:1; color:${t.color || C.white};">${esc(t.fig)}</span><span style="font-size:12px; color:${C.soft}; text-wrap:balance;">${esc(t.sub)}${t.sub2 ? `<br>${esc(t.sub2)}` : ''}</span></div>`).join('')}</div>`;
 const tHead = (GRID, cells) => `<div style="display:grid; ${GRID} padding-bottom:10px; border-bottom:1px solid ${W(6)}; ${LBL}">${cells}</div>`;
 function edBox(st, t) {
   const fm = x => st.fm(t, x);
-  const nowL = st.cy + (st.live ? ' so far' : '');
+  const nowL = st.cy + (st.soFar ? ' so far' : '');
   const past = t.cols.slice(0, 5).map(c => ({ y: c.y, v: t.series[c.y] != null ? t.series[c.y] : null, n: c.n })).reverse();
   const known = past.filter(p => p.v != null).concat(t.v != null ? [{ y: nowL, v: t.v }] : []);
   const hi = known.slice().sort((a, b) => b.v - a.v)[0], lo = known.slice().sort((a, b) => a.v - b.v)[0];
   const tiles = [{ label: 'This edition', fig: fm(t.v), sub: nowL, title: t.vTitle },
     { label: 'Tour average', fig: fm(t.tour), sub: 'this edition ' + (t.dN != null ? sg(t.dN) : DASH), title: t.tourTitle },
     { label: 'Past five editions', fig: fm(t.avg5), sub: 'average · this edition ' + (t.dP != null ? sg(t.dP) : DASH), title: t.avg5 == null ? 'Needs five past editions on file' : '' },
-    { label: 'Highest', fig: known.length >= 2 ? fm(hi.v) : DASH, sub: known.length >= 2 ? `in ${hi.y} · lowest ${fm(lo.v)} in ${lo.y}` : 'needs past editions on file' }];
+    { label: 'Highest', fig: known.length >= 2 ? fm(hi.v) : DASH, sub: known.length >= 2 ? `in ${hi.y}` : 'needs past editions on file', sub2: known.length >= 2 ? `lowest ${fm(lo.v)} in ${lo.y}` : '' }];
   const rowsAll = [{ y: nowL, v: t.v, now: true }].concat(past);
   const sp = (Math.max.apply(null, rowsAll.filter(r => r.v != null && t.v != null).map(r => Math.abs(r.v - t.v)).concat([0])) * 1.1) || 1;
   const GRID = 'grid-template-columns:120px 84px 84px 120px minmax(120px,1fr); gap:0 20px;';
@@ -1406,6 +1408,8 @@ function edBox(st, t) {
 }
 // the matches behind a Favourites and underdogs tile: this edition's priced Database rows (names from
 // database-yield-players.json); set scores from the draw's own results, joined by both surnames, exactly one match
+// a Database name ("Tirante T.A.") written as the draw writes it ("T. A. Tirante")
+const drawStyle = n => { const m = String(n).match(/^(.+?)\s+((?:[A-Z]\.-?)+)$/); return m ? m[2].replace(/\.(?=[A-Z])/g, '. ') + ' ' + m[1] : String(n); };
 function matchBox(ev, M, st) {
   const t = st.mkt.find(x => x.key === S.stat); if (!t) return '';
   const NM = file('database-yield-players.json'), D = file('database-yield.json');
@@ -1426,7 +1430,10 @@ function matchBox(ev, M, st) {
     let score = null, three = null, down = null;
     if (hit.length === 1) { const c = hit[0].c, wi = c.sides.findIndex(s => keyOf(s) === c.match.winnerKey); const sc = (c.match.score || []).map(p => (wi ? [p[1], p[0]] : p));
       score = sc.map(p => p[0] + '-' + p[1]).join('  '); three = sc.length === bestOf(ev); down = sc.length ? sc[0][0] < sc[0][1] : null; }
-    return { rd, fav: fw ? w : l, dog: fw ? l : w, favP: x.r[5], dogP: x.r[6], favWon: fw, bet: x.bet, win: x.win, score, three, down, fr: x.r[5] - 1, dr: x.r[6] - 1 };
+    // the draw's own spelling when the match is found in it, else the Database name turned round
+    const one = hit.length === 1 ? hit[0] : null, wFirst = one && one.a === ws;
+    const wN = one ? nameOf(one.c.sides[wFirst ? 0 : 1]) : drawStyle(w), lN = one ? nameOf(one.c.sides[wFirst ? 1 : 0]) : drawStyle(l);
+    return { rd, fav: fw ? wN : lN, dog: fw ? lN : wN, favP: x.r[5], dogP: x.r[6], favWon: fw, bet: x.bet, win: x.win, score, three, down, fr: x.r[5] - 1, dr: x.r[6] - 1 };
   }).filter(Boolean);
   const wins = L.filter(x => x.win), N = wins.length, ups = wins.filter(x => !x.favWon), bets = L.filter(x => x.bet);
   const big = ups.slice().sort((a, b) => b.dogP - a.dogP)[0], shortBeat = ups.slice().sort((a, b) => a.favP - b.favP)[0];
