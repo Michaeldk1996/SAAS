@@ -1122,7 +1122,7 @@
     ${(v.tracks||[]).map((t)=>`
       <div title="${E(t.label)}" style="display:flex; align-items:center; gap:2px; padding:3px; border-radius:10px; background:var(--do2-track); border:1px solid var(--do2-edge-8);">
           ${(t.opts||[]).map((o)=>`
-            <span data-dc-click="${H(o.onClick)}" style="padding:4px 10px; border-radius:7px; font-size:12.5px; line-height:17px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxa1">${E(o.label)}</span>
+            <span data-dc-click="${H(o.onClick)}" title="${E(o.tip||'')}" style="padding:4px 10px; border-radius:7px; font-size:12.5px; line-height:17px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxa1">${E(o.label)}</span>
           `).join('')}
         </div>
     `).join('')}
@@ -1152,7 +1152,7 @@
             ${(g.rows||[]).map((r)=>`
               <div data-arow data-dc-click="${H(r.onOpen)}" title="Show the price movement" style="display:grid; grid-template-columns:118px minmax(0,1fr) 292px 48px 160px; gap:14px; align-items:center; padding:13px 20px; border-top:1px solid ${E(r.sep)}; cursor:pointer; transition:background .14s ease;" class="dxa5">
                 <span style="display:flex; flex-direction:column; gap:3px; white-space:nowrap;"><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:20px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; color:var(--do2-red);">${E(r.drop)}<span style="font-size:11px; letter-spacing:0;">%</span></span><span style="font-size:12px; color:var(--do2-grey);">${E(r.pts)}</span></span>
-                <div style="min-width:0; display:flex; align-items:center; gap:12px;"><span style="width:34px; height:34px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; flex:none;">${E(r.ini)}</span><div style="min-width:0; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 9px; min-width:0; flex-wrap:wrap;"><span style="font-size:14.5px; font-weight:700; line-height:1.25;">${E(r.name)}</span>${r.hasBadge?`<span style="flex:none; padding:1px 7px; border-radius:6px; font-size:11px; white-space:nowrap; font-weight:${E(r.bW)}; color:${E(r.bC)}; background:${E(r.bBg)}; border:1px solid ${E(r.bBd)};">${E(r.bLbl)}</span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.meta)}</span></div></div>
+                <div style="min-width:0; display:flex; align-items:center; gap:12px;"><span style="width:34px; height:34px; box-sizing:border-box; border-radius:50%; background:var(--do2-lift); border:1px solid var(--do2-edge-14); display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; flex:none;">${E(r.ini)}</span><div style="min-width:0; display:flex; flex-direction:column; gap:4px;"><span style="display:flex; align-items:center; gap:4px 9px; min-width:0; flex-wrap:wrap;"><span style="font-size:14.5px; font-weight:700; line-height:1.25;">${E(r.name)}</span>${r.hasBadge?`<span title="${E(r.bTip)}" style="flex:none; padding:1px 7px; border-radius:6px; font-size:11px; white-space:nowrap; font-weight:${E(r.bW)}; color:${E(r.bC)}; background:${E(r.bBg)}; border:1px solid ${E(r.bBd)};">${E(r.bLbl)}</span>`:''}</span><span style="font-size:12.5px; color:var(--do2-grey); line-height:1.35;">${E(r.meta)}</span></div></div>
                 <span style="display:grid; grid-template-columns:48px auto auto auto; justify-content:start; gap:5px 9px; align-items:baseline; font-size:12px; color:var(--do2-grey);"><span>Opened</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.openAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; font-weight:700; color:var(--do2-text);">${E(r.openPx)}</span><span></span><span>Biggest</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.mvAt)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; color:var(--do2-text2);">${E(r.mvFromTo)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; font-weight:700; color:var(--do2-text);">${E(r.mvPct)}</span></span>
                 <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:13.5px; font-weight:700;">${E(r.closePx)}</span>
                 <span style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span style="display:flex; flex-direction:column; gap:3px; white-space:nowrap;"><span style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:${E(r.resC)};"><span style="width:8px; height:8px; border-radius:2px; background:${E(r.resSq)}; flex:none;"></span>${E(r.res)}</span><span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:12px; color:var(--do2-grey);">${E(r.score)}</span></span><svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;"><path d="M3.5 2 6.5 5 3.5 8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--do2-dim)"></path></svg></span>
@@ -1621,7 +1621,7 @@
   // series; founder 2026-11-28: "Bet105 is Pinnacle with a margin"), named so everywhere the file says Pinnacle. A close
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
   var ARCH_SHARP = 'Pinnacle';
-  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, min: 0, open: null, tip: null }; }
+  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, kind: null, open: null, tip: null }; }
   function archLoad() {
     if (st.archLoading || (st.arch && Date.now() - st.arch.got < 5 * 60e3)) return;
     st.archLoading = true;
@@ -1675,13 +1675,14 @@
       { label: 'Period', opts: [[7, '7 days'], [30, '30 days'], [90, '90 days']].map(function (x) { return seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); }) },
       { label: 'Tier', opts: ['All', 'ATP', 'Challenger', 'ITF'].map(function (x) { return seg(x === 'All' ? 'All tiers' : x, A.tier === x, function () { setA({ tier: x }); }); }) },
       { label: 'Order', opts: [['day', 'By day'], ['big', 'Biggest first']].map(function (x) { return seg(x[1], A.view === x[0], function () { setA({ view: x[0] }); }); }) },
-      // owner 2026-12-14: Result shows the winners or the losers; Move size keeps the sharp (2+ pts) or strong (5+ pts) moves and sets the tiles too
+      // owner 2026-12-14: Result = the winners or the losers; Move = the two badges, read on the sharp book (Sharp move 2 to under 5 pts, Strong sharp move 5+). Both set the list and the tiles
       { label: 'Result', opts: [[null, 'All results'], ['won', 'Won'], ['lost', 'Lost']].map(function (x) { return seg(x[1], x[0] ? A.focus === x[0] : A.focus !== 'won' && A.focus !== 'lost', function () { setA({ focus: x[0] }); }); }) },
-      { label: 'Move size', opts: [[0, 'Any size'], [2, sideK === 'sharp' ? 'Sharp moves' : '2+ pts'], [5, sideK === 'sharp' ? 'Strong moves' : '5+ pts']].map(function (x) { return seg(x[1], (A.min || 0) === x[0], function () { setA({ min: x[0] }); }); }) }];
+      { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp moves', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp moves', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) }];
     var rows = (arch && arch.rows) || [];
+    var res = A.focus === 'won' || A.focus === 'lost';
     var list = rows.filter(function (r) {
       var m = rd(r), t = Date.parse(r.scheduledAt || r.startAt);
-      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.min || m.pts >= A.min);
+      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.kind || (r.sharp && r.sharp.pts >= (A.kind === 'strong' ? 5 : 2) && (A.kind === 'strong' || r.sharp.pts < 5))) && (!res || r.won === (A.focus === 'won'));
     });
     var nm = function (r, n) { return HELP.shortName(n); };
     var ev = function (r) { return r.event ? HELP.eventName(r.event) : ''; };
@@ -1692,13 +1693,13 @@
       var m = rd(r), strong = m.pts >= 5, sharpMove = rk(r) === 'sharp' && m.pts >= 2, name = nm(r, r.side);
       return { drop: m.drop.toFixed(1), pts: (m.pts < 0 ? '−' : '+') + Math.abs(m.pts).toFixed(1) + ' pts' + (sideK === 'all' ? ' · ' + rk(r) : ''), ini: RAW(esc(inits(name))), name: name + ' to win',
         meta: ['vs ' + nm(r, r.opp), ev(r)].filter(Boolean).join(' · ') + (A.view === 'big' || A.focus === 'yield' ? ' · ' + archDay(fx(r)) : ''),
-        hasBadge: sharpMove, bLbl: strong ? 'Strong sharp move' : 'Sharp move', bW: strong ? 700 : 600, bC: strong ? T.white : T.text2, bBg: strong ? T.chipStrong : T.lift, bBd: strong ? T.e22 : T.e14,
+        hasBadge: sharpMove, bTip: ARCH_SHARP + (strong ? ' moved 5 points or more of implied chance' : ' moved 2 to 5 points of implied chance'), bLbl: strong ? 'Strong sharp move' : 'Sharp move', bW: strong ? 700 : 600, bC: strong ? T.white : T.text2, bBg: strong ? T.chipStrong : T.lift, bBd: strong ? T.e22 : T.e14,
         openAt: archStamp(m.oAt), openPx: f2(m.o), mvAt: m.mv ? archStamp(m.mv.at) : '—', mvFromTo: m.mv ? f2(m.mv.from) + ' → ' + f2(m.mv.to) : '—', mvPct: m.mv ? '−' + m.mv.pct.toFixed(1) + '%' : '',
         closePx: (function (c) { return c != null ? f2(c) : '—'; })(archClose(m, r.scheduledAt)), onOpen: function () { setA({ open: r.key, tip: null }); },
         res: (r.won ? 'Won' : 'Lost') + (A.focus === 'yield' && m.mv ? ' ' + plStr(plOf(r)) : ''), resC: r.won ? T.text : T.grey, resSq: r.won ? T.green : T.red, score: r.score || '—', sep: i ? T.e6 : 'transparent' };
     };
     var byDrop = function (a, b) { return rd(b).drop - rd(a).drop; };
-    var groups, shown = A.focus === 'won' || A.focus === 'lost' ? list.filter(function (r) { return r.won === (A.focus === 'won'); }) : list;   // the tiles keep the full list's figures
+    var groups, shown = list;
     if (A.focus === 'yield') {
       var bets = list.filter(function (r) { return rd(r).mv; }).sort(function (a, b) { return fx(b) - fx(a); });
       groups = bets.length ? [{ title: 'Backing after the move', sub: bets.length + (bets.length === 1 ? ' bet' : ' bets') + ' · ' + plStr(bets.reduce(function (a, r) { return a + plOf(r); }, 0)), topLbl: '', top: '', rows: bets.map(row) }] : [];
@@ -1734,7 +1735,7 @@
       hasM: !!mb, m: mb || { sharp: {}, soft: {}, tip: {} }, closeM: function () { setA({ open: null, tip: null }); }, stop: function (e) { e.stopPropagation(); },
       tracks: tracks, tiles: tiles, groups: groups, isEmpty: !!(arch && arch.rows) && n === 0, dropHead: sideK === 'all' ? 'Drop' : (sideK === 'sharp' ? 'Sharp' : 'Soft') + ' drop',
       countLine: !arch ? 'Loading moves…' : arch.failed ? 'The archive could not be loaded just now.' :
-        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.min >= 5 ? ' · strong moves only' : A.min >= 2 ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · winners only' : A.focus === 'lost' ? ' · losers only' : ''),
+        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.kind === 'strong' ? ' · strong sharp moves only' : A.kind === 'sharp' ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · won only' : A.focus === 'lost' ? ' · lost only' : ''),
     };
   }
   // the row's box (the file's `m`): the step strip, the price history (recorded prices joined straight), both readings
