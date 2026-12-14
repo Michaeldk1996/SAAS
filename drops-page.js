@@ -1621,7 +1621,7 @@
   // series; founder 2026-11-28: "Bet105 is Pinnacle with a margin"), named so everywhere the file says Pinnacle. A close
   // exists only at a verified start; without one the Closed cell is a dash. Prices, times and results are the record's.
   var ARCH_SHARP = 'Pinnacle';
-  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, kind: null, open: null, tip: null }; }
+  function archDefaults() { return { side: 'sharp', days: 7, tier: 'All', view: 'day', focus: null, kind: null, band: null, open: null, tip: null }; }
   // owner 2026-12-14: the archive stays when the feed is down. Each good answer is kept in this browser; with the feed
   // silent the page shows that copy at once, marked "saved copy", and swaps in the live one when it answers again.
   var ARCH_KEY = 'stennisfy.drops.archive';
@@ -1676,18 +1676,21 @@
     var bookLbl = sideK === 'sharp' ? 'sharp books' : sideK === 'soft' ? 'soft books' : 'sharp and soft books';
     var setA = function (o) { var n = {}; Object.keys(A).forEach(function (k) { n[k] = A[k]; }); Object.keys(o).forEach(function (k) { n[k] = o[k]; }); set({ A: n }); };
     var seg = function (label, on, onClick) { return { label: label, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
+    var ODDS = [[null, 'All odds', 0, 1e9], ['fav', 'Under 1.70', 0, 1.6999], ['mid', '1.70 – 2.20', 1.70, 2.20], ['dog', 'Above 2.20', 2.2001, 1e9]];
     var tracks = [
       { label: 'Books', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (x) { return seg(x[1], sideK === x[0], function () { setA({ side: x[0] }); }); }) },
       { label: 'Period', opts: [[7, '7 days'], [30, '30 days'], [90, '90 days']].map(function (x) { return seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); }) },
       { label: 'Tier', opts: ['All', 'ATP', 'Challenger', 'ITF'].map(function (x) { return seg(x === 'All' ? 'All tiers' : x, A.tier === x, function () { setA({ tier: x }); }); }) },
       // owner 2026-12-14: Result = the winners or the losers; Move = the two badges, read on the sharp book (Sharp move 2 to under 5 pts, Strong sharp move 5+). Both set the list and the tiles
       { label: 'Result', opts: [[null, 'All results'], ['won', 'Won'], ['lost', 'Lost']].map(function (x) { return seg(x[1], x[0] ? A.focus === x[0] : A.focus !== 'won' && A.focus !== 'lost', function () { setA({ focus: x[0] }); }); }) },
-      { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp moves', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp moves', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) }];
+      { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp moves', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp moves', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) },
+      // owner 2026-12-14: Odds = the price you could back at, right after the biggest move (the yield's price); no step recorded = the last price
+      { label: 'Odds', opts: ODDS.map(function (x) { var o = seg(x[1], (A.band || null) === x[0], function () { setA({ band: x[0] }); }); o.tip = x[0] ? 'The price right after the biggest move' : 'Every price'; return o; }) }];
     var rows = (arch && arch.rows) || [];
-    var res = A.focus === 'won' || A.focus === 'lost';
+    var res = A.focus === 'won' || A.focus === 'lost', band = ODDS.filter(function (x) { return x[0] === (A.band || null); })[0] || ODDS[0];
     var list = rows.filter(function (r) {
       var m = rd(r), t = Date.parse(r.scheduledAt || r.startAt);
-      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.kind || (r.sharp && r.sharp.pts >= (A.kind === 'strong' ? 5 : 2) && (A.kind === 'strong' || r.sharp.pts < 5))) && (!res || r.won === (A.focus === 'won'));
+      return m && m.drop > 0 && isFinite(t) && now - t <= A.days * 864e5 && (A.tier === 'All' || r.tier === A.tier) && (!A.kind || (r.sharp && r.sharp.pts >= (A.kind === 'strong' ? 5 : 2) && (A.kind === 'strong' || r.sharp.pts < 5))) && (!res || r.won === (A.focus === 'won')) && (function (px) { return px >= band[2] && px <= band[3]; })(m.mv ? m.mv.to : m.n);
     });
     var nm = function (r, n) { return HELP.shortName(n); };
     var ev = function (r) { return r.event ? HELP.eventName(r.event) : ''; };
@@ -1723,7 +1726,7 @@
     var tiles = [
       { cap: 'Moves logged', val: arch && arch.rows ? String(n) : '—', c: T.text, sub: 'last ' + A.days + ' days · ' + bookLbl },
       { cap: 'Biggest move', val: top ? rd(top).drop.toFixed(1) + '%' : '—', c: top ? T.red : T.dim2, sub: top ? nm(top, top.side) + ' · ' + archDay(fx(top)) + ' · ' + f2(rd(top).o) + ' → ' + (function (c) { return f2(c != null ? c : rd(top).n); })(archClose(rd(top), top.scheduledAt)) : 'No move in this period' },
-      { cap: 'Results after the move', val: n ? Math.round(won / n * 100) + '% won' : '—', c: T.text, sub: n ? won + ' won · ' + (n - won) + ' lost' : '' },
+      { cap: 'Results after ' + (A.kind === 'strong' ? 'a strong sharp move' : A.kind === 'sharp' ? 'a sharp move' : 'all moves'), val: n ? Math.round(won / n * 100) + '% won' : '—', c: T.text, sub: n ? won + ' won · ' + (n - won) + ' lost' : '' },
       { cap: 'Yield backing after the move', val: priced.length >= 5 ? (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%' : '—', c: priced.length < 5 ? T.dim2 : y >= 0 ? T.green : T.red,
         sub: priced.length >= 5 ? '1u on each, at the price right after the biggest move' : 'Under 5 moves, too few to read' }];
     // owner 2026-12-13: the tiles are buttons — each shows its own moves in the list below; a second click (or Moves logged) puts the list back
@@ -1740,7 +1743,7 @@
       hasM: !!mb, m: mb || { sharp: {}, soft: {}, tip: {} }, closeM: function () { setA({ open: null, tip: null }); }, stop: function (e) { e.stopPropagation(); },
       tracks: tracks, tiles: tiles, groups: groups, isEmpty: !!(arch && arch.rows) && n === 0, dropHead: sideK === 'all' ? 'Drop' : (sideK === 'sharp' ? 'Sharp' : 'Soft') + ' drop',
       countLine: !arch ? 'Loading moves…' : arch.failed ? 'The archive could not be loaded just now.' :
-        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.kind === 'strong' ? ' · strong sharp moves only' : A.kind === 'sharp' ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · won only' : A.focus === 'lost' ? ' · lost only' : '') + (arch.saved ? ' · saved copy of ' + archStamp(arch.at) + ', the live feed is not answering' : ''),
+        n + (n === 1 ? ' move' : ' moves') + ' on finished matches · ' + (sideK === 'sharp' ? 'sharp books (' + ARCH_SHARP + ')' : sideK === 'soft' ? 'soft books, average' : bookLbl) + (A.kind === 'strong' ? ' · strong sharp moves only' : A.kind === 'sharp' ? ' · sharp moves only' : '') + (A.focus === 'won' ? ' · won only' : A.focus === 'lost' ? ' · lost only' : '') + (A.band ? ' · odds ' + band[1].toLowerCase() : '') + (arch.saved ? ' · saved copy of ' + archStamp(arch.at) + ', the live feed is not answering' : ''),
     };
   }
   // the row's box (the file's `m`): the step strip, the price history (recorded prices joined straight), both readings
