@@ -400,7 +400,7 @@ test('archive filters (owner 2026-12-14): the move kind (All moves / Sharp moves
   const p = boot({ archive: { ...ARCH, rows: [AR('s1', { sharp: big }), AR('s2', { sharp: big, won: false }), AR('s3', { sharp: small, won: false }), AR('s4', { sharp: { ...small, pts: 3 } })] } });
   await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
   const v = () => p.st.lastA, rows = () => v().groups.flatMap((g) => g.rows), tr = (l) => v().tracks.find((t) => t.label === l);
-  assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp moves', 'Strong sharp moves']));
+  assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp', 'Strong sharp']));
   assert.match(tr('Move').opts[1].tip, /2 to 5 points/); assert.match(tr('Move').opts[2].tip, /5 points or more/);
   assert.equal(rows().length, 4);
   tr('Move').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 1, 'the Sharp move badge only: 2 to under 5 pts'); assert.equal(rows()[0].bLbl, 'Sharp move');
@@ -409,7 +409,7 @@ test('archive filters (owner 2026-12-14): the move kind (All moves / Sharp moves
   assert.doesNotMatch(p.root.innerHTML, /Strong moves only<|Any size|\+ pts</, 'no single button, no size wording');
   assert.match(p.root.innerHTML, /title="Pinnacle moved 5 points or more/);
   tr('Books').opts[2].onClick(); await p.flush();
-  assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp moves', 'Strong sharp moves']), 'the same words on every Books view: the kind is read on the sharp book');
+  assert.equal(JSON.stringify(tr('Move').opts.map((o) => o.label)), JSON.stringify(['All moves', 'Sharp', 'Strong sharp']), 'the same words on every Books view: the kind is read on the sharp book');
   assert.equal(rows().length, 2, 'soft drops whose sharp book made a strong move');
 });
 
@@ -450,12 +450,28 @@ test('archive (owner 2026-12-14): the results box is named after the Move filter
   assert.equal(v().tiles[2].cap, 'Results after all moves');
   tr('Move').opts[1].onClick(); await p.flush(); assert.equal(v().tiles[2].cap, 'Results after a sharp move');
   tr('Move').opts[2].onClick(); await p.flush(); assert.equal(v().tiles[2].cap, 'Results after a strong sharp move');
-  assert.equal(JSON.stringify(tr('Odds').opts.map((o) => o.label)), JSON.stringify(['All odds', 'Under 1.70', '1.70 – 2.20', 'Above 2.20']));
+  assert.equal(JSON.stringify(tr('Odds').opts.map((o) => o.label)), JSON.stringify(['All odds', 'Under 1.70', '1.70–2.20', 'Over 2.20']));
   assert.equal(rows().length, 5);
   tr('Odds').opts[1].onClick(); await p.flush(); assert.equal(rows().length, 2, '1.40, and 1.50 as the last price where no step was recorded'); assert.equal(v().tiles[0].val, '2'); assert.match(v().countLine, / · odds under 1\.70$/);
   tr('Odds').opts[2].onClick(); await p.flush(); assert.equal(rows().length, 2, '1.70 and 2.20, both ends in'); assert.equal(v().tiles[2].sub, '1 won · 1 lost');
   tr('Odds').opts[3].onClick(); await p.flush(); assert.equal(rows().length, 1, '2.21');
   tr('Odds').opts[0].onClick(); await p.flush(); assert.equal(rows().length, 5);
+});
+
+test('archive (owner 2026-12-14): the yield box is named after the Move filter; the filter bar never wraps and an option does not change width when picked; the ? says what the two moves are', async () => {
+  const p = boot({ archive: ARCH }); await p.start(); p.st.lastV.openArchive(p.ev); await p.flush();
+  const v = () => p.st.lastA, tr = (l) => v().tracks.find((t) => t.label === l);
+  assert.equal(v().tiles[3].cap, 'Yield backing after all moves');
+  tr('Move').opts[1].onClick(); await p.flush(); assert.equal(v().tiles[3].cap, 'Yield backing after a sharp move');
+  tr('Move').opts[2].onClick(); await p.flush(); assert.equal(v().tiles[3].cap, 'Yield backing after a strong sharp move');
+  const bar = p.root.innerHTML.match(/<div data-afilters style="([^"]*)"/)[1];
+  assert.match(bar, /flex-wrap:nowrap/); assert.match(bar, /overflow-x:auto/);
+  assert.equal(new Set(v().tracks.flatMap((t) => t.opts.map((o) => o.w))).size, 1, 'picked or not, one font weight: the bar keeps its width');
+  assert.doesNotMatch(p.root.innerHTML, /data-ahelptip/);
+  v().tipHelp(); await p.flush();
+  const tip = p.root.innerHTML.match(/<span data-ahelptip[\s\S]*?<\/span><\/span><\/span>/)[0];
+  assert.match(tip, /Sharp move<[\s\S]*Pinnacle moved 2 to 5 points of implied chance/); assert.match(tip, /Strong sharp move<[\s\S]*Pinnacle moved 5 points or more/);
+  p.root._l.mousemove.forEach((f) => f({ target: { closest: () => null } })); await p.flush(); assert.doesNotMatch(p.root.innerHTML, /data-ahelptip/, 'it closes when the pointer leaves');
 });
 
 test('archive tiles are buttons (owner 2026-12-13): Biggest move orders biggest first, the results box groups the moves into Won and Lost (owner 2026-12-14), Yield lists each bet with its result in units; Moves logged resets', async () => {

@@ -1118,14 +1118,17 @@
     <div style="font-size:13px; color:var(--do2-grey); line-height:1.45;">Every big price move of the past days on finished matches: when it opened, when the biggest move happened, where the price closed, and whether the selection won.</div>
   </div>
 
-  <div style="position:relative; z-index:25; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; border-radius:14px; background:var(--do2-card); border:1px solid var(--do2-hair);">
+  <div style="position:relative; z-index:25; display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:14px; background:var(--do2-card); border:1px solid var(--do2-hair);">
+    <div data-afilters style="flex:1; min-width:0; display:flex; align-items:center; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none;">
     ${(v.tracks||[]).map((t)=>`
-      <div title="${E(t.label)}" style="display:flex; align-items:center; gap:2px; padding:3px; border-radius:10px; background:var(--do2-track); border:1px solid var(--do2-edge-8);">
+      <div title="${E(t.label)}" style="flex:none; display:flex; align-items:center; gap:1px; padding:3px; border-radius:10px; background:var(--do2-track); border:1px solid var(--do2-edge-8);">
           ${(t.opts||[]).map((o)=>`
-            <span data-dc-click="${H(o.onClick)}" title="${E(o.tip||'')}" style="padding:4px 10px; border-radius:7px; font-size:12.5px; line-height:17px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxa1">${E(o.label)}</span>
+            <span data-dc-click="${H(o.onClick)}" title="${E(o.tip||'')}" style="padding:4px 7px; border-radius:7px; font-size:12.5px; line-height:17px; white-space:nowrap; cursor:pointer; transition:background .14s ease, color .14s ease; font-weight:${E(o.w)}; color:${E(o.c)}; background:${E(o.bg)}; border:1px solid ${E(o.bd)};" class="dxa1">${E(o.label)}</span>
           `).join('')}
         </div>
     `).join('')}
+    </div>
+    <span data-ahelp style="position:relative; flex:none; display:flex;"><span data-dc-enter="${H(v.tipHelp)}" data-dc-leave="${H(v.tipOff)}" data-dc-click="${H(v.tipHelp)}" style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:1px solid var(--do2-edge-22); display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--do2-text2); cursor:help;">?</span>${v.tipIsHelp?`<span data-ahelptip style="position:absolute; right:0; top:calc(100% + 10px); z-index:30; width:300px; box-sizing:border-box; display:flex; flex-direction:column; gap:10px; padding:14px 16px; border-radius:12px; background:var(--do2-lift); border:1px solid var(--do2-edge-14); box-shadow:0 16px 36px var(--do3-shadow-a50);">${(v.help||[]).map((h)=>`<span style="display:flex; flex-direction:column; gap:3px;"><span style="font-size:12.5px; font-weight:700; color:var(--do2-text);">${E(h[0])}</span><span style="font-size:12.5px; color:var(--do2-text2); line-height:1.45;">${E(h[1])}</span></span>`).join('')}</span>`:''}</span>
   </div>
 
   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
@@ -1675,14 +1678,14 @@
     var rd = function (r) { return r[rk(r)]; };
     var bookLbl = sideK === 'sharp' ? 'sharp books' : sideK === 'soft' ? 'soft books' : 'sharp and soft books';
     var setA = function (o) { var n = {}; Object.keys(A).forEach(function (k) { n[k] = A[k]; }); Object.keys(o).forEach(function (k) { n[k] = o[k]; }); set({ A: n }); };
-    var seg = function (label, on, onClick) { return { label: label, onClick: onClick, w: on ? 700 : 600, c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
-    var ODDS = [[null, 'All odds', 0, 1e9], ['fav', 'Under 1.70', 0, 1.6999], ['mid', '1.70 – 2.20', 1.70, 2.20], ['dog', 'Above 2.20', 2.2001, 1e9]];
+    var seg = function (label, on, onClick) { return { label: label, onClick: onClick, w: 600,   /* one weight, picked or not: the bar keeps its width (owner 2026-12-14) */ c: on ? T.text : T.grey, bg: on ? T.lift : 'transparent', bd: on ? T.e14 : 'transparent' }; };
+    var ODDS = [[null, 'All odds', 0, 1e9], ['fav', 'Under 1.70', 0, 1.6999], ['mid', '1.70–2.20', 1.70, 2.20], ['dog', 'Over 2.20', 2.2001, 1e9]];
     var tracks = [
       { label: 'Books', opts: [['all', 'All'], ['sharp', 'Sharp'], ['soft', 'Soft']].map(function (x) { return seg(x[1], sideK === x[0], function () { setA({ side: x[0] }); }); }) },
-      { label: 'Period', opts: [[7, '7 days'], [30, '30 days'], [90, '90 days']].map(function (x) { return seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); }) },
+      { label: 'Period', opts: [[7, '7d', 'Last 7 days'], [30, '30d', 'Last 30 days'], [90, '90d', 'Last 90 days']].map(function (x) { var o = seg(x[1], A.days === x[0], function () { setA({ days: x[0] }); }); o.tip = x[2]; return o; }) },
       { label: 'Tier', opts: ['All', 'ATP', 'Challenger', 'ITF'].map(function (x) { return seg(x === 'All' ? 'All tiers' : x, A.tier === x, function () { setA({ tier: x }); }); }) },
       // owner 2026-12-14: Move = the two badges, read on the sharp book (Sharp move 2 to under 5 pts, Strong sharp move 5+); it sets the list and the tiles
-      { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp moves', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp moves', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) },
+      { label: 'Move', opts: [[null, 'All moves', 'Every drop'], ['sharp', 'Sharp', ARCH_SHARP + ' moved 2 to 5 points of implied chance'], ['strong', 'Strong sharp', ARCH_SHARP + ' moved 5 points or more of implied chance']].map(function (x) { var o = seg(x[1], (A.kind || null) === x[0], function () { setA({ kind: x[0] }); }); o.tip = x[2]; return o; }) },
       // owner 2026-12-14: Odds = the price you could back at, right after the biggest move (the yield's price); no step recorded = the last price
       { label: 'Odds', opts: ODDS.map(function (x) { var o = seg(x[1], (A.band || null) === x[0], function () { setA({ band: x[0] }); }); o.tip = x[0] ? 'The price right after the biggest move' : 'Every price'; return o; }) }];
     var rows = (arch && arch.rows) || [];
@@ -1725,11 +1728,12 @@
     var n = list.length, won = list.filter(function (r) { return r.won; }).length, top = list.slice().sort(byDrop)[0];
     var priced = list.filter(function (r) { return rd(r).mv; });   // the yield needs the price right after the biggest move
     var pl = priced.reduce(function (a, r) { return a + plOf(r); }, 0), y = priced.length ? pl / priced.length * 100 : 0;
+    var kindLbl = A.kind === 'strong' ? 'a strong sharp move' : A.kind === 'sharp' ? 'a sharp move' : 'all moves';
     var tiles = [
       { cap: 'Moves logged', val: arch && arch.rows ? String(n) : '—', c: T.text, sub: 'last ' + A.days + ' days · ' + bookLbl },
       { cap: 'Biggest move', val: top ? rd(top).drop.toFixed(1) + '%' : '—', c: top ? T.red : T.dim2, sub: top ? nm(top, top.side) + ' · ' + archDay(fx(top)) + ' · ' + f2(rd(top).o) + ' → ' + (function (c) { return f2(c != null ? c : rd(top).n); })(archClose(rd(top), top.scheduledAt)) : 'No move in this period' },
-      { cap: 'Results after ' + (A.kind === 'strong' ? 'a strong sharp move' : A.kind === 'sharp' ? 'a sharp move' : 'all moves'), val: n ? Math.round(won / n * 100) + '% won' : '—', c: T.text, sub: n ? won + ' won · ' + (n - won) + ' lost' : '' },
-      { cap: 'Yield backing after the move', val: priced.length >= 5 ? (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%' : '—', c: priced.length < 5 ? T.dim2 : y >= 0 ? T.green : T.red,
+      { cap: 'Results after ' + kindLbl, val: n ? Math.round(won / n * 100) + '% won' : '—', c: T.text, sub: n ? won + ' won · ' + (n - won) + ' lost' : '' },
+      { cap: 'Yield backing after ' + kindLbl, val: priced.length >= 5 ? (y < 0 ? '−' : '+') + Math.abs(y).toFixed(1) + '%' : '—', c: priced.length < 5 ? T.dim2 : y >= 0 ? T.green : T.red,
         sub: priced.length >= 5 ? '1u on each, at the price right after the biggest move' : 'Under 5 moves, too few to read' }];
     // owner 2026-12-13: the tiles are buttons — each shows its own moves in the list below; a second click (or Moves logged) puts the list back
     var tileOn = [!A.focus && A.view !== 'big', !A.focus && A.view === 'big', A.focus === 'res', A.focus === 'yield'];
@@ -1740,6 +1744,8 @@
     var mb = R ? archBox(R, set, setA) : null;
     return {
       back: function () { set({ archive: false }); },
+      tipIsHelp: A.tip === 'help', tipHelp: function () { setA({ tip: 'help' }); },
+      help: [['Sharp move', ARCH_SHARP + ' moved 2 to 5 points of implied chance (a price from 2.00 to 1.85 is 4 points).'], ['Strong sharp move', ARCH_SHARP + ' moved 5 points or more of implied chance (2.00 to 1.80 is 5.6 points).']],
       tipIsChart: !!mb && A.tip === 'chart', tipIsStep: !!mb && A.tip === 'step',
       tipChart: function () { setA({ tip: 'chart' }); }, tipStep: function () { setA({ tip: 'step' }); }, tipOff: function () { setA({ tip: null }); },
       hasM: !!mb, m: mb || { sharp: {}, soft: {}, tip: {} }, closeM: function () { setA({ open: null, tip: null }); }, stop: function (e) { e.stopPropagation(); },
