@@ -34,6 +34,7 @@ http.createServer((req, res) => {
         if (r.ok) { res.writeHead(200, { 'Content-Type': r.headers.get('content-type') || 'application/octet-stream' }); res.end(Buffer.from(await r.arrayBuffer())); return; }
       } catch (e) { /* offline: fall back to the local file */ }
     }
+    if (res.headersSent) { res.end(); return; }   // the live answer broke off mid-body: end it, never answer twice (that stopped the server)
     if (err) { res.writeHead(404); res.end('Not found'); return; }
     // PREVIEW_INJECT=<file> : design-preview markup appended to the dashboard for this local server only.
     if (process.env.PREVIEW_INJECT && filePath === '/bsp-consult-dashboard.html') data = data.toString().replace('</body>', fs.readFileSync(path.join(ROOT, process.env.PREVIEW_INJECT), 'utf8') + '</body>');
