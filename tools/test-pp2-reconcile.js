@@ -3582,7 +3582,9 @@ const STORES = [
     },
     universe: () => {
       const st = (typeof I.sitStore === 'function' && I.sitStore()) || window.situational;
-      return (st && st.players) ? Object.keys(st.players).length : 0;
+      // owner 15 Dec 2026: the 20% base is the players the page can show (the upcoming slate), never the whole
+      // file - a short overnight slate (124 players vs 675 in the file) blocked every publish. An empty file still reads 0.
+      return (st && st.players) ? Math.min(Object.keys(st.players).length, Object.keys(PLAYERS).length) : 0;
     },
     floor: 0.2,
   },
