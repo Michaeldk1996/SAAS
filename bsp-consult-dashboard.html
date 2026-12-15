@@ -18425,6 +18425,8 @@ function trDbJoinPx(name, ch){
 // a failed load. Rows carry their source profile match (P.src: WeakMap profile match → row) for the profile's own rows.
 // withQ (founder 2026-12-15, "you count them into their record, so why not the pricing"): the player profile's box also
 // joins and prices his QUALIFYING matches, as its record counts them; the Head to Head / Database readers keep main draw.
+// Same day ("why are there no prices for next gen finals"): with withQ the Next Gen Finals and team events (ME_NONSTD_EVENT)
+// join too — a match-winner price does not depend on the format; only the derived game / set lines must leave them out.
 function trProfileModel(key, name, t, withQ){
   const k = String(key == null ? '' : key);
   const qTag = withQ ? '|q' : '';
@@ -18449,13 +18451,21 @@ function trProfileModel(key, name, t, withQ){
       const won = x.res === 'W', xq = /qualif|^Q\d?$/i.test(String(x.round || ''));
       // a qualifying row joins only his qualifying career rows, a main-draw row only main-draw ones
       let c = ch.filter(r => r && String(r.year || String(r.date || '').slice(0, 4)) === String(e.year) && !!r.won === won && maSameOpp(r.opponent, x.opp)
-        && trSameEvent(r.tournament, names) && (!!(r.qualifying || /^qualif/i.test(String(r.round || ''))) === xq) && !ME_NONSTD_EVENT.test(String(r.tournament || '')));
+        && trSameEvent(r.tournament, names) && (!!(r.qualifying || /^qualif/i.test(String(r.round || ''))) === xq) && (withQ || !ME_NONSTD_EVENT.test(String(r.tournament || ''))));
+      const all0 = c;
       if (c.length > 1) c = c.filter(r => fhRoundCode(r.round, false) === x.round);   // two meetings in one edition: the round decides
       c = c.filter(r => !used.has(r));
       const row = c.length === 1 ? c[0] : null;
       if (row) used.add(row);
-      return { date: row ? row.date || null : null, opponent: x.opp, round: x.round, won, result: x.score || null, eventKey: row && row.eventKey != null ? row.eventKey : null, _src: x, _q: xq };
+      return { date: row ? row.date || null : null, opponent: x.opp, round: x.round, won, result: x.score || null, eventKey: row && row.eventKey != null ? row.eventKey : null, _src: x, _q: xq, _c: withQ && !row ? all0 : null };
     }).reverse() })) };
+  // profile (withQ), second pass: a meeting the round could not decide (Next Gen round robin v the opponent he met again in
+  // the final; the history leaves the round-robin round blank) takes the one candidate row no other meeting took
+  if (withQ) hist.years.forEach(y => y.matches.forEach(m => {
+    const left = (m._c || []).filter(r => !used.has(r));
+    if (left.length === 1) { used.add(left[0]); m.date = left[0].date || null; m.eventKey = left[0].eventKey != null ? left[0].eventKey : null; }
+    delete m._c;
+  }));
   // the edition's W–L = its listed main-draw matches (walkovers and qualifying out, N2 / N7), as the profile counts them
   hist.years.forEach(y => { y.won = y.matches.filter(x => x.won).length; y.lost = y.matches.length - y.won; });
   const P = trModelOf(hist, { ch, cl: null, px: trDbJoinPx(name, ch) }, k, name, clean, names, '', 'ready');
@@ -18474,7 +18484,7 @@ function trProfilePriceOf(key, name, t, m){
   const P = trProfileModel(key, name, t, true);
   if (!P || P.failed || !m) return null;
   const r = P.src.get(m);
-  return r ? { price: r.price, oppPrice: r.oppPrice, book: r.price != null ? (r.book === 'B' ? (r.src === 'atb' ? 'bet365-approx-at' : r.src === 'teb' ? 'bet365-approx-te' : r.src === 'cap' ? 'bet365-capture' : 'bet365-archive') : r.book === 'A' ? (r.src === 'oth' ? 'other-approx' : r.src === 'od10' ? 'pinnacle-approx-od10' : r.src === 'te' ? 'pinnacle-approx-te' : r.src === 'sch' ? 'pinnacle-approx-sched' : r.src === 'early' ? 'pinnacle-early' : 'pinnacle-approx')
+  return r ? { date: r.chDate || r.date || null, price: r.price, oppPrice: r.oppPrice, book: r.price != null ? (r.book === 'B' ? (r.src === 'atb' ? 'bet365-approx-at' : r.src === 'teb' ? 'bet365-approx-te' : r.src === 'cap' ? 'bet365-capture' : 'bet365-archive') : r.book === 'A' ? (r.src === 'oth' ? 'other-approx' : r.src === 'od10' ? 'pinnacle-approx-od10' : r.src === 'te' ? 'pinnacle-approx-te' : r.src === 'sch' ? 'pinnacle-approx-sched' : r.src === 'early' ? 'pinnacle-early' : 'pinnacle-approx')
     : r.src === 'hist' ? 'pinnacle-history' : r.src === 'cap' ? 'pinnacle-capture' : r.src === 'tec' ? 'pinnacle-te' : 'pinnacle') : null,
     srcLabel: r.price != null && r.src === 'oth' ? r.srcLabel : undefined,   // founder 2026-11-03: the other book's name for the hover
     // data review 2026-11-14: a priced retirement the Backing leaves out (Pinnacle rules: 'void' before a completed first

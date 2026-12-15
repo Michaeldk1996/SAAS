@@ -6657,7 +6657,7 @@
           rawSets: nm.raw || null, oriented: nm.oriented,
           totalSets: nm.oriented ? (nm.subjSets + nm.oppSets) : null,
           qualifying: !!qualifyingCode(m.round) || /^Q\d?$/i.test(String(m.round || '')),   // the history file writes "Q" / "Q1"
-          date: x.date || null, surface: esf || x.surface || null,
+          date: x.date || (jp && jp.date) || null, surface: esf || x.surface || null,   // the price join's date where the market rows have none
           setScores: x.setScores || null,
           price: jp && jp.price != null ? jp.price : null,
           oppPrice: jp && jp.price != null ? jp.oppPrice : null,
