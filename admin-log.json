@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-15T08:35:15.501Z",
+ "updated": "2026-12-15T08:58:33.669Z",
  "runs": [
-  {
-   "ts": "2026-11-08T07:11:36.030Z",
-   "run": "42456335106",
-   "priced": 30,
-   "logged": 1543,
-   "flagged": 20,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-08T07:26:20.801Z",
    "run": "42457652979",
@@ -17996,6 +17987,15 @@
   {
    "ts": "2026-12-15T08:35:15.501Z",
    "run": "49494679634",
+   "priced": 1,
+   "logged": 1598,
+   "flagged": 1,
+   "newlyLogged": 0,
+   "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-15T08:58:33.669Z",
+   "run": "49497935040",
    "priced": 1,
    "logged": 1598,
    "flagged": 1,
@@ -41727,7 +41727,7 @@
    "status": "finished",
    "finalScore": "4-0, 3-4(4), 4-2, 4-3(4)",
    "modelFairLast": 0.5503,
-   "lastSeen": "2026-12-15T08:35:15.501Z",
+   "lastSeen": "2026-12-15T08:58:33.669Z",
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
