@@ -87,7 +87,14 @@ function build(root) {
     if (x.p2Key != null && x.p2 && !roster.has(String(x.p2Key))) roster.set(String(x.p2Key), x.p2); });
   const idx = readJson(path.join(root, 'career-history-index.json'), {}).players || {};
   Object.entries(idx).forEach(([k, v]) => { const n = v && (v.name || v.n); if (n && !roster.has(String(k))) roster.set(String(k), String(n)); });
-  const res = makeResolver(roster, require('../td-identity.js').buildIdentityGate(root, roster));   // the identity gate (founder 2026-10-18)
+  const gate = (r) => makeResolver(r, require('../td-identity.js').buildIdentityGate(root, r));   // the identity gate (founder 2026-10-18)
+  const resRet = gate(new Map(roster));   // retirements' first set: unchanged roster, so no retirement settles differently
+  // a started non-result (founder 2026-12-16: a disqualification shows its price): the built player-profiles.json holds only
+  // the profiled players, so every other shard's name comes from its profiles/{key}.json (as build-database-yield.js
+  // shardName reads it). Without it Shelton v Shapovalov, Washington 2024, never joined.
+  for (const f of fs.readdirSync(chDir)) { const k = (/^(\d+)\.json$/.exec(f) || [])[1]; if (!k || roster.has(k)) continue;
+    const n = (readJson(path.join(root, 'profiles', `${k}.json`), {}).profile || {}).name; if (n) roster.set(k, String(n)); }
+  const resAll = gate(roster);
   const shardCache = new Map();
   const shard = k => { if (!shardCache.has(k)) { const d = readJson(path.join(chDir, `${k}.json`), null); shardCache.set(k, d ? (d.matches || []) : null); } return shardCache.get(k); };
   const surnameOf = n => { const c = ourCandidateKeys(n); return c.length ? c.map(x => x.surname) : []; };
@@ -108,6 +115,7 @@ function build(root) {
     const priced = (price(r.psw) && price(r.psl)) || (price(r.b365w) && price(r.b365l));
     if (!priced) continue;                     // nothing to price either way
     const d = day(r.date);
+    const res = isRet ? resRet : resAll;
     const keyW = res.archive(r.winner, r.date, r.loser), keyL = res.archive(r.loser, r.date, r.winner);
     const look = (key, won, oppArchive) => {
       if (!key) return { key: null, says: null, why: 'name not joined' };

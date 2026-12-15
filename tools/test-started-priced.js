@@ -104,6 +104,21 @@ ok(!sameMatch({ round: 'SF' }, 'The Final', -3) && !sameMatch({ round: 'R32' }, 
   ok(red, 'MUTANT (the same-match rule removed) pairs a neighbouring meeting and turns the walkover checks red');
   fs.rmSync(t2, { recursive: true, force: true });
 }
+{
+  // founder 2026-12-16 (Washington 2024, Shelton v Shapovalov): the built player-profiles.json names only profiled players;
+  // a default between two others joins through profiles/{key}.json, and a retirement keeps the old roster
+  const t3 = fs.mkdtempSync(path.join(os.tmpdir(), 'started-prof-'));
+  fs.mkdirSync(path.join(t3, 'odds-archive')); fs.mkdirSync(path.join(t3, 'career-history')); fs.mkdirSync(path.join(t3, 'profiles'));
+  fs.writeFileSync(path.join(t3, 'odds-archive', '2024.csv'), [H, L('2024-08-02', 'Citi Open', 'Quarterfinals', 'Shelton B.', 'Shapovalov D.', 'Awarded', 1.62, 2.46)].join('\n') + '\n');
+  fs.writeFileSync(path.join(t3, 'player-profiles.json'), JSON.stringify({ players: {} }));
+  for (const [k, n, opp, won] of [[2973, 'Ben Shelton', 'D. Shapovalov', true], [431, 'Denis Shapovalov', 'B. Shelton', false]]) {
+    fs.writeFileSync(path.join(t3, 'profiles', `${k}.json`), JSON.stringify({ profile: { name: n } }));
+    fs.writeFileSync(path.join(t3, 'career-history', `${k}.json`), JSON.stringify({ matches: [{ date: '2024-08-02', eventKey: 1, opponent: opp, won,
+      sets: [{ p: won ? 7 : 6, o: won ? 6 : 7 }, { p: 6, o: 6 }], defaulted: true }] }));
+  }
+  ok((build(t3).matches[0] || {}).verdict === 'started', 'a default between two unprofiled players joins through profiles/ → started (Washington 2024)');
+  fs.rmSync(t3, { recursive: true, force: true });
+}
 const evPath = path.join(tmp, 'started-evidence.json'); fs.writeFileSync(evPath, JSON.stringify(ev));
 
 // --- the Database build --------------------------------------------------------------------------------------------
