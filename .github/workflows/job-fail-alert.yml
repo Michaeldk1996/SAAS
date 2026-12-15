@@ -4,6 +4,9 @@ name: Job failure alert
 # run publishes nothing — one per failure streak per workflow, then a RECOVERED line (tools/job-fail-alert.mjs). The list is
 # every workflow with a schedule plus the ones pg_cron dispatches and the publish; tools/test-job-fail-alert.mjs fails when
 # a scheduled workflow is missing from it.
+# Owner 2026-12-15 (alert cut-down): a streak is reported at its SECOND bad run in a row (the post-deploy check: its first).
+# Not watched: 'BSP data pipeline' (the data_age alarm in tools/data-alarms.sql is the one "site is old" message, with the
+# reason). The card job, line summary and live-flip recorder lost their own alert workflows: this one covers them.
 on:
   workflow_run:
     workflows:
@@ -14,7 +17,6 @@ on:
       - 'News ticker match cards'
       - 'News ticker withdrawals (@EntryLists)'
       - 'BSP daily DNA ratings refresh'
-      - 'BSP data pipeline'
       - 'BSP odds capture loop'
       - 'BSP odds-movement capture'
       - 'BSP oddspapi post-match archive'
@@ -29,13 +31,12 @@ on:
       - 'BSP weekly style-radar refresh'
       - 'BSP weekly surface-ratings refresh'
       - 'Daily health digest'
-      - 'Data staleness alert'
       - 'Historical odds archive'
       - 'Live arbitrage (Kalshi x Polymarket)'
-      - 'Live browser probes (deployed bytes)'
       - 'Model value ledger'
       - 'Odds capture freshness'
       - 'Pinnacle archive'
+      - 'Post-deploy check'
       - 'Pinnacle archive back-fill'
       - 'Prediction-market reads, every minute'
       - 'Publish site'
@@ -69,11 +70,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: tools/job-fail-alert.mjs
+          sparse-checkout: |
+            tools/job-fail-alert.mjs
+            tools/urgent-email.mjs
           sparse-checkout-cone-mode: false
-      - name: Alert on a failed / cancelled / publish-nothing run (one per streak)
+      - name: Alert on a failed / cancelled / publish-nothing run (one per streak, at its second bad run)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          # the urgent email for a broken dashboard (tools/urgent-email.mjs; nothing is sent until these are set)
+          MS_TENANT_ID: ${{ secrets.MS_TENANT_ID }}
+          MS_CLIENT_ID: ${{ secrets.MS_ALERT_CLIENT_ID }}
+          MS_CLIENT_SECRET: ${{ secrets.MS_ALERT_CLIENT_SECRET }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
         run: node tools/job-fail-alert.mjs

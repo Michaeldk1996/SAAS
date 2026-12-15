@@ -4,9 +4,10 @@
 // TEN-273 cap ruling (founder, 2026-09-25 02:05Z): "A forced release posts a
 // message naming the reason, in the same channel as the freshness alarm."
 //
-// That channel is the pipeline-watchdog.yml run going RED. tools/deploy-lane.mjs
-// dispatches it with input `lane_alert`; the workflow's FIRST step prints
-// ::error:: with the message and fails the job. The watchdog's own alarms must
+// That channel is the pipeline-watchdog.yml run. tools/deploy-lane.mjs
+// dispatches it with input `lane_alert`; the workflow's FIRST step prints the
+// message as an info-only warning in the run log (no message) and keeps the job green
+// (owner 2026-12-15, alert cut-down: it went red 35 times in 4 weeks). The watchdog's own alarms must
 // still run after it (every other step carries `if: always()`), and the message
 // must never run as shell.
 //
@@ -111,24 +112,24 @@ const CHECKS = {
     const st = steps(yml)[0];
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ten273-alert-'));
     const r = execStep(st, 'reason x\r\n::warning::pwned\n::add-mask::y 100%', d);
-    assert.strictEqual(r.status, 1);
+    assert.strictEqual(r.status, 0);
     const lines = r.stdout.split('\n').filter(Boolean);
-    assert.deepStrictEqual(lines.filter((l) => /^::(?!error::)/.test(l)), [], `injected command lines: ${lines.join(' | ')}`);
+    assert.deepStrictEqual(lines.filter((l) => /^::(?!warning title=Info only \(no message\)::)/.test(l)), [], `injected command lines: ${lines.join(' | ')}`);
     assert.ok(r.stdout.includes('reason x%0D%0A::warning::pwned%0A::add-mask::y 100%25'), `stdout: ${JSON.stringify(r.stdout)}`);
   },
-  'executed: the step prints ::error:: with the reason text and fails the job'(yml) {
+  'executed: the step prints an info-only warning with the reason text and keeps the job green'(yml) {
     const st = steps(yml)[0];
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ten273-alert-'));
     const msg = 'deploy lane forced release (cap-40min-no-run): TEN-253 run run-A — 40 min since the claim and no owner pipeline run in progress.';
     const r = execStep(st, msg, d);
-    assert.strictEqual(r.status, 1, `exit ${r.status}`);
-    assert.ok(r.stdout.includes(`::error::deploy lane forced release — ${msg}`), `stdout: ${r.stdout}`);
+    assert.strictEqual(r.status, 0, `exit ${r.status}`);
+    assert.ok(r.stdout.includes(`::warning title=Info only (no message)::deploy lane forced release — ${msg}`), `stdout: ${r.stdout}`);
   },
   'executed: the message cannot run as shell'(yml) {
     const st = steps(yml)[0];
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ten273-alert-'));
     const r = execStep(st, 'x $(touch pwned-a) `touch pwned-b` ; touch pwned-c', d);
-    assert.strictEqual(r.status, 1);
+    assert.strictEqual(r.status, 0);
     for (const f of ['pwned-a', 'pwned-b', 'pwned-c']) assert.ok(!fs.existsSync(path.join(d, f)), `${f} was created`);
     assert.ok(r.stdout.includes('$(touch pwned-a)'), 'the text is printed verbatim');
   },
@@ -143,13 +144,13 @@ const CHECKS = {
 
 // Mutants of the REAL workflow text: each must fail the named check.
 const MUTANTS = [
-  ['the alert step does not fail the job', 'executed: the step prints ::error:: with the reason text and fails the job',
-    "          printf '::error::deploy lane forced release — %s\\n' \"$msg\"\n          exit 1\n",
-    "          printf '::error::deploy lane forced release — %s\\n' \"$msg\"\n"],
-  ['the reason text is dropped from the error', 'executed: the step prints ::error:: with the reason text and fails the job',
-    "printf '::error::deploy lane forced release — %s\\n' \"$msg\"", "printf '::error::deploy lane forced release\\n'"],
+  ['the alert step fails the job again (red, one GitHub email each)', 'executed: the step prints an info-only warning with the reason text and keeps the job green',
+    "          printf '::warning title=Info only (no message)::deploy lane forced release — %s\\n' \"$msg\"\n          exit 0\n",
+    "          printf '::warning title=Info only (no message)::deploy lane forced release — %s\\n' \"$msg\"\n          exit 1\n"],
+  ['the reason text is dropped from the warning', 'executed: the step prints an info-only warning with the reason text and keeps the job green',
+    "printf '::warning title=Info only (no message)::deploy lane forced release — %s\\n' \"$msg\"", "printf '::warning title=Info only (no message)::deploy lane forced release\\n'"],
   ['the message is interpolated into the script', 'executed: the message cannot run as shell',
-    "printf '::error::deploy lane forced release — %s\\n' \"$msg\"", "eval \"echo ::error::deploy lane forced release — $LANE_ALERT\""],
+    "printf '::warning title=Info only (no message)::deploy lane forced release — %s\\n' \"$msg\"", "eval \"echo ::error::deploy lane forced release — $LANE_ALERT\""],
   ['the wedge alarm loses its if', 'every other step still runs after it (always() or !cancelled())',
     '        id: wedge\n        if: ${{ !cancelled() }}\n', '        id: wedge\n'],
   ['checkout loses its if', 'every other step still runs after it (always() or !cancelled())',

@@ -27,9 +27,10 @@
 # CDN, and those are exactly where a "works locally" result stops being true.
 name: Live browser probes (deployed bytes)
 
+# Owner 2026-12-15 (alert cut-down): the schedule is OFF. It failed 44 of 44 runs since 16 Nov — its probes check
+# labels and features that have changed since they were written, so red told nobody anything. Run by hand after a risky
+# change; bring the schedule back only once the probes match today's page.
 on:
-  schedule:
-    - cron: '20 6,18 * * *'      # 06:20 and 18:20 UTC
   workflow_dispatch:
 
 permissions:

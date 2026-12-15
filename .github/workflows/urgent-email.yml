@@ -1,0 +1,41 @@
+name: Urgent email
+# Owner 2026-12-15 (alert cut-down): the ONE email path, for what cannot wait. Dispatched by the data_age alarm
+# (tools/data-alarms.sql) when the site data is more than 2 hours old; the broken-dashboard email is sent by
+# job-fail-alert.yml itself. Microsoft Graph, app-only Mail.Send (tools/urgent-email.mjs). Without the MS_* / ALERT_EMAIL_*
+# secrets nothing is sent (a warning in the log) — Telegram has already carried the alert.
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'email subject'
+        required: true
+        type: string
+      text:
+        description: 'email body (plain text)'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: urgent-email
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: tools/urgent-email.mjs
+          sparse-checkout-cone-mode: false
+      - name: Send the urgent email
+        env:
+          MS_TENANT_ID: ${{ secrets.MS_TENANT_ID }}
+          MS_CLIENT_ID: ${{ secrets.MS_ALERT_CLIENT_ID }}
+          MS_CLIENT_SECRET: ${{ secrets.MS_ALERT_CLIENT_SECRET }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SUBJECT: ${{ inputs.subject }}
+          TEXT: ${{ inputs.text }}
+        run: node tools/urgent-email.mjs "$SUBJECT" "$TEXT"

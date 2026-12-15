@@ -611,6 +611,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           ACTION: breaker
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: the card job's red run is job-fail-alert.yml's; this line goes to the digest
         run: |
           set -o pipefail
           python3 -B ten232-kibl-sweep-cron.py | tee -a "$GITHUB_STEP_SUMMARY"
@@ -623,6 +624,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           ACTION: restore
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: the card job's red run is job-fail-alert.yml's; this line goes to the digest
         run: |
           set -o pipefail
           python3 -B ten232-kibl-sweep-cron.py | tee -a "$GITHUB_STEP_SUMMARY"

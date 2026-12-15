@@ -34,6 +34,8 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      # owner 2026-12-15 (alert cut-down): its alerts stay in the run log, no message (the hand test still sends)
+      ALERT_TO_DIGEST: ${{ inputs.test_alerts && '0' || '1' }}
     steps:
       - name: Note the start time
         run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"

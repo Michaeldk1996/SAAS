@@ -5,7 +5,14 @@
 import { readFileSync, existsSync, appendFileSync } from 'node:fs';
 
 // timeoutMs (optional, default 20 s): a caller with its own time budget passes what is left of it (TEN-449).
+// ALERT_TO_DIGEST=1 (owner 2026-12-15, alert cut-down): nothing is sent; the text becomes a warning annotation titled
+// DIGEST_TITLE on the run, (run log only; no message is sent). Counts as delivered.
+export const DIGEST_TITLE = 'Info only (no message)';
 export async function sendTelegram(text, env = process.env, { timeoutMs = 20000 } = {}) {
+  if (env.ALERT_TO_DIGEST === '1') {
+    console.log(`::warning title=${DIGEST_TITLE}::${String(text).trim().replace(/\s*\n\s*/g, ' · ').replace(/^Stennisfy:?\s*/, '').replace(/%/g, '%25').slice(0, 900)}`);
+    return { ok: true, why: 'digest only' };
+  }
   const tok = env.TELEGRAM_BOT_TOKEN, chat = env.TELEGRAM_CHAT_ID;
   if (!tok || !chat) return { ok: false, why: 'no Telegram secret set' };
   const base = (env.TELEGRAM_API_URL || 'https://api.telegram.org').replace(/\/$/, '');
@@ -21,7 +28,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const text = f && existsSync(f) ? readFileSync(f, 'utf8').trim() : '';
   if (!text) { console.log('alert: nothing to send'); process.exit(0); }
   const r = await sendTelegram(text);
-  if (r.ok) console.log(`alert: Telegram sent (${r.why})`);
+  if (r.ok) console.log(`alert: ${r.why === 'digest only' ? 'info only, no message sent' : `Telegram sent (${r.why})`}`);
   else {
     console.log(`::error title=Alert not sent::Telegram ${r.why} — the message is below`);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Alert NOT sent (${r.why})\n\n${text}\n`);

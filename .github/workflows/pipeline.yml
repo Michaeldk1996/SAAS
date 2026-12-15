@@ -67,7 +67,7 @@ concurrency:
 
 permissions:
   contents: write      # was: read — needed so the run can commit admin-log.json back
-  actions: read        # founder 2026-10-18: the failure alert reads this run's and the previous runs' steps (tools/pipeline-fail-alert.mjs)
+  actions: read        # the market-edge streak marker reads the previous runs' steps (tools/market-edge-alert.mjs)
 
 jobs:
   build-and-deploy:
@@ -697,18 +697,11 @@ jobs:
           rc=0; node tools/value-ledger.mjs record || rc=$?
           node tools/step-check.mjs --step "tools/value-ledger.mjs record" --rc "$rc"
 
-      - name: Alert — the Pinnacle archive gate failed (Telegram)
+      # Owner 2026-12-15 (alert cut-down): no Telegram. A failed gate publishes nothing, so an old site is the data_age alarm
+      # (with its reason); this line stays in the run log only.
+      - name: Alert — the Pinnacle archive gate failed (info only, no message)
         if: failure() && hashFiles('.archive-failed') != ''
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          msg="Stennisfy: Pinnacle archive gate failed · run ${GITHUB_RUN_ID} · $(date -u +%Y-%m-%dT%H:%MZ) · nothing published, the site keeps the last good data"
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "::error::archive gate failed and no Telegram secret is set: alert NOT sent"; exit 1; fi
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${msg}")
-          echo "Telegram alert: HTTP ${code}"
-          [ "$code" = "200" ] || { echo "::error::archive gate Telegram alert failed (HTTP ${code})"; exit 1; }
+        run: echo "::warning title=Info only (no message)::Pinnacle archive gate failed · run ${GITHUB_RUN_ID} · $(date -u +%Y-%m-%dT%H:%MZ) · nothing published, the site keeps the last good data"
 
       # Market-performance shards (the legacy profile odds card), rebuilt every run against the profiles the pipeline
       # just refreshed. Founder ruling 2026-10-17 (ruling 5): they read the ONE master the Database rebuild above wrote
@@ -717,7 +710,7 @@ jobs:
       # Founder ruling 2026-10-25: FAIL-CLOSED. As best-effort (`|| rc=$?` + a warning-only step-check) this step died on
       # every run from the identity gate's landing to 25 Oct ("ourCandidateKeys is not a function", a require cycle) and
       # the shards silently stayed at their 7 Aug floor. A failure now fails the run: nothing is published (the site keeps
-      # the last good data) and the fail-alert job sends its Telegram. No `|| true`, no swallowed exit code.
+      # the last good data) and the data_age alarm names the failing pipeline. No `|| true`, no swallowed exit code.
       - name: Build market performance shards (fail-closed)
         run: node build-odds-performance.js
 
@@ -964,6 +957,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: run log only, no message (owner: messages only for problems)
         run: node tools/news-ticker/ticker-alerts.mjs || echo "::error::news ticker alert check did not run"
 
       - name: Assemble site
@@ -1980,12 +1974,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: run log only, no message (owner: messages only for problems)
         run: node tools/price-alert-send.mjs .price-alert.txt
       - name: Alert — price coverage dropped or a join miss (Telegram; founder ruling 2026-10-18 item 5)
         if: always() && hashFiles('.coverage-alert.txt') != ''
         env:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: run log only, no message (owner: messages only for problems)
         run: node tools/price-alert-send.mjs .coverage-alert.txt
 
       # Surface failures loudly: if the pipeline could not produce a fresh
@@ -2266,7 +2262,7 @@ jobs:
       # the check writes the reason as a ::warning:: and into the step summary, and the alert step after it sends ONE
       # Telegram per streak (only when no earlier run of the streak DELIVERED one — the marker step records a 2xx from
       # Telegram, so a failed send is retried next run). Every step exits 0 in every case — by construction, not
-      # continue-on-error, so they stay green in the UI and in the jobs API that the de-dup and fail-alert read — and
+      # continue-on-error, so they stay green in the UI and in the jobs API that the de-dup reads — and
       # each run line ends in `|| echo "::error::…"` so even a missing or broken script can't turn a data run red.
       # Runs whenever this run handed its site to publish.yml (the site-data upload) — the successor of the old
       # "deploy succeeded" gate, which pointed at a deploy step that moved to publish.yml (cf703d612), so the check
@@ -2288,6 +2284,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           ME_REASON: ${{ steps.me_check.outputs.reason }}
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15: run log only, no message (owner: messages only for problems)
         run: node tools/market-edge-alert.mjs || echo "::error title=Market-edge alert not sent::market-edge-alert.mjs exited $? (alert only, the run stays green)"
       # "Streak already alerted": runs after Telegram answered 2xx (sent) or when an earlier run of the streak delivered
       # (alerted — carried forward, so every quiet run of an alerted streak carries it). A failed send leaves it skipped,
@@ -2296,22 +2293,5 @@ jobs:
         if: always() && (steps.me_alert.outputs.sent == 'true' || steps.me_alert.outputs.alerted == 'true')
         run: echo "Market-edge alert delivered for this streak; later runs of the streak stay quiet."
 
-  # Founder ruling 2026-10-18 (pipeline-down alert): after two consecutive failed runs, ONE Telegram naming the failing
-  # step in plain words (once per streak, at its second failure). Its own job so it sees every step of the build job,
-  # the last one included, and runs only when that job failed. Never fails: an unsent alert is an ::error::.
-  fail-alert:
-    needs: build-and-deploy
-    if: failure()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools, fetch-depth: 1 }
-      - uses: actions/setup-node@v4
-        with: { node-version: '24' }
-      - name: Alert — two failed runs in a row (Telegram)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TELEGRAM_BOT_TOKEN: ${{ (secrets.TELEGRAM_PIPELINE_CHAT_ID && secrets.PIPELINE_TELEGRAM_BOT_TOKEN) || secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PIPELINE_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-        run: node tools/pipeline-fail-alert.mjs
+  # Owner 2026-12-15 (alert cut-down): the "two failed runs in a row" Telegram (fail-alert job) is gone. The one "site is
+  # old" message is the data_age alarm (tools/data-alarms.sql), which names the reason (failing / cancelled / stuck).

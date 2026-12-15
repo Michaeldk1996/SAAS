@@ -1,10 +1,10 @@
 name: Daily health digest
 # Founder 2026-11-01, Task C: one daily message to the pipeline-alerts chat (TELEGRAM_PIPELINE_CHAT_ID, never Data Alerts):
 # each feed, job, recorder and publish with its last-success time, red where late against its own schedule
-# (tools/daily-digest.mjs, read-only). Dispatch with force_late=<text> for the deliberately broken dry run.
+# (tools/daily-digest.mjs, read-only). Owner 2026-12-15: sent ONLY when something is late (late lines +
+# one count of the on-time ones); a quiet day sends nothing. Dispatch with force_late=<text> for the deliberately broken dry run.
+# Owner 2026-12-15 (alert cut-down): "just drop the 07:00 check" — no schedule; the instant alerts cover it. Hand run only.
 on:
-  schedule:
-    - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
       force_late:

@@ -87,8 +87,10 @@ jobs:
             git fetch --quiet origin main && git rebase --quiet origin/main || { git rebase --abort; exit 1; }
           done
           exit 1
-      - name: Alert on a failed clip or a failed run
+      - name: Alert on a failed clip or a failed run (info only, no message)
         if: always() && steps.list.outputs.count != '0'
+        env:
+          ALERT_TO_DIGEST: '1'   # owner 2026-12-15 (alert cut-down): run log only, no message (owner: messages only for problems)
         run: |
           if [ "${{ job.status }}" != "success" ] || grep -q "FAILED" /tmp/ingest.txt 2>/dev/null; then
             MSG="Tennis TV interviews: a clip could not be published. $(grep -m3 'FAILED' /tmp/ingest.txt 2>/dev/null | tr '\n' ' ')"

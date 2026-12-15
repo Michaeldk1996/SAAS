@@ -108,8 +108,10 @@ jobs:
           msg="${LANE_ALERT//$pct/$pct25}"
           msg="${msg//$cr/$cr25}"
           msg="${msg//$lf/$lf25}"
-          printf '::error::deploy lane forced release — %s\n' "$msg"
-          exit 1
+          # owner 2026-12-15 (alert cut-down): a lane release is a work-session note, not a site problem — it went red
+          # 35 times in 4 weeks, 35 of the 52 red watchdog runs. Run log only, the run stays green.
+          printf '::warning title=Info only (no message)::deploy lane forced release — %s\n' "$msg"
+          exit 0
 
       # !cancelled(), not always(): these still run after the alert step fails,
       # but a superseded (cancelled) watchdog run stops.
@@ -190,10 +192,11 @@ jobs:
             console.log(`deployed ${String(b.commit).slice(0,8)} builtAt ${b.builtAt} `
               + `— ${age.toFixed(1)} minutes old (behindTip ${b.behindTip}, onMain ${b.onMain})`);
             if (age > max) {
-              console.log(`::error::the deployed site is ${age.toFixed(1)} minutes old, past the `
-                + `${max}-minute staleness alarm. The pipeline publishes on a */10 tick, so this `
-                + `means publishes have stopped reaching Pages.`);
-              process.exit(1);
+              // owner 2026-12-15 (alert cut-down): logged, not red. The data_age alarm (tools/data-alarms.sql) is the
+              // one "site is old" message and names the reason; this went red on 17 runs in 4 weeks for the same thing.
+              console.log(`::warning::the deployed site is ${age.toFixed(1)} minutes old, past the `
+                + `${max}-minute staleness line (the data_age alarm reports it, with the reason).`);
+              process.exit(0);
             }
             console.log("site is fresh.");
           '

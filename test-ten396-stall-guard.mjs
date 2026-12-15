@@ -445,7 +445,7 @@ test('publish waiting 15 min or executing → untouched', async () => {
   });
 });
 
-test('live site stale (build 55 min old) → ONE Telegram per stale build, red; fresh → silent', async () => {
+test('live site stale (build 55 min old) → logged only: no Telegram, green pass (owner 2026-12-15: data-alarms data_age is the one old-site alarm)', async () => {
   const old = new Date(Date.now() - 55 * MIN).toISOString();
   const { w, srv } = fakeWorld({ buildInfo: { builtAt: old } });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
@@ -459,18 +459,18 @@ test('live site stale (build 55 min old) → ONE Telegram per stale build, red; 
   });
   try {
     const r1 = await run();
-    assert.equal(r1.code, 1, 'a stale site turns the pass red');
-    assert.equal(w.telegrams.length, 1);
-    assert.match(w.telegrams[0].text, /site stale · last published .* \(55 min ago\)/);
-    await run();
-    assert.equal(w.telegrams.length, 1, 'the same stale build is reported once');
+    assert.equal(r1.code, 0, 'a stale site no longer turns the pass red (one GitHub email per pass)');
+    assert.equal(w.telegrams.length, 0, 'a stale site sends no Telegram');
+    assert.match(r1.out, /site stale · last published .* \(55 min ago\)/, 'it is still logged');
     w.buildInfo = { builtAt: new Date(Date.now() - 5 * MIN).toISOString() };
     const r3 = await run();
     assert.equal(r3.code, 0, r3.out);
-    assert.equal(w.telegrams.length, 1, 'a fresh site is silent');
+    assert.equal(w.telegrams.length, 0, 'a fresh site is silent');
     w.buildInfo = null;
-    await run();
-    assert.match(w.telegrams.at(-1).text, /build-info\.json unreadable/);
+    const r4 = await run();
+    assert.equal(r4.code, 0, 'an unreadable build-info is logged, not red');
+    assert.equal(w.telegrams.length, 0);
+    assert.match(r4.out, /build-info\.json unreadable/);
   } finally { srv.closeAllConnections(); await new Promise((r) => srv.close(r)); }
 });
 

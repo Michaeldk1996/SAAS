@@ -89,9 +89,8 @@ function guardChecks(yml) {
   c(!/\|\||set \+e|continue-on-error|step-check|best-effort|\|\s*true/.test(step), 'no `||`, `set +e`, continue-on-error, step-check swallow or best-effort label');
   const jobStart = yml.lastIndexOf('\n  build-and-deploy:', m.index), nextJob = yml.slice(jobStart + 2).search(/\n {2}[a-z][\w-]*:\n/);
   c(jobStart > 0 && (nextJob < 0 || jobStart + 2 + nextJob > m.index), 'the step is in the build-and-deploy job');
-  const fa = /\n {2}fail-alert:\n((?: {4}[^\n]*\n|\s*\n)*)/.exec(yml);
-  c(fa && /needs: build-and-deploy/.test(fa[1]) && /if: failure\(\)/.test(fa[1]) && /pipeline-fail-alert\.mjs/.test(fa[1]),
-    'fail-alert needs build-and-deploy and runs on its failure (the Telegram)');
+  // owner 2026-12-15: the fail-alert job is gone; a failed run makes the site old, and the data_age alarm names the reason
+  c(!/\n {2}fail-alert:\n/.test(yml), 'no fail-alert job (the data_age alarm is the one message for a failing pipeline)');
   return r;
 }
 

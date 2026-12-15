@@ -71,8 +71,9 @@
 //   6. SITE_URL set: the deployed build-info.json is read every pass; `builtAt` older than SITE_STALE_AFTER_MIN
 //      (40; publishes land every ~10 min) → ONE Telegram per stale build (marker stale:<builtAt ms>), whatever
 //      the cause. A build-info that cannot be read or carries no builtAt is reported the same way (once per
-//      UTC hour, marker siteunread:<yyyymmddhh>). This is the alarm that reaches a person: the watchdog's red
-//      run (alarm b) notifies nobody.
+//      UTC hour, marker siteunread:<yyyymmddhh>). Owner 2026-12-15 (alert cut-down): LOG ONLY — no Telegram and
+//      no red pass. The data_age row of tools/data-alarms.sql is the one "site is old" alarm; this pass went red
+//      1,272 times in 4 weeks for an old site that nothing here could fix, one GitHub email each.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import fs from 'node:fs';
@@ -457,19 +458,17 @@ export async function runGuard(env = process.env, log = console.log) {
       if (!markers.stale.has(id)) {
         const line = `site stale · last published ${utc(site.builtAt)} (${Math.round(site.mins)} min ago) · ${utc(now)}`;
         const cr = await post(`${line}\n\n${marker('stale', id)}`);
-        if (cr.status === 201) markers.stale.add(id); else red = true;
-        await notify(line);
+        if (cr.status === 201) markers.stale.add(id);
+        log(line);
       }
-      red = true;
     } else {
       const hour = utc(now).slice(0, 13).replace(/[-T]/g, '');
       if (!markers.siteunread.has(hour)) {
         const line = `site build-info.json unreadable · ${utc(now)}`;
         const cr = await post(`${line}\n\n${marker('siteunread', hour)}`);
-        if (cr.status === 201) markers.siteunread.add(hour); else red = true;
-        await notify(line);
+        if (cr.status === 201) markers.siteunread.add(hour);
+        log(line);
       }
-      red = true;
     }
   }
   return { red, actions };

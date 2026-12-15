@@ -9,7 +9,7 @@ name: TEN-225 line summary (same day)
 #
 # The gate: red when the newest Pinnacle +30 line row started more than 36 h ago. An hour with no new start captures
 # nothing and is not a failure here — the daily load's gate is the one that fails a run that captured zero rows.
-# Every non-success conclusion alerts (line-summary-fail-alert.yml watches this workflow too).
+# Two non-success runs in a row alert (job-fail-alert.yml watches this workflow; owner 2026-12-15).
 
 on:
   workflow_dispatch:

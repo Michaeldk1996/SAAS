@@ -67,6 +67,11 @@ def iso(mins_ago):
     return q(f"select to_char((now() - interval '{mins_ago} minutes') at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')")
 
 TODAY = None
+GH_RUNS = None   # the pipeline runs GitHub lists, newest first: [(status, conclusion, minutes_ago), ...]
+def gh_body(runs):
+    return {'workflow_runs': [{'status': s, 'conclusion': c, 'created_at': iso(m), 'html_url': f'https://github.com/run/{i}'}
+                              for i, (s, c, m) in enumerate(runs)]}
+
 def answer(build_min=5, card_min=5, n_today=0, status=200, cover=None, only=None):
     """Answer every GET fired since the last answer, as the live site would."""
     global TODAY
@@ -80,6 +85,7 @@ def answer(build_min=5, card_min=5, n_today=0, status=200, cover=None, only=None
         elif src == 'card_state': body = {'generatedAt': iso(card_min), 'byKey': {}}
         elif src == 'matches': body = [{'id': f'upcoming-{i}', 'date': TODAY, 'finalScore': None} for i in range(n_today)] + \
                                       [{'id': 'past-1', 'date': TODAY, 'finalScore': {'display': '6-4 6-4'}}]
+        elif src == 'gh_pipeline': body = gh_body(GH_RUNS if GH_RUNS is not None else [('completed', 'success', 10)])
         else: body = cover if cover is not None else {'day': 'none', 'generatedAt': iso(5)}
         content = json.dumps(body).replace("'", "''")
         q(f"insert into net._http_response (id, status_code, content) values ({rid}, {status}, '{content}')")
@@ -202,6 +208,50 @@ def suite(tag, src=SRC):
           msgs('kibl_stream') and msgs('kibl_stream')[-1].split('|')[2].startswith('[TEST] RECOVERED'), msgs('kibl_stream'))
     return failed - before
 
+def reason_checks():
+    """Owner 2026-12-15: the data_age ALARM says WHY on its second line, from the pipeline runs GitHub lists."""
+    global GH_RUNS
+    cases = [
+        ('failing',   [('in_progress', None, 3), ('completed', 'failure', 18), ('completed', 'failure', 33), ('completed', 'success', 48)],
+         'the data pipeline is FAILING (last 2 run(s) failed) · https://github.com/run/1'),
+        ('cancelled', [('completed', 'cancelled', 5), ('completed', 'cancelled', 20), ('completed', 'cancelled', 35), ('completed', 'failure', 50)],
+         'the pipeline runs are being CANCELLED (last 3 in a row)'),
+        ('stuck',     [('waiting', None, 95), ('completed', 'success', 110)], 'a pipeline run has been stuck in the queue since'),
+        ('not run',   [('completed', 'success', 130)], 'GitHub has not started a pipeline run since'),
+        ('publish',   [('completed', 'success', 8), ('completed', 'success', 23)], 'the pipeline works (last success'),
+    ]
+    for name, runs, want in cases:
+        reset(); GH_RUNS = runs
+        tick(); answer(); tick(); deliver()
+        answer(build_min=70); tick()
+        a = msgs('data_age')
+        check(f'data_age reason ({name}): the ALARM names it — "{want[:50]}"', len(a) == 1 and 'ALARM' in a[0] and 'Why: ' + want in a[0], a)
+    reset(); GH_RUNS = [('completed', 'success', 10)]
+    tick(); answer(); tick(); deliver()
+    answer(status=503, only={'gh_pipeline'}); answer(only={'build_info', 'card_state', 'matches', 'coverage'}); tick(); deliver()
+    answer(status=503, only={'gh_pipeline'}); answer(only={'build_info', 'card_state', 'matches', 'coverage'}); tick(); deliver()
+    answer(status=503, only={'gh_pipeline'}); answer(build_min=70, only={'build_info', 'card_state', 'matches', 'coverage'}); tick()
+    a = msgs('data_age')
+    check('data_age reason: GitHub unreadable → "Why: unknown", the ALARM still goes out', len(a) == 1 and 'Why: unknown' in a[0], a)
+    # the urgent email: once the streak is 60 min old (data > 2 h), ONE dispatch of urgent-email.yml; none before
+    reset(); GH_RUNS = [('completed', 'failure', 5)]
+    q("insert into vault.decrypted_secrets values ('gh_postmatch_dispatch_pat', 'PAT') on conflict (name) do nothing")
+    tick(); answer(); tick(); deliver()
+    answer(build_min=70); tick(); deliver()
+    check('urgent email: not at the first alarm (data 70 min old)', not msgs('data_age', 'urgent'), msgs('data_age', 'urgent'))
+    q("update data_alarms.state set since = now() - interval '61 minutes' where name = 'data_age'")
+    answer(build_min=131); tick()
+    u = msgs('data_age', 'urgent')
+    disp = q("select count(*) || '|' || coalesce(max(body::text), '') from net.requests where url like '%/urgent-email.yml/dispatches'")
+    check('urgent email: the streak 60 min old (data > 2 h) → ONE dispatch of urgent-email.yml on main',
+          len(u) == 1 and 'URGENT' in u[0] and disp.startswith('1|') and '"ref": "main"' in disp and 'FAILING' in disp, [u, disp[:300]])
+    deliver(); answer(build_min=150); tick(); deliver()
+    check('urgent email: once per streak', len(msgs('data_age', 'urgent')) == 1, msgs('data_age', 'urgent'))
+    q("delete from vault.decrypted_secrets where name = 'gh_postmatch_dispatch_pat'")
+    urls = q("select string_agg(url, ' ') from net.requests where url like 'https://api.github.com/%'")
+    check('the GitHub read keeps its query and appends the cache-buster with &', '&per_page=8&cb=' in urls and '?cb=' not in urls, urls[:200])
+    GH_RUNS = None
+
 def coverage_checks():
     reset()
     yday = q("select to_char((now() at time zone 'Europe/Berlin')::date - 1, 'YYYY-MM-DD')")
@@ -228,6 +278,8 @@ def coverage_checks():
     out = q("select data_alarms.coverage((date_trunc('day', now() at time zone 'Europe/Berlin') + interval '10 hours') at time zone 'Europe/Berlin')")
     a = msgs('close_cover')
     check('close_cover (forced, 10:00Z): [TEST] daily line with X of Y below 90% → ALARM', len(a) == 1 and '[TEST]' in a[0] and '15 of 18' in a[0] and 'ALARM' in a[0], [out] + a)
+    check('close_cover: kept for the daily digest, never sent to Telegram (owner 2026-12-15)',
+          a and a[0].split('|')[1] == 'digest' and q("select count(*) from net.requests where method = 'POST' and body::text like '%Close coverage%'").strip() == '0', a)
     st = q("select coalesce(bad::text, 'none') from data_alarms.state where name = 'close_cover'")
     check('close_cover: the [TEST] report leaves the real streak untouched', st in ('', 'none', 'false'), st)
     t0 = a[0] if a else ''
@@ -254,6 +306,7 @@ try:
         rc, err = pg.file(SQL_PATH)
         check(f'installs (pass {i}: idempotent)', rc == 0, err)
     suite('')
+    reason_checks()
     coverage_checks()
     # mutants: each must turn the behaviour red
     MUT = [

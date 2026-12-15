@@ -148,6 +148,10 @@ def restore_cadence(ref, token, sleep=time.sleep):
 
 
 def telegram(text):
+    # owner 2026-12-15 (alert cut-down): ALERT_TO_DIGEST=1 keeps the line in the run log instead of sending it
+    if os.environ.get("ALERT_TO_DIGEST") == "1":
+        print("::warning title=Info only (no message)::" + text.replace("Stennisfy: ", "", 1).replace("%", "%25").replace("\n", " · ")[:900])
+        return True
     """One message to the pipeline-alerts chat. A send that fails is an ::error:: — never silent."""
     tok = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()

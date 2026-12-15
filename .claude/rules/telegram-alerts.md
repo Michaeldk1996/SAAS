@@ -41,3 +41,24 @@
 ## MTO chat = medical timeouts only (founder brief 2026-11-11)
 - The drops chat stays drops-only: a medical-timeout post goes to its own chat (Vault `mto_telegram_chat_id`) and nowhere else; the
   MTO bot's failure alert goes to the pipeline chat. Rules and test: `.claude/rules/mto.md`.
+
+## Alert cut-down (owner 2026-12-15) = only what needs a person
+- **Instant Telegram, pipeline chat — five kinds only:** (1) site data more than 60 min old — the `data_age` row of
+  `tools/data-alarms.sql`, ONE message per streak with a second line `Why: …` (failing / cancelled / stuck in the queue /
+  not started / pipeline fine but publish not reaching the site, from the newest `pipeline.yml` runs read off GitHub);
+  (2) the live dashboard is BROKEN — the post-deploy check's first red run, through `job-fail-alert.yml`;
+  (3) live odds stopped — `card_state`, `live_poller`, `kibl_stream` rows; (4) a job failed — `job-fail-alert.yml`, at the
+  SECOND bad run in a row, then one RECOVERED line; (5) a database job switched off — `cron_jobs` row.
+- **Never a second message for the same thing.** No stall-guard "site stale" Telegram (and no red pass for it), no
+  `fail-alert` job in `pipeline.yml`, no staleness alert workflow, no watchdog red for an old site or a lane release, no
+  separate card-job / line-summary / live-flip alert workflows, no Telegram from the post-deploy check itself.
+- **Info is never a message** (owner 2026-12-15: "I just need messages if there are problems"). A step with
+  `ALERT_TO_DIGEST: '1'` (`tools/price-alert-send.mjs`) or an info line prints a `::warning title=Info only (no message)::`
+  annotation in its run log and sends nothing. The 07:00 health check (`tools/daily-digest.mjs`) sends ONLY when something
+  is late (the late lines + one count of the on-time ones); a quiet day sends nothing.
+- **Email only when urgent** (`tools/urgent-email.mjs`, Microsoft Graph app-only Mail.Send): the dashboard is broken, or
+  the site data is more than 2 h old (`data_alarms.urgent` dispatches `urgent-email.yml` once per streak). Nothing is
+  sent until the `MS_TENANT_ID`, `MS_ALERT_CLIENT_ID`, `MS_ALERT_CLIENT_SECRET`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO`
+  secrets exist.
+- **Tests:** `tools/test-job-fail-alert.mjs`, `tools/test-data-alarms-sql.py` (reason + urgent), `tools/test-daily-digest.mjs`,
+  `tools/test-urgent-email.mjs`, `test-ten396-stall-guard.mjs`, `tools/test-ten273-lane-alert.js`, `tools/test-post-deploy-check.mjs`.

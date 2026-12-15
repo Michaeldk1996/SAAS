@@ -380,7 +380,7 @@ jobs:
             || { echo "::error::a Now is sitting on a fixture that has already started, or the check examined no rows"; exit 1; }
 
       # Founder brief 2026-10-28, item 4: a run that captured nothing, or a store whose newest Pinnacle +30 line row
-      # started more than 36 h ago, is a failed run (red, and line-summary-fail-alert.yml sends the Telegram). Last on
+      # started more than 36 h ago, is a failed run (red; job-fail-alert.yml sends the Telegram at the second in a row). Last on
       # purpose, so a red gate never skips the odds_card_state fill above.
       - name: Fail-closed gate (rows captured, newest row age)
         run: |

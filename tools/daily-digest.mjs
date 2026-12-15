@@ -60,11 +60,13 @@ export function line(name, lastIso, gapMin, now, note = '') {
   return { red, text: `${red ? '🔴' : '✅'} ${name} · last success ${ago} ago${every}${note ? ' · ' + note : ''}` };
 }
 
-// split into Telegram messages under its 4,096-character cap; red lines first
+// split into Telegram messages under its 4,096-character cap. Owner 2026-12-15 (alert cut-down, "only messages if there
+// are problems"): nothing late = NO message; otherwise the late lines only, the on-time ones as one count.
 export function messages(title, lines, cap = 3800) {
-  const sorted = [...lines.filter((l) => l.red), ...lines.filter((l) => !l.red)];
-  const reds = lines.filter((l) => l.red).length;
-  const head = `${title} · ${reds ? `🔴 ${reds} late` : '✅ all on time'} of ${lines.length}`;
+  const reds = lines.filter((l) => l.red), greens = lines.length - reds.length;
+  if (!reds.length) return [];
+  const head = `${title} · 🔴 ${reds.length} late of ${lines.length}`;
+  const sorted = [...reds, { text: `✅ ${greens} other check(s) on time` }];
   const out = []; let cur = head;
   for (const l of sorted) {
     if (cur.length + 1 + l.text.length > cap) { out.push(cur); cur = `${title} (cont.)`; }
@@ -155,6 +157,7 @@ async function main() {
   const all = [...feeds, ...jobs, ...pg].map((l) => (force && l.text.includes(force) && !l.red ? { red: true, text: l.text.replace(/^✅/, '🔴') + ' · FORCED LATE (dry run)' } : l));
   const msgs = messages(`Stennisfy daily health ${new Date(now).toISOString().slice(0, 16)}Z`, all);
   for (const m of msgs) console.log(m + '\n');
+  if (!msgs.length) { console.log(`all ${all.length} checks on time — nothing sent`); return 0; }
   const tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   if (!tok || !chat) { console.log('::error::daily digest NOT sent (no Telegram secret)'); return 1; }
   for (const m of msgs) {

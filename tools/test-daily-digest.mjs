@@ -15,8 +15,15 @@ ok(l2.red && /^🔴/.test(l2.text) && /80 min ago/.test(l2.text), 'late = red (8
 ok(line('X', null, 15, now).red, 'no success on record is red, never green');
 const many = Array.from({ length: 120 }, (_, i) => ({ red: i % 7 === 0, text: (i % 7 === 0 ? '🔴' : '✅') + ' job ' + i + ' · last success 5 min ago (runs every 15 min)' }));
 const ms = messages('Digest', many);
-ok(ms.length > 1 && ms.every((m) => m.length <= 4096), 'a long digest splits under Telegram\'s 4,096-character cap');
+{ const allRed = Array.from({ length: 120 }, (_, i) => ({ red: true, text: '🔴 job ' + i + ' · last success 5 h ago (runs every 15 min)' }));
+  const mr = messages('Digest', allRed);
+  ok(mr.length > 1 && mr.every((m) => m.length <= 4096), 'a long digest (120 late lines) splits under Telegram\'s 4,096-character cap'); }
 ok(/🔴 18 late of 120/.test(ms[0]) && ms[0].split('\n')[1].startsWith('🔴'), 'the header counts the late lines and red lines come first');
+// owner 2026-12-15 (alert cut-down): on-time lines are one count; nothing late = no message
+{ const all = ms.join('\n');
+  ok(!/✅ job \d/.test(all) && /✅ 102 other check\(s\) on time/.test(all), 'on-time lines are collapsed into one count — MUTANT: 102 green lines');
+  ok(messages('Digest', [{ red: false, text: '✅ a' }]).length === 0, 'a quiet day (nothing late) sends NO message — MUTANT: an all-green digest every morning'); }
+
 const w = watchedWorkflows();
 ok(w.some((x) => x.file === 'pipeline.yml' && x.gap === 15) && w.some((x) => x.file === 'publish.yml') && w.some((x) => x.file === 'oddspapi-postmatch.yml'),
   'every scheduled workflow is read from its own cron; publish and the pg_cron-dispatched ones are listed');

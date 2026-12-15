@@ -103,12 +103,13 @@ rmSync(d, { recursive: true, force: true });
 const y = readFileSync(join(ROOT, '.github/workflows/pipeline.yml'), 'utf8');
 const step = name => { const i = y.indexOf(`- name: ${name}`); if (i < 0) return ''; const j = y.indexOf('\n      - name:', i + 1); return y.slice(i, j < 0 ? undefined : j); };
 const ex = step("Export the archive's Pinnacle closes (fail-closed)"), ap = step('Export the Pinnacle (approx.) snapshots (fail-closed)'),
-  fd = step("Feed the archive's Pinnacle closes into the Database (fail-closed)"), al = step('Alert — the Pinnacle archive gate failed (Telegram)');
+  fd = step("Feed the archive's Pinnacle closes into the Database (fail-closed)"), al = step('Alert — the Pinnacle archive gate failed (info only, no message)');
 ok(ex && ap && fd && al, 'the four steps exist');
 ok(![ex, ap, fd].some(s => /\|\| true|\|\| rc=\$\?|step-check\.mjs/.test(s)), 'none of the archive steps tolerates a failure (no || true, no || rc=$?, no best-effort step-check)');
 ok(/pinarch\.py export[^\n]*exit 1/.test(ex) && /approx-feed[^\n]*exit 1/.test(ap) && /td-feed[^\n]*exit 1/.test(fd) && /build-database-yield\.js[^\n]*exit 1/.test(fd), 'export, snapshot export, feed and build each exit 1 on failure');
 ok(/node tools\/archive-gate\.mjs --dir \. --baseline-url https:\/\/app\.stennisfy\.com\/database-yield-master-meta\.json/.test(fd), 'the gate runs after the build against the published counts');
-ok(/if: failure\(\) && hashFiles\('\.archive-failed'\) != ''/.test(al) && /api\.telegram\.org/.test(al) && /TELEGRAM_BOT_TOKEN/.test(al), 'a failure sends the Telegram alert');
+// owner 2026-12-15 (alert cut-down): the gate note stays in the run log; the red run itself reaches job-fail-alert
+ok(/if: failure\(\) && hashFiles\('\.archive-failed'\) != ''/.test(al) && /title=Info only \(no message\)::/.test(al) && !/api\.telegram\.org/.test(al), 'a failure is info only, no message sent (no Telegram)');
 const up = y.indexOf('name: site-data');
 ok(up < 0 || y.indexOf("- name: Feed the archive's Pinnacle closes") < up, 'the gate runs before the site-data upload');
 ok(/cp database-yield-x\.json database-yield-master-meta\.json _site\//.test(y) && !/database-yield-x\.json not built this run/.test(y), 'the era shard and the counts are copied with no missing-file fallback');
