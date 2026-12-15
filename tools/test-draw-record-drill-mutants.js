@@ -9,7 +9,7 @@ const FILES = { src: path.join(ROOT, 'player-profile-v2.js'), html: path.join(RO
 const MUTANTS = [
   // profile v2 (founder 2026-11-09): the Level & round cards and their drill boxes
   ['src', 'Early rounds swallows round-robin (the Draw predicate the A checks lock)', "return ['R16', 'R32', 'R64', 'R128'].indexOf(m.rd) >= 0;", "return ['R16', 'R32', 'R64', 'R128', 'RR'].indexOf(m.rd) >= 0;"],
-  ['src', 'Last 52 lists the whole career', "var rows = all.rows.filter(function (r) { return scope !== 'last52' || String(r.m.d) >= String(cut); });", "var rows = all.rows;"],
+  ['src', 'Last 52 lists the whole career', "var rows = all.rows.filter(function (r) { return cut == null || String(r.m.d) >= cut; });", "var rows = all.rows;"],
   ['src', 'a walkover keeps a price', "if (r.sc.wo) { r.price = null; r.oppPrice = null; r.book = null; }", "if (false) { r.price = null; }"],
   ['src', 'a walkover counts in the W\u2013L', "      if (r.sc.wo) return;\n      s.n++; if (r.won) s.w++;", "      s.n++; if (r.won) s.w++;"],
   ['src', 'a loss keeps the winner\'s score', "p = won ? x : y, o = won ? y : x;", "p = x, o = y;"],

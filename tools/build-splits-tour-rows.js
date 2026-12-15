@@ -2,7 +2,7 @@
 // Level & round tour figures (founder 2026-11-15: "fix the statistics that are a dash"). For every tracked player's
 // splits-matches/<key>.json, the profile's own row rules (PlayerProfileV2._internals.splTourRowsOf — the drawer's
 // splGroupsDef + splStats, never a copy) give his per-row COUNTS for career and his own last 52 weeks; this sums them
-// over every player and writes them into career-splits-tour.json as `rows` = { career: { label: counts }, last52: … }.
+// over every player and writes them into career-splits-tour.json as `rows` = { career: { label: counts }, last52: …, last24: … }.
 // A row's tour figure is then Σ counts ÷ Σ counts (exact, never an average of rates). Population: every tracked player
 // with a splits-matches file; a match between two tracked players is in both players' rows (as the existing pool).
 //
@@ -35,14 +35,14 @@ function loadModule(root) {
 function build(dir, I) {
   const md = path.join(dir, 'splits-matches');
   const files = fs.readdirSync(md).filter(f => /^\d+\.json$/.test(f)).sort();
-  const out = { career: {}, last52: {} };
+  const out = { career: {}, last52: {}, last24: {} };
   let players = 0;
   for (const f of files) {
     const d = JSON.parse(fs.readFileSync(path.join(md, f), 'utf8'));
     if (!d || !Array.isArray(d.matches)) continue;
     players++;
     const one = I.splTourRowsOf(d);
-    for (const scope of ['career', 'last52']) {
+    for (const scope of ['career', 'last52', 'last24']) {
       for (const [label, c] of Object.entries(one[scope])) {
         const a = out[scope][label] || (out[scope][label] = { players: 0 });
         if (c.n) a.players++;

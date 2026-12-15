@@ -3928,7 +3928,7 @@
           '</div>' +
           (fb.filterHtml ? '<span data-pp2-fbfilter="1" style="flex:none;margin-left:auto;">' + fb.filterHtml + '</span>' : '') +
           (fb.win ? '<span data-pp2-fbwin="1" style="display:flex;gap:3px;background:var(--inner);border:1px solid ' + EDGE_8 + ';border-radius:10px;padding:3px;flex:none;margin-left:auto;">' +
-            [['last52', 'Last 52 weeks'], ['career', 'Career']].map(function (t) {
+            SPL_WINDOWS.map(function (t) {
               var on = fb.win === t[0];
               return '<span data-pp2="fb-win" data-v="' + t[0] + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-v5seg" style="cursor:pointer;white-space:nowrap;padding:5px 12px;' +
                 'border-radius:7px;font-size:12px;font-weight:' + (on ? 700 : 600) + ';color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';background:' + (on ? 'var(--selected)' : 'transparent') + ';">' + t[1] + '</span>';
@@ -7577,6 +7577,18 @@
   var SPL_ROUND = [['Round 1', 1], ['Round 2', 2], ['Round 3', 3], ['Round 4', 4],
     ['Quarter-finals', 'QF'], ['Semi-finals', 'SF'], ['Finals', 'F']];
   var SPL_EARLY = ['R128', 'R64', 'R32', 'R16'];
+  // founder 2026-12-15: Level & round's window gains "Last 24 months" between the two. Like Last 52 weeks it is anchored
+  // to his own latest match (the file's cutoff52 rule), so an injured player keeps his last two active years.
+  var SPL_WINDOWS = [['last52', 'Last 52 weeks'], ['last24', 'Last 24 months'], ['career', 'Career']];
+  function splWinOf(v) { return v === 'last52' || v === 'last24' ? v : 'career'; }
+  function splWinLabel(v) { v = splWinOf(v); return v === 'last52' ? 'Last 52 weeks' : v === 'last24' ? 'Last 24 months' : 'Career'; }
+  function splCutOf(d, scope) {
+    if (scope === 'last52') return String(d.cutoff52);
+    if (scope !== 'last24') return null;
+    var last = '';
+    (d.matches || []).forEach(function (m) { if (String(m.d) > last) last = String(m.d); });
+    return last ? (Number(last.slice(0, 4)) - 2) + last.slice(4) : null;   // YYYYMMDD two years before his latest match
+  }
   function splDrawFirst(m) {
     var t = String(m.t || ''), y = Number(String(m.d || '').slice(0, 4));
     if (m.lv === 'G') return 0;
@@ -7662,8 +7674,9 @@
   function splTourRowsOf(d) {
     var all = (d && d.matches || []).map(function (m, i) { return { i: i, m: m, sc: drawScore(m), won: m.wl === 'W' }; });
     var groups = splGroupsDef(all), out = {};
-    ['career', 'last52'].forEach(function (scope) {
-      var rows = all.filter(function (r) { return scope !== 'last52' || String(r.m.d) >= String(d.cutoff52); });
+    ['career', 'last52', 'last24'].forEach(function (scope) {
+      var cut = splCutOf(d, scope);
+      var rows = all.filter(function (r) { return cut == null || String(r.m.d) >= cut; });
       var o = out[scope] = {};
       var put = function (label, rs) { var st = splStats(rs), c = {}; SPL_COUNT_KEYS.forEach(function (k) { c[k] = st[k]; }); o[label] = c; };
       put('All matches', rows);
@@ -7681,8 +7694,8 @@
   function splModel(p, win) {   // win: a match box's own window (it opens on the page's and never changes the page)
     var f = typeof window.pp2DrawMatches === 'function' ? window.pp2DrawMatches(p.key) : { st: 'none' };
     if (f.st !== 'ready') return { st: f.st };
-    var all = drawRowsFor(p, f.d), scope = (win || state.splitScope) === 'last52' ? 'last52' : 'career', cut = f.d.cutoff52;
-    var rows = all.rows.filter(function (r) { return scope !== 'last52' || String(r.m.d) >= String(cut); });
+    var all = drawRowsFor(p, f.d), scope = splWinOf(win || state.splitScope), cut = splCutOf(f.d, scope);
+    var rows = all.rows.filter(function (r) { return cut == null || String(r.m.d) >= cut; });
     var groups = splGroupsDef(all.rows);
     var base = splStats(rows);
     var out = {};
@@ -7755,8 +7768,9 @@
   function splTourFor(label, scope) {
     // founder 2026-11-15 ("fix the statistics that are a dash"): the per-row pool of every tracked player
     // (career-splits-tour.json `rows`, tools/build-splits-tour-rows.js) carries every row and every view's counts
-    var f = splTourFile(), rr = f && f.rows && f.rows[scope === 'last52' ? 'last52' : 'career'];
+    var f = splTourFile(), rr = f && f.rows && f.rows[splWinOf(scope)];
     if (rr) { var c = rr[label]; return c && c.n ? splRatesOf(c) : null; }
+    if (splWinOf(scope) === 'last24') return null;   // tour file not rebuilt with last24 yet: a dash, never another window's figure
     var cat = SPL_TOUR_CAT[label], pool = splTourPool();
     if (!cat || !pool) return null;
     var a = pool[scope === 'last52' ? 'last52' : 'career'][cat];
@@ -7836,7 +7850,7 @@
           '<span data-pp2-splbase style="font-family:\'IBM Plex Mono\',monospace;font-size:26px;font-weight:700;line-height:1;color:var(--text);white-space:nowrap;">' + base.rec + '</span>' +
           '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:14px;color:var(--text-label);">' + base.pct + '</span></span>' +
         '<span style="display:flex;gap:3px;background:var(--inner);border:1px solid ' + EDGE_8 + ';border-radius:10px;padding:3px;flex:none;">' +
-          [['last52', 'Last 52 weeks'], ['career', 'Career']].map(function (t) {
+          SPL_WINDOWS.map(function (t) {
             var on = scope === t[0];
             return '<span data-pp2="split-scope" data-v="' + t[0] + '" data-scope="' + t[0] + '" role="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="pp2-v5seg" ' +
               'style="cursor:pointer;white-space:nowrap;padding:6px 14px;border-radius:7px;font-size:13px;font-weight:' + (on ? 700 : 600) + ';color:' + (on ? 'var(--text)' : 'var(--text-label)') + ';' +
@@ -7849,15 +7863,15 @@
     if (S.st !== 'ready') {
       // while his per-match file loads the header still states the population the box tile measures against
       // while his per-match file loads the band still states the population the box tile measures against
-      var sc0 = state.splitScope === 'last52' ? 'last52' : 'career', pop = splitPopulation(p.key, sc0);
-      var popHead = pop ? splBandHtml({ label: sc0 === 'last52' ? 'Last 52 weeks' : 'Career', rec: recordText(pop.won, pop.n - pop.won),
+      var sc0 = splWinOf(state.splitScope), pop = sc0 === 'last24' ? null : splitPopulation(p.key, sc0);   // the summary file has no 24-month window
+      var popHead = pop ? splBandHtml({ label: splWinLabel(sc0), rec: recordText(pop.won, pop.n - pop.won),
         pct: pop.rate.toFixed(1) + '% win rate', n: pop.n + ' matches' }, sc0, p) : '';
       return '<div style="display:flex;flex-direction:column;gap:16px;">' + popHead + '<div style="border:1px dashed var(--edge-10);border-radius:10px;padding:26px;text-align:center;font-size:13px;color:var(--text-label);">' +
         (S.st === 'failed' ? 'The match list did not load. Try again in a moment.' : S.st === 'none' ? 'No match list on file for this player yet.' : 'Loading his matches.') + '</div></div>';
     }
     var view = state.splView === 'sets' || state.splView === 'service' ? state.splView : 'results';
     var B = S.base, M = 'font-family:\'IBM Plex Mono\',monospace;', scope = S.scope;
-    var scopeLabel = scope === 'last52' ? 'Last 52 weeks' : 'Career';
+    var scopeLabel = splWinLabel(scope);
     // the tour file loads with his career-splits file (pp2LoadSplits); until it answers the tour cells are blank, never a
     // dash; a load that failed (no promise left in flight) reads as a dash
     var tourPend = !splTourFile();
@@ -8034,7 +8048,7 @@
     var view = state.splView === 'sets' || state.splView === 'service' ? state.splView : 'results';
     var s = x.s, B = S.base, thin = s.n < SPL_FLOOR, isOwnBase = x.group === 'Extra stats' || x.group === 'Opponent rank';
     var others = S.rows.filter(function (r) { return x.rows.indexOf(r) < 0; }), O = splStats(others);
-    var scopeLabel = S.scope === 'last52' ? 'Last 52 weeks' : 'Career';
+    var scopeLabel = splWinLabel(S.scope);
     var pp = function (a, b) { return a == null || b == null ? null : Math.round((a - b) * 10) / 10; };
     var tile = function (label, fig, sub, tailV, tailWord, figColor) {
       return { label: label, fig: fig, sub: sub, figColor: figColor, tail: tailV == null ? (tailWord && tailV === undefined ? tailWord : '') : signed(tailV, 1, 'pp') + ' ' + tailWord, tailColor: tailV == null ? null : signColour(tailV) };
@@ -17533,7 +17547,7 @@
     if (kind === 'info-close') { infoLeaveCancel(); state.info = null; state.infoHover = false; repaint(); return; }
     if (kind === 'fb-close' || (kind === 'fb-scrim' && e.target === el)) { state.fb = null; repaint(); return; }
     if (kind === 'fb-scrim') return;
-    if (kind === 'fb-win') { if (state.fb) { state.fb.win = v === 'last52' ? 'last52' : 'career'; state.fb.role = null; } repaint(); return; }
+    if (kind === 'fb-win') { if (state.fb) { state.fb.win = splWinOf(v); state.fb.role = null; } repaint(); return; }
     if (kind === 'fb-role') { if (state.fb) state.fb.role = state.fb.role === v ? null : v; repaint(); return; }
     if (kind === 'fb-open') { state.fb = { box: el.getAttribute('data-box'), v: v }; state.info = null; state.fmOpen = null; state.lcDrillRes = null; repaint(); return; }
     if (kind === 'mto-toggle') { state.mtoOpen = !state.mtoOpen; repaint(); return; }
