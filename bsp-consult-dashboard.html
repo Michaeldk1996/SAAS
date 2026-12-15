@@ -23533,6 +23533,9 @@ function pp2DbJoinAfterPaint(key){
 // both sides). pp2ClosesOf hands the module the shard's identity so its memo rebuilds when the shard lands
 // (loadPp2Closes repaints). Display only: the module gives these rows no P&L.
 window.pp2ClosesOf = key => _fhCl[String(key == null ? '' : key)] || null;
+// The Database join's identity once it is ready (null before): the module's spine memo keys on it, since
+// pp2CareerClose prices through it and the join lands after the profile's first paint.
+window.pp2DbJoinOf = () => (_sfDbJoinSt === 'ready' ? _sfDbJoin : null);
 window.pp2CareerClose = function (key, x){
   const k = String(key == null ? '' : key), cl = _fhCl[k];
   if (!cl || !x || x.walkover) return null;

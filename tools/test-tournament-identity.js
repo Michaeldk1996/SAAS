@@ -52,6 +52,11 @@ check('Next Gen Finals stays its own event, under every spelling', () => {
   });
 });
 
+check('Next Gen Finals is ONE identity under every spelling, Jeddah included (owner 2026-12-15)', () => {
+  const ids = new Set(['Next Gen Finals', 'NextGen Finals', 'Next Gen ATP Finals', 'Next Gen Finals - Milan', 'Next Gen Finals - Jeddah'].map(id));
+  assert.strictEqual(ids.size, 1, `got ${ids.size} identities: ${[...ids].join(', ')}`);
+});
+
 check('Davis Cup ties stay their own identities', () => {
   ['Davis Cup Finals RR: ITA vs BEL', 'Davis Cup Finals F: ITA vs ESP',
     'Davis Cup Finals QF: AUS vs NED', 'Davis Cup WG SF: BEL vs AUS'].forEach((n) => {

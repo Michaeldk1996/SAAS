@@ -6610,8 +6610,26 @@
       : (t && typeof window.trPxAfterOfEdition === 'function' ? window.trPxAfterOfEdition(t.name, m.year) : null);
     return why ? '<span data-pp2-px-after="1" title="' + esc(why) + '" style="display:block;">' + DASH + '</span>' : null;   // the whole cell hovers
   }
+  // Owner 2026-12-15 ("a dash only where the data really doesn't exist"): a row OUTSIDE the per-event model (qualifying,
+  // Next Gen Finals, Davis Cup — never in a Backing figure) shows the price every other box shows for that match: its
+  // spine row (calSpineAll — the Market edge close, else the one Database join through pp2CareerClose). Display only:
+  // H / A, never a unit, so the Backing column and tiles are unchanged. Null while the model is pending or failed, so a
+  // row never fills from another source before the join answers. Keyed by sheetId, else year + opponent when unique.
+  function tournDisplayIndex(p, t) {
+    var bk = typeof window.trProfileBacking === 'function' ? window.trProfileBacking(p.key, p.name, t) : null;
+    if (!bk || bk.failed) return null;
+    var all = calSpineAll(p), mm = tournDisplayIndex._m;
+    if (mm && mm.k === p.key && mm.all === all) return mm.v;
+    var played = all.filter(function (r) { return !r.wo && !r.unconf; });
+    var bySheet = {};
+    played.forEach(function (r) { if (r.sheetId) bySheet[r.sheetId] = r; });
+    var v = { bySheet: bySheet, byYear: pairKeyIndex(played, function (r) { return tkey(r.year, r.opp); }) };
+    tournDisplayIndex._m = { k: p.key, all: all, v: v };
+    return v;
+  }
   function tournEditionRows(p, t) {
     var j = tournJoin(p);
+    var dix = tournDisplayIndex(p, t);
     return (t.editions || []).map(function (e) {
       var esf = tournEditionSurface(t.name, e.year);
       var ms = (e.matches || []).map(function (m, i) {
@@ -6621,6 +6639,12 @@
         // (trProfilePriceOf → trProfileModel: the Database join, Pinnacle closing else Bet365 closing, retirements
         // settled on the ATP result) — the rows the Backing column and tile sum. Never the market shard's price.
         var jp = typeof window.trProfilePriceOf === 'function' ? window.trProfilePriceOf(p.key, p.name, t, m) : null;
+        // not priced by the model (qualifying, or a Next Gen / team event the model's join skips): the spine's display price,
+        // only when it IS the one Database join (priceBasis 'closes' = pp2CareerClose), never a market-shard close
+        if ((!jp || jp.price == null) && dix && !m.walkover && !x.walkover) {
+          var sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byYear[tkey(e.year, m.opp)] || null;
+          if (sr && sr.priceBasis === 'closes' && sr.price != null && sr.oppPrice != null) jp = { price: sr.price, oppPrice: sr.oppPrice, book: sr.book || null };
+        }
         var nm = normaliseEdition(m);
         var code = qualifyingCode(m.round) || roundOfN(m.round) || String(m.round || '');
         return {
@@ -10846,8 +10870,11 @@
     var b365 = window.bet365History;
     // fx6 item 6 · the page's match-closes shard (fhLoadCloses), bridged by the host; null until it lands.
     var cl = typeof window.pp2ClosesOf === 'function' ? window.pp2ClosesOf(p.key) : null;
+    // pp2CareerClose reads the Database join, which lands AFTER first paint: a spine built before it kept a dash on
+    // every row only the join prices (qualifying, Challenger), so the join's identity is part of the memo key.
+    var dj = typeof window.pp2DbJoinOf === 'function' ? window.pp2DbJoinOf() : null;
     if (memo._k === p.key && memo._ch === ch && memo._mk === mk && memo._b === b365 &&
-        memo._cl === cl && memo._v) {
+        memo._cl === cl && memo._dj === dj && memo._v) {
       return memo._v;
     }
     var alias = calNameMap(p);
@@ -11047,7 +11074,7 @@
         sheetId: r.date + '|' + (r.opponent || '')
       };
     });
-    memo._k = p.key; memo._ch = ch; memo._mk = mk; memo._b = b365; memo._cl = cl; memo._v = out;
+    memo._k = p.key; memo._ch = ch; memo._mk = mk; memo._b = b365; memo._cl = cl; memo._dj = dj; memo._v = out;
     memo._all = listed.length ? out.concat(listed).sort(byDate) : out;
     return out;
   }

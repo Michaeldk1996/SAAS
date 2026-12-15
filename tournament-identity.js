@@ -120,6 +120,10 @@ const CANONICAL_ALIASES = {
   // Milan"; one event (Korda 2021: NextGen Finals 4-1 + Next Gen Finals - Milan 1-1, the same season).
   'nextgen finals': 'Next Gen Finals',
   'next gen finals milan': 'Next Gen Finals',
+  // owner 2026-12-15 (same class): since 2025 the event is in Jeddah, api-tennis "Next Gen Finals - Jeddah"; the profile
+  // listed it twice (Landaluce: Next Gen Finals - Jeddah 5-3 + Next Gen Finals 0-3 over the SAME 2025 matches, the
+  // second row with no surface, best or Backing).
+  'next gen finals jeddah': 'Next Gen Finals',
 
   // TEN-384 fx3 (same class as item 12): the 2021 Melbourne summer event, written "Great Ocean Road Open"
   // by one feed and "Melbourne (Great Ocean Road Open)" by the other; the profile listed both with the

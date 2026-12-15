@@ -4024,6 +4024,9 @@ check('the all-stores table covers every data store the module reads', () => {
     'pp2OpenMatchSheet', 'pp2CloseMatchSheet', 'pp2EloFor', 'playerPhotoUrl', 'pp2NextMatchFor', 'pp2LiveRank',
     // fx6 item 6: the host's match-closes join (meRowFromCareer -> fhCloseFor over the page's own closes cache) — logic
     'pp2ClosesOf', 'pp2CareerClose',
+    // owner 2026-12-15: the Database join's identity (null until ready) — the spine memo's key so rows priced through
+    // pp2CareerClose rebuild when the join lands after first paint (tools/test-pp-spine-join-late.js) — a memo key, no rows
+    'pp2DbJoinOf',
     // v5 §6.2 (2026-11-19): Match-up record → Playing styles opens an example player through the page's psOpenProfile — navigation
     'psOpenProfile',
     // TEN-402 R2 (founder card 7bc622d5): the host's "Record per tournament was opened — request the Database join now"
