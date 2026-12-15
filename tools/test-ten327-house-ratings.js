@@ -112,11 +112,13 @@ function toLive(pk, o) {
   return rows;
 }
 
-// The headline numbers of the formula-unification doc (§2a), rounded once, as displayed.
+// The headline numbers of the formula-unification doc (§2a), rounded once, as displayed. Return is the 3-part
+// sum since 15 Dec 2026 (owner: break points converted out) — each is the old figure minus that match's BP-conv %
+// (Sinner 118 − 40.0, Alcaraz 156 − 37.5, Medvedev 138 − 42.9).
 const EXPECT = {
-  12145144: { who: 'Sinner', serve: 323, ret: 118, trServe: 323 },
-  12166089: { who: 'Alcaraz', serve: 256, ret: 156, trServe: 257 },   // TR holds the feed's whole-number 1st-in %
-  12166157: { who: 'Medvedev', serve: 299, ret: 138, trServe: 299 },
+  12145144: { who: 'Sinner', serve: 323, ret: 78, trServe: 323 },
+  12166089: { who: 'Alcaraz', serve: 256, ret: 118, trServe: 257 },   // TR holds the feed's whole-number 1st-in %
+  12166157: { who: 'Medvedev', serve: 299, ret: 95, trServe: 299 },
 };
 
 function suite(src) {
@@ -130,15 +132,17 @@ function suite(src) {
     const s = HR.serve({ firstIn: 60.4, firstWon: 75.4, secondWon: 50.4, svGames: 80.4, aces: 10, dfs: 3 });
     assert.ok(Math.abs(s.v - 273.6) < 1e-9, `serve ${s.v}`);
   });
-  check('helper: return is the 4-part sum, unrounded', () => {
+  check('helper: return is the 3-part sum, unrounded; break points converted is not in it', () => {
     const r = HR.ret({ ret1: 30.4, ret2: 50.4, retGames: 20.4, bpConv: 40.4 });
-    assert.ok(Math.abs(r.v - 141.6) < 1e-9, `return ${r.v}`);
+    assert.ok(Math.abs(r.v - 101.2) < 1e-9, `return ${r.v}`);
   });
   check('helper: a missing component is no rating (never 0), and names what is missing', () => {
     const s = HR.serve({ firstIn: 60, firstWon: 75, secondWon: 50, svGames: 80, aces: null, dfs: 3 });
     assert.strictEqual(s.v, null); assert.deepStrictEqual(s.missing, ['aces']);
-    const r = HR.ret({ ret1: 30, ret2: 50, retGames: 20, bpConv: HR.pct({ won: 0, total: 0 }) });
-    assert.strictEqual(r.v, null, '0 break-point chances must dash, not count as 0%');
+    const r = HR.ret({ ret1: 30, ret2: 50, retGames: null, bpConv: 40 });
+    assert.strictEqual(r.v, null, 'no return games must dash, not count as 0%');
+    assert.deepStrictEqual(r.missing, ['return games won']);
+    assert.strictEqual(HR.ret({ ret1: 30, ret2: 50, retGames: 20, bpConv: HR.pct({ won: 0, total: 0 }) }).v, 100, '0 break-point chances no longer dash the rating');
     assert.strictEqual(HR.pct({ won: 0, total: 5 }), 0, 'a real 0 of 5 is 0%');
   });
 
@@ -154,7 +158,7 @@ function suite(src) {
       assert.strictEqual(R(t.serveRating), e.trServe);
       assert.strictEqual(R(t.returnRating), e.ret);
     });
-    check(`${e.who}: Live tab reads ${e.serve} / ${e.ret} (aces/DF as counts, 4-part return)`, () => {
+    check(`${e.who}: Live tab reads ${e.serve} / ${e.ret} (aces/DF as counts, 3-part return)`, () => {
       const idx = L.indexStats({ statistics: toLive(key, own).concat(toLive(999999, opp)) }).idx;
       assert.strictEqual(R(L.serveRating(idx, key, 'match').rating), e.serve);
       assert.strictEqual(R(L.returnRating(idx, key, 'match').rating), e.ret);
@@ -178,7 +182,7 @@ function suite(src) {
     const idx = L.indexStats({ statistics: rows() }).idx;
     const s = L.serveRating(idx, 7, 'match').rating;
     assert.ok(Math.abs(s - (75 + 100 + 0 + 100 + 1 - 0)) < 1e-9, `4-point serve rating ${s}`);
-    assert.strictEqual(L.returnRating(idx, 7, 'match').rating, null, '0 BP chances and 0 2nd-serve returns dash');
+    assert.strictEqual(L.returnRating(idx, 7, 'match').rating, null, '0 2nd-serve returns dash');
     const idx2 = L.indexStats({ statistics: rows(['Aces']) }).idx;
     assert.strictEqual(L.serveRating(idx2, 7, 'match').rating, null, 'no aces row must dash, not count as 0');
   });
@@ -204,10 +208,10 @@ function suite(src) {
       assert.ok(Math.abs(MOD.adj.returnRatingRow(ROW) - (35 + 17 + 36)) < 1e-9);
     });
   });
-  check('model house: the shared helper — aces/DFs per match, the 4-part return, a missing term is no rating', () => {
+  check('model house: the shared helper — aces/DFs per match, the 3-part return, a missing term is no rating', () => {
     withFormula('house', () => {
       assert.ok(Math.abs(MOD.adj.serveRatingRow(ROW) - (64.8 + 71.6 + 50.8 + 79.9 + 6.08 - 2.75)) < 1e-9);
-      assert.ok(Math.abs(MOD.adj.returnRatingRow(ROW) - (26.1 + 49.4 + 17 + 36)) < 1e-9);
+      assert.ok(Math.abs(MOD.adj.returnRatingRow(ROW) - (26.1 + 49.4 + 17)) < 1e-9);
       assert.strictEqual(MOD.adj.serveRatingRow(Object.assign({}, ROW, { acesPM: undefined })), null, 'house serve without acesPM must abstain');
       assert.strictEqual(MOD.adj.returnRatingRow(Object.assign({}, ROW, { ret2WonPct: null })), null, 'house return with a missing term must abstain');
     });
@@ -254,7 +258,8 @@ const MUTANTS = [
   ['helper: a missing component counts as 0', 'hr', 'if (x == null) { missing.push(names[i]); continue; }', 'if (x == null) { continue; }'],
   ['helper: 0/0 BP converted read as 0%', 'hr', 'return w != null && t != null && t > 0 ? w / t * 100 : null;', 'return w != null && t != null ? (t > 0 ? w / t * 100 : 0) : null;'],
   ['helper: 1st-in from the feed\'s whole-number %', 'hr', "firstIn: ft != null && st != null && ft + st > 0 ? ft / (ft + st) * 100 : null,", "firstIn: side ? fin(side['Service:1st serve percentage']) : null,"],
-  ['helper: return drops return games won (3-part)', 'hr', 'return sum([p.ret1, p.ret2, p.retGames, p.bpConv], RETURN_TERMS, [0, 0, 0, 0]);', 'return sum([p.ret1, p.ret2, 0, p.bpConv], RETURN_TERMS, [0, 0, 0, 0]);'],
+  ['helper: return drops return games won', 'hr', 'return sum([p.ret1, p.ret2, p.retGames], RETURN_TERMS, [0, 0, 0]);', 'return sum([p.ret1, p.ret2, 0], RETURN_TERMS, [0, 0, 0]);'],
+  ['helper: break points converted back in the return', 'hr', 'return sum([p.ret1, p.ret2, p.retGames], RETURN_TERMS, [0, 0, 0]);', 'return sum([p.ret1, p.ret2, p.retGames, p.bpConv], RETURN_TERMS.concat(["bp"]), [0, 0, 0, 0]);'],
   ['TR: back to the 4-part serve (no aces − DF)', 'dash', 'svGames: HouseRatings.pct(m.svHold), aces: m.aces, dfs: m.dfs }).v;', 'svGames: HouseRatings.pct(m.svHold), aces: 0, dfs: 0 }).v;'],
   ['TR: per-term rounding', 'dash', 'out.serveRating = HouseRatings.serve({ firstIn: m.firstServePct, firstWon: m.firstServeWonPct, secondWon: m.secondServeWonPct,', 'out.serveRating = HouseRatings.serve({ firstIn: Math.round(m.firstServePct), firstWon: Math.round(m.firstServeWonPct), secondWon: Math.round(m.secondServeWonPct),'],
   ['sheet: ratings no longer from the helper', 'dash', 'const HR = [A, B].map(s => HouseRatings.fromBoxSide(s));', 'const HR = [A, B].map(s => ({ serve: { v: null, missing: [] }, ret: { v: null, missing: [] } }));'],

@@ -470,7 +470,7 @@
   //   2026-09-28: one formula per stat name, the same helper as the Match stats sheet) on
   //   match-to-date stats, RAW. No sample floor; a missing component is "—", never 0.
   //   serve = 1stIn% + 1stWon% + 2ndWon% + hold% + aces − double faults (match counts)
-  //   return = 1stRetWon% + 2ndRetWon% + returnGamesWon% + bpConversion%
+  //   return = 1stRetWon% + 2ndRetWon% + returnGamesWon%  (break points converted out, owner 15 Dec 2026)
   //   Dominance Ratio = returnPtsWon% / (100 − servicePtsWon%)   (Bialik)
   // ══════════════════════════════════════════════════════════════════════════════
   const Detail = (function () {

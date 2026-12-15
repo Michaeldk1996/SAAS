@@ -65,7 +65,11 @@ function contrib(o) {
     bpFaced: null, bpSaved: 0,
     oSvpt: 0, oFirstIn: 0, oFirstWon: 0, oSecondWon: 0, oSvGms: 0, oBpFaced: null, oBpSaved: 0,
     tbPlayed: 0, tbWon: 0, decPlayed: 0, decWon: 0,
-  }, o);
+  }, o, {
+    // breaks, as the TML scan derives them (bpFaced − bpSaved); unknown when the BP row is absent
+    broken: o.broken !== undefined ? o.broken : (o.bpFaced != null ? o.bpFaced - (o.bpSaved || 0) : null),
+    oBroken: o.oBroken !== undefined ? o.oBroken : (o.oBpFaced != null ? o.oBpFaced - (o.oBpSaved || 0) : null),
+  });
 }
 // A bucket of `n` identical serve-bearing matches.
 function serveBucket(n, per) {
@@ -200,23 +204,23 @@ console.log('\n2b · RETURN RATING — TEN-263 ruling: 0 break-point chances => 
 // (won 20), 10 service games. r1 = 18/60 = 30%, r2 = 20/40 = 50%.
 const RET = { oSvpt: 100, oFirstIn: 60, oFirstWon: 42, oSecondWon: 20, oSvGms: 10 };
 
-check('0 break-point chances => return rating NULL, bpConvPct NULL (not 0)', () => {
+check('0 break-point chances => bpConvPct NULL (not 0), the 3-part rating still stands (owner 15 Dec 2026)', () => {
   const b = newBucket();
   addContribution(b, contrib(Object.assign({}, RET, { oBpFaced: 0, oBpSaved: 0 })));
   const r = computeRatings(b, FLOORS, null).return;
   assert.ok(r, 'the return node itself should still exist — its other components are real');
   assert.strictEqual(r.bpConvPct, null, `bpConvPct ${r.bpConvPct} — 0 chances has no rate`);
-  assert.strictEqual(r.rating, null, `rating ${r.rating} — was 0-substituted before TEN-263 (would read 80)`);
+  assert.strictEqual(r.rating, 80, `rating ${r.rating} — 30 + 50 + 0; break points converted is not in it`);
   assert.strictEqual(r.ret1stWonPct, 30, `ret1stWonPct ${r.ret1stWonPct} — the real components still publish`);
   assert.strictEqual(r.ret2ndWonPct, 50, `ret2ndWonPct ${r.ret2ndWonPct}`);
   assert.strictEqual(r.breakPct, 0, `breakPct ${r.breakPct} — 0 breaks over 10 return games IS a real 0%`);
 });
 
-check('BP data absent (oBpFaced null, the api-tennis shape) => also null', () => {
+check('breaks unknown (no games or BP row) => rating null, never a guess', () => {
   const b = newBucket();
   addContribution(b, contrib(RET));   // oBpFaced defaults to null
   const r = computeRatings(b, FLOORS, null).return;
-  assert.strictEqual(r.rating, null, `rating ${r.rating}`);
+  assert.ok(!r || r.rating == null, `rating ${r && r.rating}`);
 });
 
 check('nonzero chances are UNCHANGED — a real 0% conversion still sums', () => {
@@ -224,16 +228,16 @@ check('nonzero chances are UNCHANGED — a real 0% conversion still sums', () =>
   addContribution(b, contrib(Object.assign({}, RET, { oBpFaced: 4, oBpSaved: 4 })));
   const r = computeRatings(b, FLOORS, null).return;
   assert.strictEqual(r.bpConvPct, 0, `bpConvPct ${r.bpConvPct}`);
-  assert.strictEqual(r.rating, 80, `rating ${r.rating} — 30 + 50 + 0 + 0`);
+  assert.strictEqual(r.rating, 80, `rating ${r.rating} — 30 + 50 + 0`);
 });
 
-check('nonzero chances: rating = r1 + r2 + breakPct + bpConvPct to the decimal', () => {
+check('rating = r1 + r2 + breakPct to the decimal; bpConvPct emitted but not summed', () => {
   const b = newBucket();
   addContribution(b, contrib(Object.assign({}, RET, { oBpFaced: 8, oBpSaved: 5 })));
   const r = computeRatings(b, FLOORS, null).return;
-  // 30 + 50 + 3/10=30 + 3/8=37.5 = 147.5
+  // 30 + 50 + 3/10=30 = 110 (3/8 = 37.5% converted is shown, not summed)
   assert.strictEqual(r.bpConvPct, 37.5, `bpConvPct ${r.bpConvPct}`);
-  assert.strictEqual(r.rating, 147.5, `rating ${r.rating}`);
+  assert.strictEqual(r.rating, 110, `rating ${r.rating}`);
 });
 
 check('Challenger chances fill a tour-level 0 for a thin player (blended den > 0 => rated)', () => {

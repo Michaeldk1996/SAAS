@@ -29743,7 +29743,7 @@ window.DatabaseTab = (function(){
   // Both are loaded lazily, on first paint of the Ratings tab only, for the same
   // reason database-yield-players.json is lazy: the base page payload is the
   // bottleneck and a reader who never opens this tab must not pay for it.
-  var RAT_URL='./surface-ratings.json', ELO_URL='./elo-ratings.json', ELOG_URL='./elo-games.json', RETIRED_URL='./retired-players.json';
+  var RAT_URL='./surface-ratings.json', ELO_URL='./elo-ratings.json', ELOG_URL='./elo-games.json', ELOM_URL='./elo-mix.json', RETIRED_URL='./retired-players.json';
   // RETIRED: name -> true for every entry in retired-players.json (TEN-254
   // ruling 4, built TEN-260 Part A.1), or null when the file did not load.
   // null is NOT "nobody retired": the board says the list failed rather than
@@ -29762,9 +29762,12 @@ window.DatabaseTab = (function(){
       // and it must not be read as an empty list either (see RETIRED above).
       fetch(RETIRED_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
       // Elo (games won), owner 13 Dec 2026: our own second rating (tools/build-games-elo.mjs). Missing = dashes.
-      fetch(ELOG_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+      fetch(ELOG_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+      // Elo mix (owner 15 Dec 2026): the weekly list moved daily (tools/build-games-elo.mjs buildEloMix). Used only when it is
+      // built on the same weekly list the page holds; otherwise the weekly list shows as before.
+      fetch(ELOM_URL,{cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
     ]).then(function(a){ RAT=a[0]; (RAT.players||[]).forEach(function(p){ if(p.rank>=9999) p.rank=null; });   // the store's 9999 = no ranking: never shown as a rank chip
-      ELO=a[1]; RETIRED=ratRetiredSet(a[2]); ELOG=a[3]; return a; })
+      ELO=ratEloPick(a[1], a[4]); RETIRED=ratRetiredSet(a[2]); ELOG=a[3]; return a; })
       .catch(function(e){ ratPromise=null; throw e; });   // transient failures stay retryable
     return ratPromise;
   }
@@ -29900,7 +29903,7 @@ window.DatabaseTab = (function(){
       if(inPool[p.name] || p.challResolved===true) return false;
       if(sel && sel.indexOf(p.name)<0) return false;
       var n=ratNode(p); if(!n || !n.sample) return false;
-      var t=n.sample.matches; if(typeof t!=='number' || t<RAT_GATE) return false;
+      if(!ratAtpOk(p)) return false;
       if(v==='both') return ratMentalFor(p, n).atpRatio!=null;
       return true;
     }).sort(function(a,b){ return (a.rank||9999)-(b.rank||9999); });
@@ -29911,6 +29914,17 @@ window.DatabaseTab = (function(){
   // FLAGGED, never filled - so a player under the gate is dropped from the board
   // rather than shown with a rate nobody should read.
   var RAT_GATE=10;
+  // ATP rule (owner 15 Dec 2026, "we can't have Kicker the same way as Sinner"): a board lists a
+  // player only with RAT_GATE+ ATP-level matches at this slice; Challenger matches do not count.
+  // ATP list rule (owner 15 Dec 2026, "use the same rules as the ATP"): on All surfaces a board lists a player
+  // only with RAT_ATP_MIN+ ATP matches, the fewest any player on the ATP's own Serve / Return lists has (Gea,
+  // 24 matches, 16-8). The ATP does not publish its rule and leaves out some players with more (Prizmic 29,
+  // Faria 30); D. Svrcina (18) is not on its list. A single surface keeps RAT_GATE: a grass season is ~10 matches.
+  var RAT_ATP_MIN=24;
+  function ratAtpOk(p){
+    var n=ratNode(p), t=n && n.sample ? n.sample.matches : null;
+    return typeof t==='number' && t>=(state.ratSurf==='All' ? RAT_ATP_MIN : RAT_GATE);
+  }
 
   // Elo is the one column on this tab we do not compute. It is scraped weekly as
   // a single CURRENT rating with no dated history, so on the Last 52 scope every
@@ -29919,7 +29933,16 @@ window.DatabaseTab = (function(){
   // board captioned "Last 52 weeks" would otherwise reasonably read the Elo
   // column as a 52-week figure.
   // TEN-399 R2 item 2: one short line.
-  var ELO_CAVEAT='Elo is this week\u2019s rating from a weekly external list (Tennis Abstract), the same figure on Last 52 weeks and Career.';
+  // owner 15 Dec 2026: the help says what Elo means, never where it comes from (one short line, TEN-399 R2 item 2)
+  var ELO_CAVEAT='Elo rates strength from results: a 100-point gap is about a 64% win chance. Same on Last 52 weeks and Career.';
+  // The mix stands in for the weekly list only when it starts from that same list (same taLastUpdate) and has players.
+  function ratEloPick(weekly, mix){
+    return (weekly && mix && mix.elo && mix.count > 0 && mix.taLastUpdate === weekly.taLastUpdate) ? mix : weekly;
+  }
+  function ratEloNote(){
+    if(ELO && ELO.moved != null) return ELO_CAVEAT.replace('from results:', 'from results, updated after every match (through '+ELO.through+'):');
+    return ELO_CAVEAT;
+  }
   // Elo (games won): what it is, how far it reaches, and its known gap (no Challenger results).
   function ratEloGamesNote(){
     if(!ELOG) return 'Elo (games won) has not been built yet.';
@@ -29956,8 +29979,8 @@ window.DatabaseTab = (function(){
       {h:'1RW%', full:'% 1st serve return points won', k:'return.ret1stWonPct', dec:1, pct:true},
       {h:'2RW%', full:'% 2nd serve return points won', k:'return.ret2ndWonPct', dec:1, pct:true},
       // TEN-327: RGW% is the rating's 3rd term, return GAMES won (breakPct); it showed return points won.
-      {h:'RGW%', full:'% return games won', k:'return.breakPct', dec:1, pct:true},
-      {h:'BPC%', full:'% break points converted', k:'return.bpConvPct', dec:1, pct:true}
+      {h:'RGW%', full:'% return games won', k:'return.breakPct', dec:1, pct:true}
+      // BPC% left the Return rating (owner 15 Dec 2026); it is a column of Under pressure
     ]},
     up: { label:'Under pressure', rtg:'Rtg', rtgDec:0, node:'underPressure', cols:[
       {h:'BPC%', full:'% break points converted', k:'underPressure.bpConvPct', dec:1, pct:true},
@@ -31370,7 +31393,7 @@ window.DatabaseTab = (function(){
   function ratBoardPool(board){
     if(!RAT || !RAT.players) return [];
     return ratRoster().filter(function(p){
-      if(!ratNode(p)) return false;
+      if(!ratNode(p) || !ratAtpOk(p)) return false;
       // Elo rests on no match set of ours, so a match gate cannot apply to it;
       // the board is every player we hold an Elo for at this slice.
       if(board==='elo') return ratRating(p,'elo')!=null;
@@ -31393,9 +31416,7 @@ window.DatabaseTab = (function(){
     if(!RAT || !RAT.players) return [];
     return ratRoster().filter(function(p){
       var n=ratNode(p); if(!n || !n.sample) return false;
-      var t=n.sample.matches, c=n.sample.challMatches;
-      var m=(typeof t==='number'?t:0)+(typeof c==='number'?c:0);
-      return m>=RAT_GATE;
+      return ratAtpOk(p);
     });
   }
   function ratFmt(v, dec, pct, sgn){
@@ -31495,7 +31516,7 @@ window.DatabaseTab = (function(){
         b.onclick=function(){ state.ratElo=t[0]; render(); }; etrk.appendChild(b); });
       hr.appendChild(etrk);
     }
-    hr.appendChild(el('span','db2-q db2-q16','?')).title=(state.ratElo==='games' ? ratEloGamesNote()+' ' : '')+'Elo is this week’s rating from a weekly external list (Tennis Abstract), the same on Last 52 weeks and Career. Serve, return and under-pressure are built from our ATP match archive, with Challenger matches added for players thin at tour level. Higher is better in every column. Click a column head to sort. Press + on a row to compare up to four players. Matches is the number of matches behind the serve rating. Players under '+RAT_GATE+' matches and retired players are not listed.';
+    hr.appendChild(el('span','db2-q db2-q16','?')).title=(state.ratElo==='games' ? ratEloGamesNote()+' ' : '')+ratEloNote()+' Serve, return and under-pressure are built from our ATP match archive, with Challenger matches added for players thin at tour level. Higher is better in every column. Click a column head to sort. Press + on a row to compare up to four players. Matches is the number of matches behind the serve rating. Only players with at least '+RAT_ATP_MIN+' ATP matches on all surfaces, or '+RAT_GATE+' on one surface, are listed, as on the ATP\u2019s own lists (Challenger, qualifying and Davis Cup matches do not count). The Return rating is 1st and 2nd serve return points won plus return games won; break points converted is in Under pressure. Last 52 weeks means the 52 weeks up to the last update. Retired players are not listed.';
     head.appendChild(hr); card.appendChild(head);
     card.appendChild(board==='overview' ? db2RatOverview(pool) : db2RatBoard(pool, board));
     col.appendChild(card);
@@ -31811,7 +31832,7 @@ window.DatabaseTab = (function(){
     // assume one n backs all four.
     var note=ratSliceNote(ELO?null:['Elo (the scraped Elo store did not load)'],'matches on record');
     note.innerHTML += '<br>'+esc('n is the serve-stat match count.')+
-      '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ELO_CAVEAT);
+      '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ratEloNote());
     wrap.appendChild(note);
     return wrap;
   }
@@ -31931,7 +31952,7 @@ window.DatabaseTab = (function(){
     // Elo is a current snapshot: Career shows today's rating and Last 52 is a
     // dash (TEN-262). Say it on the board that shows Elo rather than leaving the
     // reader to infer it.
-    if(board==='elo') lnote.innerHTML += '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ELO_CAVEAT);
+    if(board==='elo') lnote.innerHTML += '<br>'+esc(state.ratElo==='games' ? ratEloGamesNote() : ratEloNote());
     wrap.appendChild(lnote);
     return wrap;
   }
@@ -32024,7 +32045,7 @@ window.DatabaseTab = (function(){
     // reason the Last 52 cell is a dash moves into the label's title, where it
     // is still one hover away.
     var MV={atp:'ATP only',chall:'Challenger only',both:'ATP + Challenger'}[ratMView()];
-    var METRICS=[['elo','Elo',0,'Elo is this week’s rating from a weekly external list (Tennis Abstract): the same figure on Last 52 weeks and Career.'],
+    var METRICS=[['elo','Elo',0,'Elo rates a player’s strength from his results: a 100-point gap gives the higher-rated player about a 64% chance to win. The same figure on Last 52 weeks and Career.'],
                  ['serve','Serve rating',0],['return','Return rating',0],
                  ['underPressure','Under pressure',0],['mental','Mental Edge',3,'Mental Edge · '+MV+' (set on the Mental Edge board)']];
     METRICS.forEach(function(m){

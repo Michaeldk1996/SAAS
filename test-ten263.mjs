@@ -1143,8 +1143,7 @@ test('popup: Dominance ratio = RPW% ÷ (100 − SPW%), number only; ratings from
   assert.ok(Math.abs(sr - want) < 1e-9, 'serve rating = 1st in % + 1st won % + 2nd won % + service games won % + aces − double faults');
   const noBp = SIDE({ 'Return:Break Points Converted': null }); delete noBp.raw['Return:Break Points Converted'];
   const M2 = S.fhSheetModel({ own: noBp, opp: SIDE() });
-  assert.equal(M2.sections[1].rows[0].a.txt, '—', 'no break-point chances → no return rating (0/0 is not 0%)');
-  assert.match(M2.sections[1].rows[0].a.title, /break points converted/);
+  assert.notEqual(M2.sections[1].rows[0].a.txt, '—', 'no break-point chances still rates: break points converted is not in the Return rating (owner 15 Dec 2026)');
   assert.match(S.fhSheetStatsHtml({ own: SIDE(), opp: SIDE() }), />Pressure points</, 'Pressure points, on Michael\'s definition (2026-09-24)');
   const bare = SIDE(); delete bare.raw['Games:Service games won']; bare['Games:Service games won'] = 100;
   const M3 = S.fhSheetModel({ own: bare, opp: SIDE() });
@@ -1230,7 +1229,7 @@ test('the Match Stats tab shows the same Serve / Return rating as the popup (6-p
   assert.match(slice('maMsSheetInit'), /fhSheetInit\(e, r, 'tab'\)/);
   assert.ok(!/function (msheetDerived|msheetHouseRatings|buildMatchStatsSheet)\(/.test(H), 'the old Match Stats sheet model is deleted');
   const noBp = SIDE({ 'Return:Break Points Converted': null }); delete noBp.raw['Return:Break Points Converted'];
-  assert.equal(S.fhSheetModel({ own: noBp, opp: SIDE() }).sections[1].rows[0].a.v, null, '0 break-point chances → no Return rating');
+  assert.equal(S.fhSheetModel({ own: noBp, opp: SIDE() }).sections[1].rows[0].a.v, S.fhSheetModel({ own: SIDE(), opp: SIDE() }).sections[1].rows[0].a.v, 'break points converted does not move the Return rating');
 });
 test('every match-detail panel draws the popup\'s bar rule (msBarHtml → fhStatBarWidth)', () => {
   const src = slice('msBarHtml') + slice('msBarFloor') + slice('msBarScale');

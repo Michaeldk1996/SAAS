@@ -78,14 +78,14 @@ function gateOf(src) {
 }
 function build(src, store) {
   const need = ['el','esc','fmtInt','median','ratEloKey','ratLastTok','ratEloRec','ratNode',
-    'ratMatches','ratVal','ratRating','ratN','ratBoardPool','ratPool','ratMedian','ratFmt',
+    'ratMatches','ratVal','ratRating','ratN', 'ratAtpOk', 'ratEloNote', 'ratEloPick', 'ratBoardPool','ratPool','ratMedian','ratFmt',
     'ratSortRows','ratSortHead','ratSliceNote','ratInitials','ratAvatar','ratLeaderboard',
     // TEN-260: the Ratings roster (retired removed) and the Mental Edge views.
     'ratRoster','ratMView','ratRound3','ratMentalFor','ratPP','ratMentalExtras'];
   let code = objSource(src, 'RAT_BOARDS') + '\n';
   for (const f of need) code += fnSource(src, f) + '\n';
   const sandbox = {
-    document: makeDoc(), RAT: store, ELO: null, RAT_GATE: gateOf(src), ELO_CAVEAT: '',
+    document: makeDoc(), RAT: store, ELO: null, RAT_GATE: gateOf(src), RAT_ATP_MIN: Number(/var\s+RAT_ATP_MIN\s*=\s*(\d+)\s*;/.exec(src)[1]), ELO_CAVEAT: '',
     POS: '#3dd68c', NEG: '#e0616f', MUT: '#8b96b5',
     state: { ratSurf: 'All', ratScope: 'career', ratBoard: 'mental',
              ratSortKey: 'rtg', ratSortDir: 'desc', ratSel: [], ratQ: '',
@@ -150,7 +150,7 @@ function renderVsPk(src, store) {
                         grass: { rating: cur }, peak: { rating: peak, month: '2026-05' } };
   });
   const need = ['el','esc','fmtInt','median','ratEloKey','ratLastTok','ratEloRec','ratNode',
-    'ratMatches','ratVal','ratRating','ratN','ratBoardPool','ratPool','ratMedian','ratFmt',
+    'ratMatches','ratVal','ratRating','ratN', 'ratAtpOk', 'ratEloNote', 'ratEloPick', 'ratBoardPool','ratPool','ratMedian','ratFmt',
     'ratSortRows','ratSortHead','ratSliceNote','ratInitials','ratAvatar','ratLeaderboard',
     // TEN-260: the Ratings roster (retired removed) and the Mental Edge views.
     'ratRoster','ratMView','ratRound3','ratMentalFor','ratPP','ratMentalExtras'];
@@ -158,7 +158,7 @@ function renderVsPk(src, store) {
   for (const f of need) code += fnSource(src, f) + '\n';
   const sandbox = {
     document: makeDoc(), RAT: { players: store.players.filter(p => names.includes(p.name)) },
-    ELO: eloObj, RAT_GATE: gateOf(src), ELO_CAVEAT: '',
+    ELO: eloObj, RAT_GATE: gateOf(src), RAT_ATP_MIN: Number(/var\s+RAT_ATP_MIN\s*=\s*(\d+)\s*;/.exec(src)[1]), ELO_CAVEAT: '',
     POS: '#3dd68c', NEG: '#e0616f', MUT: '#8b96b5',
     state: { ratSurf: 'All', ratScope: 'career', ratBoard: 'elo',
              ratSortKey: 'rtg', ratSortDir: 'desc', ratSel: [], ratQ: '',
@@ -212,6 +212,17 @@ test('ruling 4: a player with 9 matches is absent from the board entirely', (t) 
   }
 });
 
+test('ATP list rule: on All surfaces a player needs the ATP\'s minimum (24), not 10', (t) => {
+  if (!HAVE_STORE) { t.skip('surface-ratings.json absent — skipping OUT LOUD'); return; }
+  const store = loadStore();
+  const donor = JSON.parse(JSON.stringify(store.players.find(p => p.surfaces?.All?.career?.return && p.surfaces.All.career.sample.matches >= 30)));
+  const mid = JSON.parse(JSON.stringify(donor)); mid.name = 'Z. MidSample'; mid.surfaces.All.career.sample.matches = 20;
+  const api = build(SRC, { players: [donor, mid] });
+  const pool = api.ratBoardPool('return');
+  assert.ok(pool.some(p => p.name === donor.name), 'donor missing: the check would be vacuous');
+  assert.ok(!pool.some(p => p.name === 'Z. MidSample'), 'a 20-match player is on the All-surfaces board');
+});
+
 test('ruling 4: §5\'s greyed 5-9 band is NOT built on this board', (t) => {
   if (!HAVE_STORE) { t.skip('surface-ratings.json absent — skipping OUT LOUD'); return; }
   const store = loadStore();
@@ -239,9 +250,11 @@ const MUTANTS = [
     s.replace("        f.style.fontSize='13px'; f.style.fontWeight='400';",
               "        f.style.fontSize='13px'; f.style.fontWeight='400';\n        if(c.sgn&&v!=null){ f.style.color = v>=-60?'#8b96b5':'#e0616f'; f.style.fontWeight='700'; }")],
   ['ruling 4: the match gate dropped from ratBoardPool', s =>
-    s.replace('      return m!=null && m>=RAT_GATE;', '      return true;')],
+    s.replace('      return m!=null && m>=RAT_GATE;', '      return true;').replace('if(!ratNode(p) || !ratAtpOk(p)) return false;', 'if(!ratNode(p)) return false;')],
   ['ruling 4: the gate lowered to 5 (§5\'s band floor)', s =>
     s.replace('  var RAT_GATE=10;', '  var RAT_GATE=5;')],
+  ['ATP list rule: All surfaces back to the 10-match gate', s =>
+    s.replace('  var RAT_ATP_MIN=24;', '  var RAT_ATP_MIN=10;')],
 ];
 
 test('CONTROL: every mutant is caught — a check no mutant breaks tests nothing', (t) => {
@@ -274,6 +287,16 @@ test('CONTROL: every mutant is caught — a check no mutant breaks tests nothing
         const a2 = build(mutated, { players: [donor, thin] });
         if (a2.RAT_GATE !== 10) caught = true;
         if (!caught && a2.ratBoardPool('mental').some(p => p.name === 'Z. ThinSample')) caught = true;
+      }
+      // ATP list rule: 20 matches on All surfaces is under the ATP's minimum
+      if (!caught) {
+        const donor = JSON.parse(JSON.stringify(store.players.find(p => p.surfaces?.All?.career?.return && p.surfaces.All.career.sample.matches >= 30)));
+        const mid = JSON.parse(JSON.stringify(donor));
+        mid.name = 'Z. MidSample';
+        mid.surfaces.All.career.sample.matches = 20;
+        const a3 = build(mutated, { players: [donor, mid] });
+        a3.state.ratBoard = 'return';
+        if (a3.ratBoardPool('return').some(p => p.name === 'Z. MidSample')) caught = true;
       }
     } catch { caught = true; }
     if (!caught) survivors.push(name);

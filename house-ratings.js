@@ -2,21 +2,21 @@
 // "one formula per stat name"; rules: .claude/rules/modal-analysis.md "One formula per stat name").
 //
 //   Serve  = 1st-in % + 1st-won % + 2nd-won % + service games won % + aces − double faults
-//   Return = 1st-return-won % + 2nd-return-won % + return games won % + break points converted %
+//   Return = 1st-return-won % + 2nd-return-won % + return games won %
+//   Break points converted is not part of it (owner 15 Dec 2026): it is a small, luck-heavy sample, the break it leads to is already in return games won, and it stays in Under pressure.
 //
 // Per match the aces / double faults are the match's raw counts; per season they are per-match
 // averages. The ATP leaderboards list these components (atptour.com/en/stats/leaderboard,
 // boardType=serve / return); the arithmetic is the house formula ruled 2026-08-29 (TEN-103).
 // Any missing component → no rating (the caller shows "—", never a partial sum), and a Return
-// rating with 0 break-point chances has none (0/0 converted is not 0%). Summed unrounded; round
-// once, at display.
+// Summed unrounded; round once, at display.
 //
 // Loaded by the dashboard (<script src>, before live-tab.js / player-profile-v2.js use it) and
 // required by h2h-model/adjustments.js in Node. Hand-written; nothing regenerates it.
 (function (root) {
   'use strict';
   var SERVE_TERMS = ['1st serve %', '1st serve points won', '2nd serve points won', 'service games won', 'aces', 'double faults'];
-  var RETURN_TERMS = ['1st return points won', '2nd return points won', 'return games won', 'break points converted'];
+  var RETURN_TERMS = ['1st return points won', '2nd return points won', 'return games won'];
 
   function fin(v) { return v != null && v !== '' && isFinite(Number(v)) ? Number(v) : null; }
   function sum(vals, names, negate) {
@@ -33,10 +33,10 @@
     p = p || {};
     return sum([p.firstIn, p.firstWon, p.secondWon, p.svGames, p.aces, p.dfs], SERVE_TERMS, [0, 0, 0, 0, 0, 1]);
   }
-  /** p = { ret1, ret2, retGames, bpConv } — rates in %. bpConv null when there were 0 chances. */
+  /** p = { ret1, ret2, retGames } — rates in % (a bpConv key is ignored: not in the rating). */
   function ret(p) {
     p = p || {};
-    return sum([p.ret1, p.ret2, p.retGames, p.bpConv], RETURN_TERMS, [0, 0, 0, 0]);
+    return sum([p.ret1, p.ret2, p.retGames], RETURN_TERMS, [0, 0, 0]);
   }
   /** A {won,total} count pair as a %, or null (0 opportunities is not 0%). */
   function pct(fr) {

@@ -104,11 +104,11 @@ function match(facing, hA, hB, extra) {
 const setBox = (m, k, i, a, b) => { m._pg.sides[k].rows[i].pg = S.pgBoxMetrics(joined(a, b)); };
 
 // Mutation 'Serve rating: the Tournament Report 4-term (no aces / double faults)'
-test('house formulas: the 6-part Serve rating and the 4-term Return rating, every rate from its count', () => {
+test('house formulas: the 6-part Serve rating and the 3-term Return rating, every rate from its count', () => {
   const x = S.pgBoxMetrics(joined(BOX_A, BOX_B));
   const firstIn = 40 / 60 * 100, sr = firstIn + 33 / 40 * 100 + 12 / 20 * 100 + 100 + 9 - 2;
   assert.ok(Math.abs(x.serveRating.v - sr) < 1e-9, 'serve = 1st-in + 1st-won + 2nd-won + hold + aces − DF');
-  const rr = 12 / 38 * 100 + 11 / 22 * 100 + 2 / 10 * 100 + 2 / 5 * 100;
+  const rr = 12 / 38 * 100 + 11 / 22 * 100 + 2 / 10 * 100;   // break points converted out (owner 15 Dec 2026)
   assert.ok(Math.abs(x.returnRating.v - rr) < 1e-9);
   assert.deepEqual([x.firstServe.won, x.firstServe.total], [40, 60], '1st serve % rebuilt from the counts');
   // Pressure = (BP saved + converted) ÷ all BPs played: (3 + 2) / (3 + 5)

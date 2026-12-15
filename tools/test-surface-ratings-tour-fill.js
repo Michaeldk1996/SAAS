@@ -86,6 +86,18 @@ check('only Finished/Retired main-draw matches after TML\'s last date count', m 
   ['every status kept', "if (!f || !COUNTED_STATUS.has(String(f.event_status))) continue;", 'if (!f) continue;'],
 ]);
 
+check('team events are left out, as in the ATP\'s own stats (owner 15 Dec 2026)', m => {
+  const c = m.tourFillContribs([fx(3, '2026-01-20'), fx(10, '2026-02-07', { tournament_name: 'ATP Davis Cup - World Group' }),
+    fx(11, '2026-09-20', { tournament_name: 'ATP Laver Cup' })], 1, SURF, TML_END);
+  assert.deepStrictEqual(c.map(x => x.eventKey), ['3']);
+  assert.ok(m.isTeamEvent('WG1 PO: ARG vs NOR', 'D') && m.isTeamEvent('United Cup', 'A') && !m.isTeamEvent('Basel', 'A'));
+  assert.ok(/if \(isTeamEvent\(c\[ix\.tourney_name\], c\[ix\.tourney_level\]\)\) continue;/.test(SR), 'TML rows skip team events too');
+  assert.ok(SR.indexOf('if (date && date > tmlEnd) tmlEnd = date;') < SR.indexOf('if (isTeamEvent(c[ix.tourney_name]'), 'tmlEnd is read before the skip');
+}, [
+  ['team events kept in the api fill', "if (isTeamEvent(f.tournament_name)) continue;", ''],
+  ['Davis Cup level ignored', "level === 'D' || ", ''],
+]);
+
 check('figures are the player\'s own box score, both sides read', m => {
   const [c] = m.tourFillContribs([fx(3, '2026-01-20')], 1, SURF, TML_END);
   assert.strictEqual(c.svpt, 70); assert.strictEqual(c.firstIn, 45); assert.strictEqual(c.bpFaced, 6); assert.strictEqual(c.bpSaved, 4);
@@ -103,6 +115,16 @@ check('a retirement counts its tiebreaks but never a deciding set (TML parseScor
 }, [
   ['retired decider counted', "if (String(f.event_status) === 'Retired') { c.decPlayed = 0; c.decWon = 0; }", ''],
 ]);
+
+check('a deciding set is a last set at level sets: a best-of-5 won 3-0 is not one (owner 15 Dec 2026)', m => {
+  const S = (...p) => p.map(([a, b]) => ({ score_first: String(a), score_second: String(b) }));
+  const dec = scores => { const [c] = m.tourFillContribs([fx(3, '2026-01-20', { scores })], 1, SURF, TML_END); return [c.decPlayed, c.decWon]; };
+  assert.deepStrictEqual(dec(S([6, 3], [6, 4], [6, 2])), [0, 0], 'straight-sets Slam win counted as a deciding set');
+  assert.deepStrictEqual(dec(S([6, 3], [4, 6], [6, 4], [3, 6], [7, 5])), [1, 1], 'five-set win');
+  assert.deepStrictEqual(dec(S([6, 3], [6, 4], [3, 6], [3, 6], [4, 6])), [1, 0], 'five-set loss from 2-0 up');
+  assert.deepStrictEqual(dec(S([6, 3], [4, 6], [6, 4])), [1, 1], 'best-of-3 decider');
+  assert.deepStrictEqual(dec(S([6, 3], [6, 4], [0, 0], [0, 0], [0, 0])), [0, 0], 'padded 0-0 rows');
+}, []);
 
 check('merge: TML up to its last date, api-tennis after it, each fixture once', m => {
   const tml = [{ date: D('2025-06-01'), k: 't1' }, { date: TML_END, k: 't2' }];

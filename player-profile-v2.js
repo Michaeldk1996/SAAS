@@ -5335,8 +5335,8 @@
     return: [
       { f: 'ret1stWonPct', label: '1st serve return points won', dp: 1, unit: '%' },
       { f: 'ret2ndWonPct', label: '2nd serve return points won', dp: 1, unit: '%' },
-      { f: 'returnGamesWonPct', label: 'Return games won', dp: 1, unit: '%' },
-      { f: 'bpConvPct', label: 'Break points converted', dp: 1, unit: '%', of: 'bpChances' }
+      { f: 'returnGamesWonPct', label: 'Return games won', dp: 1, unit: '%' }
+      // break points converted left the Return rating (owner 15 Dec 2026); it shows under Under pressure
     ],
     underPressure: [
       // one figure in both groups (Ratings brief point 7): Under pressure reads Return's converted rate and its average
@@ -5816,7 +5816,7 @@
       '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">' +
         dnaGroupFrame('Serve', boxes('serve'), 3, true) +
-        dnaGroupFrame('Return', boxes('return'), 2, false) +
+        dnaGroupFrame('Return', boxes('return'), 1, false) +
         dnaGroupFrame('Under pressure', boxes('underPressure'), 2, false) +
       '</div>';
   }

@@ -227,15 +227,15 @@ function computeRatings(a) {
   }
   // RETURN
   let ret = null;
-  if (a.ret1Tot > 0 && a.ret2Tot > 0 && a.retGmTot > 0 && a.bpConvTot > 0) {
+  if (a.ret1Tot > 0 && a.ret2Tot > 0 && a.retGmTot > 0) {   // Break points converted is not part of it (owner 15 Dec 2026): it is a small, luck-heavy sample, the break it leads to is already in return games won, and it stays in Under pressure.
     const ret1WonPct = a.ret1Won / a.ret1Tot * 100;
     const ret2WonPct = a.ret2Won / a.ret2Tot * 100;
     const retGmWonPct = a.retGmWon / a.retGmTot * 100;   // = return games won % (breakPct)
-    const bpConvPct = a.bpConvWon / a.bpConvTot * 100;
+    const bpConvPct = a.bpConvTot > 0 ? a.bpConvWon / a.bpConvTot * 100 : null;   // shown, not rated
     ret = {
       ret1stWonPct: R1(ret1WonPct), ret2ndWonPct: R1(ret2WonPct),
-      returnGamesWonPct: R1(retGmWonPct), bpConvPct: R1(bpConvPct),
-      rating: R1(ret1WonPct + ret2WonPct + retGmWonPct + bpConvPct),
+      returnGamesWonPct: R1(retGmWonPct), bpConvPct: bpConvPct == null ? null : R1(bpConvPct),
+      rating: R1(ret1WonPct + ret2WonPct + retGmWonPct),
     };
   }
   // UNDER PRESSURE is not computed here (TEN-328, founder 2026-09-28: one builder).

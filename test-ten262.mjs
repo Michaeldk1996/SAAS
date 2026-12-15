@@ -83,7 +83,7 @@ const hasCls = (n, c) => (n.className || '').split(/\s+/).includes(c);
 const SIGN = (() => { const m = /POS='([^']+)', NEG='([^']+)'/.exec(SRC); if (!m) throw new Error('POS / NEG are gone from the Database tab'); return { POS: m[1], NEG: m[2] }; })();
 
 const NEED = ['el', 'esc', 'fmtInt', 'median', 'ratEloKey', 'ratLastTok', 'ratEloRec', 'ratNode',
-  'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratBoardPool', 'ratPool', 'ratMedian', 'ratFmt',
+  'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratAtpOk', 'ratEloNote', 'ratEloPick', 'ratBoardPool', 'ratPool', 'ratMedian', 'ratFmt',
   'ratSortRows', 'ratSortHead', 'ratSliceNote', 'ratInitials', 'ratAvatar', 'ratLeaderboard',
   'ratRetiredSet', 'ratRoster', 'ratRetiredOnStore', 'ratMView', 'ratRound3', 'ratMentalFor',
   'ratPP', 'ratMentalExtras', 'ratMentalExtrasAll', 'ratMViewPills', 'ratRetiredNote',
@@ -99,7 +99,7 @@ function build(src, { scope = 'career', board = 'overview', sel = [] } = {}) {
   const bar = doc.createElement('div');
   const sandbox = {
     document: doc, RAT, ELO, RETIRED: null,
-    RAT_GATE: constOf(src, 'RAT_GATE'), ME_RANK_MIN: constOf(src, 'ME_RANK_MIN'),
+    RAT_GATE: constOf(src, 'RAT_GATE'), RAT_ATP_MIN: constOf(src, 'RAT_ATP_MIN'), ME_RANK_MIN: constOf(src, 'ME_RANK_MIN'),
     ELO_CAVEAT: '', POS: SIGN.POS, NEG: SIGN.NEG, MUT: '#8b96b5', I: {},
     state: { ratSurf: 'All', ratScope: scope, ratBoard: board, ratSortKey: board === 'overview' ? 'elo' : 'rtg',
              ratSortDir: 'desc', ratSel: sel, ratQ: '', ratMView: 'both', view: 'ratings' },
@@ -154,6 +154,18 @@ const CHECKS = {
   },
   // 1 · every non-Elo board is gated per scope: its painted rows are exactly the
   // players whose node AT THAT SCOPE clears the 10-match gate.
+  // ATP rule (owner 15 Dec 2026): a player whose sample is almost all Challenger (N. Kicker: 2 ATP, 59 Challenger
+  // matches on All/last52) is not on any board, whatever his Challenger count.
+  atpOnly(src) {
+    for (const board of ['return', 'serve', 'up']) {
+      const { api } = build(src, { scope: 'last52', board });
+      const bad = api.ratBoardPool(board).filter(p => { const n = p.surfaces.All.last52; return (n.sample.matches || 0) < 10; });
+      if (bad.length) return `${board}: ${bad.length} players under 10 ATP matches listed (${bad[0].name})`;
+    }
+    const { api } = build(src, { scope: 'last52', board: 'overview' });
+    if (api.ratPool().some(p => (p.surfaces.All.last52.sample.matches || 0) < 10)) return 'overview lists players under 10 ATP matches';
+    return null;
+  },
   gatePerScope(src) {
     const RAT = JSON.parse(readFileSync(STORE, 'utf8'));
     const retired = new Set(JSON.parse(readFileSync(RETIRED_FILE, 'utf8')).retired.map(r => r.name));
@@ -164,8 +176,7 @@ const CHECKS = {
       const exp = RAT.players.filter(p => {
         if (retired.has(p.name)) return false;
         const n = p.surfaces.All && p.surfaces.All[scope]; if (!n || !n.return || typeof n.return.rating !== 'number') return false;
-        const m = (n.sample.matches || 0) + (n.return.inclChallenger ? (n.sample.challMatches || 0) : 0);
-        return m >= 10;
+        return (n.sample.matches || 0) >= constOf(src, 'RAT_ATP_MIN');   // ATP list rule (owner 15 Dec 2026): All surfaces needs the ATP's minimum
       }).map(p => p.name).sort();
       if (got.join('|') !== exp.join('|')) return `${scope}: return board has ${got.length} rows, recomputed ${exp.length}`;
       counts[scope] = got.length;
@@ -233,6 +244,7 @@ const CHECKS = {
 
 const MUTANTS = {
   scopeValues: s => s.replace("return s ? (s[state.ratScope]||null) : null;", "return s ? (s['career']||null) : null;"),
+  atpOnly: s => s.replace("var n=ratNode(p), t=n && n.sample ? n.sample.matches : null;", "var n=ratNode(p), t=n && n.sample ? (n.sample.matches||0)+(n.sample.challMatches||0) : null;"),
   gatePerScope: s => s.replace("return s ? (s[state.ratScope]||null) : null;", "return s ? (s['last52']||null) : null;"),
   eloDash: s => s.replace("    if(k.indexOf('elo.')===0){\n      var rec=ratEloRec(p.name);", "    if(k.indexOf('elo.')===0 && state.ratScope!=='career') return null;\n    if(k.indexOf('elo.')===0){\n      var rec=ratEloRec(p.name);")
     .replace("    if(board==='elo'){\n      var rec=ratEloRec(p.name);", "    if(board==='elo'){\n      if(state.ratScope!=='career') return null;\n      var rec=ratEloRec(p.name);"),

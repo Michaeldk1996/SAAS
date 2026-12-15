@@ -77,3 +77,26 @@ box.state.ratElo = 'games'; assert.equal(box.rec('J. Sinner').all.rating, 2327);
 box.ELOG = null; assert.equal(box.rec('J. Sinner'), null, 'no file = a dash, never the weekly figure under the wrong label');
 assert.ok(html.includes("[['ta','Elo'],['games','Elo (games won)']]") && html.includes("ratElo:'ta'"), 'the switch, weekly list first');
 console.log('test-games-elo: page ok');
+
+// Elo mix (owner 15 Dec 2026): the weekly list is the base; a match after it moves both players the same day
+{
+  const { buildEloMix } = await import('./build-games-elo.mjs');
+  const cur = { taLastUpdate: '2026-12-07', names: {}, bySurnameElo: { top: {} },
+    elo: { 'top|a': { all: { rating: 2000, rank: 1 }, hard: { rating: 1950, rank: 1 } }, 'low|b': { all: { rating: 1800, rank: 2 }, hard: { rating: 1800, rank: 2 } },
+      'idle|c': { all: { rating: 1900, rank: 3 } } } };
+  const before = [{ date: '2026-12-01', w: 'Bo Low', l: 'Al Top', gw: 12, gl: 6, surface: 'hard' }];   // before the list: already in it
+  const after = [{ date: '2026-12-09', w: 'Bo Low', l: 'Al Top', gw: 12, gl: 6, surface: 'hard' },
+    { date: '2026-12-10', w: 'Zed Unlisted', l: 'Al Top', gw: 12, gl: 6, surface: 'hard' }];     // no base: nobody moves
+  const m0 = buildEloMix(before, cur);
+  assert.equal(m0.moved, 0); assert.equal(m0.elo['top|a'].all.rating, 2000, 'a match the list already holds is not counted again');
+  const m = buildEloMix([...before, ...after], cur);
+  assert.equal(m.moved, 1); assert.equal(m.through, '2026-12-09');
+  const up = m.elo['low|b'].all.rating - 1800, down = 2000 - m.elo['top|a'].all.rating;
+  assert.ok(up > 20 && down > 20, `an upset moves both (${up}, ${down})`);
+  assert.ok(m.elo['low|b'].hard.rating > 1800 && m.elo['top|a'].hard.rating < 1950, 'the surface figure moves on its surface');
+  assert.equal(m.elo['idle|c'].all.rating, 1900, 'a player with no match keeps the list rating');
+  const byRank = Object.values(m.elo).sort((x, y) => x.all.rank - y.all.rank).map(r => r.all.rating);
+  assert.deepEqual(byRank, [...byRank].sort((x, y) => y - x), 'ranks are recomputed from the moved ratings');
+  assert.equal(buildEloMix(after, { elo: {} }), null, 'no list date: no mix');
+}
+console.log('test-games-elo (mix): ok');

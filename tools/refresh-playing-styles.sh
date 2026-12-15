@@ -184,6 +184,7 @@ for attempt in 1 2 3; do
   git add playing-styles.json matchup-matrix.json holdbreak.json situational.json
   [ -f holdbreak-52w.json ] && git add holdbreak-52w.json
   [ -f elo-games.json ] && git add elo-games.json
+  [ -f elo-mix.json ] && git add elo-mix.json
   git add -A style-meetings-index.json style-meetings
   ELAPSED_NOW=$(( $(date +%s) - START_EPOCH ))
   HUMAN_NOW=$(printf '%dm%02ds' $(( ELAPSED_NOW / 60 )) $(( ELAPSED_NOW % 60 )))

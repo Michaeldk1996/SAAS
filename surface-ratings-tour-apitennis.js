@@ -16,8 +16,8 @@
 //     (surface-ratings-chall-apitennis.js), so the numbers are built the same way.
 //   When TML resumes publishing, `tmlEnd` moves forward and the fill shrinks with it.
 //
-// WHICH api-tennis rows count — the TML population (ATP main draw, Davis Cup and team
-// events included, retirements included, walkovers carry no stats):
+// WHICH api-tennis rows count — ATP main draw as in the ATP's own stats (retirements included, walkovers
+// carry no stats, Davis Cup / United Cup / Laver Cup left out, owner 15 Dec 2026):
 //   • event_status Finished or Retired (Cancelled / Walk Over / Interrupted / Awarded out);
 //   • event_qualification !== 'True' (TML holds no qualifying);
 //   • a box score for the player (buildContribs skips fixtures without one);
@@ -33,6 +33,11 @@ const { fetchPlayerChallengerFixtures, buildContribs } = require('./surface-rati
 
 const TOUR_EVENT_TYPE = 265;   // ATP Singles
 const COUNTED_STATUS = new Set(['Finished', 'Retired']);
+// Team events are left out, as in the ATP's own stats (owner 15 Dec 2026): Lehecka's 2026 ATP figures leave out
+// his 5 Davis Cup matches although his ATP win-loss counts them. TML marks Davis Cup as level 'D'; United Cup /
+// ATP Cup / Laver Cup carry level 'A', so they are told apart by name. api-tennis names them "ATP Davis Cup - ...".
+const TEAM_EVENT = /davis cup|united cup|atp cup|laver cup|hopman cup/i;
+function isTeamEvent(name, level) { return level === 'D' || TEAM_EVENT.test(String(name || '')); }
 const MAX_REFUSAL_RATE = 0.02;  // same fail-loud threshold as the Challenger fetch
 
 function ymdMs(ymd) {
@@ -46,6 +51,7 @@ function tourFillContribs(fixtures, playerKey, surfaceMap, tmlEnd) {
   for (const f of fixtures || []) {
     if (!f || !COUNTED_STATUS.has(String(f.event_status))) continue;
     if (String(f.event_qualification) === 'True') continue;
+    if (isTeamEvent(f.tournament_name)) continue;
     const d = ymdMs(f.event_date);
     if (d == null || !(d > tmlEnd)) continue;
     const built = buildContribs([f], playerKey, surfaceMap);
@@ -105,4 +111,4 @@ async function fetchTourFillContribs(candidates, opts) {
   return { byKey, fetched, refusals, refusalRate, reasons, maxRefusalRate: MAX_REFUSAL_RATE, dateStart };
 }
 
-module.exports = { tourFillContribs, mergeTourContribs, fetchTourFillContribs, TOUR_EVENT_TYPE };
+module.exports = { isTeamEvent, tourFillContribs, mergeTourContribs, fetchTourFillContribs, TOUR_EVENT_TYPE };

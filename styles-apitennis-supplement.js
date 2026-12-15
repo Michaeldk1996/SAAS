@@ -80,6 +80,9 @@ function serveBlock(matchRows, playerKey) {
     ace: aceRow ? (num(aceRow.stat_value) || 0) : 0,
     df: dfRow ? (num(dfRow.stat_value) || 0) : 0,
     svGms: gamesRow ? (num(gamesRow.stat_total) || 0) : 0,
+    // Times broken from the games row; the Break Points Saved row is missing in ~18% of 2026 ATP player-matches.
+    broken: gamesRow && num(gamesRow.stat_total) != null && num(gamesRow.stat_won) != null
+      ? Math.max(0, num(gamesRow.stat_total) - num(gamesRow.stat_won)) : null,
     bpFaced: bpsRow ? (num(bpsRow.stat_total) || 0) : 0,
     bpSaved: bpsRow ? (num(bpsRow.stat_won) || 0) : 0,
   };

@@ -94,6 +94,10 @@ function serveBlock(matchRows, playerKey) {
     svGms: int(svGmsRow && svGmsRow.stat_total) || 0,
     ace: int(aceRow && aceRow.stat_value) || 0,
     df: int(dfRow && dfRow.stat_value) || 0,
+    // Times broken, from the games row: the "Break Points Saved" row is missing in ~18% of
+    // 2026 ATP player-matches while the games row is not (checked on boxscore-archive, Dec 2026).
+    broken: svGmsRow && int(svGmsRow.stat_total) != null && int(svGmsRow.stat_won) != null
+      ? Math.max(0, int(svGmsRow.stat_total) - int(svGmsRow.stat_won)) : null,
     bpFaced: int(bpRow && bpRow.stat_total),           // may be null -> addContribution guards
     bpSaved: bpRow && bpRow.stat_total != null ? (int(bpRow.stat_won) || 0) : null,
   };
@@ -118,7 +122,10 @@ function scoreOutcomes(fixture, meIsFirst) {
     if (hi === 7 && lo === 6) { out.tbPlayed++; if (s.me > s.op) out.tbWon++; }
   }
   const retired = /\b(RET|W\/O|DEF|ABD|WALK|Def)\b/i.test(String(fixture.event_final_result || ''));
-  if (!retired && (sets.length === 3 || sets.length === 5)) {
+  // A deciding set is a last set played at level sets (1-1 or 2-2). A best-of-5 won 3-0 has 3 sets too, and was
+  // counted as a deciding set until 15 Dec 2026 (Sinner +27 points of deciding-set % against the ATP's list).
+  const before = sets.slice(0, -1), wonBefore = before.filter(s => s.me > s.op).length;
+  if (!retired && (sets.length === 3 || sets.length === 5) && wonBefore * 2 === before.length) {
     const last = sets[sets.length - 1];
     out.decPlayed = 1; out.decWon = last.me > last.op ? 1 : 0;
   }
@@ -148,10 +155,10 @@ function buildContribs(fixtures, playerKey, surfaceMap) {
     contribs.push({
       date: ymdToMs(f.event_date), surface,           // surface may be null -> All-scope only
       svpt: mine.svpt, firstIn: mine.firstIn, firstWon: mine.firstWon, secondWon: mine.secondWon,
-      svGms: mine.svGms, ace: mine.ace, df: mine.df,
+      svGms: mine.svGms, broken: mine.broken, ace: mine.ace, df: mine.df,
       bpFaced: mine.bpFaced, bpSaved: mine.bpSaved,
       oSvpt: opp ? opp.svpt : 0, oFirstIn: opp ? opp.firstIn : 0, oFirstWon: opp ? opp.firstWon : 0,
-      oSecondWon: opp ? opp.secondWon : 0, oSvGms: opp ? opp.svGms : 0,
+      oSecondWon: opp ? opp.secondWon : 0, oSvGms: opp ? opp.svGms : 0, oBroken: opp ? opp.broken : null,
       oBpFaced: opp ? opp.bpFaced : null, oBpSaved: opp ? opp.bpSaved : null,
       tbPlayed: ps.tbPlayed, tbWon: ps.tbWon, decPlayed: ps.decPlayed, decWon: ps.decWon,
     });

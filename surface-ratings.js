@@ -4,7 +4,7 @@
 // Produces three ratings PER SURFACE (Hard / Clay / Grass + All) in two
 // DISTINCT scopes that are kept separate (never blended):
 //    • career     — every qualifying match 2010→now
-//    • last52      — matches within 364 days of the player's most recent match
+//    • last52      — matches within the 364 days before the build (calendar, as on the ATP site)
 //
 // Source: the SAME Jeff-Sackmann-schema match data we already cache
 // (Tennismylife/TML-Database mirror). Every number is our own derivation
@@ -36,6 +36,7 @@ const FROM_YEAR = 2010;
 const TO_YEAR = 2026;
 const SURFACES = ['Hard', 'Clay', 'Grass'];      // Carpet dropped (too few matches)
 const LAST52_DAYS = 364;
+const LAST52_CUTOFF = Date.now() - LAST52_DAYS * 86400000;
 
 // ---- Challenger fallback source (LIVE api-tennis event_type_key=281) ----------
 // TML-Database is ATP main-tour only, so players who are thin at tour level (young
@@ -52,7 +53,7 @@ const { fetchChallengerContribs } = require('./surface-ratings-chall-apitennis.j
 // Tour-level fill for the seasons TML does not carry (TML 2026.csv stops 17 Jan 2026):
 // tour matches dated after TML's last date come from api-tennis ATP singles, one source
 // per match. See surface-ratings-tour-apitennis.js.
-const { fetchTourFillContribs, mergeTourContribs } = require('./surface-ratings-tour-apitennis.js');
+const { fetchTourFillContribs, mergeTourContribs, isTeamEvent } = require('./surface-ratings-tour-apitennis.js');
 // TEN-254: the hand-confirmed api-tennis ID map (founder ruling 3). Loaded, never
 // inferred — see the file's own _doc/_rules for why it is IDs and not name strings.
 const PLAYER_MAP = (function () {
@@ -170,16 +171,18 @@ function newBucket() {
     svMatches: 0,
     bpFaced: 0, bpSaved: 0,
     oSvpt: 0, oFirstIn: 0, oFirstWon: 0, oSecondWon: 0, oSvGms: 0, oBpFaced: 0, oBpSaved: 0,
+    broken: 0, oBroken: 0,   // times broken / breaks made, over svGms / oSvGms
     tbPlayed: 0, tbWon: 0, decPlayed: 0, decWon: 0,
   };
 }
 function addContribution(b, c) {
   b.matches++;
   if (c.svpt) { b.svMatches++; b.svpt += c.svpt; b.firstIn += c.firstIn; b.firstWon += c.firstWon; b.secondWon += c.secondWon; b.ace += c.ace; b.df += c.df; }
-  if (c.svGms) b.svGms += c.svGms;
+  // Service games count only with their breaks known, so a missing break count is never read as "held".
+  if (c.svGms && c.broken != null) { b.svGms += c.svGms; b.broken += c.broken; }
   if (c.bpFaced != null) { b.bpFaced += c.bpFaced; b.bpSaved += c.bpSaved; }
   if (c.oSvpt) { b.oSvpt += c.oSvpt; b.oFirstIn += c.oFirstIn; b.oFirstWon += c.oFirstWon; b.oSecondWon += c.oSecondWon; }
-  if (c.oSvGms) b.oSvGms += c.oSvGms;
+  if (c.oSvGms && c.oBroken != null) { b.oSvGms += c.oSvGms; b.oBroken += c.oBroken; }
   if (c.oBpFaced != null) { b.oBpFaced += c.oBpFaced; b.oBpSaved += c.oBpSaved; }
   b.tbPlayed += c.tbPlayed; b.tbWon += c.tbWon;
   b.decPlayed += c.decPlayed; b.decWon += c.decWon;
@@ -219,7 +222,7 @@ function computeRatings(b, floors, cb) {
       const fi = rate(b.firstIn, b.svpt, c.firstIn, c.svpt);
       const fw = rate(b.firstWon, b.firstIn, c.firstWon, c.firstIn);
       const sw = rate(b.secondWon, b.svpt - b.firstIn, c.secondWon, c.svpt - c.firstIn);
-      const hd = rate(b.svGms - (b.bpFaced - b.bpSaved), b.svGms, c.svGms - (c.bpFaced - c.bpSaved), c.svGms);
+      const hd = rate(b.svGms - b.broken, b.svGms, c.svGms - c.broken, c.svGms);
       const ac = rate(b.ace, b.svpt, c.ace, c.svpt);
       const dfc = rate(b.df, b.svpt, c.df, c.svpt);
       const firstInPct = fi.pct, firstWonPct = fw.pct, secondWonPct = sw.pct != null ? sw.pct : 0;
@@ -266,7 +269,7 @@ function computeRatings(b, floors, cb) {
       const oSecondPts = b.oSvpt - b.oFirstIn, coSecondPts = c.oSvpt - c.oFirstIn;
       const r1 = rate(b.oFirstIn - b.oFirstWon, b.oFirstIn, c.oFirstIn - c.oFirstWon, c.oFirstIn);
       const r2 = rate(oSecondPts - b.oSecondWon, oSecondPts, coSecondPts - c.oSecondWon, coSecondPts);
-      const br = rate(b.oBpFaced - b.oBpSaved, b.oSvGms, c.oBpFaced - c.oBpSaved, c.oSvGms);
+      const br = rate(b.oBroken, b.oSvGms, c.oBroken, c.oSvGms);
       const bc = rate(b.oBpFaced - b.oBpSaved, b.oBpFaced, c.oBpFaced - c.oBpSaved, c.oBpFaced);
       // overall return-points-won% retained for reference (not part of the ATP rating sum).
       const rp = rate(b.oSvpt - b.oFirstWon - b.oSecondWon, b.oSvpt, c.oSvpt - c.oFirstWon - c.oSecondWon, c.oSvpt);
@@ -285,12 +288,13 @@ function computeRatings(b, floors, cb) {
       const ret1stWonPct = r1.pct, ret2ndWonPct = r2.pct;
       const breakPct = br.pct, bpConvPct = bc.pct;
       const rptWonPct = rp.pct != null ? rp.pct : 0;   // reference only, not in the rating
-      const retParts = [ret1stWonPct, ret2ndWonPct, breakPct, bpConvPct];
+      // Break points converted is not part of it (owner 15 Dec 2026): it is a small, luck-heavy sample, the break it leads to is already in return games won, and it stays in Under pressure. bpConvPct is still emitted (Under pressure and the profile read it).
+      const retParts = [ret1stWonPct, ret2ndWonPct, breakPct];
       ret = {
         ret1stWonPct: round1(ret1stWonPct), ret2ndWonPct: round1(ret2ndWonPct),
         rptWonPct: round1(rptWonPct), breakPct: round1(breakPct), bpConvPct: round1(bpConvPct),
-        rating: retParts.every(v => v != null) ? round1(ret1stWonPct + ret2ndWonPct + breakPct + bpConvPct) : null,
-        inclChallenger: r1.chall || r2.chall || br.chall || bc.chall,
+        rating: retParts.every(v => v != null) ? round1(ret1stWonPct + ret2ndWonPct + breakPct) : null,
+        inclChallenger: r1.chall || r2.chall || br.chall,
       };
     }
   }
@@ -494,10 +498,11 @@ if (require.main === module) (async () => {
       const surface = (c[ix.surface] || '').trim();
       if (!SURFACES.includes(surface)) continue;
       const date = ymdToMs(c[ix.tourney_date]);
+      if (date && date > tmlEnd) tmlEnd = date;   // before the team-event skip, so the api fill never starts early
+      if (isTeamEvent(c[ix.tourney_name], c[ix.tourney_level])) continue;
       const bestOf = parseInt(c[ix.best_of], 10) || null;
       const ps = parseScore(c[ix.score], bestOf);
       scanned++;
-      if (date && date > tmlEnd) tmlEnd = date;
 
       const W = {
         svpt: n(c[ix.w_svpt]), firstIn: n(c[ix.w_1stIn]), firstWon: n(c[ix.w_1stWon]),
@@ -514,9 +519,11 @@ if (require.main === module) (async () => {
       const wc = {
         date, surface,
         svpt: W.svpt || 0, firstIn: W.firstIn || 0, firstWon: W.firstWon || 0, secondWon: W.secondWon || 0,
-        svGms: W.svGms || 0, ace: W.ace || 0, df: W.df || 0,
+        svGms: W.svGms || 0, broken: W.bpFaced != null ? Math.max(0, W.bpFaced - (W.bpSaved || 0)) : null,
+        ace: W.ace || 0, df: W.df || 0,
         bpFaced: W.bpFaced, bpSaved: W.bpFaced != null ? (W.bpSaved || 0) : null,
         oSvpt: L.svpt || 0, oFirstIn: L.firstIn || 0, oFirstWon: L.firstWon || 0, oSecondWon: L.secondWon || 0, oSvGms: L.svGms || 0,
+        oBroken: L.bpFaced != null ? Math.max(0, L.bpFaced - (L.bpSaved || 0)) : null,
         oBpFaced: L.bpFaced, oBpSaved: L.bpFaced != null ? (L.bpSaved || 0) : null,
         tbPlayed: ps.tbPlayed, tbWon: ps.tbWonByWinner,
         decPlayed: ps.decPlayed, decWon: ps.decWonByWinner,
@@ -525,9 +532,11 @@ if (require.main === module) (async () => {
       const lc = {
         date, surface,
         svpt: L.svpt || 0, firstIn: L.firstIn || 0, firstWon: L.firstWon || 0, secondWon: L.secondWon || 0,
-        svGms: L.svGms || 0, ace: L.ace || 0, df: L.df || 0,
+        svGms: L.svGms || 0, broken: L.bpFaced != null ? Math.max(0, L.bpFaced - (L.bpSaved || 0)) : null,
+        ace: L.ace || 0, df: L.df || 0,
         bpFaced: L.bpFaced, bpSaved: L.bpFaced != null ? (L.bpSaved || 0) : null,
         oSvpt: W.svpt || 0, oFirstIn: W.firstIn || 0, oFirstWon: W.firstWon || 0, oSecondWon: W.secondWon || 0, oSvGms: W.svGms || 0,
+        oBroken: W.bpFaced != null ? Math.max(0, W.bpFaced - (W.bpSaved || 0)) : null,
         oBpFaced: W.bpFaced, oBpSaved: W.bpFaced != null ? (W.bpSaved || 0) : null,
         tbPlayed: ps.tbPlayed, tbWon: ps.tbPlayed - ps.tbWonByWinner,
         decPlayed: ps.decPlayed, decWon: ps.decPlayed - ps.decWonByWinner,
@@ -766,10 +775,9 @@ if (require.main === module) (async () => {
         ac = challById.get(cMatched[0]);
       }
     }
-    // last-52 window is anchored to the player's most recent match across BOTH sources
-    const latestAll = Math.max(a.latest || 0, ac ? ac.latest : 0);
-    const cutoff = a.latest ? a.latest - LAST52_DAYS * 86400000 : null;
-    const cutoffAll = latestAll ? latestAll - LAST52_DAYS * 86400000 : null;
+    // Last 52 weeks = the 52 weeks before the build, as on the ATP site (owner 15 Dec 2026). It was counted back
+    // from each player's own last match, so a player gone from the tour kept old matches as his "last 52 weeks".
+    const cutoff = LAST52_CUTOFF, cutoffAll = LAST52_CUTOFF;
 
     // aggregate career + last52, per surface + 'All' (tour level — primary)
     const scopes = { career: {}, last52: {} };
@@ -845,7 +853,8 @@ if (require.main === module) (async () => {
     const challResolved = candKey != null && challResult.resolvedKeys.has(candKey);
     // founder 2026-10-22: the row keeps its player ID (the player-profiles.json key it was read under) — the
     // Ratings board resolves its photo by this ID, never by name.
-    rows.push({ key: meta.key, name: meta.name, rank: meta.rank, challResolved, surfaces });
+    rows.push({ key: meta.key, name: meta.name, rank: meta.rank, challResolved, surfaces,
+});
   }
   console.log(`Reconciled + qualified: ${rows.length} players.`);
   const resolvedCount = rows.filter(r => r.challResolved).length;
@@ -898,13 +907,13 @@ if (require.main === module) (async () => {
   rows.sort((a, b) => a.rank - b.rank);
   const out = {
     generatedAt: new Date().toISOString(),
-    source: 'Self-derived — tour-level from Jeff Sackmann tennis_atp schema (Tennismylife/TML-Database) to ' + new Date(tmlEnd).toISOString().slice(0, 10) + ' and from api-tennis ATP singles box scores (event_type 265, main draw, Finished/Retired) after that date, one source per match, '+ 'with a Challenger fallback sourced LIVE from api-tennis event_type_key=281 (Challenger Men Singles, dense 2024+, refreshed weekly) folded into serve, return AND under-pressure for players thin at tour level, Challenger success discounted x' + CHALL_DISCOUNT + ' — no ATP/Infosys data',
-    scopes: { career: `${FROM_YEAR}-${TO_YEAR} all qualifying matches`, last52: `matches within ${LAST52_DAYS} days of each player's most recent match` },
+    source: 'Self-derived — tour-level from Jeff Sackmann tennis_atp schema (Tennismylife/TML-Database) to ' + new Date(tmlEnd).toISOString().slice(0, 10) + ' and from api-tennis ATP singles box scores (event_type 265, main draw, Finished/Retired; Davis Cup, United Cup and Laver Cup left out in both sources) after that date, one source per match, '+ 'with a Challenger fallback sourced LIVE from api-tennis event_type_key=281 (Challenger Men Singles, dense 2024+, refreshed weekly) folded into serve, return AND under-pressure for players thin at tour level, Challenger success discounted x' + CHALL_DISCOUNT + ' — no ATP/Infosys data',
+    scopes: { career: `${FROM_YEAR}-${TO_YEAR} all qualifying matches`, last52: `matches within the ${LAST52_DAYS} days before the build` },
     surfaces: [...SURFACES, 'All'],
     method: {
       serve: 'Serve Rating = 1stIn% + 1stWon% + 2ndWon% + serviceGamesWon% + acesPerMatch - dfPerMatch, with aces and double faults as RAW PER-MATCH COUNTS over the matches carrying serve stats (serve.svMatches) - founder ruling 2026-08-29, re-affirmed TEN-243 gate b5a358e9. Until TEN-243 this file summed ace% and applied no df penalty, which did not implement that ruling; acePct/dfPct are still emitted as rates but are NOT the rating. Tour level is primary; players thin at tour level (unreliable tour sample) have their Challenger/qualifying serve sample folded in per component with the success side discounted x' + CHALL_DISCOUNT + ' (serve.inclChallenger flags those) - aces take the discount, double faults do not, because discounting a penalty would forgive errors at the weaker tier.',
       mental: 'Mental Edge = PW / PL to 3dp, where a PRESSURE POINT IS A BREAK POINT - founder ruling TEN-243 gate b5a358e9 (2026-09-19). PW = break points saved on serve + break points converted on return; PL = break points lost on serve + break points missed on return. PW + PL == sample.bpFaced + sample.bpChances by construction. Raw integer counts, tour level only (no Challenger fold-in - mixing tiers inside a count changes what the count means). rating is null when PL is 0: a player who never lost a break point in the bucket has no ratio, and an infinity is not a rating.',
-      return: 'ATP-style Return Rating = 1stServeReturnWon% + 2ndServeReturnWon% + BPconverted% + returnGamesWon% (return points split by serve type to match the Infosys ATP Return leaderboard scale). Tour level is primary; players thin at tour level have their Challenger/qualifying return sample folded in per component with the success side discounted x' + CHALL_DISCOUNT + ' (return.inclChallenger flags those). rating is null (a dash) when any component has a zero denominator - above all 0 break-point chances in the bucket - and that component is emitted null rather than 0; founder ruling TEN-263, one rule across the product (matches dna-apitennis-ratings.js).',
+      return: 'Return Rating = 1stServeReturnWon% + 2ndServeReturnWon% + returnGamesWon% (owner 15 Dec 2026: break points converted left out; it stays in Under pressure and is still emitted as bpConvPct). Tour level is primary; players thin at tour level have their Challenger/qualifying return sample folded in per component with the success side discounted x' + CHALL_DISCOUNT + ' (return.inclChallenger flags those). rating is null (a dash) when any component has a zero denominator - above all 0 break-point chances in the bucket - and that component is emitted null rather than 0; founder ruling TEN-263, one rule across the product (matches dna-apitennis-ratings.js).',
       dominance: 'Dominance ratio = return points won % ÷ (100 − service points won %), tour-level counts of the bucket (no Challenger fold-in, like Mental Edge); null with no serve or return points. Its index is the pool percentile of the ratio within the surface+scope bucket.',
       underPressure: 'ATP-style Under-Pressure Rating = sum of the components present scaled to the full 4-component equivalent (mean of BPsaved% / BPconverted% / tiebreak% / decidingSet% * 4, ~200-240); rated when >= 3 of 4 clear their floors so 3- and 4-component players share the ATP scale. Tour level is primary; any single component below its tour-level floor is topped up with the player\u2019s Challenger/qualifying sample (inclChallenger:true flags those buckets).',
       index: 'retained internally: 0-100 pool percentile within the same surface+scope bucket (serve/return rank the composite rating, under-pressure averages each component\u2019s own pool percentile). The board now displays the ATP-style ratings above, not this index.',

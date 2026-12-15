@@ -75,7 +75,7 @@ function makeDoc() {
 }
 
 const NEED = ['el', 'esc', 'fmtInt', 'median', 'ratEloKey', 'ratLastTok', 'ratEloRec', 'ratNode',
-  'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratBoardPool', 'ratPool', 'ratMedian', 'ratFmt',
+  'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratAtpOk', 'ratEloNote', 'ratEloPick', 'ratBoardPool', 'ratPool', 'ratMedian', 'ratFmt',
   'ratSortRows', 'ratSortHead', 'ratSliceNote', 'ratInitials', 'ratAvatar', 'ratLeaderboard',
   'ratRetiredSet', 'ratRoster', 'ratRetiredOnStore', 'ratMView', 'ratRound3', 'ratMentalFor',
   'ratPP', 'ratMentalExtras', 'ratMentalExtrasAll', 'ratMViewPills', 'ratRetiredNote',
@@ -89,7 +89,7 @@ function build(src, { retired = 'file', view = 'both', patch = null } = {}) {
   const retiredJson = JSON.parse(readFileSync(RETIRED_FILE, 'utf8'));
   const sandbox = {
     document: makeDoc(), RAT, ELO: null, RETIRED: null,
-    RAT_GATE: constOf(src, 'RAT_GATE'), ME_RANK_MIN: constOf(src, 'ME_RANK_MIN'),
+    RAT_GATE: constOf(src, 'RAT_GATE'), RAT_ATP_MIN: constOf(src, 'RAT_ATP_MIN'), ME_RANK_MIN: constOf(src, 'ME_RANK_MIN'),
     ELO_CAVEAT: '', POS: '#3dd68c', NEG: '#e0616f', MUT: '#8b96b5', I: {},
     state: { ratSurf: 'All', ratScope: 'career', ratBoard: 'mental', ratSortKey: 'rtg',
              ratSortDir: 'desc', ratSel: [], ratQ: '', ratMView: view, view: 'ratings' },

@@ -100,7 +100,7 @@ function makeDoc() {
 // ── build a runnable module out of the shipped source ────────────────────────
 function buildApi(src) {
   const need = ['el', 'esc', 'fmtInt', 'median', 'ratEloKey', 'ratLastTok', 'ratEloRec',
-    'ratNode', 'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratBoardPool', 'ratPool',
+    'ratNode', 'ratMatches', 'ratVal', 'ratRating', 'ratN', 'ratAtpOk', 'ratEloNote', 'ratEloPick', 'ratBoardPool', 'ratPool',
     'ratMedian', 'ratFmt', 'ratSortRows', 'ratSortHead', 'ratSliceNote', 'ratInitials', 'ratAvatar',
     'ratLeaderboard', 'ratComparePanel',
     // TEN-260: the Ratings roster (retired removed) and the Mental Edge views.
@@ -111,7 +111,7 @@ function buildApi(src) {
     document: makeDoc(),
     RAT: HAVE_STORE ? JSON.parse(readFileSync(STORE, 'utf8')) : { players: [] },
     ELO: null,               // the Elo board is not what this file locks
-    RAT_GATE: 10, POS: '#3dd68c', NEG: '#e0616f', MUT: '#8b96b5',
+    RAT_GATE: 10, RAT_ATP_MIN: Number(/var\s+RAT_ATP_MIN\s*=\s*(\d+)\s*;/.exec(src)[1]), POS: '#3dd68c', NEG: '#e0616f', MUT: '#8b96b5',
     ELO_CAVEAT: '',
     state: { ratSurf: 'All', ratScope: 'career', ratBoard: 'mental',
              ratSortKey: 'rtg', ratSortDir: 'desc', ratSel: [], ratQ: '',

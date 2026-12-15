@@ -1244,6 +1244,7 @@ jobs:
           # not copied = silent 404 (Elo pill degrades; the Styles tab goes empty).
           cp elo-ratings.json _site/ 2>/dev/null || true
           cp elo-games.json _site/ 2>/dev/null || true   # Elo (games won) switch on Database → Ratings
+          cp elo-mix.json _site/ 2>/dev/null || true     # Elo on Database → Ratings: the weekly list moved daily (owner 15 Dec 2026)
           # Step 15: Today's Matches Market read 30-day line (build-captured-pinnacle.js; never committed)
           cp market-read-30d.json _site/ 2>/dev/null || true
           # TEN-263 D-12: dated Elo snapshots for the Form tab's opponent Elo (at the match date).

@@ -57,6 +57,17 @@ Applies to the Database tab's Ratings view (`renderRatings`, `db2RatOverview`, `
   again. The sort, the places and the Field median chips still run over the whole gated field.
   **Test:** `tools/test-db-season-labels.mjs`.
 
+## ATP matches only, calendar 52 weeks, breaks from games (owner 15 Dec 2026)
+- **Boards list players with 10+ ATP matches at the slice; Challenger matches do not count** ("we can't have Kicker the
+  same way as Sinner": N. Kicker, 2 ATP + 59 Challenger matches, sat 5th on Return). `ratAtpOk` gates every board, the
+  Overview and the Mental Edge extras. Supersedes "tour plus Challenger" in `ratPool`. **Test:** `test-ten262.mjs` "atpOnly".
+- **Last 52 weeks = the 364 days before the build** (`LAST52_CUTOFF` in `surface-ratings.js`), as on the ATP site. It was
+  counted back from each player's own last match, so Andrej Martin (no ATP match this year) still had 17 "last 52 weeks" matches.
+- **Breaks come from the games row** ("Service games won": total − won), not from break points faced − saved. api-tennis
+  leaves out the "Break Points Saved" row in ~18% of 2026 ATP player-matches, and those games counted as held: Moutet's
+  return games won read 16.3% against the ATP's 23.2%, every hold % read ~2.5 points high. **Test:**
+  `tools/test-breaks-from-games.js`.
+
 ## Vs pk as the export draws it (founder 2026-11-16, "follow export"; replaces the 2026-09-23 no-colour ruling)
 - **Test:** on the Elo board every `Vs pk` cell (current overall Elo − peak) is signed mono 13px, weight 500 like every figure (locked design 2026-11-26; was 700), muted
   (`--db2-muted`) at −60 or better and red (`--db2-red`) below (`DB2_VSPK_RED = -60`); a red cell keeps its red when its
@@ -122,3 +133,8 @@ Higher is better in every column."). The compare panel's Career figures are `--t
 sign-coloured. Locked by `test-ten399-fixes.mjs` (ratingsCopy, careerWhite). Locked by `test-ten260-ratings.mjs`; the list itself (every name on the store, every entry sourced, the seven
 TEN-262 names present, Kyrgios absent) by `test-ten262.mjs`.
 
+- Team events out (owner 15 Dec 2026): Davis Cup, United Cup, ATP Cup, Laver Cup and Hopman Cup are not counted in Serve / Return / Under pressure, in TML rows (level 'D' or by name) and the api-tennis fill alike (`isTeamEvent` in surface-ratings-tour-apitennis.js). This follows the ATP's own stats: Lehecka's 2026 ATP figures (748 service games) leave out his 5 Davis Cup matches, which his ATP win-loss does count. With qualifying and team events out, our 2026 service and return game counts equal the ATP's exactly for Sinner, Lehecka, Hijikata, Bellucci, Moutet and Cilic.
+- **Return rating is 3 parts (owner 15 Dec 2026):** 1st serve return points won % + 2nd serve return points won % + return games won %. Break points converted is out of it everywhere (house-ratings.js, surface-ratings.js, dna-apitennis-ratings.js); it is still emitted as `bpConvPct` and shown in Under pressure.
+- **Board minimum = the ATP's (owner 15 Dec 2026, "use the same rules as the ATP"):** on All surfaces a board lists a player only with `RAT_ATP_MIN` (24) ATP matches, the fewest anyone on the ATP's own Serve/Return lists has. A single surface keeps `RAT_GATE` (10). The ATP's exact rule is unpublished.
+- **Deciding set = last set at level sets (owner 15 Dec 2026):** 1-1 in best-of-3, 2-2 in best-of-5. A best-of-5 won 3-0 has 3 sets but is not a deciding set (it was counted as one in the api-tennis fill, which put Sinner's Under pressure 37 points above the ATP's).
+- **Elo on Database → Ratings = the mix (owner 15 Dec 2026):** Tennis Abstract's weekly list, moved after every match since (`elo-mix.json`, `buildEloMix` in tools/build-games-elo.mjs, built in the daily playing-styles job). The board falls back to `elo-ratings.json` when the mix is missing or built on an older list. The match model still reads `elo-ratings.json`.

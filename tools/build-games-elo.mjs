@@ -112,6 +112,45 @@ export function buildGamesElo(rows, current, opt = {}) {
   return { through, count: live.length, elo, bySurnameElo: bySurname, names };
 }
 
+// Elo mix (owner 15 Dec 2026, "use the mix on the Database board"): Tennis Abstract's weekly list is the base, and
+// every match played since that list (tour and Challenger) moves it the same day with the same Elo step,
+// K = 250 / (n + 5)^0.4, n = the player's match count in our pool. A surface figure moves by half the overall step and
+// half its own step (the weekly list's surface figure is half overall, half that surface). A player the list does not
+// carry has no base and is not moved. Tested 15 Dec 2026 on 5,924 tour matches 2025-2026: winners picked 65.1% against
+// the weekly list's 65.2%, log loss 0.624 against 0.628. Board only: the model still reads elo-ratings.json.
+export function buildEloMix(rows, current) {
+  const base = (current && current.elo) || {}, from = current && current.taLastUpdate;
+  if (!from) return null;
+  const R = new Map(), n = new Map();
+  const rec = k => R.get(k) || (base[k] && R.set(k, Object.fromEntries(['all', ...SURFS].map(s => [s, base[k][s] ? base[k][s].rating : null]))).get(k));
+  const exp = d => 1 / (1 + 10 ** (-d / 400)), K = c => 250 / ((c || 0) + 5) ** 0.4;
+  let through = null, moved = 0;
+  buildGamesElo(rows, null, { weighted: false, breaks: false, watch(m, W, L) {
+    if (m.date < from) return;
+    const a = rec(eloKey(m.w)), b = rec(eloKey(m.l));
+    if (!a || !b || a.all == null || b.all == null) return;
+    const step = (ra, rb, ka, kb) => [K(ka) * (1 - exp(ra - rb)), K(kb) * (1 - exp(ra - rb))];
+    const [sw, sl] = step(a.all, b.all, W.n.all, L.n.all);
+    const s = SURFS.includes(m.surface) ? m.surface : null;
+    if (s && a[s] != null && b[s] != null) {
+      const [tw, tl] = step(a[s], b[s], W.n[s], L.n[s]);
+      a[s] += (sw + tw) / 2; b[s] -= (sl + tl) / 2;
+    }
+    a.all += sw; b.all -= sl; through = m.date; moved++;
+  } });
+  const elo = {};
+  for (const [k, v] of Object.entries(base)) {
+    const r = R.get(k), rec2 = {};
+    for (const s of ['all', ...SURFS]) if (v[s]) rec2[s] = { rating: Math.round(r ? r[s] : v[s].rating) };
+    if (v.peak) rec2.peak = { ...v.peak, rating: Math.max(v.peak.rating, rec2.all ? rec2.all.rating : 0) };
+    elo[k] = rec2;
+  }
+  for (const s of ['all', ...SURFS]) Object.values(elo).filter(r => r[s]).sort((x, y) => y[s].rating - x[s].rating).forEach((r, i) => { r[s].rank = i + 1; });
+  const bySurnameElo = {};
+  for (const t of Object.keys(current.bySurnameElo || {})) { const ks = Object.keys(elo).filter(k => k.split('|')[0] === t); if (ks.length === 1) bySurnameElo[t] = elo[ks[0]]; }
+  return { taLastUpdate: from, through: through || from, moved, count: Object.keys(elo).length, elo, bySurnameElo, names: current.names || {} };
+}
+
 function csvRows(text) {
   const out = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) {
@@ -205,4 +244,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     count: res.count, elo: res.elo, bySurnameElo: res.bySurnameElo, names: res.names,
   }));
   console.log(`build-games-elo: ${res.count} players from ${rows.length} matches, through ${res.through}.`);
+  const mix = buildEloMix(rows, existsSync(curFile) ? JSON.parse(readFileSync(curFile, 'utf8')) : null);
+  if (mix) {
+    writeFileSync(join(ROOT, 'elo-mix.json'), JSON.stringify({ generatedAt: new Date().toISOString(),
+      method: 'Tennis Abstract’s weekly Elo, moved after every match played since that list (same Elo step); updated daily', ...mix }));
+    console.log(`build-games-elo: Elo mix on the ${mix.taLastUpdate} list, ${mix.moved} matches since, through ${mix.through}.`);
+  }
 }

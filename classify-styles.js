@@ -140,7 +140,7 @@ function newAgg(id, name) {
     top10Opps: new Set(),   // distinct top-10 opponents beaten
     svpt: 0, ace: 0, df: 0, firstIn: 0, firstWon: 0, secondWon: 0, svGms: 0, breaksSuffered: 0,
     bpFacedSv: 0, bpSavedSv: 0,   // serve-side break points faced / saved (serve clutch)
-    retPts: 0, retFirstWonBy: 0, ret2ndWonBy: 0, ret2ndPts: 0, retGms: 0, brkMade: 0, brkChances: 0,
+    retPts: 0, retFirstWonBy: 0, ret2ndWonBy: 0, ret2ndPts: 0, retGms: 0, brkMade: 0, brkGames: 0, brkChances: 0,
     tbPlayed: 0, tbWon: 0, decPlayed: 0, decWon: 0,
     tourneys: new Map(),   // tourneyKey -> {w, l}
   };
@@ -204,13 +204,14 @@ function pctOf(arr, v) {
     if (me.svpt && me.firstIn != null) {
       a.svpt += me.svpt; a.ace += me.ace || 0; a.df += me.df || 0; a.firstIn += me.firstIn;
       a.firstWon += me.firstWon || 0; a.secondWon += me.secondWon || 0; a.svGms += me.svGms || 0;
-      a.breaksSuffered += Math.max(0, (me.bpFaced || 0) - (me.bpSaved || 0));
+      a.breaksSuffered += me.broken != null ? me.broken : Math.max(0, (me.bpFaced || 0) - (me.bpSaved || 0));
       a.bpFacedSv += me.bpFaced || 0; a.bpSavedSv += me.bpSaved || 0;
     }
     if (op.svpt && op.firstIn != null) {
       a.retPts += op.svpt; a.retFirstWonBy += (op.firstIn - (op.firstWon || 0));
       const op2 = op.svpt - op.firstIn; a.ret2ndPts += op2; a.ret2ndWonBy += (op2 - (op.secondWon || 0));
       a.retGms += op.svGms || 0; a.brkChances += op.bpFaced || 0; a.brkMade += Math.max(0, (op.bpFaced || 0) - (op.bpSaved || 0));
+      a.brkGames += op.broken != null ? op.broken : Math.max(0, (op.bpFaced || 0) - (op.bpSaved || 0));   // breaks for breakPct
     }
   }
 
@@ -325,7 +326,7 @@ function pctOf(arr, v) {
       secondWonPct: (a.svpt - a.firstIn) ? a.secondWon / (a.svpt - a.firstIn) : 0,
       dfR: a.df / a.svpt, holdPct: a.svGms ? (1 - a.breaksSuffered / a.svGms) : 0,
       SPW, RPW, TPW: (a.svpt + a.retPts) ? ((a.firstWon + a.secondWon) + (a.retFirstWonBy + a.ret2ndWonBy)) / (a.svpt + a.retPts) : 0,
-      DR: SPW < 1 ? RPW / (1 - SPW) : 0, breakPct: a.retGms ? a.brkMade / a.retGms : 0,
+      DR: SPW < 1 ? RPW / (1 - SPW) : 0, breakPct: a.retGms ? a.brkGames / a.retGms : 0,
       tbWin: a.tbPlayed >= 15 ? a.tbWon / a.tbPlayed : null, bpConv: a.brkChances >= 100 ? a.brkMade / a.brkChances : null,
       decWin: a.decPlayed >= 12 ? a.decWon / a.decPlayed : null,
       bpSave: a.bpFacedSv >= 100 ? a.bpSavedSv / a.bpFacedSv : null,
