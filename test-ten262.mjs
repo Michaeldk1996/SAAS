@@ -346,7 +346,10 @@ const LF_MUTANTS = {
 function checkRetiredFile(j = JSON.parse(readFileSync(RETIRED_FILE, 'utf8'))) {
   const store = new Set(JSON.parse(readFileSync(STORE, 'utf8')).players.map(p => p.name));
   const names = j.retired.map(r => r.name);
-  const miss = names.filter(n => !store.has(n));
+  // a retired player can fall off the ratings store (24-match minimum, 15 Dec 2026), so a name also counts when the
+  // committed profile roster knows it; a misspelt name still matches neither
+  const roster = new Set(Object.values(JSON.parse(readFileSync(join(HERE, 'player-profiles.json'), 'utf8')).players).map(p => p.name));
+  const miss = names.filter(n => !store.has(n) && !roster.has(n));
   if (miss.length) return 'retired entries matching nobody on the store: ' + miss.join(', ');
   if (j.retired.some(r => !r.source || !String(r.source).trim())) return 'an entry has no source';
   for (const n of ['G. Monfils', 'S. Wawrinka', 'C. Lestienne', 'B. Balleret', 'R. Bautista-Agut', 'P. Carreno-Busta', 'N. Basilashvili'])

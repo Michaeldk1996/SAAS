@@ -187,7 +187,8 @@ const CHECKS = {
     const { rows, retiredJson, api } = paint(src, { view: 'atp' });
     const gone = retiredJson.retired.map(r => r.name);
     const onStore = gone.filter(nm => api.RAT.players.some(p => p.name === nm));
-    if (onStore.length !== gone.length) return `retired names not on the store: ${gone.filter(g => !onStore.includes(g))}`;
+    // a retired player can fall off the store itself (24-match minimum, 15 Dec 2026); the hiding is checked on those still on it
+    if (!onStore.length) return 'no retired name is on the store, so the hiding is not tested';
     for (const nm of gone) if (rows.some(r => r.name === nm)) return `${nm} is still on the Mental Edge board`;
     for (const b of ['serve', 'return', 'up', 'elo'])
       for (const nm of gone) if (api.ratBoardPool(b).some(p => p.name === nm)) return `${nm} is still in the ${b} pool`;
