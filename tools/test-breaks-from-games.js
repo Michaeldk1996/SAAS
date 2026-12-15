@@ -10,7 +10,7 @@ const { buildContribs } = require(path.join(__dirname, '..', 'surface-ratings-ch
 const styles = require(path.join(__dirname, '..', 'styles-apitennis-supplement.js'));
 
 function stats(pk, svGms, svWon, bp) {
-  const r = (type, name, o) => Object.assign({ player_key: pk, stat_period: 'match', stat_type: type, stat_name: name }, o);
+  const r = (type, name, o) => Object.assign({ player_key: pk, stat_period: 'match', stat_type: type, stat_name: String(name).toUpperCase() }, o);   // upper case: the reader must case-fold
   const rows = [
     r('Points', 'Service Points Won', { stat_total: '70' }),
     r('Service', '1st Serve Points Won', { stat_total: '45', stat_won: '30' }),
@@ -40,6 +40,6 @@ g.statistics.forEach(s => { if (s.stat_type === 'Games') delete s.stat_won; });
 assert.strictEqual(buildContribs([g], 1, new Map())[0].oBroken, null);
 
 // Styles supplement reads the same row.
-const sb = styles.serveBlock(stats(2, 11, 7, null).map(s => Object.assign(s, { stat_name: s.stat_name.replace('Games Won', 'games won') })), 2);
+const sb = styles.serveBlock(stats(2, 11, 7, null).map(s => Object.assign(s, { stat_name: String(s.stat_name).toLowerCase() })), 2);
 assert.strictEqual(sb.broken, 4, 'styles: times broken from the games row');
 console.log('ok — breaks from the games row');

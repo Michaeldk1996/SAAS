@@ -64,6 +64,7 @@ const FILES = [
   'tools/test-wue-sheet.js',             // W/UE sheet: builds api-tennis statistics rows for progressionSheetMatches
   'tools/test-partial-fetch.js',         // item 5: builds api-tennis statistics rows for buildTournamentProgression
   'tools/test-surface-ratings-tour-fill.js', // builds api-tennis statistics rows for the surface-ratings tour fill
+  'tools/test-breaks-from-games.js',         // builds api-tennis statistics rows to check breaks come from games won
 ];
 
 // A line is SAFE when it case-folds the name on the read side, either by
