@@ -188,6 +188,16 @@ check('fx4 · "Melbourne" ≡ "Melbourne (Summer Set)" (2022); the Murray River 
   assert.notStrictEqual(id('Melbourne (Summer Set)'), id('Great Ocean Road Open'));
 });
 
+check('Next Gen Finals - Jeddah ≡ Next Gen Finals (one row, the season counted once)', () => {
+  assert.strictEqual(id('Next Gen Finals - Jeddah'), id('Next Gen Finals'));
+  assert.strictEqual(disp('Next Gen Finals - Jeddah'), 'Next Gen Finals');
+  const m = (opp, res) => ({ res, round: 'RR', opp, oppKey: '', score: '0 - 3' });
+  const out = TI.mergeHistory([
+    { name: 'Next Gen Finals - Jeddah', won: 5, lost: 3, editions: [{ year: 2026, matches: [m('A', 'W')] }, { year: 2025, matches: [m('B', 'L'), m('C', 'L'), m('D', 'L')] }] },
+    { name: 'Next Gen Finals', won: 0, lost: 3, editions: [{ year: 2025, matches: [m('B', 'L'), m('C', 'L'), m('D', 'L')] }] }]);
+  assert.strictEqual(out.length, 1);
+  assert.deepStrictEqual(out[0].editions.map(e => e.year), [2026, 2025]);
+});
 check('identityKey keeps digits and strips only the tour prefix', () => {
   assert.strictEqual(identityKey('ATP Adelaide 2'), 'adelaide 2');
   assert.strictEqual(identityKey("'s-Hertogenbosch"), 's hertogenbosch');
