@@ -457,8 +457,9 @@ test('ruling 2026-10-08: the profile\'s per-event Backing and H / A are the Data
   const det = text(I.renderTournDetail(prof, v));
   assert.ok(det.includes('Backing him here +2.7%'), det.slice(det.indexOf('Backing him here'), det.indexOf('Backing him here') + 60));
   assert.ok(text(I.renderTournModal(prof)).includes('+2.7%'), 'the Record per tournament column prints the same return');
+  // (founder 2026-12-15: the set-score column now reads the matched career row, so it holds scores, not a dash)
   // the rows' H / A are the same join: the final at 1.60 / 2.40, the retirement 1.30 / 3.50, R16 the Bet365 1.50 / 2.70
-  const hx = (h, o) => { const x = new RegExp(o.replace('.', '\\.') + ' (?:F|SF|QF|R16|R32|R64|R128) \\d - \\d — (\\d+\\.\\d\\d) (\\d+\\.\\d\\d)').exec(h); return x ? x[1] + ' / ' + x[2] : '—'; };
+  const hx = (h, o) => { const x = new RegExp(o.replace('.', '\\.') + ' (?:F|SF|QF|R16|R32|R64|R128) \\d - \\d (?:—|[\\d(), -]+?) (\\d+\\.\\d\\d) (\\d+\\.\\d\\d)').exec(h); return x ? x[1] + ' / ' + x[2] : '—'; };
   assert.deepEqual(['A. B', 'I. J', 'G. H', 'K. L', 'Q. Qual', 'M. N'].map(o => hx(det, o)), ['1.60 / 2.40', '1.30 / 3.50', '1.50 / 2.70', '2.40 / 1.60', '—', '—'],
     'the detail rows\' H / A = the Database join (the retirement too); the qualifier has none');
   // TEN-402 r2 (founder card 7bc622d5, 2026-10-09): the Match analysis Tournament tab prints the SAME figures — its tile, its
@@ -749,4 +750,28 @@ test('option A · Form: rows read as the record counts them (result, surface), f
   await offline(() => S.fhEnsureFormData(m2));
   assert.equal(m2._fhFormRetry, true, 'the next open retries the record');
   recReset(); delete S.chShards['7']; delete S.chShards['8'];
+});
+
+// founder 2026-12-15 scan of every Record per tournament box: (1) an edition whose first rounds fall in the December
+// before is found there (profile only); (2) a row another listed event holds itself is never an alias of this one, unless
+// the feed lists the same edition twice; (3) the matched career row is handed on, so its set scores fill the profile row.
+test('profile join: December-before rounds, no alias from another event, the twin edition still votes', () => {
+  const m = (opp, res) => ({ res: res || 'W', round: 'R32', opp, oppKey: null, score: '2 - 0' });
+  const th = [
+    { name: 'Brisbane', editions: [{ year: 2025, matches: [m('D. Goffin')] }] },
+    { name: 'Hangzhou', editions: [{ year: 2025, matches: [m('D. Goffin'), m('A. Other')] }] },
+    { name: 'Naples', editions: [{ year: 2022, matches: [m('L. Djere'), m('D. Elahi Galan')] }] },
+    { name: 'Napoli', editions: [{ year: 2022, matches: [m('L. Djere'), m('D. E. Galan')] }] }];
+  const row = (date, tournament, opponent) => ({ date, year: date.slice(0, 4), tournament, opponent, won: true, round: '1/16-finals', sets: [{ p: 6, o: 2 }, { p: 6, o: 3 }] });
+  const ch = [row('2024-12-29', 'Brisbane', 'D. Goffin'), row('2025-09-19', 'Hangzhou', 'D. Goffin'), row('2025-09-20', 'Hangzhou', 'A. Other'),
+    row('2022-10-20', 'Napoli', 'L. Djere'), row('2022-10-21', 'Napoli', 'D. E. Galan')];
+  S.chShards['55'] = ch; S.profiles['55'] = { key: '55', name: 'A. Vukic', tournamentHistory: th };
+  S.dbJoin = dbPriceJoinRows({ meta: { rounds: [], tournaments: [] }, rows: [], retRows: [] }, { names: [], retNames: [] });
+  const P = S.trProfileModel('55', 'A. Vukic', th[0], true);
+  assert.equal(P.chOf.get(th[0].editions[0].matches[0]).date, '2024-12-29', 'Brisbane 2025 R32 is the 29 Dec 2024 match, not Hangzhou');
+  const H = S.trProfileModel('55', 'A. Vukic', th[0]);
+  assert.equal(H.chOf.get(th[0].editions[0].matches[0]), undefined, 'Head to Head / Database keep the season join');
+  const N = S.trProfileModel('55', 'A. Vukic', th[2], true);
+  assert.deepEqual(th[2].editions[0].matches.map(x => N.chOf.get(x) && N.chOf.get(x).date), ['2022-10-20', '2022-10-21'], 'Naples = the Napoli rows (one edition listed twice)');
+  delete S.chShards['55']; delete S.profiles['55']; S.dbJoin = null;
 });

@@ -6453,7 +6453,7 @@
       if (edIdx.byEvent[ke] && idx.byEvent[ke]) return idx.byEvent[ke];
       // the event key is taken twice on either side → the round decides, only when it is unique on both
       if (kr && edIdx.byRound[kr] && idx.byRound[kr]) return idx.byRound[kr];
-      if (edIdx.byYear[ky] && idx.byYear[ky]) return idx.byYear[ky];
+      if (edIdx.byYear[ky] && idx.byYear[ky]) { pick.weak = true; return idx.byYear[ky]; }
       return null;
     }
 
@@ -6467,7 +6467,10 @@
       joinStats.rows++;
       var got = false;
 
+      pick.weak = false;
       var c = pick(chIdx, ke, ky, kr);
+      // the year + opponent guess (no event in the key) is marked, so the row can prefer the event-checked price join's match
+      if (c && pick.weak) e.weak = true;
       if (c) {
         e.date = c.date; e.surface = c.surface || null; e.level = c.level || null;
         e.sheetId = c.date + '|' + (c.opponent || '');
@@ -6479,7 +6482,9 @@
         got = true;
       }
 
+      pick.weak = false;
       var mx = pick(mkIdx, ke, ky);
+      if (mx && pick.weak) e.weak = true;
       if (mx) {
         var mrow = mx.r;
         if (!e.date) e.date = mrow.date;
@@ -6647,6 +6652,10 @@
           var sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byEvent[ekey(e.year, t.name, m.opp)] || dix.byYear[tkey(e.year, m.opp)] || null;
           if (sr && sr.priceBasis === 'closes' && sr.price != null && sr.oppPrice != null) jp = { price: sr.price, oppPrice: sr.oppPrice, book: sr.book || null };
         }
+        // founder 2026-12-15 scan: the price join's career row (event-checked, season-aware) fills date and set scores; a
+        // year + opponent guess (x.weak) is dropped once that join has answered, as it can be another event's match
+        var jc = jp && jp.ch;
+        if (x.weak && jp) x = {};
         var nm = normaliseEdition(m);
         var code = qualifyingCode(m.round) || roundOfN(m.round) || String(m.round || '');
         return {
@@ -6657,12 +6666,12 @@
           rawSets: nm.raw || null, oriented: nm.oriented,
           totalSets: nm.oriented ? (nm.subjSets + nm.oppSets) : null,
           qualifying: !!qualifyingCode(m.round) || /^Q\d?$/i.test(String(m.round || '')),   // the history file writes "Q" / "Q1"
-          date: x.date || (jp && jp.date) || null, surface: esf || x.surface || null,   // the price join's date where the market rows have none
-          setScores: x.setScores || null,
+          date: (jc && jc.date) || x.date || (jp && jp.date) || null, surface: esf || x.surface || null,
+          setScores: x.setScores || (jc && jc.sets && jc.sets.length ? setScoreText(jc, ', ') : null),
           price: jp && jp.price != null ? jp.price : null,
           oppPrice: jp && jp.price != null ? jp.oppPrice : null,
           book: jp && jp.price != null ? jp.book : null, srcLabel: jp && jp.price != null ? jp.srcLabel || null : null, sheetId: x.sheetId || null,
-          retired: !!x.retired, walkover: !!(m.walkover || x.walkover),
+          retired: !!(x.retired || (jc && !x.setScores && jc.retired)), walkover: !!(m.walkover || x.walkover),
           settle: jp && jp.price != null && (jp.settle === 'void' || jp.settle === 'no-sets') ? jp.settle : null
         };
       });
@@ -18141,7 +18150,7 @@
       renderTournDetail: renderTournDetail,
       tournJoin: tournJoin,
       tournViews: tournViews,
-      tournDisplayName: tournDisplayName, mkStat: mkStat, mkRoleOf: mkRoleOf, splLevelOf: splLevelOf, dnaAxNode: dnaAxNode, splTourRowsOf: splTourRowsOf, splRatesOf: splRatesOf, tournDrawView: tournDrawView, tournHasQ: tournHasQ, splTourFor: splTourFor,
+      tournDisplayName: tournDisplayName, mkStat: mkStat, mkRoleOf: mkRoleOf, splLevelOf: splLevelOf, dnaAxNode: dnaAxNode, splTourRowsOf: splTourRowsOf, splRatesOf: splRatesOf, tournDrawView: tournDrawView, tournEditionRows: tournEditionRows, tournHasQ: tournHasQ, splTourFor: splTourFor,
       tournLevelMeta: tournLevelMeta,
       over35Of: over35Of,
       winRateColour: winRateColour,
