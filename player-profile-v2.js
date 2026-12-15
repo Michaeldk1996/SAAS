@@ -6656,7 +6656,7 @@
           sets: nm.oriented ? (nm.subjSets + ' - ' + nm.oppSets) : null,
           rawSets: nm.raw || null, oriented: nm.oriented,
           totalSets: nm.oriented ? (nm.subjSets + nm.oppSets) : null,
-          qualifying: !!qualifyingCode(m.round),
+          qualifying: !!qualifyingCode(m.round) || /^Q\d?$/i.test(String(m.round || '')),   // the history file writes "Q" / "Q1"
           date: x.date || null, surface: esf || x.surface || null,
           setScores: x.setScores || null,
           price: jp && jp.price != null ? jp.price : null,
@@ -6753,6 +6753,39 @@
     return out;
   }
   function tournViews(p) { return tournFoldDavis(tournViewsRaw(p)); }
+  // A tournament's Backing fields from trProfileBacking's answer over n played matches (the list row and the open box).
+  function tournBackFields(bk, n) {
+    return {
+      pinPl: bk && bk.n && bk.n <= n ? bk.units : null,
+      pinN: bk && bk.n <= n ? bk.n : 0,
+      pinTxt: bk && bk.n && bk.n <= n ? bk.unitsTxt : null,
+      vmTxt: bk && bk.n <= n ? bk.vmTxt : null,
+      vmSmall: !!(bk && bk.small),
+      pinBet365: bk ? bk.nb : 0,
+      backingPending: !bk,
+      backingFailed: !!(bk && bk.failed),
+      pricedImpossible: !!(bk && bk.n > n),
+      pricedClaimed: bk ? bk.n : 0
+    };
+  }
+  // founder 2026-12-15: the open tournament's All · Main draw · Qualifying switch. The record already counted his
+  // qualifying matches; now their prices, roles and Backing count too, and the switch shows either part on its own.
+  var TOURN_DRAWS = [['all', 'All'], ['main', 'Main draw'], ['q', 'Qualifying']];
+  function tournHasQ(t) { return (t.editions || []).some(function (e) { return e.matches.some(function (m) { return m.qualifying; }); }); }
+  function tournDrawOf(t) { var d = state.tournDraw; return d && d.key === t.name && tournHasQ(t) ? d.v : 'all'; }
+  function tournDrawView(p, t, dw) {
+    if (dw === 'all' || t.davisFolded) return t;
+    var eds = t.editions.map(function (e) {
+      var ms = e.matches.filter(function (m) { return !!m.qualifying === (dw === 'q'); });
+      var w = 0, l = 0;
+      ms.forEach(function (m) { if (m.walkover) return; if (m.res === 'W') w++; else if (m.res === 'L') l++; });
+      return Object.assign({}, e, { matches: ms, won: w, lost: l, finish: dw === 'q' ? 'Qualifying' : e.finish });
+    }).filter(function (e) { return e.matches.length; });
+    var w = 0, l = 0, n = 0;
+    eds.forEach(function (e) { w += e.won; l += e.lost; n += e.matches.filter(function (m) { return !m.walkover; }).length; });
+    var bk = typeof window.trProfileBacking === 'function' ? window.trProfileBacking(p.key, p.name, t, dw) : null;
+    return Object.assign({}, t, { editions: eds, won: w, lost: l, n: n, reconciles: true }, tournBackFields(bk, n));
+  }
   function tournViewsRaw(p) {
     var j = tournJoin(p);
     return tournHistOf(p).map(function (t) {
@@ -6793,7 +6826,7 @@
       // Tournament card prints, so the two show one figure. null = the stores have
       // not answered yet (the column dashes, the tile says so).
       var bk = typeof window.trProfileBacking === 'function' ? window.trProfileBacking(p.key, p.name, t) : null;
-      return {
+      return Object.assign({
         name: t.name,
         display: tournDisplayName(t.name, level),
         level: level,
@@ -6826,18 +6859,8 @@
         //
         // `pricedImpossible` survives so the detail tile can SAY why it dashed.
         // The played record is untouched — it is not the thing in doubt.
-        pinPl: bk && bk.n && bk.n <= n ? bk.units : null,
-        pinN: bk && bk.n <= n ? bk.n : 0,
-        pinTxt: bk && bk.n && bk.n <= n ? bk.unitsTxt : null,
-        vmTxt: bk && bk.n <= n ? bk.vmTxt : null,
-        vmSmall: !!(bk && bk.small),
-        pinBet365: bk ? bk.nb : 0,
-        backingPending: !bk,
-        backingFailed: !!(bk && bk.failed),
-        pricedImpossible: !!(bk && bk.n > n),
-        pricedClaimed: bk ? bk.n : 0,
         isSlam: isSlamTourn(t.name, level)
-      };
+      }, tournBackFields(bk, n));
     }).sort(tournOrder);
   }
 
@@ -7140,6 +7163,8 @@
 
   function renderTournDetail(p, t, regKey) {
     var views = tournViews(p);
+    var dw = tournDrawOf(t), hasQ = tournHasQ(t);
+    t = tournDrawView(p, t, dw);
     var n = 0;
     t.editions.forEach(function (e) { n += e.matches.length; });
 
@@ -7175,7 +7200,7 @@
               : 'none of these priced';
     var backTile = tile('Backing him here', pinTxt, pinSub, pinColour);
     var wlRate = rateText0(t.won, t.lost);
-    var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost), wlRate + ' ' + MIDDOT + ' main draw');
+    var wlTile = tile('W' + ENDASH + 'L record', recordText(t.won, t.lost), wlRate + ' ' + MIDDOT + ' ' + (dw === 'q' ? 'qualifying' : dw === 'main' || !hasQ ? 'main draw' : 'with qualifying'));
 
     var tiles, roleRows = null, pickRole = null;
     if (t.isSlam) {
@@ -7218,7 +7243,7 @@
       // result under it); Last played / "N editions listed" is gone; As favourite and As underdog join, each with his
       // record in that role and the rate he NEEDED at those closing prices (mean of 1 / price, as the Career box).
       // Role = the row's own closing prices (a tie is neither); a walkover, a void or unreadable retirement is out.
-      var bp = tournBestParts(t.best);
+      var bp = dw === 'q' ? null : tournBestParts(t.best);   // the best result is a main-draw round
       roleRows = { fav: [], dog: [] };
       t.editions.forEach(function (e) { e.matches.forEach(function (m) {
         if (m.walkover || m.settle || !(m.price >= 1.01 && m.oppPrice >= 1.01) || m.price === m.oppPrice) return;
@@ -7357,6 +7382,7 @@
               // founder 2026-12-10: the foot line ("N matches · grouped by edition · click a match…") lives behind this "?"
               drillNoteIcon({ note: n + ' match' + (n === 1 ? '' : 'es') + ', grouped by edition, newest first. Click a match for its stats.', hasRows: n > 0 }) +
             '</span></span></span>' +
+        (hasQ && !t.davisFolded ? '<span data-pp2-tourn-draw="1" style="margin-left:auto;">' + v5Seg('tourn-draw', TOURN_DRAWS, dw) + '</span>' : '') +
         '<span data-pp2="tourn-close" role="button" aria-label="Close" style="flex:none;width:32px;height:32px;border-radius:9px;background:var(--wash-5);border:1.25px solid var(--edge-6);' +
           'color:var(--text-label);cursor:pointer;display:flex;align-items:center;justify-content:center;box-sizing:border-box;"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="pointer-events:none;">' +
           '<path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>' +
@@ -17365,7 +17391,7 @@
     state.splitScope = 'career'; state.marketRole = 'all'; state.lcRole = 'all';
     state.lcWin = 'career'; state.lcTier = 'all'; state.lcSurf = 'all'; state.lcSpeed = 'all'; state.lcDrill = null; state.lcDrillRes = null; state.mkLevel = 'main';
     state.drawDrill = null; state.drawFilter = 'all'; state.drawPage = 0;
-    state.tournQuery = ''; state.tournOpen = null;
+    state.tournQuery = ''; state.tournOpen = null; state.tournDraw = null;
     state.calTab = 'calendar'; state.calSurface = 'all'; state.calCell = null; state.cal26Month = null;
     state.calWin = 'career'; state.calSurf = 'all'; state.calView = 'swing'; state.calCellV2 = null;
     state.calSpeed = 'all'; state.calFmt = 'all'; state.calBand = 'all'; state.calArch = 'all'; state.calOpp = 'all'; state.mkOpp = 'all';
@@ -17699,6 +17725,7 @@
     else if (kind === 'cal-role') { var cr0 = state.calRole; state.calRole = cr0 && cr0.key === state.calCellV2 && cr0.role === v ? null : { key: state.calCellV2, role: v }; }
     else if (kind === 'cal-cell2') { state.calCellV2 = v && state.calCellV2 !== v ? v : null; }
     else if (kind === 'spd-listrole') { var sl = state.spdListRole; state.spdListRole = sl && sl.key === String(state.spdBand) && sl.role === v ? null : { key: String(state.spdBand), role: v }; }
+    else if (kind === 'tourn-draw') { state.tournDraw = { key: state.tournOpen, v: v }; state.tournRole = null; }
     else if (kind === 'tourn-role') { var tr1 = state.tournRole; state.tournRole = tr1 && tr1.key === state.tournOpen && tr1.role === v ? null : { key: state.tournOpen, role: v }; }
     else if (kind === 'tourn-row') { state.tournOpen = toggleVal(state.tournOpen, el.getAttribute('data-t')); tournNeedJoin(); }
     else if (kind === 'tourn-close' || (kind === 'tourn-scrim' && e.target === el)) { state.tournOpen = null; }
@@ -18114,7 +18141,7 @@
       renderTournDetail: renderTournDetail,
       tournJoin: tournJoin,
       tournViews: tournViews,
-      tournDisplayName: tournDisplayName, mkStat: mkStat, mkRoleOf: mkRoleOf, splLevelOf: splLevelOf, dnaAxNode: dnaAxNode, splTourRowsOf: splTourRowsOf, splRatesOf: splRatesOf, splTourFor: splTourFor,
+      tournDisplayName: tournDisplayName, mkStat: mkStat, mkRoleOf: mkRoleOf, splLevelOf: splLevelOf, dnaAxNode: dnaAxNode, splTourRowsOf: splTourRowsOf, splRatesOf: splRatesOf, tournDrawView: tournDrawView, tournHasQ: tournHasQ, splTourFor: splTourFor,
       tournLevelMeta: tournLevelMeta,
       over35Of: over35Of,
       winRateColour: winRateColour,

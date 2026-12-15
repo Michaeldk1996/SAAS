@@ -442,7 +442,9 @@ test('Tournament: the record is the profile\'s per-event model (trProfileModel s
   assert.ok(!/_fhCl/.test(pm + pb), 'the closes shard prices nothing here');
   assert.match(html, /\n    priceJoin: h2hPriceJoin,\n/, 'the Head to Head page exports THE join');
   assert.match(pm, /y\.won = y\.matches\.filter\(x => x\.won\)\.length; y\.lost = y\.matches\.length - y\.won;/);
-  assert.match(pb, /const P = trProfileModel\(k, name, t\);/);
+  // founder 2026-12-15: the profile's Backing reads the same model with his qualifying matches in (withQ); the Head to
+  // Head record below keeps the main-draw model
+  assert.match(pb, /const P = trProfileModel\(k, name, t, true\);/);
   assert.ok(!/trModelOf\(/.test(pb), 'one join: trProfileBacking no longer builds its own');
   assert.match(h2h, /trProfileModel\(p\.key, p\.full, x\.t\)/, 'the Tournament record reads that model, per event (single or group mode)');
 });
