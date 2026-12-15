@@ -18434,6 +18434,28 @@ function trDbJoinPx(name, ch){
 // joins and prices his QUALIFYING matches, as its record counts them; the Head to Head / Database readers keep main draw.
 // Same day ("why are there no prices for next gen finals"): with withQ the Next Gen Finals and team events (ME_NONSTD_EVENT)
 // join too — a match-winner price does not depend on the format; only the derived game / set lines must leave them out.
+// founder 2026-12-15 ("ATP main draw and qualifying needs to be fixed and found"): the profile's box joins his career
+// history AS HIS RECORD HAS IT — Tennis Explorer's set scores on a row of ours that has none (record layer `over` sets) and
+// the tour-level matches only Tennis Explorer lists (layer `add`: mostly qualifying rounds our feeds never had). Their dates
+// meet the Database join's rows, so those matches are priced too. Challenger / ITF / exhibition rows never join an ATP box.
+// Memoised per (history, layer), so the model's memo and the price join's step-1 memo keep their identity.
+const _trProfileChMemo = new WeakMap();
+function trProfileCh(k){
+  const ch = _careerHistoryShards[k] || [], lay = _careerRecordLayers[k];
+  if (!lay) return ch;
+  const hit = _trProfileChMemo.get(ch);
+  if (hit && hit.lay === lay) return hit.v;
+  const v = ch.slice();
+  (lay.over || []).forEach(([i, d]) => { if (d && d.sets && v[i] && !(v[i].sets || []).length) v[i] = Object.assign({}, v[i], { sets: d.sets }); });
+  // a TE row our history already holds under a week-start date (TE's pairing left them apart: Fucsovics v Mayer, Basel 2017,
+  // ours 23 Oct, TE 26 Oct) is the same match — two candidates would leave the row unjoined; te-join's window, -3…+20 days
+  const day = d => Date.parse(String(d || '').slice(0, 10)) / 864e5;
+  const dup = r => ch.some(c => c && !!c.won === !!r.won && maSameOpp(c.opponent, r.opponent) && (day(r.date) - day(c.date)) >= -3 && (day(r.date) - day(c.date)) <= 20);
+  (lay.add || []).forEach(r => { if (r && !r.walkover && !r.incomplete && !/challenger|itf|exhibition|^other$/i.test(String(r.teCat || '')) && !dup(r))
+    v.push(Object.assign({}, r, { qualifying: /qual/i.test(String(r.teCat || '')) })); });
+  _trProfileChMemo.set(ch, { lay, v });
+  return v;
+}
 function trProfileModel(key, name, t, withQ){
   const k = String(key == null ? '' : key);
   const qTag = withQ ? '|q' : '';
@@ -18443,9 +18465,10 @@ function trProfileModel(key, name, t, withQ){
   // ~410 KB gz before the profile shows. The profile asks for it after its first paint / on opening Record per
   // tournament (pp2DbJoinNeed); the Head to Head page through h2hEnsureDb. Not asked yet = pending (null), like loading.
   if (!(k in _careerHistoryShards) || _sfDbJoinSt !== 'ready') return null;
-  const ch = _careerHistoryShards[k] || [];
+  const ch = withQ ? trProfileCh(k) : (_careerHistoryShards[k] || []);
   const clean = String(t.name || '');
-  const mkKey = trKeyOf({ tour: clean }), mk = trMarketFor(mkKey), al = trProfileAliases(k, ch);
+  // the event-name votes read our own history only (Tennis Explorer's rows would move them)
+  const mkKey = trKeyOf({ tour: clean }), mk = trMarketFor(mkKey), al = trProfileAliases(k, _careerHistoryShards[k] || []);
   // memo: the same inputs → the same model object (the Head to Head card repaints often); any input landing rebuilds it
   const mm = _trProfileMemo.get('model|' + k + '|' + t.name + qTag);
   // TEN-402 R1 review: trMarketFor builds a fresh object per call, so the market row is compared by its key and the
@@ -18469,6 +18492,9 @@ function trProfileModel(key, name, t, withQ){
           return (d.slice(0, 7) === (y - 1) + '-12' && !lists(y - 1)) || (d.slice(0, 4) === String(y + 1) && !lists(y + 1)); });
       }
       const all0 = c;
+      // profile (withQ): a row under the event's own name beats one an alias let in (Galan's Wimbledon 2022 v Nakashima: Tennis
+      // Explorer's Wimbledon row, not the San Diego one his history's vote calls "Wimbledon")
+      if (withQ && c.length > 1) { const own = c.filter(r => trSameEvent(r.tournament, [clean])); if (own.length === 1) c = own; }
       if (c.length > 1) c = c.filter(r => fhRoundCode(r.round, false) === x.round);   // two meetings in one edition: the round decides
       c = c.filter(r => !used.has(r));
       const row = c.length === 1 ? c[0] : null;

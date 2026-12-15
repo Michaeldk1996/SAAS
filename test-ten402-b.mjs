@@ -955,7 +955,8 @@ test('the sheet\'s Match / Set Dominance ratio card on Head to Head: A --h2h-blu
 test('archive name table (2026-11-07): Tennis Explorer\'s spellings of Y. Bu, E. Moller, J. Barranco Cosano, Y. H. Hsu and G. Campana Lee meet their player; control: without the table each misses', () => {
   const OP_ = createRequire(import.meta.url)(join(HERE, 'build-odds-performance.js'));
   const cases = [['Yunchaokete B.', '796', 'Y. Bu'], ['Moeller E.', '39675', 'E. Moller'], ['Barranco C.J.', '1877', 'J. Barranco Cosano'],
-    ['Hsu Yu H.', '867', 'Y. H. Hsu'], ['Lee G.C.', '10845', 'G. Campana Lee']];
+    ['Hsu Yu H.', '867', 'Y. H. Hsu'], ['Lee G.C.', '10845', 'G. Campana Lee'],
+    ['Barrios M.', '396', 'T. Barrios Vera']];   // 2026-12-15: the live build lacked his alias (48 rows unpriced)
   for (const [n, k, our] of cases) {
     assert.equal(OP_.ARCHIVE_NAME_ALIASES[n], k, `${n} is key ${k}`);
     assert.equal(OP_.ARCHIVE_ALIAS_NAMES[k], our, `key ${k} spells ${our}`);

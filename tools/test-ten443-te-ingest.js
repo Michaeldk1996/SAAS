@@ -755,6 +755,26 @@ const yr = (p, y) => p.careerByYear.find((r) => String(r.year) === y);
     assert.ok(m.rows.some((r) => r.tournament === 'Some ATP 250'), 'control: a real ATP TE-only row is not added (the check would be vacuous)');
     assert.strictEqual(m.diag.exhibitionsSkipped, 1);
   });
+  // founder 2026-12-15 (ATP gaps scan): a row of ours with no set scores takes TE's in the record (player's side); ours win
+  // where we have them; a walkover keeps none; the shared rows never change
+  check('a row of ours without set scores takes Tennis Explorer\'s in the record layer, from the player\'s side; ours stand where we have them', () => {
+    const TJ = require('../te-join.js');
+    const ours = [
+      { date: '2023-07-20', year: '2023', opponent: 'A. Mannarino', tournament: 'Newport', won: false, level: 'atp', surface: 'grass', result: '1 - 2' },
+      { date: '2023-07-18', year: '2023', opponent: 'B. Zeta', tournament: 'Newport', won: true, level: 'atp', surface: 'grass', result: '2 - 0', sets: [{ p: 6, o: 3 }, { p: 6, o: 4 }] },
+      { date: '2023-07-10', year: '2023', opponent: 'C. Kappa', tournament: 'Hall of Fame', won: true, level: 'atp', surface: 'grass', result: '-', walkover: true }];
+    const teRec = { dob: '19940805', rows: [
+      { date: '2023-07-20', season: 2023, opp: 'Mannarino A.', event: 'Newport', cat: 'ATP', won: false, sets: [{ w: 6, l: 0 }, { w: 6, l: 7 }, { w: 6, l: 2 }] },   // "6-0, 6(4)-7, 6-2": the winner's side
+      { date: '2023-07-18', season: 2023, opp: 'Zeta B.', event: 'Newport', cat: 'ATP', won: true, sets: [{ w: 7, l: 5 }, { w: 6, l: 4 }] },
+      { date: '2023-07-10', season: 2023, opp: 'Kappa C.', event: 'Newport', cat: 'ATP', won: true, wo: true, sets: [{ w: 6, l: 1 }] }] };
+    const before = JSON.stringify(ours);
+    const m = TJ.applyTeHistory(ours, teRec, {});
+    assert.strictEqual(JSON.stringify(ours), before, 'the shared rows changed');
+    const L = TJ.recordLayer(ours, m), sets = new Map(L.over.filter((e) => e[1].sets).map((e) => [e[0], e[1].sets]));
+    assert.deepStrictEqual(sets.get(0), [{ p: 0, o: 6 }, { p: 7, o: 6 }, { p: 2, o: 6 }], 'the loss takes TE\'s sets from his side');
+    assert.ok(!sets.has(1), 'control: a row with our own set scores keeps them (a score conflict, never an overwrite)');
+    assert.ok(!sets.has(2), 'a walkover takes no set scores');
+  });
   load(false);
   console.log(`\nTEN-443 TE ingest: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -300,6 +300,7 @@ const ARCHIVE_NAME_ALIASES = {
 const ARCHIVE_ALIAS_NAMES = {
   '67442': 'G. Miguel',
   '796': 'Y. Bu', '39675': 'E. Moller', '1877': 'J. Barranco Cosano', '867': 'Y. H. Hsu', '10845': 'G. Campana Lee',   // 2026-11-07
+  '396': 'T. Barrios Vera',   // 2026-12-15 scan: the live build's alias table lacked "Barrios M." (48 of his and his opponents' rows unpriced)
 };
 // The page join's spelling for an archive name whose player has no api-tennis key on record (his matches are only ever
 // an opponent's rows, with no key) or whose fixtures spell him two ways (founder ruling 2026-10-17, ruling 1). Read by

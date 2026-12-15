@@ -292,6 +292,9 @@ function applyTeHistory(rows, teRec, opts = {}) {
     const cs = conflictsOf(t, r);
     for (const c of cs) { const k = c.kind + (c.sub ? ' · ' + c.sub : ''); diag.conflicts[k] = (diag.conflicts[k] || 0) + 1; }
     if (cs.length) r.conflicts = cs.map((c) => ({ ...c, src: r.src === 'fixtures' ? 'api-tennis' : r.src }));
+    // founder 2026-12-15 (ATP gaps scan): a row of ours with no set scores takes TE's, from the player's side — the record's
+    // copy only (shared rows untouched); a walkover on either side keeps none
+    if (!ourGames(r).length && teGames(t).length && !t.wo && !r.walkover) r.sets = teGames(t).map(([p, o]) => ({ p, o }));
     r.te = { season: t.season, court: t.court, surface: t.surface, event: t.event, cat: t.cat, teMatchId: t.teMatchId || null };
     if (String(t.season) !== String(r.year)) { r.year = String(t.season); diag.seasonMoves++; }
     if (t.court) {
@@ -424,13 +427,13 @@ function fillTeamSurfaces(rows, table, key, diag) {
 }
 
 // The shard's `record` block, from the FINAL feed rows (call after every later pass has run on them):
-//   over  [[i, {year?, surface?, indoor?, won?, conflicts?}]]  — matches[i] in the record, with what TE changed on it;
+//   over  [[i, {year?, surface?, indoor?, won?, conflicts?, sets?}]]  — matches[i] in the record, with what TE changed on it;
 //         a row of matches in neither `over` nor `out` counts in the record exactly as it is
 //   out   [[i, reason]]  — matches[i] is not in the record (reasons above)
 //   add   [row]          — TE-only rows, in the career-history row shape (src 'te')
 // The page's season drill applies it (player-profile-v2.js recordRowsOf); nothing else reads it.
 // `provisional` (TEN-449): the read day of a row counted provisionally — in the overlay only, never on a shared row
-const RECORD_FIELDS = ['year', 'surface', 'indoor', 'won', 'conflicts', 'provisional'];
+const RECORD_FIELDS = ['year', 'surface', 'indoor', 'won', 'conflicts', 'provisional', 'sets'];
 function recordLayer(matches, m) {
   const over = [], outL = [];
   matches.forEach((r, i) => {

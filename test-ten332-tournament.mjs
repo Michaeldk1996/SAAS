@@ -775,3 +775,30 @@ test('profile join: December-before rounds, no alias from another event, the twi
   assert.deepEqual(th[2].editions[0].matches.map(x => N.chOf.get(x) && N.chOf.get(x).date), ['2022-10-20', '2022-10-21'], 'Naples = the Napoli rows (one edition listed twice)');
   delete S.chShards['55']; delete S.profiles['55']; S.dbJoin = null;
 });
+
+test('profile join (2026-12-15 ATP scan): Tennis Explorer\'s qualifying rows and set scores from the record layer; Challenger rows never; Head to Head unchanged', () => {
+  const m = (opp, round, res) => ({ res: res || 'W', round, opp, oppKey: null, score: '2 - 0' });
+  const th = [{ name: 'Nice', editions: [{ year: 2016, matches: [m('D. Zhyrmont', 'Q'), m('A. Main', 'R32')] }] }];
+  // ours: the main-draw match with no set scores; the qualifier is not in our history at all
+  const ch = [{ date: '2016-05-16', year: '2016', tournament: 'Nice', opponent: 'A. Main', won: true, round: '1/16-finals' }];
+  S.chShards['67'] = ch; S.profiles['67'] = { key: '67', name: 'D. Schwartzman', tournamentHistory: th };
+  S.recLayers['67'] = { v: 1, out: [], over: [[0, { sets: [{ p: 6, o: 4 }, { p: 7, o: 5 }] }]], add: [
+    { year: '2016', date: '2016-05-15', tournament: 'Nice', round: 'Q-QF', opponent: 'D. Zhyrmont', won: true, src: 'te', teCat: 'ATP qual', sets: [{ p: 6, o: 2 }, { p: 6, o: 1 }] },
+    { year: '2016', date: '2016-05-08', tournament: 'Nice', round: '1R', opponent: 'D. Zhyrmont', won: true, src: 'te', teCat: 'Challenger', sets: [{ p: 6, o: 0 }, { p: 6, o: 0 }] }] };
+  S.dbJoin = dbPriceJoinRows({ meta: { rounds: [], tournaments: [] }, rows: [], retRows: [] }, { names: [], retNames: [] });
+  const P = S.trProfileModel('67', 'D. Schwartzman', th[0], true), [q, md] = th[0].editions[0].matches;
+  assert.equal(P.chOf.get(q) && P.chOf.get(q).date, '2016-05-15', 'the qualifier joins Tennis Explorer\'s ATP qual row (not the Challenger one)');
+  assert.deepEqual(P.chOf.get(md) && P.chOf.get(md).sets, [{ p: 6, o: 4 }, { p: 7, o: 5 }], 'our row without set scores takes the record\'s');
+  assert.equal(ch[0].sets, undefined, 'the shared history row is untouched');
+  const H = S.trProfileModel('67', 'D. Schwartzman', th[0]);
+  assert.equal(H.chOf.get(q), undefined, 'Head to Head / Database keep our history only');
+  // the same match, dated by Tennis Explorer 3 days after our week-start row, is not added twice (two candidates join neither)
+  S.recLayers['67'] = Object.assign({}, S.recLayers['67'], { add: S.recLayers['67'].add.concat([
+    { year: '2016', date: '2016-05-19', tournament: 'Nice', round: 'R32', opponent: 'A. Main', won: true, src: 'te', teCat: 'ATP', sets: [{ p: 6, o: 4 }, { p: 7, o: 5 }] }]) });
+  const D = S.trProfileModel('67', 'D. Schwartzman', th[0], true);
+  assert.equal(D.chOf.get(md) && D.chOf.get(md).date, '2016-05-16', 'our row still joins: Tennis Explorer\'s copy of it is left out');
+  S.recLayers['67'] = null;
+  const N = S.trProfileModel('67', 'D. Schwartzman', th[0], true);
+  assert.equal(N.chOf.get(q), undefined, 'control: no record layer, no Tennis Explorer row (the check above is not vacuous)');
+  delete S.chShards['67']; delete S.profiles['67']; delete S.recLayers['67']; S.dbJoin = null;
+});
