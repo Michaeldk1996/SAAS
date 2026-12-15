@@ -180,7 +180,7 @@ test('archive name table (founder brief 2026-10-15 item 2): an aliased archive n
   const h3 = [{ date: '2026-02-18', won: true, round: null }]; priceJoin(h3, { full: 'V. Gaubas' }, { full: 'G. Miguel' }, only);
   assert.equal(h3[0].price ?? null, null, 'control: the profile spelling alone misses Gaubas\'s "G. Miguel" row (the 17 Oct red pipeline)');
   const bsrc = readFileSync(join(HERE, 'build-database-yield.js'), 'utf8');
-  assert.match(bsrc, /new Set\(\[prof\[k\] && prof\[k\]\.name, ARCHIVE_ALIAS_NAMES\[k\]\]\.filter\(Boolean\)\)/, 'the build carries the profile\'s AND the table\'s spelling');
+  assert.match(bsrc, /new Set\(\[\(prof\[k\] && prof\[k\]\.name\) \|\| shardName\(\), ARCHIVE_ALIAS_NAMES\[k\]\]\.filter\(Boolean\)\)/, 'the build carries the profile\'s AND the table\'s spelling');
   const ctl = dbPriceJoinRows(base, { names: nm.names, retNames: [] });
   const c1 = ledger(); priceJoin(c1, TB, BER, ctl);
   assert.equal(c1[0].price ?? null, null, 'control: no table, the initials differ and Barrios Vera misses');
@@ -1024,4 +1024,18 @@ test('round 7: Hot lines — Last 5 · All track, the population line, a basis u
   const h5 = await pairPage(ms.concat([{ date: '2025-09-05', won: false, sets: [[6, 4], [3, 6], [6, 3], [2, 6], [4, 6]], t: 'US Open', round: 'F' }]));
   h5.state.h2hAllLines = true;
   assert.match(hotRows(h5.call(h5.h2hCard, h5.view())).map(r => r.text).join(' | '), /Over 4\.5 sets[^|]*1 of 2 Best of 5 only/);
+});
+
+test('founder 2026-12-15: the archive name table keeps an off-board player — his spelling comes from his profile shard when this week\'s field leaves him out', () => {
+  const src = readFileSync(join(HERE, 'build-database-yield.js'), 'utf8');
+  const block = /const nameTable = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.exec(src)[0];
+  const run = (board, shards) => new Function('fs', 'path', 'require', '__dirname', 'names', 'retNames', 'tieNames', 'xRaw', 'console', `${block}\nreturn nameTable.aliases;`)(
+    { readFileSync: f => { if (f.endsWith('player-profiles.json')) return JSON.stringify({ players: board });
+      const k = /profiles\/(\w+)\.json$/.exec(f); if (k && shards[k[1]]) return JSON.stringify({ key: k[1], profile: { name: shards[k[1]] } }); throw new Error('ENOENT'); } },
+    { join: (...a) => a.join('/') },
+    () => ({ ARCHIVE_NAME_ALIASES: { 'Barrios M.': '396' }, ARCHIVE_ALIAS_NAMES: {}, ARCHIVE_PAGE_SPELLINGS: {} }),
+    '/r', [['Norrie C.', 'Barrios M.']], [], [], [], { log() {} });
+  assert.deepEqual(run({ 396: { name: 'T. Barrios Vera' } }, {}), { 'Barrios M.': 'T. Barrios Vera' }, 'on the board: the field\'s spelling');
+  assert.deepEqual(run({}, { 396: 'T. Barrios Vera' }), { 'Barrios M.': 'T. Barrios Vera' }, 'off the board: his profile shard\'s spelling');
+  assert.deepEqual(run({}, {}), {}, 'control: no profile at all leaves the name unjoined, as before');
 });

@@ -1032,7 +1032,10 @@ const nameTable = (() => {
     if (n.includes(',') || !held.has(n)) continue;
     // every spelling we hold for the key: the profile's (its newest fixture, TEN-372) AND the table's (as opponents'
     // older rows spell him) — a profile rename ("G. Miguel" → "L. A. Miguel", 17 Oct) never unjoins an older row
-    const our = [...new Set([prof[k] && prof[k].name, ARCHIVE_ALIAS_NAMES[k]].filter(Boolean))];
+    // player-profiles.json holds this week's field only (124 players in the December off-season, 15 Dec 2026): a player off
+    // the board keeps his spelling through his own profile shard, or every alias of his left the table (Barrios Vera)
+    const shardName = () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'profiles', `${k}.json`), 'utf8')).profile.name; } catch (e) { return null; } };
+    const our = [...new Set([(prof[k] && prof[k].name) || shardName(), ARCHIVE_ALIAS_NAMES[k]].filter(Boolean))];
     // a name in both tables keeps every spelling: the page spelling first, then the profile's and the table's (founder 2026-10-18)
     if (aliases[n]) our.unshift(...[].concat(aliases[n]));
     const all = [...new Set(our)];
