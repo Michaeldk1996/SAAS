@@ -112,7 +112,7 @@ check('builder: two different buffers in one feed are refused (the tooltip could
 // ── 3. the page: the real join + the real marker / hover / cell ───────────────────────────────────────────────────────
 const fhDayNum = new Function(`${slice('fhDayNum')}\nreturn fhDayNum;`)();
 const JOIN_SRC = `const FH_DASHC = '—';\n${['H2H_PAGE_PRICE_WINDOW', 'H2H_PAGE_MATCH_WINDOW', 'H2H_PAGE_START_WINDOW', 'H2H_PAGE_ROW_WINDOW', 'H2H_TD_ROUND', 'H2H_PAGE_BEFORE_RANK'].map(constLine).join('\n')}
-${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hPriceJoin'].map(slice).join('\n')}`;
+${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hNameKeys', 'h2hPriceJoin'].map(slice).join('\n')}`;
 globalThis.FH_SRC = { td: 'Tennis-Data', cap: 'captured', hist: 'from Pinnacle history' };
 const priceJoin = new Function('fhDayNum', `${JOIN_SRC}\nreturn h2hPriceJoin;`)(fhDayNum);
 const dbPriceJoinRows = new Function(`${slice('dbPriceJoinRows')}\nreturn dbPriceJoinRows;`)();

@@ -91,7 +91,7 @@ test('Data 1: walkovers are not completed meetings; the record is counted by the
 // ---------------------------------------------------------------- Data 2: the Database price join
 const fhDayNum = new Function(`${slice('fhDayNum')}\nreturn fhDayNum;`)();
 const JOIN_SRC = `const FH_DASHC = '—';\n${['H2H_PAGE_PRICE_WINDOW', 'H2H_PAGE_MATCH_WINDOW', 'H2H_PAGE_START_WINDOW', 'H2H_PAGE_ROW_WINDOW', 'H2H_TD_ROUND', 'H2H_PAGE_BEFORE_RANK'].map(constLine).join('\n')}
-${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hPriceJoin'].map(slice).join('\n')}`;
+${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hNameKeys', 'h2hPriceJoin'].map(slice).join('\n')}`;
 const J = new Function('fhDayNum', `${JOIN_SRC}\nreturn { h2hPriceJoin, h2hTdKey, h2hTdSame, h2hTdRound, fhRoundCode };`)(fhDayNum);
 const priceJoin = J.h2hPriceJoin;
 // TEN-402 (founder ruling 2026-10-08): the join's rows = the Database rows + the retirements behind the store's flag
@@ -1039,4 +1039,50 @@ test('founder 2026-12-15: the archive name table keeps an off-board player — h
   assert.deepEqual(run({ 396: { name: 'T. Barrios Vera' } }, {}), { 'Barrios M.': 'T. Barrios Vera' }, 'on the board: the field\'s spelling');
   assert.deepEqual(run({}, { 396: 'T. Barrios Vera' }), { 'Barrios M.': 'T. Barrios Vera' }, 'off the board: his profile shard\'s spelling');
   assert.deepEqual(run({}, {}), {}, 'control: no profile at all leaves the name unjoined, as before');
+});
+
+test('founder 2026-12-15 ("fix the join problems on our side"): a TE copy of one match is no tie; a tolerated career round never blocks its row; TE rows are match-dated; dbFind', () => {
+  const mk = (src, ex = '') => new Function('fhDayNum', `${src}
+    function trSameEvent(t, names){ const a = String(t || '').toLowerCase(); return names.some(n => { const b = String(n || '').toLowerCase(); return !!b && (a.includes(b) || b.includes(a)); }); }
+    return { h2hPriceJoin, h2hDbFind };${ex}`)(fhDayNum);
+  const SRC = JOIN_SRC + '\n' + slice('h2hDbFind');
+  const T = mk(SRC);
+  const fresh = d => JSON.parse(JSON.stringify(d));
+  // 1. Cobolli v Sasikumar, Pune 2023: Tennis-Data's row (book 0) and Tennis Explorer's copy (book 8), same day and winner
+  const pune = { meta: { rounds: ['1st Round'], tournaments: ['Maharashtra Open', 'Pune'] },
+    rows: [[20230103, 0, 0, 0, 0, 1.37, 3.37, 1, 0], [20230103, 0, 0, 0, 1, 1.40, 3.20, 1, 8]], names: [['Cobolli F.', 'Sasikumar M.'], ['Cobolli F.', 'Sasikumar M.']] };
+  const p1 = [{ date: '2023-01-03', won: true, round: null, opp: 'M. Sasikumar' }];
+  T.h2hPriceJoin(p1, { full: 'F. Cobolli' }, null, fresh(pune), null, null);
+  assert.equal(p1[0].price, 1.37, 'the Tennis-Data row stands for the match its TE copy repeats');
+  const noDedupe = mk(SRC.replace('return out.filter(q => best.get(q.l + \'|\' + q.day) === q);', 'return out;'));
+  const p0 = [{ date: '2023-01-03', won: true, round: null, opp: 'M. Sasikumar' }];
+  noDedupe.h2hPriceJoin(p0, { full: 'F. Cobolli' }, null, fresh(pune), null, null);
+  assert.equal(p0[0].price ?? null, null, 'control: without it the two rows tie and the match is a dash');
+  // two DIFFERENT days of the same pairing stay two candidates (never merged)
+  const twoDays = { meta: pune.meta, rows: [[20230103, 0, 0, 0, 0, 1.37, 3.37, 1, 0], [20230104, 0, 0, 0, 0, 1.50, 2.60, 1, 0]], names: pune.names };
+  const p2 = [{ date: '2023-01-03', won: true, round: null, opp: 'M. Sasikumar' }];
+  T.h2hPriceJoin(p2, { full: 'F. Cobolli' }, null, fresh(twoDays), null, null);
+  assert.equal(p2[0].price, 1.37, 'two days: the nearest day wins, as before');
+  // 2. Bublik v Medvedev, Almaty 2026 SF: the career row files it "Qualifying"; the Database says Semifinals
+  const alm = { meta: { rounds: ['Semifinals'], tournaments: ['Almaty Open'] }, rows: [[20261024, 0, 0, 0, 0, 1.52, 2.72, 1, 3]], names: [['Medvedev D.', 'Bublik A.']] };
+  const ac = [{ date: '2026-10-24', won: false, opponent: 'D. Medvedev', round: 'Qualifying', tournament: 'Almaty', eventKey: 9 }];
+  const a1 = [{ date: '2026-10-24', won: false, round: 'SF', opp: 'D. Medvedev' }];
+  T.h2hPriceJoin(a1, { full: 'A. Bublik' }, null, fresh(alm), null, fresh(ac));
+  assert.equal(a1[0].price, 2.72, 'the row meets the career match the Database already took across the round');
+  const noTol = mk(SRC.replace('(m.rdTol || !clash(x.rd, m.rd))', '!clash(x.rd, m.rd)'));
+  const a0 = [{ date: '2026-10-24', won: false, round: 'SF', opp: 'D. Medvedev' }];
+  noTol.h2hPriceJoin(a0, { full: 'A. Bublik' }, null, fresh(alm), null, fresh(ac));
+  assert.equal(a0[0].price ?? null, null, 'control: the career row held the price and nobody showed it');
+  // 3. Galan's Cordoba 2022 QF (4 Feb) from Tennis Explorer, no event key; the event started 31 Jan in the Database
+  const cor = { meta: { rounds: ['1st Round', 'Quarterfinals'], tournaments: ['Cordoba Open'] },
+    rows: [[20220131, 0, 0, 0, 0, 1.50, 2.60, 1, 0], [20220204, 0, 0, 1, 0, 1.21, 5.02, 1, 0]], names: [['Doe J.', 'Roe J.'], ['Schwartzman D.', 'Galan D.E.']] };
+  const gc = dd => [{ date: '2022-02-04', won: false, opponent: 'D. Schwartzman', round: 'QF', tournament: 'Cordoba', dayDated: dd }];
+  const g = dd => { const r = [{ date: '2022-02-04', won: false, round: 'QF', opp: 'D. Schwartzman' }]; T.h2hPriceJoin(r, { full: 'D. E. Galan' }, null, fresh(cor), null, gc(dd)); return r[0].price ?? null; };
+  assert.equal(g(true), 5.02, 'a match-dated TE row meets its Database row on the match day');
+  assert.equal(g(false), null, 'control: read as an edition-start date it fell outside the start window (a dash)');
+  // 4. dbFind: the rows of one pairing between two days, oriented to A
+  const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  const f = T.h2hDbFind(fresh(cor), 'D. E. Galan', 'D. Schwartzman', day('2022-01-01'), day('2022-12-31'));
+  assert.deepEqual(f.map(x => [x.i, x.aWon, x.rd, x.tn]), [[1, false, 'QF', 'Cordoba Open']], 'one row, Galan lost, QF, its event');
+  assert.equal(T.h2hDbFind(fresh(cor), 'D. E. Galan', 'D. Schwartzman', day('2023-01-01'), day('2023-12-31')).length, 0, 'outside the days: none');
 });

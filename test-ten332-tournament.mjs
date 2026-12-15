@@ -80,7 +80,7 @@ const text = h => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+
 // THE join, sliced from the Head to Head page (as test-ten402-b runs it) and published where the page publishes it
 const JOIN_CONSTS = ['H2H_PAGE_PRICE_WINDOW', 'H2H_PAGE_MATCH_WINDOW', 'H2H_PAGE_START_WINDOW', 'H2H_PAGE_ROW_WINDOW', 'H2H_TD_ROUND', 'H2H_PAGE_BEFORE_RANK']
   .map(n => { const x = new RegExp(`^\\s*const ${n} = [^\\n]*$`, 'm').exec(html); assert.ok(x, n); return x[0].replace(/\/\/[^'\n]*$/, ''); }).join('\n');
-globalThis.H2HPage = { priceJoin: new Function(`const FH_DASHC = '—';\n${JOIN_CONSTS}\n${['fhDayNum', 'fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hPriceJoin'].map(slice).join('\n')}\nreturn h2hPriceJoin;`)() };
+globalThis.H2HPage = { ...new Function(`const FH_DASHC = '—';\n${JOIN_CONSTS}\n${['fhDayNum', 'fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hNameKeys', 'h2hPriceJoin', 'h2hDbFind'].map(slice).join('\n')}\nreturn { priceJoin: h2hPriceJoin, dbFind: h2hDbFind };`)() };
 const dbPriceJoinRows = new Function(`${slice('dbPriceJoinRows')}\nreturn dbPriceJoinRows;`)();
 // The Database store for one fixture: games → [date, lvl, surf, rnd, tour, fav, dog, favWon, book] + archive names
 // ("Surname I."), each at the price given (px: [own, opp], book 0 = Pinnacle / 1 = Bet365); ret → the flagged retRows.
@@ -801,4 +801,43 @@ test('profile join (2026-12-15 ATP scan): Tennis Explorer\'s qualifying rows and
   const N = S.trProfileModel('67', 'D. Schwartzman', th[0], true);
   assert.equal(N.chOf.get(q), undefined, 'control: no record layer, no Tennis Explorer row (the check above is not vacuous)');
   delete S.chShards['67']; delete S.profiles['67']; delete S.recLayers['67']; S.dbJoin = null;
+});
+
+test('profile join: two qualifying meetings in one edition year (Adelaide 2 Jan, Adelaide 2 31 Dec) — the row filed under exactly the event\'s name joins', () => {
+  const m = (opp) => ({ res: 'W', round: 'Q', opp, oppKey: null, score: '2 - 0' });
+  const th = [{ name: 'Adelaide', editions: [{ year: 2022, matches: [m('E. Winter')] }] }, { name: 'Adelaide 2', editions: [{ year: 2023, matches: [m('E. Winter')] }] }];
+  const row = (date, tournament) => ({ date, year: date.slice(0, 4), tournament, opponent: 'E. Winter', won: true, round: 'Qualifying', sets: [{ p: 6, o: 4 }, { p: 6, o: 4 }] });
+  S.chShards['2406'] = [row('2022-01-02', 'Adelaide'), row('2022-12-31', 'Adelaide 2')]; S.profiles['2406'] = { key: '2406', name: 'T. Daniel', tournamentHistory: th };
+  S.dbJoin = dbPriceJoinRows({ meta: { rounds: [], tournaments: [] }, rows: [], retRows: [] }, { names: [], retNames: [] });
+  const P = S.trProfileModel('2406', 'T. Daniel', th[0], true), Q = S.trProfileModel('2406', 'T. Daniel', th[1], true);
+  assert.equal(P.chOf.get(th[0].editions[0].matches[0]) && P.chOf.get(th[0].editions[0].matches[0]).date, '2022-01-02');
+  assert.equal(Q.chOf.get(th[1].editions[0].matches[0]) && Q.chOf.get(th[1].editions[0].matches[0]).date, '2022-12-31');
+  delete S.chShards['2406']; delete S.profiles['2406']; S.dbJoin = null;
+});
+
+test('profile join, founder 2026-12-15: a match his career history does not hold takes its date from the Database (Darwin Blanch, Madrid 2024 v Nadal)', () => {
+  const th = [{ name: 'Madrid', editions: [{ year: 2024, matches: [{ res: 'L', round: 'R128', opp: 'R. Nadal', oppKey: null, score: '0 - 2' }] }] }];
+  // his shard lists his ITF / Challenger matches only (none of the ATP ones)
+  S.chShards['1314'] = [{ date: '2024-11-28', year: '2024', tournament: 'ITF M25 Monastir 4 Men', opponent: 'M. Klizan', won: false, round: '1/16-finals' }];
+  S.profiles['1314'] = { key: '1314', name: 'D. Blanch', tournamentHistory: th };
+  const db = (rows, names, tn) => dbPriceJoinRows({ meta: { rounds: [''], tournaments: [tn], levels: ['Masters 1000', 'Challenger'] }, rows, retRows: [] }, { names, retNames: [] });
+  const priceOf = () => { const P = S.trProfileModel('1314', 'D. Blanch', th[0], true); const r = P.src.get(th[0].editions[0].matches[0]); return r ? [r.date, r.price] : null; };
+  S.dbJoin = db([[20240425, 0, 0, 0, 0, 1.05, 15.34, 1, 0]], [['Nadal R.', 'Blanch D.']], 'Madrid');
+  assert.deepEqual(priceOf(), ['2024-04-25', 15.34], 'the Database row of the pairing at this event dates and prices the match');
+  // control: the same pairing at a Challenger is never an ATP row
+  S.dbJoin = db([[20240425, 1, 0, 0, 0, 1.05, 15.34, 1, 0]], [['Nadal R.', 'Blanch D.']], 'Madrid');
+  assert.equal(priceOf()[1] ?? null, null, 'a Challenger row never prices a main-draw match');
+  // control: his brother U. Blanch is not him
+  S.dbJoin = db([[20240425, 0, 0, 0, 0, 1.05, 15.34, 1, 0]], [['Nadal R.', 'Blanch U.']], 'Madrid');
+  assert.equal(priceOf()[1] ?? null, null, 'another initial never joins');
+  delete S.chShards['1314']; delete S.profiles['1314']; S.dbJoin = null;
+  // a row another match of the box already holds is never taken (J. Flores: his 2022 and 2023 Vallejo meetings in one edition)
+  const m2 = () => ({ res: 'L', round: 'RR', opp: 'D. Vallejo', oppKey: null, score: '0 - 2' });
+  const th2 = [{ name: 'Davis Cup - Group III', editions: [{ year: 2022, matches: [m2(), m2()] }] }];
+  S.chShards['725'] = [{ date: '2022-06-23', year: '2022', tournament: 'Davis Cup - Group III', opponent: 'D. Vallejo', won: false, round: '', eventKey: 1 }];
+  S.profiles['725'] = { key: '725', name: 'J. Flores', tournamentHistory: th2 };
+  S.dbJoin = dbPriceJoinRows({ meta: { rounds: [''], tournaments: ['Davis Cup - Group III'], levels: [''] }, rows: [[20220623, 0, 0, 0, 0, 1.32, 4.11, 1, 0]], retRows: [] }, { names: [['Vallejo D.', 'Flores J.']], retNames: [] });
+  const P2 = S.trProfileModel('725', 'J. Flores', th2[0], true), rows = th2[0].editions[0].matches.map(x => P2.src.get(x));
+  assert.deepEqual(rows.map(r => [r.date || null, r.price ?? null]).sort((a, b) => String(a[0] || '').localeCompare(String(b[0] || ''))), [[null, null], ['2022-06-23', 4.11]], 'one meeting holds the row; the other stays undated and unpriced');
+  delete S.chShards['725']; delete S.profiles['725']; S.dbJoin = null;
 });

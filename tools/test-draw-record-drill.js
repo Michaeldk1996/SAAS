@@ -367,7 +367,7 @@ H.check('E1 · pp2DrawJoin prices a row through the real h2hPriceJoin and hands 
     ${slice(HTML, 'fhNameKey')}
     const fhRoundCode = r => r || null;
     ${slice(HTML, 'h2hTdKey', before)}${slice(HTML, 'h2hTdIx', before)}${slice(HTML, 'h2hTdSame', h0)}${slice(HTML, 'h2hTdRound', h0)}
-    ${slice(HTML, 'h2hTdEvent', h0)}${slice(HTML, 'h2hNearest', h0)}${slice(HTML, 'h2hPriceJoin', h0)}
+    ${slice(HTML, 'h2hTdEvent', h0)}${slice(HTML, 'h2hNearest', h0)}${slice(HTML, 'h2hNameKeys', h0)}${slice(HTML, 'h2hPriceJoin', h0)}
     const _trProfileFail = new Set(); let _sfDbJoinSt = 'ready';
     const _careerHistoryShards = { '1980': [
       { date: '2025-10-24', opponent: 'L. Musetti', opponentKey: 7, won: true, round: 'SF', eventKey: 4242, tournament: 'Vienna' },

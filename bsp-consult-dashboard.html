@@ -18452,7 +18452,7 @@ function trProfileCh(k){
   const day = d => Date.parse(String(d || '').slice(0, 10)) / 864e5;
   const dup = r => ch.some(c => c && !!c.won === !!r.won && maSameOpp(c.opponent, r.opponent) && (day(r.date) - day(c.date)) >= -3 && (day(r.date) - day(c.date)) <= 20);
   (lay.add || []).forEach(r => { if (r && !r.walkover && !r.incomplete && !/challenger|itf|exhibition|^other$/i.test(String(r.teCat || '')) && !dup(r))
-    v.push(Object.assign({}, r, { qualifying: /qual/i.test(String(r.teCat || '')) })); });
+    v.push(Object.assign({}, r, { qualifying: /qual/i.test(String(r.teCat || '')), dayDated: true })); });   // TE dates the match day, never the edition start
   _trProfileChMemo.set(ch, { lay, v });
   return v;
 }
@@ -18495,6 +18495,9 @@ function trProfileModel(key, name, t, withQ){
       // profile (withQ): a row under the event's own name beats one an alias let in (Galan's Wimbledon 2022 v Nakashima: Tennis
       // Explorer's Wimbledon row, not the San Diego one his history's vote calls "Wimbledon")
       if (withQ && c.length > 1) { const own = c.filter(r => trSameEvent(r.tournament, [clean])); if (own.length === 1) c = own; }
+      // ... and, still two, the row filed under exactly this name (Daniel v Winter, qualifying at "Adelaide" 2 Jan 2022 and at
+      // "Adelaide 2" 31 Dec 2022: both in the 2022 edition, one is this event's)
+      if (withQ && c.length > 1) { const nm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), ex = c.filter(r => nm(r.tournament) === nm(clean)); if (ex.length === 1) c = ex; }
       if (c.length > 1) c = c.filter(r => fhRoundCode(r.round, false) === x.round);   // two meetings in one edition: the round decides
       c = c.filter(r => !used.has(r));
       const row = c.length === 1 ? c[0] : null;
@@ -18508,6 +18511,31 @@ function trProfileModel(key, name, t, withQ){
     if (left.length === 1) { used.add(left[0]); m._row = left[0]; m.date = left[0].date || null; m.eventKey = left[0].eventKey != null ? left[0].eventKey : null; }
     delete m._c;
   }));
+  // profile (withQ), founder 2026-12-15 ("fix the join problems on our side"): a match his career history does not hold at
+  // all takes its date from the Database itself — the one row of this pairing, winner and level in the edition's season that
+  // the event's names meet (its city too: "Mutua Madrid Open" = Madrid), else the season's only such row in this round. The
+  // price join then meets that row by its date (step 3). Darwin Blanch's shard lists his ITF / Challenger matches only.
+  if (withQ && window.H2HPage && typeof H2HPage.dbFind === 'function') {
+    const LOW = /^(Challenger|Challenger Qualifying|ITF)$/, D = window.DatabaseTab, iso = d => new Date(d * 864e5).toISOString().slice(0, 10);
+    const evOk = tn => { const city = D && typeof D.tdCity === 'function' ? D.tdCity(tn) : null; return trSameEvent(tn, names) || !!(city && trSameEvent(city, names)); };
+    const taken = new Set(), day = d => Date.parse(String(d).slice(0, 10)) / 864e5;
+    // a row another match of this box already stands for (its career row's date, same opponent and winner) is never taken:
+    // J. Flores, Davis Cup Group III, lists his 2022 and 2023 meetings with Vallejo in one edition — the 2023 one must not
+    // take the 2022 match's row
+    const held = []; hist.years.forEach(y => y.matches.forEach(m => { if (m.date) held.push(m); }));
+    const isHeld = (m, r) => held.some(h => h.won === m.won && maSameOpp(h.opponent, m.opponent) && Math.abs(day(h.date) - r.day) <= 1);
+    hist.years.forEach(y => y.matches.forEach(m => {
+      if (m._row || m.date) return;
+      const yr = Number(y.year), d0 = Date.UTC(yr - 1, 11, 1) / 864e5, d1 = Date.UTC(yr + 1, 0, 31) / 864e5;
+      const c = H2HPage.dbFind(_sfDbJoin, name, m.opponent, d0, d1).filter(r => r.aWon === m.won && !taken.has(r.i) && !isHeld(m, r)
+        && (m._q ? r.lvl === 'ATP Qualifying' : !LOW.test(r.lvl) && r.lvl !== 'ATP Qualifying'));
+      let ev = c.filter(r => evOk(r.tn));
+      if (ev.length > 1) ev = ev.filter(r => r.rd === m.round);
+      if (!ev.length) ev = c.filter(r => new Date(r.day * 864e5).getUTCFullYear() === yr && r.rd === m.round);
+      if (ev.length !== 1) return;
+      taken.add(ev[0].i); m.date = iso(ev[0].day); m._dbi = ev[0].i;
+    }));
+  }
   // the edition's W–L = its listed main-draw matches (walkovers and qualifying out, N2 / N7), as the profile counts them
   hist.years.forEach(y => { y.won = y.matches.filter(x => x.won).length; y.lost = y.matches.length - y.won; });
   const P = trModelOf(hist, { ch, cl: null, px: trDbJoinPx(name, ch) }, k, name, clean, names, '', 'ready');
@@ -26603,8 +26631,8 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
   //   3. a ledger row with no career match (career not loaded, or the store lacks it) joins only Database rows no career
   //      match holds, by the same nearest-first rule.
   // The result does not depend on row order (the Head-to-head ledger is oldest first, the Playing styles one newest first).
-  function h2hPriceJoin(rows, a, b, db, oppOf, career) {
-    if (!db || !Array.isArray(db.rows) || !Array.isArray(db.names)) return 0;
+  // The join's name keys (memoised on the db object): key(name) = h2hTdKey with the store's alias table, same(our, theirs).
+  function h2hNameKeys(db) {
     if (!db._h2hKeys) Object.defineProperty(db, '_h2hKeys', { value: { kc: new Map(), byP: new Map() }, enumerable: false, configurable: true });
     // founder brief 2026-10-15 item 2: the store's archive name table (build-odds-performance.js ARCHIVE_NAME_ALIASES, carried
     // by database-yield-players.json): an aliased archive name is keyed as the player it names ("Barrios M." = T. Barrios Vera)
@@ -26616,6 +26644,24 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       const sp = al ? [].concat(AL[nm]) : [nm];
       k = h2hTdKey(sp[0]); if (al) k = Object.assign({}, k, { alt: sp.slice(1).concat(nm).map(h2hTdKey) }); kc.set(nm, k); } return k; };
     const same = (x, y) => h2hTdSame(x, y) || !!(y && y.alt && y.alt.some(z => h2hTdSame(x, z)));
+    return { key, same };
+  }
+  // founder 2026-12-15 ("fix the join problems on our side"): the Database rows of one pairing between two days, for a
+  // profile match his career history does not hold (Darwin Blanch's shard has his ITF / Challenger matches only; an event
+  // our history files under another name — "Napoli", "ATP ATP Cup", Adelaide 1 as "Adelaide 2"). [{ i, day, aWon, rd, tn, lvl }]
+  function h2hDbFind(db, aFull, opp, d0, d1) {
+    if (!db || !Array.isArray(db.rows) || !Array.isArray(db.names) || !aFull || !opp) return [];
+    const { key, same } = h2hNameKeys(db), ka = key(aFull), ko = key(opp), out = [], m = db.meta || {};
+    const day = di => Date.UTC(Math.floor(di / 10000), Math.floor(di / 100) % 100 - 1, di % 100) / 86400000;
+    db.rows.forEach((row, i) => { const d = day(row[0]); if (d < d0 || d > d1) return; const nm = db.names[i]; if (!nm) return;
+      const aWon = same(ka, key(nm[0])) && same(ko, key(nm[1])) ? true : same(ka, key(nm[1])) && same(ko, key(nm[0])) ? false : null;
+      if (aWon == null) return;
+      out.push({ i, day: d, aWon, rd: h2hTdRound(db, i), tn: (m.tournaments || [])[row[4]] || '', lvl: (m.levels || [])[row[1]] || '' }); });
+    return out;
+  }
+  function h2hPriceJoin(rows, a, b, db, oppOf, career) {
+    if (!db || !Array.isArray(db.rows) || !Array.isArray(db.names)) return 0;
+    const { key, same } = h2hNameKeys(db);
     const ka = key(a.full);
     // A's Database rows, indexed by the opponent's surname words (memoised per player on the db object)
     const pk = a.full + '|' + db.rows.length;
@@ -26657,10 +26703,16 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
           if (c.team && !m.row && !m.team) return;
           if (!same(m.k, c.k)) return;
           // match day to match day; a start-dated career row start to start; a ledger row of unknown kind (step 3) its own date
-          out.push({ l: j, r: c.i, ad: Math.abs(m.ek || m.row || c.team ? dd : ds) });
+          out.push({ l: j, r: c.i, ad: Math.abs(m.ek || m.row || c.team ? dd : ds), day: c.day });
         }));
       });
-      return out;
+      // founder 2026-12-15 ("fix the join problems on our side"): one match the Database lists twice — Tennis-Data's row and
+      // Tennis Explorer's copy of it, same day, pairing and winner (Cobolli v Sasikumar, Pune 2023; Fils v Mpetshi Perricard,
+      // Basel 2026) — is one candidate, not a tie: the better-sourced row stands (Pinnacle close, then the archives, then TE)
+      const rank = i => { const bk = db.rows[i][8]; return bk === 0 ? 0 : bk === 3 ? 1 : bk === 4 ? 2 : bk === 8 ? 4 : 3; };
+      const best = new Map();
+      out.forEach(q => { const id = q.l + '|' + q.day, b = best.get(id); if (!b || rank(q.r) < rank(b.r)) best.set(id, q); });
+      return out.filter(q => best.get(q.l + '|' + q.day) === q);
     };
     // Step 1 depends only on the player, his career store and the rows, so it is memoised per career array (TEN-402,
     // 2026-10-08: the player profile prices every event through this join — recomputed per event it cost ~2.3 s on
@@ -26677,7 +26729,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
       const k = key(x.opponent), id = d + '|' + k.s + '|' + x.won + '|' + (x.round || '');
       if (mSeen.has(id)) return;                                     // one match listed twice is one match
       mSeen.add(id);
-      meet.push({ d, won: x.won, rd: code(fhRoundCode(x.round, x.qualifying)), k, ek: x.eventKey != null, team: TEAM.test(String(x.tournament || '')), x });
+      meet.push({ d, won: x.won, rd: code(fhRoundCode(x.round, x.qualifying)), k, ek: x.eventKey != null || !!x.dayDated, team: TEAM.test(String(x.tournament || '')), x });
     });
     M = h2hNearest(dbPairs(meet));
     // Founder ruling 2026-10-17 (ruling 2): a career match the strict pass left unpriced takes a Database row whose ROUND
@@ -26712,7 +26764,9 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const rp = [];
     lr.forEach((x, ri) => { if (x && !lCopy(ri)) meet.forEach((m, j) => {
       const dm = m.d - x.d;
-      if (m.won === x.won && dm >= RW[0] && dm <= RW[1] && !clash(x.rd, m.rd) && h2hTdSame(x.k, m.k)) rp.push({ l: ri, r: j, ad: dm >= 0 ? dm : H2H_PAGE_BEFORE_RANK - dm });
+      // a career row whose round the Database already overruled (rdTol: Bublik's Almaty 2026 SF, filed "Qualifying") is no
+      // round evidence against the ledger row either — else the row holds the price and nobody shows it
+      if (m.won === x.won && dm >= RW[0] && dm <= RW[1] && (m.rdTol || !clash(x.rd, m.rd)) && h2hTdSame(x.k, m.k)) rp.push({ l: ri, r: j, ad: dm >= 0 ? dm : H2H_PAGE_BEFORE_RANK - dm });
     }); });
     const R = h2hNearest(rp);
     // rows with no career match (step 3): only Database rows no career match holds
@@ -29505,6 +29559,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     _h2hPair: (ka, kb) => _h2hPairs[String(ka) + '|' + String(kb)] || null,
     // TEN-402 (founder 2026-10-08): THE price join, shared with the player profile's per-event model (trProfileModel).
     priceJoin: h2hPriceJoin,
+    dbFind: h2hDbFind,
     // founder 2026-10-18 (item 5): the join's own name test, for the dash's reason (sfDbPxRows)
     tdKey: h2hTdKey, tdSame: h2hTdSame,
     // Takes player KEYS (TEN-263); a short name is accepted only when exactly one roster player has it.

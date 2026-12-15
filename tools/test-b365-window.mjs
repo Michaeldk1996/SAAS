@@ -149,7 +149,7 @@ check('single price on every page surface: the ONE Database join (Head to Head, 
   const cl = name => { const m = new RegExp(`^\\s*const ${name} = [^\\n]*$`, 'm').exec(html); assert.ok(m, name); return m[0].replace(/\/\/[^'\n]*$/, ''); };
   const fhDayNum = new Function(`${slice('fhDayNum')}\nreturn fhDayNum;`)();
   const J = new Function('fhDayNum', `const FH_DASHC = '—';\n${['H2H_PAGE_PRICE_WINDOW', 'H2H_PAGE_MATCH_WINDOW', 'H2H_PAGE_START_WINDOW', 'H2H_PAGE_ROW_WINDOW', 'H2H_TD_ROUND', 'H2H_PAGE_BEFORE_RANK'].map(cl).join('\n')}
-${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hPriceJoin'].map(slice).join('\n')}
+${['fhIsInitial', 'fhNameKey', 'psRoundAbbr', 'h2hRoundLabel', 'fhRoundCode', 'h2hTdIx', 'h2hTdKey', 'h2hTdSame', 'h2hTdRound', 'h2hTdEvent', 'h2hNearest', 'h2hNameKeys', 'h2hPriceJoin'].map(slice).join('\n')}
 return h2hPriceJoin;`)(fhDayNum);
   globalThis.FH_SRC = { td: 'Tennis-Data', cap: 'captured', hist: 'from Pinnacle history' };
   const dbJ = new Function(`${slice('dbPriceJoinRows')}\nreturn dbPriceJoinRows;`)()(R.db, R.names, R.x);   // the era shard joins too
