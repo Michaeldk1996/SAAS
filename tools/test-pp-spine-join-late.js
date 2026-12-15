@@ -69,4 +69,30 @@ function loadT(modelReady) {
   const m = I.tournViews(p).find((t) => t.name === 'Paris').editions[0].matches[0];
   assert.deepStrictEqual([m.price, m.oppPrice], [2.81, 1.465], 'unpriced model row: H / A = the spine join price'); pass++;
 }
+{
+  // owner 2026-12-15 · an undated row he met that opponent twice that year (Zverev 2022: ATP Cup + Madrid v Auger-Aliassime):
+  // year + opponent is ambiguous, year + EVENT + opponent is not, so H / A still take the join price
+  const { I, p, join } = load(true);
+  const sb = global.window;
+  sb.careerHistory['39864'] = [Object.assign({}, ROW, { year: '2022', date: '2022-01-06', tournament: 'ATP ATP Cup', round: 'RR', opponent: 'F. Auger-Aliassime', oppKey: '1' }),
+    Object.assign({}, ROW, { year: '2022', date: '2022-05-06', tournament: 'Madrid', round: 'QF', opponent: 'F. Auger-Aliassime', oppKey: '1' })];
+  sb.pp2CareerClose = (k, x) => (join.st === 'ready' ? (x.tournament === 'ATP ATP Cup' ? { price: 1.23, oppPrice: 4.1, book: 'pinnacle', src: 'td' } : { price: 1.49, oppPrice: 2.7, book: 'pinnacle', src: 'td' }) : null);
+  sb.trProfileBacking = () => ({ units: 0, n: 0, vm: null, nb: 0, unitsTxt: null, vmTxt: null, small: false });
+  sb.trProfilePriceOf = () => null;
+  p.tournamentHistory = [{ name: 'Cup', won: 0, lost: 1, firstYear: 2022, lastYear: 2022, titles: 0, bestResult: '', bestYears: [],
+    editions: [{ year: 2022, finish: 'RR', matches: [{ res: 'L', round: 'RR', opp: 'F. Auger-Aliassime', oppKey: '1', score: '0 - 2' }] }] }];
+  join.st = 'ready';
+  const t = I.tournViews(p).find((x) => /Cup$/.test(x.name));
+  assert.deepStrictEqual([t.editions[0].matches[0].price, t.editions[0].matches[0].oppPrice], [1.23, 4.1], 'the ATP Cup match, not the Madrid one'); pass++;
+}
+{
+  // owner 2026-12-15 · Bublik 2024: one Davis Cup loss filed under two tie names, "E. Moeller" and "E. Moller" — counted once
+  const { I, p } = load(true);
+  const tie = (name, opp, score, extra) => ({ name, won: 0, lost: 1, firstYear: 2024, lastYear: 2024, titles: 0, bestResult: '', bestYears: [],
+    editions: [{ year: 2024, finish: null, matches: [Object.assign({ res: 'L', round: 'RR', opp, oppKey: '9', score }, extra || {})] }] });
+  p.tournamentHistory = [tie('Davis Cup - World Group I', 'E. Moeller', '1 - 2'), tie('Davis Cup WG1 R1: KAZ vs DEN', 'E. Moller', '1 - 2'),
+    tie('Davis Cup WG1 PO: KAZ vs DEN', 'H. Rune', '0 - 2')];
+  const dc = I.tournViews(p).find((x) => x.name === 'Davis Cup');
+  assert.deepStrictEqual([dc.won, dc.lost, dc.editions[0].matches.length], [0, 2, 2], 'one loss to Moeller, one to Rune'); pass++;
+}
 console.log('test-pp-spine-join-late: ' + pass + ' checks passed');

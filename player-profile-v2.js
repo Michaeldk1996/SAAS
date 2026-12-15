@@ -6623,7 +6623,9 @@
     var played = all.filter(function (r) { return !r.wo && !r.unconf; });
     var bySheet = {};
     played.forEach(function (r) { if (r.sheetId) bySheet[r.sheetId] = r; });
-    var v = { bySheet: bySheet, byYear: pairKeyIndex(played, function (r) { return tkey(r.year, r.opp); }) };
+    var v = { bySheet: bySheet, byYear: pairKeyIndex(played, function (r) { return tkey(r.year, r.opp); }),
+      // year + event + opponent: an undated row whose opponent he met twice that year (Zverev 2022: ATP Cup + Madrid v Auger-Aliassime)
+      byEvent: pairKeyIndex(played, function (r) { return ekey(r.year, r.event || r.tournament, r.opp); }) };
     tournDisplayIndex._m = { k: p.key, all: all, v: v };
     return v;
   }
@@ -6642,7 +6644,7 @@
         // not priced by the model (qualifying, or a Next Gen / team event the model's join skips): the spine's display price,
         // only when it IS the one Database join (priceBasis 'closes' = pp2CareerClose), never a market-shard close
         if ((!jp || jp.price == null) && dix && !m.walkover && !x.walkover) {
-          var sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byYear[tkey(e.year, m.opp)] || null;
+          var sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byEvent[ekey(e.year, t.name, m.opp)] || dix.byYear[tkey(e.year, m.opp)] || null;
           if (sr && sr.priceBasis === 'closes' && sr.price != null && sr.oppPrice != null) jp = { price: sr.price, oppPrice: sr.oppPrice, book: sr.book || null };
         }
         var nm = normaliseEdition(m);
@@ -6702,6 +6704,25 @@
       g.won += e.won || 0; g.lost += e.lost || 0;
       (e.matches || []).forEach(function (m) { g.matches.push(m); });
     }); });
+    // owner 2026-12-15: two feeds can file the SAME tie match under two tie names with two spellings of the opponent
+    // (Bublik 2024: "Davis Cup - World Group I" v E. Moeller + "Davis Cup WG1 R1: KAZ vs DEN" v E. Moller, one 1–2 loss
+    // listed twice). Within a season, a row with the same opponent (umlaut spelling folded), result and score as one
+    // already kept, and no date of its own or the same date, is that match again: it is dropped and not counted.
+    var dropW = 0, dropL = 0;
+    var oppFold = function (o) { return oppKeyOf(o).replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/ae/g, 'a'); };
+    Object.keys(byYear).forEach(function (y) {
+      var g = byYear[y], kept = [];
+      g.matches.slice().sort(function (a, b) { return (b.date ? 1 : 0) - (a.date ? 1 : 0) || (b.price != null ? 1 : 0) - (a.price != null ? 1 : 0); })
+        .forEach(function (m) {
+          var twin = kept.some(function (k) {
+            return oppFold(k.opp) === oppFold(m.opp) && k.res === m.res && String(k.score || '') === String(m.score || '') &&
+              !!k.walkover === !!m.walkover && (!m.date || !k.date || m.date === k.date);
+          });
+          if (!twin) { kept.push(m); return; }
+          if (!m.walkover) { if (m.res === 'W') { g.won--; dropW++; } else if (m.res === 'L') { g.lost--; dropL++; } }
+        });
+      g.matches = kept;
+    });
     var eds = Object.keys(byYear).map(function (y) {
       var g = byYear[y];
       g.matches.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
@@ -6717,7 +6738,7 @@
     if (Object.keys(surfVotes).length > 1 || Object.keys(mSurf).length > 1) surf = 'Mixed';
     var merged = Object.assign({}, dc[0], {
       name: 'Davis Cup', display: 'Davis Cup', level: null, surface: surf,
-      won: sum('won'), lost: sum('lost'), n: sum('n'), storedWon: sum('storedWon'), storedLost: sum('storedLost'),
+      won: sum('won') - dropW, lost: sum('lost') - dropL, n: sum('n'), storedWon: sum('storedWon'), storedLost: sum('storedLost'),
       reconciles: dc.every(function (t) { return t.reconciles; }),
       best: null, titles: sum('titles'),
       lastYear: eds.length ? eds[0].year : null, editions: eds,
