@@ -6630,7 +6630,8 @@
     played.forEach(function (r) { if (r.sheetId) bySheet[r.sheetId] = r; });
     var v = { bySheet: bySheet, byYear: pairKeyIndex(played, function (r) { return tkey(r.year, r.opp); }),
       // year + event + opponent: an undated row whose opponent he met twice that year (Zverev 2022: ATP Cup + Madrid v Auger-Aliassime)
-      byEvent: pairKeyIndex(played, function (r) { return ekey(r.year, r.event || r.tournament, r.opp); }) };
+      byEvent: pairKeyIndex(played, function (r) { return ekey(r.year, r.event || r.tournament, r.opp); }), datesBy: {} };
+    played.forEach(function (r) { if (r.date) (v.datesBy[tkey(r.year, r.opp)] = v.datesBy[tkey(r.year, r.opp)] || []).push(r.date); });
     tournDisplayIndex._m = { k: p.key, all: all, v: v };
     return v;
   }
@@ -6648,14 +6649,27 @@
         var jp = typeof window.trProfilePriceOf === 'function' ? window.trProfilePriceOf(p.key, p.name, t, m) : null;
         // not priced by the model (qualifying, or a Next Gen / team event the model's join skips): the spine's display price,
         // only when it IS the one Database join (priceBasis 'closes' = pp2CareerClose), never a market-shard close
+        var sr = null;
         if ((!jp || jp.price == null) && dix && !m.walkover && !x.walkover) {
-          var sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byEvent[ekey(e.year, t.name, m.opp)] || dix.byYear[tkey(e.year, m.opp)] || null;
+          sr = (x.sheetId && dix.bySheet[x.sheetId]) || dix.byEvent[ekey(e.year, t.name, m.opp)] || dix.byYear[tkey(e.year, m.opp)] || null;
           if (sr && sr.priceBasis === 'closes' && sr.price != null && sr.oppPrice != null) jp = { price: sr.price, oppPrice: sr.oppPrice, book: sr.book || null };
         }
         // founder 2026-12-15 scan: the price join's career row (event-checked, season-aware) fills date and set scores; a
         // year + opponent guess (x.weak) is dropped once that join has answered, as it can be another event's match
         var jc = jp && jp.ch;
         if (x.weak && jp) x = {};
+        // owner 2026-12-16: still no price → ask the Database join itself, the same one price per match (display only, Backing
+        // unchanged), on the row's own date, else the date of its one spine row (an undated row). A dated
+        // row the career history does not hold has no spine row at all (Medvedev · Brisbane 2019 R16 v A. Murray). A weak guess (x.weak) lends no date.
+        // A row with no date at all asks by its season (the host's weekly search, one answer only), never taking a date the
+        // profile already holds for that opponent that year (dix.datesBy: another meeting).
+        var dd0 = (x.weak ? null : x.date) || m.date || (sr && sr.date) || null;
+        if ((!jp || jp.price == null) && dix && !m.walkover && !x.walkover && typeof window.pp2DbPriceOf === 'function') {
+          var dp = window.pp2DbPriceOf(p.key, p.name, { date: dd0, year: e.year, won: m.res === 'W', opp: m.opp,
+            round: qualifyingCode(m.round) || roundOfN(m.round) || String(m.round || ''),
+            taken: dd0 ? null : (dix.datesBy[tkey(e.year, m.opp)] || []) });
+          if (dp) jp = dp;
+        }
         var nm = normaliseEdition(m);
         var code = qualifyingCode(m.round) || roundOfN(m.round) || String(m.round || '');
         return {

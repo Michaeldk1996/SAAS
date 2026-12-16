@@ -95,4 +95,44 @@ function loadT(modelReady) {
   const dc = I.tournViews(p).find((x) => x.name === 'Davis Cup');
   assert.deepStrictEqual([dc.won, dc.lost, dc.editions[0].matches.length], [0, 2, 2], 'one loss to Moeller, one to Rune'); pass++;
 }
+{
+  // owner 2026-12-16 · a dated row the career history does not hold (Medvedev · Brisbane 2019 R16 v A. Murray): no spine row,
+  // the Database join holds it → H / A ask the join directly (pp2DbPriceOf); pending model → still nothing
+  const ready = { v: false };
+  const { I, p, join } = loadT(ready);
+  const sb = global.window;
+  let asked = null;
+  sb.pp2DbPriceOf = (k, n, m) => { asked = m; return m.opp === 'A. Murray' && m.date === '2019-01-02' ? { price: 1.9, oppPrice: 1.95, book: 'pinnacle-history' } : null; };
+  p.tournamentHistory = [{ name: 'Brisbane', won: 1, lost: 0, firstYear: 2019, lastYear: 2019, titles: 0, bestResult: '', bestYears: [],
+    editions: [{ year: 2019, finish: 'R16', matches: [{ res: 'W', round: 'Round of 16', opp: 'A. Murray', oppKey: '5', score: '2 - 0', date: '2019-01-02' }] }] }];
+  join.st = 'ready';
+  const row = () => I.tournViews(p).find((t) => t.name === 'Brisbane').editions[0].matches[0];
+  assert.strictEqual(row().price, null, 'model pending: nothing yet'); pass++;
+  ready.v = true; p.tournamentHistory = p.tournamentHistory.slice();
+  assert.deepStrictEqual([row().price, row().oppPrice], [1.9, 1.95], 'the Database price, not a dash'); pass++;
+  assert.deepStrictEqual([asked.won, asked.round], [true, 'R16'], 'asked with the row\'s own result and round'); pass++;
+}
+{
+  // owner 2026-12-16 · an UNDATED row whose one spine row is unpriced: the Database is asked on the spine row's date
+  const { I, p, join } = loadT({ v: true });
+  const sb = global.window;
+  sb.pp2CareerClose = () => null;
+  let asked = null;
+  sb.pp2DbPriceOf = (k, n, m) => { asked = m; return m.date === '2026-10-31' ? { price: 2.81, oppPrice: 1.465, book: 'pinnacle-history' } : null; };
+  join.st = 'ready';
+  const m = I.tournViews(p).find((t) => t.name === 'Paris').editions[0].matches[0];
+  assert.deepStrictEqual([m.price, m.oppPrice, asked && asked.date], [2.81, 1.465, '2026-10-31'], 'asked on the spine row date'); pass++;
+}
+{
+  // owner 2026-12-16 · a row with NO date at all asks by its season, with the dates the profile already holds for that opponent
+  const { I, p, join } = loadT({ v: true });
+  const sb = global.window;
+  let asked = null;
+  sb.pp2DbPriceOf = (k, n, m) => { asked = m; return m.date == null && String(m.year) === '2022' ? { price: 2.16, oppPrice: 1.72, book: 'pinnacle-history' } : null; };
+  p.tournamentHistory = [{ name: 'US Open', won: 0, lost: 1, firstYear: 2022, lastYear: 2022, titles: 0, bestResult: '', bestYears: [],
+    editions: [{ year: 2022, finish: 'Q', matches: [{ res: 'L', round: 'Qualifying', opp: 'Z. Zhang', oppKey: '9', score: '0 - 2' }] }] }];
+  join.st = 'ready';
+  const m = I.tournViews(p).find((t) => t.name === 'US Open').editions[0].matches[0];
+  assert.deepStrictEqual([m.price, m.oppPrice, asked.round, asked.won, Array.isArray(asked.taken)], [2.16, 1.72, 'Q', false, true], 'season search'); pass++;
+}
 console.log('test-pp-spine-join-late: ' + pass + ' checks passed');

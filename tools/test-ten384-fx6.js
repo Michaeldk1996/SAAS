@@ -294,6 +294,47 @@ H.check('6 · the closes shard not landed (bridge answers null): the row stays u
   return pa.length + ' shard-priced rows identical with and without the bridge';
 });
 
+H.check('owner 2026-12-16 · a player with NO closes shard (404, J. Thompson): the bridge still prices a row the Database join holds', () => {
+  // Adelaide 2 2023 Q v M. Ymer: the Database row holds 2.25 / 1.68; match-closes/207.json does not exist (fhParseCloses(null) = null)
+  const X = { year: '2023', surface: 'hard', level: 'atp', date: '2023-01-09', tournament: 'Adelaide 2', round: 'Qualifying',
+    opponent: 'M. Ymer', result: '0 - 2', won: false, src: 'fixtures' };
+  global.sfDbPxRows = (k, n, q) => { const out = q.map(r => (r.opp === 'M. Ymer' && r.date === '2023-01-09'
+    ? { price: 2.25, oppPrice: 1.68, book: 'P', src: 'hist' } : null)); out.why = q.map(() => null); return out; };
+  try {
+    const host = hostBridge(null, '207');
+    assert.notStrictEqual(host.pp2ClosesOf('207'), null, 'an answered, absent shard reads as answered (empty), not as pending');
+    const c = host.pp2CareerClose('207', X);
+    assert(c && c.price === 2.25 && c.oppPrice === 1.68, 'the Database price, not a dash: ' + JSON.stringify(c));
+    assert.strictEqual(host.pp2ClosesOf('999'), null, 'a shard never requested stays pending (null)');
+  } finally { delete global.sfDbPxRows; }
+});
+
+H.check('owner 2026-12-16 · an UNDATED row (Bergs · US Open 2022 Q v Z. Zhang): the season search takes the one match the Database holds, never a held date, never a guess between two', () => {
+  const a = DASH_SRC.indexOf('const _pp2DbYearMemo'), b = DASH_SRC.indexOf('\n};\n', DASH_SRC.indexOf('window.pp2DbPriceOf = ', a)) + 3;
+  assert(a > 0 && b > a, 'the dashboard defines pp2DbPriceOf');
+  const run = (db) => {
+    const w = {};
+    // the join reads a match within 14 days of the asked date, checking round and result
+    const sfDbPxRows = (k, n, q) => q.map((v) => { const t = Date.parse(v.date);
+      const hit = db.find((d) => d.opp === v.opp && d.round === v.round && d.won === v.won && Math.abs(Date.parse(d.date) - t) <= 14 * 864e5);
+      return hit ? { price: hit.price, oppPrice: hit.oppPrice, book: 'P', src: 'hist' } : null; });
+    // eslint-disable-next-line no-new-func
+    new Function('window', 'sfDbPxRows', 'pp2BookName', '_sfDbJoinSt', '_sfDbJoin', DASH_SRC.slice(a, b))(w, sfDbPxRows, () => 'pinnacle-history', 'ready', {});
+    return w.pp2DbPriceOf;
+  };
+  const Q = { year: 2022, round: 'Q', won: false, opp: 'Z. Zhang' };
+  const f1 = run([{ opp: 'Z. Zhang', round: 'Q', won: false, date: '2022-08-24', price: 2.16, oppPrice: 1.72 }]);
+  const one = f1('1', 'Z. Bergs', Q);
+  assert(one && one.price === 2.16 && one.oppPrice === 1.72, 'the one match: ' + JSON.stringify(one));
+  assert.strictEqual(f1('1', 'Z. Bergs', Object.assign({}, Q, { won: true })), null, 'another result: no price');
+  assert.strictEqual(f1('1', 'Z. Bergs', Object.assign({}, Q, { round: 'R32' })), null, 'another round: no price');
+  const two = [{ opp: 'Z. Zhang', round: 'Q', won: false, date: '2022-03-01', price: 1.5, oppPrice: 2.6 },
+    { opp: 'Z. Zhang', round: 'Q', won: false, date: '2022-08-24', price: 2.16, oppPrice: 1.72 }];
+  assert.strictEqual(run(two)('1', 'Z. Bergs', Q), null, 'two meetings that season: no guess');
+  const held = run(two)('1', 'Z. Bergs', Object.assign({}, Q, { taken: ['2022-03-01'] }));
+  assert(held && held.price === 2.16, 'the meeting the profile already dates is left out: ' + JSON.stringify(held));
+});
+
 H.done();
 }
 main();

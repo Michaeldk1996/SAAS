@@ -331,9 +331,20 @@ function summarise(a) {
 const isRetiredComment = (c) => Settlement.kindOf(c) === 'retired';
 
 /** The player-profile roster this builder joins on: player-profiles.json, plus every player that already has a
- *  market-edge shard (TEN-263, ruling 2026-09-24 — the pipeline's profiles are the eager board roster). */
+ *  market-edge shard (TEN-263, ruling 2026-09-24 — the pipeline's profiles are the eager board roster), plus every
+ *  player the site serves a profile for (profiles/{key}.json, written by run-pipeline.js earlier in the same job).
+ *  owner 2026-12-16: without the last, 387 of 747 profiles had no shard and Market edge read "no priced matches on
+ *  record" for players with hundreds of priced ATP matches (S. Johnson, L. Pouille). */
 function rosterProfiles(root) {
   const profiles = JSON.parse(fs.readFileSync(path.join(root, 'player-profiles.json'), 'utf8')).players || {};
+  const profDir = path.join(root, 'profiles');
+  if (fs.existsSync(profDir)) {
+    for (const f of fs.readdirSync(profDir)) {
+      const m = /^(\d+)\.json$/.exec(f);
+      if (!m || profiles[m[1]]) continue;
+      try { const s = JSON.parse(fs.readFileSync(path.join(profDir, f), 'utf8')), nm = s && s.profile && s.profile.name; if (nm) profiles[m[1]] = { name: nm }; } catch (e) { /* unreadable shard: left off, as below */ }
+    }
+  }
   const outDir = path.join(root, 'market-edge');
   if (fs.existsSync(outDir)) {
     for (const f of fs.readdirSync(outDir)) {
@@ -342,8 +353,12 @@ function rosterProfiles(root) {
       try { const s = JSON.parse(fs.readFileSync(path.join(outDir, f), 'utf8')); if (s && s.name) profiles[m[1]] = { name: s.name }; } catch (e) { /* unreadable shard: rebuilt only if the profile roster has it */ }
     }
   }
+  for (const k of IDENTITY_HOLD) delete profiles[k];
   return profiles;
 }
+/** owner 2026-12-16: keys whose feed mixes two people. They get no shard (the box reads "no priced matches on record")
+ *  until the identity is sorted: 2851 "S. Johnson" (23) carries Steve Johnson's 2021-24 ATP matches in api-tennis. */
+const IDENTITY_HOLD = new Set(['2851']);
 
 /** The archive-name → player join (TEN-263 §2c alias table first, then the full key, then a unique surname + initials
  *  prefix), gated by the identity gate (founder 2026-10-18, td-identity.js). Returns { resolve, resolveAt, idGate }. */
@@ -365,6 +380,15 @@ function makeResolver(root, profiles) {
 
   const byKey = new Map();
   byFullKey.forEach((e) => byKey.set(String(e.key), e));
+  // every roster player the archive name could be (surname + compatible initials), one entry per player
+  function candidatesOf(k) {
+    const seen = new Set();
+    return (bySurname.get(k.surname) || []).filter((c) => {
+      const a = c.k.initials; const b = k.initials;
+      if (!(a && b && (a.startsWith(b) || b.startsWith(a))) || seen.has(c.key)) return false;
+      seen.add(c.key); return true;
+    });
+  }
   function resolve(archiveName) {
     // TEN-263 §2c: the shared alias/block table first (build-odds-performance.js).
     const ov = archiveOverride(archiveName);
@@ -373,16 +397,24 @@ function makeResolver(root, profiles) {
     if (!k) return null;
     const exact = byFullKey.get(fullKey(k));
     if (exact) return exact;
-    const cands = (bySurname.get(k.surname) || []).filter((c) => {
-      const a = c.k.initials; const b = k.initials;
-      return a && b && (a.startsWith(b) || b.startsWith(a));
-    });
+    const cands = candidatesOf(k);
     return cands.length === 1 ? cands[0] : null;
   }
 
   // founder ruling 2026-10-18 (the Martín mix-up): one identity gate on every Tennis-Data name join (td-identity.js)
   const idGate = buildIdentityGate(root, new Map(Object.entries(profiles).map(([k, p]) => [k, p && p.name])));
-  const resolveAt = (archiveName, date, opp) => { const h = resolve(archiveName); return h && idGate && date && !idGate.allow(h.key, archiveName, date, opp) ? null : h; };   // opp: the row's other side (gate rule 4)
+  // owner 2026-12-16: a shared archive name ("Martin A." = Andres Martin or Andrej Martin) whose first pick the gate refuses
+  // goes to the ONE other namesake the gate allows on that row (his own career history holds the match), never a guess
+  // between two (both allowed: "Tsitsipas P." stays unjoined). An alias/block row never falls through.
+  const resolveAt = (archiveName, date, opp) => {   // opp: the row's other side (gate rule 4)
+    const h = resolve(archiveName);
+    if (!idGate || !date) return h;
+    if (h && idGate.allow(h.key, archiveName, date, opp)) return h;
+    if (archiveOverride(archiveName)) return null;
+    const k = keyFromArchiveName(archiveName);
+    const ok = k ? candidatesOf(k).filter((c) => (!h || c.key !== h.key) && idGate.allow(c.key, archiveName, date, opp)) : [];
+    return ok.length === 1 ? ok[0] : null;
+  };
   return { resolve, resolveAt, idGate };
 }
 

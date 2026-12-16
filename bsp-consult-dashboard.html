@@ -23625,19 +23625,57 @@ function pp2DbJoinAfterPaint(key){
 // match-closes/{key}.json: Pinnacle captured, Tennis-Data Pinnacle, Tennis-Data Bet365, Bet365 captured; one book,
 // both sides). pp2ClosesOf hands the module the shard's identity so its memo rebuilds when the shard lands
 // (loadPp2Closes repaints). Display only: the module gives these rows no P&L.
-window.pp2ClosesOf = key => _fhCl[String(key == null ? '' : key)] || null;
+// owner 2026-12-16: a player with NO closes shard (match-closes/{key}.json answers 404 — J. Thompson) still has the Database
+// join, which needs no shard; a missing shard read as "not loaded" left every row it alone prices a dash for good (Thompson ·
+// Fast courts · Adelaide 2 2023 Q v M. Ymer: the Database holds 2.25 / 1.68). Once the shard has ANSWERED, an absent one
+// reads as an empty shard; only a shard still loading (or a network error, retried) stays null.
+window.pp2ClosesOf = key => pp2ClosesFor(String(key == null ? '' : key));
+const PP2_NO_CLOSES = Object.freeze({ rows: Object.freeze([]), cap: Object.freeze([]) });
+const pp2ClosesFor = k => _fhCl[k] || (k in _fhCl ? PP2_NO_CLOSES : null);
+// the profile's book names (SHEET_BOOK): Pinnacle (approx.) is never 'pinnacle', our archive's close keeps its source
+function pp2BookName(r){
+  return r.book === 'A' ? (r.src === 'oth' ? 'other-approx' : r.src === 'od10' ? 'pinnacle-approx-od10' : r.src === 'te' ? 'pinnacle-approx-te' : r.src === 'sch' ? 'pinnacle-approx-sched' : r.src === 'early' ? 'pinnacle-early' : 'pinnacle-approx')
+    : r.book === 'P' ? (r.src === 'hist' ? 'pinnacle-history' : r.src === 'cap' ? 'pinnacle-capture' : r.src === 'tec' ? 'pinnacle-te' : 'pinnacle') : r.src === 'atb' ? 'bet365-approx-at' : r.src === 'teb' ? 'bet365-approx-te' : 'bet365';
+}
 // The Database join's identity once it is ready (null before): the module's spine memo keys on it, since
 // pp2CareerClose prices through it and the join lands after the profile's first paint.
 window.pp2DbJoinOf = () => (_sfDbJoinSt === 'ready' ? _sfDbJoin : null);
 window.pp2CareerClose = function (key, x){
-  const k = String(key == null ? '' : key), cl = _fhCl[k];
+  const k = String(key == null ? '' : key), cl = pp2ClosesFor(k);
   if (!cl || !x || x.walkover) return null;
   const r = meRowFromCareer(x, cl, k, '', 0);
   if (r.wo || r.price == null || r.oppPrice == null) return null;
-  // the profile's book names (SHEET_BOOK): Pinnacle (approx.) is never 'pinnacle', our archive's close keeps its source
-  const book = r.book === 'A' ? (r.src === 'oth' ? 'other-approx' : r.src === 'od10' ? 'pinnacle-approx-od10' : r.src === 'te' ? 'pinnacle-approx-te' : r.src === 'sch' ? 'pinnacle-approx-sched' : r.src === 'early' ? 'pinnacle-early' : 'pinnacle-approx')
-    : r.book === 'P' ? (r.src === 'hist' ? 'pinnacle-history' : r.src === 'cap' ? 'pinnacle-capture' : r.src === 'tec' ? 'pinnacle-te' : 'pinnacle') : r.src === 'atb' ? 'bet365-approx-at' : r.src === 'teb' ? 'bet365-approx-te' : 'bet365';
-  return { price: r.price, oppPrice: r.oppPrice, book, src: r.src };
+  return { price: r.price, oppPrice: r.oppPrice, book: pp2BookName(r), src: r.src };
+};
+// owner 2026-12-16: a Record per tournament row whose match the career history does not hold (the first week of 2019:
+// Medvedev · Brisbane 2019 R16 v A. Murray) has no career row to price, yet the Database join holds it (1.90). The profile
+// asks the join directly with the row's own date, result, round and opponent — the same one price per match, display only.
+// An UNDATED row (a qualifying or team-event match the career history does not hold: Bergs · US Open 2022 Q v Z. Zhang) gives
+// its season instead: the join is asked once a week through that season with the row's own round and result (the join
+// checks both, and reads a match up to about two weeks either side), and the row takes the price only when exactly ONE
+// match answers — never one of the dates the profile already holds for that opponent (`taken`). Cached per join.
+const _pp2DbYearMemo = { j: null, m: new Map() };
+window.pp2DbPriceOf = function (key, name, m){
+  if (!m || typeof sfDbPxRows !== 'function') return null;
+  const k = String(key == null ? '' : key);
+  const ask = vs => sfDbPxRows(k, name || '', vs);
+  const out = d => (d && d.price != null && d.oppPrice != null ? { price: d.price, oppPrice: d.oppPrice, book: pp2BookName(d) } : null);
+  if (m.date) return out(ask([{ date: m.date, won: !!m.won, round: m.round || '', opp: m.opp }])[0]);
+  const y = Number(m.year);
+  if (!isFinite(y) || !m.round || _sfDbJoinSt !== 'ready') return null;
+  if (_pp2DbYearMemo.j !== _sfDbJoin) { _pp2DbYearMemo.j = _sfDbJoin; _pp2DbYearMemo.m.clear(); }
+  const mk = [k, y, m.opp, m.round, m.won ? 1 : 0, (m.taken || []).join(',')].join('|');
+  if (_pp2DbYearMemo.m.has(mk)) return _pp2DbYearMemo.m.get(mk);
+  const v = (date) => ({ date, won: !!m.won, round: m.round, opp: m.opp });
+  const pk = d => (d ? d.price + '/' + d.oppPrice : null);
+  const taken = new Set(ask((m.taken || []).map(v)).map(pk).filter(Boolean));
+  const weeks = [];
+  for (let t = Date.UTC(y, 0, 1); new Date(t).getUTCFullYear() === y; t += 7 * 864e5) weeks.push(new Date(t).toISOString().slice(0, 10));
+  const hits = {};
+  ask(weeks.map(v)).forEach(d => { const p = pk(d); if (p && !taken.has(p)) hits[p] = d; });
+  const ps = Object.keys(hits), res = ps.length === 1 ? out(hits[ps[0]]) : null;
+  _pp2DbYearMemo.m.set(mk, res);
+  return res;
 };
 // TEN-384 · founder ruling (2026-10-05): the Market edge box and tiles draw COMPLETE on first
 // paint — no "—" / "no priced matches on record" that fills in a moment later. The box reads the

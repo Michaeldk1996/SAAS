@@ -496,7 +496,7 @@ function reconcileLegacy(profiles, identity, countryToIoc, log) {
 // (our API players are current, so the latest-extending TML identity wins) with a
 // >=4yr separation guard so two genuinely co-active people are never merged. A
 // still-ambiguous case is dropped, never guessed.
-function reconcile(profiles, identity, countryToIoc, log) {
+function reconcile(profiles, identity, countryToIoc, log, atpIds = loadAtpIds()) {
   const c2i = (countryToIoc && Object.keys(countryToIoc).length) ? countryToIoc : COUNTRY_TO_IOC;
   const idSig = new Map();     // tmlId -> { initial, set, canon, maxYear, iocs }
   const byCanon = new Map();   // canon -> [tmlId]
@@ -589,7 +589,23 @@ function reconcile(profiles, identity, countryToIoc, log) {
     if (usedFull) viaFull++; else if (usedInit) viaInit++; else if (usedSubset) viaSubset++; else if (wasMulti) viaDisambig++;
   }
   if (log) log(`  Reconciled ${matched} players to TML (+${viaFull} full-token-set, +${viaInit} multi-initial, +${viaSubset} subset, +${viaDisambig} disambiguated; collisions ${collided}, unmatched ${unmatched}).`);
+  // owner 2026-12-16 (S. Johnson): the player's ATP id in player-atp-aliases.json outranks the name match. A name match to
+  // another id is someone else (key 2851, born ~2003, was given Steve Johnson's J386 archive 2010-21): he moves to his own
+  // id when the archive holds it, else gets no archive rows. Every reconcile() caller gets this.
+  const ids = atpIds || {};
+  for (const [apiKey, tmlId] of [...apiToTml]) {
+    const own = ids[String(apiKey)];
+    if (!own || String(own).toUpperCase() === String(tmlId).toUpperCase()) continue;
+    const ownId = [...identity.keys()].find((id) => String(id).toUpperCase() === String(own).toUpperCase());
+    if (ownId !== undefined) apiToTml.set(apiKey, ownId); else apiToTml.delete(apiKey);
+    if (log) log(`  Archive identity: ${apiKey} name-matched ${tmlId}, ATP id ${own}: ${ownId !== undefined ? 'moved to ' + ownId : 'no archive rows'}.`);
+  }
   return apiToTml;
+}
+let _atpIds;
+function loadAtpIds() {
+  if (_atpIds === undefined) { try { _atpIds = JSON.parse(fs.readFileSync(path.join(__dirname, 'player-atp-aliases.json'), 'utf8')); } catch (e) { _atpIds = {}; } }
+  return _atpIds;
 }
 
 // Per-player ATP match list from the Sackmann archive for [minYear, maxYear],

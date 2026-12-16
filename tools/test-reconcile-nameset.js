@@ -35,8 +35,8 @@ function neg(name, fn) {
 function ident(names, ioc, maxYear) {
   return { key: null, names: new Map(names.map((n) => [n, 1])), iocs: new Set([ioc]), maxYear };
 }
-function run(profiles, identityEntries) {
-  return reconcile(profiles, new Map(identityEntries), {});
+function run(profiles, identityEntries, atpIds = {}) {
+  return reconcile(profiles, new Map(identityEntries), {}, null, atpIds);   // fixtures: never the live ATP-id table
 }
 
 console.log('\n── signatures ──────────────────────────────────────────────────');
@@ -165,6 +165,24 @@ check('tier 1 still wins where it applies, and the new tiers never re-point it',
 check('a name no tier can place stays UNMATCHED rather than falling through', () => {
   const m = run({ 4: { name: 'Q. Z. Nobody', country: 'World' } }, GALAN_TML);
   assert.strictEqual(m.has('4'), false);
+});
+
+console.log('\n── ATP id outranks the name match (owner 2026-12-16, S. Johnson) ──');
+
+const JOHNSON_TML = [['J386', ident(['Steve Johnson'], 'USA', 2021)], ['J0F2', ident(['Sam Johnson'], 'USA', 2026)]];
+check('a name match to another ATP id moves to the player\'s own id when the archive holds it', () => {
+  const m = run({ 2851: { name: 'S. Johnson', country: 'USA' } }, [JOHNSON_TML[0]], {});
+  assert.strictEqual(m.get('2851'), 'J386');   // control: with no ATP id, the name match stands
+  const m2 = run({ 2851: { name: 'S. Johnson', country: 'USA' } }, JOHNSON_TML, { 2851: 'j0f2' });
+  assert.strictEqual(m2.get('2851'), 'J0F2');
+});
+check('a name match to another ATP id the archive lacks gets no archive rows', () => {
+  const m = run({ 2851: { name: 'S. Johnson', country: 'USA' } }, [JOHNSON_TML[0]], { 2851: 'J0F2' });
+  assert.strictEqual(m.has('2851'), false);
+});
+check('a name match that agrees with the ATP id is untouched', () => {
+  const m = run({ 2851: { name: 'S. Johnson', country: 'USA' } }, [JOHNSON_TML[0]], { 2851: 'J386' });
+  assert.strictEqual(m.get('2851'), 'J386');
 });
 
 console.log(`\n================================================================\nPASS ${pass}   FAIL ${fail}`);
