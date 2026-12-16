@@ -526,12 +526,16 @@ test('Q8: two meetings with one opponent in an edition resolve by round; a profi
   // TEN-402: the Head to Head page holds the list in the tournament-history shard cache, not on the profile record —
   // the vote reads it there too (Zverev, Roland Garros 2016–2021 resolved on the profile but not on the H2H card)
   PPW.playerProfiles.players['1'] = prof; S.thShards['1'] = prof.tournamentHistory; PPW.marketEdge['1'] = { matches: [] };
+  // the Database-date fallback (founder 2026-12-15) would date these rows by round and event on its own; off here, so the
+  // round rule and the alias vote are what this test reads (the fallback has its own test in test-ten402-b.mjs)
+  const dbFind0 = H2HPage.dbFind; H2HPage.dbFind = null;
   const v0 = PPW.PlayerProfileV2._internals.tournViews(prof)[0];
   assert.equal(v0.pinN, 5, 'the shard cache alone: the renamed event still joins by the voted alias');
   delete S.thShards['1']; S.profiles['1'] = prof;
   const v = PPW.PlayerProfileV2._internals.tournViews(prof)[0];
   assert.equal(v.pinN, 5, 'every row resolved: the two A. B meetings by round, the renamed event by the voted alias');
   assert.equal(v.pinTxt, tabU);
+  H2HPage.dbFind = dbFind0;
   S.dbJoin = null;
   delete S.chShards['1']; delete S.fhCl['1']; delete S.profiles['1'];
 });
