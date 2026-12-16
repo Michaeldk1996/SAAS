@@ -1,8 +1,8 @@
 {
  "_meta": {
   "task": "TEN-103 — api-tennis-native DNA ratings; TEN-319 — daily rebuild off the deployed roster, true percentiles",
-  "generatedAt": "2026-12-15T14:25:26.840Z",
-  "source": "api-tennis box scores, ATP main-tour singles (event_type 265), 2024-03-06..2026-12-15 — NO Sackmann/TML",
+  "generatedAt": "2026-12-16T02:37:09.759Z",
+  "source": "api-tennis box scores, ATP main-tour singles (event_type 265), 2024-03-06..2026-12-16 — NO Sackmann/TML",
   "scopes": {
    "last52": "matches within 364d of player's most-recent match (last52From..latestMatch)",
    "sinceBase": "all data since 2024-03-06 (shown as \"Since Mar 2024\")"
@@ -18,7 +18,7 @@
   "roster": {
    "source": "deployed",
    "from": "player-index.json hasProfile (names: player-profiles.json, else profiles/<key>.json)",
-   "fetchedAt": "2026-12-15T13:53:21.011Z",
+   "fetchedAt": "2026-12-15T23:49:33.102Z",
    "players": 747
   },
   "rosterSize": 747,
@@ -6874,8 +6874,8 @@
    }
   },
   "ingest": {
-   "windows": 145,
-   "windowsFetched": 145,
+   "windows": 146,
+   "windowsFetched": 146,
    "windowsReused": 0,
    "emptyWindowsFetched": [
     "2024-11-27",
@@ -6885,14 +6885,15 @@
     "2025-12-03",
     "2025-12-10",
     "2025-12-24",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-16"
    ],
    "fixturesSeen": 12840,
    "playerMatchesIngested": 21936,
    "playerMatchesWithoutSurface": 626,
    "distinctPlayersInCorpus": 744
   },
-  "wallClockMs": 44192
+  "wallClockMs": 41898
  },
  "players": [
   {
