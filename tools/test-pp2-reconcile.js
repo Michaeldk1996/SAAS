@@ -147,6 +147,10 @@ console.log(`  ····  profile store: ${STORE_WORD.toUpperCase()}${BUILT ? ` (
 // tournament-history-index.json, read from profiles/<key>.json when he is not in the eager file. The eager file is
 // today's board + opponents (all built profiles only off-season), so walking it alone made their floors track the
 // board: 7 Dec 2026 the season restarted with 172 eager players and both floors failed on unchanged data.
+// Off-season (owner 2026-12-16): the eager roster is the board's players, 91 on 16 Dec with no tour events, so a fixed
+// "> 100" read a quiet week as a roster that did not load and held every publish. The walk must still cover the roster
+// that loaded: over 100 as before when 112+ load, else 90% of it, never under 50 (an empty walk stays red).
+const WALK_FLOOR = Math.max(50, Math.min(101, Math.ceil(0.9 * Object.keys(PLAYERS).length)));
 // Fail-closed like the hydrate above: a player that will not load aborts, never a shorter walk.
 const WIDE = (() => {
   const index = DEPLOYED.tournamentHistoryIndex() || {};
@@ -4606,7 +4610,7 @@ check('the ledger rate is taken over exactly the rows its strip draws', () => {
       `${p.name}: headline says ${m[2]} matches but the strip draws ${n}`);
     checked++;
   }
-  assert(checked > 100, `only ${checked} players had a ledger to check`);
+  assert(checked >= WALK_FLOOR, `only ${checked} players had a ledger to check (floor ${WALK_FLOOR})`);
   assert(over > 0, 'no player exceeded the cap — the over-cap branch went untested');
   console.log(`        ${checked} ledgers agree with their strip (${over} of them over the ${I.LEDGER_CAP}-row cap)`);
 });
@@ -7040,7 +7044,7 @@ check('Q2 round 2 · box pick == insights positive card, for EVERY player', () =
     // 8 of them under a DASHED tile — a green card contradicting the box.
     zeroCards += ids.filter(id => byId.get(id) && byId.get(id).gap === 0).length;
   }
-  assert(checked > 100, `only ${checked} players exercised — the roster did not load`);
+  assert(checked >= WALK_FLOOR, `only ${checked} players exercised — the roster did not load (floor ${WALK_FLOOR})`);
   assert(negSurface > 0, 'no player carried a surface card — the negative-surface path is dead');
   assert(zeroCards === 0,
     `${zeroCards} zero-gap card(s) rendered — a split sitting exactly at his own rate `
@@ -7081,7 +7085,7 @@ check('Q1 · one baseline — box == column == every insight card, roster-wide',
       }
     }
   }
-  assert(n > 100, `only ${n} players had a baseline — the check is vacuous`);
+  assert(n >= WALK_FLOOR, `only ${n} players had a baseline — the check is vacuous (floor ${WALK_FLOOR})`);
   assert(cards > 500, `only ${cards} cards walked — the card half is vacuous`);
   console.log(`        ${n} players, ${cards} cards, max |box − column| = ${maxDelta.toExponential(1)}pp`);
 });
