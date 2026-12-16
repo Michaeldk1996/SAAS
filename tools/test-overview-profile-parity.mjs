@@ -240,7 +240,8 @@ ok('deployed roster: every player, every tier, Overview = profile', () => {
   const store = require('./deployed-store.js').playerProfiles();
   if (store.source === 'committed') { console.log(`    SKIPPED (not passed): no deployed store — ${store.drift && store.drift.why}`); return; }
   const players = Object.entries(store.players).filter(([, p]) => Array.isArray(p.careerByYear) && p.careerByYear.length);
-  assert.ok(players.length >= 100, `a roster of ${players.length} players is not a roster`);
+  // owner 2026-12-16: 80, not 100: the off-season board falls to ~91 overnight and blocked every publish
+  assert.ok(players.length >= 80, `a roster of ${players.length} players is not a roster`);
   const bad = [];
   let indoorN = 0, unknownN = 0;
   for (const [k, p] of players) for (const t of TIERS) {
