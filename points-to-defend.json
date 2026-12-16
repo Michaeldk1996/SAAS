@@ -1,11 +1,11 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-15T13:27:40.139Z",
- "asOf": "2026-12-15",
+ "generatedAt": "2026-12-16T01:29:57.773Z",
+ "asOf": "2026-12-16",
  "sources": {
   "fixtures": "api-tennis get_fixtures (event_type_key 265), per prior edition",
   "playerIndex": {
-   "fetchedAt": "2026-12-15T12:51:30.387Z",
+   "fetchedAt": "2026-12-15T23:49:42.676Z",
    "source": "api-tennis get_standings (ATP)"
   },
   "draws": {
@@ -13,7 +13,7 @@
   },
   "entryLists": {
    "snapshots": 1,
-   "latestGeneratedAt": "2026-12-14T10:23:23Z"
+   "latestGeneratedAt": "2026-12-15T16:21:45Z"
   },
   "pointsTable": "2026 ATP Official Rulebook §9.03 G.5 (Singles Point table), p.272-273"
  },
@@ -2338,9 +2338,12 @@
      "dropDate": "2027-01-18",
      "byeCorrected": false,
      "flags": [],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "order": 3,
@@ -2460,9 +2463,12 @@
      "dropDate": "2027-01-18",
      "byeCorrected": false,
      "flags": [],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "order": 8,
@@ -2508,9 +2514,12 @@
      "flags": [
       "qualifier-bonus"
      ],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "order": 10,
@@ -2749,9 +2758,12 @@
      "flags": [
       "bye-first-round-correction"
      ],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "playerKey": "1906",
@@ -2795,9 +2807,12 @@
      "flags": [
       "bye-first-round-correction"
      ],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "playerKey": "2848",
@@ -7433,9 +7448,12 @@
      "dropDate": "2027-02-01",
      "byeCorrected": false,
      "flags": [],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "order": 127,
@@ -9482,9 +9500,12 @@
      "flags": [
       "qual-early-zero"
      ],
-     "status": "Not entered",
-     "statusBasis": "not-on-entry-list",
-     "statusInferred": false
+     "status": "Entered",
+     "statusBasis": "entry-list-draw-not-released",
+     "statusInferred": false,
+     "listSections": [
+      "Main Draw"
+     ]
     },
     {
      "playerKey": "1739",
@@ -10103,203 +10124,203 @@
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "431": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "438": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "824": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "825": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1093": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1101": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1103": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1105": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1106": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1192": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1335": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1900": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1902": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1925": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1980": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2002": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2832": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2838": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2978": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2981": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2986": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8926": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9225": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9514": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10520": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "15184": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "40058": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "55858": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "hongkong-2027": {
@@ -10308,217 +10329,217 @@
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "427": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "430": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "435": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "436": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "796": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1057": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1064": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1066": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1079": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1083": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1335": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1766": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1852": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1895": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2083": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2112": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2169": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2227": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2840": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2844": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2847": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2848": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2849": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2972": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2978": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9210": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10884": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "13091": {
     "sections": [
      "Alternates & Reserves"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39864": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-11T11:52:57Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "89121": {
     "sections": [
      "Qualifying"
     ],
     "firstSeen": "2026-12-06T03:39:07Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "unitedcup-2027": {
@@ -10527,303 +10548,394 @@
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "372": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "409": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "437": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "440": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "557": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "566": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "591": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "818": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "977": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-12T12:04:38Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1092": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1242": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1304": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1754": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1758": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1759": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1764": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1906": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1966": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2001": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2073": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2502": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2735": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2841": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2959": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2973": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "3317": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "3319": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "5771": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "5979": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "6011": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8174": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8896": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10148": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10869": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "15199": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "19218": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "28615": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39002": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39675": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39913": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "50323": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "adelaide-2027": {
+   "358": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "427": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "431": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "435": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1064": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1066": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1104": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1105": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1192": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1852": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1905": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1925": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
    "2842": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "2972": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "3317": {
     "sections": [
@@ -10831,6 +10943,20 @@
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
     "lastSeen": "2026-12-14T10:23:23Z"
+   },
+   "8174": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "10884": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "auckland-2027": {
@@ -10839,35 +10965,35 @@
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1103": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1894": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2838": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "68751": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "australianopenqualifying-2027": {
@@ -10876,7 +11002,7 @@
      "Qualifying"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   },
   "australianopen-2027": {
@@ -10885,707 +11011,728 @@
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "367": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "372": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "395": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "401": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "424": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "426": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "427": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "430": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "431": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "434": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "435": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "436": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "437": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "438": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "767": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "796": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "824": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "825": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "902": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "949": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1057": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1064": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1066": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1067": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1079": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1083": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1086": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1093": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1096": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1099": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1101": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1103": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1104": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1105": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1106": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1192": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1308": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1335": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1759": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1764": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1766": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1771": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1852": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1894": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1895": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1900": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1902": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1905": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1906": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1925": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "1926": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "1980": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2002": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2073": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2083": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2112": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2167": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2169": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2227": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2382": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2677": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2831": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2832": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2838": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2840": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2841": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2842": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2844": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2846": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2847": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2848": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2849": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2959": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2972": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2973": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2978": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2981": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2982": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "2986": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "3317": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8174": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8781": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "8926": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9210": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9225": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9514": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9515": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "9608": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10070": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10148": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10520": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10869": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "10884": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "12951": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "13091": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "15184": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "15270": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-02T17:57:48Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39864": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "39913": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "40058": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
    },
    "50323": {
     "sections": [
      "Main Draw"
     ],
     "firstSeen": "2026-12-09T07:25:18Z",
-    "lastSeen": "2026-12-14T10:23:23Z"
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "68751": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
+   },
+   "76018": {
+    "sections": [
+     "Main Draw"
+    ],
+    "firstSeen": "2026-12-15T16:21:45Z",
+    "lastSeen": "2026-12-15T16:21:45Z"
    }
   }
  }
