@@ -1,18 +1,30 @@
 {
- "generatedAt": "2026-12-16T03:09:16.378Z",
+ "generatedAt": "2026-12-16T14:39:07.090Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 371,
+   "items": 376,
    "byType": {
-    "digest": 74,
-    "quote": 297
+    "quote": 301,
+    "digest": 75
    },
-   "latestTimestamp": "2026-12-15T17:06:57.000Z",
-   "updatedAt": "2026-12-16T03:09:16.378Z"
+   "latestTimestamp": "2026-12-16T12:23:29.000Z",
+   "updatedAt": "2026-12-16T14:39:07.090Z"
+  },
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 67,
+   "byType": {
+    "instagram": 67
+   },
+   "latestTimestamp": "2026-12-16T10:28:01+0000",
+   "updatedAt": "2026-12-16T14:39:07.090Z"
   },
   {
    "key": "2793",
@@ -28,18 +40,6 @@
    },
    "latestTimestamp": "2026-12-13T23:59:02.441Z",
    "updatedAt": "2026-12-15T02:40:02.423Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 59,
-   "byType": {
-    "instagram": 59
-   },
-   "latestTimestamp": "2026-12-13T18:48:32+0000",
-   "updatedAt": "2026-12-15T07:08:30.010Z"
   },
   {
    "key": "mto",
@@ -208,6 +208,195 @@
  ],
  "latest": [
   {
+   "id": "quote-9c58447208708b",
+   "type": "quote",
+   "playerId": "39913",
+   "opponentId": null,
+   "player": "A. Blockx",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-16T12:23:29.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I don't see why I should convince myself that it's not possible … I can become a force of nature. And with the serve…",
+   "originalText": "Non vedo perché dovrei convincermi che non sia possibile … Posso diventare una forza della natura. E con il servizio…",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/16/blockx-senza-paura-e-fattibile-raggiungere-il-livello-di-sinner-e-alcaraz/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On reaching Sinner and Alcaraz's level",
+   "settingTried": true,
+   "sourceHash": "616723fc71ce5d7f",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "ig-18172127446484198",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "team",
+   "playerId": "1313",
+   "player": "Peliwo",
+   "timestamp": "2026-12-16T10:28:01+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Very excited to officially be a part of the team. Great gear and even better people.",
+   "originalText": "Very excited to officially be a part of the toroline team 🐟🎣 Great gear and even better people #a5spin",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhAY3t8mDke/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "3bbe88f720d047ec",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "digest-23014ea65d8974",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2072",
+   "player": "J. Sinner",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-16T07:00:00.000Z",
+   "members": [
+    "quote-3fc47f81e4c74c",
+    "quote-4ab652f0826219"
+   ],
+   "memberHash": "e2cd056d25d9cffb",
+   "digestedAt": "2026-12-16T14:14:15.459Z",
+   "blocks": [
+    {
+     "label": "on his dream Formula 1 team",
+     "text": "Being Italian, I would definitely have to choose an Italian team. Maybe I would pick Jack Draper. We get along very well and I have a feeling that he would be very good at F1.",
+     "from": [
+      "quote-3fc47f81e4c74c"
+     ]
+    },
+    {
+     "label": "on his tennis idols Federer and Nadal",
+     "text": "Of course, Roger Federer was my idol. His elegant and classy game is wonderful. I also liked Rafael Nadal very much for his passion and fighting spirit.",
+     "from": [
+      "quote-4ab652f0826219"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "40bc9c7ef14ea0f0",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-3fc47f81e4c74c",
+   "type": "quote",
+   "playerId": "2072",
+   "opponentId": null,
+   "player": "J. Sinner",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-16T07:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Being Italian, I would definitely have to choose an Italian team. Maybe I would pick Jack Draper. We get along very well and I have a feeling that he would be very good at F1,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/jannik-sinner-picks-jack-draper-as-his-dream-formula-1-teammate-and-hints-at-ferrari",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his dream Formula 1",
+   "settingTried": true,
+   "sourceHash": "8d78863eb7102c62",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-4ab652f0826219",
+   "type": "quote",
+   "playerId": "2072",
+   "opponentId": null,
+   "player": "J. Sinner",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-16T07:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Of course, Roger Federer was my idol. His elegant and classy game is wonderful. I also liked Rafael Nadal very much for his passion and fighting spirit,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/jannik-sinner-picks-jack-draper-as-his-dream-formula-1-teammate-and-hints-at-ferrari",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "7ac754e3d9c886d2",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "topic": "On his tennis idols Federer and Nadal",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-2a65e19a5a293b",
+   "type": "quote",
+   "playerId": "1894",
+   "opponentId": null,
+   "player": "T. Paul",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-16T05:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Absolutely, absolutely. But it's nice. Obviously Coco brings a lot of people wherever she goes, so it's nice having y'all's support out here,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/tennis-news/coco-always-carries-tommy-paul-explains-why-playing-alongside-coco-gauff-makes-his-job-considerably-easier",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On nerves playing mixed doubles with Coco Gauff",
+   "setting": "after his mixed doubles win at World Team Tennis",
+   "sourceHash": "4aa93ec8e045f9df",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "digest-d4bb4186f91d83",
    "type": "digest",
    "version": 1,
@@ -311,9 +500,12 @@
    "sourceUrl": "https://www.ubitennis.com/blog/2026/12/15/sinner-il-titolo-a-cui-tengo-di-piu-come-chiedere-a-un-genitore-il-figlio-preferito/",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "9ff1899da1e52b1e",
-   "publishedAt": "2026-12-16T03:09:16.378Z",
    "topic": "On admiring Federer and Edberg's game",
+   "setting": "in an interview in Milan",
+   "sourceHash": "e9008301ff9be8f3",
+   "publishedAt": "2026-12-16T03:09:16.378Z",
+   "revisedAt": "2026-12-16T14:39:07.090Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -624,9 +816,12 @@
    "sourceUrl": "https://as.com/tenis/mas_tenis/auger-aliassime-y-la-diferencia-entre-sinner-y-alcaraz-puede-llegar-a-un-nivel-que-nadie-mas-puede-f202612-n/",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "fbdb61b7ca3ae383",
-   "publishedAt": "2026-12-15T07:08:30.010Z",
    "topic": "On Carlos Alcaraz's natural talent",
+   "setting": "in an interview on a tennis podcast",
+   "sourceHash": "59bf06112a984619",
+   "publishedAt": "2026-12-15T07:08:30.010Z",
+   "revisedAt": "2026-12-16T14:39:07.090Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -748,6 +943,26 @@
    "revisedAt": "2026-12-15T02:40:02.423Z",
    "revision": 22,
    "file": "news-ticker/2793-2026.json"
+  },
+  {
+   "id": "ig-17951370897362514",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "9035",
+   "player": "Soto",
+   "timestamp": "2026-12-13T23:22:04+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "2026 is coming to a close, a year of a lot of learning on and off the court, of personal growth and of challenges that have helped me keep moving forward.\n\nThere were high moments and other difficult ones, but always with my head held high, learning from every experience and looking to the future with excitement. I take away what I've learned and the support of those who have been by my side on this journey.\n\nTomorrow the 2027 pre-season begins. Time to keep working with more desire than ever and with the conviction that there is still a lot to build.",
+   "originalText": "Se va cerrando el 2026, un año de mucho aprendizaje dentro y fuera de la cancha, de crecimiento personal y de desafíos que me han ayudado a seguir avanzando.\n\nHubo momentos altos y otros difíciles, pero siempre con la frente en alto, aprendiendo de cada experiencia y mirando el futuro con ilusión. Me quedo con lo aprendido y con el apoyo de quienes han estado a mi lado en este camino.\n\nMañana comienza la pretemporada 2027. A seguir trabajando con más ganas que nunca y con la convicción de que todavía hay mucho por construir. 💪🎾",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dg6DETIkSCE/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "7a500a14bd2b77d9",
+   "publishedAt": "2026-12-16T14:39:07.090Z",
+   "file": "news-ticker/instagram-2026.json"
   },
   {
    "id": "digest-125d16bd66a71d",
@@ -1425,407 +1640,6 @@
    "sourceHash": "2aa6c248c5c9f571",
    "publishedAt": "2026-12-13T20:02:32.510Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "conditions-2793-2026-12-12",
-   "type": "conditions",
-   "category": "Conditions",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "timestamp": "2026-12-13T06:41:42.123Z",
-   "timestampKind": "observed (last match of the day)",
-   "text": "Next Gen Finals after 14 matches: service games held 81%, first-serve points won 75%, 12.4 aces a match, 0 of 50 sets to a tiebreak. Indoors.",
-   "basis": "our box scores this week; how-it-plays.json / event-hold.json for earlier editions and the tour",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "4fdf4649b3658a4c",
-   "publishedAt": "2026-12-12T20:21:36.106Z",
-   "revisedAt": "2026-12-15T02:40:02.423Z",
-   "revision": 37,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "quote-cbb27ede263a0c",
-   "type": "quote",
-   "playerId": "358",
-   "opponentId": null,
-   "player": "N. Borges",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-13T06:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Please, stop complaining.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/stan-wawrinkas-farewell-takes-hilarious-turn-as-nuno-borges-finds-himself-being-penalised-by-his-girlfriend",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "92d70c2c9a2644ed",
-   "publishedAt": "2026-12-13T20:02:32.510Z",
-   "topic": "On people complaining",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-33d5d0141b194a",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-13T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "The least important thing is the victories, … The most important thing is having them [family], having the process and mentality we all got. We're a team, but in a big world, we're united. It's really emotional and really satisying to work with them and to have that family, so that's the main reward.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/landaluce-blanch-next-gen-atp-finals-2026-final-sunday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On family mattering more than his victories",
-   "sourceHash": "a2263ced61e2a2ef",
-   "publishedAt": "2026-12-14T09:02:52.834Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-356616ff9e64d8",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-13T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "You were a pain in the a** in this tournament and this year, so I can’t imagine how good you are going to be in the next tournaments, … I wish you a lot of luck for 2027. I know you are going to do great. You are playing really good, so keep the work. Keep doing this well and be humble like you are. You are a great guy, so congratulations.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/landaluce-next-gen-atp-finals-2026-reaction-sunday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On congratulating and praising his opponent's season",
-   "sourceHash": "5aa565814e1896dc",
-   "publishedAt": "2026-12-14T09:02:52.834Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-523121e987183c",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-13T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Last year we had a bit of a problem. My grandma passed away during this tournament. But it is not to be sad, … We have to celebrate her. She was 100 years old. I am really proud of her, of the family she brought and I want you guys to give her a big round of applause.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/landaluce-next-gen-atp-finals-2026-reaction-sunday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his grandmother who died during last year's tournament",
-   "sourceHash": "e5d3e8d4a37a133b",
-   "publishedAt": "2026-12-14T09:02:52.834Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "report-12186216",
-   "type": "report",
-   "playerId": "17463",
-   "opponentId": "38839",
-   "player": "Dar. Blanch",
-   "opponent": "J. Kumstat",
-   "tournament": "Next Gen Finals",
-   "tournamentKey": "2793",
-   "season": "2026",
-   "stage": "main draw",
-   "round": "semi-finals",
-   "eventKey": "12186216",
-   "timestamp": "2026-12-12T21:32:39.789Z",
-   "timestampKind": "observed",
-   "observed": {
-    "endedAt": "2026-12-12T21:32:39.789Z"
-   },
-   "category": "Statistics",
-   "text": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.\n\nBlanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10\n\nKumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91",
-   "ms": {
-    "a": "Dar. Blanch",
-    "b": "J. Kumstat",
-    "sets": [
-     [
-      1,
-      4
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      4,
-      2
-     ]
-    ],
-    "rows": [
-     [
-      "Dominance ratio",
-      1.1,
-      0.91,
-      "dr"
-     ],
-     [
-      "Serve quality",
-      8.2,
-      8.9,
-      "1"
-     ],
-     [
-      "Unreturned serves",
-      36,
-      40,
-      "%"
-     ],
-     [
-      "1st serve in",
-      57,
-      63,
-      "%"
-     ],
-     [
-      "1st serve points won",
-      77,
-      81,
-      "%"
-     ],
-     [
-      "2nd serve points won",
-      66,
-      50,
-      "%"
-     ],
-     [
-      "Return quality",
-      6.2,
-      6,
-      "1"
-     ],
-     [
-      "Baseline points won",
-      33,
-      21,
-      "0"
-     ],
-     [
-      "Ratio W/UE",
-      1.54,
-      0.9,
-      "2"
-     ],
-     [
-      "Winners / point",
-      0.15,
-      0.2,
-      "2"
-     ],
-     [
-      "Unforced / point",
-      0.1,
-      0.22,
-      "2",
-      1
-     ]
-    ]
-   },
-   "baseText": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final.",
-   "rating": [
-    "Blanch: performance rating 7.6 | W: 20 / UE: 13 | DR: 1.10",
-    "Kumstat: performance rating 7.2 | W: 26 / UE: 29 | DR: 0.91"
-   ],
-   "shotStats": {
-    "p1": {
-     "performance": 7.2,
-     "serveQuality": 8.9,
-     "unreturnedPct": 40,
-     "firstInPct": 63,
-     "firstWonPct": 80,
-     "secondWonPct": 50,
-     "secondSpeed": 172,
-     "returnQuality": 6,
-     "fhWinners": 11,
-     "bhWinners": 4,
-     "fhUnforced": 18,
-     "bhUnforced": 8,
-     "forcedErrors": 20,
-     "baselineWon": 21,
-     "under9Won": 60,
-     "over9Won": 4,
-     "bpWon": [
-      1,
-      3
-     ],
-     "netWon": [
-      13,
-      19
-     ]
-    },
-    "p2": {
-     "performance": 7.6,
-     "serveQuality": 8.2,
-     "unreturnedPct": 36,
-     "firstInPct": 57,
-     "firstWonPct": 77,
-     "secondWonPct": 66,
-     "secondSpeed": 166,
-     "returnQuality": 6.2,
-     "fhWinners": 13,
-     "bhWinners": 2,
-     "fhUnforced": 4,
-     "bhUnforced": 8,
-     "forcedErrors": 25,
-     "baselineWon": 33,
-     "under9Won": 67,
-     "over9Won": 2,
-     "bpWon": [
-      2,
-      5
-     ],
-     "netWon": [
-      5,
-      9
-     ]
-    },
-    "postedAt": "2026-12-12T21:57:13.000Z",
-    "readAt": "2026-12-13T07:55:06.188Z",
-    "sourceName": "ATP broadcast match statistics (via @ATP_Entry)",
-    "sourceUrl": "https://x.com/ATP_Entry/status/2131871019480633370",
-    "agreed": "6 of 6 serve figures within 3 points of ours; set scores and break points equal",
-    "wue": {
-     "compared": 4,
-     "maxDiff": 0
-    }
-   },
-   "composed": {
-    "version": 4,
-    "rules": 8,
-    "at": "2026-12-12T20:10:00.000Z",
-    "sheetHash": "2046d164e669846c",
-    "status": "ok",
-    "model": "claude-opus-5-5",
-    "tries": 2,
-    "runs": 1,
-    "usage": {
-     "input": 37926,
-     "output": 3376,
-     "calls": 2
-    },
-    "retryWhy": [
-     "score \"3-3\" is not on the sheet"
-    ],
-    "body": "Blanch came from a set down to beat Kumstat 1–4, 4–1, 4–3, 4–2 in a close, patient semi-final at the Next Gen Finals, and reached his first tour-level final.\n\nKumstat had the better start. The first set stayed on serve until 2–1, then he broke for 3–1 and took it 4–1. Blanch answered in almost the same way in the second: he held until 2–1, broke for 3–1 and levelled the match at one set all.\n\nThe third set was the tightest of the four, and Blanch edged it 4–3. In the fourth both players held until 3–2. Then Blanch broke for 4–2, and the final was his.\n\nFor me, this was a win built on patience more than on big serving. Blanch won 77% of his first-serve points, after 89% against Schwaerzler in his last match. This time the free points were fewer, and he had to stay with Kumstat until his chances came. He stayed calm after losing the first set, and that made the difference in the end. It also fits his season: he arrived with the title in Tiburon and semi-finals in Fort Worth, Mauthausen and Sarasota.\n\nAll in all, there was very little between the two players, and his 1.10 dominance ratio shows how close it was. Next is the final."
-   },
-   "fields": {
-    "score": "1-4, 4-1, 4-3, 4-2",
-    "round": "semi-finals",
-    "retired": false,
-    "h2h": {
-     "a": 1,
-     "b": 0,
-     "n": 1
-    },
-    "facts": {
-     "fromSetDown": true
-    },
-    "winner": {
-     "aces": 5,
-     "winners": 20,
-     "unforcedErrors": 13,
-     "breakPointsSaved": 2,
-     "breakPointsFaced": 3,
-     "breakPointsSource": "box score"
-    },
-    "loser": {
-     "aces": 11,
-     "winners": 26,
-     "unforcedErrors": 29,
-     "breakPointsSaved": 3,
-     "breakPointsFaced": 5,
-     "breakPointsSource": "box score"
-    }
-   },
-   "sourceName": "Stennisfy match data (api-tennis box score and point-by-point)",
-   "sourceUrl": "pbp/12186216.json",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "325e3aab39312516",
-   "publishedAt": "2026-12-12T21:46:32.023Z",
-   "revisedAt": "2026-12-15T00:15:30.494Z",
-   "revision": 7,
-   "file": "news-ticker/2793-2026.json"
-  },
-  {
-   "id": "ig-18054259736817462",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "comeback",
-   "playerId": "567",
-   "player": "Nava",
-   "timestamp": "2026-12-12T21:30:11+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Happy to be back on court. See you soon",
-   "originalText": "Happy to be back on court🤟🏼see you soon",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/Dg3ReDumGCV/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "f949af1bf0ab217f",
-   "publishedAt": "2026-12-13T20:02:32.510Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
