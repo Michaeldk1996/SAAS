@@ -675,6 +675,13 @@ Supersedes the v3 values it restates. Reference = `Player Stat Boxes.dc.html` / 
   ("All time · All tiers · 985 matches" / "Last 52 weeks · …"); the period pill reads "All time" (was "Career").
 
 
+- **Match lists mark a result with a W / L letter (founder 2026-12-16, the site rule in CLAUDE.md; SUPERSEDES every
+  "8px square" / "W/L square" line in this file).** One builder, `resMark`: a green W or a red L in the 8px track the
+  square used (no column moved), in the ledger, the career drill, the tournament history box, the float boxes (court
+  speed, styles, calendar), the split lists, the MTO box and the Live trading list (its legend reads "W won the match
+  L lost the match"). A walkover keeps its letter, an unconfirmed row has none. The Derived lines drill keeps its LINE
+  badge (a line, not a result). The tiebreak list takes the letter too ("Won this tiebreak" = W; founder 2026-12-16). **Test:** `tools/test-pp2-reconcile.js` "the W/L
+  marker is … the letter" (and no square in the match list).
 - **Founder rulings 2026-12-10 (profile polish).**
   - **Event names in Recent form, the ledger and every drill group:** a tour-level match prints the site's one event name
     (`sfEventName`: ATP Finals, Vienna Open, Shanghai Masters); a Challenger / ITF row keeps its own (a Challenger in

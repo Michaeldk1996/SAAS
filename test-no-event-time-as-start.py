@@ -128,6 +128,7 @@ ALLOWED = {
         "// TEN-308: the ONE reader for an api-tennis `event_date` + `event_time` (the card's `date` +",  # header comment of the Berlin-wall reader (day bucket / displayed clock); not a start
     },
     'test-ten427-series.mjs': {  # pinned 2026-10-26 (live-flip-recorder)
+        "assert.deepEqual(['2026-10-10', '2026-10-11', '2026-10-12', '2026-10-09'].map(d => E.slateDayOf({ event_date: d, event_time: '14:00' }, '2026-10-10', '2026-10-11')), ['today', 'tomorrow', 'later', null]);",  # pinned 2026-12-17: a test fixture for the Series day bucket (which day a fixture is listed under); never a start
         "event_first_player: 'A. One', event_second_player: 'Opp ' + k, event_winner: won ? 'First Player' : 'Second Player', event_date: date, event_time: time,",  # test fixture / assertion; never a start in shipped code
         "const ctxOf = f => ({ date: f.event_date, time: f.event_time, eventKey: f.event_key, surface: 'hard', bestOf: 3, opponentArch: null, played: true });",  # test fixture / assertion; never a start in shipped code
         "event_first_player: 'A. One', event_second_player: 'Opp ' + k, event_winner: won ? 'First Player' : 'Second Player', event_date: date, event_time: '12:00',",  # test fixture / assertion; never a start in shipped code

@@ -1224,7 +1224,7 @@
           '<span style="font-size:12px;color:var(--text-soft);">' + esc(m.taken) + '</span>' +
         '</span>' +
         '<span style="display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;color:var(--text-soft);">' +
-          (m.won == null ? '' : '<span style="width:8px;height:8px;border-radius:2px;background:' + (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>') + esc(m.score) + '</span>' +
+          (m.won == null ? '' : resMark(!!m.won)) + esc(m.score) + '</span>' +
       '</div>';
     }).join('');
     return badge +
@@ -1892,8 +1892,7 @@
       (open ? 'background:' + LEDGER_OPEN_TONE + ';' : '') + sheetCursor() + '">' +
       '<span ' + (m.walkover ? 'data-pp2-wo-row="1" ' : '') + 'style="' + MONO + 'font-size:11.5px;color:var(--text-label);">' +
         woDateHtml(m, fmtDotDate(m.date)) + '</span>' +
-      '<span class="pp2-wl" style="width:8px;height:8px;border-radius:2px;background:' +
-        markerFill(m) + ';"></span>' +
+      resMark(m, { cls: 'pp2-wl' }) +
       '<span style="font-size:12.5px;font-weight:600;color:var(--text);min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap;">' +
         '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">' + esc(m.opponent ? surnameFirst(m.opponent) : DASH) + '</span>' +
         (m.walkover || m.wo ? woChipHtml() : '') + '</span>' +
@@ -1964,10 +1963,19 @@
   // Founder 2026-10-22 · the date cell of a walkover row carries "WO" under the date, as Flashscore prints it. `text` is
   // the date already formatted for the list; returns HTML.
   function woDateHtml(m, text) { return esc(text); }   // final 2026-11-26: the WO chip sits after the opponent's name (woChipHtml)
-  // The result marker's fill: a walkover keeps W / L (L for the player who withdrew); an unconfirmed row has none.
-  function markerFill(m) {
-    if (m && (m.unconf || m.unconfirmed)) return 'transparent';
-    return m && m.won ? 'var(--pos)' : 'var(--neg)';
+  // SITE RULE (owner 2026-12-16): a MATCH result is a green W or a red L letter, on every page. A green / red dot or
+  // square is kept for a line that held or failed (and a bet), never for who won the match. One builder for every
+  // profile list: it fits the 8px track the old square used, so no column moves. `m` = a row (or true / false);
+  // o.title · o.attrs (leading attributes) · o.cls · o.top (px, for rows aligned to their first text line).
+  // An unconfirmed row has no letter; a walkover keeps W / L (L for the player who withdrew).
+  function resMark(m, o) {
+    o = o || {};
+    var won = (m === true || m === false) ? m : !!(m && m.won);
+    var none = !!(m && typeof m === 'object' && (m.unconf || m.unconfirmed));
+    return '<span ' + (o.attrs || '') + (o.cls ? 'class="' + o.cls + '" ' : '') + (none ? '' : 'data-pp2-res="' + (won ? 'W' : 'L') + '" ') +
+      (o.title ? 'title="' + esc(o.title) + '" ' : '') +
+      'style="display:block;width:8px;font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;font-weight:700;line-height:1;text-align:center;' +
+      (o.top ? 'margin-top:' + o.top + 'px;' : '') + 'color:' + (won ? 'var(--pos)' : 'var(--neg)') + ';">' + (none ? '' : won ? 'W' : 'L') + '</span>';
   }
 
   function setScoreText(m, sep) {
@@ -3952,8 +3960,7 @@
   // A result square for a float-box row: 8px, radius 2, --pos / --neg; a walkover has none.
   function fbResCell(m) {
     if (!m || m.walkover) return { html: '' };
-    return { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' +
-      (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' };
+    return { html: resMark(m, { top: 2 }) };
   }
 
   // The Filters trigger + its popover menu (the design's filterMenu): a sliders glyph and "Filters · n";
@@ -5194,7 +5201,7 @@
              woDateHtml(r, r.date ? fmtDotDate(r.date) + '.' : DASH), 'data-pp2-drill-row="' + (r.unconf ? 'U' : r.wo ? 'WO' : r.won ? 'W' : 'L') + '"' +
              (r.wo ? ' data-pp2-wo-row="1"' : '') + ' ') +
         // a Derived line's drill (pg.neutral) has no W/L square: the LINE badge is its row's only colour
-        (pg.neutral ? '' : cell('width:8px;height:8px;border-radius:2px;background:' + markerFill(r) + ';', '')) +
+        (pg.neutral ? '' : resMark(r)) +
         cell('font-size:12.5px;color:var(--text);display:flex;align-items:center;gap:8px;min-width:0;' +
              'white-space:nowrap;padding:5px 0;', '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">' + esc(r.opp ? initialSurname(r.opp) : DASH) + '</span>' +
              (r.wo ? woChipHtml(r.won ? 'Walkover in his favour · opponent withdrew' : 'Walkover against him · he withdrew') : '')) +   // fx3 D12: drills read "I. M. Surname"
@@ -7356,7 +7363,7 @@
           cell('font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--text-label);padding:6px 0;',
                woDateHtml(m, m.date ? fmtDotDate(m.date) + '.' : DASH)) +
           cell('display:flex;align-items:center;padding:6px 0;',
-               '<span ' + (m.walkover ? 'data-pp2-wo-row="1" ' : '') + 'style="display:block;width:8px;height:8px;border-radius:2px;background:' + markerFill(m) + ';"></span>') +
+               resMark(m, { attrs: m.walkover ? 'data-pp2-wo-row="1" ' : '' })) +
           // ⚠️ NAME FORM — the export contradicts itself and the file wins here.
           // `Player Profile.dc.html`:838 writes the LEDGER's opponent surname-
           // first ("Shelton B."), which is what correction-pass items 4/8 ruled
@@ -8061,7 +8068,7 @@
   function splRowCells(r, view, join) {
     var M = 'font-family:\'IBM Plex Mono\',monospace;', m = r.m, wo = r.sc.wo;
     var base = [
-      wo ? { html: '' } : { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (r.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
+      wo ? { html: '' } : { html: resMark(r, { top: 2 }) },
       { html: fbDate(r.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
       { html: drawOppHtml(r), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
       { html: tournLinkHtml(tournDisplayName(m.t, null) || DASH, m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
@@ -8193,7 +8200,7 @@
       rows: tbs.filter(function (t) { return LIST === 'all' || (LIST === 'won') === t.won; }).map(function (t) {
         var r = t.r;
         return { id: null, hook: 'data-pp2="draw-sheet" data-v="' + r.i + '" ', cells: [
-          { html: '<span title="' + (t.won ? 'Won this tiebreak' : 'Lost this tiebreak') + '" style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (t.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
+          { html: resMark(!!t.won, { title: t.won ? 'Won this tiebreak' : 'Lost this tiebreak', top: 2 }) },   // founder 2026-12-16: a tiebreak takes the letter too
           { html: fbDate(r.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
           { html: drawOppHtml(r), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
           { html: tournLinkHtml(tournDisplayName(r.m.t, null) || DASH, r.m.t), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
@@ -10289,7 +10296,7 @@
       var sr = mkSpineRowOf(p, m), id = sr ? (sr.sheetId || (sr.date + '|' + sr.opp)) : null;
       var sc = sr && sr.score && sr.score !== DASH ? String(sr.score).replace(/,\s*/g, ' ') : '';
       return { id: id, cells: [
-        { html: '<span style="display:block;width:8px;height:8px;border-radius:2px;margin-top:4px;background:' + (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' },
+        { html: resMark(m, { top: 2 }) },
         { html: fbDate(m.date), style: M + 'font-size:11px;color:var(--text-label);white-space:nowrap;' },
         { html: esc(mkOppName(m.opp)), style: 'font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
         { html: tournLinkHtml(tournDisplayName(m.event, null) || DASH, m.event), style: 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' },
@@ -10542,8 +10549,7 @@
       var list = shown.map(function (m) {
         return '<div style="display:grid;grid-template-columns:12px 72px minmax(0,1.4fr) 58px 52px 58px;' +
           'gap:0 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);">' +
-          '<span style="width:8px;height:8px;border-radius:2px;background:' +
-            (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>' +
+          resMark(!!m.won) +
           '<span style="' + MK_MONO + 'font-size:11px;color:var(--text-label);">' + esc(styleMonthYear(m.date)) + '</span>' +
           '<span style="font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
             esc(mkOppName(m.opp)) + '</span>' +
@@ -13364,8 +13370,7 @@
             var hook = quiet ? '' : sheetHook(m.sheetId || (m.date + '|' + m.opp));
             var cur = quiet ? '' : sheetCursor();
             var c = function (html, st) { return '<span ' + hook + 'style="' + cur + CELL + (st || '') + '">' + html + '</span>'; };
-            var dot = unconf ? '' : '<span title="' + (wo ? (m.won ? 'Walkover in his favour ' + MIDDOT + ' opponent withdrew' : 'Walkover against him ' + MIDDOT + ' he withdrew') : (m.won ? 'Won' : 'Lost')) +
-              '" style="display:block;width:8px;height:8px;border-radius:2px;background:' + (m.won ? 'var(--pos)' : 'var(--neg)') + ';"></span>';
+            var dot = unconf ? '' : resMark(!!m.won, { title: wo ? (m.won ? 'Walkover in his favour ' + MIDDOT + ' opponent withdrew' : 'Walkover against him ' + MIDDOT + ' he withdrew') : (m.won ? 'Won' : 'Lost') });
             var sets = unconf || wo ? '' : esc(m.sets || DASH);
             var favR = spdRoleOf(m) === 'fav';
             var rowOpen = !quiet && state.sheetRow === (m.sheetId || (m.date + '|' + m.opp)) && sheetOnScreen();
@@ -13604,8 +13609,7 @@
         // §8.14 · a coloured square, not a "W"/"L" letter. A walkover keeps it (L withdrew, W advanced); an
         // unconfirmed row has none (founder 2026-10-22).
         '<span ' + hook + 'style="' + cell + 'display:flex;align-items:center;align-self:stretch;">' +
-          '<span style="width:8px;height:8px;border-radius:2px;background:' +
-          markerFill(m) + ';"></span></span>' +
+          resMark(m) + '</span>' +
         // §8.15 · the opponent is the page's sans face, not mono.
         '<span ' + hook + 'style="' + cell + 'font-size:12.5px;overflow:hidden;text-overflow:ellipsis;' +
           'white-space:nowrap;">' + esc(m.opp ? initialSurname(m.opp) : DASH) + '</span>' +   // fx5 item 4: the drills' name rule
@@ -14915,8 +14919,7 @@
     var pxt = !priced && !x.pend && x.pxTitle ? ' title="' + esc(x.pxTitle) + '"' : '';
     return '' +
       '<span ' + hook + 'style="' + cur + cell + 'display:flex;align-items:center;">' +
-        '<span title="' + (x.unconf ? 'Unconfirmed: not counted' : (x.won ? 'Won' : 'Lost') + (x.wo ? ' by walkover: not counted' : '')) +
-        '" style="width:8px;height:8px;border-radius:2px;background:' + markerFill(x) + ';"></span></span>' +
+        resMark(x, { title: x.unconf ? 'Unconfirmed: not counted' : (x.won ? 'Won' : 'Lost') + (x.wo ? ' by walkover: not counted' : '') }) + '</span>' +
       '<span ' + hook + (x.wo ? 'data-pp2-wo-row="1" ' : '') + 'style="' + cur + cell + mono + 'font-size:11px;color:var(--text-label);">' +
         woDateHtml(x, styleMonthYear(x.date)) + '</span>' +
       '<span ' + hook + 'style="' + cur + cell + 'font-size:12.5px;color:var(--text);overflow:hidden;' +
@@ -17045,8 +17048,7 @@
       var body = items.map(function (x) {
         var m = x.m, d = String(m.date), good = r.inv ? !x.hit : x.hit;
         var dt = d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4);
-        return '<span style="' + C + 'display:block;height:100%;box-sizing:border-box;"><span title="' + (m.won ? 'Won the match' : 'Lost the match') +
-            '" style="display:block;width:8px;height:8px;border-radius:2px;background:' + (m.won ? 'var(--pos)' : 'var(--neg)') + ';margin-top:4px;"></span></span>' +
+        return '<span style="' + C + 'display:block;height:100%;box-sizing:border-box;">' + resMark(!!m.won, { title: m.won ? 'Won the match' : 'Lost the match', top: 2 }) + '</span>' +
           '<span style="' + C + LT_MONO + 'font-size:11px;color:var(--text-label);white-space:nowrap;">' + esc(dt) + '</span>' +
           '<span style="' + C + 'font-size:12.5px;color:var(--text);overflow-wrap:anywhere;">' + esc(m.opp ? initialSurname(m.opp) : DASH) + '</span>' +
           '<span style="' + C + 'font-size:12px;color:var(--text-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(m.event || DASH) + '</span>' +
@@ -17069,8 +17071,8 @@
       // founder 2026-11-29: the square in front of each match is the match result, said in words beside the buttons
       (r.src === 'set' ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">' + pills +
         '<span data-lt-sqkey="1" style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-label);white-space:nowrap;">' +
-          '<span style="width:8px;height:8px;border-radius:2px;background:var(--pos);"></span>won the match' +
-          '<span style="width:8px;height:8px;border-radius:2px;background:var(--neg);margin-left:10px;"></span>lost the match</span></div>' : '') + list + '</div>', 'lt-scrim');
+          resMark(true) + 'won the match' +
+          '<span style="margin-left:4px;"></span>' + resMark(false) + 'lost the match</span></div>' : '') + list + '</div>', 'lt-scrim');
   }
   // final 2026-11-26: the spot's rate as favourite · as underdog (shorter / longer closing price, ltRoleOf); a rate needs 5
   // cases, else a dash; pbp rows keep no match list, so both read a dash. Matches with no closing pair are in neither.

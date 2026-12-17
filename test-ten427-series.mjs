@@ -50,10 +50,9 @@ function fakeRoot(opts = {}) {
     get innerHTML() { return this._html; },
     set innerHTML(v) { this._html = v; this.h.seg = {}; this.h.tab = {}; this.h.toggle = null; this.h.clear = null; },
     querySelectorAll(sel) {
-      if (sel === '.sr-seg') return [...this._html.matchAll(/data-seg="(\w+)"/g)].map(m => ({ getAttribute: () => m[1], addEventListener: (t, f) => { root.h.seg[m[1]] = f; } }));
+      if (sel === '[data-seg]') return [...this._html.matchAll(/data-seg="(\w+)"/g)].map(m => ({ getAttribute: () => m[1], addEventListener: (t, f) => { root.h.seg[m[1]] = f; } }));
       if (sel === '.sr-tab') return [...this._html.matchAll(/data-type="([\w-]+)"/g)].map(m => ({ getAttribute: () => m[1], addEventListener: (t, f) => { root.h.tab[m[1]] = f; } }));
       if (sel === '.sr-next') return root.lines();
-      if (sel.indexOf('.sr-toggle') === 0) { const box = { checked: /data-toggle="showPlayed" checked/.test(this._html), getAttribute: () => 'showPlayed', addEventListener: (t, f) => { root.h.toggle = f; } }; root.h.box = box; return [box]; }
       return [];
     },
     querySelector(sel) { return sel === '.sr-clear' && /sr-clear/.test(this._html) ? { addEventListener: (t, f) => { root.h.clear = f; } } : null; },
@@ -135,10 +134,11 @@ function boot(opts = {}) {
     async settle() { for (let i = 0; i < 40; i++) await new Promise(r => setTimeout(r, 1)); },
     seg(key, val) { grid.h.seg[key]({ target: { closest: () => ({ getAttribute: () => val }) } }); },
     tab(t) { grid.h.tab[t](); },
-    played(on) { grid.h.box.checked = on; grid.h.toggle(); },
+    click(sel) { grid.h.click({ target: { closest: q => (q === sel ? {} : null) } }); },   // a click the grid's one delegated listener handles
+    played(on) { this.seg('showPlayed', String(on)); },   // the Filters menu's Next match group
     clear() { grid.h.clear(); },
     view() { return ctx.window.SeriesPage._view(); },
-    popup(i) { return ctx.window.SeriesPage._popupHtml(i); },
+    popup(i, role) { return ctx.window.SeriesPage._popupHtml(i, role); },
   };
   return api;
 }
@@ -147,7 +147,7 @@ function boot(opts = {}) {
 // asks for the shipped defaults ({ defaults: true }).
 async function start(opts) {
   const b = boot(opts); b.ctx.window.SeriesPage.setActive(true); await b.settle();
-  if (!(opts && opts.defaults)) { b.seg('level', 'all'); b.seg('minLen', '6'); }
+  if (!(opts && opts.defaults)) { b.seg('level', 'all'); b.seg('minLen', '6'); b.seg('perPlayer', 'false'); }   // every run, as before the longest-run default
   return b;
 }
 
@@ -169,11 +169,13 @@ function cardsOf(page) {
 }
 const nextText = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 function ledgerOf(pop) {
-  return pop.split(/<div class="sr-mrow[^"]*">/).slice(1).map(seg0 => {
+  return pop.split(/<div class="sr-mrow[^"]*"[^>]*>/).slice(1).map(seg0 => {
     const seg = seg0.slice(0, seg0.indexOf('</div>'));
     const cell = c => (seg.match(new RegExp('<span class="' + c + '"[^>]*>(.*?)</span>(?=<span class="sr-m|$)')) || [])[1];
     const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');
     const mark = (seg.match(/^<span class="sr-mres([^"]*)"/) || [])[1] || '';
+    const letter = (seg.match(/^<span class="sr-mres[^"]*"[^>]*>([^<]*)<\/span>/) || [])[1];
+    assert.equal(letter, /sr-w/.test(mark) ? 'W' : /sr-l/.test(mark) ? 'L' : '', 'the result mark prints its letter (site rule 2026-12-16)');
     return { res: /sr-w/.test(mark) ? 'W' : /sr-l/.test(mark) ? 'L' : '', date: strip(cell('sr-mdate')), score: strip(cell('sr-mscore')),
       home: strip(cell('sr-mp1')), away: strip(cell('sr-mp2')), fig: strip(cell('sr-mfig')),
       homeTitle: (seg.match(/<span class="sr-mp1" title="([^"]*)"/) || [])[1] || null,
@@ -211,10 +213,20 @@ test('Data 2: every card is on the Today / Tomorrow slate; the Next line is the 
     if (bm) onBoard++; else off++;
   });
   assert.ok(onBoard > 0 && off > 0, `both kinds must be exercised (board ${onBoard}, Challenger fixtures ${off})`);
-  // a player whose next match is not on Today / Tomorrow has no card
+  // a player whose next match is on a PAST day has no card
   const k = String(view[0].player.key);
-  const b2 = await start({ edit: f => { const p = f.series.players.find(x => String(x.key) === k); p.upcoming.eventKey = 'x'; p.upcoming.date = '2026-10-14'; } });
-  assert.ok(!b2.view().some(c => String(c.player.key) === k), 'a player scheduled outside Today / Tomorrow still has a card');
+  const move = d => start({ edit: f => { const p = f.series.players.find(x => String(x.key) === k); p.upcoming.eventKey = 'x'; p.upcoming.date = d; } });
+  const b2 = await move('2026-10-08');
+  assert.ok(!b2.view().some(c => String(c.player.key) === k), 'a player whose match day has passed still has a card');
+  // owner 2026-12-16: a match scheduled after tomorrow keeps its card, under Day = Later, the date on its Next line
+  const b3 = await move('2026-10-12');
+  const late = b3.view().filter(c => String(c.player.key) === k);
+  assert.ok(late.length > 0 && late.every(c => c.slot.day === 'later'), 'a match in two days must keep its card under Later');
+  assert.match(b3.html(), /<span class="sr-next-t">Mon 12 Oct[^<]*<\/span>/, 'the Next line names the day');
+  assert.match(b3.html(), /data-seg="day">.*?data-val="later">Later<\/button><\/div>/, 'the bar offers Later when the slate holds one');
+  assert.ok(!/data-seg="day"><button type="button" class="sr-segbtn[^>]*>All days<\/button>(<button type="button" class="sr-segbtn[^>]*>[^<]*<\/button>){3}<\/div>/.test(b.html()), 'no Later on the bar without one');
+  b3.seg('day', 'later');
+  assert.deepEqual([...new Set(b3.view().map(c => String(c.player.key)))], [k], 'Day = Later shows that player only');
 });
 
 // ── round 3 item 2 · the event is shown whole or dropped, never cut ───────────────────────────────────────────────
@@ -301,11 +313,11 @@ test('Fix 1: a card whose next match has started / finished shows the run as it 
   assert.equal(cards[md].claim, 'Won 7 straight');
   const d0 = view[md].base.matches[0].date.split('-');
   const started = (+d0[2]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d0[1] - 1] + ' ' + d0[0];
-  assert.deepEqual(cards[md].rows.slice(0, 2), [['Started', started], ['Last', '4 Oct']], 'Started stays the run\'s first match, Last moves back');
+  assert.deepEqual(cards[md].rows.slice(0, 2), [['Started', started], ['Last match', '4 Oct']], 'Started stays the run\'s first match, Last moves back');
   const pop = b.popup(md);
   assert.equal(ledgerOf(pop).length, 7, 'the ledger stops at the start too');
   assert.ok(!ledgerOf(pop).some(r => r.date === '10 Oct 2026'), 'the next match is in the ledger');
-  assert.match(pop, new RegExp('<span class="sr-ov-sub">#5 · 7 of ' + (view[md].base.pool - 1) + ' matches'), 'the pool loses the cut row');
+  assert.match(pop, new RegExp('<span class="sr-ov-sub">#5 · last 7 of ' + (view[md].base.pool - 1) + ' matches'), 'the pool loses the cut row');
   assert.match(pop, /<span class="sr-ov-line">Won 7 straight<\/span>/);
   // Baez and Vacherot played each other 10 Oct 14:50: both stop before it
   const bz = at('S. Baez', 'total'), vc = at('V. Vacherot', 'setpat');
@@ -374,7 +386,7 @@ test('Fix 1 (source): Show already-played shows the generator\'s as-of-start set
   assert.equal(pj.length, 1, 'one Pinnington Jones card: the post-match runs are replaced, and clay over the same rows is the narrower');
   const [c, i] = pj[0];
   assert.deepEqual([c.set, c.streak.type, cards[i].count, cards[i].claim], ['start', 'all', '3', 'Won 3 straight']);
-  assert.deepEqual(cards[i].rows.slice(0, 2), [['Started', '6 Oct 2026'], ['Last', '9 Oct']]);
+  assert.deepEqual(cards[i].rows.slice(0, 2), [['Started', '6 Oct 2026'], ['Last match', '9 Oct']]);
   assert.match(cards[i].nextTitle, /Glinka/, 'Next = the 10 Oct match v Glinka');
   const pop = b.popup(i);
   assert.deepEqual(ledgerOf(pop).map(r => r.date), ['9 Oct 2026', '8 Oct 2026', '6 Oct 2026'], 'the ledger = the as-of-start rows');
@@ -576,7 +588,7 @@ test('Fix 2: claims read the reference\'s templates — "Won 8 straight", "Won 6
     else if (st.type === 'surface') want = v + ' ' + st.count + ' straight on ' + st.subtype[0].toUpperCase() + st.subtype.slice(1);
     else if (st.type === 'style') want = v + ' ' + st.count + ' straight vs ' + st.subtype;
     else if (st.type === 'total') want = (st.over ? 'Over ' : 'Under ') + st.line + ' total games (best-of-' + st.bestOf + ')';
-    else if (st.type === 'handicap') want = (st.cover ? 'Won by more than ' + st.line + ' games — covered −' : 'Lost by more than ' + st.line + ' games — failed to cover +') + st.line;   // no "(best-of-N)" on the card: ruling handicap-bestof (a)
+    else if (st.type === 'handicap') want = (st.cover ? 'Covered −' : 'Failed to cover +') + st.line + ' games';   // polish 2026-12-16: one line on the card, no dash   // no "(best-of-N)" on the card: ruling handicap-bestof (a)
     else if (st.firstSet) want = 'First set ' + (st.over ? 'over ' : 'under ') + st.line + ' games';
     else want = SET[st.subtype];
     assert.equal(claim, want, 'claim of ' + c.player.name + ' (' + st.type + ')');
@@ -610,10 +622,21 @@ test('Fix 6: only ATP / Challenger fixtures reach Series — an ITF fixture is n
   const E = require(ENGINE);
   assert.equal(E.tierOf({ event_type_type: 'Atp Singles' }), 'tour');
   assert.equal(E.tierOf({ event_type_type: 'Challenger Men Singles' }), 'chal');
-  for (const t of ['Itf Men Singles', 'Itf Women Singles', 'Wta Singles', 'Atp Doubles', '']) assert.equal(E.tierOf({ event_type_type: t }), null, t + ' must not reach the slate');
-  const b = await start({ edit: f => { f.series.players.find(p => p.name === 'A. Kachmazov').tier = 'itf'; } });
+  assert.equal(E.tierOf({ event_type_type: 'Itf Men Singles' }), 'itf');   // owner 2026-12-16: ITF men's singles is a level
+  for (const t of ['Itf Women Singles', 'Itf Men Doubles', 'Boys Singles', 'Wta Singles', 'Atp Doubles', '']) assert.equal(E.tierOf({ event_type_type: t }), null, t + ' must not reach the slate');
+  assert.equal(E.tierOf({ event_type_type: 'Itf Men Singles', tournament_name: 'Davis Cup' }), null, 'a team event at any level stays out');
+  // the generator keeps a fixture after tomorrow on the slate as 'later'; a past one never
+  assert.deepEqual(['2026-10-10', '2026-10-11', '2026-10-12', '2026-10-09'].map(d => E.slateDayOf({ event_date: d, event_time: '14:00' }, '2026-10-10', '2026-10-11')), ['today', 'tomorrow', 'later', null]);
+  const asTier = t => start({ edit: f => { f.series.players.find(p => p.name === 'A. Kachmazov').tier = t; } });
+  const b = await asTier('wta');
   b.seg('minLen', '3'); b.played(true);
-  assert.ok(b.view().length > 0 && !b.view().some(c => c.player.name === 'A. Kachmazov'), 'a non-ATP / Challenger tier must not paint a card');
+  assert.ok(b.view().length > 0 && !b.view().some(c => c.player.name === 'A. Kachmazov'), 'a tier outside ATP / Challenger / ITF must not paint a card');
+  const bi = await asTier('itf');
+  bi.seg('minLen', '3'); bi.played(true);
+  assert.ok(bi.view().some(c => c.player.name === 'A. Kachmazov'), 'an ITF player has his card under All levels');
+  bi.seg('level', 'itf');
+  assert.ok(bi.view().length > 0 && bi.view().every(c => c.player.name === 'A. Kachmazov'), 'Level = ITF shows the ITF cards only');
+  assert.match(bi.html(), /data-val="itf">ITF<\/button><\/div>/, 'the bar offers ITF');
   // Wuning 3 (Kachmazov v Hara Friend) is a Challenger (event_type_type "Challenger Men Singles"): its card stays, named by sfEventName
   const b2 = await start();
   b2.seg('minLen', '3');
@@ -625,7 +648,7 @@ test('Fix 6: only ATP / Challenger fixtures reach Series — an ITF fixture is n
 test('Header: shared .sfh, the ticket sentence, Streaks · Players · Longest run (white) · Updated = generatedAt HH:MM in stennisfy.tz', async () => {
   const b = await start();
   const page = b.html(), view = b.view();
-  assert.match(page, /<div class="sfh sr-head"><div class="sfh__text"><h1 class="sfh__title">Series<\/h1><p class="sfh__sub">Current streaks for players scheduled today and tomorrow, each with the pool it was drawn from and the date of its latest match\.<\/p>/);
+  assert.match(page, /<div class="sfh sr-head"><div class="sfh__text"><h1 class="sfh__title">Series<\/h1><p class="sfh__sub">Current streaks for players with a match coming up. Click a card to see every match in the run\.<\/p>/);
   assert.equal(stat(page, 'Streaks').v, String(view.length));
   assert.equal(stat(page, 'Players').v, String(new Set(view.map(c => String(c.player.key))).size));
   const lr = stat(page, 'Longest run');
@@ -658,7 +681,7 @@ test('Filters: the Type tab counts follow every other filter, ignore Type, and A
   b.tab('all');
   b.seg('level', 'chal');
   assert.equal(counts().style, 0, 'counts follow Level: no Challenger vs-style runs exist (tour only)');
-  assert.match(b.html(), /<button type="button" class="sr-tab active" role="tab" aria-selected="true" data-type="all">All<span class="sr-tab-n">/);
+  assert.match(b.html(), /<button type="button" class="sr-tab active" role="tab" aria-selected="true" data-type="all">All types<span class="sr-tab-n">/);
   assert.match(b.html(), /class="sr-segbtn active" aria-pressed="true" data-val="chal">Challenger</);
 });
 
@@ -679,12 +702,12 @@ test('Card 2b: the photo by player ID over the initials, name + mono rank, count
     assert.equal(c.ava, fhIni(name));
     assert.equal(c.rank, v.player.rank != null ? '#' + v.player.rank : '—');
     assert.equal(c.count, String(v.streak.count));
-    assert.deepEqual(c.rows.map(r => r[0]), ['Started', 'Last', 'Avg price']);
+    assert.deepEqual(c.rows.map(r => r[0]), ['Started', 'Last match', 'His avg price']);
     const ms = v.streak.matches, first = ms[0].date.split('-'), last = v.streak.lastDate.split('-');
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     assert.equal(c.rows[0][1], (+first[2]) + ' ' + MON[+first[1] - 1] + ' ' + first[0], 'Started carries its year');
     assert.equal(c.rows[1][1], (+last[2]) + ' ' + MON[+last[1] - 1], 'Last is day + month');
-    assert.match(c.sub, /^(All comps|Surface|Vs style|Total games|Handicap|Set outcome|Set games) · (Winning run|Losing run|Neutral)$/);
+    assert.match(c.sub, /^(Match result|Surface|Vs style|Total games|Handicap|Set outcome|Set games) · (Winning run|Losing run|Neutral)$/);
     const val = v.streak.type === 'total' || v.streak.type === 'handicap' || (v.streak.type === 'setpat' && (v.streak.firstSet || v.streak.subtype === 'went-the-distance')) ? 'neutral' : v.streak.direction;
     assert.ok(c.sub.endsWith(DIR[val]), 'direction word wrong on ' + c.name);
     assert.ok(!/\bsr-w\b|\bsr-l\b|--pos|--neg/.test(c.raw), 'green / red on a card');
@@ -706,8 +729,7 @@ test('Data 5 (series-v2): Home / Away = the Database join; ONE builder — the c
     const homes = L.map(r => r.home).filter(x => x !== '—');
     const ap = cards[i].rows[2][1];
     // the one builder: card = mean of the sheet's own Home prices, with "(n/N)" when some rows are unpriced
-    const want = homes.length ? (Math.round(homes.reduce((s, x) => s + cents(+x), 0) / homes.length) / 100).toFixed(2) +
-      (homes.length < L.length ? ' (' + homes.length + '/' + L.length + ')' : '') : '—';
+    const want = homes.length ? (Math.round(homes.reduce((s, x) => s + cents(+x), 0) / homes.length) / 100).toFixed(2) : '—';   // owner 2026-12-16: the price alone, no "(n/N)"
     assert.equal(ap, want, 'card Avg price ≠ the mean of the sheet Home column for ' + v.player.name + ' · ' + v.streak.type);
     if (homes.length) priced++;
     unpricedRows += L.length - homes.length;
@@ -738,11 +760,11 @@ test('Data 5 (series-v2): Home / Away = the Database join; ONE builder — the c
       assert.match(pop, /<span class="sr-mlinehead">Line [−+]?\d+(\.5)?<\/span>/, 'the "Line N" head');
     } else {
       sawOdds = true;
-      assert.deepEqual(S.map(x => x[1]), ['Avg price', 'Favourite'], 'odds mode = 2 cells');
+      assert.deepEqual(S.map(x => x[1]), ['His avg price', 'Favourite', 'Underdog'], 'odds mode = 3 tiles');
       assert.equal(S[0][0], ap, 'the sheet AVG PRICE = the card Avg price');
       const both = L.filter(r => r.home !== '—' && r.away !== '—');
       const fav = both.filter(r => +r.home < +r.away).length;
-      assert.equal(S[1][0], both.length ? fav + ' of ' + both.length : '—', 'Favourite n of N over the rows with both prices');
+      assert.deepEqual([S[1][0], S[2][0]], both.length ? [String(fav), String(both.length - fav)] : ['—', '—'], 'Favourite + Underdog = the rows with both prices');
     }
     assert.ok(!/P&amp;L|P&L|sr-mpl|sr-ov-total|sr-ov-caveat|A run is selected|Informative only/.test(pop), 'no P&L, total line or caveat');
   });
@@ -771,9 +793,9 @@ test('Ruling 1 (founder 2026-11-06): a row is priced on THE PLAYER\'s price alon
   b.seg('minLen', '3'); b.played(true);
   const i = b.view().findIndex(x => x.player.key === pk && x.streak.type === v.streak.type && x.streak.count === v.streak.count && x.streak.lastDate === v.streak.lastDate);
   assert.ok(i >= 0);
-  const n = v.streak.count, want = (Math.round((140 + 155 + 210) / 3) / 100).toFixed(2) + ' (3/' + n + ')';
+  const n = v.streak.count, want = (Math.round((140 + 155 + 210) / 3) / 100).toFixed(2);   // owner 2026-12-16: no "(3/N)" after it
   assert.equal(cardsOf(b.html())[i].rows[2][1], want, 'the player-only row counts in the average: 1.40, 1.55, 2.10 → 1.68');
-  assert.deepEqual(statsOf(b.popup(i)), [[want, 'Avg price'], ['1 of 2', 'Favourite']], 'Favourite = 1 of the 2 rows with both prices');
+  assert.deepEqual(statsOf(b.popup(i)), [[want, 'His avg price'], ['1', 'Favourite'], ['1', 'Underdog']], 'Favourite 1 + Underdog 1 = the 2 rows with both prices');
   // a three-decimal snapshot is averaged as the row prints it (live 6 Nov, L. van Assche: 3.674 / 2.614 / 1.595 printed
   // 3.67 / 2.61 / 1.59 → 2.62, never 2.63)
   const b3 = await start({ edit: fix => {
@@ -785,7 +807,7 @@ test('Ruling 1 (founder 2026-11-06): a row is priced on THE PLAYER\'s price alon
   const i3 = b3.view().findIndex(x => x.player.key === pk && x.streak.type === v.streak.type && x.streak.count === v.streak.count && x.streak.lastDate === v.streak.lastDate);
   const L3 = ledgerOf(b3.popup(i3)).map(r => r.home).filter(x => x !== '—');
   assert.deepEqual(L3, ['1.59', '2.61', '3.67'].filter(x => L3.includes(x)).length === 3 ? L3 : null, 'the sheet prints 3.67 / 2.61 / 1.59');
-  assert.equal(cardsOf(b3.html())[i3].rows[2][1], '2.62 (3/' + n + ')', 'Avg price = the mean of the PRINTED Home prices (1.595 counts as 1.59)');
+  assert.equal(cardsOf(b3.html())[i3].rows[2][1], '2.62', 'Avg price = the mean of the PRINTED Home prices (1.595 counts as 1.59)');
   // the reference example (rule 5): 1.40 1.55 1.30 2.10 1.45 1.60 1.35 → 1.54
   const ex = [1.40, 1.55, 1.30, 2.10, 1.45, 1.60, 1.35];
   assert.equal((Math.round(ex.reduce((a, x) => a + cents(x), 0) / ex.length) / 100).toFixed(2), '1.54');
@@ -826,7 +848,7 @@ test('Slate: slots are recomputed on every page show and on the 5-minute tick; s
   await b.tick();
   assert.equal(b.view().length, 0, 'the 5-minute tick must recompute the day word / slate');
   // owner 2026-12-01: nobody left on the slate = the box says so, with no Clear (the filters hide nothing)
-  assert.match(b.html(), /<div class="sr-empty"><span>No player scheduled today or tomorrow is on a streak, so there is nothing to show\.<\/span><\/div>$/);
+  assert.match(b.html(), /<div class="sr-empty"><span class="sr-empty-t">No streaks right now<\/span><span class="sr-empty-s">No player with a match coming up is on a streak\.<\/span><\/div>$/);
   // a show once the loaded copy is older than 15 min refetches series.json (Updated stays its generatedAt)
   await b.show();
   assert.equal(b.fetched.series, fetches + 1, 'series.json must be refetched past 15 min');
@@ -847,7 +869,7 @@ test('Sheet (series-v2): avatar · count tile · name + claim · caps "{rank} ·
   const b = await start();
   const v = b.view()[0], pop = b.popup(0);
   assert.match(pop, new RegExp('^<div class="sr-ov-head"><span class="sr-ov-ava">[^<]*(<img[^>]*>)?</span><span class="sr-ov-tile"><span class="sr-ov-tile-n">' + v.streak.count + '</span><span class="sr-ov-tile-k">in a row</span></span>'));
-  assert.match(pop, new RegExp('<span class="sr-ov-sub">#' + v.player.rank + ' · ' + v.streak.count + ' of ' + v.streak.pool + ' matches'));
+  assert.match(pop, new RegExp('<span class="sr-ov-sub">#' + v.player.rank + ' · last ' + v.streak.count + ' of ' + v.streak.pool + ' matches'));
   assert.match(pop, /<span class="sr-ov-stats">/);
   assert.match(pop, /<button class="sr-ov-close" type="button" aria-label="Close">✕<\/button><\/div><div class="sr-mhead[^"]*"><span class="sr-mres"><\/span><span class="sr-mdate">Date<\/span><span class="sr-mtour">Event<\/span><span class="sr-mopp">Opponent<\/span><span class="sr-mscore">Score<\/span><span class="sr-mp1"><span class="sr-mini" title="[^"]*’s price">[A-Z]{1,3}<\/span><\/span><span class="sr-mp2" title="The opponent’s price">Opp\.<\/span>/);   // owner 2026-12-01: his mini avatar · Opp. (were Home · Away)
   assert.match(pop, /<span class="sr-ov-foot"><\/span>$/, 'the foot is a bare hairline — no text');
@@ -872,25 +894,195 @@ test('Copy (series-v2): no footnote paragraph, no methodology line, no P&L / FAV
   b.seg('minLen', '8'); b.seg('dir', 'loss'); b.tab('handicap');
   assert.equal(b.view().length, 0);
   // owner 2026-12-01: when only Level hides the streaks, the box names the level and offers "Show all levels (n)"
-  assert.match(SRC, /if \(others\)\s+return '<div class="sr-empty"><span>No ' \+ \(_filters\.level === 'tour' \? 'ATP' : 'Challenger'\) \+ ' streaks match these filters\.<\/span>' \+\s+'<button type="button" class="sr-alllevels">Show all levels \(' \+ others \+ '\)<\/button>'/);
+  assert.match(SRC, /'<button type="button" class="sr-alllevels">Show all levels \(' \+ others \+ '\)<\/button>'/);
   assert.match(SRC, /allLv\.addEventListener\('click', function \(\) \{ _filters\.level = 'all'; render\(\); \}\);/);
-  assert.match(b.html(), /<div class="sr-empty"><span>No streaks match these filters\.<\/span><button type="button" class="sr-clear" data-clear="1">Clear<\/button><\/div>$/);
+  // polish 2026-12-16: the box offers the ONE other filter whose opening shows the most streaks, with that count, then
+  // Reset filters (the menu's word; was "Clear")
+  const EMPTY = /<div class="sr-empty"><span class="sr-empty-t">No streaks match these filters<\/span><span class="sr-empty-s">[^<]+<\/span><span class="sr-empty-a">(?:<button type="button" class="sr-relax" data-relax="(\w+)" data-val="(\w+)">[^<]+ \((\d+)\)<\/button>)?<button type="button" class="sr-clear" data-clear="1">Reset filters<\/button><\/span><\/div>$/;
+  assert.match(b.html(), EMPTY, 'the empty state');
+  // every empty Type × Direction state at 8+: the offer is the single filter that shows the most (ties: type, run length, direction)
+  let contested = 0;
+  for (const ty of ['all-comp', 'surface', 'style', 'total', 'handicap', 'setout', 'setgames']) for (const d of ['win', 'loss', 'neutral']) {
+    b.tab(ty); b.seg('dir', d); b.seg('minLen', '8');
+    if (b.view().length) continue;
+    const em = b.html().match(EMPTY);
+    assert.ok(em, ty + ' ' + d);
+    const open1 = { type: () => b.tab('all'), minLen: () => b.seg('minLen', '3'), dir: () => b.seg('dir', 'all') };
+    const back1 = { type: () => b.tab(ty), minLen: () => b.seg('minLen', '8'), dir: () => b.seg('dir', d) };
+    const gains = Object.keys(open1).map(k => { open1[k](); const n = b.view().length; back1[k](); return [k, n]; });
+    const top = gains.reduce((a, g) => (g[1] > a[1] ? g : a));
+    if (top[1]) assert.deepEqual([em[1], +em[3]], top, ty + ' ' + d + ': ' + JSON.stringify(gains)); else assert.equal(em[1], undefined);
+    if (new Set(gains.filter(g => g[1]).map(g => g[1])).size > 1) contested++;
+  }
+  assert.ok(contested > 0, 'the fixture must hold an empty state where two filters each show a different number of streaks');
   b.clear();
   assert.match(b.html(), /class="sr-segbtn active" aria-pressed="true" data-val="tour">ATP</, 'Clear returns to the ATP default');
 });
 
-test('series-v2 defaults: the page opens on Level = ATP and Min length 3+; the header counts the ATP set', async () => {
+// ── owner 2026-12-16 · a match of the run opens the site's match stats sheet ─────────────────────────────────────────
+test('Sheet rows (owner 2026-12-16): every match row is a button that hands ITS match to the match stats sheet (event key, sets with the tiebreak, both names, the row\'s prices); no "(n/N)" anywhere', async () => {
+  const b = await start();
+  b.seg('minLen', '3'); b.seg('level', 'all'); b.played(true);
+  let tb = 0, priced = 0;
+  b.view().forEach((v, i) => {
+    const pop = b.popup(i), L = ledgerOf(pop);
+    assert.ok(!/\(\d+\/\d+\)/.test(pop.replace(/title="[^"]*"/g, '')), 'a "(n/N)" is back on the sheet of ' + v.player.name);
+    const rows = [...pop.matchAll(/<div class="sr-mrow[^"]*" data-row="(\d+)" role="button" tabindex="0" aria-label="Match stats">/g)].map(m => +m[1]);
+    assert.deepEqual(rows, L.map((_, k) => k), 'every row carries its index and is a button');
+    const ms = v.streak.matches.slice().reverse();
+    ms.forEach((m, k) => {
+      const x = JSON.parse(JSON.stringify(b.ctx.window.SeriesPage._matchPayload(i, k)));
+      assert.equal(String(x.row.eventKey), String(m.eventKey), 'the event key of row ' + k);
+      assert.deepEqual([x.row.date, x.row.opponent, x.row.won, x.oppName, x.subjectKey], [m.date, m.opponent, m.won === true, m.opponent, String(v.player.key)]);
+      const sets = String(m.score || '').trim().split(/\s+/).filter(Boolean).map(t => t.match(/^(\d+)-(\d+)(?:\((\d+)\))?$/));
+      if (sets.length && sets.every(Boolean)) {
+        assert.equal(x.scored, true);
+        assert.deepEqual(x.row.sets.map(s => [s.p, s.o]), sets.map(t => [+t[1], +t[2]]), 'the sets of ' + m.score);
+        sets.forEach((t, n) => { if (t[3] != null) { tb++; assert.equal(+t[1] < +t[2] ? x.row.sets[n].pTb : x.row.sets[n].oTb, +t[3], 'the bracket is the set loser\'s tiebreak points'); } });
+        assert.equal(x.row.result, sets.filter(t => +t[1] > +t[2]).length + ' - ' + sets.filter(t => +t[2] > +t[1]).length);
+      }
+      if (L[k].home !== '—') { priced++; assert.equal(x.price.toFixed(2), L[k].home, 'the row\'s own price travels'); }
+    });
+  });
+  assert.ok(tb > 0 && priced > 0, `the fixture must hold a tiebreak set (${tb}) and a priced row (${priced})`);
+  assert.ok(!/\(\d+\/\d+\)/.test(b.html().replace(/title="[^"]*"/g, '')), 'a "(n/N)" is back on a card');
+});
+
+// ── polish 2026-12-16 · the sheet: Favourite / Underdog are filter tiles ──────────────────────────────────────────
+test('Sheet tiles (polish 2026-12-16): Favourite and Underdog each filter the list to their own matches; a tile with nothing does not click; a line sheet has no filter tile', async () => {
+  const b = await start();
+  b.seg('minLen', '3'); b.seg('level', 'all'); b.played(true);
+  const roleOf = (pop, label) => (pop.match(new RegExp('<span class="sr-ov-stat"( data-role="(\\w+)" role="button" tabindex="0" aria-pressed="(\\w+)")?[^>]*><span class="sr-ov-stat-v">[^<]*</span><span class="sr-ov-stat-k">' + label + '</span>')) || []).slice(2, 4);
+  let both = 0, lone = 0, line = 0;
+  b.view().forEach((v, i) => {
+    const pop = b.popup(i), S = statsOf(pop);
+    if (S.length !== 3 || S[1][1] !== 'Favourite') {   // line mode: Avg games · Range · Closest call
+      assert.ok(!/data-role=/.test(pop), 'a line sheet has no filter tile');
+      line++; return;
+    }
+    const all = ledgerOf(pop), n = { fav: S[1][0] === '—' ? 0 : +S[1][0], dog: S[2][0] === '—' ? 0 : +S[2][0] };
+    for (const [role, label] of [['fav', 'Favourite'], ['dog', 'Underdog']]) {
+      if (!n[role]) { assert.equal(roleOf(pop, label)[0], undefined, label + ' with nothing must not click'); lone++; continue; }
+      assert.deepEqual(roleOf(pop, label), [role, 'false']);
+      const on = b.popup(i, role), rows = ledgerOf(on);
+      assert.deepEqual(roleOf(on, label), [role, 'true'], 'the clicked tile is on');
+      assert.deepEqual(statsOf(on), S, 'the tiles keep the whole run\'s figures');
+      assert.equal(rows.length, n[role], label + ' rows of ' + v.player.name);
+      assert.ok(rows.every(r => r.home !== '—' && r.away !== '—' && (+r.home < +r.away) === (role === 'fav')), label + ' rows only');
+      assert.ok(rows.every(r => all.some(x => x.date === r.date && x.home === r.home)), 'a subset of the run');
+    }
+    if (n.fav && n.dog) both++;
+  });
+  assert.ok(both > 0 && lone > 0 && line > 0, `the fixture must hold a run with both roles (${both}), a tile with nothing (${lone}) and a line sheet (${line})`);
+});
+
+// ── polish 2026-12-16 · the Filters menu and its logic ─────────────────────────────────────────────────────────────
+const menuOf = h => [...h.matchAll(/<div class="sr-fmgroup" data-seg="(\w+)"><span class="sr-fmtitle">([^<]*)<\/span>(.*?)<\/div>/g)].map(g => ({ key: g[1], title: g[2],
+  rows: [...g[3].matchAll(/class="sr-fmrow( active)?[^"]*" aria-pressed="\w+" data-val="(\w+)"><span class="sr-fmlabel">([^<]*)<\/span><span class="sr-fmn">(\d+)<\/span>/g)].map(r => ({ on: !!r[1], val: r[2], label: r[3], n: +r[4] })) }));
+test('Filters menu (polish 2026-12-16): Day first; every row\'s count = what clicking it shows; Direction = the card\'s own word; Longest run only = one card per player; a type with nothing is dimmed', async () => {
+  const b = await start();
+  b.seg('minLen', '3'); b.seg('level', 'all'); b.played(true);
+  const all = b.view().slice();
+  const m0 = menuOf(b.html());
+  assert.deepEqual(m0.map(g => g.title), ['Day', 'Level', 'Direction', 'Run length', 'Next match', 'Per player']);
+  assert.ok(m0.every(g => g.rows.filter(r => r.on).length === 1), 'one tick per group');
+  assert.match(b.html(), /<span class="sr-fmcount">(\d+) of \1 streaks<\/span><button type="button" class="sr-fmreset">Reset filters<\/button>/);
+  assert.match(b.html(), /Filters<span class="sr-fmtrig-n">· 4<\/span>/, 'four groups off their default: Level, Run length, Next match and Per player');
+  // each row's count is the list its click shows (the other filters kept)
+  for (const g of m0) for (const r of g.rows) {
+    const cur = g.rows.find(x => x.on).val;
+    b.seg(g.key, r.val);
+    assert.equal(b.view().length, r.n, g.title + ' · ' + r.label);
+    b.seg(g.key, cur);
+  }
+  // Direction filters on the word the card prints
+  const WORD = { win: 'Winning run', loss: 'Losing run', neutral: 'Neutral' };
+  let sum = 0;
+  for (const d of Object.keys(WORD)) {
+    b.seg('dir', d);
+    const words = [...b.html().matchAll(/<span class="sr-claimsub">[^<]* · ([^<]*)<\/span>/g)].map(x => x[1]);
+    assert.ok(words.length > 0 && words.length === b.view().length && words.every(w => w === WORD[d]), d + ': ' + JSON.stringify([...new Set(words)]));
+    sum += words.length;
+  }
+  assert.equal(sum, all.length, 'the three directions split every card');
+  b.seg('dir', 'all');
+  // Longest run only: each player once, on his longest run
+  b.seg('perPlayer', 'true');
+  const one = b.view(), keys = one.map(c => String(c.player.key));
+  assert.equal(new Set(keys).size, keys.length);
+  assert.equal(keys.length, new Set(all.map(c => String(c.player.key))).size);
+  assert.ok(keys.length < all.length, 'the fixture must hold a player with two runs');
+  one.forEach(c => assert.equal(c.streak.count, Math.max(...all.filter(x => x.player.key === c.player.key).map(x => x.streak.count))));
+  b.seg('perPlayer', 'false');
+  // a type with nothing under the other filters is dimmed and disabled; the tab's count is what it shows
+  b.seg('minLen', '8'); b.seg('dir', 'loss');
+  const tabs = [...b.html().matchAll(/<button type="button" class="sr-tab( active)?( sr-tab--none" disabled=")?" role="tab" aria-selected="\w+" data-type="([\w-]+)">[^<]*<span class="sr-tab-n">(\d+)<\/span>/g)];
+  assert.equal(tabs.length, 8);
+  assert.ok(tabs.some(t => t[4] === '0') && tabs.some(t => t[4] !== '0'), 'the fixture must hold an empty and a filled type');
+  tabs.forEach(t => assert.equal(!!t[2], t[4] === '0' && !t[1], t[3]));
+  // owner 2026-12-16: the page's "?" — closed by default, five short lines when open
+  assert.ok(/<button type="button" class="sr-help" aria-label="How this page works" aria-expanded="false">\?<\/button><\/span><\/div>/.test(b.html()) && !/sr-helpbox/.test(b.html()), 'the ? sits at the end of the Type row, closed');
+  b.click('.sr-help');
+  const help = [...(b.html().match(/<div class="sr-helpbox"[^>]*>(.*?)<\/div>/) || ['', ''])[1].matchAll(/<p>([^<]*)<\/p>/g)].map(x => x[1]);
+  assert.equal(help.length, 5);
+  assert.ok(help.every(l => l.length <= 140 && !/—|TEN-\d|\bu\b/.test(l)), JSON.stringify(help));
+  b.click('.sr-help');
+  assert.ok(!/sr-helpbox/.test(b.html()), 'a second click closes it');
+});
+
+test('Defaults (owner 2026-12-16): the page opens on Level = ATP at 6+; with no ATP run that long the length steps down to the longest that shows one; the header counts the ATP set', async () => {
+  const active = h => (h.match(/data-seg="minLen">.*?class="sr-segbtn active" aria-pressed="true" data-val="(\d)"/) || [])[1];
   const b = await start({ defaults: true });
   const h = b.html();
-  assert.match(h, /data-seg="level"><button type="button" class="sr-segbtn" aria-pressed="false" data-val="all">All<\/button><button type="button" class="sr-segbtn active" aria-pressed="true" data-val="tour">ATP</);
-  assert.match(h, /class="sr-segbtn active" aria-pressed="true" data-val="3">3\+</);
+  assert.match(h, /data-seg="level"><button type="button" class="sr-segbtn" aria-pressed="false" data-val="all">All levels<\/button><button type="button" class="sr-segbtn active" aria-pressed="true" data-val="tour">ATP</);
+  assert.equal(active(h), '6', 'the fixture holds an ATP run of 6+, so the page opens on 6+');
   const v = b.view();
   assert.ok(v.length > 0 && v.every(c => c.player.tier === 'tour'), 'only ATP cards on load');
+  assert.ok(v.every(c => c.streak.count >= 6 || c.streak.type === 'style'), '6 or more on load');
+  assert.equal(new Set(v.map(c => String(c.player.key))).size, v.length, 'each player once on load: his longest run only');
+  assert.match(h, /data-seg="perPlayer">.*?class="sr-fmrow active" aria-pressed="true" data-val="true"><span class="sr-fmlabel">Longest run only</);
+  assert.ok(!/sr-fmtrig-n/.test(h), 'nothing counts as a set filter on load');
   assert.equal(stat(h, 'Streaks').v, String(v.length), 'Streaks = the ATP cards');
   assert.equal(stat(h, 'Players').v, String(new Set(v.map(c => c.player.key)).size));
   assert.equal(stat(h, 'Longest run').v, String(Math.max(...v.map(c => c.streak.count))));
   b.seg('level', 'all');
   assert.ok(b.view().some(c => c.player.tier === 'chal'), 'the fixture carries Challenger cards too');
+  // no ATP run past 4 → the page opens on 4+ (ATP still), Reset returns there, and it is not a set filter
+  const cap = n => start({ defaults: true, edit: f => f.series.players.forEach(p => { if (p.tier === 'tour') p.streaks = (p.streaks || []).filter(s => s.type !== 'style').map(s => Object.assign({}, s, { count: Math.min(s.count, n) })); delete p.asOfStart; }) });
+  const b4 = await cap(4);
+  assert.equal(active(b4.html()), '4');
+  assert.ok(b4.view().length > 0 && b4.view().every(c => c.player.tier === 'tour' && c.streak.count === 4));
+  assert.ok(!/sr-fmtrig-n/.test(b4.html()), 'the fitted length is the default, not a set filter');
+  b4.seg('minLen', '8'); b4.seg('level', 'all');
+  b4.click('.sr-fmreset');
+  assert.equal(active(b4.html()), '4', 'Reset returns to the fitted default');
+  assert.ok(b4.view().every(c => c.player.tier === 'tour'));
+  // no ATP streak at all (an off week) → the page opens on every level, fitted the same way; nothing counts as a set filter
+  const noAtp = f => { f.series.players = f.series.players.filter(p => p.tier !== 'tour'); };
+  const b0 = await start({ defaults: true, edit: noAtp });
+  assert.match(b0.html(), /class="sr-segbtn active" aria-pressed="true" data-val="all">All levels</, 'no ATP streak: the page opens on All levels');
+  assert.equal(active(b0.html()), '6');
+  assert.ok(b0.view().length > 0 && b0.view().every(c => c.player.tier !== 'tour'));
+  assert.ok(!/sr-fmtrig-n/.test(b0.html()) && !/sr-empty/.test(b0.html()), 'the adapted default is the default: no set filter, no empty box');
+  // the empty box (polish 2026-12-16): a title, one grey line that says why, the way out — when the member picks ATP himself
+  const BOX = t => new RegExp('<div class="sr-empty"><span class="sr-empty-t">' + t + '</span><span class="sr-empty-s">(\\d+) streaks are running at the other levels\\.</span><span class="sr-empty-a"><button type="button" class="sr-alllevels">Show all levels \\((\\d+)\\)</button>(<button type="button" class="sr-clear" data-clear="1">Reset filters</button>)?</span></div>$');
+  const all0 = b0.view().length;
+  b0.seg('level', 'tour');
+  const m0 = b0.html().match(BOX('No ATP player is on a streak'));
+  assert.ok(m0 && m0[1] === m0[2] && +m0[1] === all0 && m0[3], 'ATP matches are on the board but nobody is on a run; the count is what Show all levels shows; Reset is there (Level moved)');
+  // no ATP match left to play on the board → the box says that
+  const bn = await start({ defaults: true, edit: f => { noAtp(f); f.board.length = 0; } });
+  bn.seg('level', 'tour');
+  assert.match(bn.html(), BOX('No ATP matches coming up'));
+  // ATP runs exist but a filter the member set hides them → "match these filters" + Reset
+  const bf = await start({ defaults: true });
+  let mf = null;
+  for (const d of ['win', 'loss', 'neutral']) for (const n of ['8', '7', '6']) {
+    if (mf) break;
+    bf.seg('dir', d); bf.seg('minLen', n);
+    if (!bf.view().length) mf = bf.html().match(BOX('No ATP streaks match these filters'));
+  }
+  assert.ok(mf && mf[3], 'the fixture must hold a Direction × length that empties ATP only, and a moved filter brings Reset filters');
 });
 
 test('Deep link (series-v2): "Streak on court" opens a Challenger card from the ATP default — the Level switches to Challenger', async () => {
@@ -916,7 +1108,7 @@ test('Colour (series-v2): no blue in the sheet; links only on Clear; green / red
   const rule = sel => { const i = CSS.indexOf('\n' + sel + ' {'); assert.ok(i >= 0, sel); return CSS.slice(i, CSS.indexOf('}', i)); };
   assert.ok(!/--bar\b|--viz-lead|--hot-dot|--open-card|--pro\b|--link\)[^]*sr-ov/.test(CSS.replace(/\[data-page="series"\] \.sr-clear[^}]*\}/, '')), 'a blue token is used');
   const links = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--link\)/g)].map(m => m[1].trim());
-  assert.deepEqual(links, ['[data-page="series"] .sr-clear'], 'links: ' + JSON.stringify(links));   // founder 2026-12-11: Show all levels is the white button, no longer a link
+  assert.deepEqual(links, ['[data-page="series"] .sr-clear, [data-page="series"] .sr-fmreset'], 'links: ' + JSON.stringify(links));   // founder 2026-12-11: Show all levels is the white button, no longer a link
   const signed = [...CSS.matchAll(/([^{}]+)\{[^}]*var\(--(pos|neg)\)/g)].map(m => m[1].trim());
   assert.deepEqual(signed, ['.sr-ov .sr-mrow .sr-mres.sr-w', '.sr-ov .sr-mrow .sr-mres.sr-l'], 'green / red outside the result marks: ' + JSON.stringify(signed));
   const card = rule('[data-page="series"] .sr-card');
@@ -935,10 +1127,19 @@ test('Colour (series-v2): no blue in the sheet; links only on Clear; green / red
   assert.match(rule('.sr-ov .sr-mhead, .sr-ov .sr-mrow'), /grid-template-columns: 14px 90px minmax\(0,1\.2fr\) minmax\(0,1fr\) var\(--sr-score, 112px\) 72px 84px; gap: 0 16px;/);
   assert.match(rule('.sr-ov .sr-mhead.sr-mline, .sr-ov .sr-mrow.sr-mline'), /grid-template-columns: 14px 90px minmax\(0,1fr\) minmax\(0,1fr\) var\(--sr-score, 100px\) 64px 64px 52px 72px;/);
   assert.match(rule('.sr-ov .sr-mrow'), /min-height: 42px; box-sizing: content-box; border-top: 1px solid var\(--line\);/);
-  assert.match(rule('.sr-ov .sr-mrow .sr-mres'), /width: 8px; height: 8px; border-radius: 2px;/);
-  assert.match(rule('.sr-ov-stats'), /height: 60px; box-sizing: content-box;\s*background: var\(--inner\); border: 1px solid var\(--line\); border-radius: 12px;/);
-  assert.match(rule('.sr-ov-stat'), /gap: 6px; padding: 0 18px; min-width: 92px; box-sizing: content-box;/);
-  assert.match(rule('.sr-ov-stat-div'), /width: 1px; background: var\(--edge-7\); margin: 10px 0;/);
+  assert.match(rule('.sr-ov .sr-mrow .sr-mres'), /font-family: var\(--font-nums\); font-size: 11\.5px; font-weight: 700;/);   // site rule 2026-12-16: a letter, not a square
+  assert.ok(!/sr-mres[^}]*border-radius/.test(CSS), 'the result mark is a square again');
+  // polish 2026-12-16: a Type tab's name never wraps (the row scrolls sideways on a narrow page)
+  assert.match(rule('[data-page="series"] .sr-tab'), /white-space: nowrap; flex: none;/);
+  assert.match(rule('[data-page="series"] .sr-tabscroll'), /overflow-x: auto;/);
+  // polish 2026-12-16: each stat is its own tile, the count tile's fill, edge and corners; no divider
+  assert.match(rule('.sr-ov-stats'), /gap: 8px; height: 60px; box-sizing: content-box;/);
+  assert.match(rule('.sr-ov-stat'), /background: var\(--inner\); border: 1px solid var\(--line\); border-radius: 12px;/);
+  assert.match(rule('.sr-ov-tile'), /border-radius: 12px; background: var\(--inner\); border: 1px solid var\(--line\);/);
+  assert.ok(!/sr-ov-stat-div/.test(CSS) && !/sr-ov-stat-div/.test(SRC.replace(/\/\/[^\n]*/g, '')), 'no divider left');
+  // a filter tile: hover and on-state change the EDGE only, never the fill
+  assert.match(rule('.sr-ov-stat[data-role]:hover, .sr-ov-stat[data-role]:focus-visible'), /^[^{]*\{ border-color: var\(--edge-16\); outline: none; $/);
+  assert.match(rule('.sr-ov-stat[data-role][aria-pressed="true"]'), /^[^{]*\{ border-color: var\(--edge-24\); $/);
   assert.match(rule('.sr-ov .sr-mbar-t'), /top: -4px; bottom: -4px; width: 1\.5px; background: var\(--text\);/, 'the line tick is white');
   assert.match(rule('.sr-ov .sr-mbar-f'), /background: var\(--text-label\);/);
   assert.match(rule('.sr-ov-close'), /width: 30px; height: 30px; border-radius: 50%; box-sizing: content-box; margin-left: -4px;\s*background: transparent; border: 1px solid var\(--edge-10\);/);

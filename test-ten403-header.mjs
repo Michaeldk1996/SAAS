@@ -153,7 +153,7 @@ function checkOneSentence(dash, js) {
   // Exception (founder ticket TEN-427 step 14, 2026-10-10): Series carries the ticket's sentence verbatim (128
   // characters; it fits one line at 1512 beside the four stats).
   const LONG_OK = ['Row beats column: the figure is the edge vs an even 50% split, the raw win rate sits beneath. Hover to isolate a row and column.',
-    'Current streaks for players scheduled today and tomorrow, each with the pool it was drawn from and the date of its latest match.'];
+    'Current streaks for players with a match coming up. Click a card to see every match in the run.'];
   for (const s of all) if ((s.length > 120 && !LONG_OK.includes(s)) || (s.match(/[.!?](\s|$)/g) || []).length > 2) return 'header copy is longer than one line: ' + s;
   return null;
 }
@@ -217,7 +217,7 @@ test('CONTROL: each check goes red on its mutant', () => {
   assert.ok(red(() => checkH2H(m(DASH, 'padding:16px 18px; box-shadow:var(--h2h-shadow-sticky);">', 'padding:16px 18px;">'))), 'h2h sticky shadow gone');
   assert.ok(red(() => checkH2H(m(DASH, '        ${xHelp(v.coverageLine)}\n      </div>\n      </div>\n      ${selectorBar(v)}', '      </div>\n      </div>\n      ${selectorBar(v)}'))), 'h2h coverage "?" dropped');
   // one sentence
-  assert.ok(red(() => checkOneSentence(DASH, { ...JS, series: m(JS.series, "'Current streaks for players scheduled today and tomorrow, each with the pool it was drawn from and the date of its latest match.'", "'Current streaks for players scheduled today and tomorrow — runs of wins or losses against a playing style, on a surface, straight across all competitions.'") })), 'the old paragraph');
+  assert.ok(red(() => checkOneSentence(DASH, { ...JS, series: m(JS.series, "'Current streaks for players with a match coming up. Click a card to see every match in the run.'", "'Current streaks for players scheduled today and tomorrow — runs of wins or losses against a playing style, on a surface, straight across all competitions.'") })), 'the old paragraph');
   // live column
   assert.ok(red(() => checkLive(m(DASH, '<span class="sfh__dot" aria-hidden="true"></span><span class="mx-clock" title="${escapeHtml(detail)}">', '<span class="mx-clock" title="${escapeHtml(detail)}">'))), 'no dot');
   assert.ok(red(() => checkLive(m(DASH, "      ds.style.display = 'none';\n      ds.classList.add('settled');", "      ds.style.display = '';\n      ds.classList.add('settled');"))), 'Completed live column');

@@ -138,7 +138,7 @@ H.check('6 · the open row: four tiles (no Vs tour), the grid, the group line; a
   const html = render({ spdBand: band.key });
   checks.detail(html);
   const row = html.slice(html.indexOf('data-pp2-wo-row="1"'), html.indexOf('data-pp2-wo-row="1"') + 1200);
-  assert(/title="Walkover against him · he withdrew"[^>]*background:var\(--neg\)/.test(row), 'the walkover row has no red result bullet');
+  assert(/title="Walkover against him · he withdrew"[^>]*color:var\(--neg\);">L</.test(row), 'the walkover row has no red L result letter');   // site rule 2026-12-16: a letter, not a square
 });
 H.check('7 · accordion: all closed by default, a click opens one, "none" shuts all three; a thin band is a dash and never opens', () => {
   I.resetState(KEY);

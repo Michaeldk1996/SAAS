@@ -78,8 +78,9 @@ column draws a 7px `--pos` live dot before its clock (`app-shell.md` "Page heade
   Styles matchup Strong `--pos` / Weak `--neg`; hold/break heatmap and form cells tinted `--viz-up` / `--viz-down`
   (green from +4 pts vs the bucket's all-sets rate, red from −4, neutral within ±3 inclusive — founder TEN-417, Live and Player Profile alike); Lost = `--neg` text, Won =
   `--pos` only as a result marker; Completed-card loser is grey, not red.
-- **Amber = three places only:** Stennisfy Model value-layer quality (medium), Trading Report field tiers (within
-  3 pts) and the Live page's **Interrupted** status (header count above 0, card status, sheet status — founder TEN-417).
+- **Amber = two uses only:** Stennisfy Model value-layer quality (medium) and the **Interrupted** status (Live: header
+  count above 0, card status, sheet status — founder TEN-417; the Trading Report's INT pill). The Trading Report's field
+  tiers are badges since 2026-12-17 (`trading-report.md`): no amber figure.
   Nowhere else — not Weather severity, not News stale, not entry lists (U2, U3).
 - **Lime = one element:** the live serving dot (`--serve-ball`). Not the nav, not the header, not a LIVE badge.
 - **Surfaces are neutral** (Q2.4): Hard / Clay / Grass / Indoor labels are `--text-soft`. *Exception:* the Swing band

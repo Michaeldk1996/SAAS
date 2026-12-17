@@ -743,6 +743,14 @@ jobs:
           node build-event-hold.js || rc=$?
           node tools/step-check.mjs --step "Build event hold rate (best-effort)" --rc "$rc" --since "$t0" --fresh event-hold.json
 
+      # Winners / unforced errors, each player's last 52 weeks by surface (Live Stats compare). Reads the committed
+      # boxscore-archive/ and tournament-surfaces.json; a missing file just leaves those three gap lines out.
+      - name: Build 52-week winners and unforced errors (best-effort)
+        run: |
+          t0=$(date +%s); rc=0
+          node build-wue-52.js || rc=$?
+          node tools/step-check.mjs --step "Build 52-week winners and unforced errors (best-effort)" --rc "$rc" --since "$t0" --fresh wue-52.json
+
       # How it plays (round 2 item 2.1): per ATP hard event, hold / 1st / 2nd serve won, aces per match, tiebreaks per
       # set with n, vs the 2016-2025 indoor/outdoor hard baseline. Reads the committed boxscore-archive/,
       # how-it-plays-history.json (Sackmann sums), odds-archive/, and this run's tournament-surfaces.json,
@@ -1312,6 +1320,8 @@ jobs:
           # Event hold rate (TEN-368, built above). Fetched by the Match analysis Tournament
           # tab and Key factors; a missing file dashes the hold cells with the reason.
           cp event-hold.json _site/ 2>/dev/null || true
+          # 52-week winners / unforced errors per player (built above); a missing file leaves the Live gap lines out.
+          cp wue-52.json _site/ 2>/dev/null || true
           # Favourites vs underdogs by round (round 2 item 2.2, built above); a missing file dashes the block.
           cp favourites-by-round.json _site/ 2>/dev/null || true
           # How it plays (round 2 item 2.1, built above). A missing file dashes the panel.

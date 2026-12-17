@@ -24,7 +24,7 @@ TEN-151 / TEN-192 rulings that still stand.
   play starts." as the grey `.sfh__tail`. **Today / Tomorrow** = the day's **pre-match matches** (Today's Matches → Upcoming minus what the Live
   feed already shows in play — founder R2: Today and Live both count matches and never overlap, as in the reference's
   todayPre count). **Live** = In play =
-  underway minus interrupted (the rail badge's and the Live header's count; 0 on Tomorrow). **Window** 24m / 52w.
+  underway minus interrupted (the rail badge's and the Live header's count; 0 on Tomorrow). **No Window figure** (owner 2026-12-17: the 52 weeks · 24 months switch under it says it).
   **Updated** = `build-info.json` `builtAt` (the deploy run that rebuilt the split files — the generator runs on every
   run) as HH:MM in `stennisfy.tz` (else the browser zone), `—` when the splits index did not load. Never the clock. The index and shards are not committed: a run whose
   generator fails publishes none, so the page gets a 404 and Updated reads `—` — a fresh `builtAt` never sits over
@@ -56,49 +56,112 @@ tiebreak summary game dropped; "sets" = `scores`.
 
 | Key | Label | Counts | Out of | Source |
 |---|---|---|---|---|
-| sh | Service holds | service games held | service games played | box score |
-| spw | Serve pts won | points won on serve | points served | box score |
-| rpw | Return pts won | points won on return | return points played | box score |
-| bps | Break pts saved | break points saved | break points faced | box score |
-| bpw | Break pts won | break points converted | break-point chances | box score |
+| sh | Holds serve | service games held | service games played | box score |
+| spw | Service points won | points won on serve | points served | box score |
+| rpw | Return points won | points won on return | return points played | box score |
+| bps | Break points saved | break points saved | break points faced | box score |
+| bpw | Break points won | break points converted | break-point chances | box score |
 | oph | Opponent holds (inverted) | opponent's service games held | opponent's service games | box score |
-| htws | Held to win set | service games held at 5–0…5–4 or 6–5 up | those service games | pbp |
-| htss | Held to stay in set | service games held at 0–5…4–5 or 5–6 down | those service games | pbp |
-| bofs | Broke opp. 1st game | matches where the player broke the opponent's first service game | matches with pbp | pbp |
-| bfsg | Broken 1st game (inverted) | matches where the player was broken in their own first service game | matches with pbp | pbp |
-| gfb | Got first break | matches where the player made the match's first break | matches with ≥ 1 break | pbp |
-| babb | Break lead lost (inverted) | sets where the player broke and was broken back later in the set | sets where the player broke | pbp |
-| bbk | Broken back (inverted) | the player's breaks followed by losing their next service game | breaks with another service game in the set | pbp |
-| bbkb | Re-broke | sets where the player broke again after being broken back | sets where the player broke and was broken back | pbp |
-| ls1ws2 | Won set 2 (after losing set 1) | won set 2 | lost set 1, set 2 decided | sets |
-| ls1b1s2 | Broke 1st S2 (after losing set 1) | the player made set 2's first break | **every** match with set 1 lost and set 2 played (decided, in the pbp log) | sets + pbp |
-| ls1o1s2 | Broken 1st S2 (after losing set 1, inverted) | the opponent made set 2's first break | the same matches | sets + pbp |
-| ws1w2 | Won set 2 (after winning set 1) | won set 2 | won set 1, set 2 decided | sets |
-| ws1wm | Won match (after winning set 1) | won the match | won set 1, match has a winner | sets |
-| ws1b1s2 | Broke 1st S2 (after winning set 1) | the player made set 2's first break | **every** match with set 1 won and set 2 played (decided, in the pbp log) — founder card bafab40e | sets + pbp |
-| wfs | Won set 1 | won set 1 | set 1 decided | sets |
+| htws | Holds to win the set | service games held at 5–0…5–4 or 6–5 up | those service games | pbp |
+| htss | Holds to stay in the set | service games held at 0–5…4–5 or 5–6 down | those service games | pbp |
+| bofs | Breaks in first return game | matches where the player broke the opponent's first service game | matches with pbp | pbp |
+| bfsg | Broken in first service game (inverted) | matches where the player was broken in their own first service game | matches with pbp | pbp |
+| gfb | Gets the first break | matches where the player made the match's first break | matches with ≥ 1 break | pbp |
+| babb | Loses the break lead (inverted) | sets where the player broke and was broken back later in the set | sets where the player broke | pbp |
+| bbk | Broken straight back (inverted) | the player's breaks followed by losing their next service game | breaks with another service game in the set | pbp |
+| bbkb | Breaks again | sets where the player broke again after being broken back | sets where the player broke and was broken back | pbp |
+| ls1ws2 | Wins set 2 (after losing set 1) | won set 2 | lost set 1, set 2 decided | sets |
+| ls1fb | Wins the match (after losing set 1) | won the match | lost set 1, match has a winner | sets |
+| ls1b1s2 | Breaks first in set 2 (after losing set 1) | the player made set 2's first break | **every** match with set 1 lost and set 2 played (decided, in the pbp log) | sets + pbp |
+| ls1o1s2 | Broken first in set 2 (after losing set 1, inverted) | the opponent made set 2's first break | the same matches | sets + pbp |
+| ws1w2 | Wins set 2 (after winning set 1) | won set 2 | won set 1, set 2 decided | sets |
+| ws1wm | Wins the match (after winning set 1) | won the match | won set 1, match has a winner | sets |
+| ws1b1s2 | Breaks first in set 2 (after winning set 1) | the player made set 2's first break | **every** match with set 1 won and set 2 played (decided, in the pbp log) — founder card bafab40e | sets + pbp |
+| wfs | Wins set 1 | won set 1 | set 1 decided | sets |
 | ws2 | Won set 2 | won set 2 | set 2 decided | sets |
 
 The design file's BOFS and BFSG read alike; ours differ (BOFS = the player broke the opponent's first service game). Its BABB
 ("broken straight after breaking") is our bbk; our babb (a break lead lost anywhere later in the set) is labelled
 "Break lead lost". Its BBKB ("broke straight back") is not computed; our bbkb is labelled "Re-broke". Its GFB is per
-set; ours is per match. Its HTWS is per set; ours per service game served for the set. `ls1fb` (lost set 1 → won the
-match) `ls1bf` and `bfs2aws1` (broke first, over set-2s with a break only) are computed but in no tab. **Founder R1:** Broke /
+set; ours is per match. Its HTWS is per set; ours per service game served for the set. `ls1bf` and `bfs2aws1` (broke first, over set-2s with a break only) are computed but in no tab. **Founder R1:** Broke /
 Broken 1st S2 share one denominator — every lost-set-1 match with set 2 played — so a set 2 with no break counts in
 neither and they never add to 100 by construction (Tien, hard: 13/33 · 18/33). No other tab holds a complementary
 pair. **Test:** each tooltip is one sentence and no two are alike (`test-trading-colour-directions.js`); "Splits"
 checks both columns against the generator's keys, one denominator, and rows where they do not add to 100.
 
 ## Tabs, columns, cells
-- Tabs, groups and highlights = the file's `TAB_GROUPS` / `HIGHLIGHT` (Key Stats: On serve SH SPW BPS · On return RPW
-  BPW OPH; Lay Set Winner: After losing set 1 · After winning set 1 · All matches BPW; Scalping; Lay Break Up; Set
-  Trading 2–0; Lay Serve Set/Match; Lay Set & Break). One grid: `52px 250px 56px 36px 8px repeat(var(--tr-n), 1fr)`.
+- **Six tabs, named after the moment of the match** (owner 2026-12-17 "Yes, build it"; REPLACES the design file's
+  seven bet-named tabs Key Stats · Lay Set Winner · Scalping · Lay Break Up · Set Trading 2–0 · Lay Serve Set/Match ·
+  Lay Set & Break, where one stat sat in up to three tabs). `COLUMN_SETS` / `TAB_ORDER`:
+  - **Overview:** On serve (Holds serve, Service points won, Break points saved) · On return (Return points won, Break
+    points won, Opponent holds).
+  - **Match start:** First games of the match (Broken in first service game, Breaks in first return game) · Who
+    strikes first (Gets the first break, Wins set 1).
+  - **Closing a set:** Serving at the end of a set (Holds to win the set, Holds to stay in the set) · Break points
+    (Break points saved, Break points won) · Tiebreak (Wins the tiebreak = `tbw`, tiebreaks won out of tiebreaks
+    played, every decided 7-6 set; owner 2026-12-17, the Live page's stat). **The column and its group are drawn only
+    once one player of the day carries `tbw` in his stats file** (`WAITS_ON_DATA`): no column of dashes while the
+    published files predate the builder. **Test:** "Closing a set: the Tiebreak column appears…".
+  - **After a break:** After he breaks (Broken straight back, Loses the break lead) · After being broken back (Breaks
+    again).
+  - **A set up:** After winning set 1 (Wins set 2, Wins the match, Breaks first in set 2).
+  - **A set down:** After losing set 1 (Wins set 2, Wins the match = `ls1fb`, new on the page, Breaks first in set 2,
+    Broken first in set 2).
+  **Test:** each stat has one tab; only Break points saved and Break points won sit in two (Overview and Closing a
+  set). `ws2` (Won set 2, all matches) is in no tab. **No column is highlighted** (`HIGHLIGHT` is empty for every tab:
+  the wash marked a bet's key stat). **The stat names are the Live page's** ("Holds to win the set", never "Held to
+  win set"), shortened only where the group head says the rest. One grid:
+  `52px minmax(250px,1fr) 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,190px))` (owner 2026-12-17: a stat column is 190px at most, so a three-column tab is not stretched; the player column takes the spare width).
+- **Biggest gaps** (owner 2026-12-17, the seventh tab, `GAPS_TAB`): one card per match, and in it the three stats
+  (`GAPS_PER_MATCH`) where the two players' printed figures differ most, over every stat of the six tabs, biggest
+  first. Both players need **20 or more in the count** (`GAPS_MIN_COUNT`, owner 2026-12-17 "raise it to 20": 31% from 5 of 16 led a card) and 10 or more matches; otherwise the card says "Not enough matches
+  on this surface to compare these two". Each row: his figure and count · the stat with its group and "N points apart"
+  · the other figure and count. **Neutral:** no badge and no colour says who is better (the site rule for two players
+  side by side). Surface, Tournament, the window and the search apply; column filters and sorting do not.
+  **Test:** `test-ten421-trading.mjs` "Biggest gaps…".
+- **Playbooks** (owner 2026-12-17: the bet names back as shortcuts): a menu button at the end of the tab row with six
+  entries — Lay the set winner · Scalping · Lay the break up · Set trading 2–0 · Lay the serve · Lay a set and a break
+  (`PLAYBOOKS`, the design file's column sets with today's stat names; "Wins set 2" over all matches lives only here).
+  Picking one shows its columns, names the button after it and lights no tab; picking a tab returns the button to
+  "Playbooks". **A name shown twice in one view takes its condition** (`FULL_LABELS`: "Wins set 2, all matches", "Wins
+  set 2 after winning set 1", "Wins set 2 after losing set 1", "Breaks first in set 2 after winning / losing set 1"); a
+  name shown once stays short, the group head says the rest. **Test:** "Playbooks…".
+- **Overview polish** (owner 2026-12-17): header sentence "What every player in today’s ATP singles usually does,
+  situation by situation." + tail "Rows move to In play as play starts."; header stats **Today · In play · Updated**
+  (the switch's word, never "Live"). **An upcoming match carries no pill** (PRE is gone: every row of the view would
+  say it); LIVE and INT stay. The two unnamed columns have plain heads, **Player** and **Price**, with no arrow and a
+  default cursor (they do nothing). **Figures line up down a column:** the badge hangs beside the figure
+  (`.tr-fig .tr-badge` absolute), it never pushes it. **Test:** `test-ten421-trading.mjs` "Overview polish…", "Header…".
+- **Tab by tab pass** (owner 2026-12-17 "Yes let's go"): (1) `ls1o1s2` reads **"Opponent breaks first in set 2"**, never
+  "Broken first in set 2" (it sat beside "Breaks first in set 2"). (2) **Column hovers** (`METRIC_TIPS`) are one short
+  plain sentence, 110 characters at most, about "he", with no data-source words ("point-by-point", "box score", "set
+  scores", "the player"); "lower is better" stays where it applies. (3) **No "small n" wording:** a count of 5 to 9
+  shows the small grey % over "won/total"; the "?" box says "A small grey figure has under 10 in its count and gets no
+  badge." (4) **A one-digit figure sits under the two-digit ones** (`.tr-fig .tr-pct` min-width 3ch, right-aligned).
+  **Test:** `test-ten421-trading.mjs` "Overview polish…" (second half).
+- **Stats surface** (owner 2026-12-17 "Yes, build it but only for 24 months"): a switch "Stats on: Match surface · All
+  · Hard · Clay · Grass" beside the window switch, **drawn on 24 months only**. Match surface (the default) = each
+  player's own match surface, as before. A pick reads that bucket for every player (`statSurfOf`; All = the shard's
+  blended `all` bucket, read only through this pick); the tier tag, Matches, every figure, the field and the badges
+  follow. Switching to 52 weeks removes the switch and puts it back on Match surface (52 weeks is too thin per surface:
+  on the 4 Nov slate the median player had 13 clay and 6 grass matches). The row filter beside it reads "Matches on any
+  surface / Matches on hard …" so the two are not confused. **Test:** `test-ten421-trading.mjs` "Stats surface…".
+- **Filters** (owner 2026-12-17): the first switch reads **Upcoming · In play** (the other pages' words; was
+  Pre-match · Live). **A filter with one choice is not drawn:** the Surface menu shows only when the day has two or
+  more surfaces, the Tournament menu only with two or more events (or while a pick is on). Today · Tomorrow, 52 weeks ·
+  24 months and the search stay. **Test:** `test-ten421-trading.mjs` "Columns: six tabs…" and "Data 3: a filter with
+  one choice is not drawn…"; mutants in `tools/test-ten421-mutants.js`.
 - Cells (keep as built): `—` absent or total 0; total < 5 "won/total" small grey; < 10 % small grey + "won/total ·
-  small n"; ≥ 10 % 15/700 in the tier colour. **Tier (founder R1, the site ±3 rule as on the Live / Profile
-heatmap):** gap = the cell's printed % − the column's printed field % (both rounded); |gap| ≤ 3 amber, ≥ 4 green /
-red, flipped on inverted metrics; the cell colour, the filter-menu counts and the filter all read that one gap. The
+  small n"; ≥ 10 % 15/700 **white, with a badge** (below). **Tier (founder R1, the site ±3 rule as on the Live / Profile
+heatmap):** gap = the cell's printed % − the column's printed field % (both rounded); |gap| ≤ 3 = within, ≥ 4 better /
+worse, flipped on inverted metrics; the badge, the filter-menu counts and the filter all read that one gap. **Badges,
+not coloured figures** (owner 2026-12-17, one look with the Live page; REPLACES green / amber / red figures): the figure
+is white; within 3 points = no badge; beyond = a badge beside the figure with the gap as it reads ("+8", "−6", true
+minus, not flipped), green when better and red when worse, **outlined from 4 points, filled from 10** (`STRONG_PTS`).
+A green badge can carry a minus (Opponent holds 72% v field 78% = green "−6"). No amber on a figure. Filter menu words:
+Better than the field · Within 3 points · Worse than the field. The
 **field average = pooled won / pooled total over every player on the selected day, pre-match AND live** (founder R2:
-  after Surface and Tournament; before Pre-match / Live, search and column filters; same window), so a player's colour
+  after Surface and Tournament; before Upcoming / In play, search and column filters; same window), so a player's colour
   does not change when his match flips to LIVE. Player n < 10 dims to grey **and is untiered** (founder R2: the filter-menu counts equal the cell colours, column by column — counted over the rows on screen after the search box, before the column filters). A cell under 10 is untiered and never
   passes an active filter. The footnote says all of this in one paragraph; no placeholder wording.
 - Behaviour (keep as built): column click = best first → worst first → match pairs; tab switch resets the sort;
@@ -109,7 +172,7 @@ red, flipped on inverted metrics; the cell colour, the filter-menu counts and th
 - **Owner 2026-12-01 (design pass in chat, each approved from a Before / After picture; newer than the lines above they
   touch):**
   - The match-count head reads **"Matches"** (was "n") and its column is **70px** (was 36): one grid
-    `52px 250px 56px 70px 8px repeat(var(--tr-n), 1fr)`.
+    `52px minmax(250px,1fr) 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,190px))` (owner 2026-12-17: a stat column is 190px at most, so a three-column tab is not stretched; the player column takes the spare width).
   - **The explanation is a "?" at the right end of the control bar** (`.tr-q`, `data-a="help"`, state `S.help`): a click
     opens "How to read this" (`.tr-qbox`, 380px, one sentence per line); a document click or Escape closes it, and the page
     never repaints while it is open. **There is no paragraph under the rows any more** (`.tr-foot` is gone; replaces "The
@@ -123,19 +186,19 @@ red, flipped on inverted metrics; the cell colour, the filter-menu counts and th
 ## Display (night)
 - Cards (control bar, table head, rows, empty state) = `--card` + `--top-light`, no outline, radius 16. Dividers:
   `--edge-6` between matches, white 3% between the two players of a match.
-- Segmented controls (Pre-match / Live, Today / Tomorrow, 52 weeks / 24 months — the reference's order, 24 months the
+- Segmented controls (Upcoming / In play, Today / Tomorrow, 52 weeks / 24 months — the reference's order, 24 months the
   default — the seven tabs) = darker track
   (`--inner`, padding 3, radius 10; selected `--selected` + 1px `--edge-16`, white 700; idle grey 600; disabled grey
   at 45%, no edge). Drop-downs = site filter menu (`--card` + `--edge-10`, radius 10, padding 4, `--shadow-menu`,
   rows 12.5 with `--inner` hover, selected `--selected` + white ✓, max-height 252), small chevron; Surface is text only.
   Search = `--inner`, no edge, radius 9, `--edge-16` on focus, no ring.
-- Head: group bands caps grey over a 6% rule; column labels Hanken caps 10.5/700/0.10em grey, the sorted label + arrow
-  white; "field N%" mono 10 grey centred; funnel white when its filter is on; highlighted columns = `--wash-5`.
-- Status pill (override): LIVE = mono 9/700 caps white on `--selected`; PRE = grey on `--inner`; INT = amber on
+- Head (owner 2026-12-17: **normal case**, no capitals rule): group names Hanken 12/700 soft over a 6% rule; column labels Hanken 11.5/600 grey, the sorted label + arrow
+  white; "field N%" mono 10 grey centred; funnel white when its filter is on; no column is highlighted (owner 2026-12-17).
+- Status pill (override): LIVE = mono 9/700 caps white on `--selected`; no pill on an upcoming match; INT = amber on
   `--inner`; radius 5, no edge. Tour tag = `--inner`, radius 4, mono 8.5/700 caps grey, no edge.
-- **Colour:** figures = field tiers (green above, amber within 3 pts, red below; the filter dots the same); odds, n,
+- **Colour:** figures white; badges green / red (the filter dots the same, the middle dot grey); odds, n,
   names, time white; sub-lines grey; "Clear" = `--link`, underline on hover; names white, underline on hover (they
-  open the profile). No blue fills, rings or outlines; no surface colours; amber only on the tier and INT. **Test:**
+  open the profile). No blue fills, rings or outlines; no surface colours; amber only on INT. **Test:**
   "Colour".
 
 ## Pro gating

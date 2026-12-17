@@ -50,7 +50,7 @@
 //  16) Tooltips are one plain sentence each saying what the code counts and over what; no two alike.
 //
 // Plus the structural invariants:
-//   9) ONE grid for the head and every row: 52px 250px 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,1fr)), the
+//   9) ONE grid for the head and every row: 52px minmax(250px,1fr) 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,190px)), the
 //      metric count per tab in --tr-n.
 //  10) The tab→column-group and highlight maps match the design file's.
 //
@@ -144,13 +144,13 @@ const tips = {};
 for (const m of tipsBlock.matchAll(/^\s*([a-z0-9]+)\s*:\s*'((?:[^'\\]|\\.)*)'/gim)) tips[m[1]] = m[2];
 assert(Object.keys(tips).length >= 22, `parsed too few tooltips: ${Object.keys(tips).length}`);
 // The ones the README gets wrong, pinned to the shipped meaning (TEN-421 ruling 16: one plain sentence each).
-assert(/^Matches won after losing set 1/.test(tips.ls1fb),
+assert(/^Matches he wins after losing set 1/.test(tips.ls1fb),
   'ls1fb must keep the shipped meaning (lost set 1 → won the MATCH)');
-assert(/made the first break of set 2 after losing set 1/.test(tips.ls1bf),
+assert(/^After losing set 1, matches where he makes the first break of set 2/.test(tips.ls1bf),
   'ls1bf must keep the shipped meaning (lost set 1 → BROKE first in set 2)');
-assert(/opponent made the first break of set 2, out of every match where the player lost set 1/.test(tips.ls1o1s2),
+assert(/^After losing set 1, matches where the opponent makes the first break of set 2/.test(tips.ls1o1s2),
   'ls1o1s2 = the opponent broke first in set 2, over every lost-set-1 match (the design file\'s LOST SET 1 BF, founder R1)');
-assert(/broke the opponent’s first service game/.test(tips.bofs),
+assert(/he breaks the opponent’s first service game/.test(tips.bofs),
   'bofs must keep the shipped meaning (BROKE the opponent\'s first service game), unlike the README\'s BFSG copy');
 // The README duplicates two of its own tooltip texts; ours may not.
 const seen = new Map();
@@ -181,7 +181,7 @@ assert(!/photoCandidatesFor|resolveProfilePhotoUrl|randomuser|<img/.test(srcCode
 ok('initials avatars, no photos');
 
 // ── Invariant 9 — ONE grid template, header and every row ──────────────────
-const TRACKS = '52px 250px 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,1fr))';
+const TRACKS = '52px minmax(250px,1fr) 56px 70px 8px repeat(var(--tr-n, 7), minmax(0,190px))';
 const gridRule = htmlSrc.match(/\[data-page="trading"\] \.tr-hgrid,\[data-page="trading"\] \.tr-row\{([^}]*)\}/);
 assert(gridRule, 'the shared .tr-hgrid/.tr-row grid rule is missing from the dashboard');
 assert(gridRule[1].includes('grid-template-columns:' + TRACKS),
@@ -191,7 +191,7 @@ const templates = [...htmlSrc.matchAll(/\[data-page="trading"\]([^{]*)\{[^}]*gri
   .filter(m => /tr-row|tr-head|tr-hgrid/.test(m[1])).map(m => m[2].trim());
 assert.deepStrictEqual([...new Set(templates)], [TRACKS],
   `exactly one grid template may exist on this page, found: ${JSON.stringify([...new Set(templates)])}`);
-assert(/style="--tr-n:' \+ V\.codes\.length \+ '"/.test(src), 'the metric count per tab sets --tr-n');
+assert(/style="--tr-n:' \+ \(gapsView \? 1 : V\.codes\.length\) \+ '"/.test(src), 'the metric count per tab sets --tr-n');
 ok('one grid template, one fr per metric (--tr-n)');
 
 // ── Invariant 10 — tab→column and highlight maps match the export ──────────
@@ -214,30 +214,23 @@ const HIGHLIGHT   = parseMap('HIGHLIGHT',   /(\w+):\s*\[([^\]]*)\]/g);
 
 // TEN-421 ruling 15: the design file's TAB_GROUPS, translated through the metric keys ('LOST SET 1 WS' = ls1ws2,
 // 'LOST SET 1 FB' = ls1bf, 'LOST SET 1 BF' = ls1bkf).
+// Owner 2026-12-17 ("Yes, build it"): the seven bet-named tabs of the design file are replaced by six tabs named after
+// the moment of the match; no column is highlighted any more.
 const EXPORT_GROUPS = {
-  key:          [['serve', ['sh', 'spw', 'bps']], ['ret', ['rpw', 'bpw', 'oph']]],
-  laysetwinner: [['lost', ['ls1ws2', 'ls1b1s2', 'ls1o1s2']], ['won', ['ws1w2', 'ws1wm', 'ws1b1s2']], ['all', ['bpw']]],
-  scalping:     [['serve', ['sh', 'spw', 'bps']], ['press', ['htws', 'htss']]],
-  laybreakup:   [['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']], ['start', ['gfb', 'bfsg']]],
-  settrading20: [['all', ['wfs', 'ws2', 'gfb']], ['won', ['ws1w2']], ['lost', ['ls1ws2']]],
-  layserve:     [['press', ['htws', 'htss']], ['start', ['bofs']], ['bp', ['bps', 'bpw']]],
-  laysetbreak:  [['lost', ['ls1o1s2', 'ls1ws2']], ['won', ['ws1w2']], ['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']]],
+  key:     [['serve', ['sh', 'spw', 'bps']], ['ret', ['rpw', 'bpw', 'oph']]],
+  start:   [['first', ['bfsg', 'bofs']], ['open', ['gfb', 'wfs']]],
+  closing: [['press', ['htws', 'htss']], ['bp', ['bps', 'bpw']], ['tb', ['tbw']]],
+  brk:     [['afterBrk', ['bbk', 'babb']], ['afterBrkn', ['bbkb']]],
+  ahead:   [['won', ['ws1w2', 'ws1wm', 'ws1b1s2']]],
+  behind:  [['lost', ['ls1ws2', 'ls1fb', 'ls1b1s2', 'ls1o1s2']]],
 };
-const EXPORT_HL = {
-  key:          [],
-  laysetwinner: ['ls1ws2', 'ws1w2'],
-  scalping:     ['bps', 'htws', 'htss'],
-  laybreakup:   ['babb', 'bbk'],
-  settrading20: ['ws1w2'],
-  layserve:     ['htws', 'bofs'],
-  laysetbreak:  ['ls1o1s2', 'ls1ws2', 'babb', 'ws1w2'],
-};
-assert.deepStrictEqual(COLUMN_GROUPS, EXPORT_GROUPS, 'tab → column-group map drifted from the design file');
-assert.deepStrictEqual(HIGHLIGHT, EXPORT_HL, 'highlight map drifted from the export');
+const EXPORT_HL = { key: [], start: [], closing: [], brk: [], ahead: [], behind: [] };
+assert.deepStrictEqual(COLUMN_GROUPS, EXPORT_GROUPS, 'tab → column-group map drifted from the ruled six tabs');
+assert.deepStrictEqual(HIGHLIGHT, EXPORT_HL, 'a column is highlighted again');
 // No tab may exceed the seven grid slots, and every highlighted column must exist
 // on its own tab.
 for (const [tab, cols] of Object.entries(COLUMN_SETS)) {
-  assert(cols.length >= 5 && cols.length <= 7, `${tab} has ${cols.length} columns, expected 5–7`);
+  assert(cols.length >= 3 && cols.length <= 7, `${tab} has ${cols.length} columns, expected 3–7`);
   for (const h of HIGHLIGHT[tab]) {
     assert(cols.includes(h), `${tab} highlights ${h}, which is not one of its columns`);
   }
@@ -246,7 +239,7 @@ for (const [tab, cols] of Object.entries(COLUMN_SETS)) {
     assert(tips[c], `${tab} uses ${c}, which has no tooltip`);
   }
 }
-ok(`${Object.keys(COLUMN_SETS).length} tabs, columns + highlights match the export`);
+ok(`${Object.keys(COLUMN_SETS).length} tabs, columns match the ruled six, none highlighted`);
 
 // ── Ruling 11 — a surfaceless live row resolves from the fixture's tournament ─
 // EXECUTED, not grepped: the resolution order IS the ruling. Every extraction below
@@ -348,7 +341,7 @@ ok('surfaceless live row resolves slate → fixture tournament → dash');
 // The founder ruled "as written" on the inconsistency he was shown, so the test
 // pins the disagreement in place: reconciling them is a new ruling, not a tidy-up.
 const cellBlock = stripComments(fnBlock('cellHtml'));
-assert(/var n = nOf\(row\);\s*\n\s*if \(n != null && n < MIN_TIER_DEN\) \{\s*\n\s*color = DIM;/.test(cellBlock),
+assert(/var n = nOf\(row\);\s*\n\s*var thin = \(n != null && n < MIN_TIER_DEN\);/.test(cellBlock) && /\(thin \? DIM : 'var\(--text\)'\)/.test(cellBlock),
   'the dim override must gate on the PLAYER\'S OWN window n (nOf(row)), per the README');
 const tierBlock = stripComments(fnBlock('tierOf'));
 assert(/if \(!c \|\| c\[1\] < MIN_TIER_DEN\) return null;/.test(tierBlock),

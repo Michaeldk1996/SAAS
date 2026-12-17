@@ -15,24 +15,28 @@ on the dashboard's own Today's Matches / name / time helpers, fed a frozen live 
 `test-series-reference.js`, `test-series-outcome-summary.js`.
 
 ## Page
-- **Order:** header · filters (the Type tab row with mono counts, then Level · Day · Direction · Min length left, Show
-  already-played + Sort right) · card grid · match sheet. **The page ends after the grid** (series-v2 rules 2 + 3: no
+- **Order:** header · filters (the Type tab row with mono counts, then Day · Level · Min length left, Sort + the
+  Filters menu right; polish 2026-12-16 below) · card grid · match sheet. **The page ends after the grid** (series-v2 rules 2 + 3: no
   footnote paragraph, no methodology line, no bottom hairline). No sidebar branch, no header card of its own,
   no "How to read" footer, no reference sub-line on the card (the 2b card has no slot; the engine still writes
   `streak.reference`).
-- **Header:** title "Series"; the ticket's sentence verbatim (128 characters — the second exception to the 120 cap,
-  `test-ten403-header.mjs`). Stats over the filtered list: Streaks · Players (distinct keys) · Longest run (white,
+- **Header:** title "Series"; "Current streaks for players with a match coming up. Click a card to see every match in
+  the run." (owner 2026-12-16; the old sentence promised a pool figure the card does not show). Stats over the filtered list: Streaks · Players (distinct keys) · Longest run (white,
   grey `—` when empty) · **Updated = `series.json` `generatedAt`** (the last rebuild of the streak data) as HH:MM in
   `stennisfy.tz`, else the browser zone; `—` without it. Never the clock.
-- **Defaults (founder 2026-11-06, rule 1):** Level = **ATP**, Min length = **3+** (Day / Direction All, Sort Longest,
-  already-played off). The header stats count the filtered set, so the page opens on ATP numbers. One source:
-  `DEFAULTS` (the filter state is a copy of it); Clear returns to it. **Test:** "series-v2 defaults".
+- **Defaults (owner 2026-12-16; SUPERSEDES 2026-11-06's "Min length 3+"):** Level = **ATP**, Min length = **6+**,
+  **Per player = Longest run only** (one card per player), Day / Direction All, Sort Longest, started matches off.
+  **The default adapts, ATP first** (`fitDefaults`): when ATP has no run of 6+, the opening length steps down (5+, 4+,
+  3+) to the longest that shows an ATP streak; **when ATP has no streak at all** (an off week) the page opens on **All
+  levels**, fitted the same way, instead of an empty ATP box. The fitted level and length ARE the default: Reset
+  returns to them and the Filters button counts nothing for them. A filter the member changed is never moved.
+  *Exceptions:* the "Streak on court" tile on Today's Matches and a deep link to a card read every run from 3.
+  **Test:** "Defaults (owner 2026-12-16)".
 - **Removed text (rules 2–4) — the RULES stay:** "Direction shows as a word …" / "Prices are closing prices, flat 1 unit
   per match", the mono engine line ("runs 3+ · one card per player per family · recency cap … · data …"), "A run is
   selected for its results …", the P&L column and the total line. The engine still applies 3+, one card per family, the
   45-day cap (Slams exempt), the 75-day break and pool floor 8 (`series.json` `rules`). **Test:** "Copy (series-v2)"
   — none of those strings, nor P&L / FAV / DOG, on the page or any sheet.
-- **Empty state** (card): "No streaks match these filters." + Clear (`--link`) → every filter back to its default.
 - **Owner 2026-12-01 (design pass in chat, approved from Before / After pictures; newer than the lines they touch):**
   - **Header sentence wraps** on a narrow screen instead of ending in an ellipsis (`.sfh.sr-head .sfh__sub`, beside the
     Database rule).
@@ -40,10 +44,89 @@ on the dashboard's own Today's Matches / name / time helpers, fed a frozen live 
     to Head heads a career list: `.sr-mini` 24px, initials, 14% edge, mono 9.5, never a photo; titles "{name}’s price" /
     "The opponent’s price". The rules below still say Home / Away for the two columns' DATA; only the heads changed.
   - **Empty state, three cases:** (a) only Level hides the streaks → "No ATP streaks match these filters." (or
-    "Challenger") + **"Show all levels (n)"** (`.sr-alllevels`, sets Level = All) + Clear; (b) no streak would show even
+    "Challenger") + **"Show all levels (n)"** (`.sr-alllevels`, sets Level = All) + Reset filters; (b) no streak would show even
     with every filter open → "No player scheduled today or tomorrow is on a streak, so there is nothing to show.", no
-    Clear; (c) otherwise the sentence above. The page still opens on Level = ATP.
+    Reset filters; (c) otherwise "No streaks match these filters." + Reset filters (`--link`, every filter back to its
+    default; the word was "Clear" before 2026-12-16). The page still opens on Level = ATP.
   **Test:** `test-ten427-series.mjs` "Sheet", "Slate", "Copy", "Colour".
+
+- **Polish 2026-12-16 (owner: "same rules as the other pages, intelligent filters"; shown in the review copy):**
+  - **One Filters menu, the site's shared look** (`filtersMenuHtml`): the "Filters · n" button right of Sort (n = groups
+    off their default), a three-column box of groups — **Day first** (this page's window: Both days · Today · Tomorrow),
+    Level, Direction, Run length, Next match (Not started · Started too), Per player (Every run · Longest run only) —
+    each row with a count and a tick, foot "n of m streaks" + Reset filters. The bar's Day / Level / Min length
+    segments are the SAME setting as the menu's groups (`data-seg`, one `setFilter`). The "Show already-played"
+    checkbox and the bar's Direction segment are gone: both live in the menu. **Test:** every row's count equals the
+    number of cards its click shows, the other filters kept.
+  - **Direction filters on the card's own word** (`valence`): Winning · Losing · Neutral. Never the engine's raw
+    `direction`, which files an over as a win and an under as a loss. **Test:** under each pick every card's tag row
+    ends in that word, and the three picks split every card.
+  - **Longest run only** keeps one card per player: his longest passing run, ties to the bigger pool. Type tab counts
+    and menu counts follow it.
+  - **A Type tab with nothing to show** under the other filters is dimmed (40%) and disabled; the active tab never is.
+    Tabs keep their place (not hidden) so the row does not jump.
+  - **The match sheet, polish pass** (owner 2026-12-16; newer than the sheet lines below):
+    - **Every stat is its own tile**, with the count tile's fill, edge and corners (`--inner`, 1px `--line`, radius
+      12, 60 high); no shared tile, no divider.
+    - **Favourite and Underdog are two tiles** (were one "Favourite n of N"): Favourite = rows with both prices where
+      his is the shorter, Underdog = the rest of those rows. **Clicking one filters the list under it to those
+      matches; clicking it again shows every match.** The tiles keep the whole run's figures. A filter tile carries
+      the site's `›`, hover and on-state change the edge only (16% / 24%), never the fill; a tile showing 0 or a dash
+      does not click. Line sheets (Total games, Handicap, Set games) have no filter tile. A new sheet opens unfiltered.
+    - **The handicap claim is one short line:** "Covered −3.5 games" / "Failed to cover +3.5 games", on the card and
+      the sheet (owner 2026-12-16, third pass: the long "Won by more than 3.5 games — covered −3.5" wrapped to two
+      lines on the card; SUPERSEDES the reference template of round 2).
+    - **A Type tab's name never wraps**; on a narrow page the tab row scrolls sideways and the "?" stays in place.
+    - **The sub line reads "#rank · last N of P matches"** (was "N of P matches"): the run is the last N of the P
+      matches it could have happened in.
+    - **Each row's result is a green W / red L letter** (the site rule, CLAUDE.md "A match result is a letter"; was a
+      square). On a line sheet it says he won the match, never that the line held.
+    - **A match of the run opens its match stats** (owner 2026-12-16): every sheet row is a button (the site's `›` at
+      its end, hover = a brighter edge only) that hands ITS match to the site's one stats sheet through the profile's
+      hand-off (`pp2OpenMatchSheet`): event key, sets read off the printed score (the bracket = the set loser's
+      tiebreak points), both names, the row's own prices. Under a Favourite / Underdog filter the row opened is the
+      row painted.
+    - **"His avg price", and the price alone** (owner 2026-12-16; SUPERSEDES ruling 2 of 2026-11-06, the grey
+      "(n/N)"): the card row and the sheet tile read "His avg price" (his own closing price, never a line's) and print
+      the average over the matches we hold a price for, with no "(9/11)" after it. No priced match is still a dash.
+    **Test:** "Sheet rows (owner 2026-12-16)" (every row's hand-off; no "(n/N)" on any card or sheet), "Data 5".
+    **Test:** "Sheet tiles (polish 2026-12-16)", "Data 5", "Ruling 1", "Sheet" (the CSS).
+  - **The empty box = a title, ONE grey line that says why, then the way out** (owner 2026-12-16, second pass;
+    SUPERSEDES the one-line sentences of 2026-12-01 above): 15 / 700 white title, 13 grey line, buttons under them.
+    (a) nobody on a run → "No streaks right now" / "No player with a match coming up is on a streak.", no button;
+    (b) only Level hides them → the title says why: "No ATP matches coming up" (Level = ATP and the board holds no
+    match still to play), else "No {level} player is on a streak" (nobody at that level on any run), else "No {level}
+    streaks match these filters"; line "{n} streaks are running at the other levels."; **Show all levels (n)**;
+    (c) otherwise "No streaks match these filters" / "Opening one filter shows {n} streaks." + the offer below.
+    **Reset filters shows only when a filter is off its default** — never a button that does nothing.
+    **Test:** "Defaults (owner 2026-12-16)" (the three (b) titles, Reset absent at the defaults), "Copy", "Slate".
+  - **Empty state offers the one filter worth opening:** after the Level case, the box adds one button for the single
+    other filter (type, run length, direction, day, started) whose opening shows the most streaks, with that count
+    ("Show runs of 3 or more (12)", `.sr-relax`).
+  - **Labels are normal case** on the card (in a row · Started · Last match · Avg price; "Last" was renamed) and in the sheet head (in a row, the
+    stat labels, the "#rank · n of pool matches" line). Column heads and menu group titles stay caps.
+  - **A card that opens its matches carries the site's `›`** top right (`.sr-go`); hover stays the edge only.
+  - **The sheet's claim is never cut:** it drops under the name when the row is too narrow (was an ellipsis).
+  - **A match after tomorrow keeps its card** (owner 2026-12-16: "in Grand Slams you can have a game programmed in two
+    days … there should be a filter"; SUPERSEDES "Today or Tomorrow, nothing else" below). The slate is every scheduled
+    day from today on that `series.json` holds (the generator reads today + 2 days); a past day never has a card. Such a
+    card's Next line names the day ("Next Mon 12 Oct 11:00 · …"). Day = All days · Today · Tomorrow · **Later**; Later is
+    in the menu always and on the bar only when the slate holds such a match. **Test:** "Data 2".
+  - **The page has a "?"** at the right end of the Type row (owner 2026-12-16): closed by default; open = "How Series
+    works" and five short lines (what a card is, who is shown, the result types, the line types, Avg price and the
+    click). No dash inside a sentence, no ticket number, no units. The header sentence reads "… players with a match
+    coming up …", the no-streak box "No player with a match coming up is on a streak …".
+  - **ITF is a Series level** (owner 2026-12-16: "add ITF too since we propose it also on other pages"; SUPERSEDES
+    "Level = ATP / Challenger only" and Fix 6 below). `build-series.js` `tierOf`: "Itf Men Singles" → `itf` (women,
+    doubles, juniors and team events never); the page's Level = All levels · ATP · Challenger · ITF. ITF runs are ITF
+    matches only (tiers are never blended), no Vs style (tour only). **The outcomes ledger stays ATP / Challenger**
+    (not ruled to grow). The generator keeps a fixture after tomorrow as `later` (`slateDayOf`). Measured 16 Dec
+    (off-season): +158 ITF players on the slate, 95 with a run, build 57 s, `series.json` 131 KB → 411 KB.
+    **Test:** "Fix 6" (tierOf, slateDayOf, an ITF card under Level = ITF, another tier never).
+  - **Tab names** (owner 2026-12-16: "what is the difference between all and all matches?"): the first tab is
+    **"All types"**, the win / loss run type is **"Match result"** (was "All comps") on the tab and the card's tag row.
+  **Test:** `test-ten427-series.mjs` "Filters menu (polish 2026-12-16)", "Copy (series-v2)" (the offer = the filter
+  that shows the most), "Colour" (links: the two Reset filters only).
 
 ## Slate (Data 2, 3)
 - **Which players:** each card's next match is the Today's Matches card when the board (`matches.json`) carries it
@@ -179,7 +262,7 @@ match-winner closes (Home / Away) beside the games figure.
   run / Neutral — a word, never green / red); three rows on `--edge-6` hairlines, caps label, mono value, Avg price 700.
 - Filters: Type = tab row on a `--line` rule, active white 700 + 2px white underline, counts mono 11 grey; segments =
   darker track (`--inner`, padding 3, radius 10; selected `--selected` + 1px `--edge-16`, white 700; idle grey 600);
-  checkbox unchecked 18% white edge, checked white fill + dark tick.
+  no checkbox since 2026-12-16 (the Filters menu carries Next match).
 - **Match sheet (series-v2, README §5):** `--card` + 1px `--edge-10`, radius 20, `--shadow-modal`, max 880 (+ ring),
   scrim `--backdrop` + blur 3 from `--sf-side`. Header (22 24 18, 8% rule): avatar 60 · count tile 60 (`--inner`,
   `--line` ring, mono 24/700, caps 9 "in a row") · name 18/800 + claim 18/600 soft (best-of stripped) · caps 10.5 sub

@@ -6305,8 +6305,10 @@ check('§5.3 items 16-18 · the match grid is the file\'s, with DATE, SET SCORES
   });
   // TEN-376: the sticky head paints the modal --card surface (was --popup); W/L squares are --pos / --neg.
   assert(/position:sticky;top:0;z-index:1;align-self:stretch;min-height:14px;background:var\(--card\)/.test(open), 'the match head is not sticky');   // v4: the box's own --card tone
-  assert(/width:8px;height:8px;border-radius:2px;(?:margin-top:4px;)?background:(var\(--pos\)|var\(--neg\))/.test(open),
-    'the W/L marker is not the file\'s 8px radius-2 square');
+  // site rule (owner 2026-12-16): a match result is a green W / red L LETTER in the old square's 8px track, never a square
+  assert(/data-pp2-res="W" [^>]*width:8px;[^>]*color:var\(--pos\);">W<|data-pp2-res="L" [^>]*width:8px;[^>]*color:var\(--neg\);">L</.test(open),
+    'the W/L marker is not the green W / red L letter');
+  assert(!/width:8px;height:8px;border-radius:2px;[^"]*background:(var\(--pos\)|var\(--neg\))/.test(open), 'a W/L square is back in the match list');
 });
 mustFail('[neg] the match-grid check would catch the shipped four-column list', () => {
   const shipped = 'grid-template-columns:12px 36px minmax(0,1.3fr) 60px;gap:0 12px';

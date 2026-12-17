@@ -107,8 +107,8 @@
         // the reference's "Won by more than 1.5 games — covered −1.5 (best-of-3)"; the losing side mirrors it. The
         // card drops "(best-of-N)" (standing founder ruling handicap-bestof (a), TEN-194); the pop-up keeps it.
         return st.cover
-          ? 'Won by more than ' + esc(String(st.line)) + ' games — covered −' + esc(String(st.line))
-          : 'Lost by more than ' + esc(String(st.line)) + ' games — failed to cover +' + esc(String(st.line));
+          ? 'Covered −' + esc(String(st.line)) + ' games'
+          : 'Failed to cover +' + esc(String(st.line)) + ' games';
       case 'setpat':
         if (st.subtype === 'won-2nd-set')        return 'Won the 2nd set';
         if (st.subtype === 'lost-2nd-set')       return 'Lost the 2nd set';
@@ -174,6 +174,7 @@
         opponent: m.opponent || null,
         score: m.score || null,
         won: (typeof m.won === 'boolean') ? m.won : null,
+        eventKey: m.eventKey != null ? m.eventKey : null, surface: m.surface || null, bookCode: ok ? (px.book || null) : null,
         proof: proofOf(st, m),
         price: ok ? px.price : null,
         oppPrice: okOpp ? px.oppPrice : null,
@@ -264,7 +265,7 @@
     return st.family || st.type;                                 // total/handicap/all/surface/style
   }
   var FAM_BADGE = {
-    all: 'All comps', surface: 'Surface', style: 'Vs style',
+    all: 'Match result', surface: 'Surface', style: 'Vs style',
     total: 'Total games', handicap: 'Handicap',
     setout: 'Set outcome', setgames: 'Set games',
   };
@@ -344,8 +345,26 @@
   var SLOT_TICK_MS = 5 * 60000;      // while shown, the slots (day word, already-played, start) are recomputed this often
 
   // series-v2 (founder 2026-11-06): the page opens on Level = ATP and Min length = 3+.
-  var DEFAULTS = { level: 'tour', day: 'all', dir: 'all', type: 'all', minLen: 3, sort: 'longest', showPlayed: false };
+  var DEFAULTS = { level: 'tour', day: 'all', dir: 'all', type: 'all', minLen: 6, sort: 'longest', showPlayed: false, perPlayer: true };
   var _filters = Object.assign({}, DEFAULTS);   // level · day · dir · type · minLen · sort · showPlayed (one source: DEFAULTS)
+  // owner 2026-12-16: the page opens on ATP at 6+, each player's longest run only. When ATP has no run that long, the
+  // opening length steps down (5+, 4+, 3+) to the longest one that shows an ATP streak; with no ATP streak at all it
+  // opens on every level, fitted the same way. _base = DEFAULTS with that fitted length: what Reset returns to and what the
+  // Filters count is measured against. A filter the member has changed is never moved.
+  var _base = Object.assign({}, DEFAULTS);
+  function fitDefaults() {
+    var untouched = Object.keys(DEFAULTS).every(function (k) { return _filters[k] === _base[k]; });
+    // the longest opening length (6+ down to 3+) that shows a streak at this level; null = none at all
+    var fitAt = function (level) {
+      for (var n = DEFAULTS.minLen; n >= 3; n--) if (viewFor(Object.assign({}, DEFAULTS, { level: level, minLen: n })).length) return n;
+      return null;
+    };
+    // ATP first. With no ATP streak at all (an off week), the page opens on every level instead of an empty ATP box.
+    var atp = fitAt(DEFAULTS.level), any = atp == null ? fitAt('all') : null;
+    _base.level = (atp == null && any != null) ? 'all' : DEFAULTS.level;
+    _base.minLen = atp != null ? atp : any != null ? any : DEFAULTS.minLen;
+    if (untouched) { _filters.level = _base.level; _filters.minLen = _base.minLen; }
+  }
   function styleFloor() { return (_data && _data.rules && _data.rules.viewFloorStyle) || 3; }
 
   // ─── item 1 · outcome-family de-duplication (founder 2026-09-12) ──────────────
@@ -517,7 +536,10 @@
     var bm = boardMatchOf(p);
     var src = bm || { date: u.date, time: u.time };
     var day = dayBucketOf(src.date);
-    if (day !== 'today' && day !== 'tomorrow') return null;
+    // owner 2026-12-16: a match scheduled after tomorrow (a Grand Slam posts its order of play two days out) keeps its
+    // card, under Day = Later; a past day never does
+    if (day === 'day2' || day === 'day3' || day === 'later') day = 'later';
+    if (day !== 'today' && day !== 'tomorrow' && day !== 'later') return null;
     var startMs = startMsOf(src);
     var now = Date.now();
     var isP1 = bm ? String(bm.p1Key) === String(p.key) : true;
@@ -539,15 +561,18 @@
     };
   }
 
+  var LEVEL_NAME = { tour: 'ATP', chal: 'Challenger', itf: 'ITF' };
   function passesFilters(c, skipType, filters) {
     var p = c.player, st = c.streak, f = filters || _filters, s = c.slot;
     if (!s) return false;                                        // not on the Today / Tomorrow slate
     if (!st || c.suppressed) return false;                       // under its floor as of the next start, or a subset run
-    if (p.tier !== 'tour' && p.tier !== 'chal') return false;    // Level is ATP / Challenger only (never ITF)
+    if (!LEVEL_NAME[p.tier]) return false;                       // Level is ATP / Challenger / ITF (owner 2026-12-16), nothing else
     if (f.level !== 'all' && p.tier !== f.level) return false;   // tour = ATP main tour, chal = Challenger (qualifying in)
     if (f.day !== 'all' && s.day !== f.day) return false;        // the scheduled date
     if (!f.showPlayed && s.played) return false;                 // unchecked: next match not yet started
-    if (f.dir !== 'all' && st.direction !== f.dir) return false;
+    // polish 2026-12-16: Direction filters on the card's own word (Winning run / Losing run / Neutral), never the raw
+    // direction, which files an over as a win and an under as a loss
+    if (f.dir !== 'all' && valence(st) !== f.dir) return false;
     if (!skipType && f.type !== 'all') {
       var wantFam = (f.type === 'all-comp') ? 'all' : f.type;
       if (famOf(st) !== wantFam) return false;
@@ -557,6 +582,19 @@
     if (st.count < floor) return false;
     return true;
   }
+
+  // The list one filter set shows. "Longest run only" keeps each player's longest passing run (ties: the bigger pool).
+  function viewFor(f) {
+    var arr = (_cards || []).filter(function (c) { return passesFilters(c, false, f); });
+    if (!f.perPlayer) return arr;
+    var best = {};
+    arr.forEach(function (c) {
+      var k = String(c.player.key != null ? c.player.key : c.player.name), b = best[k];
+      if (!b || c.streak.count > b.streak.count || (c.streak.count === b.streak.count && (c.streak.pool || 0) > (b.streak.pool || 0))) best[k] = c;
+    });
+    return arr.filter(function (c) { return best[String(c.player.key != null ? c.player.key : c.player.name)] === c; });
+  }
+  function withFilter(k, v) { var o = Object.assign({}, _filters); o[k] = v; return o; }
 
   function sortCards(arr, filters) {
     if ((filters || _filters).sort === 'soonest') {
@@ -629,11 +667,18 @@
   function avgPriceHtml(st) {
     if (_pxState === 'idle' || _pxState === 'loading') return '';          // a price claims nothing while it loads
     if (_pxState === 'failed') return '<span class="sr-dash" title="Prices unavailable">—</span>';   // = the pop-up's line
-    return avgPriceText(avgPriceOf(st), 'sr-avg-n') || DASH;   // the sheet's AVG PRICE, same builder, same "(n/N)"
+    return avgPriceText(avgPriceOf(st)) || DASH;   // the sheet's tile, same builder
+  }
+  // "Fri 18 Dec" for a match after tomorrow
+  function laterDayTxt(ymd) {
+    var t = fmtShort(ymd, false);
+    if (!t) return '';
+    var p = ymd.split('-'), wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+    return wd + ' ' + t;
   }
   function nextHtml(c) {
     var s = c.slot || {};
-    var when = (s.day === 'today' ? 'Today' : s.day === 'tomorrow' ? 'Tomorrow' : '');
+    var when = (s.day === 'today' ? 'Today' : s.day === 'tomorrow' ? 'Tomorrow' : laterDayTxt(s.date));
     // One line (founder round 3 item 2): the event is shown whole or not at all — never cut to "R…". It carries its
     // own " · " so fitNextLines can drop it whole when the line overflows, leaving "Next <day> <time> · vs <opponent>"
     // (the reference's form). The full line is the title tooltip.
@@ -697,6 +742,7 @@
           nextHtml(c) +
         '</span>' +
       '</div>' +
+      (hasDetail ? '<span class="sr-go" aria-hidden="true">›</span>' : '') +
       '<div class="sr-crow">' +
         '<span class="sr-tile"><span class="sr-tile-n">' + esc(String(st.count)) + '</span><span class="sr-tile-k">in a row</span></span>' +
         '<span class="sr-claimbox"><span class="sr-claim">' + claimOf(st) + '</span>' +
@@ -704,14 +750,14 @@
       '</div>' +
       '<div class="sr-rows">' +
         row('Started', startTxt ? esc(startTxt) : DASH) +
-        row('Last', lastTxt ? esc(lastTxt) : DASH) +
-        row('Avg price', avgPriceHtml(st), ' sr-row-v--b') +
+        row('Last match', lastTxt ? esc(lastTxt) : DASH) +
+        row('His avg price', avgPriceHtml(st), ' sr-row-v--b') +
       '</div>' +
     '</article>';
   }
 
   // ─── header (shared 35b .sfh) ────────────────────────────────────────────────────────────────────────────────
-  var SUBTITLE = 'Current streaks for players scheduled today and tomorrow, each with the pool it was drawn from and the date of its latest match.';
+  var SUBTITLE = 'Current streaks for players with a match coming up. Click a card to see every match in the run.';
   function headerHtml(view) {
     var stats = '';
     if (view) {
@@ -743,60 +789,131 @@
         '" data-val="' + o[0] + '">' + esc(o[1]) + '</button>';
     }).join('') + '</div>';
   }
-  var TYPE_TABS = [['all', 'All'], ['all-comp', 'All comps'], ['surface', 'Surface'], ['style', 'Vs style'],
+  var TYPE_TABS = [['all', 'All types'], ['all-comp', 'Match result'], ['surface', 'Surface'], ['style', 'Vs style'],
     ['total', 'Total games'], ['handicap', 'Handicap'], ['setout', 'Set outcome'], ['setgames', 'Set games']];
   // Counts follow every other filter and ignore the Type filter; "All" is the sum.
-  function typeCounts() {
-    var n = { total: 0 };
-    (_cards || []).forEach(function (c) {
-      if (!passesFilters(c, true)) return;
-      var fam = 'f-' + famOf(c.streak);
-      n[fam] = (n[fam] || 0) + 1;
-      n.total++;
-    });
-    return n;
+  function typeCount(t) { return viewFor(withFilter('type', t)).length; }
+  // ─── the Filters menu (polish 2026-12-16): the site's shared menu look — groups of rows, each with the count it would
+  // show and a tick on the current pick, "n of m streaks" + Reset filters at the foot. Day is the first group (this
+  // page's window). Always in the page, hidden while closed.
+  var _fmOpen = false;
+  var WIDEST = { level: 'all', day: 'all', dir: 'all', type: 'all', minLen: 3, showPlayed: true, perPlayer: false };   // every filter open
+  function menuGroups() {
+    return [
+      { key: 'day', title: 'Day', opts: [['all', 'All days'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['later', 'Later']] },
+      { key: 'level', title: 'Level', opts: [['all', 'All levels'], ['tour', 'ATP'], ['chal', 'Challenger'], ['itf', 'ITF']] },
+      { key: 'dir', title: 'Direction', opts: [['all', 'All runs'], ['win', 'Winning'], ['loss', 'Losing'], ['neutral', 'Neutral']] },
+      { key: 'minLen', title: 'Run length', opts: [[3, '3 or more'], [4, '4 or more'], [5, '5 or more'], [6, '6 or more'], [7, '7 or more'], [8, '8 or more']] },
+      { key: 'showPlayed', title: 'Next match', opts: [[false, 'Not started'], [true, 'Started too']] },
+      { key: 'perPlayer', title: 'Per player', opts: [[false, 'Every run'], [true, 'Longest run only']] },
+    ];
   }
-  function filterBarHtml() {
-    var f = _filters, n = typeCounts();
-    var tabs = '<div class="sr-tabs" role="tablist">' + TYPE_TABS.map(function (t) {
-      var fam = 'f-' + (t[0] === 'all-comp' ? 'all' : t[0]);
-      var cnt = t[0] === 'all' ? n.total : (n[fam] || 0);
+  function activeCount() {
+    return menuGroups().filter(function (g) { return _filters[g.key] !== _base[g.key]; }).length;
+  }
+  var TICK = '<svg class="sr-fmtick" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 5.5l2.2 2.2L8.5 2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  function filtersMenuHtml(shown) {
+    var n = activeCount(), hid = _fmOpen ? '' : ' hidden';
+    var groups = menuGroups().map(function (g) {
+      return '<div class="sr-fmgroup" data-seg="' + g.key + '"><span class="sr-fmtitle">' + esc(g.title) + '</span>' + g.opts.map(function (o) {
+        var on = _filters[g.key] === o[0], cnt = viewFor(withFilter(g.key, o[0])).length;
+        return '<button type="button" class="sr-fmrow' + (on ? ' active' : '') + (cnt ? '' : ' sr-fmrow--none') + '" aria-pressed="' + (on ? 'true' : 'false') +
+          '" data-val="' + esc(String(o[0])) + '"><span class="sr-fmlabel">' + esc(o[1]) + '</span><span class="sr-fmn">' + esc(String(cnt)) + '</span>' + TICK + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<span class="sr-fmwrap">' +
+      '<button type="button" class="sr-fmtrig' + (n ? ' on' : '') + (_fmOpen ? ' open' : '') + '" aria-haspopup="true" aria-expanded="' + (_fmOpen ? 'true' : 'false') + '">' +
+        '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 2.5h10M3 6h6M5 9.5h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>Filters' +
+        (n ? '<span class="sr-fmtrig-n">· ' + n + '</span>' : '') +
+        '<svg class="sr-fmchev" width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
+      '<div class="sr-fmback"' + hid + '></div>' +
+      '<div class="sr-fm" role="group" aria-label="Filters"' + hid + '>' + groups +
+        '<div class="sr-fmfoot"><span class="sr-fmcount">' + shown + ' of ' + viewFor(WIDEST).length + ' streaks</span>' +
+          '<button type="button" class="sr-fmreset">Reset filters</button></div>' +
+      '</div></span>';
+  }
+  // The page's "?" (owner 2026-12-16): how to read a card, five short lines.
+  var _helpOpen = false;
+  var HELP = [
+    'Each card is a run a player is on right now, counted up to his latest match.',
+    'Only players with a match coming up are shown, at ATP, Challenger or ITF level.',
+    'Match result counts wins or losses in a row. Surface and Vs style count them on this surface or against this style of opponent.',
+    'Total games, Handicap and Set games are betting lines read off the score. They show as Neutral.',
+    'His avg price is his own average closing price in the run, never a line price. Click a card, then a match, for its stats.',
+  ];
+  function helpHtml() {
+    return '<span class="sr-helpwrap"><button type="button" class="sr-help' + (_helpOpen ? ' open' : '') + '" aria-label="How this page works" aria-expanded="' + (_helpOpen ? 'true' : 'false') + '">?</button>' +
+      (_helpOpen ? '<div class="sr-helpback"></div><div class="sr-helpbox" role="note"><span class="sr-helptitle">How Series works</span>' +
+        HELP.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' : '') + '</span>';
+  }
+  function filterBarHtml(shown) {
+    var f = _filters;
+    var tabs = '<div class="sr-tabs" role="tablist"><div class="sr-tabscroll">' + TYPE_TABS.map(function (t) {
+      var cnt = typeCount(t[0]);
       var on = f.type === t[0];
-      return '<button type="button" class="sr-tab' + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+      // a type with nothing to show under the other filters is dimmed and does not click
+      return '<button type="button" class="sr-tab' + (on ? ' active' : '') + (!cnt && !on ? ' sr-tab--none" disabled="' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') +
         '" data-type="' + t[0] + '">' + esc(t[1]) + '<span class="sr-tab-n">' + esc(String(cnt)) + '</span></button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + helpHtml() + '</div>';
     return '<div class="sr-filters">' + tabs +
       '<div class="sr-frow">' +
-        seg('level', [['all', 'All'], ['tour', 'ATP'], ['chal', 'Challenger']], f.level) +
-        seg('day', [['all', 'All'], ['today', 'Today'], ['tomorrow', 'Tomorrow']], f.day) +
-        seg('dir', [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses']], f.dir) +
+        // Later joins the bar only when a match after tomorrow is on the slate (or it is the current pick)
+        seg('day', [['all', 'All days'], ['today', 'Today'], ['tomorrow', 'Tomorrow']].concat(
+          (f.day === 'later' || (_cards || []).some(function (c) { return c.slot && c.slot.day === 'later'; })) ? [['later', 'Later']] : []), f.day) +
+        seg('level', [['all', 'All levels'], ['tour', 'ATP'], ['chal', 'Challenger'], ['itf', 'ITF']], f.level) +
         seg('minLen', [['3', '3+'], ['4', '4+'], ['5', '5+'], ['6', '6+'], ['7', '7+'], ['8', '8+']], String(f.minLen)) +
         '<span class="sr-fright">' +
-          '<label class="sr-toggle"><input type="checkbox" data-toggle="showPlayed"' + (f.showPlayed ? ' checked' : '') + '>' +
-            '<span class="sr-box" aria-hidden="true"></span><span>Show already-played</span></label>' +
           seg('sort', [['longest', 'Longest'], ['soonest', 'Soonest']], f.sort) +
+          filtersMenuHtml(shown) +
         '</span>' +
       '</div>' +
     '</div>';
   }
 
   // ─── empty state ── (series-v2: the footnote paragraph and the engine-rules line are removed; the rules stand)
+  // The empty box (owner 2026-12-16, polish): a title, ONE grey line that says why, then the way out. Reset filters
+  // shows only when a filter is off its default (it would do nothing otherwise).
+  function emptyBox(title, sub, actions) {
+    var moved = Object.keys(DEFAULTS).some(function (k) { return k !== 'sort' && _filters[k] !== _base[k]; });
+    var acts = (actions || '') + (actions !== null && moved ? '<button type="button" class="sr-clear" data-clear="1">Reset filters</button>' : '');
+    return '<div class="sr-empty"><span class="sr-empty-t">' + esc(title) + '</span>' +
+      (sub ? '<span class="sr-empty-s">' + esc(sub) + '</span>' : '') +
+      (acts ? '<span class="sr-empty-a">' + acts + '</span>' : '') + '</div>';
+  }
+  // an ATP match still to be played on the board (Today's Matches carries ATP only)
+  function atpMatchAhead() {
+    return (_matches || []).some(function (m) {
+      var d = dayBucketOf(m && m.date);
+      if (d !== 'today' && d !== 'tomorrow' && d !== 'day2' && d !== 'day3' && d !== 'later') return false;
+      return !(typeof isFinishedMatch === 'function' ? isFinishedMatch(m) : m.finalScore);   // eslint-disable-line no-undef
+    });
+  }
   function emptyHtml() {
-    // owner 2026-12-01: when no streak would show even with every filter open (nobody on the Today / Tomorrow slate is on
-    // a run), the filters hide nothing, so the box says that and offers no Clear
-    var WIDEST = { level: 'all', day: 'all', dir: 'all', type: 'all', minLen: 3, showPlayed: true };   // every filter open
-    if (!(_cards || []).some(function (c) { return passesFilters(c, true, WIDEST); }))
-      return '<div class="sr-empty"><span>No player scheduled today or tomorrow is on a streak, so there is nothing to show.</span></div>';
-    // owner 2026-12-01: when only the Level filter hides the streaks (the page opens on ATP; a Challenger-only day reads
-    // empty), say so and offer the other levels in one click; Clear stays
-    var others = _filters.level === 'all' ? 0 :
-      _cards.filter(function (c) { return passesFilters(c, false, Object.assign({}, _filters, { level: 'all' })); }).length;
-    if (others)
-      return '<div class="sr-empty"><span>No ' + (_filters.level === 'tour' ? 'ATP' : 'Challenger') + ' streaks match these filters.</span>' +
-        '<button type="button" class="sr-alllevels">Show all levels (' + others + ')</button>' +
-        '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
-    return '<div class="sr-empty"><span>No streaks match these filters.</span>' +
-      '<button type="button" class="sr-clear" data-clear="1">Clear</button></div>';
+    var runs = function (n) { return n + (n === 1 ? ' streak is' : ' streaks are'); };
+    // (a) nobody with a match coming up is on a run: the filters hide nothing, so no button
+    if (!viewFor(WIDEST).length)
+      return emptyBox('No streaks right now', 'No player with a match coming up is on a streak.', null);
+    // (b) only Level hides them (the page opens on ATP): say why ATP is empty and offer the other levels in one click
+    var others = _filters.level === 'all' ? 0 : viewFor(withFilter('level', 'all')).length;
+    if (others) {
+      var lv = LEVEL_NAME[_filters.level];
+      var none = !viewFor(Object.assign({}, WIDEST, { level: _filters.level })).length;   // nobody at this level is on a run at all
+      var title = (_filters.level === 'tour' && !atpMatchAhead()) ? 'No ATP matches coming up'
+        : none ? 'No ' + lv + ' player is on a streak' : 'No ' + lv + ' streaks match these filters';
+      return emptyBox(title, runs(others) + ' running at the other levels.',
+        '<button type="button" class="sr-alllevels">Show all levels (' + others + ')</button>');
+    }
+    // (c) the filters hide them: offer the ONE other filter whose opening shows the most, with that count
+    var best = null;
+    [['type', 'all', 'Show every type'], ['minLen', 3, 'Show runs of 3 or more'], ['dir', 'all', 'Show every direction'],
+      ['day', 'all', 'Show all days'], ['showPlayed', true, 'Include started matches']].forEach(function (t) {
+      if (_filters[t[0]] === t[1]) return;
+      var n = viewFor(withFilter(t[0], t[1])).length;
+      if (n && (!best || n > best.n)) best = { k: t[0], v: t[1], label: t[2], n: n };
+    });
+    return emptyBox('No streaks match these filters',
+      best ? 'Opening one filter shows ' + best.n + (best.n === 1 ? ' streak.' : ' streaks.') : 'No single filter brings one back.',
+      best ? '<button type="button" class="sr-relax" data-relax="' + best.k + '" data-val="' + esc(String(best.v)) + '">' + esc(best.label) + ' (' + best.n + ')</button>' : '');
   }
 
   // ─── render ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -808,13 +925,14 @@
     if (!_cards) {
       _cards = flatten(_data);
       reslot();
+      fitDefaults();
     }
-    var view = sortCards(_cards.filter(function (c) { return passesFilters(c, false); }));
+    var view = sortCards(viewFor(_filters));
     _view = view;  // card clicks index into this exact list
     var body = view.length
       ? '<div class="sr-cards">' + view.map(cardHtml).join('') + '</div>'
       : emptyHtml();
-    root.innerHTML = headerHtml(view) + filterBarHtml() + body;   // series-v2: the page ends after the grid
+    root.innerHTML = headerHtml(view) + filterBarHtml(view.length) + body;   // series-v2: the page ends after the grid
     fitNextLines(root);
     watchWidth(root);
     wireFilters(root);
@@ -822,25 +940,16 @@
   }
 
   function wireFilters(root) {
-    root.querySelectorAll('.sr-seg').forEach(function (segEl) {
+    // the bar's segments and the Filters menu's groups are one control: both carry data-seg and set the same filter
+    root.querySelectorAll('[data-seg]').forEach(function (segEl) {
       segEl.addEventListener('click', function (e) {
-        var b = e.target.closest('.sr-segbtn');
+        var b = e.target.closest('.sr-segbtn, .sr-fmrow');
         if (!b) return;
-        var key = segEl.getAttribute('data-seg');
-        var val = b.getAttribute('data-val');
-        _filters[key] = (key === 'minLen') ? Number(val) : val;
-        render();
+        setFilter(segEl.getAttribute('data-seg'), b.getAttribute('data-val'));
       });
     });
     root.querySelectorAll('.sr-tab').forEach(function (t) {
       t.addEventListener('click', function () { _filters.type = t.getAttribute('data-type'); render(); });
-    });
-    // `change`, not `click`: the visible box is a sibling span, the label forwards the click to the input.
-    root.querySelectorAll('.sr-toggle input[data-toggle]').forEach(function (box) {
-      box.addEventListener('change', function () {
-        _filters[box.getAttribute('data-toggle')] = !!box.checked;
-        render();
-      });
     });
     var allLv = root.querySelector('.sr-alllevels');
     if (allLv) allLv.addEventListener('click', function () { _filters.level = 'all'; render(); });
@@ -850,6 +959,13 @@
     if (!root._srCardWired) {
       root._srCardWired = true;
       root.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.closest('.sr-fmtrig')) { _fmOpen = !_fmOpen; render(); return; }
+        if (t.closest('.sr-fmback')) { _fmOpen = false; render(); return; }
+        if (t.closest('.sr-help') || t.closest('.sr-helpback')) { _helpOpen = !_helpOpen; render(); return; }
+        if (t.closest('.sr-fmreset')) { clearFilters(); return; }
+        var rx = t.closest('.sr-relax');
+        if (rx) { setFilter(rx.getAttribute('data-relax'), rx.getAttribute('data-val')); return; }
         var card = e.target.closest('.sr-card.sr-has-detail');
         if (!card || !root.contains(card)) return;
         openOverlay(card.getAttribute('data-card-idx'));
@@ -863,8 +979,14 @@
       });
     }
   }
+  function setFilter(key, val) {
+    _filters[key] = (key === 'minLen') ? Number(val) : (key === 'showPlayed' || key === 'perPlayer') ? (val === 'true' || val === true) : val;
+    render();
+  }
+  (window.sfEscLayers = window.sfEscLayers || []).push({ id: 'series-filters', z: 71,
+    isOpen: function () { return _fmOpen || _helpOpen; }, close: function () { _fmOpen = false; _helpOpen = false; render(); } });
   function clearFilters() {
-    Object.keys(DEFAULTS).forEach(function (k) { _filters[k] = DEFAULTS[k]; });
+    Object.keys(DEFAULTS).forEach(function (k) { _filters[k] = _base[k]; });
     render();
   }
 
@@ -872,15 +994,20 @@
   // Odds mode (all comps, surface, vs style, set outcome): Date · Event · Opponent · Score · Home · Away.
   // Line mode (Total games, Set games, Handicap): the same, then the games figure and a 72px bar with the line's tick.
   // Home = this player's pre-match price (bold), Away = the opponent's. No P&L, no total line, no foot note.
-  function avgPriceText(ap, cls) {
+  function avgPriceText(ap) {
     if (!ap) return null;
-    return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value)) + (ap.n < ap.of ? ' <span class="' + cls + '">(' + esc(String(ap.n)) + '/' + esc(String(ap.of)) + ')</span>' : '');
+    // owner 2026-12-16: the price alone — no "(9/11)" after it. It is the mean over the matches we have a price for.
+    return esc((typeof sfOdds === 'function' ? sfOdds(+ap.value, ap.value) : ap.value));
   }
-  function statCell(v, label, title) {
-    return '<span class="sr-ov-stat"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="sr-ov-stat-v">' + v + '</span>' +
+  // polish 2026-12-16: every stat is its own tile. A tile with a role (fav / dog) filters the list under it; a second
+  // click shows every match again.
+  var _ovRole = null;
+  function statCell(v, label, title, role) {
+    return '<span class="sr-ov-stat"' + (role ? ' data-role="' + role + '" role="button" tabindex="0" aria-pressed="' + (_ovRole === role ? 'true' : 'false') + '"' : '') +
+      (title ? ' title="' + esc(title) + '"' : '') + '><span class="sr-ov-stat-v">' + v + '</span>' +
       '<span class="sr-ov-stat-k">' + esc(label) + '</span></span>';
   }
-  var STAT_DIV = '<span class="sr-ov-stat-div"></span>';
+  var STAT_DIV = '';   // the tiles stand apart (was a divider inside one shared tile)
   function statsTileHtml(st) {
     var ls = lineStatsOf(st);
     if (ls) {
@@ -897,11 +1024,14 @@
     var pending = (_pxState === 'idle' || _pxState === 'loading');
     var failed = _pxState === 'failed';
     var ap = avgPriceOf(st), fv = favOf(st);
-    var apTxt = pending ? '' : failed ? DASH : (avgPriceText(ap, 'sr-ov-stat-n') || DASH);
-    var fvTxt = pending ? '' : (!failed && fv) ? esc(String(fv.n)) + ' of ' + esc(String(fv.of)) : DASH;
+    var apTxt = pending ? '' : failed ? DASH : (avgPriceText(ap) || DASH);
+    var has = !pending && !failed && fv;
+    var fvTxt = pending ? '' : has ? esc(String(fv.n)) : DASH;
+    var dgTxt = pending ? '' : has ? esc(String(fv.of - fv.n)) : DASH;
     return '<span class="sr-ov-stats">' +
-      statCell(apTxt, 'Avg price', failed ? 'Prices unavailable' : (ap && ap.n < ap.of ? ap.n + ' of ' + ap.of + ' matches priced' : '')) + STAT_DIV +
-      statCell(fvTxt, 'Favourite', fv ? 'Shorter price than the opponent in ' + fv.n + ' of the ' + fv.of + ' matches with both prices' : '') +
+      statCell(apTxt, 'His avg price', failed ? 'Prices unavailable' : (ap && ap.n < ap.of ? ap.n + ' of ' + ap.of + ' matches priced' : '')) + STAT_DIV +
+      statCell(fvTxt, 'Favourite', has ? 'Shorter price than the opponent in ' + fv.n + ' of the ' + fv.of + ' matches with both prices' : '', has && fv.n ? 'fav' : '') + STAT_DIV +
+      statCell(dgTxt, 'Underdog', has ? 'Not the shorter price in ' + (fv.of - fv.n) + ' of the ' + fv.of + ' matches with both prices' : '', has && fv.of - fv.n ? 'dog' : '') +
     '</span>';
   }
   // owner 2026-12-01: the two price columns are headed as Head to Head heads them: the player's own mini avatar
@@ -928,9 +1058,14 @@
   function detailTableHtml(st, playerName) {
     var rows = streakRows(st).slice().reverse();   // newest first — a render choice, no value changes
     var spec = lineSpecOf(st);
-    return rows.map(function (r) {
+    // a Favourite / Underdog tile is on: only the rows with both prices where he was that
+    if (_ovRole && !spec) rows = rows.filter(function (r) {
+      return r.price != null && r.oppPrice != null && (r.price < r.oppPrice) === (_ovRole === 'fav');
+    });
+    _ovRows = rows;   // a row click opens its match stats (index into the list as painted)
+    return rows.map(function (r, ri) {
       var res = '<span class="sr-mres' + (r.won === true ? ' sr-w' : r.won === false ? ' sr-l' : '') + '"' +
-        (r.won == null ? '' : ' title="' + (r.won ? 'Won' : 'Lost') + '"') + '></span>';
+        (r.won == null ? '' : ' title="' + (r.won ? 'Won' : 'Lost') + '"') + '>' + (r.won === true ? 'W' : r.won === false ? 'L' : '') + '</span>';   // site rule 2026-12-16: a match result is a W / L letter
       var src = srcTitleOf(r);
       var title = r.price != null
         ? (playerName || 'Player') + ' ' + (typeof sfOdds === 'function' ? sfOdds(r.price, r.price.toFixed(2)) : r.price.toFixed(2)) + ' · ' + (r.opponent || 'Opponent') + ' ' + (r.oppPrice != null ? (typeof sfOdds === 'function' ? sfOdds(r.oppPrice, r.oppPrice.toFixed(2)) : r.oppPrice.toFixed(2)) : '—') + (src ? ' · ' + src : '')
@@ -944,7 +1079,7 @@
           '<span class="sr-mbar">' + (f == null ? '' : '<span class="sr-mbar-f" style="width:' + (w * 100).toFixed(2) + '%"></span>') +
           '<span class="sr-mbar-t" style="left:' + (t * 100).toFixed(2) + '%"></span></span>';
       }
-      return '<div class="sr-mrow' + (spec ? ' sr-mline' : '') + '">' + res +
+      return '<div class="sr-mrow' + (spec ? ' sr-mline' : '') + '" data-row="' + ri + '" role="button" tabindex="0" aria-label="Match stats">' + res +
         '<span class="sr-mdate">' + (fmtDate(r.date) ? esc(fmtDate(r.date)) : DASH) + '</span>' +
         '<span class="sr-mtour">' + (r.event ? esc(eventLabel(r.event)) : DASH) + '</span>' +
         '<span class="sr-mopp">' + (r.opponent ? esc(r.opponent) : DASH) + '</span>' +
@@ -952,6 +1087,31 @@
         pxCell('sr-mp1', r.price, title) + pxCell('sr-mp2', r.oppPrice, title) + tail +
       '</div>';
     }).join('');
+  }
+  // owner 2026-12-16: a match of the run opens the site's one match stats sheet (the profile's hand-off, by event key).
+  var _ovRows = [];
+  function sheetSets(score) {
+    var toks = String(score == null ? '' : score).trim().split(/\s+/).filter(Boolean), out = [];
+    for (var i = 0; i < toks.length; i++) {
+      var m = /^(\d+)-(\d+)(?:\((\d+)\))?$/.exec(toks[i]);
+      if (!m) return null;
+      var s = { p: +m[1], o: +m[2] };
+      if (m[3] != null) { if (s.p < s.o) s.pTb = +m[3]; else s.oTb = +m[3]; }   // the bracket is the set loser's tiebreak points
+      out.push(s);
+    }
+    return out.length ? out : null;
+  }
+  function matchSheetPayload(c, r) {
+    var p = c.player, name = displayName(p.key, p.name || ''), sets = sheetSets(r.score), pS = 0, oS = 0;
+    (sets || []).forEach(function (s) { if (s.p > s.o) pS++; else if (s.o > s.p) oS++; });
+    return { id: 'sr|' + (r.eventKey != null ? r.eventKey : r.date + '|' + r.opponent), subjectKey: String(p.key), subjectName: name, oppName: r.opponent,
+      row: { date: r.date, opponent: r.opponent, opponentKey: null, tournament: r.event, round: null, surface: r.surface, result: sets ? pS + ' - ' + oS : null,
+        won: r.won === true, sets: sets, retired: false, walkover: false, eventKey: r.eventKey, qualifying: false },
+      price: r.price, oppPrice: r.oppPrice, book: r.bookCode, src: r.src, scored: !!sets };
+  }
+  function openMatch(c, r) {
+    if (!c || !r || typeof window.pp2OpenMatchSheet !== 'function') return false;
+    return window.pp2OpenMatchSheet(matchSheetPayload(c, r));
   }
   // The header: avatar · count tile · name + claim · caps "{rank} · {count} of {pool} matches[ · best of N]" · stats tile · ✕.
   function modalHeadInfoHtml(c) {
@@ -965,7 +1125,7 @@
       '<span class="sr-ov-headl">' +
         '<span class="sr-ov-title" id="srOvTitle"><span class="sr-ov-name">' + esc(name || '—') + '</span>' +
           '<span class="sr-ov-line">' + line + '</span></span>' +
-        '<span class="sr-ov-sub">' + esc(rankTxt) + ' · ' + esc(String(st.count)) + ' of ' + esc(String(st.pool)) + ' ' +
+        '<span class="sr-ov-sub">' + esc(rankTxt) + ' · last ' + esc(String(st.count)) + ' of ' + esc(String(st.pool)) + ' ' +
           (st.pool === 1 ? 'match' : 'matches') + esc(fmt) + '</span>' +
       '</span>' +
       statsTileHtml(st);
@@ -989,7 +1149,14 @@
     document.body.appendChild(back);
     back.addEventListener('click', function (e) {
       if (e.target === back) { closeOverlay(); return; }
-      if (e.target.closest && e.target.closest('.sr-ov-close')) closeOverlay();
+      if (e.target.closest && e.target.closest('.sr-ov-close')) { closeOverlay(); return; }
+      var tile = e.target.closest && e.target.closest('.sr-ov-stat[data-role]');
+      if (tile && _ovCard) { var r = tile.getAttribute('data-role'); _ovRole = (_ovRole === r) ? null : r; paintOverlay(_ovCard); return; }
+      var mrow = e.target.closest && e.target.closest('.sr-mrow[data-row]');
+      if (mrow && _ovCard) openMatch(_ovCard, _ovRows[+mrow.getAttribute('data-row')]);
+    });
+    back.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.sr-ov-stat[data-role], .sr-mrow[data-row]')) { e.preventDefault(); e.target.click(); }
     });
     _ov = back;
     return back;
@@ -1017,7 +1184,7 @@
     var c = _view[idx];
     if (!(Array.isArray(c.streak.matches) && c.streak.matches.length)) return;
     var back = ensureOverlay();
-    _ovCard = c;
+    _ovCard = c; _ovRole = null;
     paintOverlay(c);
     _ovReturnFocus = document.querySelector('.sr-card[data-card-idx="' + idxStr + '"]');
     back.removeAttribute('hidden');
@@ -1139,7 +1306,7 @@
       if (!ok || !_data) return null;
       if (!_cards) _cards = flatten(_data);
       reslot();
-      var f = Object.assign({}, DEFAULTS, { level: 'all' });   // the tile counts every level, as before the ATP default
+      var f = Object.assign({}, DEFAULTS, { level: 'all', minLen: 3, perPlayer: false });   // the tile counts every level, as before the ATP default
       // Only a player with a card on this slate (founder 2026-10-28): the slot must be a Today's Matches board card
       // (joined by event key), never a series-only fixture — the board is ATP, so a Challenger streak (Kasnikowski,
       // Sioux Falls) has no card to point at and never heads the tile or counts in "+N more".
@@ -1174,7 +1341,8 @@
       if (i < 0 && !reset) {
         reset = true;
         Object.keys(DEFAULTS).forEach(function (k) { _filters[k] = DEFAULTS[k]; });
-        if (card.player && (card.player.tier === 'tour' || card.player.tier === 'chal')) _filters.level = card.player.tier;
+        _filters.minLen = 3; _filters.perPlayer = false;   // the linked run may be shorter than 6, or not his longest
+        if (card.player && LEVEL_NAME[card.player.tier]) _filters.level = card.player.tier;
         if (card.slot && card.slot.played) _filters.showPlayed = true;
         render(); i = find();
         if (i < 0) { _filters.level = 'all'; _filters.showPlayed = true; _filters.minLen = 3; render(); i = find(); }
@@ -1190,7 +1358,10 @@
     openStreak: openStreak,
     // read-only hooks for the test harness and the DoD probes (no behaviour)
     _view: function () { return _view; },
-    _popupHtml: function (i) { return _view && _view[i] ? popupHtml(_view[i]) : null; },
+    // role (tests): the sheet as it paints with its Favourite / Underdog tile on
+    // (tests) the hand-off a click on row `ri` of card `i`'s sheet makes, as painted
+    _matchPayload: function (i, ri, role) { var was = _ovRole; _ovRole = role || null; try { if (!_view || !_view[i]) return null; popupHtml(_view[i]); return _ovRows[ri] ? matchSheetPayload(_view[i], _ovRows[ri]) : null; } finally { _ovRole = was; } },
+    _popupHtml: function (i, role) { var was = _ovRole; _ovRole = role || null; try { return _view && _view[i] ? popupHtml(_view[i]) : null; } finally { _ovRole = was; } },
     _pxState: function () { return _pxState; },
   };
 })();

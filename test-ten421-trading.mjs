@@ -92,7 +92,7 @@ function boot(opts = {}) {
       const target = { closest(sel) {
         if (sel === '[data-a="funnel"]') return a === 'funnel' ? el : null;
         if (sel === '[data-stop]') return o.inMenu ? {} : null;
-        if (sel.indexOf('[data-a="tier"]') === 0) return (a === 'tier' || a === 'surf' || a === 'tour') ? el : null;
+        if (sel.indexOf('[data-a="tier"]') === 0) return (a === 'tier' || a === 'surf' || a === 'tour' || a === 'pb') ? el : null;
         if (sel === '[data-a]') return el;
         return null;
       } };
@@ -121,14 +121,16 @@ function rowsOf(page) {
     book: (seg.match(/class="tr-book">([^<]*)</) || [])[1] || null,
     n: (seg.match(/class="tr-n"[^>]*>(?:<span[^>]*>)?([^<]*)</) || [])[1],
     ava: (seg.match(/class="tr-ava">([^<]*)</) || [])[1],
-    cells: [...seg.matchAll(/<span class="tr-cell( tr-bandb)?"><span class="tr-pct( sm)?" style="color:([^"]+)">([^<]*)<\/span>(?:<span class="tr-sub" style="color:([^"]+)">([^<]*)<\/span>)?/g)]
-      .map(m => ({ band: !!m[1], sm: !!m[2], color: m[3], pct: m[4], subColor: m[5] || null, sub: m[6] || null })),
+    // owner 2026-12-17: the figure is white and a badge carries the tone. `color` = the cell's tone: the badge's
+    // (green / red), 'within' for a white figure with no badge, else the figure's own grey.
+    cells: [...seg.matchAll(/<span class="tr-cell( tr-bandb)?">(?:<span class="tr-fig">)?<span class="tr-pct( sm)?" style="color:([^"]+)">([^<]*)<\/span>(?:<span class="tr-badge (pos|neg)( strong)?" data-tier="[a-z]+" title="([^"]*)">([^<]*)<\/span>)?(?:<\/span>)?(?:<span class="tr-sub" style="color:([^"]+)">([^<]*)<\/span>)?/g)]
+      .map(m => ({ band: !!m[1], sm: !!m[2], figColor: m[3], color: m[5] ? 'var(--' + m[5] + ')' : (m[3] === 'var(--text)' ? 'within' : m[3]), pct: m[4], strong: !!m[6], badgeTip: m[7] || null, badge: m[8] || null, subColor: m[9] || null, sub: m[10] || null })),
   }));
 }
 const stat = (page, label) => { const m = page.match(new RegExp('<span class="sfh__l">' + label + '</span><span class="sfh__v([^"]*)"(?: style="color:([^"]+)")?>([^<]*)<')); return m ? { cls: m[1], color: m[2] || null, v: m[3] } : null; };
 const heads = page => [...page.matchAll(/<span class="tr-hcell( on)?( tr-bandh)?( notip)?" data-a="sort" data-v="([a-z0-9]+)"><span class="tr-hlab">([^<]*)<\/span>[\s\S]*?class="tr-hfield">field ([^<]*)</g)]
   .map(m => ({ on: !!m[1], band: !!m[2], code: m[4], label: m[5], field: m[6] }));
-const bands = page => [...page.matchAll(/<span class="tr-band" style="grid-column:span (\d+)"><span class="tr-caps">([^<]*)</g)].map(m => [m[2], +m[1]]);
+const bands = page => [...page.matchAll(/<span class="tr-band" style="grid-column:span (\d+)"><span class="tr-bandl">([^<]*)</g)].map(m => [m[2], +m[1]]);
 
 // Independent expectations, computed from the fixture with the dashboard's own Today's Matches function.
 function expectSlate(b) {
@@ -163,7 +165,7 @@ test('Data 2: the Pre-match slate is Today\'s Matches → Upcoming (same set, sa
   const firsts = rows.filter(r => r.time);
   assert.equal(firsts.length, pre.length);
   assert.deepEqual(firsts.map(r => r.time), pre.map(m => b.ctx.cardFmtStart(m, false)), 'row time = the card time');       // mutant: time-raw
-  assert.ok(firsts.every(r => r.pill[1] === 'PRE' && !r.pill[0]), 'pre-match pill = PRE on the inner tone');
+  assert.ok(firsts.every(r => !r.pill.length) && !/>PRE</.test(page), 'an upcoming match carries no pill (polish 2026-12-17)');   // mutant: pre-pill-back
   assert.notEqual(firsts[0].time, pre[0].time, 'guard: the member zone differs from the api-tennis clock');
 });
 
@@ -180,7 +182,7 @@ test('Data 2: a match flips to LIVE when the Live feed shows it in play, before 
   assert.ok(list.some(m => m.id === m0.id) && !pre.some(m => m.id === m0.id), 'guard: still on the board, in play on the feed');
   assert.ok(!rows.some(r => r.name === nameOf(b, String(m0.p1Key), m0.p1)), 'it leaves the Pre-match rows');                // mutant: slate-keeps-live
   assert.equal(stat(page, 'Today').v, String(list.length - 1), 'R2: Today drops it (it is a Live match now), so Today + Live never double-count');  // mutant: today-count-board
-  assert.equal(stat(page, 'Live').v, '4', 'and counts In play');
+  assert.equal(stat(page, 'In play').v, '4', 'and counts In play');
   b.click('view', 'live'); await b.settle();
   assert.ok(rowsOf(b.html()).some(r => r.name === nameOf(b, String(m0.p1Key), m0.p1) && r.price !== undefined), 'it is a Live row');
 });
@@ -194,7 +196,7 @@ test('Data 2 + header: Live = the Live page grid (Interrupted counts as live, am
   const intr = grid.filter(LF.isInterrupted);
   assert.ok(grid.length === 4 && intr.length === 1, 'fixture guard: 4 underway, 1 interrupted');
   assert.deepEqual(rows.map(r => r.name), grid.flatMap(f => [nameOf(b, String(f.first_player_key), f.event_first_player), nameOf(b, String(f.second_player_key), f.event_second_player)]));
-  assert.equal(stat(page, 'Live').v, String(grid.length - intr.length), 'header Live = In play (interrupted excluded)');  // mutant: live-counts-interrupted
+  assert.equal(stat(page, 'In play').v, String(grid.length - intr.length), 'header Live = In play (interrupted excluded)');  // mutant: live-counts-interrupted
   const pills = rows.filter(r => r.time).map(r => r.pill.join('|'));
   assert.equal(pills.filter(p => p === ' int|INT').length, 1, 'the interrupted match carries the amber INT pill');        // mutant: no-interrupted-pill
   assert.equal(pills.filter(p => p === ' live|LIVE').length, 3, 'the others read LIVE on the selected tone');
@@ -211,10 +213,11 @@ test('Tomorrow: Live disabled, header Live 0, day switch resets Surface and the 
   const b = await start();
   b.click('surf', 'hard'); b.click('sort', 'spw'); b.click('day', 'tomorrow'); await b.settle();
   const page = b.html();
-  assert.match(page, /<span class="tr-segi dis" aria-disabled="true">Live<\/span>/, 'Live is disabled on Tomorrow');           // mutant: tomorrow-live-enabled
+  assert.match(page, /<span class="tr-segi dis" aria-disabled="true">In play<\/span>/, 'In play is disabled on Tomorrow');           // mutant: tomorrow-live-enabled
   assert.equal(stat(page, 'Tomorrow').v, String(b.ctx.getFiltered.call(null) && b.fix.matches.filter(m => b.ctx.matchDayBucket(m) === 'tomorrow' && !b.ctx.isFinishedMatch(m)).length));
-  assert.equal(stat(page, 'Live').v, '0', 'Tomorrow has nothing in play');                                                 // mutant: tomorrow-live-count
-  assert.match(page, /All surfaces<\/span><svg class="tr-chev"/, 'Surface reset to All surfaces');
+  assert.equal(stat(page, 'In play').v, '0', 'Tomorrow has nothing in play');                                                 // mutant: tomorrow-live-count
+  assert.ok(!/>Hard<\/span><svg class="tr-chev"/.test(page), 'Surface reset to All surfaces');
+  assert.ok(!/class="tr-chev"/.test(page.slice(page.indexOf('tr-ctl-top'), page.indexOf('tr-ctl-tabs'))), 'an empty slate draws no Surface or Tournament menu');
   assert.match(page, /No ATP singles scheduled tomorrow yet\./);
 });
 
@@ -305,30 +308,30 @@ test('Data 6: Updated = the split build (build-info builtAt) in the member zone;
   assert.equal(stat(n.html(), 'Updated').v, '—', 'no index → —');                                                          // mutant: updated-without-index
 });
 
-test('Header: shared 35b component, title "Trading Report", one sentence, Today · Live · Window · Updated', async () => {
+test('Header: shared 35b component, title "Trading Report", one sentence, Today · Live · Updated (no Window figure: the switch says it)', async () => {
   const b = await start();
   const page = b.html();
-  assert.match(page, /<div class="sfh tr-hdr"><div class="sfh__text"><h1 class="sfh__title">Trading Report<\/h1><p class="sfh__sub">One row per player on today’s ATP singles, with situational splits for the live read\. <span class="sfh__tail">Rows flip to LIVE as play starts\.<\/span><\/p><\/div>/);
-  assert.deepEqual([...page.matchAll(/<span class="sfh__l">([^<]*)</g)].map(m => m[1]), ['Today', 'Live', 'Window', 'Updated']);
-  assert.equal(stat(page, 'Window').v, '24m');
+  assert.match(page, /<div class="sfh tr-hdr"><div class="sfh__text"><h1 class="sfh__title">Trading Report<\/h1><p class="sfh__sub">What every player in today’s ATP singles usually does, situation by situation\. <span class="sfh__tail">Rows move to In play as play starts\.<\/span><\/p><\/div>/);
+  assert.deepEqual([...page.matchAll(/<span class="sfh__l">([^<]*)</g)].map(m => m[1]), ['Today', 'In play', 'Updated']);                                    // mutant: window-stat-back
   assert.match(page, /<span class="tr-segi" data-a="win" data-v="52w">52 weeks<\/span><span class="tr-segi on" data-a="win" data-v="24m">24 months<\/span>/, 'reference order, 24 months selected');  // mutant: window-order
   b.click('win', '52w'); await b.settle();
-  assert.equal(stat(b.html(), 'Window').v, '52w');
+  assert.match(b.html(), /<span class="tr-segi on" data-a="win" data-v="52w">52 weeks</);
 });
 
-test('Columns: the seven tabs, groups, labels and highlights as in the design file (TAB_GROUPS, HIGHLIGHT)', async () => {
+test('Columns: six tabs named after the moment of the match, each stat in one tab (break points in two), no highlighted column', async () => {
   const b = await start();
   const WANT = {
     key: [[['On serve', 3], ['On return', 3]], ['sh', 'spw', 'bps', 'rpw', 'bpw', 'oph'], []],
-    laysetwinner: [[['After losing set 1', 3], ['After winning set 1', 3], ['All matches', 1]], ['ls1ws2', 'ls1b1s2', 'ls1o1s2', 'ws1w2', 'ws1wm', 'ws1b1s2', 'bpw'], ['ls1ws2', 'ws1w2']],
-    scalping: [[['On serve', 3], ['Serving under pressure', 2]], ['sh', 'spw', 'bps', 'htws', 'htss'], ['bps', 'htws', 'htss']],
-    laybreakup: [[['After breaking', 2], ['After being broken', 1], ['Start of set / match', 2]], ['babb', 'bbk', 'bbkb', 'gfb', 'bfsg'], ['babb', 'bbk']],
-    settrading20: [[['All matches', 3], ['After winning set 1', 1], ['After losing set 1', 1]], ['wfs', 'ws2', 'gfb', 'ws1w2', 'ls1ws2'], ['ws1w2']],
-    layserve: [[['Serving under pressure', 2], ['Start of set / match', 1], ['Break points', 2]], ['htws', 'htss', 'bofs', 'bps', 'bpw'], ['htws', 'bofs']],
-    laysetbreak: [[['After losing set 1', 2], ['After winning set 1', 1], ['After breaking', 2], ['After being broken', 1]], ['ls1o1s2', 'ls1ws2', 'ws1w2', 'babb', 'bbk', 'bbkb'], ['ls1o1s2', 'ls1ws2', 'babb', 'ws1w2']],
+    start: [[['First games of the match', 2], ['Who strikes first', 2]], ['bfsg', 'bofs', 'gfb', 'wfs'], []],
+    closing: [[['Serving at the end of a set', 2], ['Break points', 2]], ['htws', 'htss', 'bps', 'bpw'], []],   // the frozen files carry no tiebreak stat: no fifth column (owner 2026-12-17)  // mutant: tiebreak-dashes
+    brk: [[['After he breaks', 2], ['After being broken back', 1]], ['bbk', 'babb', 'bbkb'], []],
+    ahead: [[['After winning set 1', 3]], ['ws1w2', 'ws1wm', 'ws1b1s2'], []],
+    behind: [[['After losing set 1', 4]], ['ls1ws2', 'ls1fb', 'ls1b1s2', 'ls1o1s2'], []],
   };
   const tabs = [...b.html().matchAll(/data-a="tab" data-v="([a-z0-9]+)">([^<]*)</g)].map(m => m[2]);
-  assert.deepEqual(tabs, ['Key Stats', 'Lay Set Winner', 'Scalping', 'Lay Break Up', 'Set Trading 2–0', 'Lay Serve Set/Match', 'Lay Set &amp; Break']);  // mutant: tab-copy (HTML-escaped)
+  assert.deepEqual(tabs, ['Overview', 'Match start', 'Closing a set', 'After a break', 'A set up', 'A set down', 'Biggest gaps']);          // mutant: tab-copy
+  { const all = Object.values(WANT).flatMap(w => w[1]), twice = all.filter((k, i) => all.indexOf(k) !== i);
+    assert.deepEqual(twice.sort(), ['bps', 'bpw'], 'each stat has one tab; only the two break-point stats sit in two'); }
   for (const [tab, [bd, cols, hl]] of Object.entries(WANT)) {
     b.click('tab', tab); await b.settle();
     const page = b.html(), hs = heads(page);
@@ -343,7 +346,8 @@ test('Columns: the seven tabs, groups, labels and highlights as in the design fi
 
 test('Splits: own surface, tier, n, the 52-week tree; Broke / Broken 1st S2 over every lost-set-1 match (R1: not a mirror pair)', async () => {
   const b = await start();
-  b.click('tab', 'laysetwinner'); await b.settle();
+  b.click('tab', 'ahead'); await b.settle(); const rowsUp = rowsOf(b.html());
+  b.click('tab', 'behind'); await b.settle();
   const { pre } = expectSlate(b);
   const rows = rowsOf(b.html());
   let checked = 0, gaps = 0;
@@ -354,15 +358,15 @@ test('Splits: own surface, tier, n, the 52-week tree; Broke / Broken 1st S2 over
     const b1 = bk.ls1b1s2, o1 = bk.ls1o1s2, ws = bk.ls1ws2;
     if (b1 && b1[1] >= 10) {
       checked++;
-      assert.equal(r.cells[1].sub, b1[0] + '/' + b1[1], 'Broke 1st S2 = ls1b1s2');                                          // mutant: broke-col-old
-      assert.equal(r.cells[2].sub, o1[0] + '/' + o1[1], 'Broken 1st S2 = ls1o1s2');                                         // mutant: broken-col-mirror
+      assert.equal(r.cells[2].sub, b1[0] + '/' + b1[1], 'Breaks first in set 2 = ls1b1s2');                                          // mutant: broke-col-old
+      assert.equal(r.cells[3].sub, o1[0] + '/' + o1[1], 'Broken first in set 2 = ls1o1s2');                                         // mutant: broken-col-mirror
       assert.equal(b1[1], o1[1], 'one denominator: every lost-set-1 match with set 2 played');
       assert.ok(b1[0] + o1[0] <= b1[1] && ws[1] >= b1[1], 'a set 2 with no break counts in neither');
       if (b1[0] + o1[0] < b1[1]) gaps++;
     }
     const w1 = bk.ws1b1s2;
     if (w1 && w1[1] >= 10) {
-      assert.equal(r.cells[5].sub, w1[0] + '/' + w1[1], 'after winning set 1: Broke 1st S2 = ws1b1s2 (every won-set-1 match)');  // mutant: card bafab40e
+      assert.equal(rowsUp[i * 2 + j].cells[2].sub, w1[0] + '/' + w1[1], 'after winning set 1: Broke 1st S2 = ws1b1s2 (every won-set-1 match)');  // mutant: card bafab40e
       assert.ok(bk.ws1w2 && bk.ws1w2[1] >= w1[1], 'same population as Won set 2 (less matches the pbp log misses)');
     }
   }));
@@ -387,7 +391,7 @@ test('Cell rules (keep as built) and the field tiers, ±3 pts against the pooled
   assert.ok(r, 'the edited player renders');
   const [sh, spw, bps, rpw] = r.cells;
   assert.deepEqual([sh.pct, sh.sm, sh.sub], ['3/4', true, null], 'total < 5 → won/total, small grey, no %');               // mutant: under5
-  assert.deepEqual([spw.pct, spw.sm, spw.sub], ['75%', true, '6/8 · small n'], 'total < 10 → % small grey + small n');     // mutant: under10
+  assert.deepEqual([spw.pct, spw.sm, spw.sub], ['75%', true, '6/8'], 'total < 10 → % small grey + the count (no "small n" wording; the hover says why there is no badge)');     // mutant: under10
   assert.equal(bps.pct, '—', 'total 0 → —');
   assert.equal(r.cells[5].pct, '—', 'absent → —');
   // ≥ 10: tier colour against the pooled field average of the column
@@ -406,10 +410,16 @@ test('Cell rules (keep as built) and the field tiers, ±3 pts against the pooled
     if (c.sm || !c.sub || c.color === 'var(--text-label)' || /small/.test(c.sub)) return;
     const h = hs[i]; if (!h || h.field === '—') return;
     let gap = parseInt(c.pct, 10) - parseInt(h.field, 10); if (h.code === 'oph') gap = -gap;
-    const want = gap >= 4 ? 'var(--pos)' : gap <= -4 ? 'var(--neg)' : 'var(--amber)';
+    const want = gap >= 4 ? 'var(--pos)' : gap <= -4 ? 'var(--neg)' : 'within';
     assert.equal(c.color, want, `${x.name} ${h.code} ${c.pct} vs field ${h.field}`);                                       // mutant: tier-raw-gap
+    assert.equal(c.figColor, 'var(--text)', 'the figure itself is white: the badge carries the tone');                    // mutant: coloured-figure
+    // the badge reads the printed gap as it is (not flipped), true minus; filled from 10 points
+    const raw = parseInt(c.pct, 10) - parseInt(h.field, 10);
+    assert.equal(c.badge, want === 'within' ? null : (raw > 0 ? '+' : '\u2212') + Math.abs(raw), `${x.name} ${h.code} badge`);   // mutant: badge-flipped-sign
+    if (c.badge) assert.equal(c.strong, Math.abs(raw) >= 10, `${x.name} ${h.code} filled from 10 points`);                // mutant: badge-all-strong
   });
-  assert.ok(rows.some(x => x.cells.some(c => c.color === 'var(--amber)')) && rows.some(x => x.cells.some(c => c.color === 'var(--neg)')));
+  assert.ok(rows.some(x => x.cells.some(c => c.color === 'within')) && rows.some(x => x.cells.some(c => c.color === 'var(--neg)')));
+  assert.ok(rows.some(x => x.cells.some(c => c.badge && c.strong)) && rows.some(x => x.cells.some(c => c.badge && !c.strong)), 'both badge levels on screen');
 });
 
 test('R2: for every column, in both views, the filter-menu counts equal the number of cells of each colour', async () => {
@@ -427,9 +437,9 @@ test('R2: for every column, in both views, the filter-menu counts equal the numb
       b.click('funnel', codes[i]); await b.settle();
       const page = b.html();
       const counts = [...page.matchAll(/<span class="tr-mcount">(\d+)</g)].map(m => +m[1]);
-      const col = { 'var(--pos)': 0, 'var(--amber)': 0, 'var(--neg)': 0 };
+      const col = { 'var(--pos)': 0, 'within': 0, 'var(--neg)': 0 };
       rowsOf(page).forEach(r => { const c = r.cells[i]; if (c && col[c.color] != null && !c.sm) col[c.color]++; if (r.key === b.fix.__k && c && c.color === 'var(--text-label)' && !c.sm && c.pct !== '—') dimSeen = true; });
-      assert.deepEqual(counts, [col['var(--pos)'], col['var(--amber)'], col['var(--neg)']], `${view} ${codes[i]}: menu counts = cell colours`);  // mutant: dim-tiered
+      assert.deepEqual(counts, [col['var(--pos)'], col['within'], col['var(--neg)']], `${view} ${codes[i]}: menu counts = cell colours`);  // mutant: dim-tiered
       checked++;
       b.click('funnel', codes[i]); await b.settle();
     }
@@ -440,9 +450,9 @@ test('R2: for every column, in both views, the filter-menu counts equal the numb
   const one = rowsOf(b.html())[0].name; b.type(one); await b.settle();
   b.click('funnel', 'sh'); await b.settle();
   const pg = b.html(), cs = [...pg.matchAll(/<span class="tr-mcount">(\d+)</g)].map(m => +m[1]);
-  const colS = { 'var(--pos)': 0, 'var(--amber)': 0, 'var(--neg)': 0 };
+  const colS = { 'var(--pos)': 0, 'within': 0, 'var(--neg)': 0 };
   rowsOf(pg).forEach(r => { const c = r.cells[0]; if (c && colS[c.color] != null && !c.sm) colS[c.color]++; });
-  assert.deepEqual(cs, [colS['var(--pos)'], colS['var(--amber)'], colS['var(--neg)']], 'search on: menu counts = the cells on screen');  // mutant: counts-before-search
+  assert.deepEqual(cs, [colS['var(--pos)'], colS['within'], colS['var(--neg)']], 'search on: menu counts = the cells on screen');  // mutant: counts-before-search
   assert.ok(rowsOf(pg).length <= 2, 'guard: the search narrowed the rows');
 });
 
@@ -451,7 +461,7 @@ test('R2 review: a Surface that exists only in the other view empties this one w
   b.click('surf', 'hard'); await b.settle();
   const page = b.html();
   assert.equal(rowsOf(page).length, 0);
-  assert.match(page, /No players match these filters\.<\/span><span class="tr-caps tr-link" data-a="clearall">Clear<\/span>/, 'not "No ATP singles left to play today"');  // mutant: empty-state-pool
+  assert.match(page, /No players match these filters\.<\/span><span class="tr-lab tr-link" data-a="clearall">Clear<\/span>/, 'not "No ATP singles left to play today"');  // mutant: empty-state-pool
   b.click('clearall'); await b.settle();
   assert.ok(rowsOf(b.html()).length > 0, 'Clear brings the rows back');
 });
@@ -471,34 +481,38 @@ test('Behaviour (keep as built): sort cycle → ranked view with "v Opponent"; t
   assert.deepEqual(worst, worst.slice().sort((x, y) => x - y), 'then worst first');
   b.click('sort', 'spw'); await b.settle();
   assert.ok(rowsOf(b.html())[0].time, 'third click → back to match pairs');
-  b.click('sort', 'spw'); b.click('tab', 'scalping'); await b.settle();
+  b.click('sort', 'spw'); b.click('tab', 'closing'); await b.settle();
   assert.ok(rowsOf(b.html())[0].time, 'switching tab resets the sort');
   // filters: the funnel's counts, then unchecking a tier hides those players and shows the notice
   b.click('tab', 'key'); b.click('funnel', 'spw'); await b.settle();
   const counts = [...b.html().matchAll(/<span class="tr-mlabel">([^<]*)<\/span><span class="tr-mcount">(\d+)</g)].map(m => [m[1], +m[2]]);
-  assert.deepEqual(counts.map(c => c[0]), ['Above field', 'Within 3 pts', 'Below field']);
+  assert.deepEqual(counts.map(c => c[0]), ['Better than the field', 'Within 3 points', 'Worse than the field']);
   b.click('tier', 'spw|below', { inMenu: true }); await b.settle();
   const total = rowsOf(b.html()).length, pool = expectSlate(b).pre.length * 2;
   assert.match(b.html(), new RegExp('Filtered · ' + (counts[0][1] + counts[1][1]) + ' of ' + pool + ' players'));            // mutant: filter-untiered-passes
   assert.equal(total, counts[0][1] + counts[1][1]);
-  b.click('tab', 'scalping'); await b.settle();
+  b.click('tab', 'closing'); await b.settle();
   assert.ok(!/Filtered ·/.test(b.html()), 'filters are held per tab');
   b.click('tab', 'key'); b.type('ZZZ'); await b.settle();
-  assert.match(b.html(), /No players match these filters\.<\/span><span class="tr-caps tr-link" data-a="clearall">Clear<\/span>/);
+  assert.match(b.html(), /No players match these filters\.<\/span><span class="tr-lab tr-link" data-a="clearall">Clear<\/span>/);
   b.click('clearall'); await b.settle();
   const first = rowsOf(b.html())[0].name; b.type(first.slice(-4).toUpperCase()); await b.settle();
   assert.ok(rowsOf(b.html()).length >= 1 && rowsOf(b.html()).every(r => r.name.toLowerCase().includes(first.slice(-4).toLowerCase())), 'search = case-insensitive substring');
 });
 
-test('Data 3: the Tournament drop-down lists the slate\'s events after "All tournaments" and filters the rows', async () => {
-  const b = await start();
+test('Data 3: a filter with one choice is not drawn; with two events the Tournament drop-down lists them after "All tournaments" and filters the rows', async () => {
+  // the fixture day is one event on one surface: neither menu is drawn (owner 2026-12-17)
+  { const one = await start(), bar = one.html().slice(one.html().indexOf('tr-ctl-top'), one.html().indexOf('tr-ctl-tabs'));
+    assert.ok(!/class="tr-chev"/.test(bar) && !/All tournaments|All surfaces/.test(bar), 'one event, one surface: no menus'); }                 // mutant: one-choice-menus
+  const b = await start({ edit: fix => { const m = fix.matches.filter(x => x.date === '2026-10-10' && !x.live && !x.finalScore).pop(); m.tour = 'ATP Stockholm'; m.surface = 'clay'; fix.__ek = m.id; } });
   b.click('tourtoggle'); await b.settle();
   const opts = [...b.html().matchAll(/class="tr-opt( sel)?" data-a="tour" data-v="([^"]*)"><span>([^<]*)</g)].map(m => m[3]);
-  assert.deepEqual(opts, ['All tournaments', 'Shanghai Masters']);
-  b.click('tour', 'Shanghai Masters'); await b.settle();
-  assert.equal(rowsOf(b.html()).length, expectSlate(b).pre.length * 2);
+  assert.deepEqual(opts.slice(0, 1).concat(opts.slice(1).sort()), ['All tournaments', 'ATP Stockholm', 'Shanghai Masters']);
+  const pool = expectSlate(b).pre.length * 2;
+  b.click('tour', 'ATP Stockholm'); await b.settle();
+  assert.equal(rowsOf(b.html()).length, 2, 'the picked event keeps its match only');
   b.click('tour', 'Nowhere Open'); await b.settle();
-  assert.equal(rowsOf(b.html()).length, expectSlate(b).pre.length * 2, 'an event not on the slate falls back to All');
+  assert.equal(rowsOf(b.html()).length, pool, 'an event not on the slate falls back to All');
   b.click('surftoggle'); await b.settle();
   assert.ok(!/tr-dot6/.test(b.html().slice(b.html().indexOf('tr-ctl'), b.html().indexOf('tr-ctl-tabs'))), 'Surface is text only (override)');  // mutant: surface-dot
 });
@@ -513,18 +527,129 @@ test('Data 1 + copy: no placeholder data or wording; footnote names the field po
   assert.ok(!/class="tr-foot"/.test(b.html()), 'no paragraph under the rows');
   assert.match(box, /<p>TOUR or CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying included\.<\/p>/);
   const foot = box.replace(/<p>TOUR or CHAL[^<]*<\/p>/, '').replace(/<\/p><p>/g, ' ').replace(/<\/?p>/g, '');
-  assert.equal(foot, 'Splits cover the trailing 24 months on the surface of each player’s match. Figures are coloured against the field average for the column: green clearly above, amber within 3 points, red clearly below, inverted where lower is better. The field is every player on the selected day, pre-match and live (after Surface and Tournament, before Pre-match / Live, search and column filters), pooled over the same window. Click a column to rank the slate on it.');
+  assert.equal(foot, 'Splits cover the trailing 24 months on the surface of each player’s match. A badge beside a figure is his gap to the field average of the column. No badge means within 3 points. Green is good and red is bad, whatever the sign. A filled badge is a gap of 10 points or more. A small grey figure has under 10 in its count and gets no badge. The field is every player on the selected day, upcoming and in play (after Surface and Tournament, before Upcoming / In play, search and column filters), pooled over the same window. Click a column to rank the slate on it. Biggest gaps shows, per match, the three stats where the two players differ most.');
 });
 
-test('Colour: no blue fills / rings / outlines; --link only on Clear; amber only on the tier and Interrupted; no surface colours', () => {
+test('Colour: no blue fills / rings / outlines; --link only on Clear; amber only on Interrupted; no surface colours', () => {
   assert.ok(!/--bar\b|--bar-2|--viz-hard|--viz-clay|--viz-grass|--hot-dot|--open-card/.test(TR_CSS + SRC), 'no blue or surface tokens');  // mutant: blue-funnel
   assert.deepEqual([...TR_CSS.matchAll(/([^\n{}]*)\{[^}]*var\(--link\)/g)].map(m => m[1].trim()), ['[data-page="trading"] .tr-link'], '--link only on links');
   assert.deepEqual([...TR_CSS.matchAll(/([^\n{}]*)\{[^}]*var\(--amber\)/g)].map(m => m[1].trim()), ['[data-page="trading"] .tr-pill.int'], 'amber in CSS = Interrupted only');
-  assert.deepEqual([...SRC.matchAll(/var\(--amber\)/g)].length, 1, 'amber in JS = the within-3-pts tier only');
+  assert.deepEqual([...SRC.matchAll(/var\(--amber\)/g)].length, 0, 'no amber in JS: a figure within 3 points is white with no badge');   // mutant: amber-tier-back
   assert.ok(!/outline:\s*[^n0]/.test(TR_CSS) && /\.tr-search input\{[^}]*outline:none/.test(TR_CSS), 'no focus ring');
   for (const card of ['.tr-ctl{', '.tr-head{', '.tr-rows{']) {
     const rule = TR_CSS.slice(TR_CSS.indexOf(card)); const body = rule.slice(0, rule.indexOf('}'));
     assert.match(body, /background:var\(--card\); box-shadow:var\(--top-light\)[^}]*border-radius:16px/, card + ' = card tone, no outline, radius 16');  // mutant: card-outline
     assert.ok(!/border:1px/.test(body), card + ' has no edge');
   }
+});
+
+test('Closing a set: the Tiebreak column appears once one player of the day carries the stat (owner 2026-12-17)', async () => {
+  const b = await start({ edit(fix) {
+    const k = String(fix.matches.find(m => m.date === '2026-10-10' && !m.live && m.p1Key && fix.shards[String(m.p1Key)]).p1Key);
+    const s = fix.shards[k].tiers; for (const t of Object.keys(s)) for (const sf of Object.keys(s[t])) s[t][sf].tbw = [12, 30];
+    fix.__tb = k; } });
+  b.click('tab', 'closing'); await b.settle();
+  const page = b.html();
+  assert.deepEqual(heads(page).map(h => h.code), ['htws', 'htss', 'bps', 'bpw', 'tbw']);                                  // mutant: tiebreak-column-gone
+  assert.deepEqual(bands(page), [['Serving at the end of a set', 2], ['Break points', 2], ['Tiebreak', 1]]);
+  const r = rowsOf(page).find(x => x.key === b.fix.__tb);
+  assert.deepEqual([r.cells[4].pct, r.cells[4].sub], ['40%', '12/30']); assert.equal(rowsOf(page).filter(x => x.cells[4].pct === '—').length, rowsOf(page).length - 1, 'the others: a dash, never 0');
+});
+
+test('Normal case: column heads, group heads and the filter notice carry no capitals rule (owner 2026-12-17)', () => {
+  assert.ok(!/\.tr-hlab\{[^}]*text-transform:uppercase/.test(TR_CSS), 'column heads in normal case');                       // mutant: heads-caps-back
+  assert.ok(!/\.tr-bandl\{[^}]*uppercase/.test(TR_CSS) && !/\.tr-lab\{[^}]*uppercase/.test(TR_CSS));
+  assert.ok(!/tr-band"[^>]*><span class="tr-caps"/.test(SRC) && !/tr-caps">Filtered/.test(SRC));
+});
+
+test('Biggest gaps: per match, the three stats where the two players differ most, neutral, both counts 20+', async () => {
+  const b = await start();
+  const base = rowsOf(b.html());
+  // every stat of every tab, read off the table: name -> code -> [pct, total]
+  const fig = {};
+  for (const tab of ['key', 'start', 'closing', 'brk', 'ahead', 'behind']) {
+    b.click('tab', tab); await b.settle();
+    const pg = b.html(), hs = heads(pg);
+    rowsOf(pg).forEach(r => r.cells.forEach((c, i) => { if (c.sm || !c.sub || /small/.test(c.sub)) return; (fig[r.name] = fig[r.name] || {})[hs[i].code] = [parseInt(c.pct, 10), +c.sub.split('/')[1]]; }));
+  }
+  b.click('tab', 'gaps'); await b.settle();
+  const page = b.html();
+  assert.ok(!/class="tr-head"/.test(page) && !/tr-badge/.test(page.slice(page.indexOf('tr-gaps'))), 'no table head, no badge: neutral');   // mutant: gaps-coloured
+  const cards = page.split('<div class="tr-gcard"').slice(1);
+  assert.equal(cards.length, base.length / 2, 'one card per match');
+  let seen = 0;
+  for (const card of cards) {
+    const names = [...card.matchAll(/class="tr-name[^"]*"[^>]*>([^<]*)</g)].map(m => m[1]);
+    const rows = [...card.matchAll(/<div class="tr-grow" data-gap="([a-z0-9]+)"[^>]*>.*?<span class="tr-pct"[^>]*>(\d+)%<\/span>.*?<span class="tr-gsub">[^<]*· (\d+) points? apart<\/span>.*?<span class="tr-pct"[^>]*>(\d+)%<\/span>/g)].map(m => ({ mk: m[1], a: +m[2], gap: +m[3], b: +m[4] }));
+    assert.ok(rows.length <= 3, 'at most three');                                                                          // mutant: gaps-four
+    const A = fig[names[0]] || {}, B = fig[names[1]] || {};
+    const all = Object.keys(A).filter(k => B[k] && A[k][1] >= 20 && B[k][1] >= 20).map(k => Math.abs(A[k][0] - B[k][0])).sort((x, y) => y - x);
+    if (!rows.length) continue;
+    seen++;
+    rows.forEach(r => { assert.equal(r.gap, Math.abs(r.a - r.b)); assert.equal(r.a, A[r.mk][0]); assert.equal(r.b, B[r.mk][0]); });
+    assert.deepEqual(rows.map(r => r.gap), all.slice(0, rows.length), names.join(' v ') + ': the biggest gaps, biggest first');   // mutant: gaps-smallest
+  }
+  assert.ok(seen > 0, 'at least one match has gaps to show');
+});
+
+test('Playbooks: a menu of the six bet names, each a column set of its own; picking one names the button', async () => {
+  const b = await start();
+  assert.match(b.html(), /data-a="pbtoggle"><span>Playbooks<\/span>/);
+  assert.ok(!/data-a="pb" /.test(b.html()), 'closed until clicked');
+  b.click('pbtoggle'); await b.settle();
+  const opts = [...b.html().matchAll(/data-a="pb" data-v="([a-z0-9]+)"><span>([^<]*)</g)].map(m => m[2]);
+  assert.deepEqual(opts, ['Lay the set winner', 'Scalping', 'Lay the break up', 'Set trading 2–0', 'Lay the serve', 'Lay a set and a break']);   // mutant: playbooks-gone
+  b.click('pb', 'scalping', { inMenu: true }); await b.settle();
+  const page = b.html();
+  assert.deepEqual(heads(page).map(h => h.code), ['sh', 'spw', 'bps', 'htws', 'htss']);
+  assert.deepEqual(bands(page), [['On serve', 3], ['Serving at the end of a set', 2]]);
+  assert.match(page, /data-a="pbtoggle"><span>Scalping<\/span>/, 'the button names the playbook');
+  assert.ok(!/class="tr-segi on" data-a="tab"/.test(page), 'no tab is lit while a playbook shows');
+  // a name shown twice in one view takes its condition; a name shown once stays short
+  const labs = pg => [...pg.matchAll(/data-a="sort" data-v="([a-z0-9]+)"><span class="tr-hlab">([^<]*)</g)].filter(m => m[1] !== 'matches').map(m => m[2]);
+  b.click('pbtoggle'); b.click('pb', 'settrading20', { inMenu: true }); await b.settle();
+  assert.deepEqual(labs(b.html()), ['Wins set 1', 'Wins set 2, all matches', 'Gets the first break', 'Wins set 2 after winning set 1', 'Wins set 2 after losing set 1']);   // mutant: same-name-twice
+  b.click('tab', 'ahead'); await b.settle();
+  assert.deepEqual(labs(b.html()), ['Wins set 2', 'Wins the match', 'Breaks first in set 2'], 'one "Wins set 2" on the tab: the group head says the rest');
+  b.click('tab', 'key'); await b.settle();
+  assert.match(b.html(), /data-a="pbtoggle"><span>Playbooks<\/span>/);
+});
+
+test('Stats surface (owner 2026-12-17): Match surface · All · Hard · Clay · Grass, on 24 months only; All reads the blended bucket', async () => {
+  const b = await start();
+  const opts = pg => [...pg.matchAll(/data-a="ssurf" data-v="([a-z]+)">([^<]*)</g)].map(m => m[2]);
+  const on = pg => (pg.match(/class="tr-segi on" data-a="ssurf" data-v="([a-z]+)"/) || [])[1];
+  let page = b.html();
+  assert.deepEqual(opts(page), ['Match surface', 'All', 'Hard', 'Clay', 'Grass']); assert.equal(on(page), 'match');     // mutant: ssurf-gone
+  const base = rowsOf(page).map(r => [r.name, +r.n]);
+  b.click('ssurf', 'all'); await b.settle(); page = b.html();
+  assert.equal(on(page), 'all');
+  const all = rowsOf(page).map(r => [r.name, +r.n]);
+  assert.ok(all.every((r, i) => r[0] === base[i][0] && r[1] >= base[i][1]) && all.some((r, i) => r[1] > base[i][1]), 'All surfaces = more matches than one surface');   // mutant: ssurf-ignored
+  assert.match(page, /<p>Splits cover the trailing 24 months on all surfaces together\.<\/p>/);
+  b.click('ssurf', 'grass'); await b.settle();
+  const grass = rowsOf(b.html()).map(r => +r.n || 0);
+  assert.ok(grass.every((n, i) => n <= all[i][1]), 'one surface never has more matches than all of them');
+  // 52 weeks: no switch, and the stats are back on each player's own match surface
+  b.click('win', '52w'); await b.settle();
+  assert.deepEqual(opts(b.html()), [], 'no stats-surface switch on 52 weeks');                                              // mutant: ssurf-on-52w
+  b.click('win', '24m'); await b.settle();
+  assert.equal(on(b.html()), 'match', 'leaving 24 months puts it back on Match surface');
+  assert.deepEqual(rowsOf(b.html()).map(r => [r.name, +r.n]), base);
+});
+
+test('Overview polish (owner 2026-12-17): Player and Price heads, not clickable; figures line up with the badge hung beside', async () => {
+  const b = await start(), page = b.html();
+  assert.deepEqual([...page.matchAll(/<span class="tr-hcell tr-hplain [lr]"><span class="tr-hlab">([^<]*)</g)].map(m => m[1]), ['Player', 'Price']);   // mutant: plain-heads-gone
+  assert.ok(!/tr-hplain[^>]*data-a=/.test(page), 'a plain head does nothing on click'); assert.match(TR_CSS, /\.tr-hcell\.tr-hplain\{ cursor:default; \}/);
+  assert.match(TR_CSS, /\.tr-fig \.tr-badge\{ position:absolute; left:calc\(100% \+ 6px\)/, 'the badge does not push the figure off its column');   // mutant: badge-inline
+  assert.match(TR_CSS, /repeat\(var\(--tr-n, 7\), minmax\(0,190px\)\)/, 'a stat column is capped at 190px: three columns are not stretched');   // mutant: column-cap-gone
+  // tab by tab pass: a one-digit figure sits under the two-digit ones; plain names and hovers; no "small n"
+  assert.match(TR_CSS, /\.tr-fig \.tr-pct\{ min-width:3ch; text-align:right; \}/);                                       // mutant: one-digit-off
+  b.click('tab', 'behind'); await b.settle();
+  const pg = b.html(), hs = heads(pg);
+  assert.match(pg, /<span class="tr-hlab">Opponent breaks first in set 2<\/span>/, 'not "Broken first", which reads like "Breaks first"');   // mutant: broken-first-name
+  const tips = [...pg.matchAll(/<span class="tr-tip">([^<]*)</g)].map(m => m[1]);
+  assert.equal(tips.length, hs.length); assert.ok(tips.every(t => t.length <= 110 && !/point-by-point|box score|set scores|the player/.test(t)), 'hovers: short, plain, no data-source words');   // mutant: tip-jargon
+  for (const tab of ['key', 'start', 'closing', 'brk', 'ahead', 'behind']) { b.click('tab', tab); await b.settle(); assert.ok(!/small n/.test(b.html()), tab + ': no "small n" wording'); }   // mutant: small-n-back
 });

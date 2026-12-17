@@ -125,9 +125,21 @@ function quantile(sorted, p) {
   if (lo === hi) return sorted[lo];
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
 }
+// The field average the Live page prints beside a player's figure (owner 2026-12-17): field[tier][surface][metric] =
+// [won, total] pooled over the SAME players the cuts rank (>= LOW_SAMPLE_MATCH_MIN matches in the bucket), so the
+// average and the quarters describe one population. Sums, never rates: the reader shows the rate with its n.
+function buildField(trees) {
+  const f = {};
+  for (const tree of trees) for (const tierKey of ['tour', 'chal']) { const tb = tree[tierKey]; if (!tb) continue;
+    for (const surf of Object.keys(tb)) { const b = tb[surf]; if (!b || (b.m || 0) < LOW_SAMPLE_MATCH_MIN) continue;
+      for (const mk of METRIC_KEYS) { const v = b[mk]; if (!v || !(v[1] > 0)) continue;
+        const c = (((f[tierKey] = f[tierKey] || {})[surf] = f[tierKey][surf] || {})[mk] = f[tierKey][surf][mk] || [0, 0]); c[0] += v[0]; c[1] += v[1]; } } }
+  return f;
+}
 // Build cuts[tier][surface][metric] = [p25, p75] over a list of pruned tier
 // trees (one per player: { tour?, chal? }, each { all, hard?, clay?, grass? }).
-function buildCuts(trees) {
+// qLo / qHi default to the quarters; the Live page's badges use the outer tenths (0.10 / 0.90, owner 2026-12-17).
+function buildCuts(trees, qLo = 0.25, qHi = 0.75) {
   const pop = {};   // pop[tier][surf][mk] = [rate, ...]
   for (const tree of trees) {
     for (const tierKey of ['tour', 'chal']) {
@@ -154,7 +166,7 @@ function buildCuts(trees) {
         const arr = pop[tierKey][surf][mk];
         if (arr.length < RANK_MIN_POP) continue;      // too few to rank → neutral
         arr.sort((a, b) => a - b);
-        const lo = quantile(arr, 0.25), hi = quantile(arr, 0.75);
+        const lo = quantile(arr, qLo), hi = quantile(arr, qHi);
         if (!(hi > lo)) continue;                     // flat distribution → neutral
         if (!cuts[tierKey]) cuts[tierKey] = {};
         if (!cuts[tierKey][surf]) cuts[tierKey][surf] = {};
@@ -554,6 +566,12 @@ async function main() {
     rank: { minPop: RANK_MIN_POP, floorMatches: LOW_SAMPLE_MATCH_MIN, method: 'p25/p75 within tier×surface over players with >= floorMatches matches and a non-zero denominator; population < minPop or p25==p75 → no cut (neutral)' },
     cuts: cuts24,
     cuts52w: cuts52w,
+    tails: buildCuts(cutTrees24, 0.10, 0.90),
+    tails52w: buildCuts(cutTrees52w, 0.10, 0.90),
+    edges: buildCuts(cutTrees24, 0.05, 0.95),      // the Live Trading tab's filled badge: best or worst 5%
+    edges52w: buildCuts(cutTrees52w, 0.05, 0.95),
+    field: buildField(cutTrees24),
+    field52w: buildField(cutTrees52w),
     meta: loadMeta(),
     players: index,
   };
@@ -606,4 +624,4 @@ if (require.main === module) {
   main().catch(e => { console.error('trading-splits: unexpected error —', e.message); process.exit(1); });
 }
 
-module.exports = { buildCuts, quantile, round4, RANK_MIN_POP, LOW_SAMPLE_MATCH_MIN, METRIC_KEYS };
+module.exports = { buildCuts, buildField, quantile, round4, RANK_MIN_POP, LOW_SAMPLE_MATCH_MIN, METRIC_KEYS };

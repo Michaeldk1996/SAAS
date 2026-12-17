@@ -138,6 +138,13 @@ Each is phrased as a test you can apply. Surface-specific rulings live in `.clau
 
 - **Gradients, shadows, blur.** The only colour gradient is the page glow `--page-bg` (`--glow`), on `<html>` only — never a card, modal or the sidebar panel (founder TEN-376 S6). Functional masks (overflow fades) and greyscale small-sample hatches (white ≤ 12%) are not decoration and are allowed (T2). Shadows are `--shadow-menu` / `--shadow-pop` / `--shadow-modal`, overlays `--backdrop` + `blur(3px)` (founder TEN-376 U5). **Test:** the colour lint passes and every `box-shadow` on a floating layer is one of the three tokens (the navigation rail's own `--shadow-rail` / `--shadow-avatar` excepted, TEN-403).
 
+- **A match result is a letter; a line is a dot (founder 2026-12-16).** In every match list on every page, a match the
+  player won or lost is marked with a green **W** or a red **L** letter (IBM Plex Mono 11.5 / 700, `--pos` / `--neg`),
+  never a coloured square. A green / red dot or square is kept for a line or a bet that held or failed (Derived lines,
+  hot-line dots, Picks). **Test:** does the mark say who won the match? Then it is a letter. Does it say a line covered?
+  Then it is a dot. A tiebreak won or lost takes the letter too (founder 2026-12-16).
+  Builders: the profile's `resMark`, Match analysis' `meRes`, Series' `.sr-mres`.
+
 - **Em dash vs zero.** Absent value renders **"—"**, never `0`. Genuinely-zero value renders **`0`**, never an em dash. **Test:** absent, or really zero? Never interchangeable.
 
 - **One container per content block.** **Test:** if a block sits inside two cards, collapse to one.

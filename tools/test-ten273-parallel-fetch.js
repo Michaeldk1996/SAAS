@@ -402,7 +402,16 @@ for (const kind of ['trading', 'series']) {
   } else {
     check(`${kind}: pooled is byte-identical to the ORIGINAL serial script (${BASELINE_SHA.slice(0, 8)})`, () => {
       const orig = run(kind, base, { delay: 'random' });
-      assertSame(pooled, orig, `${kind} vs original`);
+      // Owner 2026-12-17: the trading index gained keys the original never wrote (tails, edges, field and their 52-week
+      // twins: the Live page's badges and Field column). They are additions only, so the comparison drops exactly those
+      // keys from the pooled index and still demands every original byte.
+      const ADDED = ['tails', 'tails52w', 'edges', 'edges52w', 'field', 'field52w'];
+      const same = kind !== 'trading' ? pooled : Object.assign({}, pooled, { files: Object.assign({}, pooled.files, { index: (() => {
+        const j = JSON.parse(pooled.files.index); assert.ok(ADDED.every(k => k in j), 'the pooled index carries every added key'); ADDED.forEach(k => { delete j[k]; });
+        const pretty = /\n/.test(orig.files.index.slice(0, 40)); return pretty ? JSON.stringify(j, null, 2) : JSON.stringify(j); })() }) });
+      // the run's own size report names the index's bytes, which grew with those keys: that one block is left out on both sides
+      const noSize = o => kind !== 'trading' ? o : Object.assign({}, o, { stdout: String(o.stdout).replace(/"index": \{[^}]*\}/, '"index": {}') });
+      assertSame(noSize(same), noSize(orig), `${kind} vs original`);
     });
   }
 

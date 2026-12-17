@@ -60,6 +60,8 @@ const SEQ_KEYS = [
   'ws1b1s2',
   // named set-outcome (score-only)
   'wfs', 'ws2', 'ws1w2', 'ls1ws2', 'ws1wm',
+  // owner 2026-12-17: tiebreaks won, out of tiebreaks played (every 7-6 set of the match, from the set scores)
+  'tbw',
 ];
 
 // Orientation: which side of the fixture is the target player. Returns 'first',
@@ -262,6 +264,17 @@ function sequenceMetrics(fx, playerKey) {
     set2('ws2', s2.won ? 1 : 0, 1);                              // won set 2
     if (s1 && s1.decided && s1.won) set2('ws1w2', s2.won ? 1 : 0, 1);   // won s1 -> won s2 (2-0)
     if (s1 && s1.decided && !s1.won) set2('ls1ws2', s2.won ? 1 : 0, 1); // lost s1 -> won s2
+  }
+
+  // ── Tiebreaks (owner 2026-12-17): every decided 7-6 set is one tiebreak played; won = he took the set ──
+  {
+    let tbN = 0, tbD = 0;
+    for (const n of Object.keys(sets)) {
+      const s = sets[n];
+      if (!s || !s.decided || Math.max(s.mine, s.theirs) !== 7 || Math.min(s.mine, s.theirs) !== 6) continue;
+      tbD++; if (s.won) tbN++;
+    }
+    if (tbD) set2('tbw', tbN, tbD);
   }
 
   // ── LOST SET 1 FB / LOST SET 1 BF / BFS2AWS1 — set-1 conditioned splits ──

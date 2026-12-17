@@ -86,85 +86,106 @@ window.SfCountryIoc = (function () {
   var SHARD_CONCURRENCY  = 6;
 
   // Field tiers — the page's only colours (with Interrupted): green above, amber within 3 pts, red below.
-  var GREEN = 'var(--pos)', AMBER = 'var(--amber)', RED = 'var(--neg)', DIM = 'var(--text-label)', DASH = 'var(--text-label)';
-  var TIER_COLOR = { above: GREEN, within: AMBER, below: RED };
+  var GREEN = 'var(--pos)', RED = 'var(--neg)', DIM = 'var(--text-label)', DASH = 'var(--text-label)';
+  // owner 2026-12-17: figures are white and a badge carries the tone (one look with the Live page); no amber on a figure.
+  var TIER_COLOR = { above: GREEN, within: DIM, below: RED };
+  var STRONG_PTS = 10;     // a gap of 10 points or more is a filled badge; 4 to 9 an outlined one
   var SURF_LABEL = { hard: 'Hard', clay: 'Clay', grass: 'Grass' };
   var MIN_TIER_DEN = 10;   // a cell is untiered below this denominator
   var TIER_PTS     = 3;    // ±3 percentage points around the field average
 
   // Column-head labels (caps on the page). The design file's labels where our metric means the same thing; our own
   // words where it does not (founder step 13, Data 7: babb, bbkb, bofs differ from the file — see the rules file).
+  // Owner 2026-12-17 ("Yes, build it"): the Live page's words for the same stats, shortened where the group head says the rest.
   var METRIC_LABELS = {
-    sh: 'Service holds', spw: 'Serve pts won', rpw: 'Return pts won', bps: 'Break pts saved', bpw: 'Break pts won',
+    sh: 'Holds serve', spw: 'Service points won', rpw: 'Return points won', bps: 'Break points saved', bpw: 'Break points won',
     oph: 'Opponent holds',
-    htws: 'Held to win set', htss: 'Held to stay in set', bofs: 'Broke opp. 1st game', bfsg: 'Broken 1st game',
-    babb: 'Break lead lost', bbk: 'Broken back', bbkb: 'Re-broke', gfb: 'Got first break',
-    ls1fb: 'Won match', ls1bf: 'Broke 1st S2', ls1b1s2: 'Broke 1st S2', ls1o1s2: 'Broken 1st S2', bfs2aws1: 'Broke 1st S2', ws1b1s2: 'Broke 1st S2',
-    wfs: 'Won set 1', ws2: 'Won set 2', ws1w2: 'Won set 2', ls1ws2: 'Won set 2', ws1wm: 'Won match',
+    htws: 'Holds to win the set', htss: 'Holds to stay in the set', bofs: 'Breaks in first return game', bfsg: 'Broken in first service game',
+    babb: 'Loses the break lead', bbk: 'Broken straight back', bbkb: 'Breaks again', gfb: 'Gets the first break',
+    ls1fb: 'Wins the match', ls1bf: 'Breaks first in set 2', ls1b1s2: 'Breaks first in set 2', ls1o1s2: 'Opponent breaks first in set 2', bfs2aws1: 'Breaks first in set 2', ws1b1s2: 'Breaks first in set 2',
+    wfs: 'Wins set 1', ws2: 'Wins set 2', tbw: 'Wins the tiebreak', ws1w2: 'Wins set 2', ls1ws2: 'Wins set 2', ws1wm: 'Wins the match',
   };
   // One plain sentence per metric, saying what the code counts and over what (founder step 13, Data 7).
   // "Box score" = api-tennis get_fixtures statistics (match period); "point-by-point" = its pointbypoint games,
   // tiebreak games left out; set results come from its set scores.
+  // owner 2026-12-17 (tab by tab polish): one short plain sentence each, no data-source words.
   var METRIC_TIPS = {
-    sh:  'Service games held, out of service games played (box score).',
-    spw: 'Points won on serve, out of points served (box score).',
-    rpw: 'Points won on return, out of return points played (box score).',
-    bps: 'Break points saved, out of break points faced (box score).',
-    bpw: 'Break points converted, out of break-point chances (box score).',
-    oph: 'Service games the opponent held, out of the opponent’s service games; lower is better (box score).',
-    htws: 'Service games held when serving for the set (5–0 to 5–4 or 6–5 up), out of those service games (point-by-point).',
-    htss: 'Service games held when serving to stay in the set (0–5 to 4–5 or 5–6 down), out of those service games (point-by-point).',
-    bofs: 'Matches where the player broke the opponent’s first service game, out of matches with point-by-point data.',
-    bfsg: 'Matches where the player was broken in their own first service game, out of matches with point-by-point data; lower is better.',
-    babb: 'Sets where the player broke and was broken back later in the set, out of sets where they broke; lower is better (point-by-point).',
-    bbk:  'Breaks followed by losing the player’s very next service game, out of breaks with another service game in the set; lower is better (point-by-point).',
-    bbkb: 'Sets where the player broke again after being broken back, out of sets where they broke and were broken back (point-by-point).',
-    gfb:  'Matches where the player made the first break of the match, out of matches with at least one break (point-by-point).',
-    ls1fb: 'Matches won after losing set 1, out of matches where the player lost a decided set 1 (set scores).',
-    ls1bf: 'Matches where the player made the first break of set 2 after losing set 1, out of those matches with a break in set 2 (point-by-point).',
-    ls1b1s2: 'Matches where the player made the first break of set 2, out of every match where they lost set 1 and set 2 was played; a set 2 with no break counts in neither column (point-by-point).',
-    ls1o1s2: 'Matches where the opponent made the first break of set 2, out of every match where the player lost set 1 and set 2 was played; lower is better (point-by-point).',
-    bfs2aws1: 'Matches where the player made the first break of set 2 after winning set 1, out of those matches with a break in set 2 (point-by-point).',
-    ws1b1s2: 'Matches where the player made the first break of set 2, out of every match where they won set 1 and set 2 was played; a set 2 with no break does not count as one (point-by-point).',
-    wfs:  'Matches where the player won set 1, out of matches where set 1 was decided (set scores).',
-    ws2:  'Matches where the player won set 2, out of matches where set 2 was decided (set scores).',
-    ws1w2: 'Matches where the player won set 2 after winning set 1, out of those matches where set 2 was decided (set scores).',
-    ls1ws2: 'Matches where the player won set 2 after losing set 1, out of those matches where set 2 was decided (set scores).',
-    ws1wm: 'Matches won after winning set 1, out of matches where the player won set 1 and the match has a winner; retirements count (set scores).',
+    sh:  'How often he holds his service games.',
+    spw: 'Points he wins on his own serve.',
+    rpw: 'Points he wins on the opponent’s serve.',
+    bps: 'Break points against him that he saves.',
+    bpw: 'Break points he gets that he converts.',
+    oph: 'How often his opponents hold serve against him; lower is better.',
+    htws: 'How often he holds when serving for the set, for example at 5–4 or 6–5 up.',
+    htss: 'How often he holds when serving to stay in the set, for example at 4–5 or 5–6 down.',
+    bofs: 'Matches where he breaks the opponent’s first service game.',
+    bfsg: 'Matches where he loses his own first service game; lower is better.',
+    babb: 'Sets where he breaks and is broken back later in the set, out of sets where he breaks; lower is better.',
+    bbk:  'Breaks he gives straight back in his very next service game; lower is better.',
+    bbkb: 'Sets where he breaks again after being broken back.',
+    gfb:  'Matches where he makes the first break, out of matches with a break.',
+    ls1fb: 'Matches he wins after losing set 1.',
+    ls1bf: 'After losing set 1, matches where he makes the first break of set 2, out of those with a break in set 2.',
+    ls1b1s2: 'After losing set 1, matches where he makes the first break of set 2; a set 2 with no break counts for nobody.',
+    ls1o1s2: 'After losing set 1, matches where the opponent makes the first break of set 2; lower is better.',
+    bfs2aws1: 'After winning set 1, matches where he makes the first break of set 2, out of those with a break in set 2.',
+    ws1b1s2: 'After winning set 1, matches where he makes the first break of set 2.',
+    wfs:  'Matches where he wins the first set.',
+    ws2:  'Matches where he wins the second set.',
+    ws1w2: 'Matches where he wins set 2 after winning set 1.',
+    ls1ws2: 'Matches where he wins set 2 after losing set 1.',
+    ws1wm: 'Matches he wins after winning set 1; retirements count.',
+    tbw: 'Tiebreaks he wins, out of the tiebreaks he plays.',
   };
-
   // The seven tabs, their column groups and highlighted columns, as in Trading Report.dc.html (TAB_GROUPS,
   // HIGHLIGHT), translated to our metric keys. 'LOST SET 1 FB' (broke first in set 2) = ls1b1s2, 'LOST SET 1 BF'
   // (broken first in set 2) = ls1o1s2 — both over every lost-set-1 match with set 2 played (founder R1), so they do not
   // add to 100 (a set 2 with no break counts in neither).
+  // owner 2026-12-17: when one view shows the same name twice (a Playbook with "Wins set 2" in three groups), each of
+  // those columns takes its full name, so the head reads without the group line above it.
+  var FULL_LABELS = { ws2: 'Wins set 2, all matches', ws1w2: 'Wins set 2 after winning set 1', ls1ws2: 'Wins set 2 after losing set 1',
+    ws1b1s2: 'Breaks first in set 2 after winning set 1', ls1b1s2: 'Breaks first in set 2 after losing set 1' };
+  function headLabel(mk, codes) {
+    var l = METRIC_LABELS[mk] || mk;
+    var twice = codes.filter(function (c) { return (METRIC_LABELS[c] || c) === l; }).length > 1;
+    return (twice && FULL_LABELS[mk]) || l;
+  }
   var GROUP_LABELS = {
-    lost: 'After losing set 1', won: 'After winning set 1', all: 'All matches', serve: 'On serve', ret: 'On return',
-    press: 'Serving under pressure', start: 'Start of set / match', bp: 'Break points',
-    afterBrk: 'After breaking', afterBrkn: 'After being broken',
+    lost: 'After losing set 1', won: 'After winning set 1', serve: 'On serve', ret: 'On return',
+    press: 'Serving at the end of a set', first: 'First games of the match', open: 'Who strikes first', bp: 'Break points',
+    afterBrk: 'After he breaks', afterBrkn: 'After being broken back', all: 'All matches', pstart: 'Match start', tb: 'Tiebreak',
   };
+  // Owner 2026-12-17: six tabs named after the moment of the match, each stat in one place (break points sit in two).
   var COLUMN_SETS = {
-    key:          { label: 'Key Stats',           groups: [['serve', ['sh', 'spw', 'bps']], ['ret', ['rpw', 'bpw', 'oph']]] },
-    laysetwinner: { label: 'Lay Set Winner',      groups: [['lost', ['ls1ws2', 'ls1b1s2', 'ls1o1s2']], ['won', ['ws1w2', 'ws1wm', 'ws1b1s2']], ['all', ['bpw']]] },
-    scalping:     { label: 'Scalping',            groups: [['serve', ['sh', 'spw', 'bps']], ['press', ['htws', 'htss']]] },
-    laybreakup:   { label: 'Lay Break Up',        groups: [['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']], ['start', ['gfb', 'bfsg']]] },
-    settrading20: { label: 'Set Trading 2–0',     groups: [['all', ['wfs', 'ws2', 'gfb']], ['won', ['ws1w2']], ['lost', ['ls1ws2']]] },
-    layserve:     { label: 'Lay Serve Set/Match', groups: [['press', ['htws', 'htss']], ['start', ['bofs']], ['bp', ['bps', 'bpw']]] },
-    laysetbreak:  { label: 'Lay Set & Break',     groups: [['lost', ['ls1o1s2', 'ls1ws2']], ['won', ['ws1w2']], ['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']]] },
+    key:     { label: 'Overview',      groups: [['serve', ['sh', 'spw', 'bps']], ['ret', ['rpw', 'bpw', 'oph']]] },
+    start:   { label: 'Match start',   groups: [['first', ['bfsg', 'bofs']], ['open', ['gfb', 'wfs']]] },
+    closing: { label: 'Closing a set', groups: [['press', ['htws', 'htss']], ['bp', ['bps', 'bpw']], ['tb', ['tbw']]] },   // tbw: owner 2026-12-17
+    brk:     { label: 'After a break', groups: [['afterBrk', ['bbk', 'babb']], ['afterBrkn', ['bbkb']]] },
+    ahead:   { label: 'A set up',      groups: [['won', ['ws1w2', 'ws1wm', 'ws1b1s2']]] },
+    behind:  { label: 'A set down',    groups: [['lost', ['ls1ws2', 'ls1fb', 'ls1b1s2', 'ls1o1s2']]] },
   };
-  var TAB_ORDER = ['key', 'laysetwinner', 'scalping', 'laybreakup', 'settrading20', 'layserve', 'laysetbreak'];
+  // owner 2026-12-17: the bet names are back as shortcuts ("Playbooks" menu): each one is a column set of its own.
+  var PLAYBOOKS = {
+    laysetwinner: { label: 'Lay the set winner',    groups: [['lost', ['ls1ws2', 'ls1b1s2', 'ls1o1s2']], ['won', ['ws1w2', 'ws1wm', 'ws1b1s2']], ['all', ['bpw']]] },
+    scalping:     { label: 'Scalping',              groups: [['serve', ['sh', 'spw', 'bps']], ['press', ['htws', 'htss']]] },
+    laybreakup:   { label: 'Lay the break up',      groups: [['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']], ['pstart', ['gfb', 'bfsg']]] },
+    settrading20: { label: 'Set trading 2\u20130',   groups: [['all', ['wfs', 'ws2', 'gfb']], ['won', ['ws1w2']], ['lost', ['ls1ws2']]] },
+    layserve:     { label: 'Lay the serve',         groups: [['press', ['htws', 'htss']], ['pstart', ['bofs']], ['bp', ['bps', 'bpw']]] },
+    laysetbreak:  { label: 'Lay a set and a break', groups: [['lost', ['ls1o1s2', 'ls1ws2']], ['won', ['ws1w2']], ['afterBrk', ['babb', 'bbk']], ['afterBrkn', ['bbkb']]] }
+  };
+  var PLAYBOOK_ORDER = ['laysetwinner', 'scalping', 'laybreakup', 'settrading20', 'layserve', 'laysetbreak'];
+  PLAYBOOK_ORDER.forEach(function (id) { COLUMN_SETS[id] = PLAYBOOKS[id]; });
+  var TAB_ORDER = ['key', 'start', 'closing', 'brk', 'ahead', 'behind'];
+  // "Biggest gaps": per match, the three stats where the two players differ most. Not a column set.
+  var WAITS_ON_DATA = { tbw: 1 };
+  var GAPS_TAB = 'gaps', GAPS_PER_MATCH = 3, GAPS_MIN_COUNT = 20;   // owner 2026-12-17 "raise it to 20": a thin count must not lead a card
+  var ALL_CODES = [];
+  TAB_ORDER.forEach(function (id) { COLUMN_SETS[id].groups.forEach(function (g) { g[1].forEach(function (mk) { if (ALL_CODES.indexOf(mk) === -1) ALL_CODES.push(mk); }); }); });
   function tabMetrics(id) {
     return (COLUMN_SETS[id] || COLUMN_SETS.key).groups.reduce(function (a, g) { return a.concat(g[1]); }, []);
   }
 
-  var HIGHLIGHT = {
-    key:          [],
-    laysetwinner: ['ls1ws2', 'ws1w2'],
-    scalping:     ['bps', 'htws', 'htss'],
-    laybreakup:   ['babb', 'bbk'],
-    settrading20: ['ws1w2'],
-    layserve:     ['htws', 'bofs'],
-    laysetbreak:  ['ls1o1s2', 'ls1ws2', 'babb', 'ws1w2'],
-  };
+  var HIGHLIGHT = { key: [], start: [], closing: [], brk: [], ahead: [], behind: [] };
 
   // Metrics where LOWER is better, so the tier flips (TEN-151 list + the design file's 'LOST SET 1 BF').
   var INVERTED = { oph: 1, bfsg: 1, babb: 1, bbk: 1, ls1o1s2: 1 };
@@ -189,11 +210,12 @@ window.SfCountryIoc = (function () {
     surf: 'all',          // 'all' | 'hard' | 'clay' | 'grass' — a ROW FILTER, not a bucket picker
     tour: '',             // '' = all tournaments; else a canonical event name
     win: '24m',           // '24m' | '52w'
+    ssurf: 'match',       // which surface the STATS read: 'match' (each player's own match) | 'all' | 'hard' | 'clay' | 'grass'; 24 months only
     q: '',
     sort: 'time',         // 'time' | 'matches' | metric code
     dir: -1,              // -1 = best first, +1 = worst first
     filters: {},          // { [tab]: { [code]: hiddenTiers[] } }
-    surfOpen: false, tourOpen: false, menu: null, help: false,
+    surfOpen: false, tourOpen: false, pbOpen: false, menu: null, help: false,
   };
 
   function slateSig() { return S.live + '|' + S.day; }
@@ -475,6 +497,11 @@ window.SfCountryIoc = (function () {
   // Challenger incl. qualifying; the all-surfaces count only breaks a tie); the figures are read from that tier only —
   // tiers are never blended. Picking on the surface keeps n = the player's matches on this surface (founder step 13
   // Data 7): a mostly-Challenger player with 20 tour hard matches reads those 20, not 2 Challenger ones.
+  // owner 2026-12-17: a stats-surface switch, on 24 months only (52 weeks is too thin per surface: the median player
+  // has 13 clay and 6 grass matches). 'match' = the surface of his own match, as before.
+  var STAT_SURFS = [['match', 'Match surface'], ['all', 'All'], ['hard', 'Hard'], ['clay', 'Clay'], ['grass', 'Grass']];
+  function statSurfPicked() { return S.win === '24m' && S.ssurf !== 'match'; }
+  function statSurfOf(row) { return statSurfPicked() ? S.ssurf : row.surface; }
   function tiersOf(shard, surf) {
     var t = activeTree(shard);
     if (!t) return { primary: null, secondary: null };
@@ -491,10 +518,11 @@ window.SfCountryIoc = (function () {
   function bucketFor(row) {
     var shard = _shards[row.key];
     var t = activeTree(shard);
-    var tierKey = tiersOf(shard, row.surface).primary;
+    var surf = statSurfOf(row), picked = statSurfPicked();
+    var tierKey = tiersOf(shard, surf).primary;
     if (!t || !tierKey || !t[tierKey]) return null;
-    var surf = row.surface;
-    if (surf !== 'hard' && surf !== 'clay' && surf !== 'grass') return null;
+    // the blended bucket is read only when the member picked "All" on the stats-surface switch
+    if (surf !== 'hard' && surf !== 'clay' && surf !== 'grass' && !(picked && surf === 'all')) return null;
     return t[tierKey][surf] || null;
   }
   function cellOf(row, mk) {
@@ -543,7 +571,10 @@ window.SfCountryIoc = (function () {
       return true;
     });
 
-    var codes = tabMetrics(S.tab);
+    var codes = S.tab === GAPS_TAB ? ALL_CODES : tabMetrics(S.tab);
+    // owner 2026-12-17: a stat that waits on the data (WAITS_ON_DATA: the tiebreak stat, new in the builder) is not drawn
+    // until one player of the day carries it in his stats file. No column of dashes.
+    codes = codes.filter(function (mk) { return !WAITS_ON_DATA[mk] || dayRows.some(function (r) { return !!cellOf(r, mk); }); });
 
     // Field average: a POOLED ratio — sum the numerators and the denominators across the field pool, then divide.
     var fieldAvg = {};
@@ -572,6 +603,13 @@ window.SfCountryIoc = (function () {
       var gap = Math.round((c[0] / c[1]) * 100) - Math.round(fa * 100);
       if (isInv(mk)) gap = -gap;
       return gap > TIER_PTS ? 'above' : (gap < -TIER_PTS ? 'below' : 'within');
+    }
+
+    // The badge's number: his printed % minus the column's printed field %, as it reads (not flipped).
+    function gapOf(row, mk) {
+      var c = cellOf(row, mk), fa = fieldAvg[mk];
+      if (!c || !(c[1] > 0) || fa == null) return null;
+      return Math.round((c[0] / c[1]) * 100) - Math.round(fa * 100);
     }
 
     var tabFilters = S.filters[S.tab] || {};
@@ -614,7 +652,7 @@ window.SfCountryIoc = (function () {
 
     return {
       rows: rows, pool: pool, searched: searched, list: list, codes: codes,
-      fieldAvg: fieldAvg, tierOf: tierOf,
+      fieldAvg: fieldAvg, tierOf: tierOf, gapOf: gapOf,
       surfaces: surfaces, surfSel: surfSel, tours: tours, tourSel: tourSel,
       tabFilters: tabFilters, filterActive: filterActive, isSorted: isSorted,
       // A row whose surface waits on the lazily fetched map is not absent yet — it shows the loading dot.
@@ -628,7 +666,9 @@ window.SfCountryIoc = (function () {
 
   // ─── cells (keep as built) ──────────────────────────────────────────────────
   // absent / total 0 → —; total < 5 → "won/total" small grey, no %; total < 10 → % small grey + "won/total · small n";
-  // total ≥ 10 → % 15/700 in the tier colour + "won/total". Player n < 10 dims the figure to grey.
+  // total ≥ 10 → % 15/700 white + "won/total", and a badge with his gap to the field when it is beyond 3 points:
+  // green good, red bad (flipped where lower is better), filled from 10 points, outlined from 4. Player n < 10 dims
+  // the figure to grey and shows no badge.
   function cellHtml(row, mk, V, band) {
     var cls = 'tr-cell' + (band ? ' tr-bandb' : '');
     if (rowPending(row, V)) {
@@ -646,21 +686,24 @@ window.SfCountryIoc = (function () {
     if (tot < MIN_TIER_DEN) {
       return '<span class="' + cls + '">' +
                '<span class="tr-pct sm" style="color:' + DIM + '">' + pct + '%</span>' +
-               '<span class="tr-sub" style="color:' + DASH + '">' + won + '/' + tot + ' · small n</span>' +
+               '<span class="tr-sub" style="color:' + DASH + '">' + won + '/' + tot + '</span>' +
              '</span>';
     }
-    var color;
     var n = nOf(row);
-    if (n != null && n < MIN_TIER_DEN) {
-      color = DIM;
-    } else {
-      var t = V.tierOf(row, mk);
-      color = t ? TIER_COLOR[t] : DIM;
-    }
+    var thin = (n != null && n < MIN_TIER_DEN);
     return '<span class="' + cls + '">' +
-             '<span class="tr-pct" style="color:' + color + '">' + pct + '%</span>' +
+             '<span class="tr-fig"><span class="tr-pct" style="color:' + (thin ? DIM : 'var(--text)') + '">' + pct + '%</span>' + badgeHtml(row, mk, V) + '</span>' +
              '<span class="tr-sub" style="color:' + DIM + '">' + won + '/' + tot + '</span>' +
            '</span>';
+  }
+
+  function badgeHtml(row, mk, V) {
+    var t = V.tierOf(row, mk), gap = V.gapOf(row, mk);
+    if (!t || t === 'within' || gap == null) return '';
+    var strong = Math.abs(gap) >= STRONG_PTS;
+    var word = (t === 'above' ? 'Better' : 'Worse') + ' than the field by ' + Math.abs(gap) + ' point' + (Math.abs(gap) === 1 ? '' : 's');
+    return '<span class="tr-badge ' + (t === 'above' ? 'pos' : 'neg') + (strong ? ' strong' : '') + '" data-tier="' + t + '" title="' + word + '">' +
+             (gap > 0 ? '+' : '\u2212') + Math.abs(gap) + '</span>';
   }
 
   // ─── player identity cell ───────────────────────────────────────────────────
@@ -673,7 +716,7 @@ window.SfCountryIoc = (function () {
   // The tag says which matches the figures read: TOUR = ATP main tour (qualifying included), CHAL = Challenger
   // (qualifying included). One tag — the tier the row reads; the other tier is never blended in.
   function tagsHtml(row) {
-    var tk = tiersOf(_shards[row.key], row.surface);
+    var tk = tiersOf(_shards[row.key], statSurfOf(row));
     if (!tk.primary) return '';
     return '<span class="tr-tag">' + (tk.primary === 'tour' ? 'TOUR' : 'CHAL') + '</span>';
   }
@@ -734,12 +777,11 @@ window.SfCountryIoc = (function () {
     return '<div class="sfh tr-hdr">' +
              '<div class="sfh__text">' +
                '<h1 class="sfh__title">Trading Report</h1>' +
-               '<p class="sfh__sub">One row per player on today’s ATP singles, with situational splits for the live read. <span class="sfh__tail">Rows flip to LIVE as play starts.</span></p>' +
+               '<p class="sfh__sub">What every player in today’s ATP singles usually does, situation by situation. <span class="sfh__tail">Rows move to In play as play starts.</span></p>' +
              '</div>' +
              '<div class="sfh__stats">' +
                pair(S.day === 'tomorrow' ? 'Tomorrow' : 'Today', String(slateCount), null) +
-               pair('Live', live == null ? '—' : String(live), S.day === 'tomorrow' ? DASH : null) +
-               pair('Window', S.win === '52w' ? '52w' : '24m', null) +
+               pair('In play', live == null ? '—' : String(live), S.day === 'tomorrow' ? DASH : null) +
                pair('Updated', updated, null, 'soft') +
              '</div>' +
            '</div>';
@@ -779,11 +821,13 @@ window.SfCountryIoc = (function () {
   function helpHtml() {
     var windowWord = S.win === '52w' ? '52 weeks' : '24 months';
     var lines = [
-      'Splits cover the trailing ' + windowWord + ' on the surface of each player’s match.',
-      'Figures are coloured against the field average for the column: green clearly above, amber within 3 points, red clearly below, inverted where lower is better.',
-      'The field is every player on the selected day, pre-match and live (after Surface and Tournament, before Pre-match / Live, search and column filters), pooled over the same window.',
+      'Splits cover the trailing ' + windowWord + (statSurfPicked() ? (S.ssurf === 'all' ? ' on all surfaces together.' : ' on ' + S.ssurf + ' courts, for every player.') : ' on the surface of each player’s match.'),
+      'A badge beside a figure is his gap to the field average of the column. No badge means within 3 points.',
+      'Green is good and red is bad, whatever the sign. A filled badge is a gap of 10 points or more.',
+      'A small grey figure has under 10 in its count and gets no badge.',
+      'The field is every player on the selected day, upcoming and in play (after Surface and Tournament, before Upcoming / In play, search and column filters), pooled over the same window.',
       'TOUR or CHAL beside the ranking says which matches the figures come from: ATP tour matches or Challenger matches, qualifying included.',
-      'Click a column to rank the slate on it.'
+      'Click a column to rank the slate on it. Biggest gaps shows, per match, the three stats where the two players differ most.'
     ];
     return '<span class="tr-qwrap"><span class="tr-q" data-a="help">?</span>' +
              '<div class="tr-qbox" data-stop' + (S.help ? '' : ' hidden') + '><h4>How to read this</h4>' +
@@ -791,17 +835,18 @@ window.SfCountryIoc = (function () {
   }
 
   function controlBarHtml(V) {
-    var surfOpts = [{ value: 'all', label: 'All surfaces', sel: V.surfSel === 'all' }]
+    var surfOpts = [{ value: 'all', label: 'Matches on any surface', sel: V.surfSel === 'all' }]
       .concat(V.surfaces.map(function (s) { return { value: s, label: SURF_LABEL[s] || s, sel: V.surfSel === s }; }));
     var tourOpts = [{ value: '', label: 'All tournaments', sel: !V.tourSel }]
       .concat(V.tours.map(function (t) { return { value: t, label: t, sel: V.tourSel === t }; }));
 
     var top = '<div class="tr-ctl-top">' +
-      segHtml('view', [['today', 'Pre-match'], ['live', 'Live']], S.live, S.day === 'tomorrow' ? 'live' : null) +
+      segHtml('view', [['today', 'Upcoming'], ['live', 'In play']], S.live, S.day === 'tomorrow' ? 'live' : null) +
       segHtml('day', [['today', 'Today'], ['tomorrow', 'Tomorrow']], S.day, null) +
-      dropdownHtml('surf', V.surfSel === 'all' ? 'All surfaces' : (SURF_LABEL[V.surfSel] || V.surfSel), S.surfOpen, surfOpts) +
-      dropdownHtml('tour', V.tourSel || 'All tournaments', S.tourOpen, tourOpts) +
+      (surfOpts.length > 2 || V.surfSel !== 'all' ? dropdownHtml('surf', V.surfSel === 'all' ? 'Matches on any surface' : 'Matches on ' + (SURF_LABEL[V.surfSel] || V.surfSel).toLowerCase(), S.surfOpen, surfOpts) : '') +
+      (tourOpts.length > 2 || V.tourSel ? dropdownHtml('tour', V.tourSel || 'All tournaments', S.tourOpen, tourOpts) : '') +
       segHtml('win', [['52w', '52 weeks'], ['24m', '24 months']], S.win, null) +   // reference order; 24 months stays the default
+      (S.win === '24m' ? '<span class="tr-lab tr-sslab">Stats on</span>' + segHtml('ssurf', STAT_SURFS, S.ssurf, null, 'tr-ssurf') : '') +
       '<label class="tr-search">' +
         '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="flex:none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="var(--text-label)" stroke-width="1.7"></circle><path d="m14 14 3 3" stroke="var(--text-label)" stroke-width="1.7" stroke-linecap="round"></path></svg>' +
         '<input id="trSearch" type="text" placeholder="Search player" value="' + esc(S.q) + '">' +
@@ -810,7 +855,9 @@ window.SfCountryIoc = (function () {
     '</div>';
 
     var tabs = '<div class="tr-ctl-tabs">' +
-      segHtml('tab', TAB_ORDER.map(function (id) { return [id, COLUMN_SETS[id].label]; }), S.tab, null, 'tr-tabs') +
+      segHtml('tab', TAB_ORDER.map(function (id) { return [id, COLUMN_SETS[id].label]; }).concat([[GAPS_TAB, 'Biggest gaps']]), S.tab, null, 'tr-tabs') +
+      dropdownHtml('pb', PLAYBOOKS[S.tab] ? PLAYBOOKS[S.tab].label : 'Playbooks', S.pbOpen,
+        PLAYBOOK_ORDER.map(function (id) { return { value: id, label: PLAYBOOKS[id].label, sel: S.tab === id }; })) +
     '</div>';
 
     return '<div class="tr-ctl">' + top + tabs + '</div>';
@@ -825,10 +872,14 @@ window.SfCountryIoc = (function () {
   function headHtml(V) {
     var bands = '<span></span><span></span><span></span><span></span><span></span>' +
       (COLUMN_SETS[S.tab] || COLUMN_SETS.key).groups.map(function (g) {
-        return '<span class="tr-band" style="grid-column:span ' + g[1].length + '"><span class="tr-caps">' + esc(GROUP_LABELS[g[0]] || '') + '</span><span class="tr-band-rule"></span></span>';
+        var span = g[1].filter(function (mk) { return V.codes.indexOf(mk) !== -1; }).length;
+        if (!span) return '';   // a group whose only stat waits on the data
+        return '<span class="tr-band" style="grid-column:span ' + span + '"><span class="tr-bandl">' + esc(GROUP_LABELS[g[0]] || '') + '</span><span class="tr-band-rule"></span></span>';
       }).join('');
 
-    var cells = '<span></span><span></span><span></span>';
+    // plain heads over the two unnamed columns (not clickable: no arrow, default cursor)
+    var plain = function (label, cls) { return '<span class="tr-hcell tr-hplain ' + cls + '"><span class="tr-hlab">' + label + '</span><span class="tr-hrule"></span><span class="tr-hfoot"></span></span>'; };
+    var cells = '<span></span>' + plain('Player', 'l') + plain('Price', 'r');
     cells += '<span class="tr-hcell tr-hn' + (S.sort === 'matches' ? ' on' : '') + '" data-a="sort" data-v="matches">' +
                '<span class="tr-hlab">Matches <span class="tr-arrow">' + arrowFor('matches') + '</span></span>' +
                '<span class="tr-hrule"></span>' +
@@ -851,7 +902,7 @@ window.SfCountryIoc = (function () {
         var counts = { above: 0, within: 0, below: 0 };
         V.searched.forEach(function (r) { var t = V.tierOf(r, mk); if (t) counts[t]++; });
         menu = '<span class="tr-menu tr-fmenu" data-stop="1">' +
-          [['above', 'Above field'], ['within', 'Within 3 pts'], ['below', 'Below field']].map(function (t) {
+          [['above', 'Better than the field'], ['within', 'Within 3 points'], ['below', 'Worse than the field']].map(function (t) {
             var on = hidden.indexOf(t[0]) === -1;
             return '<span class="tr-mrow' + (on ? '' : ' off') + '" data-a="tier" data-v="' + mk + '|' + t[0] + '">' +
                      '<span class="tr-box">' + (on ? '✓' : '') + '</span>' +
@@ -864,7 +915,7 @@ window.SfCountryIoc = (function () {
 
       cells += '<span class="tr-hcell' + (sorted ? ' on' : '') + (band ? ' tr-bandh' : '') + (open ? ' notip' : '') +
                '" data-a="sort" data-v="' + mk + '">' +
-                 '<span class="tr-hlab">' + esc(METRIC_LABELS[mk] || mk) + '</span>' +
+                 '<span class="tr-hlab">' + esc(headLabel(mk, V.codes)) + '</span>' +
                  '<span class="tr-hrule"></span>' +
                  '<span class="tr-hfoot"><span></span><span class="tr-hfield">field ' + field + '</span>' +
                    '<span class="tr-hact"><span class="tr-arrow">' + arrowFor(mk) + '</span>' +
@@ -881,7 +932,8 @@ window.SfCountryIoc = (function () {
   // ─── rows ───────────────────────────────────────────────────────────────────
   function pillHtml(row) {
     if (row.interrupted) return '<span class="tr-pill int">INT</span>';
-    return row.live ? '<span class="tr-pill live">LIVE</span>' : '<span class="tr-pill">PRE</span>';
+    // owner 2026-12-17 (polish): no pill on an upcoming match — every row of the Upcoming view would carry the same word
+    return row.live ? '<span class="tr-pill live">LIVE</span>' : '';
   }
 
   function rowHtml(row, V, opts) {
@@ -914,7 +966,7 @@ window.SfCountryIoc = (function () {
       }
       return '<div class="tr-rows"><div class="tr-empty2">' +
                '<span class="tr-emsg">No players match these filters.</span>' +
-               '<span class="tr-caps tr-link" data-a="clearall">Clear</span>' +
+               '<span class="tr-lab tr-link" data-a="clearall">Clear</span>' +
              '</div></div>';
     }
     var out = '';
@@ -937,6 +989,61 @@ window.SfCountryIoc = (function () {
     return '<div class="tr-rows">' + out + '</div>';
   }
 
+  // ─── Biggest gaps (owner 2026-12-17) ────────────────────────────────────────
+  // Per match, the three stats where the two players' printed figures differ most. Both need 20 or more in the count
+  // (GAPS_MIN_COUNT) and 10 or more matches. Neutral: no colour says who is better (the site rule for two players side by side).
+  function gapsOfMatch(a, b) {
+    var out = [];
+    ALL_CODES.forEach(function (mk) {
+      var ca = cellOf(a, mk), cb = cellOf(b, mk);
+      if (!ca || !cb || ca[1] < GAPS_MIN_COUNT || cb[1] < GAPS_MIN_COUNT) return;
+      var pa = Math.round(ca[0] / ca[1] * 100), pb = Math.round(cb[0] / cb[1] * 100);
+      out.push({ mk: mk, a: ca, b: cb, pa: pa, pb: pb, gap: Math.abs(pa - pb) });
+    });
+    out.sort(function (x, y) { return y.gap - x.gap || ALL_CODES.indexOf(x.mk) - ALL_CODES.indexOf(y.mk); });
+    return out.slice(0, GAPS_PER_MATCH);
+  }
+  function groupOf(mk) {
+    for (var i = 0; i < TAB_ORDER.length; i++) {
+      var gs = COLUMN_SETS[TAB_ORDER[i]].groups;
+      for (var j = 0; j < gs.length; j++) if (gs[j][1].indexOf(mk) !== -1) return GROUP_LABELS[gs[j][0]] || '';
+    }
+    return '';
+  }
+  function gapsHtml(V) {
+    var byMatch = {}, order = [];
+    V.pool.forEach(function (r) { if (!byMatch[r.matchId]) { byMatch[r.matchId] = []; order.push(r.matchId); } byMatch[r.matchId].push(r); });
+    var q = (S.q || '').trim().toLowerCase();
+    var cards = order.map(function (id) {
+      var pr = byMatch[id];
+      if (pr.length !== 2) return '';
+      if (q && !pr.some(function (r) { return (r.name || '').toLowerCase().indexOf(q) !== -1; })) return '';
+      var a = pr[0], b = pr[1];
+      var pending = rowPending(a, V) || rowPending(b, V);
+      var thin = [a, b].some(function (r) { var n = nOf(r); return n == null || n < MIN_TIER_DEN; });
+      var gaps = (pending || thin) ? [] : gapsOfMatch(a, b);
+      var side = function (g, k, right) {
+        var c = g[k], p = k === 'a' ? g.pa : g.pb;
+        return '<span class="tr-gside' + (right ? ' r' : '') + '"><span class="tr-pct" style="color:var(--text)">' + p + '%</span>' +
+               '<span class="tr-sub" style="color:' + DIM + '">' + c[0] + '/' + c[1] + '</span></span>';
+      };
+      var body = gaps.length ? gaps.map(function (g) {
+        return '<div class="tr-grow" data-gap="' + g.mk + '" title="' + esc(METRIC_TIPS[g.mk] || '') + '">' + side(g, 'a') +
+                 '<span class="tr-gmid"><span class="tr-glab">' + esc(METRIC_LABELS[g.mk] || g.mk) + '</span>' +
+                 '<span class="tr-gsub">' + esc(groupOf(g.mk)) + ' · ' + g.gap + ' point' + (g.gap === 1 ? '' : 's') + ' apart</span></span>' +
+               side(g, 'b', true) + '</div>';
+      }).join('') : '<div class="tr-gnone">' + (pending ? 'Loading…' : 'Not enough matches ' + (statSurfPicked() && S.ssurf === 'all' ? '' : 'on this surface ') + 'to compare these two') + '</div>';
+      return '<div class="tr-gcard" data-gmatch="' + esc(id) + '">' +
+               '<div class="tr-ghead">' + playerHtml(a, a.event, false) +
+                 '<span class="tr-gwhen"><span class="tr-time">' + esc(a.startClock || '—') + '</span>' + pillHtml(a) + '</span>' +
+                 playerHtml(b, b.event, false) + '</div>' + body + '</div>';
+    }).join('');
+    if (!cards) {
+      return '<div class="tr-rows"><div class="tr-empty2"><span class="tr-emsg">' + (V.rows.length ? 'No players match these filters.' : 'No ATP singles here right now.') + '</span></div></div>';
+    }
+    return '<div class="tr-gaps">' + cards + '</div>';
+  }
+
   // ─── render ─────────────────────────────────────────────────────────────────
   function render() {
     if (!_bootstrapped) return;
@@ -951,17 +1058,18 @@ window.SfCountryIoc = (function () {
     var V = computeView();
 
     var notice = '';
-    if (V.filterActive) {
+    var gapsView = S.tab === GAPS_TAB;
+    if (V.filterActive && !gapsView) {
       notice = '<div class="tr-fnotice">' +
-                 '<span class="tr-caps">Filtered · ' + V.list.length + ' of ' + V.pool.length + ' players</span>' +
-                 '<span class="tr-caps tr-link" data-a="clear">Clear</span>' +
+                 '<span class="tr-lab">Filtered · ' + V.list.length + ' of ' + V.pool.length + ' players</span>' +
+                 '<span class="tr-lab tr-link" data-a="clear">Clear</span>' +
                '</div>';
     }
 
-    g.innerHTML = '<div class="tr-page" style="--tr-n:' + V.codes.length + '">' +
+    g.innerHTML = '<div class="tr-page" style="--tr-n:' + (gapsView ? 1 : V.codes.length) + '">' +
       headerCardHtml() +
       controlBarHtml(V) +
-      '<div><div class="tr-body">' + notice + headHtml(V) + rowsHtml(V) + '</div></div>' +
+      '<div><div class="tr-body">' + (gapsView ? gapsHtml(V) : notice + headHtml(V) + rowsHtml(V)) + '</div></div>' +
     '</div>';
 
     if (focusSearch) {
@@ -1165,7 +1273,7 @@ window.SfCountryIoc = (function () {
       var inMenu = t.closest && t.closest('[data-stop]');
       if (inMenu) {
         e.stopPropagation();
-        if (!(t.closest && t.closest('[data-a="tier"],[data-a="surf"],[data-a="tour"]'))) return;
+        if (!(t.closest && t.closest('[data-a="tier"],[data-a="surf"],[data-a="tour"],[data-a="pb"]'))) return;
       }
       var act = t.closest && t.closest('[data-a]');
       if (!act) return;
@@ -1181,8 +1289,10 @@ window.SfCountryIoc = (function () {
         }
         return;
       }
-      if (a === 'win')   { if (v !== S.win) { S.win = v; render(); } return; }
-      if (a === 'tab')   { if (COLUMN_SETS[v] && v !== S.tab) { S.tab = v; S.sort = 'time'; S.dir = -1; render(); } return; }
+      if (a === 'win')   { if (v !== S.win) { S.win = v; if (v !== '24m') S.ssurf = 'match'; render(); } return; }
+      if (a === 'ssurf') { if (v !== S.ssurf) { S.ssurf = v; render(); } return; }
+      if (a === 'tab' || a === 'pb') { S.pbOpen = false; if ((COLUMN_SETS[v] || v === GAPS_TAB) && v !== S.tab) { S.tab = v; S.sort = 'time'; S.dir = -1; } render(); return; }
+      if (a === 'pbtoggle') { e.stopPropagation(); S.pbOpen = !S.pbOpen; S.surfOpen = false; S.tourOpen = false; S.menu = null; S.help = false; render(); return; }
       if (a === 'help') { e.stopPropagation(); S.help = !S.help; S.surfOpen = false; S.tourOpen = false; S.menu = null; render(); return; }
       if (a === 'surftoggle') { e.stopPropagation(); S.surfOpen = !S.surfOpen; S.tourOpen = false; S.menu = null; render(); return; }
       if (a === 'tourtoggle') { e.stopPropagation(); S.tourOpen = !S.tourOpen; S.surfOpen = false; S.menu = null; render(); return; }
@@ -1207,11 +1317,11 @@ window.SfCountryIoc = (function () {
 
     // Escape (esc-nav.js) and a document click close any open menu.
     (window.sfEscLayers = window.sfEscLayers || []).push({ id: 'trading-menu', z: 90,
-      isOpen: function () { return !!(_active && (S.menu || S.surfOpen || S.tourOpen || S.help)); },
-      close: function () { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.help = false; render(); } });
+      isOpen: function () { return !!(_active && (S.menu || S.surfOpen || S.tourOpen || S.pbOpen || S.help)); },
+      close: function () { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.pbOpen = false; S.help = false; render(); } });
     document.addEventListener('click', function () {
       if (!_active) return;
-      if (S.menu || S.surfOpen || S.tourOpen || S.help) { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.help = false; render(); }
+      if (S.menu || S.surfOpen || S.tourOpen || S.pbOpen || S.help) { S.menu = null; S.surfOpen = false; S.tourOpen = false; S.pbOpen = false; S.help = false; render(); }
     });
   }
 

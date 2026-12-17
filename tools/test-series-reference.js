@@ -60,10 +60,11 @@ function liftClaim(source) {
 }
 const { claimOf } = liftClaim(src);
 const hcap = { type: 'handicap', cover: true, line: 3.5, bestOf: 5, direction: 'win' };
-// TEN-427 round 2 (founder 20de43fe, fix 2) rewords the claim to the reference's template ("Won by more than 3.5 games —
-// covered −3.5"); the ruling stands: no "(best-of-N)" on the card, the pop-up keeps it.
-assert.strictEqual(claimOf(hcap), 'Won by more than 3.5 games — covered −3.5',
-  'ruling handicap-bestof (a): the card must read the reference wording with no format qualifier');
+// Owner 2026-12-16 (polish, third pass): the claim is one short line, "Covered −3.5 games" (the round-2 template "Won by
+// more than 3.5 games — covered −3.5" wrapped on the card); the ruling stands: no "(best-of-N)" on the card.
+assert.strictEqual(claimOf(hcap), 'Covered −3.5 games',
+  'ruling handicap-bestof (a): the card must read the short claim with no format qualifier');
+assert.strictEqual(claimOf({ type: 'handicap', cover: false, line: 3.5, bestOf: 3, direction: 'loss' }), 'Failed to cover +3.5 games');
 assert(!/best-of/.test(claimOf(hcap)), 'the card kept "(best-of-N)" — ruling handicap-bestof (a) rejected option (b)');
 assert(!/best-of/.test(claimOf({ type: 'handicap', cover: false, line: 3.5, bestOf: 3, direction: 'loss' })),
   'the losing side of the handicap family still prints the format qualifier');

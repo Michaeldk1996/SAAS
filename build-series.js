@@ -212,6 +212,7 @@ function tierOf(fx) {
   if (isTeamEvent(fx)) return null;
   if (t === 'Atp Singles') return 'tour';
   if (t === 'Challenger Men Singles') return 'chal';
+  if (t === 'Itf Men Singles') return 'itf';   // owner 2026-12-16: ITF men's singles is a Series level (juniors, women, doubles never)
   return null;
 }
 
@@ -328,7 +329,8 @@ async function apiGet(url) {
 function slateDayOf(fx, today = TODAY_STR, tomorrow = TOMORROW_STR) {
   const startMs = berlinWallMs(String(fx.event_date || ''), String(fx.event_time || ''));
   const d = Number.isFinite(startMs) ? ymd(new Date(startMs)) : String(fx.event_date || '');
-  return d === today ? 'today' : d === tomorrow ? 'tomorrow' : null;
+  // owner 2026-12-16: a fixture after tomorrow (the slate reads today + 2 days) stays on the slate as 'later'
+  return d === today ? 'today' : d === tomorrow ? 'tomorrow' : d > tomorrow ? 'later' : null;
 }
 
 // ── slate: every ATP + Challenger singles fixture today/tomorrow. One get_fixtures
@@ -1262,7 +1264,8 @@ async function main() {
     for (const tier of byPlayer.get(pk)) {
       const includeStyle = tier === 'tour';
       // the outcomes ledger: every finished slate match judged on the runs as they stood at its start (judgeAtStart)
-      for (const { ctx: pc, pr } of (playedSlate.get(keyFor(pk, tier)) || [])) {
+      // the ledger stays ATP / Challenger (ITF joined the page 2026-12-16; the committed ledger was not ruled to grow)
+      for (const { ctx: pc, pr } of (tier === 'itf' ? [] : (playedSlate.get(keyFor(pk, tier)) || []))) {
         Object.assign(ledger.records, judgeAtStart(fixtures, pk, tier, pc, pr, surfaceMap, styleMap, (meta[pk] && meta[pk].name) || null));
       }
       const recs = orderedRecords(fixtures, pk, tier, surfaceMap, styleMap, includeStyle);
