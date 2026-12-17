@@ -2900,6 +2900,7 @@
     // TEN-384 (founder): the tour clause is the SAME figure as the Market edge modal's All tile — the
     // Database-aggregate baseline (tourBaselineFor('all'), from tour-baselines.json, which the host
     // loads with the profile data), never the shard's own `tour.all`.
+    var mkThinN = function (m) { return m ? (m.matches || []).filter(function (r) { return r.inBasis && r.price != null; }).length : 0; };
     var mk = marketFor(p.key);
     var tourAllBox = tourBaselineFor('all');
     // founder 2026-10-22 (containment): rows the identity gate dashed for an ambiguous archive name are said, with their count
@@ -2933,6 +2934,8 @@
             support: parts.join(' ' + MIDDOT + ' ') + idHidden };
         }())
       : marketEmptyWhy(p.key).pending ? { headline: null, support: null, pending: true, sizeAs: '−0.0% as underdog' }
+      // owner 2026-12-17: a shard with 1–4 priced matches (gate thin, no yield) says so, never "no priced matches on record"
+      : mkThinN(mk) ? { headline: null, support: mkThinN(mk) + (mkThinN(mk) === 1 ? ' priced match' : ' priced matches') + ', too few for a figure' + idHidden }
       : { headline: null, support: (marketEmptyWhy(p.key).dashed ? 'no confirmed closing prices' : 'no priced matches on record') + idHidden };
 
     // 8 · Live trading (was "Playing profile") — the headline CHANGES SUBJECT,

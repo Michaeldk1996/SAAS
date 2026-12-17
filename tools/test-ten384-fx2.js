@@ -195,6 +195,15 @@ H.check('3 · a SETTLED empty shard still says "no priced matches on record" (pe
   const t = L.text(marketTile(I.renderBoxes({ boxVals: I.boxValues(p, { rows: I.ledgerMatches(p) }) })));
   assert(/no priced matches on record/.test(t), t);
 });
+H.check('owner 2026-12-17 · a thin shard (1–4 priced matches, no yield) says how many, never "no priced matches on record"', () => {
+  const { I, W, p } = fxModule({});
+  const rows = (FX.marketEdge.matches || []).filter((r) => r.inBasis && r.price != null).slice(0, 3);
+  assert(rows.length === 3, 'fixture has fewer than 3 priced rows');
+  W.marketEdge[FX.key] = Object.assign({}, FX.marketEdge, { matches: rows, headline: Object.assign({}, FX.marketEdge.headline, { n: 3, gate: 'thin', yield: null }) });
+  const t = L.text(marketTile(I.renderBoxes({ boxVals: I.boxValues(p, { rows: I.ledgerMatches(p) }) })));
+  assert(/3 priced matches, too few for a figure/.test(t), t);
+  assert(!/no priced matches on record/.test(t), t);
+});
 H.check('3 · the host marks the shard in flight and clears the mark when it settles (bsp-consult-dashboard.html)', () => {
   const f = DASH.indexOf('async function _loadPp2MarketShard(key){');
   const body = DASH.slice(f, DASH.indexOf('\n}\n', f));
