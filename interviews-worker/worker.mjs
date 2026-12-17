@@ -24,7 +24,8 @@ if (!clips.length && !process.env.FRAME_CLIPS && !process.env.DISCOVER_URL) { co
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ttv-'));
 
 console.log('signing in…');
-const tok = await signIn(process.env.TENNISTV_EMAIL, process.env.TENNISTV_PASSWORD);
+const unb64 = (k) => process.env[k + '_B64'] ? Buffer.from(process.env[k + '_B64'], 'base64').toString('utf8') : process.env[k];
+const tok = await signIn(unb64('TENNISTV_EMAIL'), unb64('TENNISTV_PASSWORD'));
 console.log('signed in, access token len', tok.access_token.length, '· model', MODEL, '·', clips.length, 'clips');
 
 // one Chrome under the Xvfb display; audio goes to the default pulse sink

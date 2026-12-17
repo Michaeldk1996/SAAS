@@ -30,7 +30,7 @@ jobs:
         run: flyctl deploy --build-only --push -a stennisfy-interviews --image-label frames-${{ github.run_id }} --build-arg WHISPER_MODEL=small.en 2>&1 | tail -5
       - name: Capture frames
         shell: bash
-        # passed as env, never pasted into the script: a $ ` " or \ in the password would be read by the shell
+        # passed as env (never pasted into the script) and base64'd for flyctl, whose --env splits values on commas
         env:
           TTV_EMAIL: ${{ secrets.TENNISTV_EMAIL }}
           TTV_PASSWORD: ${{ secrets.TENNISTV_PASSWORD }}
@@ -41,7 +41,7 @@ jobs:
             OUT=$(flyctl machine run registry.fly.io/stennisfy-interviews:frames-${{ github.run_id }} -a stennisfy-interviews \
               --vm-cpu-kind performance --vm-cpus 2 --vm-memory 4096 --restart no \
               ${{ inputs.discover != '' && format('--env DISCOVER_URL={0}', inputs.discover) || inputs.clips != '' && format('--env CLIP_URLS=''{0}''', inputs.clips) || format('--env FRAME_CLIPS=''{0}'' --env FRAME_TAIL=540', inputs.frames) }} \
-              --env TENNISTV_EMAIL="$TTV_EMAIL" --env TENNISTV_PASSWORD="$TTV_PASSWORD" 2>&1)
+              --env TENNISTV_EMAIL_B64="$(printf %s "$TTV_EMAIL" | base64 -w0)" --env TENNISTV_PASSWORD_B64="$(printf %s "$TTV_PASSWORD" | base64 -w0)" 2>&1)
             MID=$(echo "$OUT" | grep -oE 'Machine ID: [0-9a-f]+' | awk '{print $3}')
             [ -n "$MID" ] && break
             echo "launch attempt $try failed"; echo "$OUT" | tail -3; sleep 30
