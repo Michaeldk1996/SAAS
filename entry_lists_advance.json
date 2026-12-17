@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "source": "ticktocktennis",
   "sourceUrl": "https://entries.ticktocktennis.com/atp",
-  "generatedAt": "2026-12-15T16:21:45Z",
-  "fetchedAt": "2026-12-15T16:21:45Z",
+  "generatedAt": "2026-12-17T02:56:59Z",
+  "fetchedAt": "2026-12-17T02:56:59Z",
   "fetchStatus": "ok",
   "fetchError": null,
-  "sourcePublished": "2026-12-15T12:10:00Z",
-  "sourcePublishedRaw": "Dec 15, 2026 at 7:10 AM",
+  "sourcePublished": "2026-12-17T02:28:00Z",
+  "sourcePublishedRaw": "Dec 16, 2026 at 9:28 PM",
   "upstream": null,
   "tournaments": [
     {
@@ -22,11 +22,11 @@
       "weekStart": "2026-12-21",
       "week_label": "Dec 21",
       "startDate": "2026-12-21",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
-        "MD": 18,
-        "Q": 25,
+        "MD": 17,
+        "Q": 26,
         "ALT": 25
       },
       "sections": [
@@ -168,14 +168,6 @@
               "status": "PR",
               "seed": null,
               "playerKey": null
-            },
-            {
-              "name": "S D Prajwal Dev",
-              "rank": 757,
-              "country": "IND",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
             }
           ]
         },
@@ -223,14 +215,6 @@
               "playerKey": null
             },
             {
-              "name": "Maxim Zhukov",
-              "rank": 906,
-              "country": "RUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Kriish Tyagi",
               "rank": 920,
               "country": "IND",
@@ -242,14 +226,6 @@
               "name": "Nicholas David Ionel",
               "rank": 940,
               "country": "ROU",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yan Cheng Chen",
-              "rank": 995,
-              "country": "TWN",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -327,22 +303,6 @@
               "playerKey": null
             },
             {
-              "name": "Kai-i Wang",
-              "rank": 1361,
-              "country": "TWN",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Kazuki Nishiwaki",
-              "rank": 1365,
-              "country": "JPN",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Arjun Mehrotra",
               "rank": 1369,
               "country": "AUS",
@@ -381,25 +341,12 @@
               "status": "Q",
               "seed": null,
               "playerKey": null
-            }
-          ]
-        },
-        {
-          "title": "Alternates & Reserves",
-          "players": [
-            {
-              "name": "Shu Muto",
-              "rank": 1470,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
             },
             {
               "name": "Jake Dembo",
               "rank": 1470,
               "country": "AUS",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -407,7 +354,7 @@
               "name": "Gunawan Trismuwantara",
               "rank": 1547,
               "country": "INA",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -415,7 +362,7 @@
               "name": "Rafalentino Ali Da Costa",
               "rank": 1554,
               "country": "INA",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -423,7 +370,7 @@
               "name": "Fumin Jiang",
               "rank": 1604,
               "country": "CHN",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -431,10 +378,15 @@
               "name": "Zaharije-Zak Talic",
               "rank": 1613,
               "country": "AUS",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
-            },
+            }
+          ]
+        },
+        {
+          "title": "Alternates & Reserves",
+          "players": [
             {
               "name": "Shaheed Alam",
               "rank": 1644,
@@ -452,25 +404,9 @@
               "playerKey": null
             },
             {
-              "name": "Eric Jr Olivarez",
-              "rank": 1666,
-              "country": "PHI",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Karl Kazuma Lee",
               "rank": 1666,
               "country": "USA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Tanapatt Nirundorn",
-              "rank": 1672,
-              "country": "THA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -503,22 +439,6 @@
               "name": "Yuichiro Inui",
               "rank": 1734,
               "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Cleeve Harper",
-              "rank": 1739,
-              "country": "CAN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Hong-Lin Fu",
-              "rank": 1771,
-              "country": "TWN",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -586,6 +506,86 @@
               "status": "ALT",
               "seed": null,
               "playerKey": null
+            },
+            {
+              "name": "Shijie Chen",
+              "rank": 2011,
+              "country": "CHN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Niklas Grunewald",
+              "rank": 2100,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Wihan Van Der Merwe",
+              "rank": 2232,
+              "country": "AUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Elias Julian Werner",
+              "rank": 2264,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mukkesh Sabaresh Vijay Shankar",
+              "rank": 2287,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nick Beamish",
+              "rank": 2310,
+              "country": "NZL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Andrei Corneliu Gadoiu",
+              "rank": 2310,
+              "country": "ROU",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ryo Minakata",
+              "rank": null,
+              "country": "JPN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Prasad Ingale",
+              "rank": null,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ryuichiro Nakano",
+              "rank": null,
+              "country": "JPN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
             }
           ]
         }
@@ -603,11 +603,11 @@
       "weekStart": "2026-12-21",
       "week_label": "Dec 21",
       "startDate": "2026-12-21",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 18,
-        "Q": 56,
+        "Q": 52,
         "ALT": 25
       },
       "sections": [
@@ -719,14 +719,6 @@
               "playerKey": null
             },
             {
-              "name": "Preston Brown",
-              "rank": 1016,
-              "country": "USA",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Vuk Radjenovic",
               "rank": 1095,
               "country": "SRB",
@@ -757,20 +749,20 @@
               "status": "DA",
               "seed": null,
               "playerKey": null
+            },
+            {
+              "name": "Daniel Verbeek",
+              "rank": 1176,
+              "country": "NED",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
             }
           ]
         },
         {
           "title": "Qualifying",
           "players": [
-            {
-              "name": "Daniel Verbeek",
-              "rank": 1176,
-              "country": "NED",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
             {
               "name": "Alen Mujakic",
               "rank": 1279,
@@ -916,25 +908,9 @@
               "playerKey": null
             },
             {
-              "name": "Timo Rosenkranz Koenig",
-              "rank": null,
-              "country": "AUT",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Riccardo Di Vita",
               "rank": null,
               "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yuki Ikeda",
-              "rank": null,
-              "country": "JPN",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -991,14 +967,6 @@
               "name": "Viktor Kirov",
               "rank": null,
               "country": "BUL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Keanu Elias Immler",
-              "rank": null,
-              "country": "AUT",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -1100,14 +1068,6 @@
               "playerKey": null
             },
             {
-              "name": "Ali Cinar Sahinoglu",
-              "rank": null,
-              "country": "TUR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Airik Abedinzadeh",
               "rank": null,
               "country": "IRI",
@@ -1119,14 +1079,6 @@
               "name": "Jacopo Recchioni",
               "rank": null,
               "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Robin Boeckli",
-              "rank": null,
-              "country": "SUI",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -1164,22 +1116,6 @@
               "playerKey": null
             },
             {
-              "name": "Jakov Frankovic",
-              "rank": null,
-              "country": "CRO",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Andrea Casella",
-              "rank": null,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Rares Ioan Poiana",
               "rank": null,
               "country": "ROU",
@@ -1210,33 +1146,12 @@
               "status": "Q",
               "seed": null,
               "playerKey": null
-            }
-          ]
-        },
-        {
-          "title": "Alternates & Reserves",
-          "players": [
-            {
-              "name": "Paul Roeder",
-              "rank": null,
-              "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
             },
             {
               "name": "Ilham Bakhshaliev",
               "rank": null,
               "country": "AZE",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gabriel Miller",
-              "rank": null,
-              "country": "CAN",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -1244,7 +1159,7 @@
               "name": "Aleksandrs Sotikovs",
               "rank": null,
               "country": "LAT",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -1252,7 +1167,7 @@
               "name": "Alejandro Mateo Berge Nourescu",
               "rank": null,
               "country": "ROU",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -1260,54 +1175,19 @@
               "name": "Jip Langerhuizen",
               "rank": null,
               "country": "NED",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
-            },
-            {
-              "name": "Ricard Rodolfo Garavi Yepez",
-              "rank": null,
-              "country": "ESP",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Anton Krondell",
-              "rank": null,
-              "country": "SWE",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Marek Flinner",
-              "rank": null,
-              "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Pietro Augusto Bonivento",
-              "rank": null,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
+            }
+          ]
+        },
+        {
+          "title": "Alternates & Reserves",
+          "players": [
             {
               "name": "Hannes Luepkes",
               "rank": null,
               "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "David Munoz Molina",
-              "rank": null,
-              "country": "ESP",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -1345,31 +1225,7 @@
               "playerKey": null
             },
             {
-              "name": "Ahmet Atabay",
-              "rank": null,
-              "country": "TUR",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Francesco Pansecchi",
-              "rank": null,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Johannes Lahner",
-              "rank": null,
-              "country": "AUT",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Giuseppe Catapane",
               "rank": null,
               "country": "ITA",
               "status": "ALT",
@@ -1380,14 +1236,6 @@
               "name": "Lars Schmassmann",
               "rank": null,
               "country": "SUI",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Fateh Singh",
-              "rank": null,
-              "country": "IND",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -1409,9 +1257,129 @@
               "playerKey": null
             },
             {
-              "name": "Gabriel Wien",
+              "name": "David Munoz Botia",
               "rank": null,
-              "country": "AUT",
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Boris Stojanovic",
+              "rank": null,
+              "country": "SRB",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Caspar Schuetze",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Joseph Puig Mccallan",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Adam Dabrowski",
+              "rank": null,
+              "country": "POL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Federico Pugliese",
+              "rank": null,
+              "country": "ITA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Manuel Sala Gimez",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Maksim Suprun",
+              "rank": null,
+              "country": "POL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Afan Nekovic",
+              "rank": null,
+              "country": "BIH",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Kerem Tufekci",
+              "rank": null,
+              "country": "TUR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Wayne Lohr",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Umberto G. Capitanio",
+              "rank": null,
+              "country": "ITA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Maxim Yevdayev",
+              "rank": null,
+              "country": "CAN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Fiete Julien Lorenz",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nikita Gribyakin",
+              "rank": null,
+              "country": "EST",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tudor Stefan Ionescu",
+              "rank": null,
+              "country": "ROU",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -1432,11 +1400,11 @@
       "weekStart": "2026-12-21",
       "week_label": "Dec 21",
       "startDate": "2026-12-21",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 17,
-        "Q": 55,
+        "Q": 56,
         "ALT": 25
       },
       "sections": [
@@ -1657,14 +1625,6 @@
               "playerKey": null
             },
             {
-              "name": "Loan Lestir",
-              "rank": 1446,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Gabriele Thomas Brancatelli",
               "rank": 1455,
               "country": "ITA",
@@ -1684,14 +1644,6 @@
               "name": "Samuel De Felipe Garcia",
               "rank": 1483,
               "country": "ESP",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Hugo Cardinaud",
-              "rank": 1695,
-              "country": "FRA",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -1793,14 +1745,6 @@
               "playerKey": null
             },
             {
-              "name": "Martin Riu",
-              "rank": null,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Hugo Maurice",
               "rank": null,
               "country": "FRA",
@@ -1890,14 +1834,6 @@
             },
             {
               "name": "Mathis Salvestre",
-              "rank": null,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matis Roche",
               "rank": null,
               "country": "FRA",
               "status": "Q",
@@ -2023,17 +1959,12 @@
               "status": "Q",
               "seed": null,
               "playerKey": null
-            }
-          ]
-        },
-        {
-          "title": "Alternates & Reserves",
-          "players": [
+            },
             {
               "name": "Tim Ritzer",
               "rank": null,
               "country": "GER",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -2041,23 +1972,7 @@
               "name": "Fedor Dorokhov",
               "rank": null,
               "country": "RUS",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gabriel Miller",
-              "rank": null,
-              "country": "CAN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Florin Cristian Lucaciu",
-              "rank": null,
-              "country": "ROU",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -2065,7 +1980,7 @@
               "name": "Guillem Busquets Brau",
               "rank": null,
               "country": "ESP",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -2073,15 +1988,7 @@
               "name": "Andre Meinertz",
               "rank": null,
               "country": "DEN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Derrick Chen",
-              "rank": null,
-              "country": "GBR",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -2089,26 +1996,15 @@
               "name": "Sam Olszakowski",
               "rank": null,
               "country": "FRA",
-              "status": "ALT",
+              "status": "Q",
               "seed": null,
               "playerKey": null
-            },
-            {
-              "name": "Xavier Massotte",
-              "rank": null,
-              "country": "CAN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Jip Langerhuizen",
-              "rank": null,
-              "country": "NED",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
+            }
+          ]
+        },
+        {
+          "title": "Alternates & Reserves",
+          "players": [
             {
               "name": "Maciej Kazanowski",
               "rank": null,
@@ -2134,33 +2030,9 @@
               "playerKey": null
             },
             {
-              "name": "Marek Flinner",
-              "rank": null,
-              "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Pietro Augusto Bonivento",
-              "rank": null,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Hannes Luepkes",
               "rank": null,
               "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Giampaolo Pescucci",
-              "rank": null,
-              "country": "ITA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -2174,25 +2046,9 @@
               "playerKey": null
             },
             {
-              "name": "Giuseppe Catapane",
-              "rank": null,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Martin Cozar",
               "rank": null,
               "country": "ESP",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Luca Ugel",
-              "rank": null,
-              "country": "USA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -2214,7 +2070,63 @@
               "playerKey": null
             },
             {
-              "name": "Marc Stephan",
+              "name": "Lluc Mir Anglada",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Juan Ignacio Ansaldi",
+              "rank": null,
+              "country": "ARG",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Liviu Popirlan",
+              "rank": null,
+              "country": "ROU",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mohamed Sanad Bouhlel",
+              "rank": null,
+              "country": "TUN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Massimiliano Fucile",
+              "rank": null,
+              "country": "ITA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Umberto G. Capitanio",
+              "rank": null,
+              "country": "ITA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Finn Lester",
+              "rank": null,
+              "country": "GBR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Fiete Julien Lorenz",
               "rank": null,
               "country": "GER",
               "status": "ALT",
@@ -2222,9 +2134,73 @@
               "playerKey": null
             },
             {
-              "name": "Stanislav Kosev",
+              "name": "Dimitar Lalov",
               "rank": null,
               "country": "BUL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nikita Gribyakin",
+              "rank": null,
+              "country": "EST",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Daniel Jendrejek",
+              "rank": null,
+              "country": "CZE",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Aryan Chauhan",
+              "rank": null,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Jason Janis",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ahmed Ibrahim",
+              "rank": null,
+              "country": "EGY",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sergej Topic",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sharan Somasi",
+              "rank": null,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Siao Li",
+              "rank": null,
+              "country": "CHN",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -2245,33 +2221,17 @@
       "weekStart": "2026-12-28",
       "week_label": "Dec 28",
       "startDate": "2026-12-28",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 18,
-        "Q": 27,
+        "Q": 24,
         "ALT": 25
       },
       "sections": [
         {
           "title": "Main Draw",
           "players": [
-            {
-              "name": "Sebastian Gorzny",
-              "rank": 269,
-              "country": "USA",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Masamichi Imamura",
-              "rank": 296,
-              "country": "JPN",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
             {
               "name": "Florent Bax",
               "rank": 335,
@@ -2321,14 +2281,6 @@
               "playerKey": null
             },
             {
-              "name": "Hiroki Moriya",
-              "rank": 417,
-              "country": "JPN",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Eric Vanshelboim",
               "rank": 421,
               "country": "UKR",
@@ -2345,36 +2297,12 @@
               "playerKey": "8733"
             },
             {
-              "name": "Louis Wessels",
-              "rank": 459,
-              "country": "GER",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Thijs Boogaard",
               "rank": 473,
               "country": "NED",
               "status": "DA",
               "seed": null,
               "playerKey": "52704"
-            },
-            {
-              "name": "Koki Matsuda",
-              "rank": 479,
-              "country": "JPN",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aziz Ouakaa",
-              "rank": 465,
-              "country": "TUN",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
             },
             {
               "name": "Arthur Weber",
@@ -2385,17 +2313,65 @@
               "playerKey": null
             },
             {
-              "name": "Vladyslav Orlov",
-              "rank": 513,
-              "country": "UKR",
+              "name": "M Rifqi Fitriadi",
+              "rank": 542,
+              "country": "INA",
               "status": "DA",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Sebastian Gima",
-              "rank": 516,
+              "name": "Dev Javia",
+              "rank": 550,
+              "country": "IND",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Pierre Delage",
+              "rank": 578,
+              "country": "FRA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Radu David Turcanu",
+              "rank": 580,
               "country": "ROU",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Filip Peliwo",
+              "rank": 616,
+              "country": "POL",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Takuya Kumasaka",
+              "rank": 638,
+              "country": "JPN",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Kokoro Isomura",
+              "rank": 649,
+              "country": "JPN",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yurii Dzhavakian",
+              "rank": 657,
+              "country": "UKR",
               "status": "DA",
               "seed": null,
               "playerKey": null
@@ -2406,108 +2382,12 @@
           "title": "Qualifying",
           "players": [
             {
-              "name": "Shunsuke Mitsui",
-              "rank": 541,
-              "country": "JPN",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "M Rifqi Fitriadi",
-              "rank": 542,
-              "country": "INA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Dev Javia",
-              "rank": 550,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Pierre Delage",
-              "rank": 578,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Radu David Turcanu",
-              "rank": 580,
-              "country": "ROU",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Filip Peliwo",
-              "rank": 616,
-              "country": "POL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Takuya Kumasaka",
-              "rank": 638,
-              "country": "JPN",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Sidharth Rawat",
-              "rank": 642,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Kokoro Isomura",
-              "rank": 649,
-              "country": "JPN",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yurii Dzhavakian",
-              "rank": 657,
-              "country": "UKR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Ryuki Matsuda",
               "rank": 660,
               "country": "JPN",
               "status": "Q",
               "seed": null,
               "playerKey": null
-            },
-            {
-              "name": "Samir Hamza Reguig",
-              "rank": 691,
-              "country": "ALG",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Jacob Bradshaw",
-              "rank": 694,
-              "country": "AUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": "37971"
             },
             {
               "name": "Sasikumar Mukund",
@@ -2534,14 +2414,6 @@
               "playerKey": null
             },
             {
-              "name": "Nikita Belozertsev",
-              "rank": 748,
-              "country": "UZB",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Pierre Yves Bailly",
               "rank": 754,
               "country": "BEL",
@@ -2553,14 +2425,6 @@
               "name": "Sam Ryan Ziegann",
               "rank": 758,
               "country": "AUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Taisei Ichikawa",
-              "rank": 762,
-              "country": "JPN",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -2582,14 +2446,6 @@
               "playerKey": null
             },
             {
-              "name": "Chirag Duhan",
-              "rank": 793,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Yuto Oki",
               "rank": 802,
               "country": "JPN",
@@ -2606,17 +2462,113 @@
               "playerKey": null
             },
             {
-              "name": "Daniil Sarksian",
-              "rank": 804,
-              "country": "ARM",
+              "name": "Hayden Jones",
+              "rank": 852,
+              "country": "AUS",
               "status": "Q",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "S D Prajwal Dev",
-              "rank": 841,
+              "name": "Grigoriy Lomakin",
+              "rank": 873,
+              "country": "KAZ",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Shintaro Imai",
+              "rank": 880,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Leo Vithoontien",
+              "rank": 917,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Kriish Tyagi",
+              "rank": 928,
               "country": "IND",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nicholas David Ionel",
+              "rank": 945,
+              "country": "ROU",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Renta Tokuda",
+              "rank": 1039,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alexander Chang",
+              "rank": 1054,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Egor Agafonov",
+              "rank": 1060,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ryotaro Taguchi",
+              "rank": 1066,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Chen Dong",
+              "rank": 1086,
+              "country": "AUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Christopher Papa",
+              "rank": 1098,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Evgenii Tiurnev",
+              "rank": 1103,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Azuma Visaya",
+              "rank": 1362,
+              "country": "USA",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -2627,201 +2579,201 @@
           "title": "Alternates & Reserves",
           "players": [
             {
-              "name": "Hayden Jones",
-              "rank": 852,
-              "country": "AUS",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Hiromasa Koyama",
-              "rank": 856,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Grigoriy Lomakin",
-              "rank": 873,
-              "country": "KAZ",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Maxim Zhukov",
-              "rank": 876,
-              "country": "RUS",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Adhithya Ganesan",
-              "rank": 878,
-              "country": "USA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Shintaro Imai",
-              "rank": 880,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aditya Balsekar",
-              "rank": 884,
-              "country": "IND",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matteo Covato",
-              "rank": 886,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "William Jansen",
-              "rank": 888,
-              "country": "GBR",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Leo Vithoontien",
-              "rank": 917,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Pavlos Tsitsipas",
-              "rank": 926,
-              "country": "GRE",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Kriish Tyagi",
-              "rank": 928,
-              "country": "IND",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nicholas David Ionel",
-              "rank": 945,
-              "country": "ROU",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yuta Kikuchi",
-              "rank": 948,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Mikalai Haliak",
-              "rank": 959,
-              "country": "BLR",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yan Cheng Chen",
-              "rank": 1005,
+              "name": "Kai-i Wang",
+              "rank": 1368,
               "country": "TWN",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Duje Markovina",
-              "rank": 1025,
+              "name": "Arjun Mehrotra",
+              "rank": 1378,
               "country": "AUS",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Preston Brown",
-              "rank": 1026,
-              "country": "USA",
+              "name": "Stefan Storch",
+              "rank": 1386,
+              "country": "AUS",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Renta Tokuda",
-              "rank": 1039,
-              "country": "JPN",
+              "name": "Mason Naumovski",
+              "rank": 1387,
+              "country": "AUS",
+              "status": "PR",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nathan Anthony Barki",
+              "rank": 1393,
+              "country": "INA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Chun-Chien Hou",
-              "rank": 1047,
-              "country": "TWN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Alexander Chang",
-              "rank": 1054,
-              "country": "USA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Egor Agafonov",
-              "rank": 1060,
+              "name": "Dmitry Dolzhenkov",
+              "rank": 1407,
               "country": "RUS",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Ryotaro Taguchi",
-              "rank": 1066,
-              "country": "JPN",
+              "name": "Koray Kirci",
+              "rank": 1424,
+              "country": "TUR",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Chen Dong",
-              "rank": 1086,
+              "name": "Jake Dembo",
+              "rank": 1478,
               "country": "AUS",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Christopher Papa",
-              "rank": 1098,
+              "name": "Gunawan Trismuwantara",
+              "rank": 1554,
+              "country": "INA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Rafalentino Ali Da Costa",
+              "rank": 1561,
+              "country": "INA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Zaharije-Zak Talic",
+              "rank": 1616,
+              "country": "AUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Shaheed Alam",
+              "rank": 1647,
+              "country": "SGP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hao Sheng Koay",
+              "rank": 1647,
+              "country": "MAS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Karl Kazuma Lee",
+              "rank": 1666,
               "country": "USA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yu Tanaka",
+              "rank": 1694,
+              "country": "JPN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Anthony Susanto",
+              "rank": 1694,
+              "country": "INA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Riku Takahata",
+              "rank": 1711,
+              "country": "JPN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mikal Statham",
+              "rank": 1794,
+              "country": "NZL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Dmitrii Shirokii",
+              "rank": 1841,
+              "country": "RUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hiroki Sakagawa",
+              "rank": 1863,
+              "country": "JPN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Denis Vishenchuk Vishenko",
+              "rank": 1892,
+              "country": "RUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Akhmadjon Toshmukhamedov",
+              "rank": 1919,
+              "country": "UZB",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Noah Brownrigg",
+              "rank": 2007,
+              "country": "AUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tin Chen",
+              "rank": 2007,
+              "country": "TWN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sai Karteek Reddy Ganta",
+              "rank": 2007,
+              "country": "IND",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -2842,11 +2794,11 @@
       "weekStart": "2026-12-28",
       "week_label": "Dec 28",
       "startDate": "2026-12-28",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 17,
-        "Q": 56,
+        "Q": 53,
         "ALT": 25
       },
       "sections": [
@@ -2860,14 +2812,6 @@
               "status": "DA",
               "seed": null,
               "playerKey": "1206"
-            },
-            {
-              "name": "Filip Cristian Jianu",
-              "rank": 316,
-              "country": "ROU",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
             },
             {
               "name": "Sean Cuenin",
@@ -2918,14 +2862,6 @@
               "playerKey": null
             },
             {
-              "name": "Eric Vanshelboim",
-              "rank": 421,
-              "country": "UKR",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Alex Marti Pujolras",
               "rank": 442,
               "country": "ESP",
@@ -2958,14 +2894,6 @@
               "playerKey": null
             },
             {
-              "name": "Aziz Ouakaa",
-              "rank": 465,
-              "country": "TUN",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Karim Bennani",
               "rank": 447,
               "country": "MAR",
@@ -2988,17 +2916,12 @@
               "status": "DA",
               "seed": null,
               "playerKey": null
-            }
-          ]
-        },
-        {
-          "title": "Qualifying",
-          "players": [
+            },
             {
               "name": "Vladyslav Orlov",
               "rank": 513,
               "country": "UKR",
-              "status": "Q",
+              "status": "DA",
               "seed": null,
               "playerKey": null
             },
@@ -3006,7 +2929,7 @@
               "name": "Sebastian Gima",
               "rank": 516,
               "country": "ROU",
-              "status": "Q",
+              "status": "DA",
               "seed": null,
               "playerKey": null
             },
@@ -3014,38 +2937,19 @@
               "name": "Adrian Andreev",
               "rank": 554,
               "country": "BUL",
-              "status": "Q",
+              "status": "DA",
               "seed": null,
               "playerKey": "2409"
-            },
+            }
+          ]
+        },
+        {
+          "title": "Qualifying",
+          "players": [
             {
               "name": "Yassine Dlimi",
               "rank": 561,
               "country": "MAR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Maxime Janvier",
-              "rank": 570,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Rudolf Molleker",
-              "rank": 585,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Ignacio Parisca",
-              "rank": 588,
-              "country": "VEN",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3057,38 +2961,6 @@
               "status": "PR",
               "seed": null,
               "playerKey": "1195"
-            },
-            {
-              "name": "Tadeas Paroulek",
-              "rank": 640,
-              "country": "CZE",
-              "status": "PR",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matyas Cerny",
-              "rank": 646,
-              "country": "CZE",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Herman Hoeyeraal",
-              "rank": 658,
-              "country": "NOR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Samir Hamza Reguig",
-              "rank": 691,
-              "country": "ALG",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
             },
             {
               "name": "Walid Ahouda",
@@ -3115,54 +2987,6 @@
               "playerKey": null
             },
             {
-              "name": "Arda Azkara",
-              "rank": 737,
-              "country": "TUR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nikita Belozertsev",
-              "rank": 748,
-              "country": "UZB",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Niklas Guttau",
-              "rank": 756,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Calvin Mueller",
-              "rank": 771,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nikola Slavic",
-              "rank": 789,
-              "country": "SWE",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Ryan Dickerson",
-              "rank": 792,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Michiel De Krom",
               "rank": 812,
               "country": "NED",
@@ -3174,38 +2998,6 @@
               "name": "Taha Baadi",
               "rank": 849,
               "country": "MAR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Grigoriy Lomakin",
-              "rank": 873,
-              "country": "KAZ",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aditya Balsekar",
-              "rank": 884,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matteo Covato",
-              "rank": 886,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "William Jansen",
-              "rank": 888,
-              "country": "GBR",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3227,65 +3019,9 @@
               "playerKey": null
             },
             {
-              "name": "Gabriele Crivellaro",
-              "rank": 937,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Lorenzo Comino",
-              "rank": 960,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Saveliy Ivanov",
-              "rank": 971,
-              "country": "RUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Andrea Fiorentini",
-              "rank": 992,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Preston Brown",
               "rank": 1026,
               "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Maximilian Figl",
-              "rank": 1029,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Filip Krolo",
-              "rank": 1033,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Lorenzo Berto",
-              "rank": 1040,
-              "country": "ITA",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3307,25 +3043,9 @@
               "playerKey": null
             },
             {
-              "name": "Matias Reyniak",
-              "rank": 1135,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Yassine Smiej",
               "rank": 1155,
               "country": "MAR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nicolo Toffanin",
-              "rank": 1184,
-              "country": "ITA",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3355,73 +3075,9 @@
               "playerKey": null
             },
             {
-              "name": "Tymur Bieldiugin",
-              "rank": 1283,
-              "country": "UKR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Leonid Sheyngezikht",
               "rank": 1284,
               "country": "BUL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aryan Lakshmanan",
-              "rank": 1289,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Alen Mujakic",
-              "rank": 1290,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Jan Simonsson",
-              "rank": 1309,
-              "country": "SWE",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Florent Lagarrigue",
-              "rank": 1316,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matic Dimic",
-              "rank": 1326,
-              "country": "SLO",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Alessio Basile",
-              "rank": 1328,
-              "country": "BEL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": "10859"
-            },
-            {
-              "name": "Odysseas Geladaris",
-              "rank": 1329,
-              "country": "GRE",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3435,9 +3091,281 @@
               "playerKey": null
             },
             {
-              "name": "Ammar Elamin",
-              "rank": 1338,
-              "country": "IRL",
+              "name": "Amine Jamji",
+              "rank": 1339,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Bruno Pujol Navarro",
+              "rank": 1398,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Gabriele Thomas Brancatelli",
+              "rank": 1465,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Andrea M'chich",
+              "rank": 1495,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Valentin Gonzalez-Galino",
+              "rank": 1501,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Evangelos Kypriotis",
+              "rank": 1591,
+              "country": "GRE",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Carles Rojas",
+              "rank": 1722,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Federico Valle",
+              "rank": 1732,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Matteo Sabbatini",
+              "rank": 1794,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Reda El Aouni",
+              "rank": 1794,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ali Missoum",
+              "rank": 1820,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Javier Munoz Fuster",
+              "rank": 1841,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yazid Lahjomri",
+              "rank": 1841,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Piet Luis Pinter",
+              "rank": 1914,
+              "country": "AUT",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Jordi Mas de Ugarte",
+              "rank": 1919,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hamza El Amine",
+              "rank": 1919,
+              "country": "MAR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Robin Eldin",
+              "rank": 2167,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Matteo Mura",
+              "rank": 2167,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Egor Khotchenkov",
+              "rank": 2278,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ye Hongyu",
+              "rank": 2302,
+              "country": "CHN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sam Kydd Baumgartner",
+              "rank": null,
+              "country": "SUI",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tomas Quesada Perez",
+              "rank": null,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Jules Fabre",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Boris Sarritzu",
+              "rank": null,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Joao Mendes",
+              "rank": null,
+              "country": "BRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nathan Walters",
+              "rank": null,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Marko Maric",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yuki Ikeda",
+              "rank": null,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Melvin Vix",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ognjen Jagrovic",
+              "rank": null,
+              "country": "SRB",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Vansh Bisht",
+              "rank": null,
+              "country": "IND",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Gioele Cerelli",
+              "rank": null,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Evan Galea",
+              "rank": null,
+              "country": "MLT",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Xinyuan Xie",
+              "rank": null,
+              "country": "CHN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Asier Meneses Perny",
+              "rank": null,
+              "country": "ESP",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -3448,201 +3376,201 @@
           "title": "Alternates & Reserves",
           "players": [
             {
-              "name": "Amine Jamji",
-              "rank": 1339,
+              "name": "Ghali Salah-Eddine",
+              "rank": null,
               "country": "MAR",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Ioannis Kountourakis",
-              "rank": 1342,
-              "country": "GRE",
+              "name": "Joao Portugal",
+              "rank": null,
+              "country": "POR",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Arnav Paparkar",
-              "rank": 1353,
-              "country": "IND",
+              "name": "Federico Guarducci",
+              "rank": null,
+              "country": "ITA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Nicola Senn",
-              "rank": 1372,
+              "name": "Carlos Diaz Ruiz",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tadija Radovanovic",
+              "rank": null,
+              "country": "SRB",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Seth Carlson",
+              "rank": null,
+              "country": "USA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Leonardo Condo",
+              "rank": null,
+              "country": "ITA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yanis Moundir",
+              "rank": null,
               "country": "SUI",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Bruno Pujol Navarro",
-              "rank": 1398,
-              "country": "ESP",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Massimo Pizzigoni",
-              "rank": 1405,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aleksandar Tolev",
-              "rank": 1449,
-              "country": "BUL",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gabriele Thomas Brancatelli",
-              "rank": 1465,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Sebastian Grundtvig Jorgensen",
-              "rank": 1477,
-              "country": "DEN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Raghav Jaisinghani",
-              "rank": 1494,
-              "country": "IND",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Andrea M'chich",
-              "rank": 1495,
+              "name": "Amine Fahim",
+              "rank": null,
               "country": "MAR",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Parth Aggarwal",
-              "rank": 1500,
+              "name": "Frederik Tandeter",
+              "rank": null,
+              "country": "SUI",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mihnea Maftei",
+              "rank": null,
+              "country": "ROU",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Raul Sanchez Romero",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Trishan Dhawan",
+              "rank": null,
               "country": "IND",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Valentin Gonzalez-Galino",
-              "rank": 1501,
-              "country": "ESP",
+              "name": "Luka Todorovic",
+              "rank": null,
+              "country": "SRB",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Alexey Aleshchev",
-              "rank": 1514,
-              "country": "RUS",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Evangelos Kypriotis",
-              "rank": 1591,
-              "country": "GRE",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Fumin Jiang",
-              "rank": 1608,
-              "country": "CHN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gilberto Ravasio",
-              "rank": 1624,
+              "name": "Jacopo Recchioni",
+              "rank": null,
               "country": "ITA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Matteo Vavassori",
-              "rank": 1677,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Alex Huszar",
-              "rank": 1677,
-              "country": "AUT",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Essa Qabazard",
-              "rank": 1711,
-              "country": "KUW",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Carles Rojas",
-              "rank": 1722,
-              "country": "ESP",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Lorenzo Ferri",
-              "rank": 1724,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Richard Antoni",
-              "rank": 1724,
+              "name": "Finn Hopfe",
+              "rank": null,
               "country": "GER",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Federico Valle",
-              "rank": 1732,
-              "country": "ITA",
+              "name": "Deren Yigin",
+              "rank": null,
+              "country": "GER",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Matteo Sabbatini",
-              "rank": 1794,
-              "country": "ITA",
+              "name": "Juan Esteban Inostroza Alfaro",
+              "rank": null,
+              "country": "CHI",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yanael Beranger",
+              "rank": null,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Augusto Pardo Cano",
+              "rank": null,
+              "country": "ARG",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Duarte Melo",
+              "rank": null,
+              "country": "POR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Leo Hsu",
+              "rank": null,
+              "country": "TWN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Rishikrishna Ayyappan",
+              "rank": null,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Samin Abduraufov",
+              "rank": null,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alex Cracana Cracana",
+              "rank": null,
+              "country": "ESP",
               "status": "ALT",
               "seed": null,
               "playerKey": null
@@ -3663,57 +3591,17 @@
       "weekStart": "2026-12-28",
       "week_label": "Dec 28",
       "startDate": "2026-12-28",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
-        "MD": 15,
-        "Q": 56,
+        "MD": 16,
+        "Q": 54,
         "ALT": 25
       },
       "sections": [
         {
           "title": "Main Draw",
           "players": [
-            {
-              "name": "Eric Vanshelboim",
-              "rank": 421,
-              "country": "UKR",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Louis Wessels",
-              "rank": 459,
-              "country": "GER",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Dragos Nicolae Madaras",
-              "rank": 494,
-              "country": "SWE",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Vladyslav Orlov",
-              "rank": 513,
-              "country": "UKR",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Sebastian Gima",
-              "rank": 516,
-              "country": "ROU",
-              "status": "DA",
-              "seed": null,
-              "playerKey": null
-            },
             {
               "name": "Leo Borg",
               "rank": 552,
@@ -3779,17 +3667,65 @@
               "playerKey": null
             },
             {
-              "name": "Jacob Bradshaw",
-              "rank": 694,
-              "country": "AUS",
+              "name": "Amir Omarkhanov",
+              "rank": 730,
+              "country": "KAZ",
               "status": "DA",
               "seed": null,
-              "playerKey": "37971"
+              "playerKey": null
             },
             {
-              "name": "Kirill Kivattsev",
-              "rank": 725,
-              "country": "RUS",
+              "name": "Nikita Belozertsev",
+              "rank": 748,
+              "country": "UZB",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Niklas Guttau",
+              "rank": 756,
+              "country": "GER",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ryan Dickerson",
+              "rank": 792,
+              "country": "USA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hazem Naw",
+              "rank": 809,
+              "country": "SYR",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Kris van Wyk",
+              "rank": 830,
+              "country": "RSA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nicolas Robert",
+              "rank": 844,
+              "country": "FRA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Matteo Covato",
+              "rank": 886,
+              "country": "ITA",
               "status": "DA",
               "seed": null,
               "playerKey": null
@@ -3799,134 +3735,6 @@
         {
           "title": "Qualifying",
           "players": [
-            {
-              "name": "Amir Omarkhanov",
-              "rank": 730,
-              "country": "KAZ",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Arda Azkara",
-              "rank": 737,
-              "country": "TUR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Artur Kukasian",
-              "rank": 738,
-              "country": "RUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nikita Belozertsev",
-              "rank": 748,
-              "country": "UZB",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Niklas Guttau",
-              "rank": 756,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Calvin Mueller",
-              "rank": 771,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nikola Slavic",
-              "rank": 789,
-              "country": "SWE",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Ryan Dickerson",
-              "rank": 792,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Chirag Duhan",
-              "rank": 793,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Hazem Naw",
-              "rank": 809,
-              "country": "SYR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Kris van Wyk",
-              "rank": 830,
-              "country": "RSA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Nicolas Robert",
-              "rank": 844,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Grigoriy Lomakin",
-              "rank": 873,
-              "country": "KAZ",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aditya Balsekar",
-              "rank": 884,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matteo Covato",
-              "rank": 886,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "William Jansen",
-              "rank": 888,
-              "country": "GBR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
             {
               "name": "Alaa Trifi",
               "rank": 891,
@@ -3939,62 +3747,6 @@
               "name": "Nazim Makhlouf",
               "rank": 952,
               "country": "ALG",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Lorenzo Comino",
-              "rank": 960,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Saveliy Ivanov",
-              "rank": 971,
-              "country": "RUS",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Wojciech Marek",
-              "rank": 1020,
-              "country": "POL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Preston Brown",
-              "rank": 1026,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Maximilian Figl",
-              "rank": 1029,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Filip Krolo",
-              "rank": 1033,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Francesco Ferrari",
-              "rank": 1042,
-              "country": "ITA",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -4024,41 +3776,9 @@
               "playerKey": null
             },
             {
-              "name": "Matias Reyniak",
-              "rank": 1135,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Axel Garcian",
-              "rank": 1144,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Ali Habib",
               "rank": 1151,
               "country": "GBR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yassine Smiej",
-              "rank": 1155,
-              "country": "MAR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Benoit Torcq",
-              "rank": 1209,
-              "country": "BEL",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -4072,46 +3792,6 @@
               "playerKey": null
             },
             {
-              "name": "Adam Lynch",
-              "rank": 1279,
-              "country": "USA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Tymur Bieldiugin",
-              "rank": 1283,
-              "country": "UKR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Aryan Lakshmanan",
-              "rank": 1289,
-              "country": "IND",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Luke Hooper",
-              "rank": 1295,
-              "country": "GBR",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Matic Dimic",
-              "rank": 1326,
-              "country": "SLO",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Allan Gatoto",
               "rank": 1327,
               "country": "BDI",
@@ -4120,33 +3800,9 @@
               "playerKey": null
             },
             {
-              "name": "Odysseas Geladaris",
-              "rank": 1329,
-              "country": "GRE",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gabriele Pennaforti",
-              "rank": 1331,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Ammar Elamin",
               "rank": 1338,
               "country": "IRL",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Ioannis Kountourakis",
-              "rank": 1342,
-              "country": "GRE",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -4168,42 +3824,10 @@
               "playerKey": null
             },
             {
-              "name": "Massimo Pizzigoni",
-              "rank": 1405,
-              "country": "ITA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
               "name": "Kylian Collignon",
               "rank": 1427,
               "country": "BEL",
               "status": "PR",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Frederic Schlossmann",
-              "rank": 1454,
-              "country": "GER",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Loan Lestir",
-              "rank": 1456,
-              "country": "FRA",
-              "status": "Q",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gabriele Thomas Brancatelli",
-              "rank": 1465,
-              "country": "ITA",
-              "status": "Q",
               "seed": null,
               "playerKey": null
             },
@@ -4216,33 +3840,329 @@
               "playerKey": null
             },
             {
-              "name": "Sebastian Grundtvig Jorgensen",
-              "rank": 1477,
-              "country": "DEN",
+              "name": "Ludovico Vaccari",
+              "rank": 1543,
+              "country": "ITA",
               "status": "Q",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Parth Aggarwal",
-              "rank": 1500,
-              "country": "IND",
+              "name": "Rahul Dhokia",
+              "rank": 1584,
+              "country": "GBR",
               "status": "Q",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Ivan Iutkin",
-              "rank": 1501,
+              "name": "Fumin Jiang",
+              "rank": 1608,
+              "country": "CHN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Gilberto Ravasio",
+              "rank": 1624,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alex Huszar",
+              "rank": 1677,
+              "country": "AUT",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Essa Qabazard",
+              "rank": 1711,
+              "country": "KUW",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Giovanni Ciocca",
+              "rank": 1732,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yuichiro Inui",
+              "rank": 1734,
+              "country": "JPN",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Bogdan Seleznev",
+              "rank": 1917,
               "country": "RUS",
               "status": "Q",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Benjamin Gusic Wan",
-              "rank": 1510,
+              "name": "Pierre Ngijol Carre",
+              "rank": 2007,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tiago Pires",
+              "rank": 2007,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sulaiman Syed",
+              "rank": 2007,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ivan Dorokhov",
+              "rank": 2091,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Michael Minasyan",
+              "rank": 2091,
+              "country": "SWE",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tugra Duran",
+              "rank": 2091,
+              "country": "TUR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Michalis Sakellaridis",
+              "rank": 2091,
+              "country": "GRE",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Sebastian Heinrich",
+              "rank": 2221,
+              "country": "GER",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ruslan Serazhetdinov",
+              "rank": 2221,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alexey Dubinin",
+              "rank": 2252,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Makar Elesin",
+              "rank": 2252,
+              "country": "RUS",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Vaal Urankar",
+              "rank": 2252,
+              "country": "SLO",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "William Nolan",
+              "rank": 2313,
               "country": "GBR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Beren Tan",
+              "rank": null,
+              "country": "TUR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hugo Maurice",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Giulio Stella",
+              "rank": null,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Bader Idrees",
+              "rank": null,
+              "country": "KSA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Issah Ali",
+              "rank": null,
+              "country": "KSA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Cristian Campese",
+              "rank": null,
+              "country": "ITA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Thomas George Brun",
+              "rank": null,
+              "country": "SUI",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Louis-Lou Langenaken",
+              "rank": null,
+              "country": "BEL",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alvaro De Miguel Montero",
+              "rank": null,
+              "country": "ESP",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Arin Pallegar",
+              "rank": null,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Francisco Montana",
+              "rank": null,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Pavlo Bodnarchuk",
+              "rank": null,
+              "country": "UKR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Finn Reilly",
+              "rank": null,
+              "country": "GBR",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Matis Roche",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Hugo Soares",
+              "rank": null,
+              "country": "FRA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Vedant Gundu",
+              "rank": null,
+              "country": "IND",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Filip Martinovic",
+              "rank": null,
+              "country": "CZE",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Liam Oliver",
+              "rank": null,
+              "country": "USA",
+              "status": "Q",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Malek El-Qurneh",
+              "rank": null,
+              "country": "JOR",
               "status": "Q",
               "seed": null,
               "playerKey": null
@@ -4253,200 +4173,200 @@
           "title": "Alternates & Reserves",
           "players": [
             {
-              "name": "Alexey Aleshchev",
-              "rank": 1514,
-              "country": "RUS",
+              "name": "Omar Knani",
+              "rank": null,
+              "country": "TUN",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Ludovico Vaccari",
-              "rank": 1543,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Rahul Dhokia",
-              "rank": 1584,
-              "country": "GBR",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gregor Hausberger",
-              "rank": 1585,
-              "country": "AUT",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Evangelos Kypriotis",
-              "rank": 1591,
-              "country": "GRE",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Fumin Jiang",
-              "rank": 1608,
-              "country": "CHN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Gilberto Ravasio",
-              "rank": 1624,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Alex Huszar",
-              "rank": 1677,
-              "country": "AUT",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Hugo Cardinaud",
-              "rank": 1694,
-              "country": "FRA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Essa Qabazard",
-              "rank": 1711,
+              "name": "Ali Alshati",
+              "rank": null,
               "country": "KUW",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Oluwaseun Peter Ogunsakin",
-              "rank": 1711,
-              "country": "NGR",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Richard Antoni",
-              "rank": 1724,
-              "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Giovanni Ciocca",
-              "rank": 1732,
-              "country": "ITA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Yuichiro Inui",
-              "rank": 1734,
-              "country": "JPN",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Samarth Sahita",
-              "rank": 1794,
-              "country": "IND",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Oliwier Sterniczuk",
-              "rank": 1863,
-              "country": "POL",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Noah Thurner",
-              "rank": 1913,
-              "country": "GER",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Piet Luis Pinter",
-              "rank": 1914,
-              "country": "AUT",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Bogdan Seleznev",
-              "rank": 1917,
-              "country": "RUS",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Jordi Mas de Ugarte",
-              "rank": 1919,
-              "country": "ESP",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Pierre Ngijol Carre",
-              "rank": 2007,
-              "country": "FRA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Tiago Pires",
-              "rank": 2007,
-              "country": "FRA",
-              "status": "ALT",
-              "seed": null,
-              "playerKey": null
-            },
-            {
-              "name": "Sulaiman Syed",
-              "rank": 2007,
+              "name": "Zachary Mintz",
+              "rank": null,
               "country": "USA",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Marco Migliorati",
-              "rank": 2091,
-              "country": "ITA",
+              "name": "Ned Smith",
+              "rank": null,
+              "country": "GBR",
               "status": "ALT",
               "seed": null,
               "playerKey": null
             },
             {
-              "name": "Ivan Dorokhov",
-              "rank": 2091,
+              "name": "Dominique Graf",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Aleksander Konstantin",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Karim Sherif Abdellatif Abdo",
+              "rank": null,
+              "country": "EGY",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Nemanja Sapic",
+              "rank": null,
+              "country": "SRB",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Adrian Kohler",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tomas Lagarde",
+              "rank": null,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mayand Tewary",
+              "rank": null,
+              "country": "IND",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Fedor Altukhov",
+              "rank": null,
+              "country": "RUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Dilhan Wasantha",
+              "rank": null,
+              "country": "GBR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Drexler Dy",
+              "rank": null,
+              "country": "USA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Niels Villard",
+              "rank": null,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Lameck Bagerbaseh",
+              "rank": null,
+              "country": "GHA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Deren Yigin",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Yanael Beranger",
+              "rank": null,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Alex Zuckerman",
+              "rank": null,
+              "country": "GBR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Dawid Lewandowski",
+              "rank": null,
+              "country": "POL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Haiyi Qin",
+              "rank": null,
+              "country": "CHN",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Joseph Roboly",
+              "rank": null,
+              "country": "GRE",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Tim Ritzer",
+              "rank": null,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Aleksandr Chistiakov",
+              "rank": null,
+              "country": "RUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Fedor Dorokhov",
+              "rank": null,
               "country": "RUS",
               "status": "ALT",
               "seed": null,
@@ -4468,7 +4388,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 51,
@@ -4903,7 +4823,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 22,
@@ -5191,7 +5111,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 22,
@@ -5484,7 +5404,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 23,
@@ -5780,7 +5700,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 23,
@@ -6076,7 +5996,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 24,
@@ -6380,7 +6300,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 23,
@@ -6676,7 +6596,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 23,
@@ -6964,7 +6884,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -6985,7 +6905,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7006,7 +6926,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7027,7 +6947,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7048,7 +6968,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7069,7 +6989,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7090,7 +7010,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7111,7 +7031,7 @@
       "weekStart": "2027-01-04",
       "week_label": "Jan 4",
       "startDate": "2027-01-04",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7132,7 +7052,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": null,
@@ -7167,12 +7087,12 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 18,
         "Q": null,
-        "ALT": 0
+        "ALT": 10
       },
       "sections": [
         {
@@ -7323,6 +7243,91 @@
               "playerKey": "431"
             }
           ]
+        },
+        {
+          "title": "Alternates & Reserves",
+          "players": [
+            {
+              "name": "Raphaël Collignon",
+              "rank": 55,
+              "country": "BEL",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "825"
+            },
+            {
+              "name": "Jaime Faria",
+              "rank": 56,
+              "country": "POR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "824"
+            },
+            {
+              "name": "Arthur Rinderknech",
+              "rank": 57,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "1902"
+            },
+            {
+              "name": "Rinky Hijikata",
+              "rank": 64,
+              "country": "AUS",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "3317"
+            },
+            {
+              "name": "Tomáš Macháč",
+              "rank": 58,
+              "country": "CZE",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "2981"
+            },
+            {
+              "name": "Adolfo Daniel Vallejo",
+              "rank": 60,
+              "country": "PAR",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Ethan Quinn",
+              "rank": 67,
+              "country": "USA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "9225"
+            },
+            {
+              "name": "Jaume Munar",
+              "rank": 70,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "2083"
+            },
+            {
+              "name": "Daniel Altmaier",
+              "rank": 72,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "1099"
+            },
+            {
+              "name": "Alex Molčan",
+              "rank": 73,
+              "country": "SVK",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "436"
+            }
+          ]
         }
       ]
     },
@@ -7338,12 +7343,12 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
-        "MD": 5,
+        "MD": 19,
         "Q": null,
-        "ALT": 0
+        "ALT": 10
       },
       "sections": [
         {
@@ -7374,6 +7379,38 @@
               "playerKey": "2838"
             },
             {
+              "name": "Luciano Darderi",
+              "rank": 21,
+              "country": "ITA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "8781"
+            },
+            {
+              "name": "Alejandro Tabilo",
+              "rank": 31,
+              "country": "CHI",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "2982"
+            },
+            {
+              "name": "Thiago Agustín Tirante",
+              "rank": 47,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Mariano Navone",
+              "rank": 49,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "949"
+            },
+            {
               "name": "Cameron Norrie",
               "rank": 52,
               "country": "GBR",
@@ -7382,12 +7419,177 @@
               "playerKey": "1103"
             },
             {
+              "name": "Sebastián Báez",
+              "rank": 53,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "1101"
+            },
+            {
+              "name": "Juan Manuel Cerúndolo",
+              "rank": 54,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Adrian Mannarino",
+              "rank": 59,
+              "country": "FRA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "438"
+            },
+            {
+              "name": "Mattia Bellucci",
+              "rank": 61,
+              "country": "ITA",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "2112"
+            },
+            {
+              "name": "Fábián Marozsán",
+              "rank": 62,
+              "country": "HUN",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "10148"
+            },
+            {
+              "name": "Miomir Kecmanović",
+              "rank": 63,
+              "country": "SRB",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "2848"
+            },
+            {
+              "name": "Camilo Ugo Carabelli",
+              "rank": 65,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "401"
+            },
+            {
+              "name": "Facundo Díaz Acosta",
+              "rank": 69,
+              "country": "ARG",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "2002"
+            },
+            {
+              "name": "Yannick Hanfmann",
+              "rank": 66,
+              "country": "GER",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "1764"
+            },
+            {
+              "name": "Vít Kopřiva",
+              "rank": 68,
+              "country": "CZE",
+              "status": "DA",
+              "seed": null,
+              "playerKey": "1083"
+            },
+            {
               "name": "Moïse Kouamé",
               "rank": 135,
               "country": "FRA",
               "status": "WC",
               "seed": null,
               "playerKey": "68751"
+            }
+          ]
+        },
+        {
+          "title": "Alternates & Reserves",
+          "players": [
+            {
+              "name": "Jaume Munar",
+              "rank": 70,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "2083"
+            },
+            {
+              "name": "Martin Landaluce",
+              "rank": 71,
+              "country": "ESP",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "39864"
+            },
+            {
+              "name": "Daniel Altmaier",
+              "rank": 72,
+              "country": "GER",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "1099"
+            },
+            {
+              "name": "Alex Molčan",
+              "rank": 73,
+              "country": "SVK",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "436"
+            },
+            {
+              "name": "Arthur Cazaux",
+              "rank": 460,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "1067"
+            },
+            {
+              "name": "Térence Atmane",
+              "rank": 75,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "13091"
+            },
+            {
+              "name": "Zachary Svajda",
+              "rank": 77,
+              "country": "USA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "2986"
+            },
+            {
+              "name": "Hamad Medjedović",
+              "rank": 78,
+              "country": "SRB",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "2677"
+            },
+            {
+              "name": "Román Andrés Burruchaga",
+              "rank": 79,
+              "country": "ARG",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": null
+            },
+            {
+              "name": "Titouan Droguet",
+              "rank": 80,
+              "country": "FRA",
+              "status": "ALT",
+              "seed": null,
+              "playerKey": "8926"
             }
           ]
         }
@@ -7405,7 +7607,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7426,7 +7628,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7447,7 +7649,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7468,7 +7670,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7489,7 +7691,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7510,7 +7712,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7531,7 +7733,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7552,7 +7754,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7573,7 +7775,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7594,7 +7796,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7615,7 +7817,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7636,7 +7838,7 @@
       "weekStart": "2027-01-11",
       "week_label": "Jan 11",
       "startDate": "2027-01-11",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -7657,7 +7859,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 110,
@@ -8564,7 +8766,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8585,7 +8787,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8606,7 +8808,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "active",
       "counts": {
         "MD": 1,
@@ -8641,7 +8843,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8662,7 +8864,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8683,7 +8885,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8704,7 +8906,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8725,7 +8927,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8746,7 +8948,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
@@ -8767,7 +8969,7 @@
       "weekStart": "2027-01-18",
       "week_label": "Jan 18",
       "startDate": "2027-01-18",
-      "sourcePublished": "2026-12-15T12:10:00Z",
+      "sourcePublished": "2026-12-17T02:28:00Z",
       "status": "pending",
       "counts": {
         "MD": null,
