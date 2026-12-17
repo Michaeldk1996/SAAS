@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:30:51.357Z",
+  "generatedAt": "2026-12-17T12:07:15.540Z",
   "source": "Self-derived — tour-level from Jeff Sackmann tennis_atp schema (Tennismylife/TML-Database) to 2026-01-17 and from api-tennis ATP singles box scores (event_type 265, main draw, Finished/Retired; Davis Cup, United Cup and Laver Cup left out in both sources) after that date, one source per match, with a Challenger fallback sourced LIVE from api-tennis event_type_key=281 (Challenger Men Singles, dense 2024+, refreshed weekly) folded into serve, return AND under-pressure for players thin at tour level, Challenger success discounted x0.9 — no ATP/Infosys data",
   "scopes": {
     "career": "2010-2026 all qualifying matches",
@@ -135451,14 +135451,14 @@
         "Hard": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 49.3,
-              "bpConvPct": 37.6,
+              "bpSavedPct": 49.4,
+              "bpConvPct": 37.5,
               "tbWinPct": 40.3,
-              "decWinPct": 43.7,
-              "rating": 170.9,
+              "decWinPct": 45,
+              "rating": 172.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 26
+              "index": 26.1
             }
           }
         },
@@ -135491,14 +135491,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 49,
-              "bpConvPct": 37.3,
+              "bpSavedPct": 49.1,
+              "bpConvPct": 37.2,
               "tbWinPct": 40.3,
-              "decWinPct": 43.7,
-              "rating": 170.3,
+              "decWinPct": 45,
+              "rating": 171.7,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.9
+              "index": 22.6
             }
           }
         }
@@ -135671,14 +135671,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 55.8,
-              "bpConvPct": 41.4,
+              "bpSavedPct": 56.3,
+              "bpConvPct": 41.8,
               "tbWinPct": 45,
               "decWinPct": 45,
-              "rating": 187.2,
+              "rating": 188.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 41.4
+              "index": 42.9
             }
           }
         }
@@ -137786,14 +137786,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 51.5,
-              "bpConvPct": 40.4,
+              "bpSavedPct": 51.4,
+              "bpConvPct": 40.6,
               "tbWinPct": 41.1,
-              "decWinPct": 45,
-              "rating": 178.1,
+              "decWinPct": 46,
+              "rating": 179.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 34
+              "index": 35.2
             }
           }
         }
@@ -140148,14 +140148,14 @@
         "All": {
           "career": {
             "underPressure": {
-              "bpSavedPct": 52.8,
-              "bpConvPct": 38.7,
+              "bpSavedPct": 52.9,
+              "bpConvPct": 38.9,
               "tbWinPct": 35.8,
               "decWinPct": 43.5,
-              "rating": 170.9,
+              "rating": 171.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 25.5
+              "index": 26.3
             }
           }
         }
@@ -140209,13 +140209,13 @@
           "career": {
             "underPressure": {
               "bpSavedPct": 50,
-              "bpConvPct": 35.9,
+              "bpConvPct": 36,
               "tbWinPct": 31.5,
               "decWinPct": 36,
-              "rating": 153.4,
+              "rating": 153.5,
               "components": 4,
               "inclChallenger": true,
-              "index": 10.8
+              "index": 11.1
             }
           }
         }
