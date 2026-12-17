@@ -27,7 +27,7 @@ export async function signIn(email, password, fetchFn = fetch) {
     const page = r.status === 200 ? await r.text() : '';
     const msg = ((/id="input-error"[^>]*>([^<]*)/.exec(page) || /kc-feedback-text[^>]*>([^<]*)/.exec(page) || /pf-m-danger[\s\S]{0,400}?<span[^>]*>([^<]+)/.exec(page) || [])[1] || '').trim();
     const ws = (v) => v !== v.trim() ? 'has spaces/newline at the ends' : 'clean';
-    throw new Error(`login failed (status ${r.status}; Tennis TV says: "${msg || 'no message'}"; email ${ws(email)}, ${email.includes('@') ? 'has @' : 'no @'}; password ${ws(password)}, length ${password.length})`);
+    throw new Error(`login failed (status ${r.status}; Tennis TV says: "${msg || 'no message'}"; email ${ws(email)}, ${email.includes('@') ? 'has @' : 'no @'}; password ${ws(password)})`);
   }
   r = await fetchFn(`${AUTH}/token`, { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', client_id: CLIENT, code, redirect_uri: REDIRECT, code_verifier: verifier }) });
   const tok = await r.json();
