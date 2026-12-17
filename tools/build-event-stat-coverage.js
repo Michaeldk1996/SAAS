@@ -132,7 +132,11 @@ if (require.main === module) {
   // would publish a coverage claim describing months-old data.
   const DEPLOYED = require('./deployed-store.js');
   const S = DEPLOYED.playerProfiles();
-  if (S.source !== 'deployed') {
+  // 'built' = the store THIS pipeline run wrote (PP2_BUILT_STORE). The pre-publish check walks that
+  // store, so the index must be joined from it: built off the last PUBLISHED roster, a roster change
+  // (91 board players -> 747 off-season, 17 Dec 2026) fails the check, nothing publishes, and the
+  // published roster never catches up.
+  if (S.source !== 'deployed' && S.source !== 'built') {
     console.error(`::error title=event coverage index not built::could not read the deployed profile store (${S.drift && S.drift.why}). Refusing to build the whole-event note off the committed fossil.`);
     process.exit(1);
   }
@@ -141,7 +145,7 @@ if (require.main === module) {
   const model = build(store, players);
   fs.writeFileSync(out, JSON.stringify(model));
   const pct = (100 * model.builtFrom.mapped / model.builtFrom.storeEntries).toFixed(1);
-  console.log(`event-stat-coverage: ${path.basename(out)} <- ${path.basename(storePath)} + ${players.length} deployed profiles.`);
+  console.log(`event-stat-coverage: ${path.basename(out)} <- ${path.basename(storePath)} + ${players.length} ${S.source} profiles.`);
   console.log(`  ${model.builtFrom.mapped}/${model.builtFrom.storeEntries} store keys mapped to an edition (${pct}%), ${Object.keys(model.events).length} editions.`);
   console.log(summarise(model));
 }

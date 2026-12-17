@@ -1077,7 +1077,9 @@ jobs:
           #    undetectable one. The file is gitignored, so a fresh CI checkout never
           #    carries a stale copy: if the build fails the file is absent, and the
           #    assert in "Assert site completeness" catches it.
-          node tools/build-event-stat-coverage.js
+          # From THIS run's player-profiles.json (repo root, copied to _site just below), never the
+          # published one: the reconcile gate checks this index against the store this run built.
+          PP2_BUILT_STORE=. node tools/build-event-stat-coverage.js
           cp match-stat-event-coverage.json _site/
           cp admin.html admin-config.js _site/ 2>/dev/null || true
           cp matches.json tournament-profiles.json tournament-progression.json player-profiles.json draw-matches.json _site/
