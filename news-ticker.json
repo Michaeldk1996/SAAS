@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-18T19:08:36.265Z",
+ "generatedAt": "2026-12-18T21:15:49.112Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 420,
+   "items": 421,
    "byType": {
-    "digest": 82,
-    "quote": 338
+    "quote": 339,
+    "digest": 82
    },
-   "latestTimestamp": "2026-12-18T19:25:12.000Z",
-   "updatedAt": "2026-12-18T19:08:36.265Z"
+   "latestTimestamp": "2026-12-18T20:32:00.000Z",
+   "updatedAt": "2026-12-18T21:15:49.112Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-bc5738358126d5",
+   "type": "quote",
+   "playerId": "2168",
+   "opponentId": null,
+   "player": "S. Wawrinka",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-18T20:32:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I am the type of person who likes to keep my private life out of the public eye, although in the past, for various reasons, whether problems or beautiful moments, various things about me have appeared in the press",
+   "originalText": "Ich bin der Typ Mensch, der sein Privatleben gerne aus der Öffentlichkeit heraushält, obwohl in der Vergangenheit aus verschiedenen Gründen, ob Probleme oder schöne Momente, verschiedene Dinge über mich in der Presse erschienen sind",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/stan-wawrinka-mehr-privatier-denn-je",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On keeping his private life out of public view",
+   "setting": "in an interview after retiring from tennis",
+   "sourceHash": "1048c459bda21b12",
+   "publishedAt": "2026-12-18T21:15:49.112Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-3ed0381755cb3c",
    "type": "digest",
@@ -1442,37 +1474,6 @@
    "sourceHash": "3bbe88f720d047ec",
    "publishedAt": "2026-12-16T14:39:07.090Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "quote-6cbea409ef2aa0",
-   "type": "quote",
-   "playerId": "1105",
-   "opponentId": null,
-   "player": "U. Humbert",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-16T08:25:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Even after I knew I was going to be the year-end No. 1, I was still trying to do my best to win the title here, … It’s a format that suits him, and that’s why he won twice in a row.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/b-nak-virginia-federer-11-questions-about-brandon-nakashima-442643.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "748f952c01a9b18e",
-   "publishedAt": "2026-12-17T03:20:54.917Z",
-   "topicTried": true,
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
