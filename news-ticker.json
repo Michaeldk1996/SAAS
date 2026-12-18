@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-17T21:24:42.457Z",
+ "generatedAt": "2026-12-18T01:09:30.622Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 401,
+   "items": 402,
    "byType": {
-    "digest": 80,
-    "quote": 321
+    "quote": 322,
+    "digest": 80
    },
-   "latestTimestamp": "2026-12-17T16:06:00.000Z",
-   "updatedAt": "2026-12-17T21:24:42.457Z"
+   "latestTimestamp": "2026-12-17T22:30:00.000Z",
+   "updatedAt": "2026-12-18T01:09:30.622Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-faed6ba48e604e",
+   "type": "quote",
+   "playerId": "50323",
+   "opponentId": null,
+   "player": "R. Jodar",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-17T22:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I’m very happy to have won the ATP Breakthrough of the Year Award. For me it’s a pleasure to win this award, … It means a lot because the season has been amazing for me and I have had a lot of fun playing on court. I’m very excited for the next season and I can’t wait to see you in 2027. All the best!",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/from-college-tennis-to-the-worlds-top-10-in-287-days-rafael-jodar-caps-extraordinary-rise-with-atp-award",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On winning ATP Breakthrough of the Year",
+   "settingTried": true,
+   "sourceHash": "0c7e52570bd83ec5",
+   "publishedAt": "2026-12-18T01:09:30.622Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-d4afc87e43e64d",
    "type": "digest",
@@ -1509,37 +1541,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On having too much respect for his opponents",
    "sourceHash": "d4f5a80ee61367bc",
-   "publishedAt": "2026-12-16T22:51:36.446Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-2d07b98ece4d16",
-   "type": "quote",
-   "playerId": "902",
-   "opponentId": null,
-   "player": "J. Mensik",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-15T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I knew it was going to be a tough one, … Already what Jannik has done in his young career, it's pretty impressive. But even with that thought, I came to the match to win it, and actually having a winning mindset.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-atp-upsets",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his match against Jannik",
-   "sourceHash": "12085c0679088efb",
    "publishedAt": "2026-12-16T22:51:36.446Z",
    "file": "news-ticker/tour-2026.json"
   }
