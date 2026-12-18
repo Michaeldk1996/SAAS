@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-18T18:38:02.158Z",
+ "generatedAt": "2026-12-18T19:08:36.265Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 418,
+   "items": 420,
    "byType": {
-    "quote": 337,
-    "digest": 81
+    "digest": 82,
+    "quote": 338
    },
    "latestTimestamp": "2026-12-18T19:25:12.000Z",
-   "updatedAt": "2026-12-18T18:38:02.158Z"
+   "updatedAt": "2026-12-18T19:08:36.265Z"
   },
   {
    "key": "instagram",
@@ -208,6 +208,48 @@
  ],
  "latest": [
   {
+   "id": "digest-3ed0381755cb3c",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2973",
+   "player": "B. Shelton",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-18T19:25:12.000Z",
+   "members": [
+    "quote-1fd29c2ab00e97",
+    "quote-26f23daa69b6d5"
+   ],
+   "memberHash": "0de490261d30dc00",
+   "digestedAt": "2026-12-18T18:23:01.553Z",
+   "blocks": [
+    {
+     "label": "on working with new coach Juan Carlos Ferrero",
+     "text": "We will go into detail during the preseason, once we have had time to identify which areas of the game we need to work on most. It is fantastic to have a brilliant tennis mind like his. I am sure he will bring me a lot.",
+     "from": [
+      "quote-26f23daa69b6d5"
+     ]
+    },
+    {
+     "label": "on the opponent who beat him",
+     "text": "He's an incredible and very powerful player who deserved to win.",
+     "from": [
+      "quote-1fd29c2ab00e97"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "cfb0aead542ad352",
+   "publishedAt": "2026-12-18T19:08:36.265Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "quote-1fd29c2ab00e97",
    "type": "quote",
    "playerId": "2973",
@@ -233,9 +275,12 @@
    "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/18/alcaraz-premio-a-la-deportividad-2026-y-jodar-a-la-irrupcion-del-ano/",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "7effff08fb13b16d",
-   "publishedAt": "2026-12-18T18:38:02.158Z",
    "topic": "On the opponent who beat him",
+   "settingTried": true,
+   "sourceHash": "ff6a5fa5d0b24a58",
+   "publishedAt": "2026-12-18T18:38:02.158Z",
+   "revisedAt": "2026-12-18T19:08:36.265Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -352,6 +397,38 @@
    "setting": "in Melbourne after receiving his Australian Open wildcard",
    "sourceHash": "14d40ff13e57441e",
    "publishedAt": "2026-12-18T18:38:02.158Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-26f23daa69b6d5",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-18T08:24:23.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "We will go into detail during the preseason, once we have had time to identify which areas of the game we need to work on most. It is fantastic to have a brilliant tennis mind like his. I am sure he will bring me a lot",
+   "originalText": "Vamos a entrar en detalles durante la pretemporada, cuando hayamos tenido tiempo de identificar en qué áreas del juego debemos trabajar más. Es fantástico contar con una mente privilegiada del tenis como es él. Estoy seguro de que me aportará muchas cosas",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "AS (Diario AS)",
+   "sourceUrl": "https://as.com/tenis/ferrero-ya-entrena-a-shelton-en-orlando-f202612-n/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On working with new coach Juan Carlos Ferrero",
+   "settingTried": true,
+   "sourceHash": "c9b95ac1696d7eca",
+   "publishedAt": "2026-12-18T19:08:36.265Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1395,80 +1472,6 @@
    "sourceHash": "748f952c01a9b18e",
    "publishedAt": "2026-12-17T03:20:54.917Z",
    "topicTried": true,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-23014ea65d8974",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2072",
-   "player": "J. Sinner",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-16T07:00:00.000Z",
-   "members": [
-    "quote-3fc47f81e4c74c",
-    "quote-4ab652f0826219"
-   ],
-   "memberHash": "e2cd056d25d9cffb",
-   "digestedAt": "2026-12-16T14:14:15.459Z",
-   "blocks": [
-    {
-     "label": "on his dream Formula 1 team",
-     "text": "Being Italian, I would definitely have to choose an Italian team. Maybe I would pick Jack Draper. We get along very well and I have a feeling that he would be very good at F1.",
-     "from": [
-      "quote-3fc47f81e4c74c"
-     ]
-    },
-    {
-     "label": "on his tennis idols Federer and Nadal",
-     "text": "Of course, Roger Federer was my idol. His elegant and classy game is wonderful. I also liked Rafael Nadal very much for his passion and fighting spirit.",
-     "from": [
-      "quote-4ab652f0826219"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "40bc9c7ef14ea0f0",
-   "publishedAt": "2026-12-16T14:39:07.090Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-3fc47f81e4c74c",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-16T07:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Being Italian, I would definitely have to choose an Italian team. Maybe I would pick Jack Draper. We get along very well and I have a feeling that he would be very good at F1,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/jannik-sinner-picks-jack-draper-as-his-dream-formula-1-teammate-and-hints-at-ferrari",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his dream Formula 1",
-   "settingTried": true,
-   "sourceHash": "8d78863eb7102c62",
-   "publishedAt": "2026-12-16T14:39:07.090Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
