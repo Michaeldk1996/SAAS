@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-18T17:52:52.251Z",
+ "updatedAt": "2026-12-18T18:23:01.553Z",
  "items": [
   {
    "id": "quote-1fd29c2ab00e97",
@@ -30,9 +30,12 @@
    "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/18/alcaraz-premio-a-la-deportividad-2026-y-jodar-a-la-irrupcion-del-ano/",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "79e02a4f66a9fb15",
+   "topic": "On the opponent who beat him",
+   "settingTried": true,
+   "sourceHash": "ff6a5fa5d0b24a58",
    "publishedAt": "2026-12-18T17:52:52.251Z",
-   "topic": "On the opponent who beat him"
+   "revisedAt": "2026-12-18T18:23:01.553Z",
+   "revision": 1
   },
   {
    "id": "quote-29639f86edcca7",
@@ -126,6 +129,37 @@
    "setting": "in Melbourne after receiving his Australian Open wildcard",
    "sourceHash": "14d40ff13e57441e",
    "publishedAt": "2026-12-18T17:52:52.251Z"
+  },
+  {
+   "id": "quote-26f23daa69b6d5",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-18T08:24:23.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "We will go into detail during the preseason, once we have had time to identify which areas of the game we need to work on most. It is fantastic to have a brilliant tennis mind like his. I am sure he will bring me a lot",
+   "originalText": "Vamos a entrar en detalles durante la pretemporada, cuando hayamos tenido tiempo de identificar en qué áreas del juego debemos trabajar más. Es fantástico contar con una mente privilegiada del tenis como es él. Estoy seguro de que me aportará muchas cosas",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "AS (Diario AS)",
+   "sourceUrl": "https://as.com/tenis/ferrero-ya-entrena-a-shelton-en-orlando-f202612-n/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On working with new coach Juan Carlos Ferrero",
+   "settingTried": true,
+   "sourceHash": "c9b95ac1696d7eca",
+   "publishedAt": "2026-12-18T18:23:01.553Z"
   },
   {
    "id": "quote-f8de4fbb79d523",
@@ -10470,6 +10504,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-3ed0381755cb3c",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2973",
+   "player": "B. Shelton",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-18T19:25:12.000Z",
+   "members": [
+    "quote-1fd29c2ab00e97",
+    "quote-26f23daa69b6d5"
+   ],
+   "memberHash": "0de490261d30dc00",
+   "digestedAt": "2026-12-18T18:23:01.553Z",
+   "blocks": [
+    {
+     "label": "on working with new coach Juan Carlos Ferrero",
+     "text": "We will go into detail during the preseason, once we have had time to identify which areas of the game we need to work on most. It is fantastic to have a brilliant tennis mind like his. I am sure he will bring me a lot.",
+     "from": [
+      "quote-26f23daa69b6d5"
+     ]
+    },
+    {
+     "label": "on the opponent who beat him",
+     "text": "He's an incredible and very powerful player who deserved to win.",
+     "from": [
+      "quote-1fd29c2ab00e97"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-c76c485db9ff7a",
