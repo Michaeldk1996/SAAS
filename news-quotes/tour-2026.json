@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-19T16:35:58.996Z",
+ "updatedAt": "2026-12-19T17:06:12.436Z",
  "items": [
   {
    "id": "quote-ba557890b91289",
@@ -34,6 +34,68 @@
    "settingTried": true,
    "sourceHash": "5eb9e663023be7e4",
    "publishedAt": "2026-12-19T16:35:58.996Z"
+  },
+  {
+   "id": "quote-62e34180ab0004",
+   "type": "quote",
+   "playerId": "2168",
+   "opponentId": null,
+   "player": "S. Wawrinka",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-19T13:58:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I did enjoy so much playing against the big four legends of our sport,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Gulf Times",
+   "sourceUrl": "https://www.gulf-times.com/article/740566/sport/tennis/wawrinka-bids-farewell-to-tennis-with-one-last-backhand",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On playing against the Big Four during his career",
+   "settingTried": true,
+   "sourceHash": "0109c68642ddaae6",
+   "publishedAt": "2026-12-19T17:06:12.436Z"
+  },
+  {
+   "id": "quote-dfe77bf0c1845d",
+   "type": "quote",
+   "playerId": "2168",
+   "opponentId": null,
+   "player": "S. Wawrinka",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-19T13:58:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's always an amazing opportunity and amazing challenge when you can face the best of your sport.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Gulf Times",
+   "sourceUrl": "https://www.gulf-times.com/article/740566/sport/tennis/wawrinka-bids-farewell-to-tennis-with-one-last-backhand",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On playing against the Big Four",
+   "settingTried": true,
+   "sourceHash": "a14923c8feaa3a0d",
+   "publishedAt": "2026-12-19T17:06:12.436Z"
   },
   {
    "id": "quote-36a2f09dfccbf5",
@@ -10658,6 +10720,39 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-e93526658b1ca0",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2168",
+   "player": "S. Wawrinka",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-19T13:58:47.000Z",
+   "members": [
+    "quote-62e34180ab0004",
+    "quote-dfe77bf0c1845d"
+   ],
+   "memberHash": "2370f93c757f9ba8",
+   "digestedAt": "2026-12-19T17:06:12.436Z",
+   "blocks": [
+    {
+     "label": "on playing against the big four during his career",
+     "text": "I did enjoy so much playing against the big four legends of our sport. It's always an amazing opportunity and amazing challenge when you can face the best of your sport.",
+     "from": [
+      "quote-62e34180ab0004",
+      "quote-dfe77bf0c1845d"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-3ed0381755cb3c",
