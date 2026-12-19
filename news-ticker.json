@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-19T12:05:05.321Z",
+ "generatedAt": "2026-12-19T13:52:01.345Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 423,
+   "items": 424,
    "byType": {
-    "quote": 341,
+    "quote": 342,
     "digest": 82
    },
    "latestTimestamp": "2026-12-19T11:05:00.000Z",
-   "updatedAt": "2026-12-19T12:05:05.321Z"
+   "updatedAt": "2026-12-19T13:52:01.345Z"
   },
   {
    "key": "instagram",
@@ -1106,6 +1106,37 @@
    "file": "news-ticker/tour-2026.json"
   },
   {
+   "id": "quote-90004112dea78c",
+   "type": "quote",
+   "playerId": "1105",
+   "opponentId": null,
+   "player": "U. Humbert",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-17T13:05:32.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Since I was very young, I feel like an elastic band pulling me back when I want to go forward, … He’s got amazing hands, and sometimes I don’t feel like he’s used them enough.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/uts-news/humbert-puts-the-top-10-back-on-the-table-with-rusedski-as-his-new-ally-868402.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "31dd050fd6e51b32",
+   "publishedAt": "2026-12-19T13:52:01.345Z",
+   "topicTried": true,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "quote-5321c765aeb564",
    "type": "quote",
    "playerId": "1980",
@@ -1454,38 +1485,6 @@
    "sourceHash": "1a6f7c2454702a35",
    "publishedAt": "2026-12-17T10:06:52.138Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "quote-150c516c4db068",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-16T17:04:39.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I tried not to let myself down in the difficult moments in the second set,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennishead",
-   "sourceUrl": "https://tennishead.net/carlos-alcaraz-has-just-proven-why-he-is-the-most-important-player-in-tennis/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On staying strong while trailing in the second set",
-   "setting": "in his speech after beating Fritz at the Paris Masters",
-   "sourceHash": "bc0f03540e869ab8",
-   "publishedAt": "2026-12-16T22:51:36.446Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
