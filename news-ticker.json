@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-18T21:15:49.112Z",
+ "generatedAt": "2026-12-19T02:25:46.912Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 421,
+   "items": 422,
    "byType": {
-    "quote": 339,
+    "quote": 340,
     "digest": 82
    },
-   "latestTimestamp": "2026-12-18T20:32:00.000Z",
-   "updatedAt": "2026-12-18T21:15:49.112Z"
+   "latestTimestamp": "2026-12-19T01:30:00.000Z",
+   "updatedAt": "2026-12-19T02:25:46.912Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-ed9486efa9e5fa",
+   "type": "quote",
+   "playerId": "7011",
+   "opponentId": null,
+   "player": "J. Draper",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-19T01:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I am taking this time to reset and heal so when I return I am 100% ready to go,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/no-wildcard-no-protected-ranking-jack-draper-faces-australian-open-qualifying-for-first-time-since-2019",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his decision to end his season early",
+   "setting": "in his September announcement after losing at the Cincinnati Masters",
+   "sourceHash": "df4442e89e71bbdb",
+   "publishedAt": "2026-12-19T02:25:46.912Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-bc5738358126d5",
    "type": "quote",
@@ -1454,26 +1486,6 @@
    "sourceHash": "616723fc71ce5d7f",
    "publishedAt": "2026-12-16T14:39:07.090Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18172127446484198",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "team",
-   "playerId": "1313",
-   "player": "Peliwo",
-   "timestamp": "2026-12-16T10:28:01+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Very excited to officially be a part of the team. Great gear and even better people.",
-   "originalText": "Very excited to officially be a part of the toroline team 🐟🎣 Great gear and even better people #a5spin",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhAY3t8mDke/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "3bbe88f720d047ec",
-   "publishedAt": "2026-12-16T14:39:07.090Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
