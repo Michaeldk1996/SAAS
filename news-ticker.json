@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-19T19:15:38.555Z",
+ "generatedAt": "2026-12-19T20:10:36.800Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 73,
+   "byType": {
+    "instagram": 73
+   },
+   "latestTimestamp": "2026-12-19T18:40:13+0000",
+   "updatedAt": "2026-12-19T20:10:36.800Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-19T17:30:00.000Z",
    "updatedAt": "2026-12-19T19:15:38.555Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 72,
-   "byType": {
-    "instagram": 72
-   },
-   "latestTimestamp": "2026-12-19T16:38:21+0000",
-   "updatedAt": "2026-12-19T17:22:50.491Z"
   },
   {
    "key": "2793",
@@ -207,6 +207,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18119643347605688",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "2022",
+   "player": "Neumayer",
+   "timestamp": "2026-12-19T18:40:13+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Getting ready to kick off the season in Australia",
+   "originalText": "getting ready to kick off the season in Australia 🇦🇺",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhI_lQfiKRT/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "f0197f24fef24682",
+   "publishedAt": "2026-12-19T20:10:36.800Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "digest-e93526658b1ca0",
    "type": "digest",
@@ -1445,38 +1465,6 @@
    ],
    "model": "claude-opus-5-5",
    "sourceHash": "accf035cf638b2a8",
-   "publishedAt": "2026-12-17T10:06:52.138Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-7c7af6fa6fea1d",
-   "type": "quote",
-   "playerId": "2832",
-   "opponentId": null,
-   "player": "T. Fritz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-17T07:03:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Playing exhibitions is just fun. It's something completely different. It's more about the show",
-   "originalText": "Exhibitions zu spielen, macht einfach Spaß. Es ist etwas völlig anderes. Es geht mehr um die Show",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennisnet.com",
-   "sourceUrl": "https://www.tennisnet.com/news/der-wert-der-lockerheit-warum-carlos-alcaraz-auch-in-melbourne-auf-exhibitions-setzt",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On why exhibitions feel different from tour matches",
-   "setting": "in a social media video interview",
-   "sourceHash": "169d5ec5a50cefb1",
    "publishedAt": "2026-12-17T10:06:52.138Z",
    "file": "news-ticker/tour-2026.json"
   }
