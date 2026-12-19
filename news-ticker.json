@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-19T15:48:33.282Z",
+ "generatedAt": "2026-12-19T17:01:13.264Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 425,
+   "byType": {
+    "quote": 343,
+    "digest": 82
+   },
+   "latestTimestamp": "2026-12-19T15:03:05.000Z",
+   "updatedAt": "2026-12-19T17:01:13.264Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-19T13:24:03+0000",
    "updatedAt": "2026-12-19T15:48:33.282Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 424,
-   "byType": {
-    "quote": 342,
-    "digest": 82
-   },
-   "latestTimestamp": "2026-12-19T11:05:00.000Z",
-   "updatedAt": "2026-12-19T13:52:01.345Z"
   },
   {
    "key": "2793",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-ba557890b91289",
+   "type": "quote",
+   "playerId": "1093",
+   "opponentId": null,
+   "player": "D. Medvedev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-19T15:03:05.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I lost my nerve and time",
+   "originalText": "Ich habe Nerven und Zeit verloren",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Sport1",
+   "sourceUrl": "https://www.sport1.de/news/tennis/atp/2026/12/daniil-medvedev-fordert-formel-1-modell-fuer-atp",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the two-week Masters events after losing early",
+   "settingTried": true,
+   "sourceHash": "5eb9e663023be7e4",
+   "publishedAt": "2026-12-19T17:01:13.264Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-18134843353884665",
    "type": "instagram",
@@ -1451,38 +1483,6 @@
    "topic": "On training with Rafael Nadal in Mallorca",
    "setting": "in an interview",
    "sourceHash": "f21d582b1bef8415",
-   "publishedAt": "2026-12-17T10:06:52.138Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-6af7ca5dedc14d",
-   "type": "quote",
-   "playerId": "39913",
-   "opponentId": null,
-   "player": "A. Blockx",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-17T03:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Entering the top 10 and reaching the level of Jannik Sinner and Carlos Alcaraz? It's achievable, … It doesn't matter how soon, what matters is that it happens. This confidence comes naturally to me. I don't see why I should convince myself that it's not possible. It's simply a question of mentality.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/tennis-news/i-could-even-be-better-alexander-blockx-identifies-where-he-could-surpass-sinner-and-alcaraz",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On reaching the top 10 and Sinner's level",
-   "settingTried": true,
-   "sourceHash": "87cb449b93e925cb",
    "publishedAt": "2026-12-17T10:06:52.138Z",
    "file": "news-ticker/tour-2026.json"
   }
