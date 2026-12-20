@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-20T08:23:35.060Z",
+ "generatedAt": "2026-12-20T10:01:33.531Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 430,
+   "items": 431,
    "byType": {
-    "quote": 347,
+    "quote": 348,
     "digest": 83
    },
-   "latestTimestamp": "2026-12-20T07:08:00.000Z",
-   "updatedAt": "2026-12-20T08:23:35.060Z"
+   "latestTimestamp": "2026-12-20T09:34:00.000Z",
+   "updatedAt": "2026-12-20T10:01:33.531Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-f2392e2193aa16",
+   "type": "quote",
+   "playerId": "2168",
+   "opponentId": null,
+   "player": "S. Wawrinka",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-20T09:34:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I know it's not easy to get you out of your home country",
+   "originalText": "Ich weiß, es ist nicht einfach, dich aus deiner Heimat herauszukriegen",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/stan-wawrinka-ein-rueckhand-winner-zum-abschied",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Andy Murray coming to his farewell",
+   "setting": "in his speech at his farewell exhibition event",
+   "sourceHash": "130340e55a6edc1d",
+   "publishedAt": "2026-12-20T10:01:33.531Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-281c2a9320810f",
    "type": "quote",
@@ -459,13 +491,15 @@
    "translated": true,
    "translationModel": "claude-opus-5-5",
    "sourceName": "Sport1",
-   "sourceUrl": "https://www.sport1.de/news/tennis/atp/2026/12/daniil-medvedev-fordert-formel-1-modell-fuer-atp",
+   "sourceUrl": "https://wp.sport1.de/news/tennis/atp/2026/12/daniil-medvedev-fordert-formel-1-modell-fuer-atp",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
    "topic": "On the two-week Masters events after losing early",
    "settingTried": true,
-   "sourceHash": "5eb9e663023be7e4",
+   "sourceHash": "c36e0ed19077a6b1",
    "publishedAt": "2026-12-19T17:01:13.264Z",
+   "revisedAt": "2026-12-20T10:01:33.531Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1449,38 +1483,6 @@
    "publishedAt": "2026-12-17T16:59:56.320Z",
    "revisedAt": "2026-12-17T21:24:42.457Z",
    "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-4e6be216911466",
-   "type": "quote",
-   "playerId": "2112",
-   "opponentId": null,
-   "player": "M. Bellucci",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-17T11:05:51.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It seemed like I had said: 'He got there because he applies himself, I can do the same thing too'",
-   "originalText": "Sembrava che avessi detto: ‘Lui è arrivato perché si applica, anche io posso fare la stessa cosa’",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/17/bellucci-chiarisce-su-sinner-non-ho-fatto-passare-il-messaggio-corretto-la-sua-miglior-qualita/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his misunderstood earlier comments about Sinner",
-   "settingTried": true,
-   "sourceHash": "da94a0db2959c520",
-   "publishedAt": "2026-12-17T16:59:56.320Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
