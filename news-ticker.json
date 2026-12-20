@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-20T19:20:58.941Z",
+ "generatedAt": "2026-12-20T19:47:32.557Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 75,
+   "byType": {
+    "instagram": 75
+   },
+   "latestTimestamp": "2026-12-20T17:16:08+0000",
+   "updatedAt": "2026-12-20T19:47:32.557Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-20T15:13:57.000Z",
    "updatedAt": "2026-12-20T19:20:58.941Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 74,
-   "byType": {
-    "instagram": 74
-   },
-   "latestTimestamp": "2026-12-20T12:29:23+0000",
-   "updatedAt": "2026-12-20T14:05:41.582Z"
   },
   {
    "key": "2793",
@@ -207,6 +207,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18139440580810413",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "55163",
+   "player": "Kjaer",
+   "timestamp": "2026-12-20T17:16:08+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Offseason work. Soon time to take a Christmas break and be ready to fly to Australia",
+   "originalText": "Offseason work. Soon time to take a Christmas break and be ready to fly to Australia🇦🇺🦘\n\n#offseason #downunder \n\n📸 piattitenniscenter",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhLawQDCDyc/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "c6a0b6101f201fbc",
+   "publishedAt": "2026-12-20T19:47:32.557Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "digest-ed2ec9b7fcff24",
    "type": "digest",
@@ -1451,41 +1471,6 @@
    "topic": "On winning the ATP Fans' Favourite Award again",
    "setting": "in a message to fans after winning the award",
    "sourceHash": "46fb2c247591d4d9",
-   "publishedAt": "2026-12-17T16:59:56.320Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-3b08f4bbc43423",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1980",
-   "player": "A. Zverev",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-17T13:55:09.000Z",
-   "members": [
-    "quote-5321c765aeb564",
-    "quote-ed9aa67ef7fd59"
-   ],
-   "memberHash": "b9677cb7de059c64",
-   "digestedAt": "2026-12-17T16:29:37.030Z",
-   "blocks": [
-    {
-     "label": "on receiving his ATP award",
-     "text": "Of course, it means a lot to me. I would say it's the result of many years of work. I felt something very beautiful when it happened. You realize that all the effort you've put in is recognized by people, by your peers, and that is very rewarding.",
-     "from": [
-      "quote-ed9aa67ef7fd59"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "b4247d943178974e",
    "publishedAt": "2026-12-17T16:59:56.320Z",
    "file": "news-ticker/tour-2026.json"
   }
