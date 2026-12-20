@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-20T11:45:40.774Z",
+ "generatedAt": "2026-12-20T12:54:09.425Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 433,
+   "items": 434,
    "byType": {
-    "digest": 84,
-    "quote": 349
+    "quote": 350,
+    "digest": 84
    },
-   "latestTimestamp": "2026-12-20T10:21:00.000Z",
-   "updatedAt": "2026-12-20T11:45:40.774Z"
+   "latestTimestamp": "2026-12-20T12:08:00.000Z",
+   "updatedAt": "2026-12-20T12:54:09.425Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-51ab94497a6410",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-20T12:08:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "For now, I want to savour what I'm experiencing. That doesn't mean I'm going to stop working hard or doing everything I can to stay world number 1, but simply that I want to take the time to savour what I've accomplished. Then will come the biggest challenge: continuing to compete with the best and holding on to my ranking, but above all, enjoying facing Alcaraz and Sinner, hoping they are both at their very best",
+   "originalText": "Pour l’instant, je veux savourer ce que je vis. Cela ne signifie pas que je vais cesser de travailler dur ni de faire tout mon possible po ur rester numéro 1 mondial, m ais simple­ment que je veux prendre le temps de savourer ce que j’ai accompli. Viendra ensuite le plus grand défi : conti­nuer à riva­liser avec les meilleurs et conserver mon clas­se­ment, mais surtout, prendre du plaisir à affronter Alcaraz et Sinner, en espé­rant qu’ils soient tous les deux au meilleur de leur forme",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/alexander-zverev-annonce-la-couleur-pour-2027-ce-sera-mon-plus-grand-defi-en-esperant-que-carlos-alcaraz-et-jannik-sinner-soient-tous-les-deux-au-meilleur-de-leur-forme",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On staying world number one in 2027",
+   "settingTried": true,
+   "sourceHash": "0ebf3f7f098a30c5",
+   "publishedAt": "2026-12-20T12:54:09.425Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-ed2ec9b7fcff24",
    "type": "digest",
@@ -1459,38 +1491,6 @@
    ],
    "model": "claude-opus-5-5",
    "sourceHash": "b4247d943178974e",
-   "publishedAt": "2026-12-17T16:59:56.320Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-ed9aa67ef7fd59",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-17T13:55:09.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Of course, it means a lot to me. I would say it's the result of many years of work. I felt something very beautiful when it happened. You realize that all the effort you've put in is recognized by people, by your peers, and that is very rewarding.",
-   "originalText": "Por supuesto, tiene un gran significado para mí. Diría que es el resultado de muchos años de trabajo. Sentí algo muy hermoso cuando ocurrió. Te das cuenta de que todo el esfuerzo realizado tiene el reconocimiento de la gente, de tus compañeros, y eso es muy gratificante",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "ABC Color",
-   "sourceUrl": "https://www.abc.com.py/deportes/polideportivo/2026/12/17/el-padre-de-zverev-mejor-entrenador-del-ano/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On receiving his ATP award",
-   "setting": "after learning he had won the ATP award",
-   "sourceHash": "2b0761187d69a67b",
    "publishedAt": "2026-12-17T16:59:56.320Z",
    "file": "news-ticker/tour-2026.json"
   }
