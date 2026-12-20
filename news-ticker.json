@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-19T23:16:01.053Z",
+ "generatedAt": "2026-12-20T08:23:35.060Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 429,
+   "items": 430,
    "byType": {
-    "quote": 346,
+    "quote": 347,
     "digest": 83
    },
-   "latestTimestamp": "2026-12-19T22:21:18.000Z",
-   "updatedAt": "2026-12-19T23:16:01.053Z"
+   "latestTimestamp": "2026-12-20T07:08:00.000Z",
+   "updatedAt": "2026-12-20T08:23:35.060Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-281c2a9320810f",
+   "type": "quote",
+   "playerId": "39913",
+   "opponentId": null,
+   "player": "A. Blockx",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-20T07:08:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It doesn't matter when it happens. What's important is that it happens. This self-confidence comes quite naturally to me. I wouldn't know why I should convince myself of the opposite",
+   "originalText": "Es spielt keine Rolle, wann das passiert. Wichtig ist, dass es passiert. Dieses Selbstvertrauen ist bei mir ganz natürlich vorhanden. Ich wüsste nicht, warum ich mir das Gegenteil einreden sollte",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/atp-alexander-blockx-sinner-und-alcaraz-als-massstab",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On reaching the level of Sinner and Alcaraz",
+   "setting": "in an interview after his first full ATP season",
+   "sourceHash": "65500a409344d037",
+   "publishedAt": "2026-12-20T08:23:35.060Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-29639f86edcca7",
    "type": "quote",
@@ -1449,42 +1481,6 @@
    "settingTried": true,
    "sourceHash": "da94a0db2959c520",
    "publishedAt": "2026-12-17T16:59:56.320Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-0e7076c78fc328",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2832",
-   "player": "T. Fritz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-17T07:03:00.000Z",
-   "members": [
-    "quote-7c7af6fa6fea1d",
-    "quote-f1dba239fe19ef"
-   ],
-   "memberHash": "41239bcc18beb23d",
-   "digestedAt": "2026-12-17T09:40:00.691Z",
-   "blocks": [
-    {
-     "label": "on why exhibitions differ from life on the tour",
-     "text": "Playing exhibitions is just fun. It's something completely different. It's more about the show. I think people just don't understand how big the difference is between life on the tour and events like these … Here we're relaxed, we play one set. Before my appearance at World Team Tennis, for example, I hadn't played for two weeks.",
-     "from": [
-      "quote-7c7af6fa6fea1d",
-      "quote-f1dba239fe19ef"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "accf035cf638b2a8",
-   "publishedAt": "2026-12-17T10:06:52.138Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
