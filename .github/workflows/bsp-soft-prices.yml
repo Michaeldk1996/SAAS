@@ -1,0 +1,52 @@
+name: Deploy BSP pre-match reader
+on:
+  push:
+    branches: [bsp-recorder-read-20261221]
+    paths:
+      - '.github/workflows/bsp-soft-prices.yml'
+      - 'supabase/functions/bsp-soft-prices/index.ts'
+permissions:
+  contents: read
+concurrency:
+  group: bsp-soft-prices
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'Michaeldk1996/SAAS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /supabase/functions/bsp-soft-prices/index.ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Supabase CLI
+        run: npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund supabase@3.7.0
+      - name: Install the BSP reader verifier
+        env:
+          READER_DIGEST: ${{ secrets.BSP_SOFT_PRICES_READER_SHA256 }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const file = 'supabase/functions/bsp-soft-prices/index.ts'
+          const code = fs.readFileSync(file, 'utf8')
+          const digest = process.env.READER_DIGEST
+          if (!/^[0-9a-f]{64}$/.test(digest) || code.split('__READER_FINGERPRINT__').length !== 2)
+            throw Error('Invalid reader verifier')
+          fs.writeFileSync(file,code.replace('__READER_FINGERPRINT__',digest))
+          NODE
+      - name: Deploy only the reader with its own bearer verification
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          set -eu
+          ref="$(node -e 'const host=new URL(process.env.SUPABASE_URL).hostname; if(!/^[a-z0-9]{20}\.supabase\.co$/.test(host)) process.exit(1); process.stdout.write(host.split(".")[0])')"
+          echo "::add-mask::$ref"
+          "$RUNNER_TEMP/cli/node_modules/.bin/supabase" functions deploy bsp-soft-prices --remote="$ref" --use-api --no-verify-jwt --yes
+          code="$(curl --silent --show-error --max-time 15 --retry 2 -o /dev/null -w '%{http_code}' -X POST "${SUPABASE_URL%/}/functions/v1/bsp-soft-prices?day=$(date -u +%F)")"
+          test "$code" = 403 || { echo "Expected rejection of anonymous POST. Received $code"; exit 1; }
