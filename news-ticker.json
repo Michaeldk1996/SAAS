@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-22T13:05:36.297Z",
+ "generatedAt": "2026-12-22T13:28:54.059Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 79,
+   "byType": {
+    "instagram": 79
+   },
+   "latestTimestamp": "2026-12-22T12:32:30+0000",
+   "updatedAt": "2026-12-22T13:28:54.059Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-22T08:45:33.000Z",
    "updatedAt": "2026-12-22T13:05:36.297Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 78,
-   "byType": {
-    "instagram": 78
-   },
-   "latestTimestamp": "2026-12-21T19:17:58+0000",
-   "updatedAt": "2026-12-22T01:43:01.709Z"
   },
   {
    "key": "2793",
@@ -207,6 +207,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18097150004225859",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "comeback",
+   "playerId": "359",
+   "player": "Ofner",
+   "timestamp": "2026-12-22T12:32:30+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Back on court, back in training! One step at a time, but I'm feeling great and excited for what's ahead. Bring on the new season! Thanks to everyone who always supports me in tough times!",
+   "originalText": "Back on court, back in training! 💪 One step at a time, but I‘m feeling great and excited for what‘s ahead. Bring on the new season! 🎾\n\nThanks to everyone who always supports me in tough times! 🙏\n\nlottotennis \nbabolat \nomnibiotic_com \nomnipowercom \nbmwaustria",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhQD4mniipK/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "f2d86c695b6fa6ad",
+   "publishedAt": "2026-12-22T13:28:54.059Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "digest-b180440954c3cc",
    "type": "digest",
@@ -1425,37 +1445,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On hugging and consoling a man in tears",
    "sourceHash": "cfd4b3fa390c309e",
-   "publishedAt": "2026-12-18T18:38:02.158Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-5ebfbaae00a970",
-   "type": "quote",
-   "playerId": "8174",
-   "opponentId": null,
-   "player": "A. Fery",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-18T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It's going to take definitely a while to fully process that one,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-grand-slam-comebacks",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On needing time to process what happened",
-   "sourceHash": "e927c1f570b66b21",
    "publishedAt": "2026-12-18T18:38:02.158Z",
    "file": "news-ticker/tour-2026.json"
   }
