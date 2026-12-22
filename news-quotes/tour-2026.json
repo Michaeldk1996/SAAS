@@ -2,8 +2,39 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-22T18:12:03.355Z",
+ "updatedAt": "2026-12-22T20:13:16.295Z",
  "items": [
+  {
+   "id": "quote-4dacaebe57f62c",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-22T19:40:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think mentally he’s the best player to ever play the game,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/novak-djokovic-who-he-really-is-79752.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Djokovic's mental strength and greatness",
+   "setting": "in 2021",
+   "sourceHash": "e4b9e79ccfe25cfb",
+   "publishedAt": "2026-12-22T20:13:16.295Z"
+  },
   {
    "id": "quote-91c6b81de6bca9",
    "type": "quote",
@@ -11252,13 +11283,14 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-22T08:45:33.000Z",
+   "timestamp": "2026-12-22T19:40:00.000Z",
    "members": [
+    "quote-4dacaebe57f62c",
     "quote-83a971c133aba6",
     "quote-d6f8f8e4f569e9"
    ],
-   "memberHash": "523a5f2979405c8a",
-   "digestedAt": "2026-12-22T12:39:09.972Z",
+   "memberHash": "28bfc7dc8f35ac0a",
+   "digestedAt": "2026-12-22T20:13:16.295Z",
    "blocks": [
     {
      "label": "on receiving Sportsman of the Year from his mother",
@@ -11266,6 +11298,13 @@
      "from": [
       "quote-83a971c133aba6",
       "quote-d6f8f8e4f569e9"
+     ]
+    },
+    {
+     "label": "on Djokovic's mental strength",
+     "text": "I think mentally he's the best player to ever play the game.",
+     "from": [
+      "quote-4dacaebe57f62c"
      ]
     }
    ],
