@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-22T08:04:13.978Z",
+ "generatedAt": "2026-12-22T13:05:36.297Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 438,
+   "items": 440,
    "byType": {
-    "quote": 354,
-    "digest": 84
+    "digest": 85,
+    "quote": 355
    },
-   "latestTimestamp": "2026-12-22T07:30:00.000Z",
-   "updatedAt": "2026-12-22T08:04:13.978Z"
+   "latestTimestamp": "2026-12-22T08:45:33.000Z",
+   "updatedAt": "2026-12-22T13:05:36.297Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,74 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-b180440954c3cc",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1980",
+   "player": "A. Zverev",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-22T08:45:33.000Z",
+   "members": [
+    "quote-83a971c133aba6",
+    "quote-d6f8f8e4f569e9"
+   ],
+   "memberHash": "523a5f2979405c8a",
+   "digestedAt": "2026-12-22T12:39:09.972Z",
+   "blocks": [
+    {
+     "label": "on receiving Sportsman of the Year from his mother",
+     "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world.",
+     "from": [
+      "quote-83a971c133aba6",
+      "quote-d6f8f8e4f569e9"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "71dceeb24980443e",
+   "publishedAt": "2026-12-22T13:05:36.297Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-d6f8f8e4f569e9",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-22T08:45:33.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "the most beautiful feeling in the world",
+   "originalText": "das schönste Gefühl auf der Welt",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennis MAGAZIN",
+   "sourceUrl": "https://www.tennismagazin.de/news/zverev-zum-sportler-des-jahres-2026-gekuehrt/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On receiving the award from his mother",
+   "setting": "at the Sportler des Jahres gala in Baden-Baden",
+   "sourceHash": "40288c9949d0844c",
+   "publishedAt": "2026-12-22T13:05:36.297Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-83a971c133aba6",
    "type": "quote",
@@ -1388,68 +1456,6 @@
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On needing time to process what happened",
    "sourceHash": "e927c1f570b66b21",
-   "publishedAt": "2026-12-18T18:38:02.158Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-ab14b08b9cbd47",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-18T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "He is a beast. Shelton is an unbelievable player, powerful. He just managed to play really, really well in every situation, so credit to him, … But I leave the court happy. I leave the court with a smile, healthy, and this is what I needed.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/alcaraz-atp-awards-2026-stefan-edberg-sportsmanship",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his defeat to Shelton and feeling healthy",
-   "sourceHash": "2fd33be1b156db20",
-   "publishedAt": "2026-12-18T18:38:02.158Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-afa53a9aa5b99c",
-   "type": "quote",
-   "playerId": "1192",
-   "opponentId": null,
-   "player": "M. Arnaldi",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-18T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I always dreamed of playing a match at Roland Garros at night, … You were just playing with everything you had. There had to be a winner tonight, and fortunately it was me. This is definitely the best match I ever played.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-grand-slam-comebacks",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On winning his first night match at Roland Garros",
-   "sourceHash": "1d45bc96fb5ddf1d",
    "publishedAt": "2026-12-18T18:38:02.158Z",
    "file": "news-ticker/tour-2026.json"
   }

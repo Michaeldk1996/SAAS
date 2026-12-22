@@ -2,8 +2,74 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-22T08:04:13.978Z",
+ "updatedAt": "2026-12-22T13:05:36.297Z",
  "items": [
+  {
+   "id": "digest-b180440954c3cc",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1980",
+   "player": "A. Zverev",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-22T08:45:33.000Z",
+   "members": [
+    "quote-83a971c133aba6",
+    "quote-d6f8f8e4f569e9"
+   ],
+   "memberHash": "523a5f2979405c8a",
+   "digestedAt": "2026-12-22T12:39:09.972Z",
+   "blocks": [
+    {
+     "label": "on receiving Sportsman of the Year from his mother",
+     "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world.",
+     "from": [
+      "quote-83a971c133aba6",
+      "quote-d6f8f8e4f569e9"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "71dceeb24980443e",
+   "publishedAt": "2026-12-22T13:05:36.297Z"
+  },
+  {
+   "id": "quote-d6f8f8e4f569e9",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-22T08:45:33.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "the most beautiful feeling in the world",
+   "originalText": "das schönste Gefühl auf der Welt",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennis MAGAZIN",
+   "sourceUrl": "https://www.tennismagazin.de/news/zverev-zum-sportler-des-jahres-2026-gekuehrt/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On receiving the award from his mother",
+   "setting": "at the Sportler des Jahres gala in Baden-Baden",
+   "sourceHash": "40288c9949d0844c",
+   "publishedAt": "2026-12-22T13:05:36.297Z"
+  },
   {
    "id": "quote-83a971c133aba6",
    "type": "quote",
