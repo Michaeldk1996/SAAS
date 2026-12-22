@@ -1,18 +1,30 @@
 {
- "generatedAt": "2026-12-22T20:21:32.758Z",
+ "generatedAt": "2026-12-22T20:44:39.148Z",
  "tournaments": [
+  {
+   "key": "article-facts",
+   "season": "2026",
+   "name": "Facts from articles",
+   "file": "news-ticker/article-facts-2026.json",
+   "items": 2,
+   "byType": {
+    "status": 2
+   },
+   "latestTimestamp": "2026-12-22T19:40:00.000Z",
+   "updatedAt": "2026-12-22T20:44:39.148Z"
+  },
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 447,
+   "items": 448,
    "byType": {
-    "quote": 361,
-    "digest": 86
+    "digest": 86,
+    "quote": 362
    },
-   "latestTimestamp": "2026-12-22T18:00:11.000Z",
-   "updatedAt": "2026-12-22T18:44:22.098Z"
+   "latestTimestamp": "2026-12-22T19:40:00.000Z",
+   "updatedAt": "2026-12-22T20:44:39.148Z"
   },
   {
    "key": "instagram",
@@ -64,18 +76,6 @@
    },
    "latestTimestamp": "2026-12-12T13:02:45+0000",
    "updatedAt": "2026-12-14T09:02:52.834Z"
-  },
-  {
-   "key": "article-facts",
-   "season": "2026",
-   "name": "Facts from articles",
-   "file": "news-ticker/article-facts-2026.json",
-   "items": 1,
-   "byType": {
-    "status": 1
-   },
-   "latestTimestamp": "2026-12-10T16:35:46.000Z",
-   "updatedAt": "2026-12-11T05:09:06.504Z"
   },
   {
    "key": "3120",
@@ -208,6 +208,104 @@
  ],
  "latest": [
   {
+   "id": "artfact-1905-split-with-his-coach-viktor-troicki",
+   "type": "status",
+   "category": "Tour News",
+   "kind": "coach",
+   "playerId": "1905",
+   "player": "djokovic",
+   "timestamp": "2026-12-22T19:40:00.000Z",
+   "timestampKind": "published (first article)",
+   "text": "djokovic split with his coach Viktor Troicki.",
+   "sources": 1,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/novak-djokovic-who-he-really-is-79752.html",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "93da1e1ceca5beae",
+   "publishedAt": "2026-12-22T20:44:39.148Z",
+   "file": "news-ticker/article-facts-2026.json"
+  },
+  {
+   "id": "digest-b180440954c3cc",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1980",
+   "player": "A. Zverev",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-22T19:40:00.000Z",
+   "members": [
+    "quote-4dacaebe57f62c",
+    "quote-83a971c133aba6",
+    "quote-d6f8f8e4f569e9"
+   ],
+   "memberHash": "28bfc7dc8f35ac0a",
+   "digestedAt": "2026-12-22T20:13:16.295Z",
+   "blocks": [
+    {
+     "label": "on receiving Sportsman of the Year from his mother",
+     "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world.",
+     "from": [
+      "quote-83a971c133aba6",
+      "quote-d6f8f8e4f569e9"
+     ]
+    },
+    {
+     "label": "on Djokovic's mental strength",
+     "text": "I think mentally he's the best player to ever play the game.",
+     "from": [
+      "quote-4dacaebe57f62c"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "722e9ca69417e5b3",
+   "publishedAt": "2026-12-22T13:05:36.297Z",
+   "revisedAt": "2026-12-22T20:44:39.148Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-4dacaebe57f62c",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-22T19:40:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think mentally he’s the best player to ever play the game,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/novak-djokovic-who-he-really-is-79752.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Djokovic's mental strength and greatness",
+   "setting": "in 2021",
+   "sourceHash": "e4b9e79ccfe25cfb",
+   "publishedAt": "2026-12-22T20:44:39.148Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "quote-91c6b81de6bca9",
    "type": "quote",
    "playerId": "1905",
@@ -329,42 +427,6 @@
    "sourceHash": "f2d86c695b6fa6ad",
    "publishedAt": "2026-12-22T13:28:54.059Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-b180440954c3cc",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1980",
-   "player": "A. Zverev",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-22T08:45:33.000Z",
-   "members": [
-    "quote-83a971c133aba6",
-    "quote-d6f8f8e4f569e9"
-   ],
-   "memberHash": "523a5f2979405c8a",
-   "digestedAt": "2026-12-22T12:39:09.972Z",
-   "blocks": [
-    {
-     "label": "on receiving Sportsman of the Year from his mother",
-     "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world.",
-     "from": [
-      "quote-83a971c133aba6",
-      "quote-d6f8f8e4f569e9"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "71dceeb24980443e",
-   "publishedAt": "2026-12-22T13:05:36.297Z",
-   "file": "news-ticker/tour-2026.json"
   },
   {
    "id": "quote-d6f8f8e4f569e9",
@@ -1355,82 +1417,6 @@
    "setting": "in an interview after retiring from tennis",
    "sourceHash": "1048c459bda21b12",
    "publishedAt": "2026-12-18T21:15:49.112Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-3ed0381755cb3c",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2973",
-   "player": "B. Shelton",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-18T19:25:12.000Z",
-   "members": [
-    "quote-1fd29c2ab00e97",
-    "quote-26f23daa69b6d5"
-   ],
-   "memberHash": "0de490261d30dc00",
-   "digestedAt": "2026-12-18T18:23:01.553Z",
-   "blocks": [
-    {
-     "label": "on working with new coach Juan Carlos Ferrero",
-     "text": "We will go into detail during the preseason, once we have had time to identify which areas of the game we need to work on most. It is fantastic to have a brilliant tennis mind like his. I am sure he will bring me a lot.",
-     "from": [
-      "quote-26f23daa69b6d5"
-     ]
-    },
-    {
-     "label": "on the opponent who beat him",
-     "text": "He's an incredible and very powerful player who deserved to win.",
-     "from": [
-      "quote-1fd29c2ab00e97"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "cfb0aead542ad352",
-   "publishedAt": "2026-12-18T19:08:36.265Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-1fd29c2ab00e97",
-   "type": "quote",
-   "playerId": "2973",
-   "opponentId": null,
-   "player": "B. Shelton",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-18T19:25:12.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "he's an incredible and very powerful player who deserved to win",
-   "originalText": "es un jugador increíble y muy poderoso que mereció ganar",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "ABC Color",
-   "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/18/alcaraz-premio-a-la-deportividad-2026-y-jodar-a-la-irrupcion-del-ano/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On the opponent who beat him",
-   "settingTried": true,
-   "sourceHash": "ff6a5fa5d0b24a58",
-   "publishedAt": "2026-12-18T18:38:02.158Z",
-   "revisedAt": "2026-12-18T19:08:36.265Z",
-   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   }
  ]
