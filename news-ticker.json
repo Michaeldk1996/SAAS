@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T21:32:36.463Z",
+ "generatedAt": "2026-12-23T22:20:46.842Z",
  "tournaments": [
   {
    "key": "article-facts",
@@ -10,8 +10,8 @@
    "byType": {
     "status": 4
    },
-   "latestTimestamp": "2026-12-23T20:47:00.000Z",
-   "updatedAt": "2026-12-23T21:32:36.463Z"
+   "latestTimestamp": "2026-12-23T14:00:00.000Z",
+   "updatedAt": "2026-12-23T22:20:46.842Z"
   },
   {
    "key": "tour",
@@ -207,26 +207,6 @@
   }
  ],
  "latest": [
-  {
-   "id": "artfact-40058-will-miss-brisbane-international",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "schedule",
-   "playerId": "40058",
-   "player": "fonseca",
-   "timestamp": "2026-12-23T20:47:00.000Z",
-   "timestampKind": "published (first article)",
-   "text": "fonseca will miss Brisbane International.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/history-repeats-itself-for-joao-fonseca-as-another-injury-setback-casts-doubt-over-australian-open",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "f2fb5c6681177569",
-   "publishedAt": "2026-12-23T21:32:36.463Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
   {
    "id": "artfact-1093-will-start-his-season-at-brisbane-international",
    "type": "status",
@@ -454,6 +434,28 @@
    "sourceHash": "defc4aad9ac51008",
    "publishedAt": "2026-12-23T05:55:37.104Z",
    "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "artfact-40058-will-miss-brisbane-international",
+   "type": "status",
+   "category": "Tour News",
+   "kind": "schedule",
+   "playerId": "40058",
+   "player": "fonseca",
+   "timestamp": "2026-12-23T00:00:00.000Z",
+   "timestampKind": "published (first article)",
+   "text": "fonseca will miss Brisbane International.",
+   "sources": 2,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/fonseca-december-2026-news",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "f5e60d4fbf1847b5",
+   "publishedAt": "2026-12-23T21:32:36.463Z",
+   "revisedAt": "2026-12-23T22:20:46.842Z",
+   "revision": 1,
+   "file": "news-ticker/article-facts-2026.json"
   },
   {
    "id": "digest-411247c1ad88dc",
