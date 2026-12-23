@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-22T20:44:39.148Z",
+ "generatedAt": "2026-12-23T00:12:38.784Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 82,
+   "byType": {
+    "instagram": 82
+   },
+   "latestTimestamp": "2026-12-22T23:19:38+0000",
+   "updatedAt": "2026-12-23T00:12:38.784Z"
+  },
   {
    "key": "article-facts",
    "season": "2026",
@@ -25,18 +37,6 @@
    },
    "latestTimestamp": "2026-12-22T19:40:00.000Z",
    "updatedAt": "2026-12-22T20:44:39.148Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 81,
-   "byType": {
-    "instagram": 81
-   },
-   "latestTimestamp": "2026-12-22T17:16:43+0000",
-   "updatedAt": "2026-12-22T20:21:32.758Z"
   },
   {
    "key": "2793",
@@ -207,6 +207,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-17914970328484661",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "949",
+   "player": "Navone",
+   "timestamp": "2026-12-22T23:19:38+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "2026 is over, no more! And I will always remember it with a smile.\nThat week in Cap Cana, winning my first ATP title in Romania, living a dream Sunday at Arthur Ashe, feeling the home support in Neuquén, and many other memories.\nThe best part of all is that I enjoyed it a lot. You can win, you can lose, but during the weeks of travel you live many moments off the court, and honestly, thanks to the people who were with me, I always came back from the tours with a smile.\nSometimes the whirlwind of sport keeps me from being aware of how privileged I am: to play this sport, at this level, and to be able to share it with a wonderful group of people.\nTank: thank you very much for this time, you are a great professional and I will always remember our talks! I wish you the best.\nTeam: Thank you for everything, for every piece of advice and above all for always pushing forward at every moment, a big part of what happened this year is thanks to you.\nFamily: Sharing all this with you makes it even more special, and I hope to keep seeing you around the world, with or without the little yellow ball going over the net. Thank you for always being with me. I love you very much.\nJo: you took everything to a level that is hard to express, thank you for making me feel so good, you are incredible, I love you.",
+   "originalText": "Se terminó el 2026, no más! Y lo voy a recordar siempre con una sonrisa.\nEsa semana en Cap Cana, ganar mi primer ATP en Rumanía, vivir un domingo soñado en el Arthur Ashe, sentir la localía en Neuquén, y muchos otros recuerdos más.\nLo más lindo de todo, es que lo disfruté un montón. Se puede ganar, se puede perder, pero dentro de las semanas de viaje, se viven muchos momentos afuera de la cancha y la verdad que gracias a quienes me acompañaron siempre me volví de las giras con una sonrisa.\nA veces la vorágine deportiva me impide ser consciente de lo privilegiado que soy; de jugar a este deporte, a este nivel y de poder compartirlo con un grupo de personas hermoso. \nTank: muchas gracias por este tiempo, sos un gran profesional y siempre me voy acordar de nuestras charlas! Te deseo lo mejor.\n\nEquipo: Gracias por todo, por cada consejo y sobre todo por siempre tirar para adelante en todo momento, gran parte de las cosas de este año son por ustedes.\n\nFamilia: Compartir todo esto con ustedes hace que sea aún más especial y espero seguir viéndolos por el mundo con/sin la pelotita amarilla pasando por la red. Gracias por acompañarme siempre. Los quiero mucho\n\nJo: potenciaste todo a un nivel difícil de expresar gracias por hacerme sentir tan bien, sos increible, te amo ❤️",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhRN8YaJYqu/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "0b8d9a7cf8b32b25",
+   "publishedAt": "2026-12-23T00:12:38.784Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "artfact-1905-split-with-his-coach-viktor-troicki",
    "type": "status",
@@ -1385,38 +1405,6 @@
    "setting": "in his September announcement after losing at the Cincinnati Masters",
    "sourceHash": "df4442e89e71bbdb",
    "publishedAt": "2026-12-19T02:25:46.912Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-bc5738358126d5",
-   "type": "quote",
-   "playerId": "2168",
-   "opponentId": null,
-   "player": "S. Wawrinka",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-18T20:32:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I am the type of person who likes to keep my private life out of the public eye, although in the past, for various reasons, whether problems or beautiful moments, various things about me have appeared in the press",
-   "originalText": "Ich bin der Typ Mensch, der sein Privatleben gerne aus der Öffentlichkeit heraushält, obwohl in der Vergangenheit aus verschiedenen Gründen, ob Probleme oder schöne Momente, verschiedene Dinge über mich in der Presse erschienen sind",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennisnet.com",
-   "sourceUrl": "https://www.tennisnet.com/news/stan-wawrinka-mehr-privatier-denn-je",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On keeping his private life out of public view",
-   "setting": "in an interview after retiring from tennis",
-   "sourceHash": "1048c459bda21b12",
-   "publishedAt": "2026-12-18T21:15:49.112Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
