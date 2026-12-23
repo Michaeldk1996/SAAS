@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T14:48:58.534Z",
+ "generatedAt": "2026-12-23T16:59:26.195Z",
  "tournaments": [
   {
    "key": "article-facts",
@@ -18,13 +18,13 @@
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 452,
+   "items": 453,
    "byType": {
-    "quote": 365,
+    "quote": 366,
     "digest": 87
    },
    "latestTimestamp": "2026-12-23T14:00:00.000Z",
-   "updatedAt": "2026-12-23T14:48:58.534Z"
+   "updatedAt": "2026-12-23T16:59:26.195Z"
   },
   {
    "key": "instagram",
@@ -434,6 +434,37 @@
    "sourceHash": "defc4aad9ac51008",
    "publishedAt": "2026-12-23T05:55:37.104Z",
    "file": "news-ticker/instagram-2026.json"
+  },
+  {
+   "id": "quote-1aa0be36c11e7a",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-23T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "For me it's been an amazing week, … I couldn't have ended the week in a better way. I'm just really proud and really happy with everything I have done this week. I've been through really difficult moments within myself, with my team, and we went through everything playing great tennis. This trophy is something I have been chasing for a really long time. It means the world to me.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-rivalries-alcaraz-zverev",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On winning a long-awaited trophy after a difficult week",
+   "sourceHash": "395da7f1c7b670e8",
+   "publishedAt": "2026-12-23T16:59:26.195Z",
+   "file": "news-ticker/tour-2026.json"
   },
   {
    "id": "ig-17914970328484661",
@@ -1359,38 +1390,6 @@
    "setting": "in his speech at his farewell exhibition event",
    "sourceHash": "130340e55a6edc1d",
    "publishedAt": "2026-12-20T10:01:33.531Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-281c2a9320810f",
-   "type": "quote",
-   "playerId": "39913",
-   "opponentId": null,
-   "player": "A. Blockx",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-20T07:08:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It doesn't matter when it happens. What's important is that it happens. This self-confidence comes quite naturally to me. I wouldn't know why I should convince myself of the opposite",
-   "originalText": "Es spielt keine Rolle, wann das passiert. Wichtig ist, dass es passiert. Dieses Selbstvertrauen ist bei mir ganz natürlich vorhanden. Ich wüsste nicht, warum ich mir das Gegenteil einreden sollte",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennisnet.com",
-   "sourceUrl": "https://www.tennisnet.com/news/atp-alexander-blockx-sinner-und-alcaraz-als-massstab",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On reaching the level of Sinner and Alcaraz",
-   "setting": "in an interview after his first full ATP season",
-   "sourceHash": "65500a409344d037",
-   "publishedAt": "2026-12-20T08:23:35.060Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
