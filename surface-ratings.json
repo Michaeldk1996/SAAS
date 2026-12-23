@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:13:22.133Z",
+  "generatedAt": "2026-12-23T12:54:38.531Z",
   "source": "Self-derived — tour-level from Jeff Sackmann tennis_atp schema (Tennismylife/TML-Database) to 2026-01-17 and from api-tennis ATP singles box scores (event_type 265, main draw, Finished/Retired; Davis Cup, United Cup and Laver Cup left out in both sources) after that date, one source per match, with a Challenger fallback sourced LIVE from api-tennis event_type_key=281 (Challenger Men Singles, dense 2024+, refreshed weekly) folded into serve, return AND under-pressure for players thin at tour level, Challenger success discounted x0.9 — no ATP/Infosys data",
   "scopes": {
     "career": "2010-2026 all qualifying matches",
@@ -131121,12 +131121,12 @@
             "underPressure": {
               "bpSavedPct": 50.7,
               "bpConvPct": 42,
-              "tbWinPct": 50.5,
+              "tbWinPct": 51.4,
               "decWinPct": 46,
-              "rating": 189.2,
+              "rating": 190.1,
               "components": 4,
               "inclChallenger": true,
-              "index": 48.3
+              "index": 49.5
             }
           }
         }
@@ -131849,12 +131849,12 @@
             "underPressure": {
               "bpSavedPct": 51.5,
               "bpConvPct": 40.5,
-              "tbWinPct": 45,
-              "decWinPct": 52.1,
-              "rating": 189.1,
+              "tbWinPct": 42.9,
+              "decWinPct": 51.7,
+              "rating": 186.6,
               "components": 4,
               "inclChallenger": true,
-              "index": 44
+              "index": 41.1
             }
           }
         }
@@ -132395,12 +132395,12 @@
             "underPressure": {
               "bpSavedPct": 49.9,
               "bpConvPct": 42.1,
-              "tbWinPct": 45,
-              "decWinPct": 54.4,
-              "rating": 191.4,
+              "tbWinPct": 43.5,
+              "decWinPct": 56.7,
+              "rating": 192.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 48.8
+              "index": 49.1
             }
           }
         }
@@ -134455,12 +134455,12 @@
             "underPressure": {
               "bpSavedPct": 53,
               "bpConvPct": 35,
-              "tbWinPct": 44.1,
+              "tbWinPct": 45.8,
               "decWinPct": 51.1,
-              "rating": 183.2,
+              "rating": 184.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 26.8
+              "index": 28.3
             }
           }
         }
@@ -136933,12 +136933,12 @@
             "underPressure": {
               "bpSavedPct": 52.6,
               "bpConvPct": 37.7,
-              "tbWinPct": 64.3,
-              "decWinPct": 54,
-              "rating": 208.5,
+              "tbWinPct": 66,
+              "decWinPct": 50.6,
+              "rating": 206.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 53.2
+              "index": 50.3
             }
           }
         }
@@ -142617,11 +142617,11 @@
               "bpSavedPct": 53,
               "bpConvPct": 39.5,
               "tbWinPct": null,
-              "decWinPct": 48.2,
-              "rating": 187.7,
+              "decWinPct": 50.6,
+              "rating": 190.8,
               "components": 3,
               "inclChallenger": true,
-              "index": 40.2
+              "index": 43.2
             }
           }
         }
@@ -142919,11 +142919,11 @@
               "bpSavedPct": 49.7,
               "bpConvPct": 38.6,
               "tbWinPct": 35,
-              "decWinPct": 40.9,
-              "rating": 164.2,
+              "decWinPct": 43,
+              "rating": 166.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.8
+              "index": 24
             }
           }
         }
@@ -148157,11 +148157,11 @@
               "bpSavedPct": 43.7,
               "bpConvPct": 46.5,
               "tbWinPct": 38.6,
-              "decWinPct": 12.9,
-              "rating": 141.6,
+              "decWinPct": 18,
+              "rating": 146.8,
               "components": 4,
               "inclChallenger": true,
-              "index": 28.6
+              "index": 28.8
             }
           }
         }
@@ -149177,12 +149177,12 @@
             "underPressure": {
               "bpSavedPct": 49.1,
               "bpConvPct": 35.8,
-              "tbWinPct": 27,
+              "tbWinPct": 24.5,
               "decWinPct": 52.5,
-              "rating": 164.4,
+              "rating": 161.9,
               "components": 4,
               "inclChallenger": true,
-              "index": 21.9
+              "index": 21.8
             }
           }
         }
@@ -149418,12 +149418,12 @@
             "underPressure": {
               "bpSavedPct": 59.2,
               "bpConvPct": 33.1,
-              "tbWinPct": 37.7,
-              "decWinPct": 65,
-              "rating": 195.1,
+              "tbWinPct": 39.4,
+              "decWinPct": 61.6,
+              "rating": 193.3,
               "components": 4,
               "inclChallenger": true,
-              "index": 38.3
+              "index": 37.9
             }
           }
         }
