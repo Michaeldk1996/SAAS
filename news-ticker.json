@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-24T10:38:33.332Z",
+ "generatedAt": "2026-12-24T13:12:00.631Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 459,
+   "items": 460,
    "byType": {
-    "quote": 371,
+    "quote": 372,
     "digest": 88
    },
-   "latestTimestamp": "2026-12-24T09:44:06.000Z",
-   "updatedAt": "2026-12-24T10:38:33.332Z"
+   "latestTimestamp": "2026-12-24T12:28:00.000Z",
+   "updatedAt": "2026-12-24T13:12:00.631Z"
   },
   {
    "key": "article-facts",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-583a82b71416a2",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-24T12:28:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "My dream doubles partner? … Right now, it's got to be Roger Federer.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/novak-djokovic-no-doubt-carlos-alcaraz-and-aryna-sabalenka-agree-on-tennis-goat-debate",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his dream doubles partner",
+   "setting": "in a television interview alongside Aryna Sabalenka",
+   "sourceHash": "60b90bd1b73784d9",
+   "publishedAt": "2026-12-24T13:12:00.631Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-8ffe4e7b57a4c2",
    "type": "quote",
@@ -1347,26 +1379,6 @@
    "sourceHash": "ab926f78c39b9379",
    "publishedAt": "2026-12-22T01:43:01.709Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18139440580810413",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "55163",
-   "player": "Kjaer",
-   "timestamp": "2026-12-20T17:16:08+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Offseason work. Soon time to take a Christmas break and be ready to fly to Australia",
-   "originalText": "Offseason work. Soon time to take a Christmas break and be ready to fly to Australia🇦🇺🦘\n\n#offseason #downunder \n\n📸 piattitenniscenter",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhLawQDCDyc/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "c6a0b6101f201fbc",
-   "publishedAt": "2026-12-20T19:47:32.557Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
