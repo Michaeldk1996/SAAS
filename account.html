@@ -135,9 +135,16 @@
 
   /* ---------- content column ---------- */
   #loadwrap{ display:flex; justify-content:center; padding:120px; color:var(--text-label); font-size:14px; }
-  .ac-main{ padding:34px 44px 80px; max-width:1088px; margin:0 auto; }
+  .ac-main{ padding:30px 40px 70px; max-width:1360px; margin:0; }
+  .ac-main > .sfh{ margin-bottom:18px; }
+  /* the shared 35b page header (app-shell.md), as on every app page */
+  .sfh{ display:flex; align-items:center; justify-content:space-between; gap:28px; padding:18px 26px; margin:0; border:0; border-radius:12px;
+    background:var(--card); box-shadow:var(--top-light); box-sizing:border-box; line-height:normal; font-family:var(--font-words); color:var(--text); }
+  .sfh__text{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .sfh__title{ margin:0; font-family:var(--font-words); font-size:24px; font-weight:800; letter-spacing:-0.015em; line-height:1.1; color:var(--text); }
+  .sfh__sub{ margin:0; max-width:none; font-family:var(--font-words); font-size:13px; font-weight:400; line-height:normal; color:var(--text-soft); }
   /* ONE PANEL: the section list sits inside the box; one section shows at a time */
-  .ac-grid{ display:grid; grid-template-columns:232px minmax(0,1fr); min-height:580px; background:var(--card); border-radius:16px;
+  .ac-grid{ display:grid; grid-template-columns:248px minmax(0,1fr); min-height:560px; background:var(--card); border-radius:12px;
     box-shadow:var(--top-light); }
   .ac-side{ display:flex; flex-direction:column; padding:20px 14px; border-right:1px solid var(--line); min-width:0; }
   .ac-who{ display:flex; align-items:center; gap:11px; padding:4px 8px 18px; min-width:0; }
@@ -148,28 +155,37 @@
   .ac-nav a{ padding:9px 12px; border-radius:8px; font-size:13px; font-weight:600; color:var(--text-label); white-space:nowrap; cursor:pointer; }
   .ac-nav a:hover{ color:var(--text); }
   .ac-nav a.on{ background:var(--inner); color:var(--text); font-weight:700; }
-  .ac-col{ padding:28px 32px 30px; min-width:0; }
+  .ac-col{ padding:26px 30px 30px; min-width:0; }
   .ac-col > section{ display:none; }
   .ac-col > section.cur{ display:block; }
   .ac-col .card{ background:none; border:0; border-radius:0; padding:0; margin:0; }
   .grp-h{ margin:0; font-size:19px; font-weight:800; letter-spacing:-.01em; padding-bottom:4px; color:var(--text); }
   .blk + .blk{ margin-top:30px; }
+  /* each tab = two tiles side by side (nested panel: card tone + 1px edge) */
+  .ac-two{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; margin-top:20px; align-items:stretch; }
+  .ac-two > .blk, .ac-two > .tile{ margin:0; }
+  .ac-col .tile{ border:1px solid var(--edge-6); border-radius:12px; padding:18px 20px 16px; }
+  .tile .row{ flex-wrap:wrap; row-gap:12px; } .tile .row-l{ flex:1 1 200px; } .tile .row-r{ flex:0 1 auto; max-width:100%; flex-wrap:wrap; }
+  .tile .blk + .blk{ margin-top:0; border-top:1px solid var(--line); }
+  .tile .plan-in{ flex-direction:column; align-items:flex-start; gap:16px; } .tile .plan-desc{ max-width:none; }
+  .tile .prof{ flex-wrap:wrap; }
+  /* Preferences: its two settings are the two tiles */
+  #sec-prefs{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; margin-top:20px; }
+  #sec-prefs > .row{ border:1px solid var(--edge-6); border-radius:12px; padding:18px 20px; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:16px; }
+  #sec-prefs .rl{ font-size:15px; font-weight:700; } #sec-prefs .rs{ margin-top:5px; }
+  #sec-prefs .row-r{ flex-wrap:wrap; } #sec-prefs .tz-block{ width:100%; max-width:360px; }
   .blk .card-h{ font-size:15px; font-weight:700; padding-bottom:12px; border-bottom:1px solid var(--line); }
   .blk.nohead > .card-h{ display:none; }
-  .blk.nohead + .blk.nohead{ margin-top:0; border-top:1px solid var(--line); }   /* Account: one list of rows */
   .blk .row:last-of-type{ border-bottom:none; }
   .sec-sub{ margin:0 0 6px; font-size:13.5px; color:var(--text-label); padding-bottom:14px; border-bottom:1px solid var(--line); }
   .ac-col .prof{ padding:16px 0 2px; } .ac-col .plan-in{ padding:16px 0 2px; }
   .plan-in{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
   .btn:focus-visible, .tog:focus-visible, .ac-nav a:focus-visible, .dd-btn:focus-visible, .seg:focus-visible{ outline:1px solid var(--edge-24); outline-offset:2px; }
-  #tab-account .row{ padding-bottom:16px; border-bottom:none; }
-  #sec-account .row + .row{ border-top:1px solid var(--line); }
+  #tab-account .row{ border-bottom:none; }
+  #sec-account .row + .row, #sec-support{ border-top:1px solid var(--line); }
+  #sec-notif{ margin-top:20px; }
   .msg:empty{ display:none; }   /* no reserved blank line under a card */
  /* card content column = 820px (export), left inset unchanged */
-  .ac-back{ display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--text-label); margin-bottom:20px; }
-  .ac-back:hover{ color:var(--text-label); }
-  .ac-h1{ margin:0 0 6px; font-size:29px; font-weight:800; letter-spacing:-0.015em; color:var(--text); }
-  .ac-sub{ margin:0 0 26px; font-size:13.5px; color:var(--text-label); }
 
   .card{ background:var(--card); border:1px solid var(--sf-border-hover); border-radius:12px; padding:20px 22px; margin-bottom:20px; } /* export: brand-tint border, 22px h-pad, 20px inter-card gap (single-counted) */
   .card.hoverable:hover{ border-color:var(--sf-border-hover); }
@@ -178,7 +194,7 @@
   .row{ display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); }
   .row:last-child{ border-bottom:none; padding-bottom:2px; }
   .row-l{ min-width:0; }
-  .row-l .rl{ font-size:13px; color:var(--text); }
+  .row-l .rl{ font-size:13.5px; font-weight:600; color:var(--text); }
   .row-l .rs{ font-size:13px; color:var(--text-label); margin-top:3px; }
   .row-r{ flex:none; display:flex; align-items:center; gap:12px; }
 
@@ -327,9 +343,10 @@
     .ac-nav{ flex-direction:row; overflow-x:auto; scrollbar-width:none; }
     .ac-col{ padding:20px 18px 24px; }
     .plan-in{ flex-wrap:wrap; }
+    .ac-two, #sec-prefs{ grid-template-columns:minmax(0,1fr); }
   }
   @media (max-width:820px){
-    .ac-main{ padding:24px 18px 60px; }
+    .ac-main{ padding:20px 14px 60px; }
     .row{ flex-wrap:wrap; gap:12px; } .row-l{ flex:1 1 180px; } .row-r{ flex-wrap:wrap; }   /* a switch stays beside its label; a wide control drops under it */
     .prof{ flex-wrap:wrap; } .prof-em{ overflow-wrap:anywhere; }
     .tz-block{ width:100%; max-width:none; }
@@ -416,9 +433,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
 <!-- ===== CONTENT COLUMN ===== -->
 <main class="ac-main" id="acMain" style="display:none;">
-  <a class="ac-back" href="./">‹ Back to matches</a>
-  <h1 class="ac-h1">Account settings</h1>
-  <p class="ac-sub">Manage your profile, plan, preferences and alerts.</p>
+  <header class="sfh"><div class="sfh__text"><h1 class="sfh__title">Account settings</h1><p class="sfh__sub">Manage your profile, plan, preferences and alerts.</p></div></header>
 
   <div class="ac-grid">
   <div class="ac-side">
@@ -432,7 +447,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   <section id="tab-profile">
     <h2 class="grp-h">Profile & plan</h2>
     <p class="sec-sub">Your name, picture and subscription.</p>
-  <div class="card blk nohead" id="sec-profile">
+  <div class="ac-two">
+  <div class="card blk tile" id="sec-profile">
     <div class="card-h">Profile</div>
     <div class="prof">
       <div class="prof-id">
@@ -462,7 +478,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </div>
 
   <!-- PLAN -->
-  <div class="card blk" id="sec-plan">
+  <div class="card blk tile" id="sec-plan">
     <div class="card-h">Plan</div>
     <div class="plan-in">
       <div>
@@ -474,6 +490,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </div>
 
   <!-- PREFERENCES -->
+  </div>
   </section>
   <section id="tab-prefs">
     <h2 class="grp-h">Preferences</h2>
@@ -524,33 +541,37 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   <section id="tab-alerts">
     <h2 class="grp-h">Alerts</h2>
     <p class="sec-sub">What we tell you about, in the app and on Telegram.</p>
-  <div class="card blk" id="sec-notif">
+  <div class="card blk tile" id="sec-notif">
     <div class="card-h">Picks</div>
     <div id="notifList"></div>
     <div class="msg" id="notifMsg"></div>
   </div>
 
+  <div class="ac-two">
   <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp+ — the member's bookmakers and drop size, sent to his Telegram -->
-  <div class="card blk" id="dropCard">
+  <div class="card blk tile" id="dropCard">
     <div class="card-h">Dropping odds alerts</div>
     <div id="dropBody"></div>
     <div class="msg" id="dropMsg"></div>
   </div>
 
   <!-- MTO ALERTS (owner 2026-12-07): Sharp+ — each medical timeout for the tours the member ticks, sent by the same bot -->
-  <div class="card blk" id="mtoCard">
+  <div class="card blk tile" id="mtoCard">
     <div class="card-h">MTO alerts</div>
     <div id="mtoBody"></div>
     <div class="msg" id="mtoMsg"></div>
   </div>
 
   <!-- SECURITY -->
+  </div>
   </section>
   <section id="tab-account">
     <h2 class="grp-h">Account</h2>
-    <p class="sec-sub">Password, help, and leaving.</p>
-  <div class="card blk nohead" id="sec-security">
-    <div class="card-h">Security</div>
+    <p class="sec-sub">Password, help, signing out and closing the account.</p>
+  <div class="ac-two">
+  <div class="tile">
+  <div class="card blk " id="sec-security">
+    <div class="card-h">Security &amp; support</div>
     <div class="row">
       <div class="row-l">
         <div class="rl">Password</div>
@@ -583,9 +604,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     </div>
   </div>
 
+  </div>
   <!-- ACCOUNT: sign out + delete -->
-  <div class="card blk nohead" id="sec-account">
-    <div class="card-h">Account</div>
+  <div class="card blk tile" id="sec-account">
+    <div class="card-h">Sign out or delete</div>
     <div class="row">
       <div class="row-l"><div class="rl">Sign out</div><div class="rs">On this device only.</div></div>
       <div class="row-r"><button class="btn neutral" id="signOutBtn"><svg viewBox="0 0 20 20"><path d="M12 4H6a2 2 0 00-2 2v8a2 2 0 002 2h6"/><path d="M9.5 10h7M14 7l3 3-3 3"/></svg> Sign out</button></div>
@@ -602,6 +624,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         <button class="btn neutral" id="delCancel">Cancel</button>
       </div>
     </div>
+  </div>
   </div>
   </div>
   </section>
