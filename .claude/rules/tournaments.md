@@ -50,6 +50,10 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   builder takes `draws-archive.json`'s tournaments as targets too, exempt from the 28-day scope, so the Draw tab and the
   phone app can show Points for every finished draw they list. **Test:** is an event in `draws-archive.json` missing from
   `points-to-defend.json` `events`? Then it is wrong — `tools/test-points-to-defend.js` (+ mutant A).
+- **An api-tennis refusal is a failed fetch, never an edition** (2026-12-24): HTTP 200 with `error`, or rows without
+  `event_key` (the unpaid-account answer, code 1006), fails `fetch-edition.js`; the event reads `fetch-failed` and the run
+  commits nothing. **Test:** does a refused answer ever become "no prior edition"? Then it is wrong
+  (`tools/test-points-to-defend.js` F1).
 - **Points to defend follows the ATP 52-week rule:** points leave the ranking 52 weeks after they were earned (the builder's
   `dropDate`). An edition that starts after that date (moved later in the calendar) has nothing left to defend: the line says
   "already dropped on <date>, 52 weeks after they were earned", the total is 0, no player falls, and today's ranking is never

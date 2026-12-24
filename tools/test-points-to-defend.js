@@ -283,6 +283,15 @@ check('C5 output schema: top-level keys, index aliases, row fields', () => {
   const r = doc.events['almaty-2026'].rows[0];
   for (const f of ['order', 'playerKey', 'name', 'apiName', 'country', 'rank', 'result', 'resultBadge', 'qualRound', 'qualified', 'll', 'mainPoints', 'qualifyingPoints', 'points', 'pointsComplete', 'dropDate', 'status', 'statusBasis', 'statusInferred']) ok(f in r, 'row lacks ' + f);
 });
+check('F1 an api-tennis refusal (HTTP 200, error 1006) is a failed fetch, never an edition (24 Dec 2026: it wiped every list)', () => {
+  const { editionRows } = require('./points-to-defend/fetch-edition.js');
+  const refuse = (j) => { try { editionRows(j); return false; } catch (e) { return true; } };
+  ok(refuse({ error: '1', result: [{ param: null, msg: 'Please make the payment for your account!', cod: 1006 }] }), 'the unpaid-account answer was read as an edition');
+  ok(refuse({ success: 1, result: [{ msg: 'x' }] }), 'a row with no event_key was read as a fixture');
+  ok(refuse({ success: 1 }), 'an answer with no result was read as an edition');
+  eq(editionRows({ success: 1, result: [{ event_key: '1' }] }).length, 1); // control: a real fixture passes
+  eq(editionRows({ success: 1, result: [] }).length, 0);                    // control: an edition with no fixtures is not a failure
+});
 
 console.log(`\n${n - fails}/${n} checks passed`);
 if (fails) { console.log(`test-points-to-defend: ${fails} FAILED`); process.exit(1); }
