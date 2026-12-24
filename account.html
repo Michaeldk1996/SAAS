@@ -152,12 +152,18 @@
   .ac-col > section{ display:none; }
   .ac-col > section.cur{ display:block; }
   .ac-col .card{ background:none; border:0; border-radius:0; padding:0; margin:0; }
-  .ac-col .card-h{ font-size:19px; font-weight:800; letter-spacing:-.01em; padding-bottom:4px; border-bottom:0; }
+  .grp-h{ margin:0; font-size:19px; font-weight:800; letter-spacing:-.01em; padding-bottom:4px; color:var(--text); }
+  .blk + .blk{ margin-top:30px; }
+  .blk .card-h{ font-size:15px; font-weight:700; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .blk.nohead > .card-h{ display:none; }
+  .blk.nohead + .blk.nohead{ margin-top:0; border-top:1px solid var(--line); }   /* Account: one list of rows */
+  .blk .row:last-of-type{ border-bottom:none; }
   .sec-sub{ margin:0 0 6px; font-size:13.5px; color:var(--text-label); padding-bottom:14px; border-bottom:1px solid var(--line); }
-  .ac-col .prof, .ac-col .plan-in{ padding:16px 0 2px; }
+  .ac-col .prof{ padding:16px 0 2px; } .ac-col .plan-in{ padding:16px 0 2px; }
   .plan-in{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
   .btn:focus-visible, .tog:focus-visible, .ac-nav a:focus-visible, .dd-btn:focus-visible, .seg:focus-visible{ outline:1px solid var(--edge-24); outline-offset:2px; }
-  #sec-account .row:nth-of-type(2), #sec-security .row{ border-bottom:none; padding-bottom:2px; }
+  #tab-account .row{ padding-bottom:16px; border-bottom:none; }
+  #sec-account .row + .row{ border-top:1px solid var(--line); }
   .msg:empty{ display:none; }   /* no reserved blank line under a card */
  /* card content column = 820px (export), left inset unchanged */
   .ac-back{ display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--text-label); margin-bottom:20px; }
@@ -418,14 +424,16 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   <div class="ac-side">
     <div class="ac-who"><span class="avatar" id="whoAvatar">–</span><div style="min-width:0"><div class="ac-who-nm" id="whoName">—</div><div class="ac-who-pl" id="whoPlan">—</div></div></div>
     <nav class="ac-nav" id="acNav" aria-label="Settings sections">
-      <a href="#sec-profile">Profile</a><a href="#sec-plan">Plan</a><a href="#sec-prefs">Preferences</a><a href="#sec-notif">Notifications</a><a href="#dropCard">Dropping odds alerts</a><a href="#mtoCard">MTO alerts</a><a href="#sec-security">Security</a><a href="#sec-support">Support</a><a href="#sec-account">Account</a>
+      <a href="#tab-profile">Profile &amp; plan</a><a href="#tab-prefs">Preferences</a><a href="#tab-alerts">Alerts</a><a href="#tab-account">Account</a>
     </nav>
   </div>
   <div class="ac-col">
   <!-- PROFILE -->
-  <section class="card hoverable" id="sec-profile">
+  <section id="tab-profile">
+    <h2 class="grp-h">Profile & plan</h2>
+    <p class="sec-sub">Your name, picture and subscription.</p>
+  <div class="card blk nohead" id="sec-profile">
     <div class="card-h">Profile</div>
-    <p class="sec-sub">Your name and picture.</p>
     <div class="prof">
       <div class="prof-id">
         <span class="avatar" id="pAvatar">–</span>
@@ -451,12 +459,11 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         <span class="msg" id="profMsg"></span>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- PLAN -->
-  <section class="card hoverable" id="sec-plan">
+  <div class="card blk" id="sec-plan">
     <div class="card-h">Plan</div>
-    <p class="sec-sub">What your subscription includes.</p>
     <div class="plan-in">
       <div>
         <div class="plan-name"><span id="planName">Free plan</span><span class="pill-current">Current</span></div>
@@ -464,12 +471,15 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       </div>
       <div class="plan-acts" id="planActs"></div>
     </div>
-  </section>
+  </div>
 
   <!-- PREFERENCES -->
-  <section class="card hoverable" id="sec-prefs">
-    <div class="card-h">Preferences</div>
+  </section>
+  <section id="tab-prefs">
+    <h2 class="grp-h">Preferences</h2>
     <p class="sec-sub">How prices and times show.</p>
+  <div class="card blk nohead" id="sec-prefs">
+    <div class="card-h">Preferences</div>
     <div class="row">
       <div class="row-l">
         <div class="rl">Odds format</div>
@@ -507,36 +517,40 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- NOTIFICATIONS -->
-  <section class="card hoverable" id="sec-notif">
-    <div class="card-h">Notifications</div>
-    <p class="sec-sub">What we tell you about.</p>
+  </section>
+  <section id="tab-alerts">
+    <h2 class="grp-h">Alerts</h2>
+    <p class="sec-sub">What we tell you about, in the app and on Telegram.</p>
+  <div class="card blk" id="sec-notif">
+    <div class="card-h">Picks</div>
     <div id="notifList"></div>
     <div class="msg" id="notifMsg"></div>
-  </section>
+  </div>
 
   <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp+ — the member's bookmakers and drop size, sent to his Telegram -->
-  <section class="card hoverable" id="dropCard">
+  <div class="card blk" id="dropCard">
     <div class="card-h">Dropping odds alerts</div>
-    <p class="sec-sub">Telegram messages when a price falls.</p>
     <div id="dropBody"></div>
     <div class="msg" id="dropMsg"></div>
-  </section>
+  </div>
 
   <!-- MTO ALERTS (owner 2026-12-07): Sharp+ — each medical timeout for the tours the member ticks, sent by the same bot -->
-  <section class="card hoverable" id="mtoCard">
+  <div class="card blk" id="mtoCard">
     <div class="card-h">MTO alerts</div>
-    <p class="sec-sub">Telegram messages on medical timeouts.</p>
     <div id="mtoBody"></div>
     <div class="msg" id="mtoMsg"></div>
-  </section>
+  </div>
 
   <!-- SECURITY -->
-  <section class="card hoverable" id="sec-security">
+  </section>
+  <section id="tab-account">
+    <h2 class="grp-h">Account</h2>
+    <p class="sec-sub">Password, help, and leaving.</p>
+  <div class="card blk nohead" id="sec-security">
     <div class="card-h">Security</div>
-    <p class="sec-sub">Keep your account safe.</p>
     <div class="row">
       <div class="row-l">
         <div class="rl">Password</div>
@@ -555,12 +569,11 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- SUPPORT -->
-  <section class="card hoverable" id="sec-support">
+  <div class="card blk nohead" id="sec-support">
     <div class="card-h">Support</div>
-    <p class="sec-sub">We are one email away.</p>
     <div class="row">
       <div class="row-l">
         <div class="rl">Need a hand?</div>
@@ -568,12 +581,11 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       </div>
       <div class="row-r"><a class="btn" href="mailto:management@stennisfy.com">Email support</a></div>
     </div>
-  </section>
+  </div>
 
   <!-- ACCOUNT: sign out + delete -->
-  <section class="card hoverable" id="sec-account">
+  <div class="card blk nohead" id="sec-account">
     <div class="card-h">Account</div>
-    <p class="sec-sub">Leave this device or close the account.</p>
     <div class="row">
       <div class="row-l"><div class="rl">Sign out</div><div class="rs">On this device only.</div></div>
       <div class="row-r"><button class="btn neutral" id="signOutBtn"><svg viewBox="0 0 20 20"><path d="M12 4H6a2 2 0 00-2 2v8a2 2 0 002 2h6"/><path d="M9.5 10h7M14 7l3 3-3 3"/></svg> Sign out</button></div>
@@ -590,6 +602,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         <button class="btn neutral" id="delCancel">Cancel</button>
       </div>
     </div>
+  </div>
   </div>
   </section>
   </div>
@@ -942,6 +955,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   });
   /* ---------- one panel: the list picks the section ---------- */
   function showSec(id){
+    try { var inner = id && document.querySelector(id), g = inner && inner.closest('.ac-col > section'); if(g) id = '#'+g.id; } catch(e){ id = ''; }
     var links=[].slice.call(document.querySelectorAll('#acNav a')), cur=null;
     links.forEach(function(a){ var t=document.querySelector(a.getAttribute('href')), gone=!t || t.style.display==='none';
       a.style.display = gone ? 'none' : ''; if(!gone && (a.getAttribute('href')===id || !cur && !id)) cur=a; });
