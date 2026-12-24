@@ -246,7 +246,7 @@ function alertMembersHtml(doc, blocks){
   h+='<div class="detail">Flagged = the account was linked to 2 or more Telegram accounts in the last 30 days. Block stops every Telegram alert for the member within about 5 minutes; it does not change the plan.</div>';
   h+='<table><thead><tr><th>Member</th><th>Plan</th><th>Dropping odds</th><th>MTO</th><th>Linked since</th><th class="num">Sent 7d</th><th class="num">Links 30d</th><th class="num">Telegram accounts 30d</th><th></th></tr></thead><tbody>';
   ms.forEach(m=>{ const bl=!!blocks[m.uid];
-    h+='<tr><td>'+esc(m.name||'—')+'<div class="detail">'+esc(m.email||m.uid)+'</div></td><td>'+esc(m.plan||'free')+'</td>'
+    h+='<tr><td>'+esc(m.name||'—')+'<div class="detail">'+esc(m.email||m.uid)+'</div></td><td>'+(({pro:'Sharp+','9':'Sharp+',edge:'Sharp'})[m.plan]||'Free')+'</td>'
       +'<td>'+yes(m.linked,m.paused)+'</td><td>'+yes(m.mtoLinked,m.mtoPaused)+'</td><td>'+day(m.linkedAt||m.mtoLinkedAt)+'</td>'
       +'<td class="num">'+(+m.sent7||0)+'</td><td class="num">'+(+m.links30||0)+'</td>'
       +'<td class="num">'+(m.flagged?'<span class="pill bad">'+(+m.accounts30)+' · shared?</span>':(+m.accounts30||0))+'</td>'

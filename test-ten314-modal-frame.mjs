@@ -335,5 +335,5 @@ test('review item 5: a completed match keeps the header strip with the card-book
   assert.match(o, /\} else if \(m\.finalScore\) \{[\s\S]*?const v = _mcCardCloseOf\(m, who\);/);
   assert.ok(!/classList\.toggle\('done'/.test(o) && !/amatchup-center\.done/.test(HTML), 'the strip is never hidden');
   assert.match(HTML, /if \(label\) label\.textContent = 'Sign in';[\s\S]{0,220}if \(avatar\) avatar\.style\.display = 'none';\s*if \(plan\) plan\.style\.display = 'none';/);
-  assert.match(HTML, /if \(avatar\)\{ avatar\.textContent = initials \|\| 'A'; avatar\.style\.display = ''; \}\s*if \(plan\) plan\.style\.display = '';/, 'signed in restores both');
+  assert.match(HTML, /if \(avatar\)\{ avatar\.textContent = u\.photoURL \? '' : \(initials \|\| 'A'\); avatar\.style\.display = '';[^\n]*\n[^\n]*\}[^\n]*\s*if \(plan\) plan\.style\.display = '';/, 'signed in restores both');
 });

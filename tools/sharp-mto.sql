@@ -214,19 +214,26 @@ $$;
 -- chats included). One person has one Telegram account, so 2+ is the sharing signal. service_role only: the member
 -- sync writes it to Firestore admin/alertTracker, which only the founder reads (firestore.rules). No chat id leaves.
 create or replace function public.sharp_tracker() returns jsonb
-language sql stable security definer set search_path = public, sharp_bot as $$
-  select coalesce(jsonb_agg(jsonb_build_object(
+language plpgsql stable security definer set search_path = public, sharp_bot as $$
+declare bk jsonb := '{}'::jsonb;
+begin
+  -- book drops are their own file (tools/sharp-book-drops.sql): counted when installed
+  if to_regclass('sharp_bot.book_deliveries') is not null then
+    execute $q$select coalesce(jsonb_object_agg(uid, n), '{}'::jsonb) from (select uid, count(*) n from sharp_bot.book_deliveries
+                where status = 'queued' and created_at > now() - interval '7 days' group by uid) x$q$ into bk;
+  end if;
+  return (select coalesce(jsonb_agg(jsonb_build_object(
     'uid', m.uid, 'linked', m.chat_id is not null, 'paused', m.tg_paused, 'linkedAt', m.linked_at,
     'mtoLinked', m.mto_chat_id is not null, 'mtoPaused', m.mto_paused, 'mtoLinkedAt', m.mto_linked_at,
     'sent7', (select count(*) from sharp_bot.deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days')
-           + (select count(*) from sharp_bot.book_deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days')
-           + (select count(*) from sharp_bot.mto_deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days'),
+           + (select count(*) from sharp_bot.mto_deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days')
+           + coalesce((bk ->> m.uid)::int, 0),
     'links30', (select count(*) from sharp_bot.links l where l.uid = m.uid and l.at > now() - interval '30 days'),
     'accounts30', (select count(distinct t.c) from (
         select l.chat_id c from sharp_bot.links l where l.uid = m.uid and l.at > now() - interval '30 days'
         union select m.chat_id union select m.mto_chat_id) t where t.c is not null))), '[]'::jsonb)
-    from sharp_bot.members m
-$$;
+    from sharp_bot.members m);
+end $$;
 revoke all on function public.sharp_tracker() from public;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on function public.sharp_tracker() from anon, authenticated'; end if;
