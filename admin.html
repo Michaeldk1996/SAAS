@@ -172,10 +172,11 @@ async function boot(){
     + '<section class="tab" id="tab2"></section>'
     + '<section class="tab" id="tab3"></section>'
     + '<section class="tab" id="tab4"></section>'
-    + '<section class="tab" id="tab5"></section>';
+    + '<section class="tab" id="tab5"></section>'
+    + '<section class="tab" id="tab6"></section>';
   const tabs = [
     ['tab1','1 · Live board'],['tab2','2 · Performance log'],['tab3','3 · Summary'],
-    ['tab4','4 · Value-flag history'],['tab5','5 · Model state'],
+    ['tab4','4 · Value-flag history'],['tab5','5 · Model state'],['tab6','6 · Alert members'],
   ];
   const nav = document.getElementById('tabs');
   tabs.forEach(([id,label],i)=>{
@@ -211,6 +212,46 @@ async function boot(){
   renderSection3();
   renderSection4();
   renderSection5();
+  renderAlertMembers();
+}
+
+// ---- Section 6: Alert members (owner 2026-12-24) --------------------------
+// Who uses the Telegram bots, and the block switch. admin/alertTracker is written by the member sync every ~5 min
+// (tools/sharp-members-sync.mjs); admin/alertBlocks is written here and read by that sync. Founder-only (firestore.rules).
+async function renderAlertMembers(){
+  const el=document.getElementById('tab6');
+  try{
+    await Stennisfy.ready();
+    const col=firebase.firestore().collection('admin');
+    const [t,b]=await Promise.all([col.doc('alertTracker').get(), col.doc('alertBlocks').get()]);
+    el.innerHTML=alertMembersHtml(t.exists?t.data():null, ((b.exists&&b.data())||{}).uids||{});
+    el.querySelectorAll('[data-block]').forEach(btn=>{ btn.onclick=async()=>{
+      const uid=btn.getAttribute('data-block'), on=btn.getAttribute('data-on')==='1';
+      if(!confirm((on?'Unblock ':'Block ')+btn.getAttribute('data-name')+'? '+(on?'Alerts resume':'All Telegram alerts stop')+' within about 5 minutes.')) return;
+      btn.disabled=true;
+      await col.doc('alertBlocks').set({ uids: { [uid]: on ? firebase.firestore.FieldValue.delete() : { at: new Date().toISOString() } } }, { merge:true });
+      renderAlertMembers();
+    }; });
+  }catch(e){ el.innerHTML='<div class="err">Alert members unavailable: '+esc(e.message)+'</div>'; }
+}
+// Pure (no DOM): the tracker doc + the block list → the tab's HTML. The block list wins over the tracker's own copy,
+// so a click shows at once although the sync has not run yet.
+function alertMembersHtml(doc, blocks){
+  if(!doc||!Array.isArray(doc.members)) return '<div class="card"><div class="hd"><div class="title">Alert members</div><div><span class="pill dim">no tracker yet</span></div></div></div>';
+  const ms=doc.members, n=f=>ms.filter(f).length;
+  const yes=(on,paused)=>on?(paused?'<span class="pill warn">paused</span>':'<span class="pill good">linked</span>'):'<span class="pill dim">not linked</span>';
+  const day=ts=>ts?esc(String(ts).slice(0,10)):'—';
+  let h='<div class="card open"><div class="hd"><div class="title">Alert members</div><div class="sub">'+ms.length+' with alert settings · '
+    + n(m=>m.linked)+' linked to Dropping odds · '+n(m=>m.mtoLinked)+' linked to MTO · '+n(m=>blocks[m.uid])+' blocked · '+n(m=>m.flagged)+' flagged · updated '+esc(fmtTs(doc.at))+'</div></div><div class="body">';
+  h+='<div class="detail">Flagged = the account was linked to 2 or more Telegram accounts in the last 30 days. Block stops every Telegram alert for the member within about 5 minutes; it does not change the plan.</div>';
+  h+='<table><thead><tr><th>Member</th><th>Plan</th><th>Dropping odds</th><th>MTO</th><th>Linked since</th><th class="num">Sent 7d</th><th class="num">Links 30d</th><th class="num">Telegram accounts 30d</th><th></th></tr></thead><tbody>';
+  ms.forEach(m=>{ const bl=!!blocks[m.uid];
+    h+='<tr><td>'+esc(m.name||'—')+'<div class="detail">'+esc(m.email||m.uid)+'</div></td><td>'+esc(m.plan||'free')+'</td>'
+      +'<td>'+yes(m.linked,m.paused)+'</td><td>'+yes(m.mtoLinked,m.mtoPaused)+'</td><td>'+day(m.linkedAt||m.mtoLinkedAt)+'</td>'
+      +'<td class="num">'+(+m.sent7||0)+'</td><td class="num">'+(+m.links30||0)+'</td>'
+      +'<td class="num">'+(m.flagged?'<span class="pill bad">'+(+m.accounts30)+' · shared?</span>':(+m.accounts30||0))+'</td>'
+      +'<td>'+(bl?'<span class="pill bad">blocked</span> ':'')+'<button data-block="'+esc(m.uid)+'" data-on="'+(bl?1:0)+'" data-name="'+esc(m.name||m.email||m.uid)+'">'+(bl?'Unblock':'Block')+'</button></td></tr>'; });
+  return h+'</tbody></table></div></div>';
 }
 
 function matchList(model){

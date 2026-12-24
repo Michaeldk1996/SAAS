@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Core = require('../sharp-drops-core.js');
-const { rowFor, adminUids } = await import('./sharp-members-sync.mjs');
+const { rowFor, adminUids, trackerRows } = await import('./sharp-members-sync.mjs');
 let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { if (ok) { pass++; console.log('  PASS ', name); } else { fail++; console.log('  FAIL ', name, detail); } };
 
@@ -48,6 +48,14 @@ check('admin uids read from admin-config.js', admins.length >= 1 && admins.inclu
 const doc = { displayName: 'X', sharpDrops: { v: 1, linkCode: 'SFY-ABC234', settings: { levels: ['ATP'] }, tz: 'UTC' } };
 check('beta: a non-admin is never written', rowFor('someone', doc, admins, true) === null);
 check('beta: the admin is written, settings normalized', rowFor(admins[0], doc, admins, true)?.levels?.join() === 'ATP');
+{ // the founder's block (owner 2026-12-24): every alert kind off, even for a paying member; the row is still written
+  const paid = { ...doc, plan: 'pro', sharpDrops: { ...doc.sharpDrops, dropAlerts: { enabled: true, books: ['Pinnacle'] }, mtoAlerts: { enabled: true, tours: ['ATP'] } } };
+  const on = rowFor('someone', paid, admins, false), off = rowFor('someone', paid, admins, false, Date.now(), true);
+  check('block: a paying member has his alerts on without it (control)', on && on.dropEnabled === true && on.mtoEnabled === true, on);
+  check('block: every alert kind is off, the row and its link code stay', off && off.enabled === false && off.dropEnabled === false && off.mtoEnabled === false && off.linkCode === on.linkCode, off);
+  const t = trackerRows([{ uid: 'a', accounts30: 1, sent7: 9 }, { uid: 'b', accounts30: 3, sent7: 1 }], [['b', { name: 'B', email: 'b@x.test', plan: 'pro' }]], { b: { at: 'x' } });
+  check('tracker: flagged (2+ Telegram accounts) first, with who it is and the block', t[0].uid === 'b' && t[0].flagged && t[0].blocked && t[0].email === 'b@x.test' && t[1].flagged === false && t[1].plan === 'free', t);
+}
 check('beta off: a member is written', rowFor('someone', doc, admins, false)?.uid === 'someone');
 // owner 2026-12-09: the member's Account odds format reaches the Telegram prices; anything else is decimal
 check('sync: the Account odds format is written', rowFor(admins[0], { ...doc, oddsFormat: 'fractional' }, admins, true)?.oddsFormat === 'fractional'

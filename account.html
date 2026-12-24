@@ -889,6 +889,16 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   // two bots (owner 2026-12-09): Dropping odds alerts + Sharp drops from @StennisfyBot, MTO alerts from @StennisfyMTOBot
   var ALERTS_BOT = 'StennisfyBot', MTO_BOT = 'StennisfyMTOBot';
   function tgOpen(c, bot){ return c ? '<a class="btn" href="https://t.me/'+(bot || ALERTS_BOT)+'?start='+encodeURIComponent(c)+'" target="_blank" rel="noopener">Open in Telegram</a>' : ''; }
+  // owner 2026-12-24: a code links ONE chat per bot (the bot refuses it afterwards), so a member who moves to another
+  // Telegram account makes a new one here; and the founder's block (admin page) is said plainly on both cards
+  var relink = {}, sdBlocked = false;
+  function newCode(which, render){
+    relink[which] = true;
+    Stennisfy.updateProfile({ sharpDrops: { linkCode: DC.newCode(), tz: dropZone() } })
+      .then(function(u){ user = u; render(); }).catch(function(){ relink[which] = false; render(); });
+  }
+  function blockedRow(){ return dropRow('Alerts switched off', 'Telegram alerts are switched off for this account. Questions? Email management@stennisfy.com.',
+    '<a class="btn" href="mailto:management@stennisfy.com">Email support</a>'); }
   function dropRow(l, sub, r){ return '<div class="row"><div class="row-l"><div class="rl">'+l+'</div><div class="rs">'+sub+'</div></div><div class="row-r">'+r+'</div></div>'; }
   function renderDrop(open){
     if(!DC){ $('dropCard').style.display='none'; return; }
@@ -897,13 +907,16 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
+    if(user.sharpDrops && user.sharpDrops.blocked) sdBlocked = true;
+    if(sdBlocked){ $('dropBody').innerHTML = blockedRow(); return; }
     var st = dropSet(), c = dropCode();
     if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
     var tg = dropTg || {};
-    var state = tg.linked ? (tg.paused ? 'Paused: send /start to @'+ALERTS_BOT+' to resume.' : 'Linked to @'+ALERTS_BOT+'. Send /stop to the bot to pause.')
-                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes about a minute.';
+    var showCode = !tg.linked || relink.drop;
+    var state = relink.drop ? 'New code. Send it to @'+ALERTS_BOT+' from the Telegram account that should get the alerts. It works once.' : tg.linked ? (tg.paused ? 'Paused: send /start to @'+ALERTS_BOT+' to resume.' : 'Linked to @'+ALERTS_BOT+'. Send /stop to the bot to pause.')
+                          : 'Tap Open in Telegram, then Start. Or send this message to @'+ALERTS_BOT+'. Linking takes about a minute. The code works once.';
     $('dropBody').innerHTML =
-        dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+        dropRow('Telegram', state, !showCode ? '<button type="button" class="btn" id="dropNew">New code</button>' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                                     + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
       + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" role="switch" tabindex="0" aria-checked="'+st.enabled+'" aria-label="Dropping odds alerts" id="dropTog"><span class="knob"></span></span>')
       + dropRow('Bookmakers', 'Pinnacle is on by default. Add prediction markets to get their drops too.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books, DC.DROP_BOOK_LABEL))
@@ -913,6 +926,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(open && $(open)) $(open).classList.add('open');
     $('dropTog').onclick = function(){ var n = dropSet(); n.enabled = !n.enabled; dropSave(n); };
     $('dropSize').onchange = function(){ var n = dropSet(); n.minDrop = this.value; dropSave(n); };
+    if($('dropNew')) $('dropNew').onclick = function(){ newCode('drop', renderDrop); };
     if($('dropCopy')) $('dropCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('dropMsg','Copied.',true); }); };
     $('dropBody').querySelectorAll('[data-drop-open]').forEach(function(b){
       b.onclick = function(e){ e.stopPropagation(); var m = $(b.getAttribute('data-drop-open')), was = m.classList.contains('open');
@@ -950,18 +964,22 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
+    if(user.sharpDrops && user.sharpDrops.blocked) sdBlocked = true;
+    if(sdBlocked){ $('mtoBody').innerHTML = blockedRow(); return; }
     if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
     var st = mtoSet(), tg = mtoTg || {}, c = dropCode();
     // the same layout as the Dropping odds card (owner: uniform cards), its own bot
     $('mtoBody').innerHTML =
-        dropRow('Telegram', tg.linked ? (tg.paused ? 'Paused: send /start to @'+MTO_BOT+' to resume.' : 'Linked to @'+MTO_BOT+'. Send /stop to the bot to pause.')
-                                      : 'Tap Open in Telegram, then Start. Or send this message to @'+MTO_BOT+'. Linking takes about a minute.',
-                tg.linked ? '' : '<code class="drop-code">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
+        dropRow('Telegram', relink.mto ? 'New code. Send it to @'+MTO_BOT+' from the Telegram account that should get the alerts. It works once.'
+                          : tg.linked ? (tg.paused ? 'Paused: send /start to @'+MTO_BOT+' to resume.' : 'Linked to @'+MTO_BOT+'. Send /stop to the bot to pause.')
+                                      : 'Tap Open in Telegram, then Start. Or send this message to @'+MTO_BOT+'. Linking takes about a minute. The code works once.',
+                tg.linked && !relink.mto ? '<button type="button" class="btn" id="mtoNew">New code</button>' : '<code class="drop-code">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                  + (c ? '<button type="button" class="btn" id="mtoCopy">Copy</button>' : '') + tgOpen(c, MTO_BOT))
       + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" role="switch" tabindex="0" aria-checked="'+st.enabled+'" aria-label="MTO alerts" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');
     $('mtoTog').onclick = function(){ var n = mtoSet(); n.enabled = !n.enabled; mtoSave(n); };
+    if($('mtoNew')) $('mtoNew').onclick = function(){ newCode('mto', renderMto); };
     if($('mtoCopy')) $('mtoCopy').onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText('/start '+c).then(function(){ setMsg('mtoMsg','Copied.',true); }); };
     $('mtoBody').querySelector('[data-drop-open]').onclick = function(e){ e.stopPropagation(); $('mtoTours').classList.toggle('open'); };
     $('mtoTours').querySelectorAll('.dd-opt').forEach(function(o){

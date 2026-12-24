@@ -23,6 +23,9 @@ MUTANTS = [
     ('a paused member is sent to', "x.mto_chat_id is not null and not x.mto_paused", "x.mto_chat_id is not null"),
     ('sent through the Dropping odds bot', "where name = 'sharp_mto_bot_token' and", "where name = 'ten287_telegram_bot_token' and"),
     ('sent twice', "and not exists (select 1 from sharp_bot.mto_deliveries d where d.archive_id = a.id and d.uid = x.uid)", ''),
+    ('a used code links another chat', "if exists (select 1 from sharp_bot.links l where l.link_code = code and l.bot = 'mto') then", "if false then"),
+    ('a link leaves no history row', "insert into sharp_bot.links (uid, bot, chat_id, link_code) values (p_uid, 'mto', p_chat, m.link_code);", ""),
+    ('the tracker forgets the current chats', "union select m.chat_id union select m.mto_chat_id) t", ") t"),
     ('sent while live is off', "rid := case when cfg.live then sharp_bot.tg_send_html(m.mto_chat_id, msg) end;", "rid := sharp_bot.tg_send_html(m.mto_chat_id, msg);"),
 ]
 if '--mutants' in sys.argv:
@@ -158,6 +161,27 @@ try:
     out = json.loads(one("select public.sharp_members_upsert('[]'::jsonb)", ) if False else q("select public.sharp_members_upsert('[]'::jsonb)", 'service_role')[1])
     row = [m for m in out['members'] if m['uid'] == 'late'][0]
     check('the sync gets the MTO link state back', row['mtoLinked'] is True and row['mtoPaused'] is False and row['linked'] is False, row)
+
+    # one-time codes + link history + the admin tracker (owner 2026-12-24)
+    t = poll(6, 950, '/start SFY-NOLINK')
+    check('a used code never links another chat: told to make a new code, the member keeps his chat',
+          t.startswith('That code was already used.') and one("select mto_chat_id from sharp_bot.members where uid = 'nolink'") == '901', t)
+    q("update sharp_bot.members set mto_paused = true where uid = 'nolink'")
+    t = poll(7, 901, '/start SFY-NOLINK')
+    check('the chat it linked may send it again: resumed, no second history row', t.startswith('This chat is already linked.')
+          and one("select mto_paused::text || ':' || (select count(*) from sharp_bot.links where uid = 'nolink' and bot = 'mto') from sharp_bot.members where uid = 'nolink'") == 'false:1', t)
+    q("select public.sharp_members_upsert($j$" + json.dumps([{'uid': 'late', 'linkCode': 'SFY-NEW777', 'mtoEnabled': True}]) + "$j$::jsonb)", 'service_role')
+    t = poll(8, 950, '/start SFY-NEW777')
+    check('a new code links the new chat once', t.startswith('Linked.') and one("select mto_chat_id from sharp_bot.members where uid = 'late'") == '950', t)
+    t = poll(9, 903, '/start SFY-ZZZ234')
+    check('the replaced code is dead too', t.startswith('That code was already used.') and one("select mto_chat_id from sharp_bot.members where uid = 'late'") == '950', t)
+    rc, out = q("select public.sharp_tracker()", 'service_role'); trk = {m['uid']: m for m in (json.loads(out) if rc == 0 else [])}
+    check('tracker: one row per member, link state, links and Telegram accounts in 30 days',
+          len(trk) == int(one("select count(*) from sharp_bot.members")) and trk.get('late', {}).get('mtoLinked') is True
+          and trk['late']['links30'] == 2 and trk['late']['accounts30'] == 2 and isinstance(trk['late']['sent7'], int), out[-400:])
+    check('tracker: a member on two Telegram accounts (one per bot) reads 2', trk.get('nolink', {}).get('accounts30') == 2, trk.get('nolink'))
+    check('tracker: no chat id leaves the database', 'chat' not in out.lower(), out[-200:])
+    rc, out = q("select public.sharp_tracker()", 'anon'); check('tracker: anon is refused', rc != 0 or 'permission denied' in out, out)
 
     rc, out = q("select sharp_bot.mto_report(24)"); rep = json.loads(out) if rc == 0 else {}
     check('report: members, linked, deliveries by status', rep.get('members') == 8 and rep.get('linked') == 6 and rep['deliveries'].get('not sent: live off') == 3, out)
