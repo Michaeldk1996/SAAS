@@ -83,7 +83,10 @@ jobs:
 
       - name: Check out the gated code
         if: steps.resolve.outputs.ready == 'true'
-        run: git worktree add --detach "$RUNNER_TEMP/code" "${{ steps.resolve.outputs.codeSha }}"
+        run: |
+          # a gated commit older than the 300-commit checkout is not here yet
+          git cat-file -e "${{ steps.resolve.outputs.codeSha }}^{commit}" 2>/dev/null || git fetch -q --depth 1 origin "${{ steps.resolve.outputs.codeSha }}"
+          git worktree add --detach "$RUNNER_TEMP/code" "${{ steps.resolve.outputs.codeSha }}"
 
       - name: Download the newest data
         if: steps.resolve.outputs.ready == 'true'

@@ -45,17 +45,26 @@ async function api(path) {
   return res.json();
 }
 
+/** The newest gated run whose commit main still contains (`onMain(sha)`), for a gated commit older than the window. */
+export async function pickOlderCode(gateRuns, onMain) {
+  for (const r of gateRuns) if (r.conclusion === 'success' && await onMain(r.head_sha)) return { codeSha: r.head_sha, gateRunId: r.id };
+  return null;
+}
+
 async function main() {
   if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) throw new Error('GITHUB_TOKEN and GITHUB_REPOSITORY are required');
   const mainShas = execFileSync('git', ['rev-list', '--first-parent', '-n', String(MAIN_DEPTH), 'origin/main'], { encoding: 'utf8' }).trim().split('\n');
   const gate = await api(`/actions/workflows/${GATE_WORKFLOW}/runs?branch=main&status=success&per_page=100`);
-  const code = pickCode(mainShas, gate.workflow_runs || []);
+  // Data bots add hundreds of commits a day, so the last gated commit leaves the checked-out window within a day
+  // (18-24 Dec 2026: nothing published for six days). Past the window, ask GitHub whether main still contains it.
+  const code = pickCode(mainShas, gate.workflow_runs || [])
+    || await pickOlderCode(gate.workflow_runs || [], async (sha) => ['ahead', 'identical'].includes((await api(`/compare/${sha}...main`)).status));
   const arts = await api(`/actions/artifacts?name=${DATA_ARTIFACT}&per_page=20`);
   const data = pickData(arts.artifacts || []);
   const out = { ...(code || {}), ...(data || {}) };
   console.log(JSON.stringify(out, null, 2));
   if (process.env.GITHUB_OUTPUT) for (const [k, v] of Object.entries(out)) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
-  if (!code) { console.log(`::warning title=publish::No commit in the last ${MAIN_DEPTH} on main has a passed Code gate yet. Nothing is published; the live site is unchanged.`); return 2; }
+  if (!code) { console.log(`::warning title=publish::No commit on main has a passed Code gate yet. Nothing is published; the live site is unchanged.`); return 2; }
   if (!data) { console.log(`::warning title=publish::No ${DATA_ARTIFACT} artifact from the pipeline. Nothing is published; the live site is unchanged.`); return 2; }
   return 0;
 }

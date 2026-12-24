@@ -31,6 +31,10 @@ const CASES = {
     const runs = [{ head_sha: 'd4', conclusion: 'failure', id: 9 }, { head_sha: 'b2', conclusion: 'success', id: 7 }, { head_sha: 'a1', conclusion: 'success', id: 5 }];
     assert.deepStrictEqual(M.pickCode(main, runs), { codeSha: 'b2', gateRunId: 7 });
     assert.strictEqual(M.pickCode(main, [{ head_sha: 'zz', conclusion: 'success', id: 1 }]), null, 'a gated sha not on main is never published');
+    // a gated commit older than the checked-out window is still published when main contains it; a red run never is
+    const older = [{ head_sha: 'red', conclusion: 'failure', id: 3 }, { head_sha: 'off', conclusion: 'success', id: 2 }, { head_sha: 'old', conclusion: 'success', id: 1 }];
+    assert.deepStrictEqual(await M.pickOlderCode(older, async (sha) => sha !== 'off'), { codeSha: 'old', gateRunId: 1 });
+    assert.strictEqual(await M.pickOlderCode(older, async () => false), null);
   },
   'resolve: DATA = the newest unexpired site-data artifact': async (S) => {
     const M = await load(S.resolve, 'publish-resolve.mjs');
