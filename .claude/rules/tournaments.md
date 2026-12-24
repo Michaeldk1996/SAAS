@@ -46,6 +46,10 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   baseline (completed best-of-3 main-draw matches with set scores: `decider` / `comeback` in `metricsOf`) and their past
   editions from `byYear`. **Test:** `tools/test-tt-draw.mjs` "Statistics reads each past edition", `tools/test-how-it-plays.js`.
 - **Stockholm 2023–25 is "Nordic Open" in the Database** (sponsor name, same venue): `build-tournament-market.js` ALIAS.
+- **A finished event keeps its points-to-defend list while the draws archive holds its draw** (founder 2026-12-24): the
+  builder takes `draws-archive.json`'s tournaments as targets too, exempt from the 28-day scope, so the Draw tab and the
+  phone app can show Points for every finished draw they list. **Test:** is an event in `draws-archive.json` missing from
+  `points-to-defend.json` `events`? Then it is wrong — `tools/test-points-to-defend.js` (+ mutant A).
 - **Points to defend follows the ATP 52-week rule:** points leave the ranking 52 weeks after they were earned (the builder's
   `dropDate`). An edition that starts after that date (moved later in the calendar) has nothing left to defend: the line says
   "already dropped on <date>, 52 weeks after they were earned", the total is 0, no player falls, and today's ranking is never

@@ -24,6 +24,7 @@ const MUTANTS = [
     [R, 'const qualifier = mainMatches.length > 0 && !luckyLoser && qualMatches.some((q) => q.won === true);', 'const qualifier = mainMatches.length > 0 && qualMatches.some((q) => q.won === true);']]],
   ['E2 lucky loser filed as a zero row', [[BLD, 'else if (row.points === 0 && !ll) zeroRows.push(row);', 'else if (row.points === 0) zeroRows.push(row);']]],
   ['E3 per-player award date (qualifying-only rows drop early)', [[R, 'const awardMs = editionAwardMs(editionFixtures) != null ? editionAwardMs(editionFixtures) : awardMonday', 'const awardMs = awardMonday']]],
+  ['A  archived draws dropped from scope (finished events leave the file)', [[BLD, '(r.startDate < cutoff && !r.archived)', '(r.startDate < cutoff)']]],
   ['S  inferred withdrawal not marked inferred', [[BLD, "statusBasis: 'entry-list-not-in-draw', statusInferred: true", "statusBasis: 'entry-list-not-in-draw', statusInferred: false"]]],
   ['S  sheet withdrawals ignored', [[BLD, "if (m && keys.has(shortKey(m[1])))", 'if (false)']]],
   ['S  statuses recomputed after the draw leaves draws.json', [[BLD, "if (prevEvent && prevEvent.statusSource === 'draw-sheet' && !draw)", 'if (false)']]],

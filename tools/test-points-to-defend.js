@@ -193,6 +193,15 @@ check('L1 Lyon 2026 (atpId 496) → firstEdition, no rows; no api-tennis edition
   const ev = B.buildEvent({ target: { ...targets[0], tierEvent: { name: 'Lyon', tier: 'ATP250', confirmed: true, confirmed_seasons: ['2025', '2026'], tournament_keys: [11851] } }, fixturesFor: () => { asked++; return ALMATY; }, pointsTable: table, people, draw: null, entrySeen: {}, hasEntryList: false, prevEvent: null });
   eq([ev.state, ev.firstEdition, ev.rows.length, ev.dropDate, asked], ['first-edition', true, 0, null, 0]);
 });
+check('a finished event stays in scope while the draws archive holds its draw (founder 2026-12-24)', () => {
+  const sto = { 429: { atpId: 429, city: 'Stockholm', startDate: '2026-11-08', endDate: '2026-11-14', category: 'ATP 250' } };
+  const tiers = B.tierIndex({ events: [] }), base = { calendar: null, entrySnapshots: [], asOf: '2026-12-24', overrides: { byName: {} }, tiers };
+  const kept = B.collectTargets({ ...base, draws: { tournaments: {} }, archive: { tournaments: sto } });
+  ok(kept.length === 1 && kept[0].key === 'stockholm-2026' && kept[0].atpId === '429', 'archived Stockholm is a target: ' + JSON.stringify(kept.map((t) => t.key)));
+  // control: the same draw outside the archive, 46 days old, is out of the 28-day scope
+  ok(B.collectTargets({ ...base, draws: { tournaments: sto }, archive: null }).length === 0, 'an old draw that is not archived leaves the scope');
+});
+
 check('L2 Brussels 2026 lineage = editions NAMED Brussels on Antwerp\'s key 3669 (an Antwerp-named edition is never a prior)', () => {
   const targets = B.collectTargets({ draws: { tournaments: { 7485: { atpId: 7485, city: 'Brussels', startDate: '2026-10-19', endDate: '2026-10-25' } } }, calendar: null, entrySnapshots: [], asOf: '2026-10-25', overrides, tiers });
   eq([targets[0].key, targets[0].tierEvent.tournament_keys], ['brussels-2026', [3669]]);

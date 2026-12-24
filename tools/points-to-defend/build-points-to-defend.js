@@ -217,8 +217,11 @@ function tierIndex(tierMap) {
 }
 
 const NON_CHALLENGER = /^ATP (250|500|1000)|Grand Slam|ATP Finals/i;
-function collectTargets({ draws, calendar, entrySnapshots, asOf, overrides, tiers }) {
+function collectTargets({ draws, archive, calendar, entrySnapshots, asOf, overrides, tiers }) {
   const raw = [];
+  // a finished event stays in the file for as long as the draws archive holds its draw (founder 2026-12-24: the phone
+  // app's Draw → Points reads it for the finished draws it lists); such an event is exempt from the 28-day scope
+  for (const t of Object.values((archive && archive.tournaments) || {})) raw.push({ atpId: t.atpId, city: t.city, startDate: t.startDate, endDate: t.endDate, category: t.category, src: 'draws', archived: true });
   for (const t of Object.values((draws && draws.tournaments) || {})) raw.push({ atpId: t.atpId, city: t.city, startDate: t.startDate, endDate: t.endDate, category: t.category, src: 'draws' });
   for (const t of ((calendar && calendar.tournaments) || [])) if (t.startDate) raw.push({ atpId: t.atpId, city: t.city, startDate: t.startDate, endDate: t.endDate, category: t.category, src: 'calendar' });
   for (const snap of entrySnapshots) for (const t of (snap.tournaments || [])) {
@@ -228,7 +231,7 @@ function collectTargets({ draws, calendar, entrySnapshots, asOf, overrides, tier
   const cutoff = iso(dms(asOf) - SCOPE_BACK_DAYS * DAY);
   const out = new Map();
   for (const r of raw) {
-    if (!r.startDate || r.startDate < cutoff || !r.city) continue;
+    if (!r.startDate || (r.startDate < cutoff && !r.archived) || !r.city) continue;
     const ov = (overrides.byName || {})[nk(r.city)] || (r.name && (overrides.byName || {})[nk(r.name)]) || null;
     const atpId = r.atpId != null ? String(r.atpId) : (ov && ov.atpId != null ? String(ov.atpId) : null);
     const tierEvent = (ov && ov.tierEvent && tiers.byName.get(nk(ov.tierEvent)))
@@ -346,6 +349,7 @@ function main() {
   if (!piPath || piPath === true) { console.error('--player-index is required (ranks and countries come from it)'); process.exit(2); }
   const pi = readJson(piPath);
   const draws = readJson(arg('draws', path.join(ROOT, 'draws.json')), null);
+  const archive = readJson(arg('draws-archive', path.join(ROOT, 'draws-archive.json')), null);
   const entry = readJson(arg('entry', path.join(ROOT, 'entry_lists_advance.json')), null);
   const calendar = readJson(arg('calendar', path.join(ROOT, 'tools', 'draws', 'calendar-2026.json')), null);
   const prev = readJson(arg('prev', out), null);
@@ -382,11 +386,11 @@ function main() {
   const nameToKey = (name) => byFull.get(nk(name)) || null;
 
   const tiers = tierIndex(tierMap);
-  let targets = collectTargets({ draws, calendar, entrySnapshots: snapshots, asOf, overrides, tiers });
+  let targets = collectTargets({ draws, archive, calendar, entrySnapshots: snapshots, asOf, overrides, tiers });
   const only = arg('only', null);
   if (only && only !== true) { const want = new Set(String(only).split(',')); targets = targets.filter((t) => want.has(t.key)); }
 
-  const drawList = Object.values((draws && draws.tournaments) || {});
+  const drawList = [...Object.values((draws && draws.tournaments) || {}), ...Object.values((archive && archive.tournaments) || {})];
   const drawFor = (t) => drawList.find((d) => (t.atpId && String(d.atpId) === String(t.atpId)) || (t.aliases.has(nk(d.city)) && iso(mondayOf(d.startDate)) === t.weekStart)) || null;
   const events = {}; const index = {}; const entryMemory = {};
   for (const t of targets) {
