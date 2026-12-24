@@ -81,14 +81,17 @@ or Upgrade at the foot (mutants: rowToAuth, menuBack, upgradeBack, switchBackAtF
 
 ## Account settings page (founder 2026-12-24)
 
-- **Profile:** a member edits his name and picture only, never the email. The picture is cropped to 192px in the browser
-  and kept on the account record (`users/{uid}.photo`, an image data URL; `auth.js` `PHOTO_RE`).
-- **Plan:** the card names the plan (Free plan / Sharp / Sharp+) and shows the upgrades above it: Free → Upgrade to Sharp
-  + Upgrade to Sharp+, Sharp → Upgrade to Sharp+, Sharp+ → none. They open the plans on stennisfy.com.
-- **Preferences:** odds format and timezone. The timezone follows the device; the search opens only from Change.
-  No favourite bookmakers.
-- **Notifications:** one switch, Value picks posted. **Security:** the password only.
-- **Support and account deletion** go to `management@stennisfy.com`.
+- **One panel, the app's column.** `account.html` uses the app column (max 1360, padding 30/40/70) and the shared
+  `.sfh` header ("Account settings"); under it ONE card: a 248px menu (member, then four tabs — Profile & plan ·
+  Preferences · Alerts · Account) and the open tab. One tab shows at a time (`showSec`; the hash follows, and an old
+  hash such as `#sec-plan` or `#dropCard` opens its tab). Each tab lays its blocks out as tiles (1px `--edge-6`,
+  radius 12), two side by side; on a phone they stack and the menu is a row.
+- **Profile** = name and picture only (a 192px JPEG data URL on `users/{uid}.photo`, cleaned by `auth.js`); the email
+  is shown, never edited. **Plan** names Free / Sharp / Sharp+ with the upgrade buttons a lower plan can take.
+  **Preferences** = odds format and timezone (automatic, "Change" opens the search). **Alerts** = Value picks posted,
+  Dropping odds alerts, MTO alerts. **Account** = password, "Need a hand?" → `management@stennisfy.com`, sign out,
+  delete (by email). No favourite bookmakers, no two-factor row.
+- **Test:** `test-ten286-layout.mjs` (rail + avatar link), `tools/test-page-scripts-compile.js`, `tools/test-sharp-drops-page.mjs`.
 
 ## Page header (35b, TEN-403)
 

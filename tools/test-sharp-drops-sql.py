@@ -180,6 +180,17 @@ try:
     rc, out = q("select coalesce(chat_id::text, '-') || ':' || (select count(*) from sharp_bot.pending_links) from sharp_bot.members where uid = 'old'")
     check('a tap older than 24 h is forgotten, never linked', out == '-:0', out)
 
+    # one-time codes (owner 2026-12-24): boss's code linked chat 111; another chat sending it is refused
+    q("select sharp_bot.tg_poll()")
+    rc, rid = q("select id from sharp_bot.tg_requests where processed_at is null order by id desc limit 1")
+    q(f"""insert into net._http_response (id, status_code, content) values ({rid}, 200,
+         $b${json.dumps({'ok': True, 'result': [{'update_id': 30, 'message': {'chat': {'id': 777, 'type': 'private'}, 'text': '/start SFY-ABC'}}]})}$b$)""")
+    rc, out = q("select sharp_bot.tg_poll()"); check('a used code links nobody', out == '0', out)
+    rc, out = q("select chat_id || ':' || (select count(*) from sharp_bot.links where uid = 'boss' and bot = 'drops') from sharp_bot.members where uid = 'boss'")
+    check('…the member keeps his chat; his link is one history row', out == '111:1', out)
+    rc, out = q("select body->>'text' from net.sent where body->>'chat_id' = '777' order by id desc limit 1")
+    check('…and the other chat is told to make a new code', out.startswith('That code was already used.'), out)
+
     # deliver, live off
     rc, out = q("select sharp_bot.deliver(now())"); check('deliver runs (live off)', rc == 0, out)
     rc, out = q("select string_agg(d.uid || ':' || a.fixture_id || ':' || d.status, ',' order by d.uid, a.fixture_id) "

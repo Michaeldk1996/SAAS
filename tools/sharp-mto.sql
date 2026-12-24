@@ -61,6 +61,10 @@ create table if not exists sharp_bot.mto_pending_links (
     at       timestamptz not null default now()
 );
 alter table sharp_bot.mto_pending_links enable row level security;
+-- members linked to the MTO bot before the link history existed (sharp_bot.links, tools/sharp-drops.sql)
+insert into sharp_bot.links (uid, bot, chat_id, link_code, at)
+select m.uid, 'mto', m.mto_chat_id, m.link_code, coalesce(m.mto_linked_at, now()) from sharp_bot.members m
+ where m.mto_chat_id is not null and not exists (select 1 from sharp_bot.links l where l.uid = m.uid and l.bot = 'mto');
 
 -- link one private chat of the MTO bot to one member; the message says which levels are on and where to add Challenger
 create or replace function sharp_bot.mto_link_chat(p_chat bigint, p_uid text) returns void
@@ -71,6 +75,7 @@ begin
   update sharp_bot.members set mto_chat_id = p_chat, mto_linked_at = now(), mto_paused = false where uid = p_uid
   returning * into m;
   delete from sharp_bot.mto_pending_links where chat_id = p_chat;
+  insert into sharp_bot.links (uid, bot, chat_id, link_code) values (p_uid, 'mto', p_chat, m.link_code);
   perform sharp_bot.tg_send_html(p_chat, case
     when not m.mto_enabled then
       'Linked. MTO alerts are switched off: switch them on in Account settings on app.stennisfy.com, MTO alerts. Send /stop to pause.'
@@ -104,7 +109,16 @@ begin
         else
           code := upper(btrim(regexp_replace(txt, '^/start\s+', '', 'i')));
           select * into m from sharp_bot.members where link_code = code;
-          if m.uid is not null then
+          if exists (select 1 from sharp_bot.links l where l.link_code = code and l.bot = 'mto') then
+            -- one-time codes (as the Dropping odds bot): a used code never links another chat
+            if m.uid is not null and m.mto_chat_id = chat then
+              update sharp_bot.members set mto_paused = false where uid = m.uid;
+              perform sharp_bot.tg_send_html(chat, 'This chat is already linked. MTO alerts are on.');
+            else
+              perform sharp_bot.tg_send_html(chat, 'That code was already used. Open Account settings on app.stennisfy.com and tap New code on the MTO alerts card.');
+              insert into sharp_bot.events (kind, detail) values ('used code', jsonb_build_object('uid', m.uid, 'chat', chat, 'bot', 'mto'));
+            end if;
+          elsif m.uid is not null then
             perform sharp_bot.mto_link_chat(chat, m.uid);
             n := n + 1;
           elsif txt ~* '^/start' and code ~ '^SFY-[A-Z0-9]{3,12}$' then
@@ -124,7 +138,8 @@ begin
     if mx is not null then update sharp_bot.config set mto_tg_offset = mx + 1; end if;
   end loop;
   for r in select p.chat_id, x.uid from sharp_bot.mto_pending_links p join sharp_bot.members x on x.link_code = p.code
-            where p.at > now() - interval '24 hours' loop
+            where p.at > now() - interval '24 hours'
+              and not exists (select 1 from sharp_bot.links l where l.link_code = p.code and l.bot = 'mto') loop
     perform sharp_bot.mto_link_chat(r.chat_id, r.uid);
     n := n + 1;
   end loop;
@@ -193,3 +208,27 @@ language sql stable as $$
         select status, count(*) c from sharp_bot.mto_deliveries
          where created_at > now() - make_interval(hours => p_hours) group by 1) t))
 $$;
+
+-- The admin tracker (owner 2026-12-24): one row per member with alert settings — link state per bot, messages sent in
+-- 7 days (all three alert kinds) and how many different Telegram accounts the member's links used in 30 days (current
+-- chats included). One person has one Telegram account, so 2+ is the sharing signal. service_role only: the member
+-- sync writes it to Firestore admin/alertTracker, which only the founder reads (firestore.rules). No chat id leaves.
+create or replace function public.sharp_tracker() returns jsonb
+language sql stable security definer set search_path = public, sharp_bot as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'uid', m.uid, 'linked', m.chat_id is not null, 'paused', m.tg_paused, 'linkedAt', m.linked_at,
+    'mtoLinked', m.mto_chat_id is not null, 'mtoPaused', m.mto_paused, 'mtoLinkedAt', m.mto_linked_at,
+    'sent7', (select count(*) from sharp_bot.deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days')
+           + (select count(*) from sharp_bot.book_deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days')
+           + (select count(*) from sharp_bot.mto_deliveries d where d.uid = m.uid and d.status = 'queued' and d.created_at > now() - interval '7 days'),
+    'links30', (select count(*) from sharp_bot.links l where l.uid = m.uid and l.at > now() - interval '30 days'),
+    'accounts30', (select count(distinct t.c) from (
+        select l.chat_id c from sharp_bot.links l where l.uid = m.uid and l.at > now() - interval '30 days'
+        union select m.chat_id union select m.mto_chat_id) t where t.c is not null))), '[]'::jsonb)
+    from sharp_bot.members m
+$$;
+revoke all on function public.sharp_tracker() from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on function public.sharp_tracker() from anon, authenticated'; end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then execute 'grant execute on function public.sharp_tracker() to service_role'; end if;
+end $$;

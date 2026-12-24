@@ -77,6 +77,25 @@ alter table sharp_bot.members add column if not exists mto_tours     text[]  not
 -- Odds format (owner 2026-12-09): the member's Account choice (users/{uid}.oddsFormat), so the Telegram prices match his dashboard.
 alter table sharp_bot.members add column if not exists odds_format   text    not null default 'decimal';
 
+-- Link history + one-time codes (owner 2026-12-24): one row each time a chat is linked, per bot ('drops' | 'mto').
+-- A code that has a row for a bot is USED on that bot: it never links another chat there (a shared or leaked code is
+-- dead once used). The history is what the admin tracker reads (public.sharp_tracker, tools/sharp-mto.sql).
+create table if not exists sharp_bot.links (
+    id         bigserial primary key,
+    uid        text   not null,
+    bot        text   not null check (bot in ('drops', 'mto')),
+    chat_id    bigint not null,
+    link_code  text,
+    at         timestamptz not null default now()
+);
+create index if not exists sharp_links_code_idx on sharp_bot.links (link_code, bot);
+create index if not exists sharp_links_uid_idx on sharp_bot.links (uid, at);
+alter table sharp_bot.links enable row level security;
+-- members linked before this table existed: their code counts as used, their chat as the first row of their history
+insert into sharp_bot.links (uid, bot, chat_id, link_code, at)
+select m.uid, 'drops', m.chat_id, m.link_code, coalesce(m.linked_at, now()) from sharp_bot.members m
+ where m.chat_id is not null and not exists (select 1 from sharp_bot.links l where l.uid = m.uid and l.bot = 'drops');
+
 create table if not exists sharp_bot.alerts (
     id             bigserial primary key,
     fixture_id     bigint      not null,            -- Kibl fixture
@@ -437,6 +456,7 @@ begin
   update sharp_bot.members set chat_id = null where chat_id = p_chat and uid <> p_uid;
   update sharp_bot.members set chat_id = p_chat, linked_at = now(), tg_paused = false where uid = p_uid;
   delete from sharp_bot.pending_links where chat_id = p_chat;
+  insert into sharp_bot.links (uid, bot, chat_id, link_code) select uid, 'drops', p_chat, link_code from sharp_bot.members where uid = p_uid;
   -- this bot is the Dropping odds bot (@StennisfyBot): MTO alerts come from @StennisfyMTOBot (tools/sharp-mto.sql)
   perform sharp_bot.tg_send(p_chat, 'Linked. You will get the Dropping odds alerts and Sharp drops you switched on in Account settings on app.stennisfy.com. Send /stop to pause.');
   insert into sharp_bot.events (kind, detail) values ('linked', jsonb_build_object('uid', p_uid));
@@ -468,7 +488,16 @@ begin
         else
           code := upper(btrim(regexp_replace(txt, '^/start\s+', '', 'i')));
           select * into m from sharp_bot.members where link_code = code;
-          if m.uid is not null then
+          if exists (select 1 from sharp_bot.links l where l.link_code = code and l.bot = 'drops') then
+            -- one-time codes: a used code never links another chat; the chat it linked may send it again (resume)
+            if m.uid is not null and m.chat_id = chat then
+              update sharp_bot.members set tg_paused = false where uid = m.uid;
+              perform sharp_bot.tg_send(chat, 'This chat is already linked. Stennisfy alerts are on.');
+            else
+              perform sharp_bot.tg_send(chat, 'That code was already used. Open Account settings on app.stennisfy.com and tap New code on the Dropping odds alerts card.');
+              insert into sharp_bot.events (kind, detail) values ('used code', jsonb_build_object('uid', m.uid, 'chat', chat));
+            end if;
+          elsif m.uid is not null then
             perform sharp_bot.link_chat(chat, m.uid);
             n := n + 1;
           elsif txt ~* '^/start' and code ~ '^SFY-[A-Z0-9]{3,12}$' then
@@ -491,7 +520,8 @@ begin
   end loop;
   -- one tap: link each waiting chat whose code has arrived; forget one waiting longer than 24 h
   for r in select p.chat_id, x.uid from sharp_bot.pending_links p join sharp_bot.members x on x.link_code = p.code
-            where p.at > now() - interval '24 hours' loop
+            where p.at > now() - interval '24 hours'
+              and not exists (select 1 from sharp_bot.links l where l.link_code = p.code and l.bot = 'drops') loop
     perform sharp_bot.link_chat(r.chat_id, r.uid);
     n := n + 1;
   end loop;

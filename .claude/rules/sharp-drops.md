@@ -103,3 +103,18 @@ last 20 s); "Linked." then says which MTO levels are on and where to add Challen
   (deliver, then poll) every 10 s. One link code per member for both bots. Link state back to Firestore
   `sharpDrops.telegramMto` (the sync); the Account MTO card opens `t.me/StennisfyMTOBot?start=<code>`.
   **Tests:** `test-sharp-mto-sql.py` (+ `--mutants`).
+
+## Tracker, block, one-time codes (owner 2026-12-24)
+- **A link code works once per bot.** `sharp_bot.links` holds one row per link (uid, bot `drops` | `mto`, chat, code).
+  **Test:** a `/start <code>` whose code has a row for that bot never links another chat ("That code was already
+  used…"); the chat it linked may send it again (resumed, no new row); a member makes a new one with **New code** on
+  the Account card (`sharpDrops.linkCode`). Members linked before the table existed are seeded, so their codes are used.
+  `tools/test-sharp-mto-sql.py`, `tools/test-sharp-drops-sql.py` (mutants in the first).
+- **The tracker** = `public.sharp_tracker()` (service role only, no chat id in it): per member the link state per bot,
+  messages queued in 7 days (all three kinds), links in 30 days and **Telegram accounts in 30 days** (distinct chats of
+  his links plus his two current chats). The member sync writes it to Firestore `admin/alertTracker` each run; the
+  admin page's "Alert members" tab reads it. **Flagged = 2 or more Telegram accounts.** **Test:** `tools/test-alert-tracker.mjs`.
+- **The block** = Firestore `admin/alertBlocks` `{ uids: { <uid>: { at } } }`, written only by the founder on that tab
+  (a member cannot write `admin/`). The sync reads it: a blocked member's row is written with every alert kind off
+  (`rowFor(…, blocked)`), so it takes effect at the next sync (5 minutes), and his Account cards say "Alerts switched
+  off" (`sharpDrops.blocked`, display only). It never changes the plan. **Test:** `tools/test-sharp-drops-core.mjs` "block".
