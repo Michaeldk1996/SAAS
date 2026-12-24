@@ -87,15 +87,29 @@ const run = env => spawnSync(process.execPath, ['--test', ...SUITES.map(f => pat
 // Control: the unmutated files must pass, or every "caught" below means nothing.
 if (run({}).status !== 0) { console.error('✖ the suite is red on the unmutated files — mutants are meaningless'); process.exit(1); }
 console.log('✔ control: the unmutated files pass');
-let survived = 0;
+// Four mutants at a time (2026-12-24): one after another the 50 runs took 20-25 min on the gate's machines and hit its
+// 25-minute limit, which cancelled the shard and blocked every publish. Same runs, same verdicts, each in its own file.
+const { spawn } = require('child_process');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ten421-mut-'));
-for (const [kind, name, from, to] of MUTANTS) {
-  if (SRC[kind].split(from).length !== 2) { console.error(`✖ anchor not found exactly once: ${name}`); survived++; continue; }
-  const file = path.join(dir, kind === 'js' ? 'm.js' : 'm.html');
-  fs.writeFileSync(file, SRC[kind].replace(from, to));
-  const env = kind === 'js' ? { TEN421_SRC: file } : { TEN421_HTML: file };
-  if (run(env).status === 0) { console.error(`✖ SURVIVED: ${name}`); survived++; } else console.log(`✔ caught: ${name}`);
-}
-fs.rmSync(dir, { recursive: true, force: true });
-console.log(`mutants: ${MUTANTS.length - survived} caught, ${survived} survived`);
-process.exit(survived ? 1 : 0);
+const runAsync = env => new Promise(res => {
+  const c = spawn(process.execPath, ['--test', ...SUITES.map(f => path.join(ROOT, f))], { env: Object.assign({}, process.env, env), stdio: 'ignore' });
+  const t = setTimeout(() => c.kill('SIGKILL'), 180000);
+  c.on('exit', code => { clearTimeout(t); res(code); });
+});
+(async () => {
+  let survived = 0, next = 0;
+  const one = async () => {
+    for (let i; (i = next++) < MUTANTS.length;) {
+      const [kind, name, from, to] = MUTANTS[i];
+      if (SRC[kind].split(from).length !== 2) { console.error(`✖ anchor not found exactly once: ${name}`); survived++; continue; }
+      const file = path.join(dir, i + (kind === 'js' ? '.js' : '.html'));
+      fs.writeFileSync(file, SRC[kind].replace(from, to));
+      if (await runAsync(kind === 'js' ? { TEN421_SRC: file } : { TEN421_HTML: file }) === 0) { console.error(`✖ SURVIVED: ${name}`); survived++; } else console.log(`✔ caught: ${name}`);
+    }
+  };
+  await Promise.all([one(), one(), one(), one()]);
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log(`mutants: ${MUTANTS.length - survived} caught, ${survived} survived`);
+  process.exit(survived ? 1 : 0);
+})();
+
