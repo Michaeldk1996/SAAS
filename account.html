@@ -156,7 +156,18 @@
 
   /* ---------- content column ---------- */
   #loadwrap{ display:flex; justify-content:center; padding:120px; color:var(--text-label); font-size:14px; }
-  .ac-main{ padding:34px 44px 80px; max-width:908px; } /* card content column = 820px (export), left inset unchanged */
+  .ac-main{ padding:34px 44px 80px; max-width:1128px; margin:0 auto; }
+  .ac-grid{ display:grid; grid-template-columns:176px minmax(0,820px); gap:36px; align-items:start; }
+  /* section menu: stays in view, marks the section on screen (selection = tone, never blue) */
+  .ac-nav{ position:sticky; top:34px; display:flex; flex-direction:column; gap:2px; }
+  .ac-nav a{ padding:8px 12px; border-radius:8px; font-size:13px; font-weight:600; color:var(--text-label); white-space:nowrap; }
+  .ac-nav a:hover{ color:var(--text); }
+  .ac-nav a.on{ background:var(--inner); color:var(--text); font-weight:700; }
+  .ac-col > section{ scroll-margin-top:24px; }
+  .btn:focus-visible, .tog:focus-visible, .ac-nav a:focus-visible, .dd-btn:focus-visible, .seg:focus-visible{ outline:1px solid var(--edge-24); outline-offset:2px; }
+  #sec-account .row:nth-child(3){ border-bottom:none; padding-bottom:2px; }
+  .msg:empty{ display:none; }   /* no reserved blank line under a card */
+  #bookLabel{ max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } /* card content column = 820px (export), left inset unchanged */
   .ac-back{ display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--text-label); margin-bottom:20px; }
   .ac-back:hover{ color:var(--text-label); }
   .ac-h1{ margin:0 0 6px; font-size:29px; font-weight:800; letter-spacing:-0.015em; color:var(--text); }
@@ -308,8 +319,16 @@
     border-radius:10px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:80; }
   #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+  @media (max-width:1040px){   /* narrow: the section menu becomes one sticky row that scrolls sideways */
+    .ac-grid{ grid-template-columns:minmax(0,1fr); gap:14px; }
+    .ac-nav{ flex-direction:row; top:0; z-index:20; overflow-x:auto; scrollbar-width:none; background:var(--page); padding:8px 0; margin:0 -4px; }
+    .ac-col > section{ scroll-margin-top:60px; }
+  }
   @media (max-width:820px){
     .ac-main{ padding:24px 18px 60px; }
+    .row{ flex-wrap:wrap; gap:12px; } .row-l{ flex:1 1 180px; } .row-r{ flex-wrap:wrap; }   /* a switch stays beside its label; a wide control drops under it */
+    .prof{ flex-wrap:wrap; } .prof-em{ overflow-wrap:anywhere; }
+    .tz-block{ width:100%; max-width:none; }
     .edit-fields.open{ grid-template-columns:1fr; }
     .pw-grid{ grid-template-columns:1fr; }
   }
@@ -445,8 +464,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   <h1 class="ac-h1">Account settings</h1>
   <p class="ac-sub">Manage your profile, plan, preferences and notifications.</p>
 
+  <div class="ac-grid">
+  <nav class="ac-nav" id="acNav" aria-label="Settings sections">
+    <a href="#sec-profile">Profile</a><a href="#sec-plan">Plan</a><a href="#sec-prefs">Preferences</a><a href="#sec-notif">Notifications</a><a href="#dropCard">Dropping odds alerts</a><a href="#mtoCard">MTO alerts</a><a href="#sec-security">Security</a><a href="#sec-support">Support</a><a href="#sec-account">Account</a>
+  </nav>
+  <div class="ac-col">
   <!-- PROFILE -->
-  <section class="card hoverable">
+  <section class="card hoverable" id="sec-profile">
     <div class="prof">
       <div class="prof-id">
         <span class="avatar" id="pAvatar">–</span>
@@ -469,7 +493,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </section>
 
   <!-- PLAN -->
-  <section class="card plan hoverable">
+  <section class="card plan hoverable" id="sec-plan">
     <div>
       <div class="plan-name"><span id="planName">Free plan</span><span class="pill-current">Current</span></div>
       <div class="plan-desc" id="planDesc">—</div>
@@ -478,7 +502,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </section>
 
   <!-- PREFERENCES -->
-  <section class="card hoverable">
+  <section class="card hoverable" id="sec-prefs">
     <div class="card-h">Preferences</div>
     <div class="row">
       <div class="row-l">
@@ -531,7 +555,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </section>
 
   <!-- NOTIFICATIONS -->
-  <section class="card hoverable">
+  <section class="card hoverable" id="sec-notif">
     <div class="card-h">Notifications</div>
     <div id="notifList"></div>
     <div class="msg" id="notifMsg"></div>
@@ -552,7 +576,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </section>
 
   <!-- SECURITY -->
-  <section class="card hoverable">
+  <section class="card hoverable" id="sec-security">
     <div class="card-h">Security</div>
     <div class="row">
       <div class="row-l">
@@ -582,7 +606,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </section>
 
   <!-- SUPPORT -->
-  <section class="card hoverable">
+  <section class="card hoverable" id="sec-support">
     <div class="card-h">Support</div>
     <div class="row">
       <div class="row-l">
@@ -593,18 +617,18 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     </div>
   </section>
 
-  <!-- FOOTER ACTIONS -->
-  <div class="foot-actions">
-    <button class="btn neutral" id="signOutBtn">
-      <svg viewBox="0 0 20 20"><path d="M12 4H6a2 2 0 00-2 2v8a2 2 0 002 2h6"/><path d="M9.5 10h7M14 7l3 3-3 3"/></svg>
-      Sign out
-    </button>
-    <button class="btn danger" id="deleteBtn">
-      <svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.6A1.6 1.6 0 019.6 3h.8A1.6 1.6 0 0112 4.6V6M6.2 6l.7 9a1.6 1.6 0 001.6 1.5h3a1.6 1.6 0 001.6-1.5l.7-9M9 9.5v4M11 9.5v4"/></svg>
-      Delete account
-    </button>
-  </div>
-  <div class="reveal" id="delReveal" style="margin-top:16px;">
+  <!-- ACCOUNT: sign out + delete -->
+  <section class="card hoverable" id="sec-account">
+    <div class="card-h">Account</div>
+    <div class="row">
+      <div class="row-l"><div class="rl">Sign out</div><div class="rs">On this device only.</div></div>
+      <div class="row-r"><button class="btn neutral" id="signOutBtn"><svg viewBox="0 0 20 20"><path d="M12 4H6a2 2 0 00-2 2v8a2 2 0 002 2h6"/><path d="M9.5 10h7M14 7l3 3-3 3"/></svg> Sign out</button></div>
+    </div>
+    <div class="row">
+      <div class="row-l"><div class="rl">Delete account</div><div class="rs">Permanent. Your profile, settings and alerts are removed.</div></div>
+      <div class="row-r"><button class="btn danger" id="deleteBtn"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.6A1.6 1.6 0 019.6 3h.8A1.6 1.6 0 0112 4.6V6M6.2 6l.7 9a1.6 1.6 0 001.6 1.5h3a1.6 1.6 0 001.6-1.5l.7-9M9 9.5v4M11 9.5v4"/></svg> Delete account</button></div>
+    </div>
+  <div class="reveal" id="delReveal" style="margin-top:4px;">
     <div class="warn">
       Deleting your account is permanent and cannot be undone. <span class="flag">— account deletion is not wired to a backend endpoint; the confirm action is disabled.</span>
       <div class="edit-actions" style="margin-top:12px;">
@@ -612,6 +636,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         <button class="btn neutral" id="delCancel">Cancel</button>
       </div>
     </div>
+  </div>
+  </section>
+  </div>
   </div>
 </main>
 
@@ -729,7 +756,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function bookCountLabel(){
     var n = (user.favouriteBookmakers||[]).length;
     // Em dash means no data (cross-cutting rule) — never "0".
-    $('bookLabel').textContent = n>0 ? (n+' selected') : '—';
+    $('bookLabel').textContent = n>0 ? BOOKS.filter(function(b){ return user.favouriteBookmakers.indexOf(b.key) >= 0; }).map(function(b){ return b.label; }).join(', ') : '—';
   }
   function renderBookMenu(){
     var sel = user.favouriteBookmakers || [];
@@ -822,7 +849,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('notifList').innerHTML = NOTIF_DEFS.map(function(n){
       var on = !!(user.notifications && user.notifications[n.key]);
       return '<div class="row"><div class="row-l"><div class="rl">'+esc(n.label)+'</div><div class="rs">'+esc(n.sub)+'</div></div>'
-        + '<div class="row-r"><span class="tog'+(on?' on':'')+'" data-notif="'+n.key+'"><span class="knob"></span></span></div></div>';
+        + '<div class="row-r"><span class="tog'+(on?' on':'')+'" role="switch" tabindex="0" aria-checked="'+on+'" aria-label="'+esc(n.label)+'" data-notif="'+n.key+'"><span class="knob"></span></span></div></div>';
     }).join('');
     $('notifList').querySelectorAll('.tog[data-notif]').forEach(function(sw){
       sw.onclick = function(){ toggleNotif(sw.getAttribute('data-notif'), sw); };
@@ -915,7 +942,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('dropBody').innerHTML =
         dropRow('Telegram', state, tg.linked ? '' : '<code class="drop-code" id="dropCode">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                                     + (c ? '<button type="button" class="btn" id="dropCopy">Copy</button>' : '') + tgOpen(c))
-      + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" id="dropTog"><span class="knob"></span></span>')
+      + dropRow('Alerts', 'A message each time the odds drop at one of your bookmakers.', '<span class="tog'+(st.enabled?' on':'')+'" role="switch" tabindex="0" aria-checked="'+st.enabled+'" aria-label="Dropping odds alerts" id="dropTog"><span class="knob"></span></span>')
       + dropRow('Bookmakers', 'Pinnacle is on by default. Add prediction markets to get their drops too.', dropMenu('dropBooks', 'Bookmakers', DC.DROP_BOOKS, st.books, DC.DROP_BOOK_LABEL))
       + dropRow('Drop size', 'How far the price must fall within 10 minutes.',
                 '<input class="dd-btn drop-size" id="dropSize" type="number" min="1" max="50" step="0.5" value="'+st.minDrop+'" aria-label="Drop size in percent"><span class="drop-unit">% or more</span>')
@@ -968,7 +995,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
                                       : 'Tap Open in Telegram, then Start. Or send this message to @'+MTO_BOT+'. Linking takes about a minute.',
                 tg.linked ? '' : '<code class="drop-code">'+(c ? '/start '+esc(c) : 'Creating your code…')+'</code>'
                                  + (c ? '<button type="button" class="btn" id="mtoCopy">Copy</button>' : '') + tgOpen(c, MTO_BOT))
-      + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" id="mtoTog"><span class="knob"></span></span>')
+      + dropRow('Alerts', 'A message each time a medical timeout is called.', '<span class="tog'+(st.enabled?' on':'')+'" role="switch" tabindex="0" aria-checked="'+st.enabled+'" aria-label="MTO alerts" id="mtoTog"><span class="knob"></span></span>')
       + dropRow('Levels', "Men's singles. ATP includes qualifying.", dropMenu('mtoTours', 'Levels', DC.MTO_TOURS, st.tours));
     if(open && $(open)) $(open).classList.add('open');
     $('mtoTog').onclick = function(){ var n = mtoSet(); n.enabled = !n.enabled; mtoSave(n); };
@@ -982,6 +1009,24 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       };
     });
   }
+
+  document.addEventListener('keydown', function(e){   // Space / Enter flips a focused switch
+    if((e.key===' '||e.key==='Enter') && e.target.classList && e.target.classList.contains('tog')){ e.preventDefault(); e.target.click(); }
+  });
+  /* ---------- section menu: mark the section on screen ---------- */
+  var spyPick=null, spyCur=null;   // a clicked section stays marked until the reader scrolls by hand (the last sections cannot reach the top)
+  function spy(){
+    var links=[].slice.call(document.querySelectorAll('#acNav a')), cur=links[0];
+    links.forEach(function(a){ var t=document.querySelector(a.getAttribute('href'));
+      if(t && t.offsetParent && t.getBoundingClientRect().top <= 140) cur=a; a.style.display = t && t.offsetParent ? '' : 'none'; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur=links.filter(function(a){ return a.style.display!=='none'; }).pop();
+    if(spyPick) cur=spyPick;
+    links.forEach(function(a){ a.classList.toggle('on', a===cur); });
+    if(cur!==spyCur){ spyCur=cur; var n=$('acNav'); if(n.scrollWidth>n.clientWidth) n.scrollLeft=cur.offsetLeft-12; }   // phone: keep the marked chip in view
+  }
+  $('acNav').addEventListener('click', function(e){ var a=e.target.closest('a'); if(a){ spyPick=a; spy(); } });
+  ['wheel','touchmove','keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ spyPick=null; }, { passive:true }); });
+  window.addEventListener('scroll', spy, { passive:true }); window.addEventListener('resize', spy);
 
   /* ---------- boot (protected route) ---------- */
   Stennisfy.requireAuth('auth.html').then(function(u){
@@ -998,6 +1043,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     renderNotif();
     renderDrop();
     renderMto();
+    spy();
     // Password last-changed: Firebase exposes no password-change timestamp, so
     // the sublabel renders an em dash (never the export's standby "3 months ago").
   });
