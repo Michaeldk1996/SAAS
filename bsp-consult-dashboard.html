@@ -2192,7 +2192,7 @@ window.sfEarlyFetch = function (u, init) {
   .sf-foot{ margin-top:auto; position:relative; flex:none; display:flex; flex-direction:column; padding-top:8px; }
   .sf-userchip{ display:flex; align-items:center; gap:11px; height:48px; box-sizing:border-box; padding:0 8px; border-radius:14px;
     color:inherit; text-decoration:none; cursor:pointer; }
-  .sf-userchip:hover, .sf-userchip[aria-expanded="true"]{ background:var(--inner); }
+  .sf-userchip:hover{ background:var(--inner); }
   .sf-userav{ width:36px; height:36px; box-sizing:border-box; border-radius:50%; flex:none; display:flex; align-items:center;
     justify-content:center; background:var(--inner); color:var(--text); font-family:var(--font-nums); font-size:10.5px; font-weight:700; }
   /* signed out there is no account: no initials, no plan, a person glyph that links to sign-in (app-shell.md) */
@@ -2205,30 +2205,10 @@ window.sfEarlyFetch = function (u, init) {
   .sf-userplan{ font-family:var(--font-words); font-size:10.5px; font-weight:400; color:var(--text-label); white-space:nowrap; }
   .sf-chev{ display:none; flex:none; font-family:var(--font-words); font-size:13px; color:var(--text-label); transform:rotate(-90deg); }
   .sf-userchip.sf-out .sf-chev{ visibility:hidden; }
-  /* the avatar menu: beside the rail, bottom-aligned with the foot */
-  .sf-menu{ position:absolute; left:calc(100% + 14px); bottom:0; z-index:1; width:232px; box-sizing:border-box; display:none;
-    flex-direction:column; gap:12px; padding:14px; border-radius:14px; background:var(--card); border:1px solid var(--edge-10);
-    box-shadow:var(--shadow-avatar); font-family:var(--font-words); line-height:normal; }
-  .sf-menu.open{ display:flex; }
-  /* hover bridge over the gap to the rail: crossing it keeps the rail open (review: it flickered between 92 and 248) */
-  .sf-menu::before{ content:''; position:absolute; top:0; bottom:0; right:100%; width:16px; }
-  /* an open menu sits above any scrim (the Match analysis scrim is z 80; the rail never overlaps a scrim, which starts at --sf-side) */
-  .sf-sidebar:has(.sf-menu.open){ z-index:9500; }
-  .sf-item:focus-visible, .sf-userchip:focus-visible, .sf-menu a:focus-visible, .sf-menu button:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
-  .sf-menu-who{ display:flex; align-items:center; gap:11px; }
-  .sf-menu-who .sf-userinfo{ display:flex; }
+  .sf-item:focus-visible, .sf-userchip:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
   .sf-upgrade, .sf-upgrade:hover{ display:flex; align-items:center; justify-content:center; height:36px; border-radius:10px;
     background:var(--pro); color:var(--pro-text); font-family:var(--font-words); font-size:12.5px; font-weight:700;
     white-space:nowrap; text-decoration:none; cursor:pointer; }
-  .sf-menu-links{ display:flex; flex-direction:column; gap:2px; margin:0 -8px -8px; padding-top:8px;
-    border-top:1px solid color-mix(in srgb, var(--text) 8%, transparent); }
-  .sf-menu-row{ display:flex; align-items:center; gap:10px; width:100%; height:36px; box-sizing:border-box; padding:0 10px; border:none;
-    border-radius:9px; background:none; font-family:var(--font-words); font-size:12.5px; font-weight:600; color:var(--text);
-    text-align:left; text-decoration:none; cursor:pointer; }
-  .sf-menu-row svg{ width:15px; height:15px; flex:none; stroke:currentColor; stroke-width:1.5; }
-  .sf-menu-row:hover{ background:var(--inner); }
-  .sf-menu-out{ color:var(--text-label); }
-  .sf-menu-out:hover{ color:var(--text); }
   /* open state (desktop): hover, or keyboard focus inside the rail */
   @media (min-width:901px){
     html:has(.sf-sidebar:hover), html:has(.sf-sidebar :focus-visible){ --sf-side:248px; }
@@ -2256,7 +2236,6 @@ window.sfEarlyFetch = function (u, init) {
     .sf-item.active .sf-lbl{ display:block; }
     .sf-foot{ margin:0; padding:0; }
     .sf-userchip{ height:40px; padding:0 2px; }
-    .sf-menu{ left:auto; right:0; bottom:auto; top:calc(100% + 10px); }
   }
   /* sf-rail:end */
 /* sf-lift:start — founder 2026-12-10 ("lift it everywhere on the website, since we want uniformity"): a clickable row,
@@ -3092,7 +3071,7 @@ window.sfEarlyFetch = function (u, init) {
     </div>
   </nav>
   <div class="sf-foot">
-    <a class="sf-userchip" id="acctMain" href="account.html" role="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sfMenu">
+    <a class="sf-userchip" id="acctMain" href="account.html">
       <span class="sf-userav" id="acctAvatar">AM</span>
       <span class="sf-userglyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17.5c.9-2.9 3.4-4.5 6.5-4.5s5.6 1.6 6.5 4.5"/></svg></span>
       <span class="sf-userinfo">
@@ -3101,60 +3080,13 @@ window.sfEarlyFetch = function (u, init) {
       </span>
       <span class="sf-chev" aria-hidden="true">›</span>
     </a>
-    <div class="sf-menu" id="sfMenu" role="menu" aria-label="Account">
-      <div class="sf-menu-who"><span class="sf-userav" data-sf-acct="initials"></span><span class="sf-userinfo"><span class="sf-username" data-sf-acct="name"></span><span class="sf-userplan" data-sf-acct="plan"></span></span></div>
-      <a class="sf-upgrade" href="account.html" role="menuitem">Upgrade to Pro</a>
-      <div class="sf-menu-links">
-        <a class="sf-menu-row" href="account.html" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17.5c.9-2.9 3.4-4.5 6.5-4.5s5.6 1.6 6.5 4.5"/></svg>Account settings</a>
-        <button type="button" class="sf-menu-row sf-menu-out" id="acctSignout" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 6V4.5A1.5 1.5 0 0 0 11 3H5.5A1.5 1.5 0 0 0 4 4.5v11A1.5 1.5 0 0 0 5.5 17H11a1.5 1.5 0 0 0 1.5-1.5V14M8 10h9m0 0-2.5-2.5M17 10l-2.5 2.5"/></svg>Sign out</button>
-      </div>
-    </div>
   </div>
   </div>
 </aside>
 <script>
-/* sf-menu:start — TEN-403 avatar menu (identical on bsp-consult-dashboard.html and account.html). The avatar row toggles
-   the menu; a click outside it or Escape closes it. Signed out (.sf-out) the row is a plain link to sign-in and there
-   is no menu. The menu's name · plan · initials are read from the row paintAcct / paintChip already painted.
-   Sign out = Stennisfy.signOut(), then the sign-in page (the account page's own sign-out path). */
-(function () {
-  var chip = document.getElementById('acctMain'), menu = document.getElementById('sfMenu');
-  if (!chip || !menu) return;
-  function txt(sel) { var e = chip.querySelector(sel); return e ? e.textContent : ''; }
-  function set(open) {
-    if (open) {
-      menu.querySelector('[data-sf-acct="initials"]').textContent = txt('.sf-userav');
-      menu.querySelector('[data-sf-acct="name"]').textContent = txt('.sf-username');
-      menu.querySelector('[data-sf-acct="plan"]').textContent = txt('.sf-userplan');
-      // a Pro account has nothing to upgrade to
-      menu.querySelector('.sf-upgrade').style.display = /^Pro\b/.test(txt('.sf-userplan')) ? 'none' : '';
-    }
-    menu.classList.toggle('open', !!open);
-    chip.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  var kbOpen = false;   // opened from the keyboard (click detail 0): only then does Escape hand focus back to the row
-  chip.addEventListener('click', function (e) {
-    if (chip.classList.contains('sf-out')) return;
-    e.preventDefault();
-    kbOpen = e.detail === 0;
-    set(!menu.classList.contains('open'));
-  });
-  // capture phase: the theme switch re-renders its own buttons on click, so a bubbling check would see a detached target
-  document.addEventListener('click', function (e) {
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !chip.contains(e.target)) set(false);
-  }, true);
-  // Esc: one layer in the global handler (esc-nav.js). It hands focus back itself, so ownFocus.
-  (globalThis.sfEscLayers = globalThis.sfEscLayers || []).push({ id: 'acct-menu', z: 90, isOpen: function () { return menu.classList.contains('open'); }, close: function () {
-      set(false);
-      // a refocus after a mouse open would match :focus-visible and hold the rail open (review)
-      if (kbOpen) chip.focus(); else if (menu.contains(document.activeElement) || chip.contains(document.activeElement)) document.activeElement.blur();
-    }, ownFocus: true });
-  var out = document.getElementById('acctSignout');
-  if (out) out.addEventListener('click', function () {
-    if (window.Stennisfy && Stennisfy.signOut) Stennisfy.signOut().then(function () { location.href = 'auth.html'; });
-  });
-  window.sfAcctMenu = set;
-})();
+/* sf-menu:start — the avatar row (identical on bsp-consult-dashboard.html and account.html). Founder 2026-12-24: one click
+   on the avatar opens Account settings — a plain link, no menu, no Upgrade button. Signed out it links to sign-in
+   (paintAcct / paintChip set the href). Sign out lives on the Account settings page. */
 // Pro lock (founder R1 item 3): Trading Report and Stennisfy Model are Edge/Pro pages. On the Free plan (plan free or
 // missing) or signed out their rail rows show the locked state: icon --nav-locked + the 16px --inner lock badge. Edge or
 // Pro unlocks both. The paint paths call sfPlanLocks(u) on every auth change. Visual only: navigation is NOT gated —
@@ -3229,7 +3161,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         // account name; otherwise take the local part of the email ("alex.morgan").
         var display = u.name || (u.email ? String(u.email).split('@')[0] : 'Account');
         var initials = display.trim().split(/[\s._-]+/).map(function(s){return s[0];}).slice(0,2).join('').toUpperCase();
-        if (avatar){ avatar.textContent = initials || 'A'; avatar.style.display = ''; }
+        if (avatar){ avatar.textContent = u.photoURL ? '' : (initials || 'A'); avatar.style.display = '';
+          avatar.style.background = u.photoURL ? 'center / cover url("' + u.photoURL + '")' : ''; }   // the account picture (founder 2026-12-24)
         if (plan) plan.style.display = '';
         // the plan line reads the account's own plan (auth.js: free | edge | pro), never a fixed "Free plan"
         if (plan) plan.textContent = ({ free:'Free plan', edge:'Sharp', pro:'Sharp+' })[u.tier || u.plan] || 'Free plan';

@@ -461,15 +461,13 @@ test('promo card takes grid row 2 (after the first full row at any column count)
   assert.doesNotMatch(html.replace('#matchlist > .mc-promo{ grid-row:2; }', '#matchlist > .mc-promo{ }'), rule);
 });
 
-test('avatar menu: hover bridge, above any scrim, Escape refocuses only after a keyboard open; same on account.html', () => {
+test('avatar: one click opens Account settings — a plain link, no menu script or styles; same on account.html (founder 2026-12-24)', () => {
   const acct = readFileSync(join(HERE, 'account.html'), 'utf8');
   for (const [name, src] of [['dashboard', html], ['account', acct]]) {
-    assert.match(src, /\.sf-menu::before\{ content:''; position:absolute; top:0; bottom:0; right:100%; width:16px; \}/, name + ' bridge');
-    assert.match(src, /\.sf-sidebar:has\(\.sf-menu\.open\)\{ z-index:9500; \}/, name + ' z-index');
-    assert.match(src, /kbOpen = e\.detail === 0;/, name + ' kbOpen');
-    assert.match(src, /if \(kbOpen\) chip\.focus\(\);/, name + ' Escape refocus gated');
+    assert.match(src, /<a class="sf-userchip" id="acctMain" href="account\.html">/, name + ' plain link');
+    assert.doesNotMatch(src, /id="sfMenu"|\.sf-menu[ {.:]|sfAcctMenu = /, name + ' no menu');
   }
-  assert.doesNotMatch(html.replace('if (kbOpen) chip.focus();', 'chip.focus();'), /if \(kbOpen\) chip\.focus\(\);/);
+  assert.match(acct, /id="signOutBtn"/, 'Sign out lives on the Account settings page');
 });
 
 test('rail Live badge reads the count itself off the Live tab (review: it froze); live-tab.js exposes liveCount', () => {
