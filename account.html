@@ -86,7 +86,7 @@
   .sf-foot{ margin-top:auto; position:relative; flex:none; display:flex; flex-direction:column; padding-top:8px; }
   .sf-userchip{ display:flex; align-items:center; gap:11px; height:48px; box-sizing:border-box; padding:0 8px; border-radius:14px;
     color:inherit; text-decoration:none; cursor:pointer; }
-  .sf-userchip:hover, .sf-userchip[aria-expanded="true"]{ background:var(--inner); }
+  .sf-userchip:hover{ background:var(--inner); }
   .sf-userav{ width:36px; height:36px; box-sizing:border-box; border-radius:50%; flex:none; display:flex; align-items:center;
     justify-content:center; background:var(--inner); color:var(--text); font-family:var(--font-nums); font-size:10.5px; font-weight:700; }
   /* signed out there is no account: no initials, no plan, a person glyph that links to sign-in (app-shell.md) */
@@ -99,30 +99,10 @@
   .sf-userplan{ font-family:var(--font-words); font-size:10.5px; font-weight:400; color:var(--text-label); white-space:nowrap; }
   .sf-chev{ display:none; flex:none; font-family:var(--font-words); font-size:13px; color:var(--text-label); transform:rotate(-90deg); }
   .sf-userchip.sf-out .sf-chev{ visibility:hidden; }
-  /* the avatar menu: beside the rail, bottom-aligned with the foot */
-  .sf-menu{ position:absolute; left:calc(100% + 14px); bottom:0; z-index:1; width:232px; box-sizing:border-box; display:none;
-    flex-direction:column; gap:12px; padding:14px; border-radius:14px; background:var(--card); border:1px solid var(--edge-10);
-    box-shadow:var(--shadow-avatar); font-family:var(--font-words); line-height:normal; }
-  .sf-menu.open{ display:flex; }
-  /* hover bridge over the gap to the rail: crossing it keeps the rail open (review: it flickered between 92 and 248) */
-  .sf-menu::before{ content:''; position:absolute; top:0; bottom:0; right:100%; width:16px; }
-  /* an open menu sits above any scrim (the Match analysis scrim is z 80; the rail never overlaps a scrim, which starts at --sf-side) */
-  .sf-sidebar:has(.sf-menu.open){ z-index:9500; }
-  .sf-item:focus-visible, .sf-userchip:focus-visible, .sf-menu a:focus-visible, .sf-menu button:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
-  .sf-menu-who{ display:flex; align-items:center; gap:11px; }
-  .sf-menu-who .sf-userinfo{ display:flex; }
+  .sf-item:focus-visible, .sf-userchip:focus-visible{ outline:2px solid var(--edge-16); outline-offset:-2px; }
   .sf-upgrade, .sf-upgrade:hover{ display:flex; align-items:center; justify-content:center; height:36px; border-radius:10px;
     background:var(--pro); color:var(--pro-text); font-family:var(--font-words); font-size:12.5px; font-weight:700;
     white-space:nowrap; text-decoration:none; cursor:pointer; }
-  .sf-menu-links{ display:flex; flex-direction:column; gap:2px; margin:0 -8px -8px; padding-top:8px;
-    border-top:1px solid color-mix(in srgb, var(--text) 8%, transparent); }
-  .sf-menu-row{ display:flex; align-items:center; gap:10px; width:100%; height:36px; box-sizing:border-box; padding:0 10px; border:none;
-    border-radius:9px; background:none; font-family:var(--font-words); font-size:12.5px; font-weight:600; color:var(--text);
-    text-align:left; text-decoration:none; cursor:pointer; }
-  .sf-menu-row svg{ width:15px; height:15px; flex:none; stroke:currentColor; stroke-width:1.5; }
-  .sf-menu-row:hover{ background:var(--inner); }
-  .sf-menu-out{ color:var(--text-label); }
-  .sf-menu-out:hover{ color:var(--text); }
   /* open state (desktop): hover, or keyboard focus inside the rail */
   @media (min-width:901px){
     html:has(.sf-sidebar:hover), html:has(.sf-sidebar :focus-visible){ --sf-side:248px; }
@@ -150,7 +130,6 @@
     .sf-item.active .sf-lbl{ display:block; }
     .sf-foot{ margin:0; padding:0; }
     .sf-userchip{ height:40px; padding:0 2px; }
-    .sf-menu{ left:auto; right:0; bottom:auto; top:calc(100% + 10px); }
   }
   /* sf-rail:end */
 
@@ -165,9 +144,9 @@
   .ac-nav a.on{ background:var(--inner); color:var(--text); font-weight:700; }
   .ac-col > section{ scroll-margin-top:24px; }
   .btn:focus-visible, .tog:focus-visible, .ac-nav a:focus-visible, .dd-btn:focus-visible, .seg:focus-visible{ outline:1px solid var(--edge-24); outline-offset:2px; }
-  #sec-account .row:nth-child(3){ border-bottom:none; padding-bottom:2px; }
+  #sec-account .row:nth-child(3), #sec-security .row{ border-bottom:none; padding-bottom:2px; }
   .msg:empty{ display:none; }   /* no reserved blank line under a card */
-  #bookLabel{ max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } /* card content column = 820px (export), left inset unchanged */
+ /* card content column = 820px (export), left inset unchanged */
   .ac-back{ display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--text-label); margin-bottom:20px; }
   .ac-back:hover{ color:var(--text-label); }
   .ac-h1{ margin:0 0 6px; font-size:29px; font-weight:800; letter-spacing:-0.015em; color:var(--text); }
@@ -213,6 +192,7 @@
   .fld input{ background:var(--card); color:var(--text); font-size:12.5px; font-family:var(--sf-font-ui);
     border:1px solid var(--edge-6); border-radius:8px; padding:10px 12px; outline:none; }
   .fld input:focus{ border-color:var(--sf-brand-line); }
+  .pic-acts{ display:flex; gap:10px; }
   .edit-actions{ grid-column:1/-1; display:flex; align-items:center; gap:12px; }
 
   /* plan card — faint brand-wash gradient distinguishes it from plain --card */
@@ -221,6 +201,8 @@
   .plan-name{ font-size:16px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:10px; }
   .pill-current{ font-family:var(--sf-font-ui); font-size:10.5px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase;
     color:var(--text); background:var(--inner); border:1px solid var(--sf-brand-line); border-radius:5px; padding:3px 7px; }
+  .plan-acts{ display:flex; gap:10px; flex:none; flex-wrap:wrap; }
+  .btn.pro, .btn.pro:hover{ background:var(--pro); color:var(--pro-text); border-color:transparent; }
   .plan-desc{ font-size:12.5px; color:var(--text-label); margin-top:9px; max-width:600px; line-height:1.5; }
 
   /* segmented control (odds format) */
@@ -273,7 +255,9 @@
   .tz-status .tz-mode.manual{ background:var(--inner); color:var(--text-label); }
   .tz-auto{ font-size:11.5px; color:var(--link); background:none; border:none; cursor:pointer; padding:0; margin-left:auto; text-decoration:underline; }
   .tz-auto:hover{ color:var(--link); }
-  .tz-combo{ position:relative; }
+  .tz-combo{ position:relative; display:none; }
+  .tz-combo.open{ display:block; }
+  .tz-auto + .tz-auto{ margin-left:0; }
   .tz-input{ width:100%; box-sizing:border-box; }
   .tz-list{ position:absolute; left:0; right:0; top:calc(100% + 6px); max-height:260px; overflow-y:auto;
     background:var(--card); border:1px solid var(--edge-6); border-radius:10px; padding:5px; z-index:40;
@@ -370,7 +354,7 @@
     </div>
   </nav>
   <div class="sf-foot">
-    <a class="sf-userchip" id="acctMain" href="account.html" role="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sfMenu">
+    <a class="sf-userchip" id="acctMain" href="account.html">
       <span class="sf-userav" id="acctAvatar">AM</span>
       <span class="sf-userglyph" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17.5c.9-2.9 3.4-4.5 6.5-4.5s5.6 1.6 6.5 4.5"/></svg></span>
       <span class="sf-userinfo">
@@ -379,62 +363,14 @@
       </span>
       <span class="sf-chev" aria-hidden="true">›</span>
     </a>
-    <div class="sf-menu" id="sfMenu" role="menu" aria-label="Account">
-      <div class="sf-menu-who"><span class="sf-userav" data-sf-acct="initials"></span><span class="sf-userinfo"><span class="sf-username" data-sf-acct="name"></span><span class="sf-userplan" data-sf-acct="plan"></span></span></div>
-      <a class="sf-upgrade" href="account.html" role="menuitem">Upgrade to Pro</a>
-      <div class="sf-menu-links">
-        <a class="sf-menu-row" href="account.html" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17.5c.9-2.9 3.4-4.5 6.5-4.5s5.6 1.6 6.5 4.5"/></svg>Account settings</a>
-        <button type="button" class="sf-menu-row sf-menu-out" id="acctSignout" role="menuitem"><svg viewBox="0 0 20 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 6V4.5A1.5 1.5 0 0 0 11 3H5.5A1.5 1.5 0 0 0 4 4.5v11A1.5 1.5 0 0 0 5.5 17H11a1.5 1.5 0 0 0 1.5-1.5V14M8 10h9m0 0-2.5-2.5M17 10l-2.5 2.5"/></svg>Sign out</button>
-      </div>
-    </div>
   </div>
   </div>
 </aside>
 
 <script>
-/* sf-menu:start — TEN-403 avatar menu (identical on bsp-consult-dashboard.html and account.html). The avatar row toggles
-   the menu; a click outside it or Escape closes it. Signed out (.sf-out) the row is a plain link to sign-in and there
-   is no menu. The menu's name · plan · initials are read from the row paintAcct / paintChip already painted.
-   Sign out = Stennisfy.signOut(), then the sign-in page (the account page's own sign-out path). */
-(function () {
-  var chip = document.getElementById('acctMain'), menu = document.getElementById('sfMenu');
-  if (!chip || !menu) return;
-  function txt(sel) { var e = chip.querySelector(sel); return e ? e.textContent : ''; }
-  function set(open) {
-    if (open) {
-      menu.querySelector('[data-sf-acct="initials"]').textContent = txt('.sf-userav');
-      menu.querySelector('[data-sf-acct="name"]').textContent = txt('.sf-username');
-      menu.querySelector('[data-sf-acct="plan"]').textContent = txt('.sf-userplan');
-      // a Pro account has nothing to upgrade to
-      menu.querySelector('.sf-upgrade').style.display = /^Pro\b/.test(txt('.sf-userplan')) ? 'none' : '';
-    }
-    menu.classList.toggle('open', !!open);
-    chip.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  var kbOpen = false;   // opened from the keyboard (click detail 0): only then does Escape hand focus back to the row
-  chip.addEventListener('click', function (e) {
-    if (chip.classList.contains('sf-out')) return;
-    e.preventDefault();
-    kbOpen = e.detail === 0;
-    set(!menu.classList.contains('open'));
-  });
-  // capture phase: the theme switch re-renders its own buttons on click, so a bubbling check would see a detached target
-  document.addEventListener('click', function (e) {
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !chip.contains(e.target)) set(false);
-  }, true);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.classList.contains('open')) {
-      set(false);
-      // a refocus after a mouse open would match :focus-visible and hold the rail open (review)
-      if (kbOpen) chip.focus(); else if (menu.contains(document.activeElement) || chip.contains(document.activeElement)) document.activeElement.blur();
-    }
-  });
-  var out = document.getElementById('acctSignout');
-  if (out) out.addEventListener('click', function () {
-    if (window.Stennisfy && Stennisfy.signOut) Stennisfy.signOut().then(function () { location.href = 'auth.html'; });
-  });
-  window.sfAcctMenu = set;
-})();
+/* sf-menu:start — the avatar row (identical on bsp-consult-dashboard.html and account.html). Founder 2026-12-24: one click
+   on the avatar opens Account settings — a plain link, no menu, no Upgrade button. Signed out it links to sign-in
+   (paintAcct / paintChip set the href). Sign out lives on the Account settings page. */
 // Pro lock (founder R1 item 3): Trading Report and Stennisfy Model are Edge/Pro pages. On the Free plan (plan free or
 // missing) or signed out their rail rows show the locked state: icon --nav-locked + the 16px --inner lock badge. Edge or
 // Pro unlocks both. The paint paths call sfPlanLocks(u) on every auth change. Visual only: navigation is NOT gated —
@@ -482,8 +418,14 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       <button class="btn" id="editBtn">Edit profile</button>
     </div>
     <div class="edit-fields" id="editFields">
-      <label class="fld"><span class="lbl">Full name</span><input type="text" id="inName"></label>
-      <label class="fld"><span class="lbl">Email address</span><input type="email" id="inEmail"></label>
+      <label class="fld"><span class="lbl">Full name</span><input type="text" id="inName" autocomplete="name"></label>
+      <div class="fld"><span class="lbl">Picture</span>
+        <div class="pic-acts">
+          <button class="btn" type="button" id="picPick">Choose picture</button>
+          <button class="btn" type="button" id="picRemove">Remove</button>
+          <input type="file" id="picFile" accept="image/*" hidden>
+        </div>
+      </div>
       <div class="edit-actions">
         <button class="btn neutral" id="saveBtn">Save changes</button>
         <button class="btn neutral" id="cancelBtn">Cancel</button>
@@ -498,7 +440,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       <div class="plan-name"><span id="planName">Free plan</span><span class="pill-current">Current</span></div>
       <div class="plan-desc" id="planDesc">—</div>
     </div>
-    <a class="btn" id="upgradeBtn" href="funnel.html">Upgrade to Pro</a>
+    <div class="plan-acts" id="planActs"></div>
   </section>
 
   <!-- PREFERENCES -->
@@ -518,22 +460,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         <button class="btn neutral" id="oddsSave" disabled>Save</button>
       </div>
     </div>
-    <div class="row">
-      <div class="row-l">
-        <div class="rl">Favourite bookmakers</div>
-        <div class="rs">Prioritised in the Market Signal strip &amp; value flags.</div>
-      </div>
-      <div class="row-r">
-        <div class="dd" id="bookDD">
-          <div class="dd-btn" id="bookBtn"><span id="bookLabel">—</span><span class="dd-caret">▾</span></div>
-          <div class="dd-menu" id="bookMenu"></div>
-        </div>
-      </div>
-    </div>
     <div class="row tz-row">
       <div class="row-l">
         <div class="rl">Timezone</div>
-        <div class="rs">Follows your device automatically. Override it here only if detection is wrong.</div>
+        <div class="rs">Match times follow your device. Change it only if the zone shown is wrong.</div>
       </div>
       <div class="row-r">
         <div class="tz-block">
@@ -542,11 +472,12 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
             <span class="tz-off" id="tzOff"></span>
             <span class="tz-mode" id="tzMode">Automatic</span>
             <button class="tz-auto" id="tzAuto" type="button" style="display:none">Use automatic</button>
+            <button class="tz-auto" id="tzChange" type="button">Change</button>
           </div>
-          <div class="tz-combo">
+          <div class="tz-combo" id="tzCombo">
             <input class="dd-btn tz-input" id="tzSearch" type="text" autocomplete="off" spellcheck="false"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tzList"
-              placeholder="Change zone — search a city or region">
+              placeholder="Search a city or region">
             <div class="tz-list" id="tzList" role="listbox"></div>
           </div>
         </div>
@@ -581,7 +512,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <div class="row">
       <div class="row-l">
         <div class="rl">Password</div>
-        <div class="rs" id="pwChanged">Last changed —</div>
+        <div class="rs">The password you sign in with.</div>
       </div>
       <div class="row-r"><button class="btn" id="pwToggle">Change</button></div>
     </div>
@@ -596,13 +527,6 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         </div>
       </div>
     </div>
-    <div class="row">
-      <div class="row-l">
-        <div class="rl">Two-factor authentication</div>
-        <div class="rs">Add an extra layer of security at sign-in.</div>
-      </div>
-      <div class="row-r"><button class="btn" id="twofaBtn" disabled>Enable</button></div>
-    </div>
   </section>
 
   <!-- SUPPORT -->
@@ -611,9 +535,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     <div class="row">
       <div class="row-l">
         <div class="rl">Need a hand?</div>
-        <div class="rs" id="supportLine">Email us at — we reply the same day.</div>
+        <div class="rs">Questions? Email us at management@stennisfy.com.</div>
       </div>
-      <div class="row-r"><button class="btn" id="supportBtn" disabled>Contact support</button></div>
+      <div class="row-r"><a class="btn" href="mailto:management@stennisfy.com">Email support</a></div>
     </div>
   </section>
 
@@ -630,9 +554,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     </div>
   <div class="reveal" id="delReveal" style="margin-top:4px;">
     <div class="warn">
-      Deleting your account is permanent and cannot be undone. <span class="flag">— account deletion is not wired to a backend endpoint; the confirm action is disabled.</span>
+      Deleting your account is permanent and cannot be undone. Email us at management@stennisfy.com and we remove it.
       <div class="edit-actions" style="margin-top:12px;">
-        <button class="btn danger" id="delConfirm" disabled>Delete permanently</button>
+        <a class="btn danger" href="mailto:management@stennisfy.com?subject=Delete%20my%20account">Email to delete</a>
         <button class="btn neutral" id="delCancel">Cancel</button>
       </div>
     </div>
@@ -652,30 +576,14 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 (function(){
   var user = null;
 
-  /* Canonical bookmaker set — the pipeline's fair-market reference order
-     (bsp-pipeline.js `prefer`), the same books that appear in matches.json.
-     Keys match the pipeline so a persisted favourite can drive Market Signal
-     ordering once that hookup lands (see BUILD-NOTES — downstream unwired). */
-  var BOOKS = [
-    { key:'bet365',      label:'Bet365' },
-    { key:'Pncl',        label:'Pinnacle' },
-    { key:'Betfair',     label:'Betfair' },
-    { key:'Unibet',      label:'Unibet' },
-    { key:'WilliamHill', label:'William Hill' },
-    { key:'Marathon',    label:'Marathon' }
-  ];
-
   var PLAN_META = {
-    free: { label:'Free plan', desc:'Live odds and completed results. Upgrade to Pro for the daily value picks, sharp-money alerts and the full Tennis Edge model.' },
+    free: { label:'Free plan', desc:'Live odds and completed results. Upgrade to Sharp or Sharp+ for the daily picks, sharp-money alerts and the full Stennisfy Model.' },
     edge: { label:'Sharp',  desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' },
     pro:  { label:'Sharp+', desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' }
   };
 
   var NOTIF_DEFS = [
-    { key:'favouritePlayers', label:'Favourite players',    sub:'Get notified when a player you follow is about to step on court' },
-    { key:'valuePicks',       label:'Value picks posted',   sub:"Alert me the moment the day's analyst picks are published" },
-    { key:'openingOdds',      label:'Opening odds',         sub:'Notify me when opening odds are posted for upcoming matches' },
-    { key:'sharpMoney',       label:'Sharp money movement', sub:'Alert when a market moves >8pp from the opening line' }
+    { key:'valuePicks',       label:'Value picks posted',   sub:"Alert me the moment the day's analyst picks are published" }
   ];
 
   var CHECK_SVG = '<svg viewBox="0 0 20 20"><path d="M4 10.5l3.5 3.5L16 6"/></svg>';
@@ -696,7 +604,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function paintChip(){
     if (window.sfPlanLocks) window.sfPlanLocks(user);   // Free: Stennisfy Model locked (visual only; this rail has no Trading Report)
     var display = user.name || (user.email ? String(user.email).split('@')[0] : 'Account');
-    $('acctAvatar').textContent = initials(user.name, user.email) || 'A';
+    $('acctAvatar').textContent = user.photoURL ? '' : (initials(user.name, user.email) || 'A');
+    $('acctAvatar').style.background = user.photoURL ? 'center / cover url("'+user.photoURL+'")' : '';
     $('acctLabel').textContent = display;
     var pm = PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('acctPlan').textContent = pm.label;
@@ -710,15 +619,27 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('pName').textContent = user.name || (user.email ? String(user.email).split('@')[0] : '—');
     $('pEmail').textContent = user.email || '—';
     $('inName').value = user.name || '';
-    $('inEmail').value = user.email || '';
+    picNext = null; $('picRemove').style.display = user.photoURL ? '' : 'none';
+  }
+  // picture: cropped to a 192px square in the browser and kept on the account (no upload service); '' removes it
+  var picNext = null;
+  function picPreview(src){ var av=$('pAvatar'); if(src) av.innerHTML='<img src="'+esc(src)+'" alt="">'; else av.textContent=initials(user.name,user.email); }
+  function picRead(file){
+    if(!file || !/^image\//.test(file.type)){ setMsg('profMsg','Please choose an image file.',false); return; }
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){ var c=document.createElement('canvas'), d=Math.min(img.naturalWidth,img.naturalHeight); c.width=c.height=192;
+      c.getContext('2d').drawImage(img,(img.naturalWidth-d)/2,(img.naturalHeight-d)/2,d,d,0,0,192,192); URL.revokeObjectURL(url);
+      picNext=c.toDataURL('image/jpeg',0.85); picPreview(picNext); $('picRemove').style.display=''; setMsg('profMsg','',true); };
+    img.onerror=function(){ URL.revokeObjectURL(url); setMsg('profMsg','That file could not be read as an image.',false); };
+    img.src=url;
   }
   function openEdit(open){ $('editFields').classList.toggle('open', open); if(open) $('inName').focus(); else setMsg('profMsg','',true); }
   function saveProfile(){
-    var name=$('inName').value.trim(), email=$('inEmail').value.trim();
+    var name=$('inName').value.trim();
     if(!name){ setMsg('profMsg','Please enter your full name.',false); return; }
-    if(!Stennisfy.isValidEmail(email)){ setMsg('profMsg','Please enter a valid email address.',false); return; }
     setMsg('profMsg','Saving…',true);
-    Stennisfy.updateProfile({ name:name, email:email }).then(function(u){
+    var patch={ name:name }; if(picNext !== null) patch.photo = picNext;
+    Stennisfy.updateProfile(patch).then(function(u){
       user=u; renderProfile(); paintChip(); openEdit(false); toast('Profile saved');
     }).catch(function(err){ setMsg('profMsg', err.message||'Could not save.', false); });
   }
@@ -728,10 +649,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var pm = PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('planName').textContent = pm.label;
     var until = user.plan === 'pro' && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
+    var tier = user.tier || user.plan, ups = tier === 'pro' ? [] : tier === 'edge' ? ['Sharp+'] : ['Sharp', 'Sharp+'];
+    $('planActs').innerHTML = ups.map(function(n, i){ return '<a class="btn'+(i === ups.length-1 ? ' pro' : '')+'" href="https://stennisfy.com/#plans">Upgrade to '+n+'</a>'; }).join('');
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
-    var up = $('upgradeBtn');
-    if (user.plan === 'pro'){ up.style.display='none'; }
-    else { up.style.display=''; up.textContent = 'Upgrade to Pro'; }
   }
 
   /* ---------- odds format (segmented) ---------- */
@@ -750,33 +670,6 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var b=$('oddsSave'); b.disabled=true; b.textContent='Saving…';
     Stennisfy.setOddsFormat(fmt).then(function(u){ user=u; oddsPick=null; b.textContent='Save'; renderOdds(); toast('Saved. Prices now show in '+ODDS_NAME[fmt]+'.'); })
       .catch(function(err){ b.textContent='Save'; renderOdds(); toast(err.message||'Could not save.'); });
-  }
-
-  /* ---------- favourite bookmakers ---------- */
-  function bookCountLabel(){
-    var n = (user.favouriteBookmakers||[]).length;
-    // Em dash means no data (cross-cutting rule) — never "0".
-    $('bookLabel').textContent = n>0 ? BOOKS.filter(function(b){ return user.favouriteBookmakers.indexOf(b.key) >= 0; }).map(function(b){ return b.label; }).join(', ') : '—';
-  }
-  function renderBookMenu(){
-    var sel = user.favouriteBookmakers || [];
-    $('bookMenu').innerHTML = BOOKS.map(function(b){
-      var on = sel.indexOf(b.key) >= 0;
-      return '<div class="dd-opt'+(on?' sel':'')+'" data-book="'+esc(b.key)+'"><span class="dd-check">'+CHECK_SVG+'</span>'+esc(b.label)+'</div>';
-    }).join('');
-    $('bookMenu').querySelectorAll('.dd-opt').forEach(function(o){
-      o.onclick = function(e){ e.stopPropagation(); toggleBook(o.getAttribute('data-book')); };
-    });
-    bookCountLabel();
-  }
-  function toggleBook(key){
-    var sel = (user.favouriteBookmakers||[]).slice();
-    var i = sel.indexOf(key);
-    if(i>=0) sel.splice(i,1); else sel.push(key);
-    var prev = user.favouriteBookmakers;
-    user.favouriteBookmakers = sel; renderBookMenu();
-    Stennisfy.updateProfile({ favouriteBookmakers: sel }).then(function(u){ user=u; renderBookMenu(); })
-      .catch(function(err){ user.favouriteBookmakers=prev; renderBookMenu(); toast(err.message||'Could not save.'); });
   }
 
   /* ---------- timezone (Flashscore model: detect every load, manual override sticks) ---------- */
@@ -801,6 +694,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       $('tzAuto').style.display = 'none';
     }
     $('tzSearch').value = '';
+    $('tzCombo').classList.remove('open');
     closeList();
   }
 
@@ -880,6 +774,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('editBtn').onclick = function(){ openEdit(!$('editFields').classList.contains('open')); };
   $('cancelBtn').onclick = function(){ renderProfile(); openEdit(false); };
   $('saveBtn').onclick = saveProfile;
+  $('picPick').onclick = function(){ $('picFile').click(); };
+  $('picFile').onchange = function(){ picRead(this.files[0]); this.value=''; };
+  $('picRemove').onclick = function(){ picNext=''; picPreview(''); this.style.display='none'; };
   document.querySelectorAll('#segwrap .seg').forEach(function(s){ s.onclick=function(){ pickOdds(s.getAttribute('data-fmt')); }; });
   $('oddsSave').onclick=saveOdds;
   $('tzSearch').oninput = function(){ renderList(this.value); };
@@ -887,8 +784,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('tzSearch').onblur  = function(){ setTimeout(function(){ closeList(); }, 120); };
   $('tzSearch').onkeydown = function(e){ if(e.key==='Escape'){ closeList(); this.blur(); } };
   $('tzAuto').onclick = useAutomatic;
-  $('bookBtn').onclick = function(e){ e.stopPropagation(); $('bookMenu').classList.toggle('open'); };
-  document.addEventListener('click', function(){ $('bookMenu').classList.remove('open'); });
+  $('tzChange').onclick = function(){ var o=$('tzCombo').classList.toggle('open'); if(o) $('tzSearch').focus(); };
   $('pwToggle').onclick = function(){ $('pwReveal').classList.toggle('open'); };
   $('pwSave').onclick = updatePassword;
   $('signOutBtn').onclick = function(){ Stennisfy.signOut().then(function(){ location.href='auth.html'; }); };
@@ -931,7 +827,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(!DC){ $('dropCard').style.display='none'; return; }
     if(!dropAllowed()){
       $('dropBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time the odds drop at the bookmakers you choose.',
-        '<a class="btn" href="funnel.html">See plans</a>');
+        '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
     var st = dropSet(), c = dropCode();
@@ -984,7 +880,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     if(!DC || !DC.normalizeMtoAlerts){ $('mtoCard').style.display='none'; return; }
     if(!dropAllowed()){
       $('mtoBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time a medical timeout is called.',
-        '<a class="btn" href="funnel.html">See plans</a>');
+        '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
     if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
@@ -1038,7 +934,6 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     renderProfile();
     renderPlan();
     renderOdds();
-    renderBookMenu();
     renderTz();
     renderNotif();
     renderDrop();

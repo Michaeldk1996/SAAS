@@ -91,12 +91,7 @@ const SPEC = [
   ['.sf-userchip', 'height', '48px'], ['.sf-userchip', 'padding', '0 8px'], ['.sf-userchip', 'gap', '11px'], ['.sf-userchip', 'border-radius', '14px'],
   ['.sf-userav', 'width', '36px'], ['.sf-userav', 'background', 'var(--inner)'], ['.sf-userav', 'font-size', '10.5px'], ['.sf-userav', 'font-family', 'var(--font-nums)'],
   ['.sf-userinfo', 'display', 'none'], ['.sf-username', 'font-size', '12.5px'], ['.sf-userplan', 'font-size', '10.5px'], ['.sf-chev', 'transform', 'rotate(-90deg)'],
-  ['.sf-menu', 'width', '232px'], ['.sf-menu', 'left', 'calc(100% + 14px)'], ['.sf-menu', 'bottom', '0'], ['.sf-menu', 'padding', '14px'], ['.sf-menu', 'gap', '12px'],
-  ['.sf-menu', 'border-radius', '14px'], ['.sf-menu', 'background', 'var(--card)'], ['.sf-menu', 'border', '1px solid var(--edge-10)'], ['.sf-menu', 'box-shadow', 'var(--shadow-avatar)'],
   ['.sf-upgrade', 'background', 'var(--pro)'], ['.sf-upgrade', 'color', 'var(--pro-text)'], ['.sf-upgrade', 'border-radius', '10px'], ['.sf-upgrade', 'height', '36px'],
-  ['.sf-menu-links', 'border-top', '1px solid color-mix(in srgb, var(--text) 8%, transparent)'], ['.sf-menu-links', 'margin', '0 -8px -8px'],
-  ['.sf-menu-row', 'height', '36px'], ['.sf-menu-row', 'color', 'var(--text)'], ['.sf-menu-row:hover', 'background', 'var(--inner)'],
-  ['.sf-menu-out', 'color', 'var(--text-label)'], ['.sf-menu-out:hover', 'color', 'var(--text)'],
   // board
   [`${M}.tabpage.active`, 'padding', '30px 40px 70px'], [`${M}.tabpage.active`, 'gap', '22px'], [`${M}.tabpage.active`, 'line-height', 'normal'],
   // TEN-403: the board's header card is the shared 35b page header (.sfh) — locked in test-ten403-header.mjs.
@@ -164,30 +159,27 @@ function shellRulings(html, want = ['Analyse', 'Research', 'Insights', 'Betting'
   const groups = [...html.matchAll(/<div class="sf-group" role="group" aria-label="([^"]+)">\s*<div class="sf-glabel">([^<]+)<\/div>/g)].map(m => m[2]);
   if (JSON.stringify(groups) !== JSON.stringify(want)) p.push(`groups ${JSON.stringify(groups)}`);
   if (/sf-navlabel|<hr|sf-sep/.test(html.slice(html.indexOf('<nav class="sf-nav"'), html.indexOf('</nav>')))) p.push('a hairline / separator between groups');
-  const row = /<a class="sf-userchip" id="acctMain" href="([^"]+)"[^>]*aria-haspopup="menu"[^>]*aria-controls="sfMenu"/.exec(html);
+  // founder 2026-12-24: one click on the avatar opens Account settings — a plain link, no menu, no Upgrade button
+  const row = /<a class="sf-userchip" id="acctMain" href="([^"]+)">/.exec(html);
   if (!row || row[1] !== 'account.html') p.push(`avatar row ${row && row[1]}`);
   const foot = html.slice(html.indexOf('<div class="sf-foot">'), html.indexOf('</aside>'));
-  const menu = foot.slice(foot.indexOf('<div class="sf-menu" id="sfMenu"'));
-  const beforeMenu = foot.slice(0, foot.indexOf('<div class="sf-menu" id="sfMenu"'));
   if (/data-sf-theme-switch|sf-theme-seg/.test(html)) p.push('the theme switch is back (night only, founder 2026-11-28)');
-  if (/sf-upgrade/.test(beforeMenu)) p.push('Upgrade back at the foot');
-  if (!/<a class="sf-upgrade" href="account.html"/.test(menu)) p.push('no Upgrade to Pro in the menu');
-  if (!/<a class="sf-menu-row" href="account.html"[^>]*>[\s\S]*?Account settings<\/a>/.test(menu)) p.push('no Account settings → account.html');
-  if (!/<button type="button" class="sf-menu-row sf-menu-out" id="acctSignout"[^>]*>[\s\S]*?Sign out<\/button>/.test(menu)) p.push('no Sign out (#acctSignout)');
+  if (/sf-upgrade|Upgrade to Pro/.test(foot)) p.push('Upgrade back at the foot');
+  if (/sf-menu|id="sfMenu"|aria-haspopup/.test(foot)) p.push('the avatar menu is back');
   return p;
 }
 const ACCT_GROUPS = undefined;   // founder 2026-11-28: account.html carries the full menu, the same four groups
-test('rulings: Analyse / Research / Insights / Betting groups (account.html: the same four); the avatar opens the menu (Upgrade, Account settings, Sign out; no theme switch) — both pages', () => {
+test('rulings: Analyse / Research / Insights / Betting groups (account.html: the same four); the avatar is one click to Account settings (no menu, no Upgrade; no theme switch) — both pages', () => {
   assert.deepEqual(shellRulings(DASH), []); assert.deepEqual(shellRulings(ACCT, ACCT_GROUPS), []);
   assert.notDeepEqual(shellRulings(DASH.replace('<div class="sf-glabel">Betting</div>', '')), [], 'mutant survived: bettingLost');
   const mut = {
     groupLost: DASH.replace('<div class="sf-glabel">Research</div>', ''),
     switchBackAtFoot: DASH.replace('<div class="sf-foot">', '<div class="sf-foot">\n    <div data-sf-theme-switch></div>'),
     rowToAuth: ACCT.replace('<a class="sf-userchip" id="acctMain" href="account.html"', '<a class="sf-userchip" id="acctMain" href="auth.html"'),
-    noSignout: ACCT.replace('id="acctSignout"', 'id="acctSignoutX"'),
-    noMenu: DASH.replace(' aria-haspopup="menu"', ''),
+    menuBack: ACCT.replace('<a class="sf-userchip" id="acctMain" href="account.html">', '<a class="sf-userchip" id="acctMain" href="account.html" aria-haspopup="menu">'),
+    upgradeBack: DASH.replace('<div class="sf-foot">', '<div class="sf-foot">\n    <a class="sf-upgrade" href="account.html">Upgrade to Pro</a>'),
   };
-  for (const [name, html] of Object.entries(mut)) { assert.notEqual(html, name.startsWith('rowTo') || name === 'noSignout' ? ACCT : DASH, `mutant ${name} must apply`); assert.notDeepEqual(shellRulings(html, name.startsWith('rowTo') || name === 'noSignout' ? ACCT_GROUPS : undefined), [], `mutant survived: ${name}`); }
+  for (const [name, html] of Object.entries(mut)) { assert.notEqual(html, name.startsWith('rowTo') || name === 'menuBack' ? ACCT : DASH, `mutant ${name} must apply`); assert.notDeepEqual(shellRulings(html, name.startsWith('rowTo') || name === 'menuBack' ? ACCT_GROUPS : undefined), [], `mutant survived: ${name}`); }
 });
 
 // founder 2026-11-28: Account settings carries the SAME menu as the app, as links ./?open=<tab>; the app opens that tab.
@@ -482,7 +474,7 @@ test('Pro lock: Free / signed out lock Trading Report + Model, Edge / Pro / the 
     adminLocked: [DASH.replace("  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;\n", ''), 'dash'],
     acctAdminLocked: [ACCT.replace("  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;\n", ''), 'acct'],
     acctNoAdminList: [ACCT.replace('<script src="admin-config.js"></script>\n', ''), 'acct'],
-    gated: [DASH.replace("window.sfAcctMenu = set;", "window.sfAcctMenu = set; document.addEventListener('click', function (e) { if (e.target.closest('.sf-item').classList.contains('is-locked')) e.preventDefault(); });"), 'dash'],
+    gated: [DASH.replace("window.sfPlanLocks(null);", "window.sfPlanLocks(null); document.addEventListener('click', function (e) { if (e.target.closest('.sf-item').classList.contains('is-locked')) e.preventDefault(); });"), 'dash'],
   };
   for (const [name, [html, page]] of Object.entries(mut)) {
     assert.notEqual(html, page === 'dash' ? DASH : ACCT, `mutant ${name} must apply`);

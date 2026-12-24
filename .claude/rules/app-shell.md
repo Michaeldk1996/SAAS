@@ -64,24 +64,31 @@ open, either paint path unwired, account lookup lost, a click gate), "rulings" (
 glyphs" (the design's paths, element for element, viewBox `0 0 20 20`; the Model star — founder TEN-262 #3 — and no
 retired line-chart glyph); `test-ten242-rulings.mjs` item 1.1 (the 12 items in order).
 
-## The foot is the avatar; it opens the avatar menu (TEN-403, SUPERSEDES "no chevron, no menu")
+## The foot is the avatar; one click opens Account settings (founder 2026-12-24, SUPERSEDES the TEN-403 avatar menu)
 
-**The rule.** Only the avatar sits at the foot: a 36px `--inner` circle with white Plex Mono 10.5/700 initials (open:
-also name 12.5/600 white · plan 10.5 `--text-label` · ›). The row is `<a class="sf-userchip" id="acctMain"
-href="account.html" aria-haspopup="menu">`. Clicking it opens `#sfMenu` beside the rail (left `calc(100% + 14px)`,
-bottom-aligned with the foot): 232px, `--card` + 1px `--edge-10`, radius 14, `--shadow-avatar`, padding 14, gap 12 —
-name · plan row; no theme switch (night only, founder 2026-11-28 — it used to sit here); Upgrade to Pro (`--pro`, 36px, radius 10, → account.html; hidden on a Pro plan); then on an 8%
-white hairline Account settings (white, → account.html) and Sign out (`--text-label`, white on hover; `#acctSignout` →
-`BSP.signOut()` → auth.html), rows `--inner` on hover. A click outside or Escape closes it.
-The plan line is the account's own plan (`free | edge | pro` → "Free plan" / "Edge plan" / "Pro plan").
+**The rule.** Only the avatar sits at the foot: a 36px `--inner` circle with white Plex Mono 10.5/700 initials, or the
+member's picture when the account has one (open: also name 12.5/600 white · plan 10.5 `--text-label` · ›). The row is a
+plain link, `<a class="sf-userchip" id="acctMain" href="account.html">`: one click opens Account settings. There is no
+avatar menu and no Upgrade button at the foot; Sign out and the plan's upgrade buttons live on the Account settings page.
+The plan line is the account's own plan (`free | edge | pro` → "Free plan" / "Sharp" / "Sharp+").
 **Signed out there is no account** (founder TEN-380 review, 2026-10-04): no initials and no plan (`paintAcct` hides both;
 signing in restores them), a person glyph in the circle, the open row reads "Sign in", the row links to
-`auth.html?mode=signin` and opens no menu.
+`auth.html?mode=signin`.
 
-**The test.** `test-ten286-layout.mjs` "rulings": the row → account.html with `aria-haspopup="menu"`; the menu holds
-Upgrade → account.html, Account settings → account.html, Sign out `#acctSignout`; no theme switch anywhere and Upgrade is
-not back at the foot (mutants: switchBackAtFoot, rowToAuth, noSignout, noMenu). Signed-out painting:
-`test-ten314-modal-frame.mjs` "review item 5".
+**The test.** `test-ten286-layout.mjs` "rulings": the row is that plain link on both pages; no `sf-menu`, `aria-haspopup`
+or Upgrade at the foot (mutants: rowToAuth, menuBack, upgradeBack, switchBackAtFoot). `test-ten403-matches.mjs`
+"avatar: one click opens Account settings". Signed-out painting: `test-ten314-modal-frame.mjs` "review item 5".
+
+## Account settings page (founder 2026-12-24)
+
+- **Profile:** a member edits his name and picture only, never the email. The picture is cropped to 192px in the browser
+  and kept on the account record (`users/{uid}.photo`, an image data URL; `auth.js` `PHOTO_RE`).
+- **Plan:** the card names the plan (Free plan / Sharp / Sharp+) and shows the upgrades above it: Free → Upgrade to Sharp
+  + Upgrade to Sharp+, Sharp → Upgrade to Sharp+, Sharp+ → none. They open the plans on stennisfy.com.
+- **Preferences:** odds format and timezone. The timezone follows the device; the search opens only from Change.
+  No favourite bookmakers.
+- **Notifications:** one switch, Value picks posted. **Security:** the password only.
+- **Support and account deletion** go to `management@stennisfy.com`.
 
 ## Page header (35b, TEN-403)
 

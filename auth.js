@@ -260,6 +260,8 @@
     return { plan: 'pro', tier: tier, until: until };
   }
 
+  // a small picture kept on the account record: an image data URL, capped (the settings page crops it to 192px)
+  var PHOTO_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]{1,80000}$/;
   function publicUser(fbUser, data) {
     data = data || {};
     var paid = effectivePlan(data);
@@ -277,6 +279,7 @@
       uid: fbUser.uid,
       name: data.fullName || fbUser.displayName || '',
       email: data.email || fbUser.email || '',
+      photoURL: PHOTO_RE.test(data.photo || '') ? data.photo : '',   // account settings picture (founder 2026-12-24)
       emailVerified: !!fbUser.emailVerified,
       plan: paid.plan,
       tier: paid.tier,               // 'free' | 'edge' (Sharp) | 'pro' (Sharp+)
@@ -567,6 +570,7 @@
             chain = chain.then(function () { return user.updateEmail(newEmail); });
           }
         }
+        if (patch.photo === '' || (typeof patch.photo === 'string' && PHOTO_RE.test(patch.photo))) updates.photo = patch.photo;
         // `plan` is never written from the browser (firestore.rules, Picks Task 2): only the Whop webhook sets it.
         // Timezone: store IANA ids only (never offsets). '' clears to automatic.
         if (typeof patch.timezone === 'string') {
