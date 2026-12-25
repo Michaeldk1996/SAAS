@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-25T00:38:59.099Z",
+ "generatedAt": "2026-12-25T08:05:10.790Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 463,
+   "byType": {
+    "quote": 375,
+    "digest": 88
+   },
+   "latestTimestamp": "2026-12-25T07:44:30.000Z",
+   "updatedAt": "2026-12-25T08:05:10.790Z"
+  },
   {
    "key": "article-facts",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-24T18:38:00.000Z",
    "updatedAt": "2026-12-24T19:28:51.304Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 462,
-   "byType": {
-    "quote": 374,
-    "digest": 88
-   },
-   "latestTimestamp": "2026-12-24T12:28:00.000Z",
-   "updatedAt": "2026-12-24T20:17:05.535Z"
   },
   {
    "key": "instagram",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-05158444a0e834",
+   "type": "quote",
+   "playerId": "7011",
+   "opponentId": null,
+   "player": "J. Draper",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-25T07:44:30.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The season is long and I believe this decision will help me to be able to appear regularly on the courts in 2027,",
+   "originalText": "Sezona je dlouhá a věřím, že mi tohle rozhodnutí pomůže k tomu, abych se v roce 2027 mohl pravidelně objevovat na kurtech,",
+   "language": "cs",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Sport.cz",
+   "sourceUrl": "https://www.sport.cz/clanek/tenis-australian-open-draper-po-vleklych-problemech-s-rukou-vynecha-australian-open-5601016",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On ending his season over a left arm problem",
+   "settingTried": true,
+   "sourceHash": "bc13c7c8e9a170d3",
+   "publishedAt": "2026-12-25T08:05:10.790Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "artfact-7011-will-miss-australian-open",
    "type": "status",
@@ -1335,26 +1367,6 @@
    "basis": "the player's own Instagram post, read through Meta's official API",
    "language": "en",
    "sourceHash": "83e63e046830f6d6",
-   "publishedAt": "2026-12-22T01:43:01.709Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "ig-17962090518293406",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "1313",
-   "player": "Peliwo",
-   "timestamp": "2026-12-21T10:32:54+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Thailand. Last two of the year in Bali coming up.",
-   "originalText": "Thailand 🇹🇭✅ Last two of the year in Bali coming up 🌴",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhNRZ24CLUc/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "5a938689c7193f90",
    "publishedAt": "2026-12-22T01:43:01.709Z",
    "file": "news-ticker/instagram-2026.json"
   }
