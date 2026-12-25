@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-25T08:05:10.790Z",
+ "generatedAt": "2026-12-25T08:49:30.321Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 463,
+   "items": 464,
    "byType": {
-    "quote": 375,
+    "quote": 376,
     "digest": 88
    },
-   "latestTimestamp": "2026-12-25T07:44:30.000Z",
-   "updatedAt": "2026-12-25T08:05:10.790Z"
+   "latestTimestamp": "2026-12-25T08:11:00.000Z",
+   "updatedAt": "2026-12-25T08:49:30.321Z"
   },
   {
    "key": "article-facts",
@@ -207,6 +207,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-d930eae237b7e1",
+   "type": "quote",
+   "playerId": "2112",
+   "opponentId": null,
+   "player": "M. Bellucci",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-25T08:11:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "My goal is to discover my limit",
+   "originalText": "Il mio obiettivo è scoprire il mio limite",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/25/fabio-portami-a-cento-mattia-bellucci-e-fabio-chiappini-cinque-anni-dopo/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his ambitions for the rest of his career",
+   "setting": "in a joint interview with his coach Fabio Chiappini",
+   "sourceHash": "9bcfbf41b4adf731",
+   "publishedAt": "2026-12-25T08:49:30.321Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-05158444a0e834",
    "type": "quote",
@@ -1347,26 +1379,6 @@
    "basis": "the player's own Instagram post, read through Meta's official API",
    "language": "en",
    "sourceHash": "86c5093d1ea4a7db",
-   "publishedAt": "2026-12-22T01:43:01.709Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "ig-18024391373988247",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "9217",
-   "player": "Adolfo",
-   "timestamp": "2026-12-21T14:50:59+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Great week at the Road to Australia Tennis, adding matches and good feelings ahead of the 2027 season. Now the last week of pre-season and heading to Brisbane. Really looking forward to what's coming!",
-   "originalText": "Linda semana en el roadtoaustraliatennis, sumando partidos y buenas sensaciones de cara a la temporada 2027.\n\nAhora última semana de pretemporada y rumbo a Brisbane 🇦🇺\n\nCon muchas ganas de lo que se viene!",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhNu8G5FgoY/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "83e63e046830f6d6",
    "publishedAt": "2026-12-22T01:43:01.709Z",
    "file": "news-ticker/instagram-2026.json"
   }
