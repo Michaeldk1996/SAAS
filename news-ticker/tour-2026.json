@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-25T08:49:30.321Z",
+ "updatedAt": "2026-12-25T09:10:49.213Z",
  "items": [
   {
    "id": "quote-d930eae237b7e1",
@@ -34,6 +34,72 @@
    "setting": "in a joint interview with his coach Fabio Chiappini",
    "sourceHash": "9bcfbf41b4adf731",
    "publishedAt": "2026-12-25T08:49:30.321Z"
+  },
+  {
+   "id": "digest-f7173b1200e1c7",
+   "type": "digest",
+   "version": 1,
+   "playerId": "7011",
+   "player": "J. Draper",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-25T07:54:50.025Z",
+   "members": [
+    "quote-05158444a0e834",
+    "quote-9b07b1dbac8fb4"
+   ],
+   "memberHash": "1af6d7014c6d61b3",
+   "digestedAt": "2026-12-25T08:45:56.719Z",
+   "blocks": [
+    {
+     "label": "on his decision to skip the Australian Open",
+     "text": "The season is long and I believe this decision will help me to be able to appear regularly on the courts in 2027.",
+     "from": [
+      "quote-9b07b1dbac8fb4",
+      "quote-05158444a0e834"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "b56bbdcafc3e4f91",
+   "publishedAt": "2026-12-25T09:10:49.213Z"
+  },
+  {
+   "id": "quote-9b07b1dbac8fb4",
+   "type": "quote",
+   "playerId": "7011",
+   "opponentId": null,
+   "player": "J. Draper",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-25T07:54:50.025Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The season is long and I believe this decision will help me to be able to appear regularly on the courts in 2027,",
+   "originalText": "Sezóna je dlhá a verím, že mi toto rozhodnutie pomôže k tomu, aby som sa v roku 2027 mohol pravidelne objavovať na kurtoch,",
+   "language": "sk",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Sportnet (SME)",
+   "sourceUrl": "https://sportnet.sme.sk/spravy/tenis-jack-draper-vynechanie-australian-open-2027/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On skipping the Australian Open",
+   "setting": "on social media after long-running health problems",
+   "sourceHash": "1542ce03831a3572",
+   "publishedAt": "2026-12-25T09:10:49.213Z"
   },
   {
    "id": "quote-05158444a0e834",
