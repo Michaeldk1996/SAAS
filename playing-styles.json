@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T02:42:40.473Z",
+  "generatedAt": "2026-12-26T02:30:35.663Z",
   "source": "tennis_atp (TML mirror) + Match Charting Project (rally/winner, R&D use only)",
   "window": "2000-2026",
   "note": "Each axis is a 0-100 percentile within the full classified field (50 = typical). MCP-dependent axes (counter/attacking/defender) fall back to base components and are flagged partial when a player has < 10 charted matches.",
@@ -9,11 +9,8 @@
     {
       "name": "C. Alcaraz",
       "rank": 1,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player",
         "grass_specialist"
@@ -30,11 +27,8 @@
     {
       "name": "J. Sinner",
       "rank": 2,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -50,11 +44,8 @@
     {
       "name": "A. Zverev",
       "rank": 3,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -70,11 +61,8 @@
     {
       "name": "N. Djokovic",
       "rank": 4,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -90,12 +78,11 @@
     {
       "name": "F. Auger-Aliassime",
       "rank": 5,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 73,
       "mcp_charted": 110,
       "win_pct": 60.9,
@@ -108,11 +95,8 @@
     {
       "name": "A. De Minaur",
       "rank": 6,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 72,
       "mcp_charted": 154,
@@ -126,11 +110,8 @@
     {
       "name": "L. Musetti",
       "rank": 7,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -147,11 +128,8 @@
     {
       "name": "T. Fritz",
       "rank": 9,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 69,
       "mcp_charted": 139,
@@ -165,11 +143,8 @@
     {
       "name": "B. Shelton",
       "rank": 9,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 69,
       "mcp_charted": 59,
@@ -183,11 +158,8 @@
     {
       "name": "J. Draper",
       "rank": 10,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 74,
       "mcp_charted": 31,
@@ -201,13 +173,11 @@
     {
       "name": "A. Bublik",
       "rank": 11,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
-        "grass_specialist"
+        "grass_specialist",
+        "high_risk_high_reward"
       ],
       "pressure_score": 62,
       "mcp_charted": 105,
@@ -222,11 +192,8 @@
     {
       "name": "C. Ruud",
       "rank": 12,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -242,11 +209,8 @@
     {
       "name": "D. Medvedev",
       "rank": 13,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -262,11 +226,8 @@
     {
       "name": "A. Davidovich Fokina",
       "rank": 14,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 51,
       "mcp_charted": 60,
@@ -281,11 +242,8 @@
     {
       "name": "H. Rune",
       "rank": 15,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "high_risk_high_reward"
       ],
@@ -302,11 +260,8 @@
     {
       "name": "A. Rublev",
       "rank": 16,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 68,
       "mcp_charted": 190,
@@ -320,11 +275,8 @@
     {
       "name": "K. Khachanov",
       "rank": 17,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 62,
       "mcp_charted": 91,
@@ -338,11 +290,8 @@
     {
       "name": "J. Mensik",
       "rank": 18,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 74,
       "mcp_charted": 36,
@@ -356,11 +305,8 @@
     {
       "name": "J. Lehecka",
       "rank": 19,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 65,
       "mcp_charted": 66,
@@ -374,11 +320,8 @@
     {
       "name": "T. Paul",
       "rank": 20,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 58,
       "mcp_charted": 91,
@@ -393,12 +336,11 @@
     {
       "name": "F. Cerundolo",
       "rank": 21,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 62,
       "mcp_charted": 44,
       "win_pct": 54.9,
@@ -411,11 +353,8 @@
     {
       "name": "A. Fils",
       "rank": 21,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 70,
       "mcp_charted": 80,
@@ -429,11 +368,8 @@
     {
       "name": "F. Cobolli",
       "rank": 22,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 66,
       "mcp_charted": 34,
@@ -447,11 +383,8 @@
     {
       "name": "T. Griekspoor",
       "rank": 25,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -467,11 +400,8 @@
     {
       "name": "L. Darderi",
       "rank": 25,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 69,
       "mcp_charted": 17,
@@ -485,11 +415,8 @@
     {
       "name": "L. Tien",
       "rank": 26,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -505,11 +432,8 @@
     {
       "name": "A. Rinderknech",
       "rank": 27,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 47,
       "mcp_charted": 23,
@@ -523,11 +447,8 @@
     {
       "name": "C. Norrie",
       "rank": 28,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 66,
       "mcp_charted": 49,
@@ -541,11 +462,8 @@
     {
       "name": "J. Fonseca",
       "rank": 29,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 50,
       "mcp_charted": 65,
@@ -559,11 +477,8 @@
     {
       "name": "F. Tiafoe",
       "rank": 30,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 56,
       "mcp_charted": 78,
@@ -578,11 +493,8 @@
     {
       "name": "V. Vacherot",
       "rank": 31,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 55,
       "mcp_charted": 13,
@@ -596,11 +508,8 @@
     {
       "name": "B. Nakashima",
       "rank": 33,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 56,
       "mcp_charted": 45,
@@ -614,11 +523,8 @@
     {
       "name": "C. Moutet",
       "rank": 35,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 52,
       "mcp_charted": 22,
@@ -633,11 +539,8 @@
     {
       "name": "A. Tabilo",
       "rank": 35,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -654,11 +557,8 @@
     {
       "name": "U. Humbert",
       "rank": 36,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 46,
       "mcp_charted": 59,
@@ -690,12 +590,11 @@
     {
       "name": "D. Shapovalov",
       "rank": 37,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 56,
       "mcp_charted": 92,
       "win_pct": 54.7,
@@ -709,11 +608,8 @@
     {
       "name": "J. Munar",
       "rank": 38,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 25,
       "mcp_charted": 40,
@@ -727,11 +623,8 @@
     {
       "name": "Z. Bergs",
       "rank": 39,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 42,
       "mcp_charted": 24,
@@ -745,11 +638,8 @@
     {
       "name": "G. Diallo",
       "rank": 40,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -765,11 +655,8 @@
     {
       "name": "T. Machac",
       "rank": 41,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 75,
       "mcp_charted": 32,
@@ -784,11 +671,8 @@
     {
       "name": "A. Michelsen",
       "rank": 42,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 50,
       "mcp_charted": 23,
@@ -802,11 +686,8 @@
     {
       "name": "M. Navone",
       "rank": 44,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 36,
       "mcp_charted": 17,
@@ -820,11 +701,8 @@
     {
       "name": "A. Mannarino",
       "rank": 45,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -840,11 +718,8 @@
     {
       "name": "S. Korda",
       "rank": 46,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 61,
       "mcp_charted": 50,
@@ -858,11 +733,8 @@
     {
       "name": "M. Cilic",
       "rank": 47,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 69,
       "mcp_charted": 86,
@@ -876,11 +748,8 @@
     {
       "name": "G. Dimitrov",
       "rank": 47,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 70,
       "mcp_charted": 178,
@@ -895,11 +764,8 @@
     {
       "name": "E. Quinn",
       "rank": 48,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 11,
@@ -913,11 +779,8 @@
     {
       "name": "F. Marozsan",
       "rank": 49,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 41,
       "mcp_charted": 25,
@@ -950,11 +813,8 @@
     {
       "name": "N. Borges",
       "rank": 52,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 54,
       "mcp_charted": 21,
@@ -968,11 +828,8 @@
     {
       "name": "H. Hurkacz",
       "rank": 53,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 62,
       "mcp_charted": 361,
@@ -986,12 +843,11 @@
     {
       "name": "B. Van De Zandschulp",
       "rank": 54,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 57,
       "mcp_charted": 120,
       "win_pct": 50,
@@ -1040,11 +896,8 @@
     {
       "name": "M. Fucsovics",
       "rank": 57,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 41,
       "mcp_charted": 43,
@@ -1058,11 +911,8 @@
     {
       "name": "T. M. Etcheverry",
       "rank": 57,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 38,
       "mcp_charted": 25,
@@ -1076,11 +926,8 @@
     {
       "name": "G. Mpetshi Perricard",
       "rank": 58,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 64,
       "mcp_charted": 33,
@@ -1094,11 +941,8 @@
     {
       "name": "K. Majchrzak",
       "rank": 59,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 38,
       "mcp_charted": 10,
@@ -1112,11 +956,8 @@
     {
       "name": "Y. Hanfmann",
       "rank": 59,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 37,
       "mcp_charted": 20,
@@ -1131,11 +972,8 @@
     {
       "name": "R. Opelka",
       "rank": 60,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 53,
       "mcp_charted": 57,
@@ -1149,11 +987,8 @@
     {
       "name": "A. Popyrin",
       "rank": 60,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 50,
       "mcp_charted": 35,
@@ -1203,11 +1038,8 @@
     {
       "name": "J. Brooksby",
       "rank": 63,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 75,
       "mcp_charted": 34,
@@ -1222,11 +1054,8 @@
     {
       "name": "A. Cazaux",
       "rank": 63,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 51,
       "mcp_charted": 12,
@@ -1240,11 +1069,8 @@
     {
       "name": "D. Altmaier",
       "rank": 64,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 33,
       "mcp_charted": 24,
@@ -1259,11 +1085,8 @@
     {
       "name": "S. Baez",
       "rank": 65,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 43,
       "mcp_charted": 53,
@@ -1277,11 +1100,8 @@
     {
       "name": "L. Sonego",
       "rank": 66,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 52,
       "mcp_charted": 49,
@@ -1296,11 +1116,8 @@
     {
       "name": "H. Medjedovic",
       "rank": 67,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 64,
       "mcp_charted": 12,
@@ -1314,11 +1131,8 @@
     {
       "name": "G. Monfils",
       "rank": 68,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "high_risk_high_reward"
       ],
@@ -1352,11 +1166,8 @@
     {
       "name": "M. Kecmanovic",
       "rank": 70,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 39,
       "mcp_charted": 49,
@@ -1407,11 +1218,8 @@
     {
       "name": "S. Tsitsipas",
       "rank": 75,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -1428,11 +1236,8 @@
     {
       "name": "M. Giron",
       "rank": 77,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 40,
       "mcp_charted": 31,
@@ -1501,11 +1306,8 @@
     {
       "name": "M. Bellucci",
       "rank": 80,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 11,
@@ -1520,11 +1322,8 @@
     {
       "name": "S. Ofner",
       "rank": 82,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 49,
       "mcp_charted": 10,
@@ -1538,11 +1337,8 @@
     {
       "name": "J-L. Struff",
       "rank": 83,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 36,
       "mcp_charted": 53,
@@ -1592,11 +1388,8 @@
     {
       "name": "A. Shevchenko",
       "rank": 85,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 56,
       "mcp_charted": 22,
@@ -1610,11 +1403,8 @@
     {
       "name": "J. Duckworth",
       "rank": 86,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 40,
       "mcp_charted": 12,
@@ -1646,11 +1436,8 @@
     {
       "name": "D. Dzumhur",
       "rank": 87,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 48,
       "mcp_charted": 15,
@@ -1700,11 +1487,8 @@
     {
       "name": "P. Carreno-Busta",
       "rank": 91,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 60,
       "mcp_charted": 44,
@@ -1718,11 +1502,8 @@
     {
       "name": "Q. Halys",
       "rank": 91,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 30,
       "mcp_charted": 18,
@@ -1736,11 +1517,8 @@
     {
       "name": "R. Safiullin",
       "rank": 94,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 27,
       "mcp_charted": 18,
@@ -1772,11 +1550,8 @@
     {
       "name": "L. Djere",
       "rank": 95,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 42,
       "mcp_charted": 31,
@@ -1790,11 +1565,8 @@
     {
       "name": "A. Kovacevic",
       "rank": 95,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 26,
       "mcp_charted": 14,
@@ -1808,11 +1580,8 @@
     {
       "name": "R. Hijikata",
       "rank": 96,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 55,
       "mcp_charted": 15,
@@ -1862,11 +1631,8 @@
     {
       "name": "R. Bautista-Agut",
       "rank": 98,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 64,
       "mcp_charted": 80,
@@ -1898,11 +1664,8 @@
     {
       "name": "A. Vukic",
       "rank": 99,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 46,
       "mcp_charted": 16,
@@ -1916,11 +1679,8 @@
     {
       "name": "M. Berrettini",
       "rank": 100,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -1937,11 +1697,8 @@
     {
       "name": "B. Bonzi",
       "rank": 101,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 39,
       "mcp_charted": 13,
@@ -1955,11 +1712,8 @@
     {
       "name": "J. De Jong",
       "rank": 102,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 41,
@@ -1992,11 +1746,8 @@
     {
       "name": "C. Garin",
       "rank": 104,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 57,
       "mcp_charted": 28,
@@ -2010,11 +1761,8 @@
     {
       "name": "A. Muller",
       "rank": 105,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 52,
       "mcp_charted": 14,
@@ -2028,11 +1776,8 @@
     {
       "name": "M. Arnaldi",
       "rank": 106,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 64,
       "mcp_charted": 25,
@@ -2046,11 +1791,8 @@
     {
       "name": "B. Coric",
       "rank": 107,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 59,
       "mcp_charted": 52,
@@ -2118,11 +1860,8 @@
     {
       "name": "J. Thompson",
       "rank": 113,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 46,
       "mcp_charted": 29,
@@ -2174,11 +1913,8 @@
     {
       "name": "Y. Nishioka",
       "rank": 116,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 60,
       "mcp_charted": 41,
@@ -2211,12 +1947,11 @@
     {
       "name": "N. Basilashvili",
       "rank": 117,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 52,
       "mcp_charted": 35,
       "win_pct": 46.5,
@@ -2229,11 +1964,8 @@
     {
       "name": "H. Gaston",
       "rank": 118,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 71,
       "mcp_charted": 14,
@@ -2248,11 +1980,8 @@
     {
       "name": "D. Goffin",
       "rank": 119,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 57,
       "mcp_charted": 77,
@@ -2356,11 +2085,8 @@
     {
       "name": "S. Wawrinka",
       "rank": 125,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 66,
       "mcp_charted": 142,
@@ -2374,11 +2100,8 @@
     {
       "name": "O. Virtanen",
       "rank": 127,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 46,
       "mcp_charted": 11,
@@ -2392,11 +2115,8 @@
     {
       "name": "R. Carballes Baena",
       "rank": 128,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 48,
       "mcp_charted": 24,
@@ -2410,11 +2130,8 @@
     {
       "name": "M. McDonald",
       "rank": 129,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 35,
       "mcp_charted": 26,
@@ -2446,11 +2163,8 @@
     {
       "name": "D. Lajovic",
       "rank": 132,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 37,
       "mcp_charted": 43,
@@ -2500,11 +2214,8 @@
     {
       "name": "N. Jarry",
       "rank": 133,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 49,
       "mcp_charted": 48,
@@ -2554,11 +2265,8 @@
     {
       "name": "P. Martinez",
       "rank": 136,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 40,
       "mcp_charted": 31,
@@ -2590,12 +2298,11 @@
     {
       "name": "F. Fognini",
       "rank": 138,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
+      "badges": [
+        "high_risk_high_reward"
       ],
-      "badges": [],
       "pressure_score": 66,
       "mcp_charted": 47,
       "win_pct": 51.8,
@@ -2681,11 +2388,8 @@
     {
       "name": "D. Koepfer",
       "rank": 147,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 65,
       "mcp_charted": 11,
@@ -2737,11 +2441,8 @@
     {
       "name": "C. O'Connell",
       "rank": 150,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 41,
       "mcp_charted": 16,
@@ -2811,11 +2512,8 @@
     {
       "name": "F. Coria",
       "rank": 153,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 61,
       "mcp_charted": 10,
@@ -2829,11 +2527,8 @@
     {
       "name": "P. Herbert",
       "rank": 154,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 37,
       "mcp_charted": 15,
@@ -2866,11 +2561,8 @@
     {
       "name": "N. Basavareddy",
       "rank": 154,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 21,
@@ -2884,11 +2576,8 @@
     {
       "name": "D. E. Galan",
       "rank": 155,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 51,
       "mcp_charted": 14,
@@ -2938,11 +2627,8 @@
     {
       "name": "R. Jodar",
       "rank": 165,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 36,
@@ -3046,11 +2732,8 @@
     {
       "name": "T. Monteiro",
       "rank": 172,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 44,
       "mcp_charted": 13,
@@ -3117,11 +2800,8 @@
     {
       "name": "R. Gasquet",
       "rank": 182,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 67,
       "mcp_charted": 96,
@@ -3136,11 +2816,8 @@
     {
       "name": "C. Eubanks",
       "rank": 182,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "grass_specialist"
       ],
@@ -3173,11 +2850,8 @@
     {
       "name": "D. Evans",
       "rank": 185,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 47,
       "mcp_charted": 33,
@@ -3229,11 +2903,8 @@
     {
       "name": "B. Tomic",
       "rank": 194,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 59,
       "mcp_charted": 33,
@@ -3320,11 +2991,8 @@
     {
       "name": "A. Molcan",
       "rank": 202,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 74,
       "mcp_charted": 11,
@@ -3374,11 +3042,8 @@
     {
       "name": "L. Harris",
       "rank": 220,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 45,
       "mcp_charted": 10,
@@ -3410,11 +3075,8 @@
     {
       "name": "M. Cecchinato",
       "rank": 228,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 38,
       "mcp_charted": 18,
@@ -3447,11 +3109,8 @@
     {
       "name": "K. Nishikori",
       "rank": 238,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 78,
       "mcp_charted": 77,
@@ -3465,11 +3124,8 @@
     {
       "name": "Z. Zhang",
       "rank": 239,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 39,
       "mcp_charted": 27,
@@ -3555,11 +3211,8 @@
     {
       "name": "T. Seyboth Wild",
       "rank": 247,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 32,
       "mcp_charted": 16,
@@ -3680,11 +3333,8 @@
     {
       "name": "M. Kukushkin",
       "rank": 281,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 42,
       "mcp_charted": 17,
@@ -3769,11 +3419,8 @@
     {
       "name": "T. Daniel",
       "rank": 330,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 34,
       "mcp_charted": 13,
@@ -3806,11 +3453,8 @@
     {
       "name": "D. Schwartzman",
       "rank": 340,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 51,
       "mcp_charted": 50,
@@ -3824,11 +3468,8 @@
     {
       "name": "J. Shang",
       "rank": 406,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 45,
       "mcp_charted": 12,
@@ -3842,11 +3483,8 @@
     {
       "name": "R. Albot",
       "rank": 430,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 31,
       "mcp_charted": 18,
@@ -3896,11 +3534,8 @@
     {
       "name": "T. Kokkinakis",
       "rank": 454,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 61,
       "mcp_charted": 28,
@@ -3950,11 +3585,8 @@
     {
       "name": "M. Ymer",
       "rank": 617,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 34,
       "mcp_charted": 14,
@@ -3967,11 +3599,8 @@
     {
       "name": "H. Chung",
       "rank": 639,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": 47,
       "mcp_charted": 12,
@@ -4002,11 +3631,8 @@
     {
       "name": "N. Kyrgios",
       "rank": 670,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [
         "pressure_player"
       ],
@@ -4040,11 +3666,8 @@
     {
       "name": "G. Brouwer",
       "rank": 1067,
-      "archetype_data_coverage": "partial",
-      "partial_axes": [
-        "counter_puncher",
-        "solid_defender"
-      ],
+      "archetype_data_coverage": "full",
+      "partial_axes": [],
       "badges": [],
       "pressure_score": null,
       "mcp_charted": 16,
