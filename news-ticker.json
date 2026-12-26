@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-26T04:54:16.610Z",
+ "generatedAt": "2026-12-26T07:59:46.173Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 469,
+   "byType": {
+    "quote": 380,
+    "digest": 89
+   },
+   "latestTimestamp": "2026-12-26T07:14:58.000Z",
+   "updatedAt": "2026-12-26T07:59:46.173Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-26T04:20:11+0000",
    "updatedAt": "2026-12-26T04:54:16.610Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 467,
-   "byType": {
-    "quote": 378,
-    "digest": 89
-   },
-   "latestTimestamp": "2026-12-25T17:45:00.000Z",
-   "updatedAt": "2026-12-25T18:16:56.690Z"
   },
   {
    "key": "article-facts",
@@ -207,6 +207,70 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-017551516ad6e7",
+   "type": "quote",
+   "playerId": "7011",
+   "opponentId": null,
+   "player": "J. Draper",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-26T07:14:58.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's a long season and I believe this will help me to be back on court regularly in 2027. See you soon. Thank you to everyone who supports me.",
+   "originalText": "Es ist eine lange Saison und ich glaube, dass mir das helfen wird, 2027 wieder regelmäßig auf dem Platz zu stehen. Bis bald. Danke an alle, die mich unterstützen.",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Sport1",
+   "sourceUrl": "https://www.sport1.de/news/tennis/grand-slams/2026/12/jack-draper-sagt-australian-open-ab",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On skipping the Australian Open for gradual comeback",
+   "settingTried": true,
+   "sourceHash": "7f36196ccede1501",
+   "publishedAt": "2026-12-26T07:59:46.173Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-a01d0f41c39a08",
+   "type": "quote",
+   "playerId": "50323",
+   "opponentId": null,
+   "player": "R. Jodar",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-26T07:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I loved the way he fought in every match, no matter what surface or what match he was playing … In every point he gave 100 percent. He was a fighter. And I think that's one of the keys to his successful career over the years.",
+   "originalText": "Ich habe die Art geliebt, wie er in jedem Match kämpfte, egal auf welchem Belag oder in welchem Match er spielte … In jedem Punkt gab er 100 Prozent. Er war ein Kämpfer. Und ich denke, das ist einer der Schlüssel zu seiner erfolgreichen Karriere über die Jahre.",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/rafael-jodar-nadal-hat-in-jedem-punkt-alles-gegeben",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Rafael Nadal's fighting spirit",
+   "setting": "in an interview at the end of the 2026 season",
+   "sourceHash": "2728308ba0c1a6f7",
+   "publishedAt": "2026-12-26T07:59:46.173Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-17998384167067082",
    "type": "instagram",
@@ -1302,80 +1366,6 @@
    "setting": "at the Sportler des Jahres gala in Baden-Baden",
    "sourceHash": "40288c9949d0844c",
    "publishedAt": "2026-12-22T13:05:36.297Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-83a971c133aba6",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-22T07:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/the-most-beautiful-feeling-in-the-world-alexander-zverev-crowned-germanys-sportsman-of-the-year",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On receiving Sportsman of the Year from his mother",
-   "setting": "at Germany's Sportsman of the Year ceremony in Baden-Baden",
-   "sourceHash": "b4663741cab980b7",
-   "publishedAt": "2026-12-22T08:04:13.978Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-4e0ccaca81d490",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-22T00:00:00.000Z",
-   "members": [
-    "quote-9431acf39e6ac4",
-    "quote-de87b68ef66588"
-   ],
-   "memberHash": "cdd8ce59e32e8edb",
-   "digestedAt": "2026-12-22T16:11:07.358Z",
-   "blocks": [
-    {
-     "label": "after his win over Ben Shelton",
-     "text": "Today was one of the toughest challenges we have in tennis, facing Ben Shelton. He is a great player, person, champion and he is doing better and better every tournament. I am just really happy I found a way: putting his serves into play and trying to be myself on court. I am really happy I finally got it, and this one is going to be really special.",
-     "from": [
-      "quote-9431acf39e6ac4"
-     ]
-    },
-    {
-     "label": "on raising his level to win the tie-break",
-     "text": "I think he raised the level a little bit from the second set. Myself as well. Great, great points, great games, and just happy to play great tennis in the tie-break. I think this win matters.",
-     "from": [
-      "quote-de87b68ef66588"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "17a27b1762e370f8",
-   "publishedAt": "2026-12-22T16:36:00.538Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
