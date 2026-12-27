@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Stennisfy</title>
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#05060a;color:#f4f7ff;font:16px system-ui;text-align:center}main{padding:24px}a{color:#9ebaFF}
+</style>
+</head>
+<body>
+<main><p id="status" role="status">Opening your Stennisfy account…</p><a href="/auth.html" hidden>Sign in with your BSP email</a></main>
+<script src="/auth.js"></script>
+<script>
+(async function(){
+  const bsp = new URLSearchParams(location.search).get('from') === 'www'
+    ? 'https://www.bspconsult.com' : 'https://app.bspconsult.com';
+  const parentWindow = window.opener;
+  let done = false;
+  const timer = setTimeout(fail,30000);
+  function fail(){
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    window.removeEventListener('message',receive);
+    document.getElementById('status').textContent = 'Please reopen Stennisfy from your BSP account.';
+    document.querySelector('a').hidden = false;
+    if (parentWindow) parentWindow.postMessage('stennisfy-error',bsp);
+  }
+  async function receive(e){
+    if (done || e.origin !== bsp || e.source !== parentWindow || e.data?.type !== 'bsp-login' ||
+        typeof e.data.token !== 'string') return;
+    window.removeEventListener('message',receive);
+    try {
+      await firebase.auth().signInWithCustomToken(e.data.token);
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      parentWindow.postMessage('stennisfy-done',bsp);
+      window.opener = null;
+      location.replace('/account.html');
+    } catch { fail(); }
+  }
+  if (!parentWindow || window.top !== window) return fail();
+  try {
+    await Stennisfy.whenAuthReady();
+    if (done) return;
+    window.addEventListener('message',receive);
+    parentWindow.postMessage('stennisfy-ready',bsp);
+  } catch { fail(); }
+})();
+</script>
+</body>
+</html>

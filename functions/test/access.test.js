@@ -5,6 +5,7 @@ const load = Module._load;
 const params = {};   // function settings a test can switch on (STENNISFY_KIT_API_KEY)
 Module._load = function (req, ...rest) {
   if (req === 'firebase-admin') return { initializeApp() {}, firestore: () => ({}) };
+  if (req === 'firebase-functions/v2/scheduler') return { onSchedule: (o, f) => f };
   if (req === 'firebase-functions/v2/https') return { onRequest: (o, f) => f };
   if (req === 'firebase-functions/v1') return { region: () => ({ firestore: { document: () => ({ onWrite: (f) => f }) } }) };
   if (req === 'firebase-functions/params') return { defineString: (name) => ({ value: () => params[name] || '' }) };

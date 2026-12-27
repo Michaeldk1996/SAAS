@@ -29,6 +29,8 @@ const admin = require('firebase-admin');
 
 admin.initializeApp();
 const db = admin.firestore();
+const access = require('./bspAccess');
+const { onSchedule } = require('firebase-functions/v2/scheduler');
 
 // WHOP_WEBHOOK_SECRET is delivered as a deploy-time env param (written to
 // functions/.env by the deploy workflow from the GitHub Actions secret of the
@@ -240,20 +242,15 @@ async function handleEvent(action, data) {
   const uid = await uidForEmail(email);
 
   const del = admin.firestore.FieldValue.delete();
-  const doc = a.active
-    ? { plan: a.tier, accessUntil: a.accessUntil ? admin.firestore.Timestamp.fromDate(a.accessUntil) : del, billing: a.billing || del }
-    : { plan: TIER_FREE, accessUntil: del, billing: del };
-  await db.collection('users').doc(uid).set({
-    ...doc,
-    whopMembershipId: m.id || del,
-    whopStatus: a.status || del,
-    paymentIssue: action === 'payment.failed' || a.status === 'past_due' ? true : del,
-    planSource: 'whop',
-    planUpdatedAt: admin.firestore.FieldValue.serverTimestamp(),
-  }, { merge: true });
+  const effective = await access.sync(db,admin,uid,{
+    kind:'whop', active:a.active, plan:a.tier, end:a.accessUntil?.getTime() ?? null, billing:a.billing,
+  },{
+    whopMembershipId:m.id || del, whopStatus:a.status || del,
+    paymentIssue:action==='payment.failed' || a.status==='past_due' ? true : del,
+  });
   // Kit comes last and can never undo the access just saved: a Kit problem is logged, the event still succeeds.
-  const kit = await syncKitMember(email, a.active).catch((e) => { logger.error('Kit member tag failed', { error: e.message }); return 'failed'; });
-  return { status: 'ok', uid, plan: doc.plan, accessUntil: a.active && a.accessUntil ? a.accessUntil.toISOString() : null, kit };
+  const kit = await syncKitMember(email, effective.status === 'active').catch((e) => { logger.error('Kit member tag failed', { error: e.message }); return 'failed'; });
+  return { status: 'ok', uid, plan: effective.plan, accessUntil: a.active && a.accessUntil ? a.accessUntil.toISOString() : null, kit };
 }
 
 
@@ -298,3 +295,29 @@ exports.whopWebhook = onRequest(
     }
   }
 );
+
+
+// IAM only permits the BSP billing function's identity. No public lookup by email.
+exports.bspMembership = onRequest({
+  region:'us-central1', invoker:['bspconsult-bcd6e@appspot.gserviceaccount.com'], cors:false,
+}, async (req,res)=>{
+  if (req.method!=='POST') return res.sendStatus(405);
+  try {
+    res.set('Cache-Control','no-store');
+    const action=req.body?.action;
+    if (action!==undefined && action!=='session' && action!=='revoke') return res.sendStatus(400);
+    const handler=action==='session' ? access.session : action==='revoke' ? access.revoke : access.accept;
+    const result=await handler(db,admin,req.body);
+    return res.status(['active','revoked','stale'].includes(result.status)?200:409).json(result);
+  } catch {
+    logger.error('BSP membership delivery failed');
+    return res.sendStatus(503);
+  }
+});
+
+// Only overlapping plans need a fallback when the stronger, shorter term expires.
+exports.refreshOverlappingPlans = onSchedule('every 5 minutes', async ()=>{
+  const due=await db.collection('subscriptionSources').where('revisit','>',0)
+    .where('revisit','<=', Date.now()).limit(200).get();
+  for(const doc of due.docs) await access.sync(db,admin,doc.id,{kind:'refresh'});
+});
