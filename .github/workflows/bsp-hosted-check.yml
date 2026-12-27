@@ -1,0 +1,57 @@
+name: BSP login release validation
+on:
+  push:
+    branches: [ci/bsp-login-suite-20261227-v2]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    env:
+      TARGET: 2c7218ca96fe24fbfdb6194a420ed0948cb365ab
+      CHROME_BIN: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2c7218ca96fe24fbfdb6194a420ed0948cb365ab
+          fetch-depth: 100
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the same dependencies as the production gate
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test -x "$CHROME_BIN"
+          npm ci
+          python3 -m pip install --quiet --user --break-system-packages 'pymupdf==1.26.5'
+      - name: Run the project release suite on the exact candidate
+        run: |
+          set -eu
+          export CI_SUITE_CLONE_URL="file://$GITHUB_WORKSPACE"
+          export CI_SUITE_NODE_MODULES="$GITHUB_WORKSPACE/node_modules"
+          export SUITE_RECEIPTS_DIR="$RUNNER_TEMP/receipts"
+          bash tools/ci-suite.sh "$TARGET" &
+          suite=$!
+          while kill -0 "$suite" 2>/dev/null; do
+            sleep 20
+            if ls "$SUITE_RECEIPTS_DIR"/logs/*.log >/dev/null 2>&1; then
+              wc -l "$SUITE_RECEIPTS_DIR"/logs/*.log
+              tail -1 "$SUITE_RECEIPTS_DIR"/logs/*.log |cut -c1-135
+            fi
+          done
+          if ! wait "$suite"; then
+            tail -40 "$SUITE_RECEIPTS_DIR"/logs/*.log |cut -c1-220
+            exit 1
+          fi
+          test -s "$SUITE_RECEIPTS_DIR/$TARGET.json"
+          printf 'Verified receipt '
+          base64 -w0 "$SUITE_RECEIPTS_DIR/$TARGET.json"
+          echo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bsp-release-validation
+          path: ${{ runner.temp }}/receipts/*.json
+          retention-days: 2
+          if-no-files-found: error
