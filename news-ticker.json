@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-27T20:10:39.819Z",
+ "generatedAt": "2026-12-27T20:34:28.208Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 475,
+   "items": 479,
    "byType": {
-    "quote": 385,
-    "digest": 90
+    "digest": 91,
+    "quote": 388
    },
-   "latestTimestamp": "2026-12-27T19:17:49.000Z",
-   "updatedAt": "2026-12-27T20:10:39.819Z"
+   "latestTimestamp": "2026-12-27T22:40:17.000Z",
+   "updatedAt": "2026-12-27T20:34:28.208Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,154 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-63294dda96e8ba",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-27T22:40:17.000Z",
+   "members": [
+    "quote-2615b534a2152c",
+    "quote-31c19a506eb544",
+    "quote-d6bb774cfaa43a",
+    "quote-f24fb282fb5383"
+   ],
+   "memberHash": "188db9d730ad1401",
+   "digestedAt": "2026-12-27T20:14:39.886Z",
+   "blocks": [
+    {
+     "label": "after his win over Medvedev in Riyadh",
+     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy with the win.",
+     "from": [
+      "quote-2615b534a2152c"
+     ]
+    },
+    {
+     "label": "on hitting winners in the Riyadh conditions",
+     "text": "In these conditions it's very complicated to find winners, especially when the balls are new, they fly quite a bit and you can't control them very well. Daniil was very solid in defense, but I managed to make a change from a mental standpoint after he caught up with me at 4-4 in the first set.",
+     "from": [
+      "quote-d6bb774cfaa43a",
+      "quote-f24fb282fb5383"
+     ]
+    },
+    {
+     "label": "on facing Alcaraz in the Six Kings Slam semi-final",
+     "text": "It will be very hard. He has shown he is the strongest over the last two months. But it is always nice to face a legend and a friend like Carlos.",
+     "from": [
+      "quote-31c19a506eb544"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "61e1a2e37f845837",
+   "publishedAt": "2026-12-27T20:34:28.208Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-2615b534a2152c",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T22:40:17.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's an honor to be here and compete with the best in the world … I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy with the win",
+   "originalText": "Es un honor estar aquí y competir con los mejores del mundo … He hecho un buen partido, sólido, ante Medvedev que siempre es peligroso. Pero he sacado bien y mi actitud ha sido muy buena. Estoy feliz por la victoria",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "ABC Color",
+   "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/27/musetti-carlos-alcaraz-ha-sido-el-mejor-de-los-ultimos-meses/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his win over Medvedev in Riyadh",
+   "settingTried": true,
+   "sourceHash": "b16c91713536a688",
+   "publishedAt": "2026-12-27T20:34:28.208Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-31c19a506eb544",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T19:46:30.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It will be very hard. He has shown he is the strongest over the last two months, … But it is always nice to face a legend and a friend like Carlos.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/late-call-up-musetti-saves-a-set-point-beats-medvedev-and-sets-up-six-kings-slam-semi-final-with-alcaraz-868530.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing Alcaraz in the Six Kings Slam semi-final",
+   "setting": "after beating Medvedev at the Six Kings Slam in Riyadh",
+   "sourceHash": "977b9760bdc6fb48",
+   "publishedAt": "2026-12-27T20:34:28.208Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-f24fb282fb5383",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T19:46:30.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "In these conditions it is very hard to find winners, especially when the balls are new, … Daniil was very solid in defence, but I managed to make a mental shift.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/late-call-up-musetti-saves-a-set-point-beats-medvedev-and-sets-up-six-kings-slam-semi-final-with-alcaraz-868530.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his win over Medvedev in Riyadh",
+   "setting": "in his on-court interview after beating Medvedev at Six Kings Slam",
+   "sourceHash": "35995ee81f5371c4",
+   "publishedAt": "2026-12-27T20:34:28.208Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-d6bb774cfaa43a",
    "type": "quote",
@@ -1299,124 +1447,6 @@
    "topic": "On retiring from tennis without any regrets",
    "sourceHash": "0398e39f90f2b4c6",
    "publishedAt": "2026-12-23T17:52:09.894Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-17914970328484661",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "949",
-   "player": "Navone",
-   "timestamp": "2026-12-22T23:19:38+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "2026 is over, no more! And I will always remember it with a smile.\nThat week in Cap Cana, winning my first ATP title in Romania, living a dream Sunday at Arthur Ashe, feeling the home support in Neuquén, and many other memories.\nThe best part of all is that I enjoyed it a lot. You can win, you can lose, but during the weeks of travel you live many moments off the court, and honestly, thanks to the people who were with me, I always came back from the tours with a smile.\nSometimes the whirlwind of sport keeps me from being aware of how privileged I am: to play this sport, at this level, and to be able to share it with a wonderful group of people.\nTank: thank you very much for this time, you are a great professional and I will always remember our talks! I wish you the best.\nTeam: Thank you for everything, for every piece of advice and above all for always pushing forward at every moment, a big part of what happened this year is thanks to you.\nFamily: Sharing all this with you makes it even more special, and I hope to keep seeing you around the world, with or without the little yellow ball going over the net. Thank you for always being with me. I love you very much.\nJo: you took everything to a level that is hard to express, thank you for making me feel so good, you are incredible, I love you.",
-   "originalText": "Se terminó el 2026, no más! Y lo voy a recordar siempre con una sonrisa.\nEsa semana en Cap Cana, ganar mi primer ATP en Rumanía, vivir un domingo soñado en el Arthur Ashe, sentir la localía en Neuquén, y muchos otros recuerdos más.\nLo más lindo de todo, es que lo disfruté un montón. Se puede ganar, se puede perder, pero dentro de las semanas de viaje, se viven muchos momentos afuera de la cancha y la verdad que gracias a quienes me acompañaron siempre me volví de las giras con una sonrisa.\nA veces la vorágine deportiva me impide ser consciente de lo privilegiado que soy; de jugar a este deporte, a este nivel y de poder compartirlo con un grupo de personas hermoso. \nTank: muchas gracias por este tiempo, sos un gran profesional y siempre me voy acordar de nuestras charlas! Te deseo lo mejor.\n\nEquipo: Gracias por todo, por cada consejo y sobre todo por siempre tirar para adelante en todo momento, gran parte de las cosas de este año son por ustedes.\n\nFamilia: Compartir todo esto con ustedes hace que sea aún más especial y espero seguir viéndolos por el mundo con/sin la pelotita amarilla pasando por la red. Gracias por acompañarme siempre. Los quiero mucho\n\nJo: potenciaste todo a un nivel difícil de expresar gracias por hacerme sentir tan bien, sos increible, te amo ❤️",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhRN8YaJYqu/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "0b8d9a7cf8b32b25",
-   "publishedAt": "2026-12-23T00:12:38.784Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "artfact-1905-split-with-his-coach-viktor-troicki",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "coach",
-   "playerId": "1905",
-   "player": "djokovic",
-   "timestamp": "2026-12-22T19:40:00.000Z",
-   "timestampKind": "published (first article)",
-   "text": "djokovic split with his coach Viktor Troicki.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/novak-djokovic-who-he-really-is-79752.html",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "93da1e1ceca5beae",
-   "publishedAt": "2026-12-22T20:44:39.148Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "digest-b180440954c3cc",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1980",
-   "player": "A. Zverev",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-22T19:40:00.000Z",
-   "members": [
-    "quote-4dacaebe57f62c",
-    "quote-83a971c133aba6",
-    "quote-d6f8f8e4f569e9"
-   ],
-   "memberHash": "28bfc7dc8f35ac0a",
-   "digestedAt": "2026-12-22T20:13:16.295Z",
-   "blocks": [
-    {
-     "label": "on receiving Sportsman of the Year from his mother",
-     "text": "It is very, very special to stand here. To receive this trophy from my mum is the most beautiful feeling in the world.",
-     "from": [
-      "quote-83a971c133aba6",
-      "quote-d6f8f8e4f569e9"
-     ]
-    },
-    {
-     "label": "on Djokovic's mental strength",
-     "text": "I think mentally he's the best player to ever play the game.",
-     "from": [
-      "quote-4dacaebe57f62c"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "722e9ca69417e5b3",
-   "publishedAt": "2026-12-22T13:05:36.297Z",
-   "revisedAt": "2026-12-22T20:44:39.148Z",
-   "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-4dacaebe57f62c",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-22T19:40:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I think mentally he’s the best player to ever play the game,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/novak-djokovic-who-he-really-is-79752.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Djokovic's mental strength and greatness",
-   "setting": "in 2021",
-   "sourceHash": "e4b9e79ccfe25cfb",
-   "publishedAt": "2026-12-22T20:44:39.148Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
