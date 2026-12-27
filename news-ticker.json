@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-26T21:07:26.049Z",
+ "generatedAt": "2026-12-27T07:16:09.296Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 472,
+   "items": 473,
    "byType": {
-    "quote": 382,
+    "quote": 383,
     "digest": 90
    },
-   "latestTimestamp": "2026-12-26T07:14:58.000Z",
-   "updatedAt": "2026-12-26T21:07:26.049Z"
+   "latestTimestamp": "2026-12-27T06:05:00.000Z",
+   "updatedAt": "2026-12-27T07:16:09.296Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-3e61eacc1720bf",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T06:05:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I think this 2027 is a nice year, a year in which there are going to be many difficulties and many challenges, but I'm ready",
+   "originalText": "Creo que este 2027 es un año bonito, un año en el que va a haber muchas dificultades y muchos retos, pero estoy preparado",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261227/1004267036/millonario-alto-camino-pretemporada-alcaraz.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the challenges of the 2027 season",
+   "settingTried": true,
+   "sourceHash": "fb286608122c5a76",
+   "publishedAt": "2026-12-27T07:16:09.296Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-017551516ad6e7",
    "type": "quote",
@@ -1373,25 +1405,6 @@
    "language": "en",
    "sourceHash": "af95b158fb7d77be",
    "publishedAt": "2026-12-22T20:21:32.758Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "ig-18213629092368564",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "1064",
-   "player": "Bergs",
-   "timestamp": "2026-12-22T17:11:44+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Year of confirmation. Hungry for the next step",
-   "translated": false,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/reel/DhQjrARRoFx/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "5c7b577c26f2221b",
-   "publishedAt": "2026-12-22T18:44:22.098Z",
    "file": "news-ticker/instagram-2026.json"
   }
  ]
