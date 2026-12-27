@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-27T16:57:01.044Z",
+ "generatedAt": "2026-12-27T20:10:39.819Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 474,
+   "items": 475,
    "byType": {
-    "quote": 384,
+    "quote": 385,
     "digest": 90
    },
-   "latestTimestamp": "2026-12-27T16:19:36.000Z",
-   "updatedAt": "2026-12-27T16:57:01.044Z"
+   "latestTimestamp": "2026-12-27T19:17:49.000Z",
+   "updatedAt": "2026-12-27T20:10:39.819Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-d6bb774cfaa43a",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T19:17:49.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "In these conditions it's very complicated to find winners, especially when the balls are new, they fly quite a bit and you can't control them very well. Daniil was very solid in defense, but I managed to make a change from a mental standpoint after he caught up with me at 4-4 in the first set,",
+   "originalText": "In queste condizioni è molto complicato trovare vincenti, soprattutto quando le palle sono nuove, volano abbastanza e non si controllano benissimo. Daniil era molto centrato in difesa, ma sono riuscito a fare un cambio dal punto di vista mentale dopo che nel primo set mi ha ripreso sul 4-4 ,",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/27/six-kings-slam-musetti-parte-bene-con-medvedev-ora-ce-alcaraz/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On hitting winners in Riyadh conditions against Medvedev",
+   "setting": "in his on-court interview after beating Medvedev at Six Kings Slam",
+   "sourceHash": "43d0e5e166579735",
+   "publishedAt": "2026-12-27T20:10:39.819Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-6d2f1b290e9599",
    "type": "quote",
@@ -1385,38 +1417,6 @@
    "setting": "in 2021",
    "sourceHash": "e4b9e79ccfe25cfb",
    "publishedAt": "2026-12-22T20:44:39.148Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-91c6b81de6bca9",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-22T18:00:11.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "The agreement is to work together until the end of the year, then we'll see what happens",
-   "originalText": "L'accordo è di lavorare fino alla fine dell'anno, poi vedremo cosa succederà",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "La Gazzetta dello Sport",
-   "sourceUrl": "https://www.gazzetta.it/Tennis/ATP/22-12-2026/djokovic-cambia-l-allenatore-prima-di-melbourne-e-addio-a-trojcki.shtml",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his coaching arrangement with Viktor Troicki",
-   "setting": "during the Roland Garros",
-   "sourceHash": "d213ec4a6fd4a5af",
-   "publishedAt": "2026-12-22T18:44:22.098Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
