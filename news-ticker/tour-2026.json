@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-27T20:34:28.208Z",
+ "updatedAt": "2026-12-27T22:20:54.745Z",
  "items": [
   {
    "id": "digest-63294dda96e8ba",
@@ -85,6 +85,109 @@
    "settingTried": true,
    "sourceHash": "b16c91713536a688",
    "publishedAt": "2026-12-27T20:34:28.208Z"
+  },
+  {
+   "id": "digest-022e47460f1778",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1980",
+   "player": "A. Zverev",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-27T21:28:42.000Z",
+   "members": [
+    "quote-bb747192874abe",
+    "quote-f3bdae5b006795"
+   ],
+   "memberHash": "69cce463e515648c",
+   "digestedAt": "2026-12-27T21:45:16.420Z",
+   "blocks": [
+    {
+     "label": "after his quarter-final win over Ruud",
+     "text": "For the 27th of December, it was a pretty good match. The conditions here are quite slow, so I think there was a bit more back and forth than usually when we play. But I'm happy to be through, happy to be in the semi-finals and to play the great Novak Djokovic tomorrow.",
+     "from": [
+      "quote-f3bdae5b006795"
+     ]
+    },
+    {
+     "label": "on his record against Novak Djokovic",
+     "text": "I haven't played him that much. I played him once this year and he beat me in Beijing.",
+     "from": [
+      "quote-bb747192874abe"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "dd4570ef112ba412",
+   "publishedAt": "2026-12-27T22:20:54.745Z"
+  },
+  {
+   "id": "quote-bb747192874abe",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T21:28:42.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I haven’t played him that much, … I played him once this year and he beat me in Beijing.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/zverev-beats-ruud-and-sets-up-six-kings-slam-semi-final-with-djokovic-868544.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his record against Novak Djokovic",
+   "setting": "after beating Ruud at the Six Kings Slam in Riyadh",
+   "sourceHash": "1258593b6194f52f",
+   "publishedAt": "2026-12-27T22:20:54.745Z"
+  },
+  {
+   "id": "quote-f3bdae5b006795",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T21:28:42.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "For the 27th of December, it was a pretty good match, … The conditions here are quite slow, so I think there was a bit more back and forth than usually when we play. But I’m happy to be through, happy to be in the semi-finals and to play the great Novak Djokovic tomorrow.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/zverev-beats-ruud-and-sets-up-six-kings-slam-semi-final-with-djokovic-868544.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his quarter-final win over Ruud",
+   "setting": "in his on-court interview after beating Ruud in Riyadh",
+   "sourceHash": "3167721c1dc03c96",
+   "publishedAt": "2026-12-27T22:20:54.745Z"
   },
   {
    "id": "quote-31c19a506eb544",
