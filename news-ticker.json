@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-27T07:16:09.296Z",
+ "generatedAt": "2026-12-27T16:57:01.044Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 473,
+   "items": 474,
    "byType": {
-    "quote": 383,
+    "quote": 384,
     "digest": 90
    },
-   "latestTimestamp": "2026-12-27T06:05:00.000Z",
-   "updatedAt": "2026-12-27T07:16:09.296Z"
+   "latestTimestamp": "2026-12-27T16:19:36.000Z",
+   "updatedAt": "2026-12-27T16:57:01.044Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-6d2f1b290e9599",
+   "type": "quote",
+   "playerId": "1906",
+   "opponentId": null,
+   "player": "S. Tsitsipas",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-27T16:19:36.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "but some moments shouldn't be shared with everyone, only with the people on my team,",
+   "originalText": "ma alcuni momenti non dovrebbero essere condivisi con tutti, ma solamente con le persone del mio team ,",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/27/tsitsipas-riparte-da-atene-mi-sono-stancato-di-essere-loutsider/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On lacking privacy at Mouratoglou's academy",
+   "settingTried": true,
+   "sourceHash": "1c9cdb901f4882a2",
+   "publishedAt": "2026-12-27T16:57:01.044Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "quote-3e61eacc1720bf",
    "type": "quote",
@@ -1386,26 +1418,6 @@
    "sourceHash": "d213ec4a6fd4a5af",
    "publishedAt": "2026-12-22T18:44:22.098Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18117939098633588",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "team",
-   "playerId": "1074",
-   "player": "Monteiro",
-   "timestamp": "2026-12-22T17:16:43+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Thank you, beast, Rubén Hidalgo, for these 5 years that we worked together. We lived very beautiful moments and I will always keep your energy, passion, friendship and intensity, which made me a better player and a better person. I wish you lots of luck for what comes next! You are an incredible person who deserves all the best in life. Big hug and see you on the tour!",
-   "originalText": "Gracias bestia rubenrhidalgo por estos 5 años que trabajamos juntos. Vivimos momentos muy lindos y me quedo siempre con tu energía, pasión, amistad e intensidad, que me hicieron un jugador y una persona mejor. Te deseo mucha suerte para lo que viene! Sos una persona increíble que merece todo lo mejor en la vida. Gran abrazo y nos vemos en el tour! 💪🏾🎾",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhQkaR6G-ae/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "af95b158fb7d77be",
-   "publishedAt": "2026-12-22T20:21:32.758Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
