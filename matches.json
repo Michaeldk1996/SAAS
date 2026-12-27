@@ -2489,6 +2489,52 @@
                 2.5
               ]
             ]
+          },
+          "Pinnacle +30s": {
+            "p1": [
+              [
+                "2026-12-25T19:56:20.248Z",
+                1.568
+              ],
+              [
+                "2026-12-25T19:56:20.372Z",
+                1.561
+              ],
+              [
+                "2026-12-25T19:56:23.631Z",
+                1.574
+              ],
+              [
+                "2026-12-25T19:56:32.350Z",
+                1.571
+              ],
+              [
+                "2026-12-26T13:57:57.937Z",
+                1.578
+              ]
+            ],
+            "p2": [
+              [
+                "2026-12-25T19:56:20.248Z",
+                2.59
+              ],
+              [
+                "2026-12-25T19:56:20.372Z",
+                2.57
+              ],
+              [
+                "2026-12-25T19:56:23.631Z",
+                2.54
+              ],
+              [
+                "2026-12-25T19:56:32.350Z",
+                2.55
+              ],
+              [
+                "2026-12-26T13:57:57.937Z",
+                2.56
+              ]
+            ]
           }
         },
         "meta": {
@@ -2496,20 +2542,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-27T11:15:01.986Z"
+            "checkedAt": "2026-12-27T11:30:02.666Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-27T11:15:01.986Z"
+            "checkedAt": "2026-12-27T11:30:02.666Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2026-12-27T11:14:19.000Z"
+            "checkedAt": "2026-12-27T11:28:39.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -2564,6 +2610,12 @@
             "group": "soft",
             "clock": "seen by us every 5 min",
             "checkedAt": null
+          },
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2026-12-27T11:30:01.000Z"
           }
         }
       }
@@ -5389,6 +5441,44 @@
                 2.85
               ]
             ]
+          },
+          "Pinnacle +30s": {
+            "p1": [
+              [
+                "2026-12-27T10:27:34.610Z",
+                1.448
+              ],
+              [
+                "2026-12-27T10:27:37.470Z",
+                1.456
+              ],
+              [
+                "2026-12-27T11:11:38.451Z",
+                1.45
+              ],
+              [
+                "2026-12-27T11:11:42.905Z",
+                1.436
+              ]
+            ],
+            "p2": [
+              [
+                "2026-12-27T10:27:34.610Z",
+                2.95
+              ],
+              [
+                "2026-12-27T10:27:37.470Z",
+                2.92
+              ],
+              [
+                "2026-12-27T11:11:38.451Z",
+                2.94
+              ],
+              [
+                "2026-12-27T11:11:42.905Z",
+                3.0
+              ]
+            ]
           }
         },
         "meta": {
@@ -5396,20 +5486,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-27T11:15:01.986Z"
+            "checkedAt": "2026-12-27T11:30:02.666Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2026-12-27T11:15:01.986Z"
+            "checkedAt": "2026-12-27T11:30:02.666Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2026-12-27T11:14:19.000Z"
+            "checkedAt": "2026-12-27T11:28:39.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -5464,6 +5554,12 @@
             "group": "soft",
             "clock": "seen by us every 5 min",
             "checkedAt": null
+          },
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2026-12-27T11:30:01.000Z"
           }
         }
       }
