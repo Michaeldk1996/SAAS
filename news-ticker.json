@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-28T21:40:50.205Z",
+ "generatedAt": "2026-12-28T22:03:54.372Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 496,
+   "byType": {
+    "digest": 94,
+    "quote": 402
+   },
+   "latestTimestamp": "2026-12-28T20:44:47.000Z",
+   "updatedAt": "2026-12-28T22:03:54.372Z"
+  },
   {
    "key": "article-facts",
    "season": "2026",
@@ -14,29 +27,16 @@
    "updatedAt": "2026-12-28T21:40:50.205Z"
   },
   {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 494,
-   "byType": {
-    "quote": 401,
-    "digest": 93
-   },
-   "latestTimestamp": "2026-12-28T20:37:14.000Z",
-   "updatedAt": "2026-12-28T21:40:50.205Z"
-  },
-  {
    "key": "instagram",
    "season": "2026",
    "name": "Instagram",
    "file": "news-ticker/instagram-2026.json",
-   "items": 87,
+   "items": 88,
    "byType": {
-    "instagram": 87
+    "instagram": 88
    },
-   "latestTimestamp": "2026-12-28T17:15:00+0000",
-   "updatedAt": "2026-12-28T18:43:35.342Z"
+   "latestTimestamp": "2026-12-28T19:20:34+0000",
+   "updatedAt": "2026-12-28T22:03:54.372Z"
   },
   {
    "key": "2793",
@@ -218,6 +218,80 @@
  ],
  "latest": [
   {
+   "id": "digest-64986390bcb9ac",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1905",
+   "player": "N. Djokovic",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-28T20:44:47.000Z",
+   "members": [
+    "quote-80a5645ba34f1e",
+    "quote-9300337beb2566"
+   ],
+   "memberHash": "1b49a7d94fb2aeec",
+   "digestedAt": "2026-12-28T21:26:35.516Z",
+   "blocks": [
+    {
+     "label": "after his semifinal win over Zverev",
+     "text": "I feel like it's been one of my best matches of the year.",
+     "from": [
+      "quote-80a5645ba34f1e"
+     ]
+    },
+    {
+     "label": "on why wins over top players keep him competing",
+     "text": "These kind of performances against the number one in the world and the best players in the world are some of the greatest reasons why I still keep on competing. I'm still pushing myself. Performances like this give me more food, give me more fuel, and remind me of the good old days, and the good new days.",
+     "from": [
+      "quote-9300337beb2566"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "79d3616db26c6edf",
+   "publishedAt": "2026-12-28T22:03:54.372Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-80a5645ba34f1e",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T20:44:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I feel like it's been one of my best matches of the year",
+   "originalText": "Siento que ha sido uno de mis mejores partidos del año",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261228/1004267682/leccion-djokovic-39-anos-ganar-six-kings-slam-zverev-no-1-mundial.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his semifinal win over Zverev",
+   "setting": "after beating Zverev in the Six Kings Slam semifinal",
+   "sourceHash": "270deb47bf8a63c6",
+   "publishedAt": "2026-12-28T22:03:54.372Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "artfact-1980-will-start-his-season-at-brisbane",
    "type": "status",
    "category": "Tour News",
@@ -268,6 +342,26 @@
    "sourceHash": "589435cbfb68adb7",
    "publishedAt": "2026-12-28T21:40:50.205Z",
    "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "ig-18195315589410641",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "412",
+   "player": "De Jong",
+   "timestamp": "2026-12-28T19:20:34+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Highest high and lowest low of my career in '26. See you soon 27",
+   "originalText": "Highest high and lowest low of my career in ‘26. See you soon 27 😁😁😁\n\nbabolat asicstennis mollie ziggosport doubleupsportsmanagement",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhgPWrAFr9U/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "2b2d61ea45dbd83f",
+   "publishedAt": "2026-12-28T22:03:54.372Z",
+   "file": "news-ticker/instagram-2026.json"
   },
   {
    "id": "digest-45d071d4976d0d",
@@ -1433,90 +1527,6 @@
    "setting": "on social media after long-running health problems",
    "sourceHash": "1542ce03831a3572",
    "publishedAt": "2026-12-25T09:10:49.213Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-05158444a0e834",
-   "type": "quote",
-   "playerId": "7011",
-   "opponentId": null,
-   "player": "J. Draper",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-25T07:44:30.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "The season is long and I believe this decision will help me to be able to appear regularly on the courts in 2027,",
-   "originalText": "Sezona je dlouhá a věřím, že mi tohle rozhodnutí pomůže k tomu, abych se v roce 2027 mohl pravidelně objevovat na kurtech,",
-   "language": "cs",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Sport.cz",
-   "sourceUrl": "https://www.sport.cz/clanek/tenis-australian-open-draper-po-vleklych-problemech-s-rukou-vynecha-australian-open-5601016",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On ending his season over a left arm problem",
-   "settingTried": true,
-   "sourceHash": "bc13c7c8e9a170d3",
-   "publishedAt": "2026-12-25T08:05:10.790Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "artfact-7011-will-miss-australian-open",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "schedule",
-   "playerId": "7011",
-   "player": "draper",
-   "timestamp": "2026-12-24T18:38:00.000Z",
-   "timestampKind": "published (first article)",
-   "text": "draper will miss Australian Open.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Sky Sports",
-   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "e67edeffe4a57b6d",
-   "publishedAt": "2026-12-24T19:28:51.304Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "quote-583a82b71416a2",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-24T12:28:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "My dream doubles partner? … Right now, it's got to be Roger Federer.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/novak-djokovic-no-doubt-carlos-alcaraz-and-aryna-sabalenka-agree-on-tennis-goat-debate",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his dream doubles partner",
-   "setting": "in a television interview alongside Aryna Sabalenka",
-   "sourceHash": "60b90bd1b73784d9",
-   "publishedAt": "2026-12-24T13:12:00.631Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]

@@ -2,8 +2,80 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-28T21:40:50.205Z",
+ "updatedAt": "2026-12-28T22:03:54.372Z",
  "items": [
+  {
+   "id": "digest-64986390bcb9ac",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1905",
+   "player": "N. Djokovic",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-28T20:44:47.000Z",
+   "members": [
+    "quote-80a5645ba34f1e",
+    "quote-9300337beb2566"
+   ],
+   "memberHash": "1b49a7d94fb2aeec",
+   "digestedAt": "2026-12-28T21:26:35.516Z",
+   "blocks": [
+    {
+     "label": "after his semifinal win over Zverev",
+     "text": "I feel like it's been one of my best matches of the year.",
+     "from": [
+      "quote-80a5645ba34f1e"
+     ]
+    },
+    {
+     "label": "on why wins over top players keep him competing",
+     "text": "These kind of performances against the number one in the world and the best players in the world are some of the greatest reasons why I still keep on competing. I'm still pushing myself. Performances like this give me more food, give me more fuel, and remind me of the good old days, and the good new days.",
+     "from": [
+      "quote-9300337beb2566"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "79d3616db26c6edf",
+   "publishedAt": "2026-12-28T22:03:54.372Z"
+  },
+  {
+   "id": "quote-80a5645ba34f1e",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T20:44:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I feel like it's been one of my best matches of the year",
+   "originalText": "Siento que ha sido uno de mis mejores partidos del año",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261228/1004267682/leccion-djokovic-39-anos-ganar-six-kings-slam-zverev-no-1-mundial.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his semifinal win over Zverev",
+   "setting": "after beating Zverev in the Six Kings Slam semifinal",
+   "sourceHash": "270deb47bf8a63c6",
+   "publishedAt": "2026-12-28T22:03:54.372Z"
+  },
   {
    "id": "quote-9300337beb2566",
    "type": "quote",
