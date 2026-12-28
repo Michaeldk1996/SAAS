@@ -2,8 +2,169 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-28T17:54:09.992Z",
+ "updatedAt": "2026-12-28T19:40:32.607Z",
  "items": [
+  {
+   "id": "digest-45d071d4976d0d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "members": [
+    "quote-1daa97f1114460",
+    "quote-316e4a11bff48f",
+    "quote-6cf55793f4677b",
+    "quote-74475a7af99cbd",
+    "quote-df5f5400bd96ee"
+   ],
+   "memberHash": "aecfd62e4f0a1552",
+   "digestedAt": "2026-12-28T18:55:02.719Z",
+   "blocks": [
+    {
+     "label": "after his win over Medvedev in Riyadh",
+     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
+     "from": [
+      "quote-6cf55793f4677b"
+     ]
+    },
+    {
+     "label": "on facing the aura of Alcaraz, Sinner and Djokovic",
+     "text": "When you play a player like Carlos, you feel like on the other side of the net you have someone with an aura. The same if you play against Jannik or Novak: you feel that you have someone who can do everything. So you have to be really careful with the choices you make.",
+     "from": [
+      "quote-df5f5400bd96ee",
+      "quote-74475a7af99cbd"
+     ]
+    },
+    {
+     "label": "on his ambition to beat the top players",
+     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
+     "from": [
+      "quote-1daa97f1114460"
+     ]
+    },
+    {
+     "label": "on his focus and work on his serve",
+     "text": "Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did. I'm working a lot on my serve. I'm trying to get angles.",
+     "from": [
+      "quote-74475a7af99cbd"
+     ]
+    },
+    {
+     "label": "on the belief his Davis Cup win gave him",
+     "text": "The best thing that I received from the Davis Cup last month is the trust and belief in my game. It doesn't make any sense for me to change my game drastically, because I think my game is tough to play against.",
+     "from": [
+      "quote-316e4a11bff48f"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "acdf95e6e630a822",
+   "publishedAt": "2026-12-28T07:49:55.606Z",
+   "revisedAt": "2026-12-28T19:40:32.607Z",
+   "revision": 1
+  },
+  {
+   "id": "quote-316e4a11bff48f",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The best thing that I received from the Davis Cup last month is the trust and belief in my game, … It doesn’t make any sense for me to change my game drastically, because I think my game is tough to play against.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/musetti-never-faces-a-break-point-beats-alcaraz-and-reaches-the-six-kings-slam-final-868551.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the confidence his Davis Cup win gave him",
+   "setting": "after his win over Alcaraz at the Six Kings Slam",
+   "sourceHash": "f8fcdac84d138628",
+   "publishedAt": "2026-12-28T19:40:32.607Z"
+  },
+  {
+   "id": "quote-df5f5400bd96ee",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When you play a player like Carlos, you feel like on the other side of the net you have someone with an aura, … The same if you play against Jannik or Novak: you feel that you have someone who can do everything. So you have to be really careful with the choices you make.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/musetti-never-faces-a-break-point-beats-alcaraz-and-reaches-the-six-kings-slam-final-868551.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing top players like Alcaraz",
+   "setting": "in his on-court interview after beating Alcaraz in Riyadh",
+   "sourceHash": "c2f5de17813294e3",
+   "publishedAt": "2026-12-28T19:40:32.607Z"
+  },
+  {
+   "id": "quote-74475a7af99cbd",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:31:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When you play against someone like Carlos , you feel that on the other side of the net there's someone with an aura, like when you play against Jannik or Novak , someone who can do everything. You have to be careful with the decisions you make. Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did … I'm working a lot on my serve. I'm trying to get angles",
+   "originalText": "Cuando juegas con alguien como Carlos , sientes que al otro lado de la red hay alguien con un aura, como cuando juegas con Jannik o Novak , que lo puede hacer todo. Hay que tener cuidado con las decisiones que tomas. Hoy no me he preocupado en ningún punto, estaba centrado en lo que tenía que hacer y en sacar bien, que es lo que he hecho … Estoy trabajando mucho en el saque. Intento conseguir ángulos",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "AS (Diario AS)",
+   "sourceUrl": "https://as.com/tenis/mas_tenis/tropiezo-millonario-f202612-n/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing Alcaraz's aura and his serve",
+   "settingTried": true,
+   "sourceHash": "3a5de2d23b168ae8",
+   "publishedAt": "2026-12-28T19:40:32.607Z"
+  },
   {
    "id": "quote-c4f338a708429a",
    "type": "quote",
@@ -195,47 +356,6 @@
    "publishedAt": "2026-12-28T08:11:47.073Z"
   },
   {
-   "id": "digest-45d071d4976d0d",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2849",
-   "player": "L. Musetti",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-28T07:00:00.000Z",
-   "members": [
-    "quote-1daa97f1114460",
-    "quote-6cf55793f4677b"
-   ],
-   "memberHash": "94c9642020eb940c",
-   "digestedAt": "2026-12-28T07:19:44.147Z",
-   "blocks": [
-    {
-     "label": "after his win over Medvedev in Riyadh",
-     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
-     "from": [
-      "quote-6cf55793f4677b"
-     ]
-    },
-    {
-     "label": "on his ambition to beat the top players",
-     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
-     "from": [
-      "quote-1daa97f1114460"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "7678f7ce9473d78b",
-   "publishedAt": "2026-12-28T07:49:55.606Z"
-  },
-  {
    "id": "quote-1daa97f1114460",
    "type": "quote",
    "playerId": "2849",
@@ -296,6 +416,38 @@
    "settingTried": true,
    "sourceHash": "77425565a3032ad9",
    "publishedAt": "2026-12-28T07:49:55.606Z"
+  },
+  {
+   "id": "quote-71386200233e6c",
+   "type": "quote",
+   "playerId": "38839",
+   "opponentId": null,
+   "player": "J. Kumstat",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "From the start of the season, I had a goal that it would be good to be in the Top 400,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/challenger-2026-five-player-storylines",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his goal of reaching the Top 400",
+   "sourceHash": "f8151543ab4901b4",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
+   "revisedAt": "2026-12-28T19:40:32.607Z",
+   "revision": 1
   },
   {
    "id": "digest-63294dda96e8ba",
@@ -7341,47 +7493,6 @@
    "publishedAt": "2026-12-05T02:44:29.661Z"
   },
   {
-   "id": "digest-a543a89d22ac1e",
-   "type": "digest",
-   "version": 1,
-   "playerId": "38839",
-   "player": "J. Kumstat",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-05T00:00:00.000Z",
-   "members": [
-    "quote-71386200233e6c",
-    "quote-d1a49f8f249310"
-   ],
-   "memberHash": "f8b493daf5a8fe8e",
-   "digestedAt": "2026-12-05T11:26:57.204Z",
-   "blocks": [
-    {
-     "label": "on his goal of reaching the Top 400",
-     "text": "From the start of the season, I had a goal that it would be good to be in the Top 400.",
-     "from": [
-      "quote-71386200233e6c"
-     ]
-    },
-    {
-     "label": "on his family attending the Hamburg final",
-     "text": "My parents and my uncle, with one friend, also came to the Hamburg final. I finished the semi-final on Saturday around 4 p.m., and so in the evening they told me that they were coming the next day.",
-     "from": [
-      "quote-d1a49f8f249310"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "2631a37be5634fe1",
-   "publishedAt": "2026-12-05T12:08:08.560Z"
-  },
-  {
    "id": "quote-1ff71596920cf6",
    "type": "quote",
    "playerId": "902",
@@ -7410,36 +7521,6 @@
    "sourceHash": "8ed73c4d50cd194d",
    "publishedAt": "2026-12-05T12:08:08.560Z",
    "topic": "On childhood clubmate Jan reaching Next Gen Finals"
-  },
-  {
-   "id": "quote-71386200233e6c",
-   "type": "quote",
-   "playerId": "38839",
-   "opponentId": null,
-   "player": "J. Kumstat",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-05T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "From the start of the season, I had a goal that it would be good to be in the Top 400,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/kumstat-challenger-2026-feature",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his goal of reaching the Top 400",
-   "sourceHash": "6c0a1e08476933cf",
-   "publishedAt": "2026-12-05T12:08:08.560Z"
   },
   {
    "id": "quote-d1a49f8f249310",

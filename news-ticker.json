@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-28T18:43:35.342Z",
+ "generatedAt": "2026-12-28T19:40:32.607Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 493,
+   "byType": {
+    "digest": 93,
+    "quote": 400
+   },
+   "latestTimestamp": "2026-12-28T18:46:22.000Z",
+   "updatedAt": "2026-12-28T19:40:32.607Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-28T17:15:00+0000",
    "updatedAt": "2026-12-28T18:43:35.342Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 491,
-   "byType": {
-    "quote": 397,
-    "digest": 94
-   },
-   "latestTimestamp": "2026-12-28T17:11:00.000Z",
-   "updatedAt": "2026-12-28T17:54:09.992Z"
   },
   {
    "key": "article-facts",
@@ -217,6 +217,171 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-45d071d4976d0d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "members": [
+    "quote-1daa97f1114460",
+    "quote-316e4a11bff48f",
+    "quote-6cf55793f4677b",
+    "quote-74475a7af99cbd",
+    "quote-df5f5400bd96ee"
+   ],
+   "memberHash": "aecfd62e4f0a1552",
+   "digestedAt": "2026-12-28T18:55:02.719Z",
+   "blocks": [
+    {
+     "label": "after his win over Medvedev in Riyadh",
+     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
+     "from": [
+      "quote-6cf55793f4677b"
+     ]
+    },
+    {
+     "label": "on facing the aura of Alcaraz, Sinner and Djokovic",
+     "text": "When you play a player like Carlos, you feel like on the other side of the net you have someone with an aura. The same if you play against Jannik or Novak: you feel that you have someone who can do everything. So you have to be really careful with the choices you make.",
+     "from": [
+      "quote-df5f5400bd96ee",
+      "quote-74475a7af99cbd"
+     ]
+    },
+    {
+     "label": "on his ambition to beat the top players",
+     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
+     "from": [
+      "quote-1daa97f1114460"
+     ]
+    },
+    {
+     "label": "on his focus and work on his serve",
+     "text": "Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did. I'm working a lot on my serve. I'm trying to get angles.",
+     "from": [
+      "quote-74475a7af99cbd"
+     ]
+    },
+    {
+     "label": "on the belief his Davis Cup win gave him",
+     "text": "The best thing that I received from the Davis Cup last month is the trust and belief in my game. It doesn't make any sense for me to change my game drastically, because I think my game is tough to play against.",
+     "from": [
+      "quote-316e4a11bff48f"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "acdf95e6e630a822",
+   "publishedAt": "2026-12-28T07:49:55.606Z",
+   "revisedAt": "2026-12-28T19:40:32.607Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-316e4a11bff48f",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "The best thing that I received from the Davis Cup last month is the trust and belief in my game, … It doesn’t make any sense for me to change my game drastically, because I think my game is tough to play against.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/musetti-never-faces-a-break-point-beats-alcaraz-and-reaches-the-six-kings-slam-final-868551.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the confidence his Davis Cup win gave him",
+   "setting": "after his win over Alcaraz at the Six Kings Slam",
+   "sourceHash": "f8fcdac84d138628",
+   "publishedAt": "2026-12-28T19:40:32.607Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-df5f5400bd96ee",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:46:22.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When you play a player like Carlos, you feel like on the other side of the net you have someone with an aura, … The same if you play against Jannik or Novak: you feel that you have someone who can do everything. So you have to be really careful with the choices you make.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/musetti-never-faces-a-break-point-beats-alcaraz-and-reaches-the-six-kings-slam-final-868551.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing top players like Alcaraz",
+   "setting": "in his on-court interview after beating Alcaraz in Riyadh",
+   "sourceHash": "c2f5de17813294e3",
+   "publishedAt": "2026-12-28T19:40:32.607Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-74475a7af99cbd",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T18:31:47.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When you play against someone like Carlos , you feel that on the other side of the net there's someone with an aura, like when you play against Jannik or Novak , someone who can do everything. You have to be careful with the decisions you make. Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did … I'm working a lot on my serve. I'm trying to get angles",
+   "originalText": "Cuando juegas con alguien como Carlos , sientes que al otro lado de la red hay alguien con un aura, como cuando juegas con Jannik o Novak , que lo puede hacer todo. Hay que tener cuidado con las decisiones que tomas. Hoy no me he preocupado en ningún punto, estaba centrado en lo que tenía que hacer y en sacar bien, que es lo que he hecho … Estoy trabajando mucho en el saque. Intento conseguir ángulos",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "AS (Diario AS)",
+   "sourceUrl": "https://as.com/tenis/mas_tenis/tropiezo-millonario-f202612-n/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing Alcaraz's aura and his serve",
+   "settingTried": true,
+   "sourceHash": "3a5de2d23b168ae8",
+   "publishedAt": "2026-12-28T19:40:32.607Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-18124176497591291",
    "type": "instagram",
@@ -434,48 +599,6 @@
    "file": "news-ticker/tour-2026.json"
   },
   {
-   "id": "digest-45d071d4976d0d",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2849",
-   "player": "L. Musetti",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-28T07:00:00.000Z",
-   "members": [
-    "quote-1daa97f1114460",
-    "quote-6cf55793f4677b"
-   ],
-   "memberHash": "94c9642020eb940c",
-   "digestedAt": "2026-12-28T07:19:44.147Z",
-   "blocks": [
-    {
-     "label": "after his win over Medvedev in Riyadh",
-     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
-     "from": [
-      "quote-6cf55793f4677b"
-     ]
-    },
-    {
-     "label": "on his ambition to beat the top players",
-     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
-     "from": [
-      "quote-1daa97f1114460"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "7678f7ce9473d78b",
-   "publishedAt": "2026-12-28T07:49:55.606Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
    "id": "quote-1daa97f1114460",
    "type": "quote",
    "playerId": "2849",
@@ -537,6 +660,39 @@
    "settingTried": true,
    "sourceHash": "77425565a3032ad9",
    "publishedAt": "2026-12-28T07:49:55.606Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-71386200233e6c",
+   "type": "quote",
+   "playerId": "38839",
+   "opponentId": null,
+   "player": "J. Kumstat",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "From the start of the season, I had a goal that it would be good to be in the Top 400,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/challenger-2026-five-player-storylines",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his goal of reaching the Top 400",
+   "sourceHash": "f8151543ab4901b4",
+   "publishedAt": "2026-12-05T12:08:08.560Z",
+   "revisedAt": "2026-12-28T19:40:32.607Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1372,122 +1528,6 @@
    "topic": "On playing a full year of Tour events",
    "sourceHash": "7c1d2135d52ab22b",
    "publishedAt": "2026-12-24T20:17:05.535Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-523121e987183c",
-   "type": "quote",
-   "playerId": "39864",
-   "opponentId": null,
-   "player": "M. Landaluce",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-24T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Last year we had a bit of a problem. My grandma passed away during this tournament. But it is not to be sad, … We have to celebrate her. She was 100 years old. I am really proud of her, of the family she brought and I want you guys to give her a big round of applause.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-next-gen",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his grandmother who died during last year's tournament",
-   "sourceHash": "5fab4b6ca8bc8680",
-   "publishedAt": "2026-12-14T09:02:52.834Z",
-   "revisedAt": "2026-12-24T18:17:25.015Z",
-   "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-fc267893950175",
-   "type": "quote",
-   "playerId": "1192",
-   "opponentId": null,
-   "player": "M. Arnaldi",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-24T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I didn't even know if I was going to come or not, … After Madrid, I was debating and I wasn't feeling okay. I wasn't in the best mood. I literally started to play tennis again fully two weeks ago. So I wasn't even expecting this. It's so special. I'm so proud of it.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/challenger-2026-grand-slam-breakthroughs",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On nearly skipping this tournament after Madrid",
-   "sourceHash": "3236f2d6eaa2a1bb",
-   "publishedAt": "2026-12-24T20:17:05.535Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "artfact-1093-will-start-his-season-at-brisbane-international",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "schedule",
-   "playerId": "1093",
-   "player": "medvedev",
-   "timestamp": "2026-12-23T14:00:00.000Z",
-   "timestampKind": "published (first article)",
-   "text": "medvedev will start his season at Brisbane International.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/the-beauty-and-the-horror-of-tennis-daniil-medvedev-opens-up-on-depression-in-tennis-and-his-brutal-reality-check",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "423a8358fa40f69f",
-   "publishedAt": "2026-12-23T14:48:58.534Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "quote-03ed3d31ca4471",
-   "type": "quote",
-   "playerId": "1093",
-   "opponentId": null,
-   "player": "D. Medvedev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-23T14:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "All the time. That's both the beauty and the horror of tennis. A real horror, … I think I understand why people can fall into depression playing tennis. At almost every tournament, you learn something new about your game and, in turn, about yourself. Sometimes those discoveries are unpleasant.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/the-beauty-and-the-horror-of-tennis-daniil-medvedev-opens-up-on-depression-in-tennis-and-his-brutal-reality-check",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On why tennis players can fall into depression",
-   "setting": "in an interview",
-   "sourceHash": "79cf01e302b1013e",
-   "publishedAt": "2026-12-23T14:48:58.534Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
