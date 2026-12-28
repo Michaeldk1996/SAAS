@@ -1,18 +1,30 @@
 {
- "generatedAt": "2026-12-28T19:40:32.607Z",
+ "generatedAt": "2026-12-28T21:40:50.205Z",
  "tournaments": [
+  {
+   "key": "article-facts",
+   "season": "2026",
+   "name": "Facts from articles",
+   "file": "news-ticker/article-facts-2026.json",
+   "items": 6,
+   "byType": {
+    "status": 6
+   },
+   "latestTimestamp": "2026-12-28T20:37:14.000Z",
+   "updatedAt": "2026-12-28T21:40:50.205Z"
+  },
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 493,
+   "items": 494,
    "byType": {
-    "digest": 93,
-    "quote": 400
+    "quote": 401,
+    "digest": 93
    },
-   "latestTimestamp": "2026-12-28T18:46:22.000Z",
-   "updatedAt": "2026-12-28T19:40:32.607Z"
+   "latestTimestamp": "2026-12-28T20:37:14.000Z",
+   "updatedAt": "2026-12-28T21:40:50.205Z"
   },
   {
    "key": "instagram",
@@ -25,18 +37,6 @@
    },
    "latestTimestamp": "2026-12-28T17:15:00+0000",
    "updatedAt": "2026-12-28T18:43:35.342Z"
-  },
-  {
-   "key": "article-facts",
-   "season": "2026",
-   "name": "Facts from articles",
-   "file": "news-ticker/article-facts-2026.json",
-   "items": 5,
-   "byType": {
-    "status": 5
-   },
-   "latestTimestamp": "2026-12-24T18:38:00.000Z",
-   "updatedAt": "2026-12-24T19:28:51.304Z"
   },
   {
    "key": "2793",
@@ -217,6 +217,58 @@
   }
  ],
  "latest": [
+  {
+   "id": "artfact-1980-will-start-his-season-at-brisbane",
+   "type": "status",
+   "category": "Tour News",
+   "kind": "schedule",
+   "playerId": "1980",
+   "player": "zverev",
+   "timestamp": "2026-12-28T20:37:14.000Z",
+   "timestampKind": "published (first article)",
+   "text": "zverev will start his season at Brisbane.",
+   "sources": 1,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/zverev-loses-to-djokovic-again-the-serbian-beats-the-world-no-1-and-meets-musetti-in-the-six-kings-slam-final-868563.html",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "6dc6d75c26ceae3d",
+   "publishedAt": "2026-12-28T21:40:50.205Z",
+   "file": "news-ticker/article-facts-2026.json"
+  },
+  {
+   "id": "quote-9300337beb2566",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T20:37:14.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "These kind of performances against the number one in the world and the best players in the world are some of the greatest reasons why I still keep on competing, … I’m still pushing myself. Performances like this give me more food, give me more fuel, and remind me of the good old days, and the good new days.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/zverev-loses-to-djokovic-again-the-serbian-beats-the-world-no-1-and-meets-musetti-in-the-six-kings-slam-final-868563.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On why wins over top players keep him competing",
+   "setting": "in his on-court interview after beating Zverev in Riyadh",
+   "sourceHash": "589435cbfb68adb7",
+   "publishedAt": "2026-12-28T21:40:50.205Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-45d071d4976d0d",
    "type": "digest",
@@ -1465,69 +1517,6 @@
    "setting": "in a television interview alongside Aryna Sabalenka",
    "sourceHash": "60b90bd1b73784d9",
    "publishedAt": "2026-12-24T13:12:00.631Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-8ffe4e7b57a4c2",
-   "type": "quote",
-   "playerId": "40058",
-   "opponentId": null,
-   "player": "J. Fonseca",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-24T09:44:06.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I want to give myself a better chance of returning to the Australian Open",
-   "originalText": "Voglio darmi una migliore possibilità di tornare all’Australian Open",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/24/atp-brisbane-fonseca-da-forfait-il-mio-ginocchio-non-e-ancora-al-cento-per-cento/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On withdrawing from Brisbane with a knee problem",
-   "setting": "in announcing his withdrawal from the ATP tournament in Brisbane",
-   "sourceHash": "0b4ba1690cc061ff",
-   "publishedAt": "2026-12-24T10:38:33.332Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-4ec338dd8029c5",
-   "type": "quote",
-   "playerId": "8174",
-   "opponentId": null,
-   "player": "A. Fery",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-24T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I'm going to be able to play Tour events at least for a full year, … It's going to be a challenge to deal with all of that.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/challenger-2026-grand-slam-breakthroughs",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On playing a full year of Tour events",
-   "sourceHash": "7c1d2135d52ab22b",
-   "publishedAt": "2026-12-24T20:17:05.535Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
