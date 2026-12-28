@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:09:50.491Z",
+ "updated": "2026-12-28T00:34:31.056Z",
  "runs": [
-  {
-   "ts": "2026-11-18T16:57:54.462Z",
-   "run": "44347928590",
-   "priced": 12,
-   "logged": 1572,
-   "flagged": 10,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-18T17:20:38.906Z",
    "run": "44351768753",
@@ -18000,6 +17991,15 @@
    "logged": 1600,
    "flagged": 0,
    "newlyLogged": 0,
+   "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-28T00:34:31.056Z",
+   "run": "52192869667",
+   "priced": 6,
+   "logged": 1604,
+   "flagged": 0,
+   "newlyLogged": 4,
    "newlyFrozen": 0
   }
  ],
@@ -41830,7 +41830,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-28T00:09:50.491Z"
+   "lastSeen": "2026-12-28T00:34:31.056Z"
   },
   "12187600": {
    "key": "12187600",
@@ -41881,7 +41881,227 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-28T00:09:50.491Z"
+   "lastSeen": "2026-12-28T00:34:31.056Z"
+  },
+  "12187631": {
+   "key": "12187631",
+   "date": "2027-01-02",
+   "p1": "A. Fils",
+   "p2": "A. Fery",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.7707,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-28T00:34:31.056Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.7707,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.7652,
+    "adjusted": 0.8286,
+    "layers": [
+     [
+      1,
+      -0.002
+     ],
+     [
+      2,
+      0.0015
+     ],
+     [
+      4,
+      0.0242
+     ],
+     [
+      7,
+      0.0017
+     ],
+     [
+      8,
+      0.0108
+     ],
+     [
+      9,
+      0.0141
+     ],
+     [
+      10,
+      0.0029
+     ],
+     [
+      15,
+      0.0102
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-28T00:34:31.056Z"
+  },
+  "12187632": {
+   "key": "12187632",
+   "date": "2027-01-02",
+   "p1": "F. Cobolli",
+   "p2": "H. Rune",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.4777,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-28T00:34:31.056Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.4777,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5133,
+    "adjusted": 0.471,
+    "layers": [
+     [
+      3,
+      0.001
+     ],
+     [
+      4,
+      0.0069
+     ],
+     [
+      7,
+      -0.0059
+     ],
+     [
+      8,
+      -0.02
+     ],
+     [
+      9,
+      -0.0193
+     ],
+     [
+      10,
+      -0.0032
+     ],
+     [
+      15,
+      -0.0018
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-28T00:34:31.056Z"
+  },
+  "12187633": {
+   "key": "12187633",
+   "date": "2027-01-02",
+   "p1": "J. Lehecka",
+   "p2": "S. Tsitsipas",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.5622,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-28T00:34:31.056Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.5622,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5921,
+    "adjusted": 0.5805,
+    "layers": [
+     [
+      1,
+      -0.012
+     ],
+     [
+      2,
+      0.003
+     ],
+     [
+      3,
+      -0.0012
+     ],
+     [
+      4,
+      0.0058
+     ],
+     [
+      7,
+      -0.0002
+     ],
+     [
+      8,
+      -0.0102
+     ],
+     [
+      9,
+      -0.0015
+     ],
+     [
+      10,
+      0.0047
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-28T00:34:31.056Z"
+  },
+  "12187634": {
+   "key": "12187634",
+   "date": "2027-01-02",
+   "p1": "B. Shelton",
+   "p2": "A. Shevchenko",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.9,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-28T00:34:31.056Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.9,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.8736,
+    "adjusted": 0.9,
+    "layers": [
+     [
+      1,
+      0.0072
+     ],
+     [
+      2,
+      0.003
+     ],
+     [
+      3,
+      -0.0015
+     ],
+     [
+      4,
+      0.0242
+     ],
+     [
+      7,
+      0.0087
+     ],
+     [
+      8,
+      0.02
+     ],
+     [
+      9,
+      0.025
+     ],
+     [
+      10,
+      0.0052
+     ],
+     [
+      15,
+      0.0071
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-28T00:34:31.056Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
