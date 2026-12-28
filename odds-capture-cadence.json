@@ -9,13 +9,6 @@
   "schema": "odds-capture-cadence/1",
   "ticks": [
     {
-      "at": "2026-12-24T12:15:03Z",
-      "iter": 3,
-      "mode": "free+map",
-      "outcome": "captured",
-      "run": "51571317113/1"
-    },
-    {
       "at": "2026-12-24T12:30:03Z",
       "iter": 4,
       "mode": "free",
@@ -2805,6 +2798,13 @@
       "at": "2026-12-28T20:45:39Z",
       "iter": 6,
       "mode": "free+map",
+      "outcome": "captured",
+      "run": "52370856677/1"
+    },
+    {
+      "at": "2026-12-28T21:00:38Z",
+      "iter": 7,
+      "mode": "free+metered-deferred",
       "outcome": "captured",
       "run": "52370856677/1"
     }
