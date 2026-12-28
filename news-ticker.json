@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-28T14:53:32.978Z",
+ "generatedAt": "2026-12-28T17:54:09.992Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 490,
+   "items": 491,
    "byType": {
-    "digest": 94,
-    "quote": 396
+    "quote": 397,
+    "digest": 94
    },
-   "latestTimestamp": "2026-12-28T13:56:21.000Z",
-   "updatedAt": "2026-12-28T14:53:32.978Z"
+   "latestTimestamp": "2026-12-28T17:11:00.000Z",
+   "updatedAt": "2026-12-28T17:54:09.992Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-c4f338a708429a",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T17:11:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I haven't played him that much. I played him once this year - he beat me, in Beijing. He played an absolutely unbelievable match. And then I played him in 2025. We played twice, I think - he won once and I won once,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/hes-the-best-tennis-player-of-all-time-alexander-zverev-leaves-no-doubt-over-novak-djokovic-verdict",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his recent matches against Novak Djokovic",
+   "setting": "in an on-court interview after beating Ruud at the Six Kings Slam",
+   "sourceHash": "6b955a516f31e765",
+   "publishedAt": "2026-12-28T17:54:09.992Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-3f3ffc962f8876",
    "type": "digest",
@@ -1457,42 +1489,6 @@
    "sourceHash": "55caccd29d65e21b",
    "publishedAt": "2026-12-23T13:30:48.690Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-35f4a892073ba3",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1905",
-   "player": "N. Djokovic",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-23T10:30:21.000Z",
-   "members": [
-    "quote-3e61a81d9cd14a",
-    "quote-4edeb164067b0d"
-   ],
-   "memberHash": "f2e178b7a6fee6ca",
-   "digestedAt": "2026-12-23T10:51:36.695Z",
-   "blocks": [
-    {
-     "label": "on starting his 2027 season in Adelaide",
-     "text": "I chose Adelaide to start my season in 2027 as an ideal tournament for preparation ahead of the Australian Open. I have wonderful memories of playing in Adelaide, and the support from the fans at this tournament has always been special. I can't wait to get back out on court at The Drive and be part of the event again.",
-     "from": [
-      "quote-4edeb164067b0d",
-      "quote-3e61a81d9cd14a"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "48d252e59a5d7ad8",
-   "publishedAt": "2026-12-23T11:20:42.676Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
