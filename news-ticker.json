@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-28T00:05:21.386Z",
+ "generatedAt": "2026-12-28T07:49:55.606Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 482,
+   "items": 485,
    "byType": {
-    "digest": 92,
-    "quote": 390
+    "digest": 93,
+    "quote": 392
    },
-   "latestTimestamp": "2026-12-27T22:40:17.000Z",
-   "updatedAt": "2026-12-28T00:05:21.386Z"
+   "latestTimestamp": "2026-12-28T07:00:00.000Z",
+   "updatedAt": "2026-12-28T07:49:55.606Z"
   },
   {
    "key": "instagram",
@@ -217,6 +217,112 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-45d071d4976d0d",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-28T07:00:00.000Z",
+   "members": [
+    "quote-1daa97f1114460",
+    "quote-6cf55793f4677b"
+   ],
+   "memberHash": "94c9642020eb940c",
+   "digestedAt": "2026-12-28T07:19:44.147Z",
+   "blocks": [
+    {
+     "label": "after his win over Medvedev in Riyadh",
+     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
+     "from": [
+      "quote-6cf55793f4677b"
+     ]
+    },
+    {
+     "label": "on his ambition to beat the top players",
+     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
+     "from": [
+      "quote-1daa97f1114460"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "7678f7ce9473d78b",
+   "publishedAt": "2026-12-28T07:49:55.606Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-1daa97f1114460",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T07:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more, … If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/friend-rival-and-already-a-legend-lorenzo-musetti-offers-candid-verdict-on-carlos-alcaraz",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his ambition to beat the top players",
+   "settingTried": true,
+   "sourceHash": "034f087638570f37",
+   "publishedAt": "2026-12-28T07:49:55.606Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-6cf55793f4677b",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-28T06:58:05.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's an honor to be here and compete with the best in the world … I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win",
+   "originalText": "Es un honor estar aquí y competir con los mejores del mundo … He hecho un buen partido, sólido, ante Medvedev que siempre es peligroso . Pero he sacado bien y mi actitud ha sido muy buena. Estoy feliz por la victoria",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261228/1004267355/musetti-millonario-duelo-alcaraz-arabia-partido-duro-carlos-demostrado-mejor-jugador-ultimos-meses-bonito-jugar-leyenda-amigo.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his win over Medvedev in Riyadh",
+   "settingTried": true,
+   "sourceHash": "77425565a3032ad9",
+   "publishedAt": "2026-12-28T07:49:55.606Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-63294dda96e8ba",
    "type": "digest",
@@ -1365,104 +1471,6 @@
    "revisedAt": "2026-12-23T22:20:46.842Z",
    "revision": 1,
    "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "digest-411247c1ad88dc",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1980",
-   "player": "A. Zverev",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-23T00:00:00.000Z",
-   "members": [
-    "quote-5e9a479e5accc7",
-    "quote-9eeca9b527360b"
-   ],
-   "memberHash": "e9798a3595d1bb88",
-   "digestedAt": "2026-12-23T16:54:16.368Z",
-   "blocks": [
-    {
-     "label": "on holding the trophy to cap his best year",
-     "text": "It's a great honour to be holding this trophy, to be part of this celebration. Winning two Grand Slams, making the final of Wimbledon... I'm having the best year of my life and now, to be holding this trophy, is the perfect end.",
-     "from": [
-      "quote-5e9a479e5accc7",
-      "quote-9eeca9b527360b"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "4b7f093214cb95be",
-   "publishedAt": "2026-12-23T17:25:43.562Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-1aa0be36c11e7a",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-23T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "For me it's been an amazing week, … I couldn't have ended the week in a better way. I'm just really proud and really happy with everything I have done this week. I've been through really difficult moments within myself, with my team, and we went through everything playing great tennis. This trophy is something I have been chasing for a really long time. It means the world to me.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-rivalries-alcaraz-zverev",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On winning a long-awaited trophy after a difficult week",
-   "sourceHash": "395da7f1c7b670e8",
-   "publishedAt": "2026-12-23T16:59:26.195Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-5e9a479e5accc7",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-23T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It's a great honour to be holding this trophy, to be part of this celebration,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/best-of-2026-atp-no-1-club",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On the honour of holding the trophy",
-   "sourceHash": "a58e528e6c32d47f",
-   "publishedAt": "2026-12-23T17:25:43.562Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
