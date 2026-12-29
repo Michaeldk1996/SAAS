@@ -25,6 +25,7 @@ service cloud.firestore {
       // bypasses these rules). A client may create its own document with plan 'free' (sign-up) and may never change
       // `plan` afterwards — otherwise any member could make themselves Pro from the browser console.
       allow create: if request.auth != null && request.auth.uid == uid
+                    && !request.resource.data.keys().hasAny(['planSource','accessUntil','billing','planUpdatedAt'])
                     && (!('plan' in request.resource.data) || request.resource.data.plan == 'free');
       allow update: if request.auth != null && request.auth.uid == uid
                     && !request.resource.data.diff(resource.data).affectedKeys()
@@ -121,7 +122,7 @@ service cloud.firestore {
     // plan codes set by hand in the console (founder 2026-11-26): 1 = free, 8 = Sharp (edge), 9 = Sharp+ (pro);
     // a number or the same digits as text. The Whop webhook writes 'edge' / 'pro'.
     function hasPaidAccess(u) {
-      return u.get('plan', 'free') in ['edge', 'pro', 8, 9, '8', '9'] && (!('accessUntil' in u) || u.accessUntil > request.time);
+      return u.get('planSource','direct') != 'bsp' && u.get('plan', 'free') in ['edge', 'pro', 8, 9, '8', '9'] && (!('accessUntil' in u) || u.accessUntil > request.time);
     }
     function pickClientKeys() {
       return ['kind', 'event', 'market_text', 'settles_at', 'date', 'tournament', 'round', 'scheduled_at', 'surface',
@@ -160,7 +161,9 @@ service cloud.firestore {
     }
     match /picks/{id} {
       allow read: if isAdmin()
-                  || (signedIn() && resource.data.status in ['won', 'lost', 'void'])
+                  || (signedIn() && resource.data.status in ['won', 'lost', 'void']
+                      && (!exists(/databases/$(database)/documents/users/$(request.auth.uid))
+                          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('planSource','direct') != 'bsp'))
                   || (resource.data.status in ['posted', 'live'] && isPro());
       allow create: if isAdmin() && newPickOk(request.resource.data);
       allow update: if isAdmin() && editOk();

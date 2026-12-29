@@ -257,6 +257,11 @@
     var tier = ({ edge: 'edge', pro: 'pro', 8: 'edge', 9: 'pro' })[String(data.plan)] || 'free';
     var until = paidUntil(data.accessUntil);
     if (tier === 'free' || (until && until <= Date.now())) return { plan: 'free', tier: 'free', until: null };
+    if (data.planSource === 'bsp') {
+      if (!(until > Date.now())) return {plan:'free', tier:'free', until:null};
+      var bundle = tier === 'pro' ? 'platinum' : 'edge';
+      return {plan:bundle, tier:bundle, until:until};
+    }
     return { plan: 'pro', tier: tier, until: until };
   }
 
@@ -282,6 +287,7 @@
       photoURL: PHOTO_RE.test(data.photo || '') ? data.photo : '',   // account settings picture (founder 2026-12-24)
       emailVerified: !!fbUser.emailVerified,
       plan: paid.plan,
+      planSource: data.planSource || null,
       tier: paid.tier,               // 'free' | 'edge' (Sharp) | 'pro' (Sharp+)
       accessUntil: paid.until,       // ms, or null
       billing: data.billing || null, // 'quarterly' | 'yearly'
@@ -298,7 +304,18 @@
     };
   }
 
+  var bspExpiry;
   function notifyAuth(u) {
+    clearTimeout(bspExpiry);
+    if (u && u.planSource === 'bsp' && u.accessUntil) {
+      const check = function () {
+        if (!_cachedUser || _cachedUser.uid !== u.uid) return;
+        const left = u.accessUntil - Date.now();
+        if (left > 0) bspExpiry = setTimeout(check, Math.min(left,86400000));
+        else global.location.reload();
+      };
+      bspExpiry = setTimeout(check, Math.max(1, Math.min(u.accessUntil - Date.now(),86400000)));
+    }
     for (var i = 0; i < _authCbs.length; i++) {
       try { _authCbs[i](u); } catch (e) {}
     }

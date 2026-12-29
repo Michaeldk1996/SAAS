@@ -170,3 +170,17 @@ test('a previously materialized BSP plan is never imported as an independent sub
   assert.equal(result.sources.direct,undefined);
   assert.equal(result.effective.plan,'edge');
 });
+
+test('Gold pass expires at 90 days and never replaces an independent plan',async()=>{
+  const pass={...order,program:'goldSharp90',paidThrough:now+90*day,revision:1};
+  assert.ok(validOrder(pass,now));
+  assert.equal(validOrder({...pass,paidThrough:pass.paidThrough+1},now),false);
+  const {admin,db,rows}=fixture();
+  assert.equal((await accept(db,admin,pass,now)).status,'active');
+  assert.equal(+rows.get('users/t1').accessUntil,pass.paidThrough);
+  assert.equal(rows.get('users/t1').plan,'edge');
+  assert.equal(rows.get('users/t1').planSource,'bsp');
+  const r=mergeGrants({sources:{whop:{plan:'pro',end:now+day}}},{},{kind:'bsp',plan:'pro',end:now+7*day},now);
+  assert.equal(r.effective.source,'whop');
+  assert.equal(r.effective.revisit,now+day);
+});

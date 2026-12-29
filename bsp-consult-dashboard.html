@@ -22,7 +22,7 @@ if(/stennisfy\.com$/.test(location.hostname)&&/\/bsp-consult-dashboard\.html$/.t
 window.__sfEarly = (function () {
   var o = {};
   if (typeof fetch !== 'function') return o;
-  ['./matches.json', './model-output.json', './player-photos/index.json'].forEach(function (u) {
+  ['./matches.json', './player-photos/index.json'].forEach(function (u) {
     try { o[u] = fetch(u, { cache: 'no-cache' }); o[u].catch(function () {}); } catch (e) {}
   });
   // The card state (Open / Now / Close) is the board's fourth read: the database doc where the publish injected the
@@ -3106,6 +3106,17 @@ window.sfPlanLocks = function (u) {
   var open = !!u && (u.plan === 'edge' || u.plan === 'pro');
   // founder 2026-10-28: the admin (ADMIN_CONFIG uids — the same rule as firestore.rules isAdmin) bypasses Pro gating everywhere
   if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;
+  var bundle = !!(u && u.planSource === 'bsp' && !(window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0));
+  window.sfBspTab = function(tab) {
+    if (!bundle) return true;
+    if (tab === 'edge' || tab === 'picks') return false;
+    if (tab === 'trading' || tab === 'live') return u.plan === 'platinum';
+    return true;
+  };
+  if (bundle) {
+    ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
+    return;
+  }
   ['trading', 'edge'].forEach(function (t) { window.sfNavLock(t, !open); });
 };
 window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlocked flash before sign-in resolves
@@ -3137,7 +3148,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   setInterval(peek, 60000);
 })();
 </script>
-<script src="./auth.js"></script>
+<script src="./auth.js?v=bsp12"></script>
 <!-- admin allowlist (ADMIN_UIDS / ADMIN_EMAILS) — also used by the News page's
      Stennisfy Intel composer to decide whether to show the admin controls. -->
 <script src="./admin-config.js"></script>
@@ -3165,7 +3176,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           avatar.style.background = u.photoURL ? 'center / cover url("' + u.photoURL + '")' : ''; }   // the account picture (founder 2026-12-24)
         if (plan) plan.style.display = '';
         // the plan line reads the account's own plan (auth.js: free | edge | pro), never a fixed "Free plan"
-        if (plan) plan.textContent = ({ free:'Free plan', edge:'Sharp', pro:'Sharp+' })[u.tier || u.plan] || 'Free plan';
+        if (plan) plan.textContent = ({ free:'Free plan', edge:'Sharp', pro:'Sharp+', platinum:'BSP Platinum' })[u.tier || u.plan] || 'Free plan';
         if (label) label.textContent = display;
         if (signout) signout.style.display = '';
         if (main) main.href = 'account.html';
@@ -3193,7 +3204,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     // Founder 2026-11-26: an account without an active Sharp / Sharp+ membership doesn't see the dashboard; it goes
     // to the plans. auth.js reads any active paid tier as plan 'pro'. Admins pass; a failed profile read is not "free".
     Stennisfy.whenAuthReady().then(function (u) {
-      if (!u || u.profileLoadFailed || u.plan === 'pro') return;
+      if (!u || u.profileLoadFailed || u.plan === 'pro' || (u.planSource === 'bsp' && ['edge','platinum'].includes(u.plan))) return;
       if (window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) return;
       window.location.replace('https://stennisfy.com/#plans');
     }).catch(function () {});
@@ -5717,7 +5728,15 @@ function sfCloseOverlays(){ (window.sfOverlayClosers || []).forEach(fn => { try 
 (globalThis.sfEscLayers = globalThis.sfEscLayers || []).push({ id: 'analysis-modal', z: 74, isOpen: () => !!document.getElementById('analysisModal')?.classList.contains('open'), close: () => closeAnalysisModal() });
 (globalThis.sfEscLayers = globalThis.sfEscLayers || []).push({ id: 'fav-modal', z: 74, isOpen: () => !!document.getElementById('favModal')?.classList.contains('open'), close: () => closeModal() });
 // The poll loops a tab owns — started on entry, stopped on leaving. Shared by the sidebar and by SfNav's return.
+document.addEventListener('click',function(e) {
+  var b=e.target.closest && e.target.closest('#mainNav button[data-tab]');
+  if (!b || window.sfBspTab(b.dataset.tab)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (e.isTrusted) location.href='account.html';
+},true);
 function sfSetTabLoops(tab){
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab(tab)) tab='matches';
   // TEN-107 Slice 4: Live tab owns its own poll loop — start it on entry, stop
   // it on leaving any other tab. No-op unless FEATURE_LIVE_PROXY loaded live-tab.js.
   if (window.LiveTab) window.LiveTab.setActive(tab === 'live');
@@ -5737,6 +5756,7 @@ function sfSetTabLoops(tab){
 // Return to a tab exactly as it was left: no per-tab reset (a sidebar click re-opens Matches on Upcoming/today and
 // Players on the list; a return must not). The hash is put back with replaceState — no history entry, no hashchange.
 function sfActivateTabRaw(tab, hash){
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab(tab)) return;
   if (tab !== 'players' && typeof pp2CancelPendingMount === 'function') pp2CancelPendingMount();
   document.querySelectorAll('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tabpage').forEach(p => p.classList.toggle('active', p.dataset.page === tab));
@@ -7842,6 +7862,8 @@ let modelOutputLoaded = false;
 // this file is missing (e.g. first pipeline run hasn't produced it yet), so a
 // failure here must never break the rest of the dashboard.
 async function loadModelOutput(){
+  if (window.Stennisfy?.whenAuthReady) await Stennisfy.whenAuthReady();
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
   try {
     const res = await sfEarlyFetch('./model-output.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -12167,6 +12189,7 @@ function edgeCap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 // Open the Model page for a specific match — reached from Match analysis (Key factors → Stennisfy Model) or a rail
 // row. This is a deliberate choice, so it becomes the sticky selection.
 function openEdgeModel(id){
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
   edgeView = 'match';
   edgeCurrentId = id;
   edgeUserPicked = true;
@@ -12178,6 +12201,7 @@ function openEdgeModel(id){
 // Entry point when the rail's Stennisfy Model item is clicked (no specific match chosen). Lands on the match the user
 // last looked at if it is still on the board, else the first board match with model output, else the first match.
 function openEdgeModelTab(keepScope){
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
   if (keepScope !== true) edgeScopeAll = false;
   const list = edgeBoardList();
   const ids = list.map(m => m.id);
@@ -13243,6 +13267,7 @@ function edgeMoversHtml(e, names, keys){
 function edgeGenerate(id){
   if (edgeAiState[id] === 'loading') return;
   edgeAiState[id] = 'loading'; renderEdgeModel(edgeCurrentId);
+  if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
   fetch('./model-output.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : null)
     .then(d => { const x = d && d.matches && d.matches[id]; if (x && x.ok && x.summary && x.summary.ok && x.summary.text){ modelOutput = d; modelOutputLoaded = true; } })
@@ -27519,6 +27544,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const e = _pairPx[k] = { st: 'loading', d: null, at: Date.now() };
     const done = () => { if (built && state.aSel && state.bSel && [String(state.aSel), String(state.bSel)].includes(k)) render(); };
     try {
+      if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return {st:'none',d:null};
       fetch('pair-prices/' + encodeURIComponent(k) + '.json', { cache: 'no-cache' })
         .then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(d => { Object.assign(e, d && d.opp ? { st: 'ready', d } : { st: 'none' }, { at: Date.now() }); done(); },

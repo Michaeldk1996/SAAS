@@ -424,6 +424,17 @@ window.sfPlanLocks = function (u) {
   var open = !!u && (u.plan === 'edge' || u.plan === 'pro');
   // founder 2026-10-28: the admin (ADMIN_CONFIG uids — the same rule as firestore.rules isAdmin) bypasses Pro gating everywhere
   if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;
+  var bundle = !!(u && u.planSource === 'bsp' && !(window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0));
+  window.sfBspTab = function(tab) {
+    if (!bundle) return true;
+    if (tab === 'edge' || tab === 'picks') return false;
+    if (tab === 'trading' || tab === 'live') return u.plan === 'platinum';
+    return true;
+  };
+  if (bundle) {
+    ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
+    return;
+  }
   ['trading', 'edge'].forEach(function (t) { window.sfNavLock(t, !open); });
 };
 window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlocked flash before sign-in resolves
@@ -637,12 +648,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
 <script src="sharp-drops-core.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=bsp12"></script>
 <script>
 (function(){
   var user = null;
 
   var PLAN_META = {
+    platinum: { label:'BSP Platinum', desc:'All 10 Sharp tools, Live Momentum Board and Daily Trading Sheet.' },
     free: { label:'Free plan', desc:'Live odds and completed results. Upgrade to Sharp or Sharp+ for the daily picks, sharp-money alerts and the full Stennisfy Model.' },
     edge: { label:'Sharp',  desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' },
     pro:  { label:'Sharp+', desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' }
@@ -673,7 +685,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     $('acctAvatar').textContent = user.photoURL ? '' : (initials(user.name, user.email) || 'A');
     $('acctAvatar').style.background = user.photoURL ? 'center / cover url("'+user.photoURL+'")' : '';
     $('acctLabel').textContent = display;
-    var pm = PLAN_META[user.tier || user.plan] || PLAN_META.free;
+    var pm = user.planSource === 'bsp' && user.plan === 'edge'
+      ? {label:'Stennisfy Sharp',desc:'10 Sharp tools with your BSP membership.'}
+      : PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('acctPlan').textContent = pm.label;
   }
 
@@ -713,10 +727,12 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
   /* ---------- plan ---------- */
   function renderPlan(){
-    var pm = PLAN_META[user.tier || user.plan] || PLAN_META.free;
+    var pm = user.planSource === 'bsp' && user.plan === 'edge'
+      ? {label:'Stennisfy Sharp',desc:'10 Sharp tools with your BSP membership.'}
+      : PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('planName').textContent = pm.label; $('whoPlan').textContent = pm.label;
-    var until = user.plan === 'pro' && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
-    var tier = user.tier || user.plan, ups = tier === 'pro' ? [] : tier === 'edge' ? ['Sharp+'] : ['Sharp', 'Sharp+'];
+    var until = (user.plan === 'pro' || user.planSource === 'bsp') && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
+    var tier = user.tier || user.plan, ups = user.planSource === 'bsp' || tier === 'pro' ? [] : tier === 'edge' ? ['Sharp+'] : ['Sharp', 'Sharp+'];
     $('planActs').innerHTML = ups.map(function(n, i){ return '<a class="btn'+(i === ups.length-1 ? ' pro' : '')+'" href="https://stennisfy.com/#plans">Upgrade to '+n+'</a>'; }).join('');
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
   }
@@ -864,7 +880,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   var DC = window.SharpDropsCore, dropTg = null, mtoTg = null;
   function dropAllowed(){
     var cfg = window.ADMIN_CONFIG || {};
-    return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
+    return user.tier === 'pro' || (user.planSource === 'bsp' && ['edge','platinum'].includes(user.tier)) || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
   }
   function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
   function dropCode(){ return (user.sharpDrops && user.sharpDrops.linkCode) || null; }

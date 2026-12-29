@@ -2,7 +2,7 @@
 
 // Keep independent paid terms in a server-only collection. The website and app
 // both consume the same materialized users/{uid}.plan and accessUntil.
-const tiers = {platinum:'pro', goldSharp:'edge'};
+const tiers = {platinum:'pro', goldSharp:'edge', goldSharp90:'edge'};
 const rank = plan => ({edge:1,8:1,pro:2,9:2,syndicate:3,10:3})[String(plan)] || 0;
 const millis = t => t?.toMillis?.() ?? (t instanceof Date ? +t : t);
 const validOwner = owner => typeof owner==='string' && /^[a-zA-Z0-9_-]{1,128}$/.test(owner);
@@ -17,7 +17,9 @@ function outdated(binding,revision,revoking=false) {
 function choose(sources, now) {
   const active = Object.entries(sources).filter(([,s]) =>
     s && rank(s.plan)>0 && (s.end===null || s.end>now));
-  active.sort(([,a],[,b]) => rank(b.plan)-rank(a.plan) ||
+  // An independent full-access subscription must not lose tools to a BSP grant.
+  const priority=(source,grant)=>source==='bsp'?rank(grant.plan):rank(grant.plan)+2;
+  active.sort(([sa,a],[sb,b]) => priority(sb,b)-priority(sa,a) ||
     (b.end ?? Infinity)-(a.end ?? Infinity));
   const [source, best] = active[0] || ['free',{plan:'free',end:null}];
   const fallback = best.end && active.slice(1).some(([,s])=>s.end===null || s.end>best.end);
@@ -29,7 +31,7 @@ function validOrder(data, now) {
     typeof data.email==='string' &&
     data.email.length<=254 && /^[^\s@]+@[^\s@]+$/.test(data.email) &&
     Number.isSafeInteger(data.paidThrough) && data.paidThrough>now &&
-    data.paidThrough<=now+370*86400000;
+    data.paidThrough<=now+(data.program==='goldSharp90'?90:370)*86400000;
 }
 function mergeGrants(existing, profile, event, now) {
   const sources = {...existing?.sources};
@@ -43,7 +45,7 @@ function mergeGrants(existing, profile, event, now) {
     // Ordered changes can shorten a term or move from Sharp+ to Sharp.
     // Older, unversioned payments can only increase access.
     if (event.revision || !old || old.end<event.end || (old.end===event.end && rank(event.plan)>rank(old.plan))) {
-      sources.bsp={plan:event.plan,end:event.end,billing:'yearly'};
+      sources.bsp={plan:event.plan,end:event.end,billing:event.billing||'yearly'};
     }
   }
   if (event.kind==='revoke') delete sources.bsp;
@@ -114,7 +116,7 @@ async function accept(db,admin,data,now=Date.now()) {
   }
   if(user.disabled || user.email?.toLowerCase()!==email) return {status:'review'};
   const result=await sync(db,admin,user.uid,{kind:'bsp',owner:data.owner,
-    plan:tiers[data.program],end:data.paidThrough,revision:data.revision},{},now);
+    plan:tiers[data.program],billing:data.program==='goldSharp90'?'90-day pass':'yearly',end:data.paidThrough,revision:data.revision},{},now);
   return {status:result.status,paidThrough:data.paidThrough};
 }
 
