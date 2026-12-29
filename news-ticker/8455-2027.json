@@ -2,6 +2,36 @@
  "tournament": "United Cup",
  "tournamentKey": "8455",
  "season": "2027",
- "updatedAt": "2026-12-27T00:32:35.882Z",
- "items": []
+ "updatedAt": "2026-12-29T00:29:00.956Z",
+ "items": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": "12187635",
+   "player": "Blockx",
+   "playerId": "39913",
+   "opponent": "Etcheverry",
+   "opponentId": "1777",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-39913-12187635",
+   "timestamp": "2026-12-29T00:29:00.956Z",
+   "text": "Back from a right ankle injury after 12 weeks: Blockx plays his first match since Shanghai on 9 Oct 2026, against Etcheverry at the United Cup. Last on file from his time away: 2 Nov, Paris, withdrew (right ankle).",
+   "lastMatch": {
+    "date": "2026-10-09",
+    "tournament": "ATP Shanghai",
+    "level": "atp"
+   },
+   "absenceDays": 86,
+   "seasonDaysAway": 48,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "4abccf8f987b33fa",
+   "publishedAt": "2026-12-29T00:29:00.956Z"
+  }
+ ]
 }
