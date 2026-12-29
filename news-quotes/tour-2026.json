@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-29T16:36:44.607Z",
+ "updatedAt": "2026-12-29T18:07:35.010Z",
  "items": [
   {
    "id": "quote-bbedd4cd65ee3e",
@@ -221,6 +221,66 @@
    "setting": "after losing to Musetti at the Six Kings Slam in Riyadh",
    "sourceHash": "d8db140e28a854b8",
    "publishedAt": "2026-12-29T01:59:39.569Z"
+  },
+  {
+   "id": "quote-2fc4ca0a7b121f",
+   "type": "quote",
+   "playerId": "1759",
+   "opponentId": null,
+   "player": "A. Fils",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I’m very close to Gael. He’s like a big brother to me. Very, very close,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/fils-united-cup-2027-pre-tournament-feature",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his close friendship with Gael",
+   "sourceHash": "b110f20b596b78e9",
+   "publishedAt": "2026-12-29T18:07:35.010Z"
+  },
+  {
+   "id": "quote-e47f3f59a40f07",
+   "type": "quote",
+   "playerId": "1759",
+   "opponentId": null,
+   "player": "A. Fils",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "When I was a kid, it was one of my dreams, … So I’m very happy to be number one now, but now I have to try and keep it.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/fils-united-cup-2027-pre-tournament-feature",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On becoming world number one",
+   "sourceHash": "042e2071a80b9ff4",
+   "publishedAt": "2026-12-29T18:07:35.010Z"
   },
   {
    "id": "quote-aaa116fba0d75f",
@@ -12839,6 +12899,45 @@
      "from": [
       "quote-6f0911f0accad7",
       "quote-c44df677d11720"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
+  },
+  {
+   "id": "digest-66e7601e9c24ff",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1759",
+   "player": "A. Fils",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-29T00:00:00.000Z",
+   "members": [
+    "quote-2fc4ca0a7b121f",
+    "quote-e47f3f59a40f07"
+   ],
+   "memberHash": "3023b5a85983df04",
+   "digestedAt": "2026-12-29T18:07:35.010Z",
+   "blocks": [
+    {
+     "label": "on becoming world number one",
+     "text": "When I was a kid, it was one of my dreams. So I'm very happy to be number one now, but now I have to try and keep it.",
+     "from": [
+      "quote-e47f3f59a40f07"
+     ]
+    },
+    {
+     "label": "on his close friendship with Gael",
+     "text": "I'm very close to Gael. He's like a big brother to me. Very, very close.",
+     "from": [
+      "quote-2fc4ca0a7b121f"
      ]
     }
    ],
