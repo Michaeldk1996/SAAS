@@ -203,8 +203,8 @@ async function modelHarness(files, { now = 0 } = {}) {
     // round 7: the card head = xBoxHead + the box's chips (xChips); handlers are inert here
     + sliceConst('X_ALLT') + sliceConst('X_SURFS') + sliceConst('X_WINS') + sliceConst('X_FMTS') + slice('xChips') + slice('xBoxHead')
     + 'function bindH() { return 0; } function setState() {} function setCtx() {}\n';
-  const mod = new Function('fetch', 'state', 'built', 'render', 'fn', 'E', 'Date',
-    src + '\nreturn { modelVals, modelCard, pairPxFor };')(fetch, state, true, () => { renders++; }, () => null, E,
+  const mod = new Function('Stennisfy', 'state', 'built', 'render', 'fn', 'E', 'Date',
+    src + '\nreturn { modelVals, modelCard, pairPxFor };')({modelData: fetch}, state, true, () => { renders++; }, () => null, E,
     Object.assign(function () { return new globalThis.Date(...arguments); }, { now: () => now, parse: globalThis.Date.parse }));
   const settle = () => new Promise(r => setTimeout(r, 0));
   return Object.assign(mod, { calls, settle, state, renders: () => renders });

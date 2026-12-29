@@ -108,6 +108,9 @@ async function browser() {
       if (Date.now() - t0 > 60000) throw new Error('the Picks page never loaded');
       await new Promise(r => setTimeout(r, 300));
     }
+    // Wait for the initial signed-out paint before exercising the real plan locks.
+    // Otherwise the SDK can reset the fixture's tab permissions during the rail test.
+    await E(`window.Stennisfy.whenAuthReady().then(() => true, () => false)`);
     check('signed out, the store yields nothing: no card, no picks file fetched', await E(`document.querySelectorAll('#picksRoot .pk-card').length === 0`));
     // the demo fixture and the reference are drawn in Europe/Brussels: pin the member zone there (founder 2026-10-30,
     // override 2 — Picks reads stennisfy.tz, else the browser's zone, never a hard-coded Brussels)
@@ -134,7 +137,13 @@ async function browser() {
       window.sfPlanLocks(null); const out = blur(); return { free, pro, out }; })()`);
     check('a plan change re-renders: Free → 5 blurred bands, Pro → 0, signed out → 5', pc.free === 5 && pc.pro === 0 && pc.out === 5, JSON.stringify(pc));
     // From here every scenario sets its own plan; pin it so a late auth paint cannot change it mid-test.
-    await E(`(() => { window.sfPlanLocks({plan:'pro'}); window.__pkPlan = 'pro'; Object.defineProperty(window, 'sfPlan', { configurable: true, get() { return window.__pkPlan; }, set() {} }); })()`);
+    await E(`(() => {
+      const paint = window.sfPlanLocks;
+      window.__pkPlan = 'pro';
+      window.sfPlanLocks = () => paint({plan:window.__pkPlan});
+      window.sfPlanLocks();
+      Object.defineProperty(window,'sfPlan',{configurable:true,get(){return window.__pkPlan;},set(){}});
+    })()`);
 
     check('Syndicate opens the Picks tab page', await E(`[...document.querySelectorAll('.tabpage.active')].map(p => p.dataset.page).join(',')`) === 'picks');
     check('#picks lights the Picks rail row', await E(`(document.querySelector('#mainNav button.active') || {}).dataset?.tab === 'picks'`));

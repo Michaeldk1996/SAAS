@@ -22,7 +22,7 @@ if(/stennisfy\.com$/.test(location.hostname)&&/\/bsp-consult-dashboard\.html$/.t
 window.__sfEarly = (function () {
   var o = {};
   if (typeof fetch !== 'function') return o;
-  ['./matches.json', './player-photos/index.json'].forEach(function (u) {
+  ['./matches.json', './player-photos/index.json', './member-data/board.bin'].forEach(function (u) {
     try { o[u] = fetch(u, { cache: 'no-cache' }); o[u].catch(function () {}); } catch (e) {}
   });
   // The card state (Open / Now / Close) is the board's fourth read: the database doc where the publish injected the
@@ -3138,7 +3138,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   setInterval(peek, 60000);
 })();
 </script>
-<script src="./auth.js"></script>
+<script src="./auth.js?v=private-model-1"></script>
 <!-- admin allowlist (ADMIN_UIDS / ADMIN_EMAILS) — also used by the News page's
      Stennisfy Intel composer to decide whether to show the admin controls. -->
 <script src="./admin-config.js"></script>
@@ -7861,7 +7861,7 @@ async function loadModelOutput(){
   if (window.Stennisfy?.whenAuthReady) await Stennisfy.whenAuthReady();
   if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
   try {
-    const res = await sfEarlyFetch('./model-output.json', { cache: 'no-cache' });
+    const res = await Stennisfy.modelData('model-output.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const parsed = JSON.parse(await res.text()); // manual parse: catch mid-write reads
     if (parsed && parsed.matches) {
@@ -13264,7 +13264,7 @@ function edgeGenerate(id){
   if (edgeAiState[id] === 'loading') return;
   edgeAiState[id] = 'loading'; renderEdgeModel(edgeCurrentId);
   if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return;
-  fetch('./model-output.json', { cache: 'no-cache' })
+  Stennisfy.modelData('model-output.json')
     .then(r => r.ok ? r.json() : null)
     .then(d => { const x = d && d.matches && d.matches[id]; if (x && x.ok && x.summary && x.summary.ok && x.summary.text){ modelOutput = d; modelOutputLoaded = true; } })
     .catch(() => {})
@@ -25687,7 +25687,10 @@ let _tourxDraws = null, _tourxDrawsLoad = null;
 // failed load leaves only the board's matches clickable (never an error on the page).
 function loadDrawMatchStore(){
   if (_drawMatchStore || _drawMatchStoreLoad) return _drawMatchStoreLoad || Promise.resolve(_drawMatchStore);
-  _drawMatchStoreLoad = fetch('./draw-matches.json?_=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+  const publicDraw = () => fetch('./draw-matches.json?_=' + Date.now(), { cache: 'no-store' });
+  _drawMatchStoreLoad = (window.sfBspTab && window.sfBspTab('edge')
+    ? Stennisfy.modelData('draw-matches.json').then(r => r.ok ? r : publicDraw(), publicDraw)
+    : publicDraw()).then(r => (r.ok ? r.json() : null)).catch(() => null)
     .then(s => { _drawMatchStore = s && s.matches ? s : null; _drawMatchStoreLoad = null; return _drawMatchStore; });
   return _drawMatchStoreLoad;
 }
@@ -27541,7 +27544,7 @@ window.__h2hEnv = { playerProfiles: () => playerProfiles, profileRosterMap: () =
     const done = () => { if (built && state.aSel && state.bSel && [String(state.aSel), String(state.bSel)].includes(k)) render(); };
     try {
       if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab('edge')) return {st:'none',d:null};
-      fetch('pair-prices/' + encodeURIComponent(k) + '.json', { cache: 'no-cache' })
+      Stennisfy.modelData('pair-prices/' + k + '.json')
         .then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(d => { Object.assign(e, d && d.opp ? { st: 'ready', d } : { st: 'none' }, { at: Date.now() }); done(); },
               () => { Object.assign(e, { st: 'failed', at: Date.now() }); done(); });

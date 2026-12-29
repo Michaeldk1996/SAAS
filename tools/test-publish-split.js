@@ -47,6 +47,10 @@ const CASES = {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pubsplit-site-'));
     const site = path.join(dir, '_site');
     fs.mkdirSync(site);
+    fs.mkdirSync(path.join(site,'member-data'));
+    for(const f of ['board','draw','player_358']) fs.writeFileSync(path.join(site,'member-data',f+'.bin'), Buffer.alloc(65, 7));
+    fs.writeFileSync(path.join(site,'draw-matches.json'), JSON.stringify({matches:{}}));
+    fs.writeFileSync(path.join(site,'pair-prices-index.json'), JSON.stringify({players:['358']}));
     fs.writeFileSync(path.join(site, 'matches.json'), '[{"data":1}]');
     fs.writeFileSync(path.join(site, 'index.html'), 'OLD CODE');   // the pipeline's copy of older code
     fs.writeFileSync(path.join(site, 'build-info.json'), JSON.stringify({ commit: 'f'.repeat(40), runId: '123', builtAt: '2026-10-12T01:00:00Z' }));

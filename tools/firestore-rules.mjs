@@ -55,6 +55,12 @@ function req(uid, method, p, data, existing) {
   return c;
 }
 const CASES = [
+  ...['board','player_358'].flatMap(file =>
+    [null,'named-sharp','legacy-bsp','bsp-platinum','syndicate','bsp-invalid',EXPIRED,ADMIN].map(uid =>
+      [String(uid)+' private model '+file, uid==='syndicate'||uid===ADMIN?'ALLOW':'DENY',
+        req(uid,'get','syndicateModel/'+file,null,{parts:1})])),
+  ['Syndicate cannot write model output','DENY',req('syndicate','create','syndicateModel/board',{parts:1})],
+  ['Syndicate cannot list all model output','DENY',req('syndicate','list','syndicateModel')],
   ...['posted','live','won','lost','void'].flatMap(status =>
     ['syndicate','legacy-bsp','bsp-platinum','named-sharp','code-eight','bsp-invalid','whop-unbounded'].map(uid =>
       [uid+' reads '+status,uid==='syndicate'?'ALLOW':'DENY',req(uid,'get','picks/p1',null,pick({status}))])),

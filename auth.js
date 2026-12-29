@@ -193,8 +193,12 @@
         // user (or null) after the SDK finishes its async session restore — this
         // is why requireAuth() must await the first callback rather than reading
         // currentUser() synchronously on page load.
-        var stopPlanWatch;
+        var stopPlanWatch, stopKeyWatch;
         _auth.onAuthStateChanged(function (fbUser) {
+          // Fetch the restricted keyring in parallel with the session profile.
+          // Failed and anonymous reads leave no usable key. Never persist keys locally.
+          if (stopKeyWatch) { stopKeyWatch(); stopKeyWatch = null; }
+          modelKeys = fbUser && global.__sfEarly ? loadModelKeys() : null;
           if (stopPlanWatch) { stopPlanWatch(); stopPlanWatch = null; }
           var done = function (u) {
             _cachedUser = u;
@@ -208,6 +212,14 @@
             loadProfile(fbUser).then(function (profile) {
               if (!_auth.currentUser || _auth.currentUser.uid !== fbUser.uid) return;
               done(profile);
+              // Keep already open dashboards current when the next run rotates its key.
+              if (global.__sfEarly && global.sfBspTab && global.sfBspTab('edge')) {
+                const perms = _db.collection('syndicateModel').doc('keys');
+                if (typeof perms.onSnapshot === 'function') stopKeyWatch = perms.onSnapshot(function (snap) {
+                  if (_auth.currentUser !== fbUser || snap.metadata?.fromCache || snap.metadata?.hasPendingWrites) return;
+                  modelKeys = Promise.resolve(snap.get('recent') || []);
+                }, function () { if (_auth.currentUser === fbUser) modelKeys = null; });
+              }
               // A purchase in a different tab changes the same Firebase user.
               // Rebuild the dashboard on a tier change so stale tools are removed.
               var ref = _db.collection('users').doc(fbUser.uid);
@@ -404,7 +416,45 @@
   }
 
   /* ---------- Stennisfy API ---------- */
+  let modelKeys = null;
+  function loadModelKeys() {
+    return _db.collection('syndicateModel').doc('keys').get({source:'server'}).then(function (snap) {
+      return snap.get('recent') || [];
+    }).catch(function () { return []; });
+  }
+  async function privateModel(file) {
+    const pair = /^pair-prices\/([a-zA-Z0-9_-]{1,100})\.json$/.exec(file);
+    if (!pair && file !== 'model-output.json' && file !== 'draw-matches.json') throw Error('Unknown model file');
+    const filename = pair ? 'player_' + pair[1] : file === 'draw-matches.json' ? 'draw' : 'board';
+    const user = _auth.currentUser;
+    if ((window.sfBspTab && !window.sfBspTab('edge')) || !user || !_cachedUser || user.uid !== _cachedUser.uid ||
+        (_cachedUser.accessUntil && _cachedUser.accessUntil <= Date.now())) throw Error('Sign in required');
+    const url = './member-data/' + filename + '.bin';
+    const cache = window.__sfEarly || {};
+    const pending = cache[url]; delete cache[url];
+    const data = await (pending || fetch(url,{cache:'no-cache'}));
+    if (!data.ok) return data;
+    const bytes = new Uint8Array(await data.arrayBuffer());
+    const id = new TextDecoder().decode(bytes.subarray(0,32));
+    if (bytes.length < 61 || !/^[0-9a-f]{32}$/.test(id)) throw Error('Invalid model file');
+    if (!modelKeys) modelKeys = loadModelKeys();
+    let key = (await modelKeys).find(k=>k.id === id);
+    if (!key) {
+      modelKeys = loadModelKeys();
+      key = (await modelKeys).find(k=>k.id === id);
+    }
+    if (!key || (window.sfBspTab && !window.sfBspTab('edge')) || user !== _auth.currentUser || !_cachedUser || user.uid !== _cachedUser.uid ||
+        (_cachedUser.accessUntil && _cachedUser.accessUntil <= Date.now())) throw Error('Model access unavailable');
+    const raw = Uint8Array.from(atob(key.secret),c=>c.charCodeAt(0));
+    const cryptoKey = await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    const packed = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(32,44),
+      additionalData:new TextEncoder().encode(id+'/'+filename)},cryptoKey,bytes.subarray(44));
+    return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip')),
+      {headers:{'Content-Type':'application/json','Cache-Control':'private, no-store'}});
+  }
+
   var Stennisfy = {
+    modelData: privateModel,
     /* --- lifecycle --- */
 
     // ready() -> Promise resolved once the SDK has initialised.

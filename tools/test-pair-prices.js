@@ -88,11 +88,13 @@ ok('the margin is the measured Pinnacle opening margin and the shard carries it'
   assert.strictEqual(B.PAIR_MARGIN, 0.0339); assert.strictEqual(B.PAIR_MARGIN_N, 442);
   assert.match(fs.readFileSync(path.join(ROOT, 'build-pair-prices.js'), 'utf8'), /margin: PAIR_MARGIN, marginN: PAIR_MARGIN_N \}, shards\[k\]/);
 });
-ok('pipeline.yml builds it after the run and publishes pair-prices/', () => {
+ok('pipeline.yml builds it after the run and keeps model output private', () => {
   const y = fs.readFileSync(path.join(ROOT, '.github/workflows/pipeline.yml'), 'utf8');
   const step = y.indexOf('- name: Build pair estimates (best-effort)');
   assert.ok(step > 0 && step < y.indexOf('- name: Assemble site'), 'built before the site is assembled');
   assert.match(y.slice(step, step + 600), /node build-pair-prices\.js \|\| rc=\$\?\n\s+node tools\/step-check\.mjs --step "Build pair estimates \(best-effort\)" --rc "\$rc" --since "\$t0" --fresh pair-prices-index\.json/);
-  assert.match(y, /cp -r pair-prices _site\/ 2>\/dev\/null \|\| true/);
+  assert.doesNotMatch(y, /cp (?:-r )?(?:pair-prices |model-output\.json )_site/);
+  assert.match(y, /node tools\/private-model\.cjs publish/);
+  assert.match(y, /node tools\/private-model\.cjs restore/);
 });
 console.log(`pair prices: ${n} checks passed`);

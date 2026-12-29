@@ -64,6 +64,23 @@ export function publish({ code, site, env = process.env }) {
     if (!fs.existsSync(p) || fs.statSync(p).size === 0) fail(`MISSING from the published site: ${f}`);
   }
 
+  // Code and data deploy separately. Hold the current site if only one half
+  // has migrated. Never let a legacy data artifact re-expose model prices.
+  const sealed = fs.existsSync(path.join(site,'member-data','board.bin'));
+  const reader = fs.readFileSync(path.join(site,'auth.js'),'utf8').includes('function privateModel(file)');
+  if (reader !== sealed) fail('Waiting for matching private model data and dashboard');
+  if (reader) {
+    for (const f of ['model-output.json','pair-prices','draw-matches.published.json','model-output.published.json']) {
+      if (fs.existsSync(path.join(site,f))) fail('Public model output: '+f);
+    }
+    const draw = JSON.parse(fs.readFileSync(path.join(site,'draw-matches.json'),'utf8'));
+    if (Object.values(draw.matches).some(r => r.model)) fail('Public draw includes model data');
+    const index = JSON.parse(fs.readFileSync(path.join(site,'pair-prices-index.json'),'utf8'));
+    for (const id of ['board','draw',...index.players.map(k=>'player_'+k)]) {
+      if (fs.statSync(path.join(site,'member-data',id+'.bin')).size < 61) fail('Missing sealed member data');
+    }
+  }
+
   // 4. stamp (the code commit) — read back the way a probe reads it
   const info = {
     commit: sha,

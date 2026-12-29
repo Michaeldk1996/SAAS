@@ -445,23 +445,14 @@ jobs:
           key: draw-matches-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             draw-matches-v1-
-      - name: Fetch the published draw matches store
-        run: |
-          if curl -sfL --retry 2 --max-time 60 -o draw-matches.published.json "https://app.stennisfy.com/draw-matches.json?cb=$(date +%s)"; then
-            echo "published draw-matches.json: $(wc -c < draw-matches.published.json) bytes"
-          else
-            rm -f draw-matches.published.json; echo "::warning::no published draw-matches.json — the store carries the cache snapshot only"
-          fi
+      - name: Install private model publisher
+        run: npm install --prefix "$RUNNER_TEMP/model-tools" --no-audit --no-fund --ignore-scripts firebase-admin@12.7.0
 
-      # The last published copy: a second source for the store (and the only one on the first run after this shipped).
-      # Fail-open: no copy = the store and the cache snapshot only, said in the step log.
-      - name: Fetch the published model output (pre-match freeze source)
-        run: |
-          if curl -sfL --retry 2 --max-time 60 -o model-output.published.json "https://app.stennisfy.com/model-output.json?cb=$(date +%s)"; then
-            echo "published model-output.json: $(wc -c < model-output.published.json) bytes"
-          else
-            rm -f model-output.published.json; echo "::warning::no published model-output.json — started matches freeze from the cache snapshot only"
-          fi
+      - name: Restore the private board and draw for the pre-match freeze
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: NODE_PATH="$RUNNER_TEMP/model-tools/node_modules" node tools/private-model.cjs restore
+
       - name: Run pipeline (with retry + health tracking)
         env:
           # TEN-449: the two switches above, independent; unset = off
@@ -1082,7 +1073,7 @@ jobs:
           PP2_BUILT_STORE=. node tools/build-event-stat-coverage.js
           cp match-stat-event-coverage.json _site/
           cp admin.html admin-config.js _site/ 2>/dev/null || true
-          cp matches.json tournament-profiles.json tournament-progression.json player-profiles.json draw-matches.json _site/
+          cp matches.json tournament-profiles.json tournament-progression.json player-profiles.json _site/
           # TEN-391: career splits are ONE FILE PER PLAYER (career-splits/<key>.json, fetched
           # when a profile / the H2H page shows him) + the small tour file. Committed by the
           # local splits refresh (TA-sourced; CI can't fetch it). The old single
@@ -1186,10 +1177,8 @@ jobs:
           # one entry per match. Committed but not copied = silent 404, which
           # empties the entire Edge Model page. bsp-pipeline.js writes it last,
           # after matches.json, on every run.
-          cp model-output.json _site/ 2>/dev/null || true
-          # The Head to Head page's pair estimates (build-pair-prices.js); a missing shard reads as "not covered".
+          # Only the player index is public. Model outputs are sealed after data checks.
           cp pair-prices-index.json _site/ 2>/dev/null || true
-          cp -r pair-prices _site/ 2>/dev/null || true
           # Career-record drill-down, one shard per player. The index gates every
           # request, so if it doesn't ship, no cell in the Career-record table
           # opens at all — publish both or neither.
@@ -1924,6 +1913,11 @@ jobs:
       # Founder 2026-10-12: code and data deploy on their own clocks. The data this run built (after every data
       # check above) is handed to publish.yml as the `site-data` artifact; publish.yml lays the newest GATED code
       # over it. include-hidden-files keeps the artifact byte-for-byte what Pages would get.
+      - name: Commit verified outputs privately and seal member data for delivery
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: NODE_PATH="$RUNNER_TEMP/model-tools/node_modules" node tools/private-model.cjs publish
+
       - name: Upload the built site for publish.yml (site-data)
         id: site_data
         uses: actions/upload-artifact@v4

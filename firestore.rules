@@ -189,6 +189,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Immutable to members. Single-document reads only, with live expiry checks.
+    match /syndicateModel/{file} {
+      allow get: if isAdmin() || isPro();
+      allow list, write: if false;
+    }
+
     // ---- Default deny -------------------------------------------------------
     // Any path not matched above is fully locked.
     match /{document=**} {
