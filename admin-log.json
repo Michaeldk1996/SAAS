@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:10:58.630Z",
+ "updated": "2026-12-29T00:35:52.653Z",
  "runs": [
-  {
-   "ts": "2026-11-19T15:55:54.387Z",
-   "run": "44555462544",
-   "priced": 10,
-   "logged": 1572,
-   "flagged": 10,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-19T16:18:46.115Z",
    "run": "44559238432",
@@ -18000,6 +17991,15 @@
    "logged": 1604,
    "flagged": 0,
    "newlyLogged": 0,
+   "newlyFrozen": 0
+  },
+  {
+   "ts": "2026-12-29T00:35:52.653Z",
+   "run": "52414518587",
+   "priced": 10,
+   "logged": 1608,
+   "flagged": 0,
+   "newlyLogged": 4,
    "newlyFrozen": 0
   }
  ],
@@ -41830,7 +41830,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "12187600": {
    "key": "12187600",
@@ -41881,7 +41881,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "12187631": {
    "key": "12187631",
@@ -41936,7 +41936,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "12187632": {
    "key": "12187632",
@@ -41987,7 +41987,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "12187633": {
    "key": "12187633",
@@ -42042,7 +42042,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "12187634": {
    "key": "12187634",
@@ -42101,7 +42101,215 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-29T00:10:58.630Z"
+   "lastSeen": "2026-12-29T00:35:52.653Z"
+  },
+  "12187635": {
+   "key": "12187635",
+   "date": "2027-01-03",
+   "p1": "A. Blockx",
+   "p2": "T. M. Etcheverry",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.6039,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-29T00:35:52.653Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.6039,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.6007,
+    "adjusted": 0.6337,
+    "layers": [
+     [
+      1,
+      0.016
+     ],
+     [
+      2,
+      0.0015
+     ],
+     [
+      4,
+      -0.0125
+     ],
+     [
+      7,
+      0.009
+     ],
+     [
+      8,
+      0.0185
+     ],
+     [
+      9,
+      0.0009
+     ],
+     [
+      10,
+      0.0023
+     ],
+     [
+      15,
+      -0.0027
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-29T00:35:52.653Z"
+  },
+  "12187650": {
+   "key": "12187650",
+   "date": "2027-01-03",
+   "p1": "Y. Hanfmann",
+   "p2": "J. Kym",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.4422,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-29T00:35:52.653Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.4422,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5058,
+    "adjusted": 0.4252,
+    "layers": [
+     [
+      4,
+      -0.0481
+     ],
+     [
+      7,
+      -0.0128
+     ],
+     [
+      8,
+      0.0045
+     ],
+     [
+      9,
+      -0.0146
+     ],
+     [
+      10,
+      -0.0044
+     ],
+     [
+      15,
+      -0.0052
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-29T00:35:52.653Z"
+  },
+  "12187651": {
+   "key": "12187651",
+   "date": "2027-01-03",
+   "p1": "R. Hijikata",
+   "p2": "A. Fery",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.5083,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-29T00:35:52.653Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.5083,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5044,
+    "adjusted": 0.5108,
+    "layers": [
+     [
+      1,
+      -0.002
+     ],
+     [
+      4,
+      -0.0003
+     ],
+     [
+      7,
+      -0.0034
+     ],
+     [
+      8,
+      0.02
+     ],
+     [
+      9,
+      -0.0156
+     ],
+     [
+      10,
+      -0.0022
+     ],
+     [
+      15,
+      0.01
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-29T00:35:52.653Z"
+  },
+  "12187652": {
+   "key": "12187652",
+   "date": "2027-01-03",
+   "p1": "F. Auger-Aliassime",
+   "p2": "F. Cobolli",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.7036,
+   "valueSnapshot": null,
+   "firstSeen": "2026-12-29T00:35:52.653Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.7036,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.693,
+    "adjusted": 0.7547,
+    "layers": [
+     [
+      1,
+      0.012
+     ],
+     [
+      3,
+      -0.002
+     ],
+     [
+      4,
+      0.0064
+     ],
+     [
+      7,
+      0.0017
+     ],
+     [
+      8,
+      0.0189
+     ],
+     [
+      9,
+      0.025
+     ],
+     [
+      10,
+      -0.0019
+     ],
+     [
+      15,
+      0.0016
+     ]
+    ]
+   },
+   "lastSeen": "2026-12-29T00:35:52.653Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
