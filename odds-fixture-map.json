@@ -6104,23 +6104,12 @@
       "observedSpanDays": 78.98,
       "projectedTtlUnitsPerDay": 0.7,
       "runs": 400,
-      "spentRuns": 146,
+      "spentRuns": 145,
       "ttlBitRuns": 57,
       "ttlBitShare": 0.142,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-11T20:00:53Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 1,
-        "missExpired": 0,
-        "openMisses": 2,
-        "stale": 1,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 11
-      },
       {
         "at": "2026-10-11T21:01:00Z",
         "fixturesUnitsSpent": 1,
@@ -10501,6 +10490,17 @@
       },
       {
         "at": "2026-12-29T19:31:02Z",
+        "fixturesUnitsSpent": 0,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 0,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 10
+      },
+      {
+        "at": "2026-12-29T20:31:04Z",
         "fixturesUnitsSpent": 0,
         "hitExpired": 0,
         "missExpired": 0,
