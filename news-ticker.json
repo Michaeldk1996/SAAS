@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-29T10:26:30.044Z",
+ "generatedAt": "2026-12-29T11:14:48.265Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 89,
+   "byType": {
+    "instagram": 89
+   },
+   "latestTimestamp": "2026-12-29T09:43:49+0000",
+   "updatedAt": "2026-12-29T11:14:48.265Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -49,18 +61,6 @@
    },
    "latestTimestamp": "2026-12-28T20:37:14.000Z",
    "updatedAt": "2026-12-28T21:40:50.205Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 88,
-   "byType": {
-    "instagram": 88
-   },
-   "latestTimestamp": "2026-12-28T19:20:34+0000",
-   "updatedAt": "2026-12-28T22:03:54.372Z"
   },
   {
    "key": "2793",
@@ -219,6 +219,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-17905946823681615",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "1189",
+   "player": "Mayot",
+   "timestamp": "2026-12-29T09:43:49+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Physically ready to start the season next week in India before going to AO. Big thanks for welcoming my team and me.",
+   "originalText": "Physically ready to start the season next week in India before going to AO 🇮🇳🇦🇺\nBig thanks to gigafit.dubai for welcoming my team and me 🇦🇪💪🏻",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/reel/DhhxePWxLhM/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "91a6efb02b5076d3",
+   "publishedAt": "2026-12-29T11:14:48.265Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "quote-09aa99f10e4e8d",
    "type": "quote",
@@ -1515,37 +1535,6 @@
    "sourceHash": "884b29ffd0d2c308",
    "publishedAt": "2026-12-26T21:07:26.049Z",
    "topic": "On first steps together and holiday",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d3f27b15158169",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-26T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "As our first year at the Jannik Sinner Foundation comes to an end, I want to thank everyone who has been part of this journey, … To our partner organisations for the incredible work they do, and to our supporters for making it possible, thank you.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/sinner-december-2026-foundation-greeting",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On the first year of his foundation",
-   "sourceHash": "595b423482a5fa04",
-   "publishedAt": "2026-12-26T21:07:26.049Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
