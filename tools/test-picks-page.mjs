@@ -112,6 +112,14 @@ async function browser() {
     // the demo fixture and the reference are drawn in Europe/Brussels: pin the member zone there (founder 2026-10-30,
     // override 2 — Picks reads stennisfy.tz, else the browser's zone, never a hard-coded Brussels)
     await E(`localStorage.setItem('stennisfy.tz', 'Europe/Brussels')`);
+    // Test navigation under each tier before injecting the local demonstration picks.
+    const allowed = await E(`[null, 'free', 'edge', 'platinum', 'pro'].map(plan => {
+      window.sfPlanLocks(plan ? {plan} : null);
+      document.querySelector('#picksTabBtn').click();
+      return document.querySelector('.tabpage.active')?.dataset.page === 'picks';
+    })`);
+    check('Picks is restricted to Syndicate, including a direct visit before sign-in',
+      JSON.stringify(allowed) === '[false,false,false,false,true]', JSON.stringify(allowed));
     await E(`PicksPage._inject(${FIXTURE})`);
     const R = (js) => E(`(() => { const S = PicksPage._state, q = s => document.querySelector('#picksRoot ' + s), qa = s => [...document.querySelectorAll('#picksRoot ' + s)],
       txt = e => { if (!e) return null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), out = []; let t; while ((t = w.nextNode())) { const v = t.nodeValue.replace(/\\s+/g, ' ').trim(); if (v) out.push(v); } return out.join(' '); }, cs = (e, p) => e ? getComputedStyle(e)[p] : null;
@@ -126,9 +134,9 @@ async function browser() {
       window.sfPlanLocks(null); const out = blur(); return { free, pro, out }; })()`);
     check('a plan change re-renders: Free → 5 blurred bands, Pro → 0, signed out → 5', pc.free === 5 && pc.pro === 0 && pc.out === 5, JSON.stringify(pc));
     // From here every scenario sets its own plan; pin it so a late auth paint cannot change it mid-test.
-    await E(`(() => { window.__pkPlan = null; Object.defineProperty(window, 'sfPlan', { configurable: true, get() { return window.__pkPlan; }, set() {} }); })()`);
+    await E(`(() => { window.sfPlanLocks({plan:'pro'}); window.__pkPlan = 'pro'; Object.defineProperty(window, 'sfPlan', { configurable: true, get() { return window.__pkPlan; }, set() {} }); })()`);
 
-    check('#picks opens the Picks tab page', await E(`[...document.querySelectorAll('.tabpage.active')].map(p => p.dataset.page).join(',')`) === 'picks');
+    check('Syndicate opens the Picks tab page', await E(`[...document.querySelectorAll('.tabpage.active')].map(p => p.dataset.page).join(',')`) === 'picks');
     check('#picks lights the Picks rail row', await E(`(document.querySelector('#mainNav button.active') || {}).dataset?.tab === 'picks'`));
     // a click on the rail row from another page opens Picks and writes #picks; a click elsewhere clears it
     const nav = await E(`(() => { document.querySelector('#mainNav button[data-tab="matches"]').click(); const a = [location.hash, document.querySelector('.tabpage.active').dataset.page];
@@ -251,6 +259,9 @@ async function browser() {
     check('empty Upcoming: "No open bets right now" + the reference line', em.up === 'No open bets right now Posted picks stay here until their match ends, then move to Completed.', em.up);
     check('empty Completed: "No bets settled in the last 30 days."', em.done === 'No bets settled in the last 30 days.', em.done);
 
+    // The image tests above replace the PicksPage module. Re-enter the page as
+    // Syndicate so the restored module owns the click handler for the new fixture.
+    await E(`window.__pkPlan = 'pro'; window.sfPlanLocks({plan:'pro'}); document.querySelector('#picksTabBtn').click()`);
     // typed market (override 2): never a dash — the tag, the bet line, the sheet; the stored record is read as it is
     const ty = await R(`window.__pkPlan = 'pro'; const b = JSON.parse(JSON.stringify(S.fixture.picks.find(p => p.id === 'p1'))); Object.assign(b, { id: 'tb1', market: 'Other', market_text: 'Tiebreak', line: null, selection: 'b' });
       S.fixture.picks.push(b); set({ tab: 'upcoming', sheet: null }); const o = { tag: txt(q('[data-sheet="tb1"] .pk-tag')), line: txt(q('[data-sheet="tb1"] .pk-b3-t')) };
