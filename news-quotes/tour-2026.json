@@ -2,8 +2,39 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-29T13:04:33.672Z",
+ "updatedAt": "2026-12-29T14:05:41.749Z",
  "items": [
+  {
+   "id": "quote-8899d3be964a0e",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T13:40:09.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I'm not sure how serious the injury really is, and that's information only they know. From what I see on the internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back",
+   "originalText": "No estoy seguro de la gravedad real de la lesión, y esa es información que solo ellos conocen. Por lo que veo en internet, hay mucha especulación, pero sin duda será muy difícil para él regresar",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Marca",
+   "sourceUrl": "https://www.marca.com/tenis/2026/12/29/djokovic-preocupa-rodilla-sinner-defiende-numero-1-zverev.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Sinner's right knee surgery and comeback",
+   "setting": "after beating Zverev in the Six Kings Slam semifinals",
+   "sourceHash": "8b8eac9bfc050d4e",
+   "publishedAt": "2026-12-29T14:05:41.749Z"
+  },
   {
    "id": "quote-c783e6c302ba66",
    "type": "quote",
@@ -12667,6 +12698,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-fc55b8a7a46c73",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1905",
+   "player": "N. Djokovic",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-29T13:40:09.000Z",
+   "members": [
+    "quote-09aa99f10e4e8d",
+    "quote-8899d3be964a0e"
+   ],
+   "memberHash": "9d20c21694d6d825",
+   "digestedAt": "2026-12-29T14:05:41.749Z",
+   "blocks": [
+    {
+     "label": "on Sinner's knee surgery and comeback",
+     "text": "I'm not sure how serious the injury really is, and that's information only they know. From what I see on the internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back.",
+     "from": [
+      "quote-8899d3be964a0e"
+     ]
+    },
+    {
+     "label": "on Zverev deserving the world number one ranking",
+     "text": "He has won two Grand Slam titles, he is there and he deserves to be there.",
+     "from": [
+      "quote-09aa99f10e4e8d"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-0fa61c7f0bcbad",
