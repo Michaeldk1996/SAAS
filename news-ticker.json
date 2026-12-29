@@ -1,6 +1,31 @@
 {
- "generatedAt": "2026-12-29T00:29:00.956Z",
+ "generatedAt": "2026-12-29T02:22:22.840Z",
  "tournaments": [
+  {
+   "key": "injuries",
+   "season": "2026",
+   "name": "Injury watch",
+   "file": "news-ticker/injuries-2026.json",
+   "items": 13,
+   "byType": {
+    "status": 13
+   },
+   "latestTimestamp": "2026-12-29T01:30:00.000Z",
+   "updatedAt": "2026-12-29T02:22:22.840Z"
+  },
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 498,
+   "byType": {
+    "quote": 404,
+    "digest": 94
+   },
+   "latestTimestamp": "2026-12-29T01:30:00.000Z",
+   "updatedAt": "2026-12-29T02:22:22.840Z"
+  },
   {
    "key": "8455",
    "season": "2027",
@@ -12,19 +37,6 @@
    },
    "latestTimestamp": "2026-12-29T00:29:00.956Z",
    "updatedAt": "2026-12-29T00:29:00.956Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 497,
-   "byType": {
-    "digest": 94,
-    "quote": 403
-   },
-   "latestTimestamp": "2026-12-28T22:15:00.000Z",
-   "updatedAt": "2026-12-28T22:52:19.515Z"
   },
   {
    "key": "article-facts",
@@ -76,18 +88,6 @@
    },
    "latestTimestamp": "2026-12-13T16:30:49+00:00",
    "updatedAt": "2026-12-29T00:29:00.956Z"
-  },
-  {
-   "key": "injuries",
-   "season": "2026",
-   "name": "Injury watch",
-   "file": "news-ticker/injuries-2026.json",
-   "items": 13,
-   "byType": {
-    "status": 13
-   },
-   "latestTimestamp": "2026-12-12T13:02:45+0000",
-   "updatedAt": "2026-12-14T09:02:52.834Z"
   },
   {
    "key": "3120",
@@ -219,6 +219,76 @@
   }
  ],
  "latest": [
+  {
+   "id": "injury-2382-2026-11-16",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Alcaraz",
+   "playerId": "2382",
+   "players": [
+    {
+     "key": "2382",
+     "name": "Alcaraz"
+    }
+   ],
+   "timestamp": "2026-12-29T01:30:00.000Z",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "quote-73d9b6dafa01ca+quote-b7fe4694c49380+quote-510440afcf0a7f+quote-1fcd31b2b90e0e+quote-9fca65db4bd3d1+quote-e01cc88ccf3df9+quote-fd6595077d0123+quote-d52414308975d4+quote-f61adebbdbbe0f+quote-01c122a6ef801f+quote-c4990284beea40+quote-c19f1599437899+quote-23c258e915dd45",
+    "mto-12179696-2026-11-18T13:57:32+00:00",
+    "quote-0e43b6dd312cfe",
+    "quote-c44df677d11720"
+   ],
+   "head": "Injury watch, Alcaraz: 4 signs in 6 weeks",
+   "lines": [
+    "16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today.",
+    "18 Nov: medical timeout at 2–1 in set 2 against Medvedev.",
+    "29 Nov: spoke about returning from injury at the US Open.",
+    "29 Dec: spoke about his right knee and loss to Musetti."
+   ],
+   "text": "Injury watch, Alcaraz: 4 signs in 6 weeks. 16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today. 18 Nov: medical timeout at 2–1 in set 2 against Medvedev. 29 Nov: spoke about returning from injury at the US Open. 29 Dec: spoke about his right knee and loss to Musetti.",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "2e2c1e904e1cce86",
+   "publishedAt": "2026-12-09T02:09:32.260Z",
+   "revisedAt": "2026-12-29T02:22:22.840Z",
+   "revision": 2,
+   "file": "news-ticker/injuries-2026.json"
+  },
+  {
+   "id": "quote-c44df677d11720",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T01:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I had a few concerns about my right knee and I went through treatment sessions during the off-season, but that is not the reason I lost today, … Musetti played brilliantly, and I didn't find the right opportunities to attack. I hope my knee will feel better in the coming days.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/i-wont-hesitate-to-take-a-break-carlos-alcaraz-raises-knee-concerns-ahead-of-australian-open",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his right knee and loss to Musetti",
+   "setting": "after losing to Musetti at the Six Kings Slam in Riyadh",
+   "sourceHash": "d8db140e28a854b8",
+   "publishedAt": "2026-12-29T02:22:22.840Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "type": "status",
    "category": "Returning",
@@ -1465,70 +1535,6 @@
    "sourceHash": "67bbc754764a5997",
    "publishedAt": "2026-12-25T21:32:52.565Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "quote-e0bf5b28926c6f",
-   "type": "quote",
-   "playerId": "1906",
-   "opponentId": null,
-   "player": "S. Tsitsipas",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-25T17:45:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "That is where the real key lies to show your worth as a tennis player. A good match in the first round is not really what interests me, … What I want is to go far in tournaments and know how to deliver when the decisive moment arrives. As people often say, there is no point in staying at the doorstep of your goal.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/a-good-match-in-the-first-round-is-not-really-what-interests-me-stefanos-tsitsipas-sets-sights-high-for-2027",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On going deep in tournaments in 2027",
-   "settingTried": true,
-   "sourceHash": "b9f5bb2a4f9afd06",
-   "publishedAt": "2026-12-25T18:16:56.690Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d930eae237b7e1",
-   "type": "quote",
-   "playerId": "2112",
-   "opponentId": null,
-   "player": "M. Bellucci",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-25T08:11:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "My goal is to discover my limit",
-   "originalText": "Il mio obiettivo è scoprire il mio limite",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/25/fabio-portami-a-cento-mattia-bellucci-e-fabio-chiappini-cinque-anni-dopo/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his ambitions for the rest of his career",
-   "setting": "in a joint interview with his coach Fabio Chiappini",
-   "sourceHash": "9bcfbf41b4adf731",
-   "publishedAt": "2026-12-25T08:49:30.321Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }

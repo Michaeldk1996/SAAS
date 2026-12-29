@@ -2,8 +2,45 @@
  "tournament": "Injury watch",
  "tournamentKey": "injuries",
  "season": "2026",
- "updatedAt": "2026-12-14T09:02:52.834Z",
+ "updatedAt": "2026-12-29T02:22:22.840Z",
  "items": [
+  {
+   "id": "injury-2382-2026-11-16",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Alcaraz",
+   "playerId": "2382",
+   "players": [
+    {
+     "key": "2382",
+     "name": "Alcaraz"
+    }
+   ],
+   "timestamp": "2026-12-29T01:30:00.000Z",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "quote-73d9b6dafa01ca+quote-b7fe4694c49380+quote-510440afcf0a7f+quote-1fcd31b2b90e0e+quote-9fca65db4bd3d1+quote-e01cc88ccf3df9+quote-fd6595077d0123+quote-d52414308975d4+quote-f61adebbdbbe0f+quote-01c122a6ef801f+quote-c4990284beea40+quote-c19f1599437899+quote-23c258e915dd45",
+    "mto-12179696-2026-11-18T13:57:32+00:00",
+    "quote-0e43b6dd312cfe",
+    "quote-c44df677d11720"
+   ],
+   "head": "Injury watch, Alcaraz: 4 signs in 6 weeks",
+   "lines": [
+    "16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today.",
+    "18 Nov: medical timeout at 2–1 in set 2 against Medvedev.",
+    "29 Nov: spoke about returning from injury at the US Open.",
+    "29 Dec: spoke about his right knee and loss to Musetti."
+   ],
+   "text": "Injury watch, Alcaraz: 4 signs in 6 weeks. 16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today. 18 Nov: medical timeout at 2–1 in set 2 against Medvedev. 29 Nov: spoke about returning from injury at the US Open. 29 Dec: spoke about his right knee and loss to Musetti.",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "2e2c1e904e1cce86",
+   "publishedAt": "2026-12-09T02:09:32.260Z",
+   "revisedAt": "2026-12-29T02:22:22.840Z",
+   "revision": 2
+  },
   {
    "id": "injury-1096-2026-10-18",
    "type": "status",
@@ -39,41 +76,6 @@
    "sourceHash": "633d82270e137fec",
    "publishedAt": "2026-12-09T23:58:00.162Z",
    "revisedAt": "2026-12-14T09:02:52.834Z",
-   "revision": 1
-  },
-  {
-   "id": "injury-2382-2026-11-16",
-   "type": "status",
-   "category": "Injuries",
-   "player": "Alcaraz",
-   "playerId": "2382",
-   "players": [
-    {
-     "key": "2382",
-     "name": "Alcaraz"
-    }
-   ],
-   "timestamp": "2026-11-29T23:33:26.000Z",
-   "timestampKind": "observed (latest sign)",
-   "signs": [
-    "quote-73d9b6dafa01ca+quote-b7fe4694c49380+quote-510440afcf0a7f+quote-1fcd31b2b90e0e+quote-9fca65db4bd3d1+quote-e01cc88ccf3df9+quote-fd6595077d0123+quote-d52414308975d4+quote-f61adebbdbbe0f+quote-01c122a6ef801f+quote-c4990284beea40+quote-c19f1599437899+quote-23c258e915dd45",
-    "mto-12179696-2026-11-18T13:57:32+00:00",
-    "quote-0e43b6dd312cfe"
-   ],
-   "head": "Injury watch, Alcaraz: 3 signs in 2 weeks",
-   "lines": [
-    "16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today.",
-    "18 Nov: medical timeout at 2–1 in set 2 against Medvedev.",
-    "29 Nov: spoke about returning from injury at the US Open."
-   ],
-   "text": "Injury watch, Alcaraz: 3 signs in 2 weeks. 16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today. 18 Nov: medical timeout at 2–1 in set 2 against Medvedev. 29 Nov: spoke about returning from injury at the US Open.",
-   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "ee9c3b1227c03708",
-   "publishedAt": "2026-12-09T02:09:32.260Z",
-   "revisedAt": "2026-12-09T09:00:51.862Z",
    "revision": 1
   },
   {
