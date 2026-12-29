@@ -114,15 +114,16 @@ service cloud.firestore {
                       && (!changed().hasAny(['res', 'close']) || resource.data.res == null || inWindow(resource.data.resTs))
                       && (!changed().hasAny(['res', 'resTs']) || request.resource.data.resTs == request.time)));
     }
-    // Whop subscription (founder 2026-11-24): Sharp ('edge') and Sharp+ ('pro') both see everything for now, until
-    // accessUntil (end of the paid 3-month / 1-year period + grace, written by the webhook). No accessUntil = manual grant.
+    // Only an independent Syndicate (including legacy Sharp+) can read
+    // the private picks. BSP pro is legacy Platinum, never Syndicate.
     function isPro() {
       return signedIn() && hasPaidAccess(get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
     }
-    // plan codes set by hand in the console (founder 2026-11-26): 1 = free, 8 = Sharp (edge), 9 = Sharp+ (pro);
-    // a number or the same digits as text. The Whop webhook writes 'edge' / 'pro'.
     function hasPaidAccess(u) {
-      return u.get('planSource','direct') != 'bsp' && u.get('plan', 'free') in ['edge', 'pro', 8, 9, '8', '9'] && (!('accessUntil' in u) || u.accessUntil > request.time);
+      return u.get('planSource','direct') != 'bsp'
+          && u.get('plan', 'free') in ['syndicate', 'pro', 9, '9', 10, '10']
+          && ((u.get('planSource','direct') != 'whop' && !('accessUntil' in u))
+              || (u.accessUntil is timestamp && u.accessUntil > request.time));
     }
     function pickClientKeys() {
       return ['kind', 'event', 'market_text', 'settles_at', 'date', 'tournament', 'round', 'scheduled_at', 'surface',
@@ -161,10 +162,7 @@ service cloud.firestore {
     }
     match /picks/{id} {
       allow read: if isAdmin()
-                  || (signedIn() && resource.data.status in ['won', 'lost', 'void']
-                      && (!exists(/databases/$(database)/documents/users/$(request.auth.uid))
-                          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('planSource','direct') != 'bsp'))
-                  || (resource.data.status in ['posted', 'live'] && isPro());
+                  || (resource.data.status in ['posted', 'live', 'won', 'lost', 'void'] && isPro());
       allow create: if isAdmin() && newPickOk(request.resource.data);
       allow update: if isAdmin() && editOk();
       allow delete: if isAdmin();

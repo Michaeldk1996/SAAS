@@ -67,7 +67,7 @@ check('no sharpDrops → nothing', rowFor(admins[0], { displayName: 'X' }, admin
 // CONTROL: the beta rule is what keeps the non-admin out
 check('CONTROL: the same non-admin with beta off is written', rowFor('someone', doc, admins, false) !== null);
 
-// ── Book drops (owner 2026-12-07): bookmakers + drop size per member, Sharp+ only ──
+// ── Book drops (owner 2026-12-07): bookmakers + drop size per member, all paid plans ──
 const da = Core.normalizeDropAlerts({});
 check('book drops default = off, Pinnacle (Bet105), 5%, all three levels (owner 2026-12-09)',
   JSON.stringify(da) === JSON.stringify({ enabled: false, books: ['Bet105'], minDrop: 5, tiers: ['ATP'] }), JSON.stringify(da));
@@ -97,7 +97,7 @@ const rSP = rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS);
 check('Sharp+ with book drops on is written with his books, size and levels',
   rSP.dropEnabled === true && rSP.dropBooks.join() === 'Polymarket' && rSP.bookDropMin === 3 && rSP.dropTiers.join() === 'ATP', JSON.stringify(rSP));
 check('plan code 9 (set by hand) is Sharp+ too', rowFor('someone', bd({ plan: 9 }), admins, false, NOW_MS).dropEnabled === true);
-check('Sharp (edge) does not get book drops', rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === false);
+check('Sharp includes book drops', rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === true);
 check('a free member does not get book drops', rowFor('someone', bd({}), admins, false, NOW_MS).dropEnabled === false);
 check('Sharp+ whose access ended yesterday does not get book drops',
   rowFor('someone', bd({ plan: 'pro', accessUntil: new Date(NOW_MS - 864e5).toISOString() }), admins, false, NOW_MS).dropEnabled === false);
@@ -106,10 +106,10 @@ check('Sharp+ whose access ends tomorrow (Firestore timestamp shape) gets them',
 check('an admin gets book drops without a plan', rowFor(admins[0], bd({}), admins, true, NOW_MS).dropEnabled === true);
 check('beta: a Sharp+ non-admin is still not written', rowFor('someone', bd({ plan: 'pro' }), admins, true, NOW_MS) === null);
 
-// opened 2026-12-07: Sharp drops too is Sharp+ (or admin) only
+// Sharp drops are included with each paid plan
 const sdDoc = (extra) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', settings: { enabled: true } } });
-check('Sharp drops: a Sharp+ member is on, Sharp and free are off, an admin is on',
-  rowFor('someone', sdDoc({ plan: 'pro' }), admins, false, NOW_MS).enabled === true && rowFor('someone', sdDoc({ plan: 'edge' }), admins, false, NOW_MS).enabled === false
+check('Sharp drops: all paid plans and admin are on, free is off',
+  rowFor('someone', sdDoc({ plan: 'pro' }), admins, false, NOW_MS).enabled === true && rowFor('someone', sdDoc({ plan: 'edge' }), admins, false, NOW_MS).enabled === true
   && rowFor('someone', sdDoc({}), admins, false, NOW_MS).enabled === false && rowFor(admins[0], sdDoc({}), admins, true, NOW_MS).enabled === true);
 
 // MTO alerts (owner 2026-12-07)
@@ -122,7 +122,7 @@ check('MTO: off only when switched off (enabled false); garbage never throws', C
 const mt = (extra, ma) => ({ displayName: 'X', ...extra, sharpDrops: { v: 1, linkCode: 'SFY-ABC234', mtoAlerts: ma } });
 const mSP = rowFor('someone', mt({ plan: 'pro' }, { enabled: true, tours: ['Challenger'] }), admins, false, NOW_MS);
 check('Sharp+ with MTO alerts on is written with his tours', mSP.mtoEnabled === true && mSP.mtoTours.join() === 'Challenger', JSON.stringify(mSP));
-check('Sharp (edge) and an ended Sharp+ do not get MTO alerts', rowFor('someone', mt({ plan: 'edge' }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === false
+check('Sharp includes MTO alerts, an expired member loses them', rowFor('someone', mt({ plan: 'edge' }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === true
   && rowFor('someone', mt({ plan: 'pro', accessUntil: new Date(NOW_MS - 1).toISOString() }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === false);
 check('an admin gets MTO alerts without a plan; switched off = off', rowFor(admins[0], mt({}, { enabled: true }), admins, true, NOW_MS).mtoEnabled === true
   && rowFor(admins[0], mt({}, { enabled: false }), admins, true, NOW_MS).mtoEnabled === false);
@@ -130,15 +130,15 @@ check('auth.js keeps mtoAlerts through the core when a patch does not carry them
   /mtoAlerts:\s*global\.SharpDropsCore\.normalizeMtoAlerts\(patch\.sharpDrops\.mtoAlerts\s*\|\|\s*prevSd\.mtoAlerts\)/.test(authSrc));
 check('book drops switched off by the member stay off', rowFor('someone', { plan: 'pro', sharpDrops: { v: 1, dropAlerts: { enabled: false, books: ['Superbet'] } } }, admins, false, NOW_MS).dropEnabled === false);
 // CONTROL: the plan is what decides (same document, plan changed)
-check('CONTROL: the Sharp member becomes eligible the moment the plan reads Sharp+',
-  rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === false && rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS).dropEnabled === true);
+check('CONTROL: Sharp and legacy Sharp+ both qualify',
+  rowFor('someone', bd({ plan: 'edge' }), admins, false, NOW_MS).dropEnabled === true && rowFor('someone', bd({ plan: 'pro' }), admins, false, NOW_MS).dropEnabled === true);
 
 // Account settings card (owner 2026-12-07): wiring, no browser
 const acct = fs.readFileSync(new URL('../account.html', import.meta.url), 'utf8');
 check('account.html loads the core before auth.js (auth.js cleans the save with it)',
   acct.indexOf('<script src="sharp-drops-core.js"></script>') > 0 && acct.indexOf('<script src="sharp-drops-core.js"></script>') < acct.indexOf('<script src="auth.js"></script>'));
 check('the card sits after Notifications and is drawn at boot', acct.indexOf('id="notifList"') < acct.indexOf('id="dropCard"') && /renderNotif\(\);\s*renderDrop\(\);/.test(acct));
-check('the card is for Sharp+ and admins only', /user\.tier === 'pro' \|\| \(cfg\.ADMIN_UIDS \|\| \[\]\)\.indexOf\(user\.uid\) >= 0/.test(acct));
+check('the card is for all paid tiers and admins', acct.includes("['edge','platinum'].includes(user.tier)") && /user\.tier === 'pro' \|\| \(cfg\.ADMIN_UIDS \|\| \[\]\)\.indexOf\(user\.uid\) >= 0/.test(acct));
 check('the card lists the core’s books and levels, never its own list', /DC\.DROP_BOOKS/.test(acct) && /DC\.DROP_TIERS/.test(acct));
 check('the card names the books through the core (Bet105 reads Pinnacle)', /DC\.DROP_BOOKS, st\.books, DC\.DROP_BOOK_LABEL\)/.test(acct));
 

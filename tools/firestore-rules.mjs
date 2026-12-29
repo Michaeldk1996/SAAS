@@ -37,8 +37,11 @@ const files = () => ({ files: [{ name: 'firestore.rules', content: SOURCE }] });
 
 // the plan of a user, as the rules' get() of users/{uid} returns it
 const planMock = (uid, plan, extra) => ({ function: 'get', args: [{ exactValue: DOC(`users/${uid}`) }], result: { value: { data: Object.assign({ plan }, extra || {}) } } });
-// Whop subscription (2026-11-24): Sharp ('edge') and Sharp+ ('pro') both read open picks until accessUntil
-const mocks = [planMock(MEMBER, 'free'), planMock(PRO, 'pro'), planMock(ADMIN, 'free'),
+// Synthetic identities for both named plans and the legacy storage codes.
+const mocks = [planMock(MEMBER, 'free'), planMock('syndicate','syndicate'),
+  planMock('legacy-bsp','pro',{planSource:'bsp'}), planMock('bsp-platinum','platinum',{planSource:'bsp'}),
+  planMock('named-sharp','sharp'), planMock('code-eight',8), planMock('bsp-invalid','syndicate',{planSource:'bsp'}),
+  planMock('whop-unbounded','syndicate',{planSource:'whop'}), planMock(PRO, 'pro'), planMock(ADMIN, 'free'),
   planMock(SHARP, 'edge', { accessUntil: '2027-02-25T00:00:00Z' }), planMock(SHARP_MANUAL, 'edge'),
   planMock(EXPIRED, 'pro', { accessUntil: '2026-10-01T00:00:00Z' }),
   planMock(CODE9, 9), planMock(CODE9TXT, '9'), planMock(CODE1, 1)];   // plan codes set by hand: 1 free, 8 Sharp, 9 Sharp+
@@ -52,6 +55,11 @@ function req(uid, method, p, data, existing) {
   return c;
 }
 const CASES = [
+  ...['posted','live','won','lost','void'].flatMap(status =>
+    ['syndicate','legacy-bsp','bsp-platinum','named-sharp','code-eight','bsp-invalid','whop-unbounded'].map(uid =>
+      [uid+' reads '+status,uid==='syndicate'?'ALLOW':'DENY',req(uid,'get','picks/p1',null,pick({status}))])),
+  ['cannot change billing source','DENY',req(MEMBER,'update',`users/${MEMBER}`,{plan:'pro',planSource:'direct'},{plan:'pro',planSource:'bsp'})],
+  ['cannot self-grant via private sources','DENY',req(MEMBER,'create',`subscriptionSources/${MEMBER}`,{sources:{direct:{plan:'syndicate'}}})],
   // Bet Tracker: private per member (the 10-minute window needs stored server times, which this API takes no literal for:
   // it is NOT covered here and wants one live try after the rules are published)
   ['a member reads their own bankroll', 'ALLOW', req(MEMBER, 'get', `users/${MEMBER}/tracker_banks/b1`, null, { id: 'b1', name: 'Bankroll 1' })],
@@ -62,11 +70,11 @@ const CASES = [
   ['another member cannot write a bankroll', 'DENY', req(PRO, 'create', `users/${MEMBER}/tracker_banks/b2`, { id: 'b2', name: 'x' })],
   ['signed out reads no bet', 'DENY', req(null, 'get', `users/${MEMBER}/tracker_bets/1`, null, { id: 1, bank: 'b1' })],
   ['a bet whose createdTs is not the server time is refused', 'DENY', req(MEMBER, 'create', `users/${MEMBER}/tracker_bets/2`, { id: 2, bank: 'b1', res: null, resTs: null, createdTs: 'yesterday' })],
-  ['a member reads a settled pick', 'ALLOW', req(MEMBER, 'get', 'picks/s1', null, pick({ status: 'won' }))],
+  ['a free member cannot read a private settled pick', 'DENY', req(MEMBER, 'get', 'picks/s1', null, pick({ status: 'won' }))],
   ['a member cannot read an open pick', 'DENY', req(MEMBER, 'get', 'picks/p1', null, pick())],
   ['a Pro member reads an open pick', 'ALLOW', req(PRO, 'get', 'picks/p1', null, pick({ status: 'live' }))],
-  ['a Sharp member inside the paid period reads an open pick', 'ALLOW', req(SHARP, 'get', 'picks/p1', null, pick())],
-  ['a Sharp member without an end date (manual grant) reads an open pick', 'ALLOW', req(SHARP_MANUAL, 'get', 'picks/p1', null, pick())],
+  ['a Sharp member cannot read an open pick', 'DENY', req(SHARP, 'get', 'picks/p1', null, pick())],
+  ['manual Sharp cannot read an open pick', 'DENY', req(SHARP_MANUAL, 'get', 'picks/p1', null, pick())],
   ['an expired Sharp+ member cannot read an open pick', 'DENY', req(EXPIRED, 'get', 'picks/p1', null, pick())],
   ['plan code 9 (number) reads an open pick', 'ALLOW', req(CODE9, 'get', 'picks/p1', null, pick())],
   ['plan code "9" (text) reads an open pick', 'ALLOW', req(CODE9TXT, 'get', 'picks/p1', null, pick())],

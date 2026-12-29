@@ -16,7 +16,7 @@
  *   WHOP_API_KEY         optional but recommended: a Whop API key that can read
  *                        memberships and member emails
  *
- * users/{uid} gets: plan ('edge' = Sharp, 'pro' = Sharp+, 'free'), accessUntil
+ * users/{uid} gets: plan (sharp, platinum, syndicate or free), accessUntil
  * (end of the paid 3-month or 1-year period + 3 days grace), billing
  * ('quarterly' | 'yearly'), whopMembershipId, whopStatus, paymentIssue.
  */
@@ -50,11 +50,12 @@ const WHOP_API_KEY = defineString('WHOP_API_KEY', { default: '' });
 const KIT_API_KEY = defineString('STENNISFY_KIT_API_KEY', { default: '' });
 const KIT_TAG_MEMBER = 26520084; // Kit tag "Stennisfy member"
 
-// Stennisfy products on Whop (business "stennisfy"). Both unlock everything for
-// now; the app reads `plan` and decides what each tier sees.
+// Existing Sharp+ renewals retain full access. The current Syndicate product
+// has its own ID. Product mapping never changes a price or renewal.
 const PRODUCT_TIER = {
-  prod_yREkGisM3eFbI: 'edge', // Sharp:  EUR 147 / 3 months, EUR 397 / year
-  prod_qQRjZExf6kCed: 'pro',  // Sharp+: EUR 249 / 3 months, EUR 697 / year
+  prod_yREkGisM3eFbI: 'sharp',
+  prod_qQRjZExf6kCed: 'syndicate',
+  prod_51C1SrI9EKzIi: 'syndicate',
 };
 const TIER_FREE = 'free';
 // Whop statuses that still give access (past_due = renewal retrying).
@@ -182,7 +183,7 @@ function membershipFromEvent(data) {
 // Pure: what users/{uid} should say for this membership. Exported for the test.
 function accessFor(m, now = Date.now()) {
   const productId = pick(m, ['product_id', 'product.id', 'access_pass_id', 'access_pass.id', 'product']);
-  const tier = PRODUCT_TIER[productId] || null;
+  const tier = Object.hasOwn(PRODUCT_TIER,productId) ? PRODUCT_TIER[productId] : null;
   if (!tier) return { tier: null };
   const status = String(pick(m, ['status']) || '').toLowerCase();
   const valid = m.valid === true || ACCESS_STATUSES.has(status);
@@ -237,6 +238,7 @@ async function handleEvent(action, data) {
 
   const a = accessFor(m);
   if (!a.tier) return { status: 'ignored', reason: 'product not mapped to a tier' };
+  if (a.active && !a.accessUntil) throw new Error('Missing paid period');
   const email = await emailFor(m, data);
   if (!email) return { status: 'deferred', reason: 'no email for membership (set WHOP_API_KEY)' };
   const uid = await uidForEmail(email);

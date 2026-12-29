@@ -193,7 +193,9 @@
         // user (or null) after the SDK finishes its async session restore — this
         // is why requireAuth() must await the first callback rather than reading
         // currentUser() synchronously on page load.
+        var stopPlanWatch;
         _auth.onAuthStateChanged(function (fbUser) {
+          if (stopPlanWatch) { stopPlanWatch(); stopPlanWatch = null; }
           var done = function (u) {
             _cachedUser = u;
             _authResolved = true;
@@ -203,7 +205,22 @@
             notifyAuth(u);
           };
           if (fbUser) {
-            loadProfile(fbUser).then(done).catch(function () {
+            loadProfile(fbUser).then(function (profile) {
+              if (!_auth.currentUser || _auth.currentUser.uid !== fbUser.uid) return;
+              done(profile);
+              // A purchase in a different tab changes the same Firebase user.
+              // Rebuild the dashboard on a tier change so stale tools are removed.
+              var ref = _db.collection('users').doc(fbUser.uid);
+              if (typeof ref.onSnapshot === 'function') stopPlanWatch = ref.onSnapshot(function (snap) {
+                if (!_cachedUser || _cachedUser.uid !== fbUser.uid || snap.metadata?.fromCache || snap.metadata?.hasPendingWrites) return;
+                var next = publicUser(fbUser, snap.exists ? snap.data() : {});
+                if (next.tier !== _cachedUser.tier) { global.location.reload(); return; }
+                if (next.accessUntil !== _cachedUser.accessUntil || next.planSource !== _cachedUser.planSource) {
+                  _cachedUser = next;
+                  notifyAuth(next);
+                }
+              }, function () { /* existing expiry timer still applies */ });
+            }).catch(function () {
               // TEN-403: flag the empty fallback so nothing treats it as the stored profile (favourites would be overwritten)
               var pu = publicUser(fbUser, {}); pu.profileLoadFailed = true; done(pu);
             });
@@ -248,22 +265,32 @@
     return out.length > 500 ? out.slice(out.length - 500) : out;
   }
 
-  // Whop subscription (functions/index.js): plan 'edge' (Sharp) or 'pro' (Sharp+) with accessUntil = end of the paid
-  // 3-month / 1-year period + 3 days grace. Founder 2026-11-24: both paid plans see everything for now, so an active
-  // paid tier reads as plan 'pro' to every gate; `tier` keeps what was bought for labels. No accessUntil = manual grant.
-  function paidUntil(v) { return v && typeof v.toMillis === 'function' ? v.toMillis() : (v ? +new Date(v) : null); }
-  function effectivePlan(data) {
-    // plan codes set by hand in the console (founder 2026-11-26): 1 free, 8 Sharp, 9 Sharp+ (number or text), as firestore.rules
-    var tier = ({ edge: 'edge', pro: 'pro', 8: 'edge', 9: 'pro' })[String(data.plan)] || 'free';
-    if (data.planSource === 'bsp' && data.plan === 'platinum') tier = 'pro';
-    var until = paidUntil(data.accessUntil);
-    if (tier === 'free' || (until && until <= Date.now())) return { plan: 'free', tier: 'free', until: null };
-    if (data.planSource === 'bsp') {
-      if (!(until > Date.now())) return {plan:'free', tier:'free', until:null};
-      var bundle = tier === 'pro' ? 'platinum' : 'edge';
-      return {plan:bundle, tier:bundle, until:until};
+  // Mirrored from functions/permissions.js for the static site. Parity tested.
+  function planRank(plan, source) {
+    if (typeof plan !== 'string' && typeof plan !== 'number') return 0;
+    const value = String(plan);
+    if (['sharp','edge','8'].includes(value)) return 1;
+    if (value === 'platinum') return 2;
+    if (['pro','9'].includes(value)) return source === 'bsp' ? 2 : 3;
+    if (source !== 'bsp' && ['syndicate','10'].includes(value)) return 3;
+    return 0;
+  }
+  function activeRank(data, now) {
+    const source = data.planSource, raw = data.accessUntil;
+    if (raw == null) {
+      if (source === 'bsp' || source === 'whop') return 0;
+    } else {
+      const end = typeof raw.toMillis === 'function' ? raw.toMillis() : +new Date(raw);
+      if (!Number.isFinite(end) || end <= now) return 0;
     }
-    return { plan: 'pro', tier: tier, until: until };
+    return planRank(data.plan, source);
+  }
+  function effectivePlan(data) {
+    const level = activeRank(data,Date.now());
+    const tier = ['free','edge','platinum','pro'][level];
+    const v = data.accessUntil;
+    const until = !level || v == null ? null : (typeof v.toMillis === 'function' ? v.toMillis() : +new Date(v));
+    return {plan:tier, tier:tier, until:until};
   }
 
   // a small picture kept on the account record: an image data URL, capped (the settings page crops it to 192px)
@@ -289,7 +316,7 @@
       emailVerified: !!fbUser.emailVerified,
       plan: paid.plan,
       planSource: data.planSource || null,
-      tier: paid.tier,               // 'free' | 'edge' (Sharp) | 'pro' (Sharp+)
+      tier: paid.tier,               // 'free' | 'edge' (Sharp) | 'platinum' | 'pro' (Syndicate)
       accessUntil: paid.until,       // ms, or null
       billing: data.billing || null, // 'quarterly' | 'yearly'
       oddsFormat: data.oddsFormat || 'decimal',
@@ -305,17 +332,17 @@
     };
   }
 
-  var bspExpiry;
+  var paidExpiry;
   function notifyAuth(u) {
-    if (bspExpiry) clearTimeout(bspExpiry);
-    if (u && u.planSource === 'bsp' && u.accessUntil) {
+    if (paidExpiry) clearTimeout(paidExpiry);
+    if (u && u.accessUntil) {
       const check = function () {
         if (!_cachedUser || _cachedUser.uid !== u.uid) return;
         const left = u.accessUntil - Date.now();
-        if (left > 0) bspExpiry = setTimeout(check, Math.min(left,86400000));
+        if (left > 0) paidExpiry = setTimeout(check, Math.min(left,86400000));
         else global.location.reload();
       };
-      bspExpiry = setTimeout(check, Math.max(1, Math.min(u.accessUntil - Date.now(),86400000)));
+      paidExpiry = setTimeout(check, Math.max(1, Math.min(u.accessUntil - Date.now(),86400000)));
     }
     for (var i = 0; i < _authCbs.length; i++) {
       try { _authCbs[i](u); } catch (e) {}

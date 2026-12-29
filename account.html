@@ -408,34 +408,24 @@
 /* sf-menu:start — the avatar row (identical on bsp-consult-dashboard.html and account.html). Founder 2026-12-24: one click
    on the avatar opens Account settings — a plain link, no menu, no Upgrade button. Signed out it links to sign-in
    (paintAcct / paintChip set the href). Sign out lives on the Account settings page. */
-// Pro lock (founder R1 item 3): Trading Report and Stennisfy Model are Edge/Pro pages. On the Free plan (plan free or
-// missing) or signed out their rail rows show the locked state: icon --nav-locked + the 16px --inner lock badge. Edge or
-// Pro unlocks both. The paint paths call sfPlanLocks(u) on every auth change. Visual only: navigation is NOT gated —
-// clicking a locked row still opens the page. A row is found by data-tab (dashboard) or its #tab link (account.html).
+// The same four gated tools appear in both navigation rails.
 window.sfNavLock = function (tab, on) {
   var b = document.querySelector('.sf-nav [data-tab="' + tab + '"], .sf-nav a.sf-item[href$="=' + tab + '"]'); if (!b) return;
   var ico = b.querySelector('.sf-ico'), lock = ico.querySelector('.sf-lock');
   b.classList.toggle('is-locked', !!on);
-  if (on && !lock) ico.insertAdjacentHTML('beforeend', '<span class="sf-lock" aria-label="Pro"><svg viewBox="0 0 20 20" fill="none" stroke-linejoin="round"><path d="M5 9h10v8H5zM7 9V6a3 3 0 016 0v3"/></svg></span>');
+  if (on && !lock) ico.insertAdjacentHTML('beforeend', '<span class="sf-lock" aria-label="Locked"><svg viewBox="0 0 20 20" fill="none" stroke-linejoin="round"><path d="M5 9h10v8H5zM7 9V6a3 3 0 016 0v3"/></svg></span>');
   if (!on && lock) lock.remove();
 };
 window.sfPlanLocks = function (u) {
   if (u && u.profileLoadFailed) return;   // a failed profile read is not the plan: keep the current state
-  var open = !!u && (u.plan === 'edge' || u.plan === 'pro');
-  // founder 2026-10-28: the admin (ADMIN_CONFIG uids — the same rule as firestore.rules isAdmin) bypasses Pro gating everywhere
-  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;
-  var bundle = !!(u && u.planSource === 'bsp' && !(window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0));
+  var admin = !!(u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0);
+  var full = admin || !!(u && u.plan === 'pro');
   window.sfBspTab = function(tab) {
-    if (!bundle) return true;
-    if (tab === 'edge' || tab === 'picks') return false;
-    if (tab === 'trading' || tab === 'live') return u.plan === 'platinum';
+    if (tab === 'edge' || tab === 'picks') return full;
+    if (tab === 'trading' || tab === 'live') return full || !!(u && u.plan === 'platinum');
     return true;
   };
-  if (bundle) {
-    ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
-    return;
-  }
-  ['trading', 'edge'].forEach(function (t) { window.sfNavLock(t, !open); });
+  ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
 };
 window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlocked flash before sign-in resolves
 /* sf-menu:end */
@@ -653,11 +643,18 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 (function(){
   var user = null;
 
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest && e.target.closest('.sf-nav a.sf-item[href*="?open="]');
+    if (link && !window.sfBspTab(new URL(link.href).searchParams.get('open'))) {
+      e.preventDefault();
+      document.getElementById('planName')?.scrollIntoView({block:'center'});
+    }
+  });
   var PLAN_META = {
     platinum: { label:'BSP Platinum', desc:'All 10 Sharp tools, Live Momentum Board and Daily Trading Sheet.' },
-    free: { label:'Free plan', desc:'Live odds and completed results. Upgrade to Sharp or Sharp+ for the daily picks, sharp-money alerts and the full Stennisfy Model.' },
+    free: { label:'Free plan', desc:'Live odds and completed results. Sharp includes 10 tools. Syndicate includes all 14, including the Stennisfy Model and Value Bets.' },
     edge: { label:'Sharp',  desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' },
-    pro:  { label:'Sharp+', desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' }
+    pro:  { label:'Syndicate', desc:'All 14 tools, including the Stennisfy Model and Value Bets.' }
   };
 
   var NOTIF_DEFS = [
@@ -680,7 +677,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 
   /* ---------- sidebar chip ---------- */
   function paintChip(){
-    if (window.sfPlanLocks) window.sfPlanLocks(user);   // Free: Stennisfy Model locked (visual only; this rail has no Trading Report)
+    if (window.sfPlanLocks) window.sfPlanLocks(user);
     var display = user.name || (user.email ? String(user.email).split('@')[0] : 'Account');
     $('acctAvatar').textContent = user.photoURL ? '' : (initials(user.name, user.email) || 'A');
     $('acctAvatar').style.background = user.photoURL ? 'center / cover url("'+user.photoURL+'")' : '';
@@ -731,8 +728,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       ? {label:'Stennisfy Sharp',desc:'10 Sharp tools with your BSP membership.'}
       : PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('planName').textContent = pm.label; $('whoPlan').textContent = pm.label;
-    var until = (user.plan === 'pro' || user.planSource === 'bsp') && user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
-    var tier = user.tier || user.plan, ups = user.planSource === 'bsp' || tier === 'pro' ? [] : tier === 'edge' ? ['Sharp+'] : ['Sharp', 'Sharp+'];
+    var until = user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
+    var tier = user.tier || user.plan, ups = user.planSource === 'bsp' || ['pro','platinum'].includes(tier) ? [] : tier === 'edge' ? ['Syndicate'] : ['Sharp', 'Syndicate'];
     $('planActs').innerHTML = ups.map(function(n, i){ return '<a class="btn'+(i === ups.length-1 ? ' pro' : '')+'" href="https://stennisfy.com/#plans">Upgrade to '+n+'</a>'; }).join('');
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
   }
@@ -875,13 +872,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   $('delCancel').onclick = function(){ $('delReveal').classList.remove('open'); };
 
   /* ---------- dropping odds alerts (owner 2026-12-07) ----------
-     Sharp+ and admins: Telegram link code, on/off, bookmakers, drop size, levels. Every change saves at once, cleaned by
+     Paid plans and admins: Telegram link code, on/off, bookmakers, drop size, levels. Every change saves at once, cleaned by
      the one core (sharp-drops-core.js); the bot follows within 10 minutes (the member sync). */
   var DC = window.SharpDropsCore, dropTg = null, mtoTg = null;
   function dropAllowed(){
     var cfg = window.ADMIN_CONFIG || {};
-    // Both BSP bundles include Sharp Money Alerts while active.
-    if (user.planSource === 'bsp' && ['edge','platinum'].includes(user.tier)) return true;
+    // All three paid plans include alerts.
+    if (['edge','platinum'].includes(user.tier)) return true;
     return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
   }
   function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
@@ -921,7 +918,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function renderDrop(open){
     if(!DC){ $('dropCard').style.display='none'; return; }
     if(!dropAllowed()){
-      $('dropBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time the odds drop at the bookmakers you choose.',
+      $('dropBody').innerHTML = dropRow('Included with Sharp', 'A Telegram message each time the odds drop at the bookmakers you choose.',
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
@@ -966,7 +963,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   document.addEventListener('click', function(){ ['dropBody', 'mtoBody'].forEach(function(id){ var b = $(id); if(b) b.querySelectorAll('.dd-menu').forEach(function(x){ x.classList.remove('open'); }); }); });
 
   /* ---------- MTO alerts (owner 2026-12-07) ----------
-     Sharp+ and admins: on/off and the tours (ATP, Challenger; men's singles), saved through the one core like the card
+     Paid plans and admins: on/off and the tours (ATP, Challenger; men's singles), saved through the one core like the card
      above. Their own bot, @StennisfyMTOBot (owner 2026-12-09), with the same link code; the bot follows within 5 minutes. */
   function mtoSet(){ return DC.normalizeMtoAlerts(user.sharpDrops && user.sharpDrops.mtoAlerts); }
   function mtoSave(next, open){
@@ -978,7 +975,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function renderMto(open){
     if(!DC || !DC.normalizeMtoAlerts){ $('mtoCard').style.display='none'; return; }
     if(!dropAllowed()){
-      $('mtoBody').innerHTML = dropRow('Part of Sharp+', 'A Telegram message each time a medical timeout is called.',
+      $('mtoBody').innerHTML = dropRow('Included with Sharp', 'A Telegram message each time a medical timeout is called.',
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }

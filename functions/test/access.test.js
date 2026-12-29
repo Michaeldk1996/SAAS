@@ -16,14 +16,19 @@ const { accessFor } = require('../index.js');
 const now = Date.parse('2026-11-24T00:00:00Z');
 const D = 86400000;
 
-// Sharp quarterly, active, period end in Feb -> edge until end + 3 days
+// Sharp quarterly, active, period end in Feb -> Sharp until end + 3 days
 let a = accessFor({ id: 'mem_1', product_id: 'prod_yREkGisM3eFbI', status: 'active', billing_period_days: 90, current_period_end: '2027-02-22T00:00:00Z' }, now);
-assert.deepStrictEqual([a.tier, a.active, a.billing, a.accessUntil.toISOString()], ['edge', true, 'quarterly', '2027-02-25T00:00:00.000Z']);
+assert.deepStrictEqual([a.tier, a.active, a.billing, a.accessUntil.toISOString()], ['sharp', true, 'quarterly', '2027-02-25T00:00:00.000Z']);
 
 // Sharp+ yearly, legacy format (product.id, valid, unix seconds renewal end)
 a = accessFor({ id: 'mem_2', product: { id: 'prod_qQRjZExf6kCed' }, valid: true, plan: { billing_period: 365 }, renewal_period_end: Math.floor(Date.parse('2027-11-24T00:00:00Z') / 1000) }, now);
-assert.deepStrictEqual([a.tier, a.active, a.billing], ['pro', true, 'yearly']);
+assert.deepStrictEqual([a.tier, a.active, a.billing], ['syndicate', true, 'yearly']);
 
+for (const days of [90,365]) {
+  const r=accessFor({product_id:'prod_51C1SrI9EKzIi',status:'active',billing_period_days:days},now);
+  assert.deepStrictEqual([r.tier,r.active],['syndicate',true]);
+}
+assert.strictEqual(accessFor({product_id:'constructor'},now).tier,null);
 // No end date: counted from start + period
 a = accessFor({ id: 'mem_3', product_id: 'prod_qQRjZExf6kCed', status: 'active', billing_period_days: 365, current_period_start: '2026-11-24T00:00:00Z' }, now);
 assert.strictEqual(a.accessUntil.toISOString(), new Date(now + 368 * D).toISOString());

@@ -3087,15 +3087,12 @@ window.sfEarlyFetch = function (u, init) {
 /* sf-menu:start — the avatar row (identical on bsp-consult-dashboard.html and account.html). Founder 2026-12-24: one click
    on the avatar opens Account settings — a plain link, no menu, no Upgrade button. Signed out it links to sign-in
    (paintAcct / paintChip set the href). Sign out lives on the Account settings page. */
-// Pro lock (founder R1 item 3): Trading Report and Stennisfy Model are Edge/Pro pages. On the Free plan (plan free or
-// missing) or signed out their rail rows show the locked state: icon --nav-locked + the 16px --inner lock badge. Edge or
-// Pro unlocks both. The paint paths call sfPlanLocks(u) on every auth change. Visual only: navigation is NOT gated —
-// clicking a locked row still opens the page. A row is found by data-tab (dashboard) or its #tab link (account.html).
+// The same four gated tools appear in both navigation rails.
 window.sfNavLock = function (tab, on) {
   var b = document.querySelector('.sf-nav [data-tab="' + tab + '"], .sf-nav a.sf-item[href$="=' + tab + '"]'); if (!b) return;
   var ico = b.querySelector('.sf-ico'), lock = ico.querySelector('.sf-lock');
   b.classList.toggle('is-locked', !!on);
-  if (on && !lock) ico.insertAdjacentHTML('beforeend', '<span class="sf-lock" aria-label="Pro"><svg viewBox="0 0 20 20" fill="none" stroke-linejoin="round"><path d="M5 9h10v8H5zM7 9V6a3 3 0 016 0v3"/></svg></span>');
+  if (on && !lock) ico.insertAdjacentHTML('beforeend', '<span class="sf-lock" aria-label="Locked"><svg viewBox="0 0 20 20" fill="none" stroke-linejoin="round"><path d="M5 9h10v8H5zM7 9V6a3 3 0 016 0v3"/></svg></span>');
   if (!on && lock) lock.remove();
 };
 window.sfPlanLocks = function (u) {
@@ -3103,21 +3100,14 @@ window.sfPlanLocks = function (u) {
   var was = window.sfPlan || null;
   window.sfPlan = (u && u.plan) || null;   // Step 15: Pro unblurs Bets today and the Stennisfy Model row
   if (was !== window.sfPlan && typeof renderMatches === 'function' && typeof matchesLoadedOnce !== 'undefined' && matchesLoadedOnce) renderMatches();
-  var open = !!u && (u.plan === 'edge' || u.plan === 'pro');
-  // founder 2026-10-28: the admin (ADMIN_CONFIG uids — the same rule as firestore.rules isAdmin) bypasses Pro gating everywhere
-  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;
-  var bundle = !!(u && u.planSource === 'bsp' && !(window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0));
+  var admin = !!(u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0);
+  var full = admin || !!(u && u.plan === 'pro');
   window.sfBspTab = function(tab) {
-    if (!bundle) return true;
-    if (tab === 'edge' || tab === 'picks') return false;
-    if (tab === 'trading' || tab === 'live') return u.plan === 'platinum';
+    if (tab === 'edge' || tab === 'picks') return full;
+    if (tab === 'trading' || tab === 'live') return full || !!(u && u.plan === 'platinum');
     return true;
   };
-  if (bundle) {
-    ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
-    return;
-  }
-  ['trading', 'edge'].forEach(function (t) { window.sfNavLock(t, !open); });
+  ['edge','picks','trading','live'].forEach(function (t) { window.sfNavLock(t,!window.sfBspTab(t)); });
 };
 window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlocked flash before sign-in resolves
 /* sf-menu:end */
@@ -3159,7 +3149,12 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 // on refresh), and onAuthChange keeps the account chip in sync.
 (function(){
   function paintAcct(u){
-    if (window.sfPlanLocks) window.sfPlanLocks(u);   // Free / signed out: Trading Report + Model locked (visual only)
+    if (window.sfPlanLocks) window.sfPlanLocks(u);
+    if (u && window.sfPendingTab) {
+      var pending = window.sfPendingTab;
+      window.sfPendingTab = null;
+      if (window.sfBspTab(pending)) document.querySelector('#mainNav [data-tab="' + pending + '"]')?.click();
+    }
     try{
       var label = document.getElementById('acctLabel');
       var avatar = document.getElementById('acctAvatar');
@@ -3176,7 +3171,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
           avatar.style.background = u.photoURL ? 'center / cover url("' + u.photoURL + '")' : ''; }   // the account picture (founder 2026-12-24)
         if (plan) plan.style.display = '';
         // the plan line reads the account's own plan (auth.js: free | edge | pro), never a fixed "Free plan"
-        if (plan) plan.textContent = ({ free:'Free plan', edge:'Sharp', pro:'Sharp+', platinum:'BSP Platinum' })[u.tier || u.plan] || 'Free plan';
+        if (plan) plan.textContent = ({ free:'Free plan', edge:'Sharp', pro:'Syndicate', platinum:'BSP Platinum' })[u.tier || u.plan] || 'Free plan';
         if (label) label.textContent = display;
         if (signout) signout.style.display = '';
         if (main) main.href = 'account.html';
@@ -3202,9 +3197,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       Stennisfy.requireAuth('auth.html?mode=signin');
     }
     // Founder 2026-11-26: an account without an active Sharp / Sharp+ membership doesn't see the dashboard; it goes
-    // to the plans. auth.js reads any active paid tier as plan 'pro'. Admins pass; a failed profile read is not "free".
+    // to the plans. Admins pass and a failed profile read preserves the current page.
     Stennisfy.whenAuthReady().then(function (u) {
-      if (!u || u.profileLoadFailed || u.plan === 'pro' || (u.planSource === 'bsp' && ['edge','platinum'].includes(u.plan))) return;
+      if (!u || u.profileLoadFailed || ['edge','platinum','pro'].includes(u.plan)) return;
       if (window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) return;
       window.location.replace('https://stennisfy.com/#plans');
     }).catch(function () {});
@@ -5733,7 +5728,8 @@ document.addEventListener('click',function(e) {
   if (!b || window.sfBspTab(b.dataset.tab)) return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  if (e.isTrusted) location.href='account.html';
+  if (window.sfPlan == null) window.sfPendingTab = b.dataset.tab;
+  else if (e.isTrusted) location.href='account.html';
 },true);
 function sfSetTabLoops(tab){
   if (typeof window !== 'undefined' && window.sfBspTab && !window.sfBspTab(tab)) tab='matches';

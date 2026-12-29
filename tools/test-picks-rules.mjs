@@ -27,7 +27,7 @@ function problems(rules, store, auth) {
   if (!users) p.push('no users block');
   if (/allow\s+(read,\s*)?write\s*:/.test(users)) p.push('users: a blanket write is back (plan becomes client-writable)');
   const locked = (/allow update:[^;]*!request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\s*\.hasAny\(\[([^\]]*)\]\)/.exec(users) || [])[1] || '';
-  ['plan', 'accessUntil', 'billing'].forEach(k => { if (!locked.includes(`'${k}'`)) p.push(`users: update does not refuse a ${k} change`); });
+  ['plan', 'accessUntil', 'billing', 'planSource'].forEach(k => { if (!locked.includes(`'${k}'`)) p.push(`users: update does not refuse a ${k} change`); });
   if (!/allow create:[^;]*request\.resource\.data\.plan == 'free'/.test(users)) p.push('users: create does not pin plan to free');
   if (/updates\.plan\s*=/.test(auth)) p.push('auth.js still writes plan from the browser');
 
@@ -35,17 +35,15 @@ function problems(rules, store, auth) {
   if (!picks) p.push('no picks block');
   const read = (/allow read:([^;]*);/.exec(picks) || [])[1] || '';
   if (!/isAdmin\(\)/.test(read)) p.push('picks read: admin branch missing');
-  if (!/signedIn\(\) && resource\.data\.status in \['won', 'lost', 'void'\]/.test(read)) p.push('picks read: settled branch is not "signed in + won/lost/void"');
-  if (!/resource\.data\.status in \['posted', 'live'\] && isPro\(\)/.test(read)) p.push('picks read: open picks are not Pro-only');
+  if (read.replace(/\s+/g, " ").trim() !== "if isAdmin() || (resource.data.status in ['posted', 'live', 'won', 'lost', 'void'] && isPro())") p.push('private picks must require an admin or active Syndicate');
   if (/draft/.test(read)) p.push('picks read: a draft is readable by someone other than the admin');
   if (!/allow create: if isAdmin\(\) && newPickOk/.test(picks)) p.push('picks create: not admin-only');
   if (!/allow update: if isAdmin\(\) && editOk\(\)/.test(picks)) p.push('picks update: not admin-only');
   if (!/allow delete: if isAdmin\(\);/.test(picks)) p.push('picks: delete is not admin-only');
   if (!/hasPaidAccess\(get\(\/databases\/\$\(database\)\/documents\/users\/\$\(request\.auth\.uid\)\)\.data\)/.test(fnBody(rules, 'isPro'))) p.push('isPro does not check users/{uid} with hasPaidAccess');
-  if (!read.includes("get('planSource','direct') != 'bsp'")) p.push('BSP grants must not open the settled picks archive');
   const paid = fnBody(rules, 'hasPaidAccess');
   if (!paid.includes("get('planSource','direct') != 'bsp'")) p.push('BSP grants must not open active Stennisfy picks');
-  if (!/u\.get\('plan', 'free'\) in \['edge', 'pro', 8, 9, '8', '9'\]/.test(paid)) p.push('hasPaidAccess: paid tiers are not exactly Sharp (edge) + Sharp+ (pro)');
+  if (!paid.includes("u.get('plan', 'free') in ['syndicate', 'pro', 9, '9', 10, '10']")) p.push('only Syndicate and full access aliases can read private picks');
   if (!/u\.accessUntil > request\.time/.test(paid)) p.push('hasPaidAccess: the end date (accessUntil) is not checked');
 
   const client = listOf(rules, 'pickClientKeys');
@@ -88,12 +86,11 @@ const MUTANTS = [
   ['blanket users write', r => r.replace(/allow create: if request\.auth != null && request\.auth\.uid == uid/, 'allow write: if request.auth != null && request.auth.uid == uid; allow create: if false')],
   ['plan lock dropped', r => r.replace(/!request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\s*\.hasAny\(\[[^\]]*\]\)/, 'true')],
   ['accessUntil client-writable', r => r.replace("'plan', 'accessUntil', ", "'plan', ")],
-  ['end date ignored', r => r.replace("(!('accessUntil' in u) || u.accessUntil > request.time)", 'true')],
-  ['free counts as paid', r => r.replace("in ['edge', 'pro', 8, 9, '8', '9']", "in ['free', 'edge', 'pro', 8, 9, '8', '9']")],
-  ['open picks readable by any member', r => r.replace("(resource.data.status in ['posted', 'live'] && isPro())", "(resource.data.status in ['posted', 'live'] && signedIn())")],
+  ['end date ignored', r => r.replace("u.accessUntil > request.time", 'true')],
+  ['free counts as paid', r => r.replace("in ['syndicate', 'pro', 9, '9', 10, '10']", "in ['free', 'syndicate', 'pro', 9, '9', 10, '10']")],
+  ['open picks readable by any member', r => r.replace("(resource.data.status in ['posted', 'live', 'won', 'lost', 'void'] && isPro())", "(resource.data.status in ['posted', 'live', 'won', 'lost', 'void'] && signedIn())")],
   ['BSP active picks gate removed', r => r.replace("u.get('planSource','direct') != 'bsp'", "true")],
-  ['BSP archive gate removed', r => r.replace(".data.get('planSource','direct') != 'bsp'", ".data.get('planSource','direct') != 'none'")],
-  ['drafts readable', r => r.replace("resource.data.status in ['won', 'lost', 'void']", "resource.data.status in ['won', 'lost', 'void', 'draft']")],
+  ['drafts readable', r => r.replace("resource.data.status in ['posted', 'live', 'won', 'lost', 'void']", "resource.data.status in ['won', 'lost', 'void', 'draft']")],
   ['any member writes picks', r => r.replace('allow create: if isAdmin() && newPickOk', 'allow create: if signedIn() && newPickOk')],
   ['clv client-writable', r => r.replace("'created_by', 'edited_at'];", "'created_by', 'edited_at', 'clv'];")],
   ['10-minute window back', r => r.replace("function postedPick() { return resource.data.status in ['posted', 'live', 'won', 'lost', 'void']; }", "function postedPick() { return resource.data.status == 'posted' && request.time < resource.data.posted_at + duration.value(10, 'm'); }")],

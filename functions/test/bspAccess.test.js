@@ -21,7 +21,7 @@ test('paid Platinum creates exactly one same-email Stennisfy account, renews and
   for(const [start,until] of [[now,order.paidThrough],[now,order.paidThrough],[now+364*day,order.paidThrough+365*day],[now+364*day,order.paidThrough]]){
     const result=await accept(db,admin,{...order,paidThrough:until},start);
     assert.equal(result.status,'active');
-    assert.equal(rows.get('users/t1').plan,'pro');
+    assert.equal(rows.get('users/t1').plan,'platinum');
   }
   assert.equal(created(),1);assert.equal(+rows.get('users/t1').accessUntil,order.paidThrough+365*day);
   assert.equal((await accept(db,admin,{...order,owner:'different'},now)).status,'review');
@@ -36,9 +36,9 @@ test('Gold + Sharp grants only Sharp and a separate Whop subscription survives',
   assert.equal(created(),0);assert.equal(rows.get('users/existing').plan,'pro');
   assert.equal(rows.get('subscriptionSources/existing').revisit,now+day);
   await sync(db,admin,'existing',{kind:'refresh'},{},now+2*day);
-  assert.equal(rows.get('users/existing').plan,'edge');
+  assert.equal(rows.get('users/existing').plan,'sharp');
   await sync(db,admin,'existing',{kind:'whop',active:false},{},now+3*day);
-  assert.equal(rows.get('users/existing').plan,'edge');
+  assert.equal(rows.get('users/existing').plan,'sharp');
   assert.equal(rows.get('users/existing').name,'Existing');
   await sync(db,admin,'existing',{kind:'refresh'},{},order.paidThrough);
   assert.equal(rows.get('users/existing').plan,'free');
@@ -47,7 +47,7 @@ test('Whop cancellation cannot revoke a paid Platinum term and manual higher acc
   const {db,admin,rows}=fixture();
   await accept(db,admin,order,now);
   await sync(db,admin,'t1',{kind:'whop',active:false},{},now+day);
-  assert.equal(rows.get('users/t1').plan,'pro');
+  assert.equal(rows.get('users/t1').plan,'platinum');
   const r=mergeGrants(null,{plan:'syndicate'},{kind:'bsp',plan:'pro',end:order.paidThrough},now);
   assert.equal(r.effective.plan,'syndicate');
 });
@@ -96,7 +96,7 @@ test('a manual downgrade removes only the BSP term and blocks delayed grants',as
   const grant=revision=>accept(db,admin,{...order,revision},now);
   await grant(1);
   const user=()=>rows.get('users/t1');
-  assert.equal(user().plan,'pro');
+  assert.equal(user().plan,'platinum');
   for(const revision of [2,2]) assert.equal((await revoke(db,admin,remove(revision),now)).status,'revoked');
   assert.equal(user().plan,'free');
   assert.equal(user().accessUntil,undefined);
@@ -105,7 +105,7 @@ test('a manual downgrade removes only the BSP term and blocks delayed grants',as
   assert.equal(user().plan,'free');
   await grant(3);
   assert.equal((await revoke(db,admin,remove(2),now)).status,'stale');
-  assert.equal(user().plan,'pro');
+  assert.equal(user().plan,'platinum');
   assert.equal(created(),1);
 });
 test('an early revoke prevents late account creation and allows a later re-upgrade',async()=>{
@@ -126,11 +126,11 @@ test('downgrade to Sharp and shortened expiry replace a longer Sharp+ grant',asy
   await accept(db,admin,order,now); // A legacy, unversioned order.
   const lower={...order,program:'goldSharp',revision:1,paidThrough:now+7*day};
   await accept(db,admin,lower,now);
-  assert.equal(rows.get('users/t1').plan,'edge');
+  assert.equal(rows.get('users/t1').plan,'sharp');
   assert.equal(+rows.get('users/t1').accessUntil,lower.paidThrough);
   assert.equal((await accept(db,admin,{...order,revision:1},now)).status,'review');
   assert.equal((await accept(db,admin,order,now)).status,'stale');
-  assert.equal(rows.get('users/t1').plan,'edge');
+  assert.equal(rows.get('users/t1').plan,'sharp');
 });
 test('a BSP revoke preserves separate direct and Whop purchases and cannot affect another owner',async()=>{
   for(const [source,plan] of [['whop','edge'],['direct',9],['whop','pro']]){
@@ -141,7 +141,7 @@ test('a BSP revoke preserves separate direct and Whop purchases and cannot affec
     await accept(db,admin,{...order,revision:1},now);
     const record=()=>rows.get('subscriptionSources/paid');
     await revoke(db,admin,remove(2,'someone-else'),now);
-    assert.equal(record().sources.bsp.plan,'pro');
+    assert.equal(record().sources.bsp.plan,'platinum');
     users.clear(); // The original email no longer exists.
     await revoke(db,admin,remove(2),now);
     const {planUpdatedAt,...rest}=rows.get('users/paid');
@@ -156,7 +156,7 @@ test('a mismatched reverse binding cannot remove access or recreate a deleted pr
   const record=rows.get('subscriptionSources/t1');
   record.owner='another';
   assert.equal((await revoke(db,admin,remove(2),now)).status,'review');
-  assert.equal(record.sources.bsp.plan,'pro');
+  assert.equal(record.sources.bsp.plan,'platinum');
   record.owner=order.owner;
   rows.delete('users/t1');
   assert.equal((await revoke(db,admin,remove(2),now)).status,'revoked');
@@ -178,9 +178,57 @@ test('Gold pass expires at 90 days and never replaces an independent plan',async
   const {admin,db,rows}=fixture();
   assert.equal((await accept(db,admin,pass,now)).status,'active');
   assert.equal(+rows.get('users/t1').accessUntil,pass.paidThrough);
-  assert.equal(rows.get('users/t1').plan,'edge');
+  assert.equal(rows.get('users/t1').plan,'sharp');
   assert.equal(rows.get('users/t1').planSource,'bsp');
   const r=mergeGrants({sources:{whop:{plan:'pro',end:now+day}}},{},{kind:'bsp',plan:'pro',end:now+7*day},now);
   assert.equal(r.effective.source,'whop');
   assert.equal(r.effective.revisit,now+day);
+});
+
+const {features} = require('../permissions');
+const {session} = require('../bspAccess');
+for (const [source,plan] of [['whop','sharp'],['whop','edge'],['direct',8],['direct','sharp']]) {
+  test(source+' '+plan+': same identity, 10 → 12, sign in, 12 → 10 → expired',async()=>{
+    const {db,admin,users,rows,created}=fixture();
+    const auth=admin.auth(), member={uid:'paid',email:order.email,emailVerified:true};
+    auth.getUser=async uid=>uid===member.uid?member:null;
+    auth.createCustomToken=async uid=>uid;
+    users.set(order.email,member);
+    const end=now+369*day;
+    rows.set('users/paid',{plan,planSource:source,accessUntil:new Date(end),name:'Existing'});
+    const user=()=>rows.get('users/paid'), n=t=>features(user(),t).length;
+    assert.equal(n(now),10);
+    for(const revision of [1,1]){
+      assert.equal((await accept(db,admin,{...order,revision},now)).status,'active');
+      assert.equal(n(now),12); assert.equal(user().planSource,'bsp'); assert.equal(user().name,'Existing');
+      assert.equal((await session(db,admin,{...order,action:'session'},now)).token,'paid');
+      assert.equal((await session(db,admin,{...order,action:'verification'},now)).status,'active');
+    }
+    assert.equal(created(),0); assert.equal(rows.get('subscriptionSources/paid').revisit,order.paidThrough);
+    await sync(db,admin,'paid',{kind:'refresh'},{},order.paidThrough);
+    assert.equal(n(order.paidThrough),10); assert.equal(user().planSource,source);
+    assert.equal(+user().accessUntil,end); assert.equal(n(end),0);
+    assert.equal((await session(db,admin,{...order,action:'session'},order.paidThrough)).status,'review');
+  });
+}
+test('Whop renewal, cancellation, Syndicate priority and active BSP fallback',async()=>{
+  const {db,admin,rows}=fixture();
+  await accept(db,admin,order,now);
+  const n=()=>features(rows.get('users/t1'),now).length;
+  const update=(plan,active=true)=>sync(db,admin,'t1',{kind:'whop',active,plan,end:now+90*day},{},now);
+  await update('sharp');assert.equal(n(),12);
+  await update('syndicate');assert.equal(n(),14);
+  await update('syndicate',false);assert.equal(n(),12);
+  await update('edge');assert.equal(n(),12);
+  await revoke(db,admin,remove(1),now);assert.equal(n(),10);
+});
+test('legacy BSP pro and a new named Platinum order identify the same subscription',async()=>{
+  const {db,admin,rows,users}=fixture();
+  await accept(db,admin,{...order,revision:1},now);
+  rows.get('subscriptionSources/t1').sources.bsp.plan='pro';
+  rows.get('users/t1').plan='pro';
+  admin.auth().getUser=async()=>users.get(order.email);
+  assert.equal((await accept(db,admin,{...order,revision:1},now)).status,'active');
+  assert.equal((await session(db,admin,{...order,action:'verification'},now)).status,'active');
+  assert.equal(features(rows.get('users/t1'),now).length,12);
 });

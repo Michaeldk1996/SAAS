@@ -13,29 +13,27 @@ export function adminUids(src) {
   return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
 }
 // One Firestore user → the RPC row, or null (no settings, no link code, or not allowed in the beta).
-// Sharp+ = plan 'pro' (or the hand-set code 9) with access not ended: the same rule as auth.js effectivePlan.
-function sharpPlus(data, now) {
-  if (!({ pro: 1, 9: 1 })[String(data.plan)]) return false;
-  const v = data.accessUntil, until = v && typeof v.toMillis === 'function' ? v.toMillis() : (v ? +new Date(v) : null);
-  return !(until && until <= now);
-}
+// Both alert services are included from Sharp upwards.
+const {features} = require('../functions/permissions.js');
 // blocked (owner 2026-12-24): the founder's block list (Firestore admin/alertBlocks, admin page) switches every alert kind off
 export function rowFor(uid, data, admins, beta, now = Date.now(), blocked = false) {
   const sd = data && data.sharpDrops;
   if (!sd || typeof sd !== 'object') return null;
   const admin = admins.includes(uid);
   if (beta && !admin) return null;
-  const may = !blocked && (admin || sharpPlus(data, now));
+  const tools = features(data, now);
+  const may = !blocked && (admin || tools.includes('moneyAlerts'));
+  const mayMto = !blocked && (admin || tools.includes('medicalAlerts'));
   const s = Core.normalize(sd.settings || sd);
-  const da = Core.normalizeDropAlerts(sd.dropAlerts);   // book drops (owner 2026-12-07): Sharp+ and admins only
-  const ma = Core.normalizeMtoAlerts(sd.mtoAlerts);     // MTO alerts (owner 2026-12-07): Sharp+ and admins only
+  const da = Core.normalizeDropAlerts(sd.dropAlerts);   // book drops (owner 2026-12-07): all paid tiers and admins
+  const ma = Core.normalizeMtoAlerts(sd.mtoAlerts);     // MTO alerts (owner 2026-12-07): all paid tiers and admins
   const code = typeof sd.linkCode === 'string' && /^SFY-[A-Z0-9]{6}$/.test(sd.linkCode) ? sd.linkCode : null;
-  // every alert type is Sharp+ (or admin) only: opening the beta (owner 2026-12-07) must not reach Sharp or free accounts
+  // Do not enable alerts for free, expired or blocked profiles.
   return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled && may, linkCode: code,
            levels: s.levels, dropMin: s.dropMin, dropMax: s.dropMax, priceMin: s.priceMin, priceMax: s.priceMax,
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
            dropEnabled: da.enabled && may, dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,
-           mtoEnabled: ma.enabled && may, mtoTours: ma.tours,
+           mtoEnabled: ma.enabled && mayMto, mtoTours: ma.tours,
            oddsFormat: ['fractional', 'american'].includes(data.oddsFormat) ? data.oddsFormat : 'decimal',   // owner 2026-12-09: the Telegram prices follow it
            quietFrom: s.quietFrom, quietTo: s.quietTo, tz: typeof sd.tz === 'string' ? sd.tz.slice(0, 64) : 'Europe/Brussels' };
 }
