@@ -92,6 +92,11 @@ check(`dashboard: at least 30% smaller gzipped (${Math.round(gz(html) / 1024)} K
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'slim-pub-'));
   const site = path.join(dir, '_site'); fs.mkdirSync(site);
   fs.writeFileSync(path.join(site, 'matches.json'), '[]');
+  // Match the new private data artifact: no plaintext prices in the page build.
+  fs.mkdirSync(path.join(site,'member-data'));
+  for (const key of ['board','draw','player_358']) fs.writeFileSync(path.join(site,'member-data',key+'.bin'),Buffer.alloc(65,7));
+  fs.writeFileSync(path.join(site,'draw-matches.json'),JSON.stringify({matches:{}}));
+  fs.writeFileSync(path.join(site,'pair-prices-index.json'),JSON.stringify({players:['358']}));
   const M = await import(path.join(ROOT, 'tools', 'publish-site.mjs'));
   M.publish({ code: ROOT, site, env: { CODE_SHA: 'a'.repeat(40) } });
   const idx = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
