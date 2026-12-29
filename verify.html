@@ -93,6 +93,8 @@
   <script src="auth.js"></script>
   <script>
     var _pollTimer = null;
+    var _sending = false;
+    var _fromBsp = new URLSearchParams(location.search).get("from") === "bsp";
     var _cooldown = 0;
     var _cooldownTimer = null;
 
@@ -140,17 +142,21 @@
     }
 
     function resend(){
-      if (!(window.Stennisfy && Stennisfy.sendVerificationEmail)) return;
+      if (_sending || _cooldown > 0 || !(window.Stennisfy && Stennisfy.sendVerificationEmail)) return;
+      _sending = true;
       var btn = document.getElementById('resendBtn');
       btn.disabled = true;
       setStatus('<span class="spin"></span>Sending…', 'muted');
       Stennisfy.sendVerificationEmail().then(function(){
-        setStatus('Sent — check your inbox (and spam).', 'ok');
+        _sending = false;
+        setStatus('Verification requested. Check your inbox and spam folder.', 'ok');
+        try { sessionStorage.setItem('bsp-link-sent:' + firebase.auth().currentUser.uid,String(Date.now())); } catch {}
         _cooldown = 30;
         if (_cooldownTimer) clearInterval(_cooldownTimer);
         _cooldownTimer = setInterval(tickCooldown, 1000); tickCooldown();
       }).catch(function(err){
-        setStatus((err && err.message) || 'Could not send right now. Please wait a moment.', 'err');
+        _sending = false;
+        setStatus('Couldn’t request a link. Please try again.', 'err');
         btn.disabled = false;
       });
     }
@@ -170,6 +176,17 @@
         if (!u){ location.replace('auth.html?mode=signin'); return; }
         document.getElementById('emailOut').textContent = u.email || 'your email';
         if (u.emailVerified){ goDashboard(); return; }
+        if (_fromBsp) {
+          document.getElementById('resendBtn').textContent = 'Send verification email';
+          var first = false;
+          try {
+            first = !!u.uid && sessionStorage.getItem('bsp-first-link') === u.uid;
+            sessionStorage.removeItem('bsp-first-link');
+            var age = Date.now() - Number(sessionStorage.getItem('bsp-link-sent:' + u.uid));
+            if (age >= 0 && age < 60000) first = false;
+          } catch { first = false; }
+          if (first) resend();
+        }
         // Poll quietly every 5s so a user who clicks the link in another tab is
         // let in without pressing anything.
         _pollTimer = setInterval(function(){ refresh(true); }, 5000);

@@ -648,7 +648,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
 <script src="sharp-drops-core.js"></script>
-<script src="auth.js?v=bsp12"></script>
+<script src="auth.js"></script>
 <script>
 (function(){
   var user = null;
@@ -880,7 +880,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   var DC = window.SharpDropsCore, dropTg = null, mtoTg = null;
   function dropAllowed(){
     var cfg = window.ADMIN_CONFIG || {};
-    return user.tier === 'pro' || (user.planSource === 'bsp' && ['edge','platinum'].includes(user.tier)) || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
+    // Both BSP bundles include Sharp Money Alerts while active.
+    if (user.planSource === 'bsp' && ['edge','platinum'].includes(user.tier)) return true;
+    return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
   }
   function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
   function dropCode(){ return (user.sharpDrops && user.sharpDrops.linkCode) || null; }

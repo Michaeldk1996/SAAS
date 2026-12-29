@@ -305,8 +305,9 @@ exports.bspMembership = onRequest({
   try {
     res.set('Cache-Control','no-store');
     const action=req.body?.action;
-    if (action!==undefined && action!=='session' && action!=='revoke') return res.sendStatus(400);
-    const handler=action==='session' ? access.session : action==='revoke' ? access.revoke : access.accept;
+    const checking=action==='session' || action==='verification';
+    if (action!==undefined && !checking && action!=='revoke') return res.sendStatus(400);
+    const handler=checking ? access.session : action==='revoke' ? access.revoke : access.accept;
     const result=await handler(db,admin,req.body);
     return res.status(['active','revoked','stale'].includes(result.status)?200:409).json(result);
   } catch {

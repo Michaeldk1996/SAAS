@@ -255,6 +255,7 @@
   function effectivePlan(data) {
     // plan codes set by hand in the console (founder 2026-11-26): 1 free, 8 Sharp, 9 Sharp+ (number or text), as firestore.rules
     var tier = ({ edge: 'edge', pro: 'pro', 8: 'edge', 9: 'pro' })[String(data.plan)] || 'free';
+    if (data.planSource === 'bsp' && data.plan === 'platinum') tier = 'pro';
     var until = paidUntil(data.accessUntil);
     if (tier === 'free' || (until && until <= Date.now())) return { plan: 'free', tier: 'free', until: null };
     if (data.planSource === 'bsp') {
@@ -306,7 +307,7 @@
 
   var bspExpiry;
   function notifyAuth(u) {
-    clearTimeout(bspExpiry);
+    if (bspExpiry) clearTimeout(bspExpiry);
     if (u && u.planSource === 'bsp' && u.accessUntil) {
       const check = function () {
         if (!_cachedUser || _cachedUser.uid !== u.uid) return;

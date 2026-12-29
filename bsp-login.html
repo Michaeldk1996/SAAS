@@ -37,13 +37,15 @@ body{margin:0;display:grid;place-items:center;min-height:100dvh;background:var(-
         typeof e.data.token !== 'string') return;
     window.removeEventListener('message',receive);
     try {
-      await firebase.auth().signInWithCustomToken(e.data.token);
+      const {user}=await firebase.auth().signInWithCustomToken(e.data.token);
       if (done) return;
       done = true;
       clearTimeout(timer);
       parentWindow.postMessage('stennisfy-done',bsp);
       window.opener = null;
-      location.replace('/account.html');
+      if (user.emailVerified) return location.replace('/account.html');
+      try { sessionStorage.setItem('bsp-first-link',user.uid); } catch {}
+      location.replace('/verify.html?from=bsp');
     } catch { fail(); }
   }
   if (!parentWindow || window.top !== window) return fail();

@@ -3,7 +3,7 @@
 // Keep independent paid terms in a server-only collection. The website and app
 // both consume the same materialized users/{uid}.plan and accessUntil.
 const tiers = {platinum:'pro', goldSharp:'edge', goldSharp90:'edge'};
-const rank = plan => ({edge:1,8:1,pro:2,9:2,syndicate:3,10:3})[String(plan)] || 0;
+const rank = plan => ({edge:1,8:1,platinum:2,pro:2,9:2,syndicate:3,10:3})[String(plan)] || 0;
 const millis = t => t?.toMillis?.() ?? (t instanceof Date ? +t : t);
 const validOwner = owner => typeof owner==='string' && /^[a-zA-Z0-9_-]{1,128}$/.test(owner);
 const validRevision = n => Number.isSafeInteger(n) && n>0;
@@ -129,7 +129,7 @@ async function revoke(db,admin,data,now=Date.now()) {
 // IAM-only sign-in. A session request must never create a user or extend a grant.
 async function session(db,admin,data,now=Date.now()) {
   const denied={status:'review'};
-  if (!validOrder(data,now) || data.action!=='session') return denied;
+  if (!validOrder(data,now) || !['session','verification'].includes(data.action)) return denied;
   const uid=(await db.collection('bspBindings').doc(data.owner).get()).get('uid');
   if (!uid) return denied;
   const [record,profile,user]=await Promise.all([
@@ -144,6 +144,10 @@ async function session(db,admin,data,now=Date.now()) {
       record.get('owner')!==data.owner || grant?.plan!==tiers[data.program] ||
       grant.end!==data.paidThrough || !(rank(profile.get('plan'))>=rank(grant.plan)) ||
       (expiry!=null && !(expiry>now))) return denied;
+  // Native status checks must never mint a sign-in token or verify an address.
+  if (data.action==='verification') {
+    return {status:'active',emailVerified:user.emailVerified===true};
+  }
   return {status:'active',token:await admin.auth().createCustomToken(uid)};
 }
 module.exports={accept,revoke,session,sync,mergeGrants,validOrder};
