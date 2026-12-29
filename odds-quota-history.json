@@ -1,10 +1,15 @@
 {
   "schema": "odds-quota-history/1",
-  "updatedAt": "2026-12-14T00:29:25Z",
+  "updatedAt": "2026-12-29T05:51:33Z",
   "samples": [
     {
       "at": "2026-12-14T00:29:25Z",
       "used": 464,
+      "by": "odds-history"
+    },
+    {
+      "at": "2026-12-29T05:51:33Z",
+      "used": 1578,
       "by": "odds-history"
     }
   ]
