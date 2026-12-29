@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-29T11:40:53.114Z",
+ "generatedAt": "2026-12-29T13:05:31.001Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 501,
+   "items": 502,
    "byType": {
-    "digest": 95,
-    "quote": 406
+    "quote": 407,
+    "digest": 95
    },
-   "latestTimestamp": "2026-12-29T10:59:24.000Z",
-   "updatedAt": "2026-12-29T11:40:53.114Z"
+   "latestTimestamp": "2026-12-29T12:18:10.000Z",
+   "updatedAt": "2026-12-29T13:05:31.001Z"
   },
   {
    "key": "instagram",
@@ -219,6 +219,37 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-c783e6c302ba66",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T12:18:10.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "We had little time to train … It wasn't easy to find the motivation. Happy to have changed the schedule",
+   "originalText": "Abbiamo avuto poco tempo per allenarci … Non è stato semplice trovare la voglia. Contento di aver cambiato il programma",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/29/six-kings-slam-musetti-djokovic-voglio-la-rivincita-in-australia/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "eaa961c74589ebc3",
+   "publishedAt": "2026-12-29T13:05:31.001Z",
+   "topic": "On his limited training and changed schedule",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-0fa61c7f0bcbad",
    "type": "digest",
@@ -1524,26 +1555,6 @@
    "sourceHash": "2728308ba0c1a6f7",
    "publishedAt": "2026-12-26T07:59:46.173Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-17998384167067082",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "1192",
-   "player": "Arnaldi",
-   "timestamp": "2026-12-26T04:20:11+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Pre-season in Aus",
-   "originalText": "Pre-season in Aus 🇦🇺🦘",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhZeuRJlEH9/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "199a029a8f574e05",
-   "publishedAt": "2026-12-26T04:54:16.610Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
