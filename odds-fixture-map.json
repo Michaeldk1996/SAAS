@@ -6023,7 +6023,7 @@
     },
     "12187631": {
       "fixtureId": "id1203834177363972",
-      "mappedAt": "2026-12-28T01:00:17Z",
+      "mappedAt": "2026-12-29T13:31:04Z",
       "orient": "same",
       "p1": "A. Fils",
       "p2": "A. Fery",
@@ -6032,7 +6032,7 @@
     },
     "12187632": {
       "fixtureId": "id1203834177331880",
-      "mappedAt": "2026-12-28T01:00:17Z",
+      "mappedAt": "2026-12-29T13:31:04Z",
       "orient": "same",
       "p1": "F. Cobolli",
       "p2": "H. Rune",
@@ -6041,7 +6041,7 @@
     },
     "12187633": {
       "fixtureId": "id1203834177363802",
-      "mappedAt": "2026-12-28T01:00:17Z",
+      "mappedAt": "2026-12-29T13:31:04Z",
       "orient": "same",
       "p1": "J. Lehecka",
       "p2": "S. Tsitsipas",
@@ -6050,7 +6050,7 @@
     },
     "12187634": {
       "fixtureId": "id1203834177330482",
-      "mappedAt": "2026-12-28T01:00:17Z",
+      "mappedAt": "2026-12-29T13:31:04Z",
       "orient": "same",
       "p1": "B. Shelton",
       "p2": "A. Shevchenko",
@@ -6104,23 +6104,12 @@
       "observedSpanDays": 78.83,
       "projectedTtlUnitsPerDay": 0.7,
       "runs": 400,
-      "spentRuns": 147,
+      "spentRuns": 148,
       "ttlBitRuns": 59,
       "ttlBitShare": 0.147,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-11T16:31:05Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 2,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 13
-      },
       {
         "at": "2026-10-11T17:30:54Z",
         "fixturesUnitsSpent": 1,
@@ -10509,9 +10498,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 10
+      },
+      {
+        "at": "2026-12-29T13:31:04Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 4,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 4,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 10
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-29T10:12:20Z"
+  "updatedAt": "2026-12-29T13:31:04Z"
 }
