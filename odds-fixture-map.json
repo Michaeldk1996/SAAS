@@ -6065,26 +6065,15 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.77,
+      "observedSpanDays": 78.84,
       "projectedTtlUnitsPerDay": 0.8,
       "runs": 400,
-      "spentRuns": 152,
+      "spentRuns": 151,
       "ttlBitRuns": 62,
       "ttlBitShare": 0.155,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-11T05:31:35Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 2,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 2,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 16
-      },
       {
         "at": "2026-10-11T06:31:13Z",
         "fixturesUnitsSpent": 0,
@@ -10465,6 +10454,17 @@
       },
       {
         "at": "2026-12-29T00:00:39Z",
+        "fixturesUnitsSpent": 0,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 0,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 6
+      },
+      {
+        "at": "2026-12-29T02:40:53Z",
         "fixturesUnitsSpent": 0,
         "hitExpired": 0,
         "missExpired": 0,
