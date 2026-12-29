@@ -6056,6 +6056,42 @@
       "p2": "A. Shevchenko",
       "startTime": "2027-01-02T10:10:00.000Z",
       "tournamentId": 38341
+    },
+    "12187635": {
+      "fixtureId": "id1203834177364168",
+      "mappedAt": "2026-12-29T10:12:20Z",
+      "orient": "same",
+      "p1": "A. Blockx",
+      "p2": "T. M. Etcheverry",
+      "startTime": "2027-01-02T23:30:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187650": {
+      "fixtureId": "id1203834177333956",
+      "mappedAt": "2026-12-29T10:12:20Z",
+      "orient": "same",
+      "p1": "Y. Hanfmann",
+      "p2": "J. Kym",
+      "startTime": "2027-01-03T02:00:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187651": {
+      "fixtureId": "id1203834177364108",
+      "mappedAt": "2026-12-29T10:12:20Z",
+      "orient": "same",
+      "p1": "R. Hijikata",
+      "p2": "A. Fery",
+      "startTime": "2027-01-03T08:00:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187652": {
+      "fixtureId": "id1203834177332294",
+      "mappedAt": "2026-12-29T10:12:20Z",
+      "orient": "same",
+      "p1": "F. Auger-Aliassime",
+      "p2": "F. Cobolli",
+      "startTime": "2027-01-03T10:10:00.000Z",
+      "tournamentId": 38341
     }
   },
   "missAudit": {
@@ -6065,26 +6101,15 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.82,
+      "observedSpanDays": 78.86,
       "projectedTtlUnitsPerDay": 0.8,
       "runs": 400,
       "spentRuns": 149,
-      "ttlBitRuns": 62,
-      "ttlBitShare": 0.155,
+      "ttlBitRuns": 61,
+      "ttlBitShare": 0.152,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-11T12:02:16Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 0,
-        "missExpired": 2,
-        "openMisses": 2,
-        "stale": 2,
-        "ttlBit": true,
-        "unmapped": 0,
-        "upcoming": 13
-      },
       {
         "at": "2026-10-11T13:36:03Z",
         "fixturesUnitsSpent": 1,
@@ -10473,9 +10498,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 6
+      },
+      {
+        "at": "2026-12-29T10:12:20Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 4,
+        "ttlBit": false,
+        "unmapped": 4,
+        "upcoming": 10
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-28T23:45:38Z"
+  "updatedAt": "2026-12-29T10:12:20Z"
 }
