@@ -442,10 +442,14 @@ function lockApi(html) {
 function lockProblems(html, page) {
   const p = [];
   let L; try { L = lockApi(html); } catch (e) { return ['threw ' + e.message]; }
-  const want = ['edge', 'trading'];   // both pages: account.html carries the full menu (founder 2026-11-28)
-  const cases = [[null, want], [{ plan: 'free' }, want], [{}, want], [{ plan: 'edge' }, []], [{ plan: 'pro' }, []], [null, want]];
+  const want = ['edge','live','picks','trading'];
+  const cases = [[null,want],[{plan:'free'},want],[{},want],[{plan:'edge'},want],
+    [{plan:'platinum'},['edge','picks']],[{plan:'pro'},[]],[null,want]];
   for (const [u, exp] of cases) {
     L.window.sfPlanLocks(u);
+    for (const tab of want) {
+      if (L.window.sfBspTab(tab) !== !exp.includes(tab)) p.push('permission mismatch '+tab);
+    }
     if (JSON.stringify(L.locked()) !== JSON.stringify(exp)) p.push(`${JSON.stringify(u)} → ${JSON.stringify(L.locked())}`);
   }
   // founder 2026-10-28: the admin (ADMIN_CONFIG uid) bypasses the Pro lock on any plan; another uid on Free stays locked
@@ -458,21 +462,22 @@ function lockProblems(html, page) {
   // the paint path wires it, so it follows sign-in / sign-out live
   if (page === 'dash' && !/function paintAcct\(u\)\{\n    if \(window\.sfPlanLocks\) window\.sfPlanLocks\(u\);/.test(html)) p.push('paintAcct does not paint the locks');
   if (page === 'acct' && !/function paintChip\(\)\{\n    if \(window\.sfPlanLocks\) window\.sfPlanLocks\(user\);/.test(html)) p.push('paintChip does not paint the locks');
-  // navigation is NOT gated: the lock never blocks a click (no is-locked / sf-lock check in a click path)
+  // CSS classes must not decide access (the tier policy decides)
   if (/is-locked'\)\)\s*(return|e\.preventDefault)|classList\.contains\('is-locked'\)/.test(html)) p.push('a locked row gates navigation');
   return p;
 }
-test('Pro lock: Free / signed out lock Trading Report + Model, Edge / Pro / the admin unlock; wired from the paint path; never gates a click', () => {
+test('Tier locks: Sharp 10, Platinum 12, Syndicate 14 on both navigation rails and the underlying tab controls', () => {
   assert.deepEqual(lockProblems(DASH, 'dash'), []); assert.deepEqual(lockProblems(ACCT, 'acct'), []);
   const mut = {
-    proOnly: [DASH.replace("var open = !!u && (u.plan === 'edge' || u.plan === 'pro');", "var open = !!u && u.plan === 'pro';"), 'dash'],
-    modelFree: [DASH.replace("['trading', 'edge'].forEach", "['trading'].forEach"), 'dash'],
-    signedOutOpen: [DASH.replace("var open = !!u && (u.plan === 'edge'", "var open = !u || (u.plan === 'edge'"), 'dash'],
+    sharpFull: [DASH.replace("u && u.plan === 'pro'", "u && ['edge','pro'].includes(u.plan)"), 'dash'],
+    modelFree: [DASH.replace("['edge','picks','trading','live'].forEach", "['picks','trading','live'].forEach"), 'dash'],
+    signedOutOpen: [DASH.replace("var full = admin ||", "var full = !u || admin ||"), 'dash'],
+    platinumLocked: [DASH.replace("u && u.plan === 'platinum'", "false"), 'dash'],
     notWired: [DASH.replace('    if (window.sfPlanLocks) window.sfPlanLocks(u);', ''), 'dash'],
     acctNotWired: [ACCT.replace('    if (window.sfPlanLocks) window.sfPlanLocks(user);', ''), 'acct'],
     acctLookup: [ACCT.replace(`, .sf-nav a.sf-item[href$="=' + tab + '"]'`, `'`), 'acct'],
-    adminLocked: [DASH.replace("  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;\n", ''), 'dash'],
-    acctAdminLocked: [ACCT.replace("  if (!open && u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0) open = true;\n", ''), 'acct'],
+    adminLocked: [DASH.replace("var full = admin ||", "var full = false ||"), 'dash'],
+    acctAdminLocked: [ACCT.replace("var full = admin ||", "var full = false ||"), 'acct'],
     acctNoAdminList: [ACCT.replace('<script src="admin-config.js"></script>\n', ''), 'acct'],
     gated: [DASH.replace("window.sfPlanLocks(null);", "window.sfPlanLocks(null); document.addEventListener('click', function (e) { if (e.target.closest('.sf-item').classList.contains('is-locked')) e.preventDefault(); });"), 'dash'],
   };
