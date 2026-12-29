@@ -2,8 +2,81 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-29T10:26:30.044Z",
+ "updatedAt": "2026-12-29T11:40:53.114Z",
  "items": [
+  {
+   "id": "digest-0fa61c7f0bcbad",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-29T10:59:24.000Z",
+   "members": [
+    "quote-6f0911f0accad7",
+    "quote-c44df677d11720"
+   ],
+   "memberHash": "046d32c856ba50fe",
+   "digestedAt": "2026-12-29T11:03:36.970Z",
+   "blocks": [
+    {
+     "label": "after his loss to Musetti",
+     "text": "Musetti played brilliantly, and I didn't find the right opportunities to attack.",
+     "from": [
+      "quote-c44df677d11720"
+     ]
+    },
+    {
+     "label": "on his right knee concerns",
+     "text": "After my holidays, I had a couple of treatments on my right knee. I wasn't able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today. The right knee concerns me a little bit, but it wasn't the reason that I lost today. I hope my knee will feel better in the coming days.",
+     "from": [
+      "quote-6f0911f0accad7",
+      "quote-c44df677d11720"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "b5cfdd6921741ffe",
+   "publishedAt": "2026-12-29T11:40:53.114Z"
+  },
+  {
+   "id": "quote-6f0911f0accad7",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T10:59:24.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "After my holidays, I had a couple of treatments on my right knee. I wasn’t able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today, … The right knee concerns me a little bit; but it wasn’t the reason that I lost today.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/the-right-knee-concerns-me-a-little-bit-alcaraz-reveals-knee-treatment-ahead-of-his-australian-open-title-defence-868573.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his right knee treatment after holidays",
+   "setting": "in comments after losing to Musetti at the Six Kings Slam",
+   "sourceHash": "4269df0f9355735d",
+   "publishedAt": "2026-12-29T11:40:53.114Z"
+  },
   {
    "id": "quote-09aa99f10e4e8d",
    "type": "quote",

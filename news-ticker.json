@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-29T11:14:48.265Z",
+ "generatedAt": "2026-12-29T11:40:53.114Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 501,
+   "byType": {
+    "digest": 95,
+    "quote": 406
+   },
+   "latestTimestamp": "2026-12-29T10:59:24.000Z",
+   "updatedAt": "2026-12-29T11:40:53.114Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -14,19 +27,6 @@
    "updatedAt": "2026-12-29T11:14:48.265Z"
   },
   {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 499,
-   "byType": {
-    "quote": 405,
-    "digest": 94
-   },
-   "latestTimestamp": "2026-12-29T09:20:00.000Z",
-   "updatedAt": "2026-12-29T10:26:30.044Z"
-  },
-  {
    "key": "injuries",
    "season": "2026",
    "name": "Injury watch",
@@ -36,7 +36,7 @@
     "status": 13
    },
    "latestTimestamp": "2026-12-29T01:30:00.000Z",
-   "updatedAt": "2026-12-29T02:22:22.840Z"
+   "updatedAt": "2026-12-29T11:40:53.114Z"
   },
   {
    "key": "8455",
@@ -220,6 +220,81 @@
  ],
  "latest": [
   {
+   "id": "digest-0fa61c7f0bcbad",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-29T10:59:24.000Z",
+   "members": [
+    "quote-6f0911f0accad7",
+    "quote-c44df677d11720"
+   ],
+   "memberHash": "046d32c856ba50fe",
+   "digestedAt": "2026-12-29T11:03:36.970Z",
+   "blocks": [
+    {
+     "label": "after his loss to Musetti",
+     "text": "Musetti played brilliantly, and I didn't find the right opportunities to attack.",
+     "from": [
+      "quote-c44df677d11720"
+     ]
+    },
+    {
+     "label": "on his right knee concerns",
+     "text": "After my holidays, I had a couple of treatments on my right knee. I wasn't able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today. The right knee concerns me a little bit, but it wasn't the reason that I lost today. I hope my knee will feel better in the coming days.",
+     "from": [
+      "quote-6f0911f0accad7",
+      "quote-c44df677d11720"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "b5cfdd6921741ffe",
+   "publishedAt": "2026-12-29T11:40:53.114Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-6f0911f0accad7",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T10:59:24.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "After my holidays, I had a couple of treatments on my right knee. I wasn’t able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today, … The right knee concerns me a little bit; but it wasn’t the reason that I lost today.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/the-right-knee-concerns-me-a-little-bit-alcaraz-reveals-knee-treatment-ahead-of-his-australian-open-title-defence-868573.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his right knee treatment after holidays",
+   "setting": "in comments after losing to Musetti at the Six Kings Slam",
+   "sourceHash": "4269df0f9355735d",
+   "publishedAt": "2026-12-29T11:40:53.114Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "ig-17905946823681615",
    "type": "instagram",
    "category": "Tour News",
@@ -289,24 +364,24 @@
     "quote-73d9b6dafa01ca+quote-b7fe4694c49380+quote-510440afcf0a7f+quote-1fcd31b2b90e0e+quote-9fca65db4bd3d1+quote-e01cc88ccf3df9+quote-fd6595077d0123+quote-d52414308975d4+quote-f61adebbdbbe0f+quote-01c122a6ef801f+quote-c4990284beea40+quote-c19f1599437899+quote-23c258e915dd45",
     "mto-12179696-2026-11-18T13:57:32+00:00",
     "quote-0e43b6dd312cfe",
-    "quote-c44df677d11720"
+    "quote-c44df677d11720+quote-6f0911f0accad7"
    ],
    "head": "Injury watch, Alcaraz: 4 signs in 6 weeks",
    "lines": [
     "16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today.",
     "18 Nov: medical timeout at 2–1 in set 2 against Medvedev.",
     "29 Nov: spoke about returning from injury at the US Open.",
-    "29 Dec: spoke about his right knee and loss to Musetti."
+    "29 Dec: 2 quotes, first about his right knee and loss to Musetti."
    ],
-   "text": "Injury watch, Alcaraz: 4 signs in 6 weeks. 16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today. 18 Nov: medical timeout at 2–1 in set 2 against Medvedev. 29 Nov: spoke about returning from injury at the US Open. 29 Dec: spoke about his right knee and loss to Musetti.",
+   "text": "Injury watch, Alcaraz: 4 signs in 6 weeks. 16 Nov, Turin: spoke about it on 5 days (16–20 Nov), first about his knee and his form today. 18 Nov: medical timeout at 2–1 in set 2 against Medvedev. 29 Nov: spoke about returning from injury at the US Open. 29 Dec: 2 quotes, first about his right knee and loss to Musetti.",
    "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "2e2c1e904e1cce86",
+   "sourceHash": "57ab22cf2cabbc39",
    "publishedAt": "2026-12-09T02:09:32.260Z",
-   "revisedAt": "2026-12-29T02:22:22.840Z",
-   "revision": 2,
+   "revisedAt": "2026-12-29T11:40:53.114Z",
+   "revision": 3,
    "file": "news-ticker/injuries-2026.json"
   },
   {
@@ -1469,73 +1544,6 @@
    "sourceHash": "199a029a8f574e05",
    "publishedAt": "2026-12-26T04:54:16.610Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-51b6b3a54fd2d5",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2072",
-   "player": "J. Sinner",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-26T00:00:00.000Z",
-   "members": [
-    "quote-957b65d3e88925",
-    "quote-d3f27b15158169"
-   ],
-   "memberHash": "539258ce05cb8a66",
-   "digestedAt": "2026-12-26T20:32:59.808Z",
-   "blocks": [
-    {
-     "label": "on the first year of his foundation",
-     "text": "As our first year at the Jannik Sinner Foundation comes to an end, I want to thank everyone who has been part of this journey. To our partner organisations for the incredible work they do, and to our supporters for making it possible, thank you. We've taken our first steps together, and I can't wait to see what we will do next. Wishing you and your loved ones a wonderful holiday season and a happy new year.",
-     "from": [
-      "quote-d3f27b15158169",
-      "quote-957b65d3e88925"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "232cdbd8b277a4b6",
-   "publishedAt": "2026-12-26T21:07:26.049Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-957b65d3e88925",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-26T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "We've taken our first steps together, and I can't wait to see what we will do next. Wishing you and your loved ones a wonderful holiday season and a happy new year.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/sinner-december-2026-foundation-greeting",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "sourceHash": "884b29ffd0d2c308",
-   "publishedAt": "2026-12-26T21:07:26.049Z",
-   "topic": "On first steps together and holiday",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
