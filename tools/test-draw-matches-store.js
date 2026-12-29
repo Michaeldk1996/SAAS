@@ -111,10 +111,16 @@ check('the store is declared beside the board (no use-before-declaration) and lo
 // ── workflow: restored, published copy fetched, saved every run, deployed ──
 const yml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'pipeline.yml'), 'utf8');
 check('workflow restores the store from its own cache (prefix draw-matches-v1-)', /- name: Restore the draw matches store\n\s+uses: actions\/cache\/restore@v4\n\s+with:\n\s+path: draw-matches\.json\n\s+key: draw-matches-v1-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}\n\s+restore-keys: \|\n\s+draw-matches-v1-\n/.test(yml));
-check('workflow fetches the last published copy (fail-open, said in the log)', /-o draw-matches\.published\.json "https:\/\/app\.stennisfy\.com\/draw-matches\.json/.test(yml) && /no published draw-matches\.json/.test(yml));
+const publisher = fs.readFileSync(path.join(ROOT, 'tools/private-model.cjs'), 'utf8');
+check('the last draw with its models is restored privately before building',
+  yml.includes('node tools/private-model.cjs restore') && publisher.includes("writeFile('draw-matches.published.json',await readBoard(db,'draw'))") &&
+  !yml.includes('https://app.stennisfy.com/draw-matches.json'));
 check('workflow saves the store even when a later step fails', /- name: Save the draw matches store\n\s+if: \$\{\{ always\(\) && hashFiles\('draw-matches\.json'\) != '' \}\}\n\s+uses: actions\/cache\/save@v4/.test(yml));
-check('the restore + fetch run BEFORE the pipeline, the save AFTER it', yml.indexOf('Restore the draw matches store') < yml.indexOf('- name: Run pipeline') && yml.indexOf('Fetch the published draw matches store') < yml.indexOf('- name: Run pipeline') && yml.indexOf('Save the draw matches store') > yml.indexOf('- name: Run pipeline'));
-check('the store is deployed with the other pipeline data', yml.includes('cp matches.json tournament-profiles.json tournament-progression.json player-profiles.json draw-matches.json _site/'));
+check('the restore + fetch run BEFORE the pipeline, the save AFTER it', yml.indexOf('Restore the draw matches store') < yml.indexOf('- name: Run pipeline') && yml.indexOf('node tools/private-model.cjs restore') < yml.indexOf('- name: Run pipeline') && yml.indexOf('Save the draw matches store') > yml.indexOf('- name: Run pipeline'));
+check('publish only draw results without model rows and protect the full store',
+  !/cp [^\n]*draw-matches\.json [^\n]*_site/.test(yml) && yml.includes('node tools/private-model.cjs publish') &&
+  publisher.includes("await add('draw-matches.json','draw'") && publisher.includes("delete row.model") &&
+  publisher.includes("writeFile(path.join(dir,'_site','draw-matches.json'),JSON.stringify(draw))"));
 check('neither copy is ever committed (.gitignore)', /^draw-matches\.json$/m.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')) && /^draw-matches\.published\.json$/m.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')));
 
 console.log(`\n${pass} passed, ${fail} failed`);
