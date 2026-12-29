@@ -42,7 +42,9 @@ function problems(rules, store, auth) {
   if (!/allow update: if isAdmin\(\) && editOk\(\)/.test(picks)) p.push('picks update: not admin-only');
   if (!/allow delete: if isAdmin\(\);/.test(picks)) p.push('picks: delete is not admin-only');
   if (!/hasPaidAccess\(get\(\/databases\/\$\(database\)\/documents\/users\/\$\(request\.auth\.uid\)\)\.data\)/.test(fnBody(rules, 'isPro'))) p.push('isPro does not check users/{uid} with hasPaidAccess');
+  if (!read.includes("get('planSource','direct') != 'bsp'")) p.push('BSP grants must not open the settled picks archive');
   const paid = fnBody(rules, 'hasPaidAccess');
+  if (!paid.includes("get('planSource','direct') != 'bsp'")) p.push('BSP grants must not open active Stennisfy picks');
   if (!/u\.get\('plan', 'free'\) in \['edge', 'pro', 8, 9, '8', '9'\]/.test(paid)) p.push('hasPaidAccess: paid tiers are not exactly Sharp (edge) + Sharp+ (pro)');
   if (!/u\.accessUntil > request\.time/.test(paid)) p.push('hasPaidAccess: the end date (accessUntil) is not checked');
 
@@ -89,7 +91,9 @@ const MUTANTS = [
   ['end date ignored', r => r.replace("(!('accessUntil' in u) || u.accessUntil > request.time)", 'true')],
   ['free counts as paid', r => r.replace("in ['edge', 'pro', 8, 9, '8', '9']", "in ['free', 'edge', 'pro', 8, 9, '8', '9']")],
   ['open picks readable by any member', r => r.replace("(resource.data.status in ['posted', 'live'] && isPro())", "(resource.data.status in ['posted', 'live'] && signedIn())")],
-  ['drafts readable', r => r.replace("resource.data.status in ['won', 'lost', 'void'])", "resource.data.status in ['won', 'lost', 'void', 'draft'])")],
+  ['BSP active picks gate removed', r => r.replace("u.get('planSource','direct') != 'bsp'", "true")],
+  ['BSP archive gate removed', r => r.replace(".data.get('planSource','direct') != 'bsp'", ".data.get('planSource','direct') != 'none'")],
+  ['drafts readable', r => r.replace("resource.data.status in ['won', 'lost', 'void']", "resource.data.status in ['won', 'lost', 'void', 'draft']")],
   ['any member writes picks', r => r.replace('allow create: if isAdmin() && newPickOk', 'allow create: if signedIn() && newPickOk')],
   ['clv client-writable', r => r.replace("'created_by', 'edited_at'];", "'created_by', 'edited_at', 'clv'];")],
   ['10-minute window back', r => r.replace("function postedPick() { return resource.data.status in ['posted', 'live', 'won', 'lost', 'void']; }", "function postedPick() { return resource.data.status == 'posted' && request.time < resource.data.posted_at + duration.value(10, 'm'); }")],
