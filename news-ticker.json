@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-29T16:20:12.938Z",
+ "generatedAt": "2026-12-29T17:03:37.870Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 505,
+   "items": 506,
    "byType": {
     "digest": 96,
-    "quote": 409
+    "quote": 410
    },
-   "latestTimestamp": "2026-12-29T15:20:05.000Z",
-   "updatedAt": "2026-12-29T16:20:12.938Z"
+   "latestTimestamp": "2026-12-29T15:46:00.000Z",
+   "updatedAt": "2026-12-29T17:03:37.870Z"
   },
   {
    "key": "instagram",
@@ -233,36 +233,70 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-29T15:20:05.000Z",
+   "timestamp": "2026-12-29T15:46:00.000Z",
    "members": [
     "quote-09aa99f10e4e8d",
     "quote-8899d3be964a0e",
+    "quote-bbedd4cd65ee3e",
     "quote-cf93e080136596"
    ],
-   "memberHash": "370578d5f67e6292",
-   "digestedAt": "2026-12-29T15:36:21.543Z",
+   "memberHash": "e79b9b58fda84379",
+   "digestedAt": "2026-12-29T16:36:44.607Z",
    "blocks": [
     {
+     "label": "on Jannik Sinner's comeback from knee surgery",
+     "text": "It's a long absence, nearly a year. I'm not sure how serious the injury really is, and that's information only they know. From what I see on the Internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back. A knee injury is a delicate thing, especially in a dynamic sport like tennis, where you often change direction.",
+     "from": [
+      "quote-bbedd4cd65ee3e",
+      "quote-8899d3be964a0e"
+     ]
+    },
+    {
      "label": "on Zverev deserving the world number one ranking",
-     "text": "He has played exceptional tennis over the last twelve months and deserves to be world number one. He has won two Grand Slam titles, he is there and he deserves to be there. Please, drop this discussion. He is number one for a reason.",
+     "text": "He has played exceptional tennis over the last twelve months and deserves to be world number one. Please, drop this discussion. He is number one for a reason. He has won two Grand Slam titles, he is there and he deserves to be there.",
      "from": [
       "quote-cf93e080136596",
       "quote-09aa99f10e4e8d"
      ]
-    },
-    {
-     "label": "on Sinner's right knee surgery and comeback",
-     "text": "I'm not sure how serious the injury really is, and that's information only they know. From what I see on the internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back.",
-     "from": [
-      "quote-8899d3be964a0e"
-     ]
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "f4d82debbeca24f5",
+   "sourceHash": "782b887a56ff8e4e",
    "publishedAt": "2026-12-29T14:42:46.399Z",
-   "revisedAt": "2026-12-29T16:20:12.938Z",
-   "revision": 1,
+   "revisedAt": "2026-12-29T17:03:37.870Z",
+   "revision": 2,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-bbedd4cd65ee3e",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T15:46:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's a long absence, nearly a year. I don't know exactly how serious his injury is. There's speculation on the Internet, but his comeback looks like it will be very difficult. A knee injury is a delicate thing, especially in a dynamic sport like tennis, where you often change direction",
+   "originalText": "C’est une longue absence, près d’un an. Je ne sais pas exac­te­ment quelle est la gravité de sa bles­sure. Il y a des spécu­la­tions sur Internet, mais son retour s’annonce très diffi­cile. Une bles­sure au genou, c’est délicat, surtout dans un sport dyna­mique comme le tennis, où l’on change souvent de direc­tion",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/novak-djokovic-previent-jannik-sinner-son-retour-sannonce-tres-difficile",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Jannik Sinner's comeback from knee surgery",
+   "setting": "in his press conference after beating Zverev at Six Kings Slam",
+   "sourceHash": "39c90b8bbe7162bb",
+   "publishedAt": "2026-12-29T17:03:37.870Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1532,40 +1566,6 @@
    "settingTried": true,
    "sourceHash": "1c9cdb901f4882a2",
    "publishedAt": "2026-12-27T16:57:01.044Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-f24fb282fb5383",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-27T15:29:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "In these conditions it is very hard to find winners, especially when the balls are new, … Daniil was very solid in defence, but I managed to make a mental shift.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Sky Sports",
-   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13627869/six-kings-slam-alexander-zverev-sets-up-novak-djokovic-semi-final-lorenzo-musetti-to-face-carlos-alcaraz",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his win over Medvedev in Riyadh",
-   "setting": "in his on-court interview after beating Medvedev at Six Kings Slam",
-   "sourceHash": "e17d385ea74eeb6d",
-   "publishedAt": "2026-12-27T20:34:28.208Z",
-   "revisedAt": "2026-12-28T00:05:21.386Z",
-   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   }
  ]
