@@ -6005,7 +6005,7 @@
     },
     "12187599": {
       "fixtureId": "id1203834177329636",
-      "mappedAt": "2026-12-28T23:45:38Z",
+      "mappedAt": "2026-12-30T12:33:32Z",
       "orient": "same",
       "p1": "D. Prizmic",
       "p2": "A. Shevchenko",
@@ -6014,7 +6014,7 @@
     },
     "12187600": {
       "fixtureId": "id1203834177333472",
-      "mappedAt": "2026-12-28T23:45:38Z",
+      "mappedAt": "2026-12-30T12:33:32Z",
       "orient": "same",
       "p1": "H. Hurkacz",
       "p2": "J. Kym",
@@ -6137,7 +6137,7 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.91,
+      "observedSpanDays": 78.96,
       "projectedTtlUnitsPerDay": 0.7,
       "runs": 400,
       "spentRuns": 137,
@@ -6146,17 +6146,6 @@
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-12T12:32:35Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 1,
-        "ttlBit": false,
-        "unmapped": 1,
-        "upcoming": 9
-      },
       {
         "at": "2026-10-12T13:31:15Z",
         "fixturesUnitsSpent": 0,
@@ -10545,9 +10534,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 14
+      },
+      {
+        "at": "2026-12-30T12:33:32Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 2,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 2,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 14
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-30T01:01:06Z"
+  "updatedAt": "2026-12-30T12:33:32Z"
 }
