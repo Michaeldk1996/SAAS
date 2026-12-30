@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T13:09:12.235Z",
+ "updatedAt": "2026-12-30T13:55:33.855Z",
  "items": [
   {
    "id": "digest-6f0605d7cb5c3b",
@@ -18,49 +18,82 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-30T12:37:54.000Z",
+   "timestamp": "2026-12-30T13:13:48.000Z",
    "members": [
     "quote-3c5294236442f3",
+    "quote-499a3b458f0b13",
     "quote-5336cca8e41393",
     "quote-64b1ac94e00f02"
    ],
-   "memberHash": "1f4da008a469d0b0",
-   "digestedAt": "2026-12-30T12:47:28.097Z",
+   "memberHash": "d2e781dbba573c86",
+   "digestedAt": "2026-12-30T13:18:19.154Z",
    "blocks": [
     {
+     "label": "on Jannik Sinner's knee injury",
+     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back.",
+     "from": [
+      "quote-499a3b458f0b13",
+      "quote-5336cca8e41393"
+     ]
+    },
+    {
      "label": "on his playing schedule for the coming season",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events … I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
+     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
      "from": [
       "quote-64b1ac94e00f02"
      ]
     },
     {
-     "label": "on the challenge for Jannik to come back",
-     "text": "For Jannik it will be a big challenge to come back.",
-     "from": [
-      "quote-5336cca8e41393"
-     ]
-    },
-    {
-     "label": "on Marco knowing his body",
-     "text": "Marco knows my body well, we are friends.",
-     "from": [
-      "quote-5336cca8e41393"
-     ]
-    },
-    {
-     "label": "on the Six Kings Slam winner's prize money",
+     "label": "on the Six Kings Slam prize money",
      "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
      "from": [
       "quote-3c5294236442f3"
      ]
+    },
+    {
+     "label": "on his relationship with Marco",
+     "text": "Marco knows my body well, we are friends.",
+     "from": [
+      "quote-5336cca8e41393"
+     ]
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "8c062375e7735a4d",
+   "sourceHash": "8e0cbfb57851fc16",
    "publishedAt": "2026-12-30T12:44:18.747Z",
-   "revisedAt": "2026-12-30T13:09:12.235Z",
-   "revision": 1
+   "revisedAt": "2026-12-30T13:55:33.855Z",
+   "revision": 2
+  },
+  {
+   "id": "quote-499a3b458f0b13",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T13:13:48.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction, … We are talking about one of the most important joints in our body. And today’s tennis is very physical, extremely demanding.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/his-return-will-certainly-be-a-great-challenge-djokovic-worried-about-sinners-knee-calls-for-a-calendar-review-868586.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Jannik Sinner's knee injury",
+   "setting": "in a video at the Six Kings Slam in Riyadh",
+   "sourceHash": "29b35f1600907e27",
+   "publishedAt": "2026-12-30T13:55:33.855Z"
   },
   {
    "id": "quote-5336cca8e41393",
