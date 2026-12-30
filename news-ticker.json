@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-30T04:10:23.607Z",
+ "generatedAt": "2026-12-30T04:32:54.767Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 90,
+   "byType": {
+    "instagram": 90
+   },
+   "latestTimestamp": "2026-12-30T02:33:50+0000",
+   "updatedAt": "2026-12-30T04:32:54.767Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -12,19 +24,7 @@
     "quote": 412
    },
    "latestTimestamp": "2026-12-29T15:46:00.000Z",
-   "updatedAt": "2026-12-30T04:10:23.607Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 89,
-   "byType": {
-    "instagram": 89
-   },
-   "latestTimestamp": "2026-12-29T09:43:49+0000",
-   "updatedAt": "2026-12-29T11:14:48.265Z"
+   "updatedAt": "2026-12-30T04:32:54.767Z"
   },
   {
    "key": "injuries",
@@ -219,6 +219,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18661762972063090",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "1972",
+   "player": "Nishioka",
+   "timestamp": "2026-12-30T02:33:50+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Thank you for giving wildcards to players every year. Last year I earned ATP points in doubles, so this year I want to do it in singles too!!",
+   "originalText": "uchiyama_cup yasutaka0805 yoshiscup \n毎年選手へのWCありがとうございます😊昨年はダブルスでATPポイントを獲得したので、今年はシングルスでも！！\n#uchiyamacup #内山靖崇　#yoshiscup #西岡良仁",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhjliPBuuzS/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "59f9c3026a127bc1",
+   "publishedAt": "2026-12-30T04:32:54.767Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "digest-fc55b8a7a46c73",
    "type": "digest",
@@ -690,17 +710,10 @@
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On his close friendship with Gael",
-   "alsoReportedBy": [
-    {
-     "sourceName": "TennisUpToDate",
-     "sourceUrl": "https://tennisuptodate.com/atp/world-no-6-masters-1000-champion-but-no-grand-slam-quarter-final-the-curious-case-of-arthur-fils",
-     "language": "en"
-    }
-   ],
-   "sourceHash": "e50cc7e4c53b5d03",
+   "sourceHash": "b110f20b596b78e9",
    "publishedAt": "2026-12-29T18:43:10.771Z",
-   "revisedAt": "2026-12-30T04:10:23.607Z",
-   "revision": 1,
+   "revisedAt": "2026-12-30T04:32:54.767Z",
+   "revision": 2,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1550,38 +1563,6 @@
    "topic": "On his record against Novak Djokovic",
    "setting": "after beating Ruud at the Six Kings Slam in Riyadh",
    "sourceHash": "1258593b6194f52f",
-   "publishedAt": "2026-12-27T22:20:54.745Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-f3bdae5b006795",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-27T21:28:42.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "For the 27th of December, it was a pretty good match, … The conditions here are quite slow, so I think there was a bit more back and forth than usually when we play. But I’m happy to be through, happy to be in the semi-finals and to play the great Novak Djokovic tomorrow.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/zverev-beats-ruud-and-sets-up-six-kings-slam-semi-final-with-djokovic-868544.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his quarter-final win over Ruud",
-   "setting": "in his on-court interview after beating Ruud in Riyadh",
-   "sourceHash": "3167721c1dc03c96",
    "publishedAt": "2026-12-27T22:20:54.745Z",
    "file": "news-ticker/tour-2026.json"
   }
