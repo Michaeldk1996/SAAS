@@ -1,96 +1,6 @@
 {
  "runs": [
   {
-   "at": "2026-12-22T04:34:40.479Z",
-   "activeTournaments": [],
-   "tournaments": [
-    {
-     "name": "ATP Tour",
-     "key": "tour",
-     "sources": [],
-     "fromOutlets": 3,
-     "counts": {
-      "candidates": 3,
-      "droppedNotVerbatim": 0,
-      "droppedNoPlayer": 0,
-      "droppedAmbiguous": 0,
-      "notTranslatedNoKey": 0,
-      "notTranslatedApiError": 0,
-      "droppedTranslationCheck": 0,
-      "droppedEnglishExists": 0,
-      "mergedSameQuote": 0,
-      "alreadyHeld": 0,
-      "items": 3,
-      "tokens": {
-       "input": 0,
-       "output": 0
-      },
-      "modelError": null,
-      "retryUrls": 0
-     },
-     "digests": {
-      "cards": 206,
-      "kept": 84,
-      "made": 0,
-      "failed": 0,
-      "waiting": 0,
-      "single": 122
-     },
-     "added": 0,
-     "held": 437,
-     "byCategory": {
-      "Interviews": 329,
-      "Injuries": 24,
-      "Quotes": 84
-     },
-     "finishedMatches": 0,
-     "matchesWithWinnerQuote": 0
-    }
-   ],
-   "newItems": 0,
-   "tokens": {
-    "input": 0,
-    "output": 0
-   },
-   "press": {
-    "matchesLookedUp": 0,
-    "answers": 0
-   },
-   "ttvInbox": {
-    "held": 106,
-    "routed": 0
-   },
-   "atpInbox": {
-    "held": 58,
-    "routed": 3
-   },
-   "outlets": {
-    "read": 131,
-    "withCandidates": 0,
-    "blocked": [
-     "El Deber: the site refuses a plain request",
-     "Opinión: the site refuses a plain request",
-     "Tenniskafe: the site refuses a plain request",
-     "TenisovySvet.cz: the site refuses a plain request",
-     "The Standard: the site refuses a plain request",
-     "The Indian Express: the site refuses a plain request",
-     "The Times of India: the site refuses a plain request",
-     "ESPN México (Tenis): unexpected answer",
-     "Hoy: the site refuses a plain request",
-     "Gulf Times: the site refuses a plain request",
-     "AS (Diario AS): the site refuses a plain request",
-     "Aftonbladet: unexpected answer",
-     "ESPN: unexpected answer"
-    ],
-    "articlesFetched": 0,
-    "paywalled": 0,
-    "unnamed": 0,
-    "byOutlet": []
-   },
-   "rehomed": 0,
-   "alerts": []
-  },
-  {
    "at": "2026-12-22T05:04:59.412Z",
    "activeTournaments": [],
    "tournaments": [
@@ -44956,6 +44866,125 @@
       "language": "it",
       "fetched": 1,
       "candidates": 1
+     }
+    ]
+   },
+   "rehomed": 0,
+   "alerts": []
+  },
+  {
+   "at": "2026-12-30T14:18:23.467Z",
+   "activeTournaments": [],
+   "tournaments": [
+    {
+     "name": "ATP Tour",
+     "key": "tour",
+     "sources": [],
+     "fromOutlets": 8,
+     "counts": {
+      "candidates": 8,
+      "droppedNotVerbatim": 0,
+      "droppedNoPlayer": 0,
+      "droppedAmbiguous": 0,
+      "notTranslatedNoKey": 0,
+      "notTranslatedApiError": 0,
+      "droppedTranslationCheck": 1,
+      "droppedEnglishExists": 0,
+      "mergedSameQuote": 0,
+      "alreadyHeld": 0,
+      "items": 7,
+      "tokens": {
+       "input": 2633,
+       "output": 999
+      },
+      "modelError": null,
+      "retryUrls": 0,
+      "topicsAdded": 4
+     },
+     "digests": {
+      "cards": 247,
+      "kept": 97,
+      "made": 1,
+      "failed": 0,
+      "waiting": 0,
+      "single": 149
+     },
+     "added": 1,
+     "held": 516,
+     "byCategory": {
+      "Injuries": 31,
+      "Interviews": 387,
+      "Quotes": 98
+     },
+     "finishedMatches": 0,
+     "matchesWithWinnerQuote": 0
+    }
+   ],
+   "newItems": 1,
+   "tokens": {
+    "input": 3824,
+    "output": 1338
+   },
+   "press": {
+    "matchesLookedUp": 0,
+    "answers": 0
+   },
+   "ttvInbox": {
+    "held": 106,
+    "routed": 0
+   },
+   "atpInbox": {
+    "held": 47,
+    "routed": 6
+   },
+   "outlets": {
+    "read": 131,
+    "withCandidates": 1,
+    "blocked": [
+     "El Deber: the site refuses a plain request",
+     "Opinión: the site refuses a plain request",
+     "Tenniskafe: the site refuses a plain request",
+     "TenisovySvet.cz: the site refuses a plain request",
+     "The Standard: the site refuses a plain request",
+     "The Indian Express: the site refuses a plain request",
+     "The Times of India: the site refuses a plain request",
+     "ESPN México (Tenis): unexpected answer",
+     "Hoy: the site refuses a plain request",
+     "Gulf Times: the site refuses a plain request",
+     "Aftonbladet: unexpected answer",
+     "ESPN: unexpected answer"
+    ],
+    "articlesFetched": 5,
+    "paywalled": 0,
+    "unnamed": 15,
+    "byOutlet": [
+     {
+      "outlet": "tennisnet.com",
+      "country": "Austria",
+      "language": "de",
+      "fetched": 2,
+      "candidates": 2
+     },
+     {
+      "outlet": "We Love Tennis",
+      "country": "France",
+      "language": "fr",
+      "fetched": 1,
+      "candidates": 0
+     },
+     {
+      "outlet": "Tennis Actu",
+      "country": "France",
+      "language": "fr",
+      "fetched": 1,
+      "candidates": 0
+     },
+     {
+      "outlet": "TennisUpToDate",
+      "country": "INT",
+      "language": "en",
+      "fetched": 1,
+      "candidates": 0
      }
     ]
    },
