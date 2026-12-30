@@ -272,6 +272,64 @@ test('pipeline: extractOddsShards writes chart beside books, indexes a chart-onl
   } finally { process.chdir(cwd); }
 });
 
+test('chart-only start uses a unique, current fixture mapping without refreshing prices', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ten295-'));
+  const cwd = process.cwd();
+  try {
+    process.chdir(dir);
+    const run = new Function('fs', 'console', `
+      const writeJsonAtomic = (f, o) => fs.writeFileSync(f, JSON.stringify(o));
+      ${constSrc('ODDS_SHARD_DIR', pipe)} ${constSrc('ODDS_INDEX_PATH', pipe)}
+      ${slice('eventKeyOf', pipe)} ${slice('extractOddsShards', pipe)}
+      return extractOddsShards;`)(fsMod, { log() {} });
+    const now = Date.parse('2026-12-30T09:00:00Z');
+    const playerNames = { p1: 'H. Hurkacz', p2: 'J. Kym' };
+    const fixture = { ...playerNames, orient: 'same', fixtureId: 'id123',
+      mappedAt: '2026-12-28T23:45:38Z', startTime: '2027-01-01T10:10:00.000Z' };
+    const chart = { books: { 'Pinnacle +30s': { p1: [['2026-12-29T23:55:00Z', 1.418]],
+      p2: [['2026-12-29T23:55:00Z', 3.13]] } }, meta: {} };
+    const match = { ...playerNames, id: 'upcoming-12187600', live: false, date: '2027-01-01', time: '11:30' };
+    function exportOne(row = {}, movement = {}, extra = []) {
+      run([{ ...match, ...row, oddsMovement: { chart, ...movement } }, ...extra], now);
+      return JSON.parse(rf('odds/12187600.json', 'utf8'));
+    }
+    function map(record = fixture, other = {}) {
+      fsMod.writeFileSync('odds-fixture-map.json', JSON.stringify({
+        schema: 'odds-fixture-map/1', byKey: { '12187600': record, ...other },
+      }));
+    }
+    assert.equal(exportOne().startTime, undefined);
+    fsMod.writeFileSync('odds-fixture-map.json', 'invalid');
+    assert.equal(exportOne().startTime, undefined);
+    map();
+    assert.deepEqual(exportOne(), { eventKey: '12187600', market: 'Match Winner',
+      capturedAt: null, books: {}, chart, startTime: fixture.startTime });
+    const explicit = '2027-01-01T11:11:00Z';
+    assert.equal(exportOne({}, { startTime: explicit }).startTime, explicit);
+    assert.equal(exportOne({}, { fixtureId: 'other' }).startTime, undefined);
+    assert.equal(exportOne({}, {}, [{ id: 'past-12187600' }]).startTime, undefined);
+    for (const row of [{ live: true }, { liveScore: '1-0' }, { live: undefined },
+      { id: 'past-12187600' }, { date: '2027-01-02' }, { startTs: 123 },
+      { p1: 'A. Hurkacz' }, { p2: 'J. Other' }]) {
+      assert.equal(exportOne(row).startTime, undefined, JSON.stringify(row));
+    }
+    for (const change of [{ mappedAt: '2026-12-28T21:00:00Z' }, { mappedAt: '2026-12-30T09:00:01Z' },
+      { startTime: '2027-01-01T10:10:00' }, { startTime: 'invalid' }, { fixtureId: null }, { orient: 'unknown' }]) {
+      map({ ...fixture, ...change });
+      assert.equal(exportOne().startTime, undefined, JSON.stringify(change));
+    }
+    map(fixture, { '222': fixture });
+    assert.equal(exportOne().startTime, undefined);
+    map({ ...fixture, startTime: '2026-12-30T08:59:59Z' });
+    assert.equal(exportOne({ date: '2026-12-30' }).startTime, undefined);
+    map({ ...fixture, orient: 'swap', startTime: '2026-12-31T23:30:00Z' });
+    assert.equal(exportOne().startTime, '2026-12-31T23:30:00Z');
+  } finally {
+    process.chdir(cwd);
+    fsMod.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('model display gate (founder card f8b311c9): "Match in play." flips at the REAL start, not the UTC-read card time', () => {
   const gate = slice('renderEdgeModel');
   assert.ok(gate.includes('const startMsGate = m ? aOddsStartMs(m) : NaN;'), 'the gate reads aOddsStartMs');

@@ -5181,8 +5181,53 @@ function eventKeyOf(m) {
   const i = id.indexOf('-');
   return i >= 0 ? id.slice(i + 1) : id;
 }
-function extractOddsShards(matches) {
+function extractOddsShards(matches, now = Date.now()) {
   fs.mkdirSync(ODDS_SHARD_DIR, { recursive: true });
+  // Chart-only exports can omit the fixture clock when no legacy book was
+  // refreshed. Read the existing Oddspapi join once. Never infer a kickoff
+  // from the board's wall clock, or treat a mapping as a price check.
+  let fixtures = {};
+  try {
+    const map = JSON.parse(fs.readFileSync('odds-fixture-map.json', 'utf8'));
+    if (map?.schema === 'odds-fixture-map/1' && map.byKey && typeof map.byKey === 'object'
+        && !Array.isArray(map.byKey)) fixtures = map.byKey;
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.log('Skipping invalid odds fixture map.');
+  }
+  const eventCounts = new Map(), fixtureCounts = new Map();
+  for (const row of matches) {
+    const key = eventKeyOf(row);
+    eventCounts.set(key, (eventCounts.get(key) || 0) + 1);
+  }
+  for (const row of Object.values(fixtures)) {
+    const id = row?.fixtureId;
+    if (id) fixtureCounts.set(id, (fixtureCounts.get(id) || 0) + 1);
+  }
+  const boardDay = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+  });
+  function utcTime(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$/.test(value)) return NaN;
+    const ms = Date.parse(value);
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 19) === value.slice(0, 19) ? ms : NaN;
+  }
+  function mappedStart(m, ek, om) {
+    if (!/^\d+$/.test(ek) || m.id !== 'upcoming-' + ek || eventCounts.get(ek) !== 1
+        || m.live !== false || m.liveScore || m.liveStatus || m.liveGameScore || m.liveServer
+        || m.finalScore || m.finishedAt || m.retired || m.walkover || m.interrupted
+        || m.startTs != null || m.startTime != null || om.startTime != null) return;
+    const rec = fixtures[ek];
+    // The map records p1 and p2 in board order even for a reversed book.
+    if (!rec || typeof rec.fixtureId !== 'string' || !rec.fixtureId.trim()
+        || fixtureCounts.get(rec.fixtureId) !== 1 || !['same', 'swap'].includes(rec.orient)
+        || (om.fixtureId != null && om.fixtureId !== rec.fixtureId)
+        || !m.p1 || !m.p2 || m.p1 === m.p2 || rec.p1 !== m.p1 || rec.p2 !== m.p2) return;
+    const age = now - utcTime(rec.mappedAt);
+    const start = utcTime(rec.startTime);
+    // Same 36-hour hit lifetime as refresh-odds.py. Reject rescheduled dates.
+    if (age >= 0 && age < 36 * 3600000 && start > now && boardDay.format(start) === m.date) return rec.startTime;
+  }
+  let recovered = 0, missing = 0;
   const index = [];
   const bestPoints = new Map();
   let bytes = 0, points = 0;
@@ -5223,6 +5268,13 @@ function extractOddsShards(matches) {
     // Oddspapi fixture's own UTC start rides along, so the Odds tab can cut a card that has no
     // card-state start at a real instant rather than the account-zone schedule. Additive only.
     if (om && typeof om.startTime === 'string' && om.startTime) shard.startTime = om.startTime;
+    else if (chart && m.live === false && !m.startTs && m.id === 'upcoming-' + ek) {
+      const start = mappedStart(m, ek, om);
+      if (start) {
+        shard.startTime = start;
+        recovered++;
+      } else missing++;
+    }
     writeJsonAtomic(file, shard, true);
     bytes += fs.statSync(file).size;
     points += nPoints;
@@ -5232,6 +5284,7 @@ function extractOddsShards(matches) {
   // and a 404 is not something it can render against (same reasoning as
   // form-index.json / pbp-index.json).
   writeJsonAtomic(ODDS_INDEX_PATH, index, true);
+  if (recovered || missing) console.log(`Upcoming chart start times: ${recovered} recovered from fixture map, ${missing} unresolved.`);
   console.log(`Wrote ${index.length} odds-movement shard(s) to ${ODDS_SHARD_DIR}/ (${points} price points, ${(bytes / 1024).toFixed(0)} KB total, lazy — off the matches.json critical path).`);
 }
 
