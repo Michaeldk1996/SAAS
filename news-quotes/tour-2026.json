@@ -2,8 +2,38 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T12:17:20.817Z",
+ "updatedAt": "2026-12-30T12:47:28.097Z",
  "items": [
+  {
+   "id": "quote-5336cca8e41393",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T12:37:54.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "For Jannik it will be a big challenge to come back … Marco knows my body well, we are friends",
+   "originalText": "Per Jannik sarà una grande sfida tornare … Marco conosce bene il mio corpo, siamo amici",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/30/djokovic-musetti-ha-grande-qualita-sinner-sono-sicuro-che-quando-tornera/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "366c3bc9c06a94d9",
+   "publishedAt": "2026-12-30T12:47:28.097Z",
+   "topicTried": true
+  },
   {
    "id": "quote-64b1ac94e00f02",
    "type": "quote",
@@ -12930,19 +12960,34 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-30T11:50:00.000Z",
+   "timestamp": "2026-12-30T12:37:54.000Z",
    "members": [
     "quote-3c5294236442f3",
+    "quote-5336cca8e41393",
     "quote-64b1ac94e00f02"
    ],
-   "memberHash": "9c9767adb980a0e9",
-   "digestedAt": "2026-12-30T12:17:20.817Z",
+   "memberHash": "1f4da008a469d0b0",
+   "digestedAt": "2026-12-30T12:47:28.097Z",
    "blocks": [
     {
      "label": "on his playing schedule for the coming season",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
+     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events … I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
      "from": [
       "quote-64b1ac94e00f02"
+     ]
+    },
+    {
+     "label": "on the challenge for Jannik to come back",
+     "text": "For Jannik it will be a big challenge to come back.",
+     "from": [
+      "quote-5336cca8e41393"
+     ]
+    },
+    {
+     "label": "on Marco knowing his body",
+     "text": "Marco knows my body well, we are friends.",
+     "from": [
+      "quote-5336cca8e41393"
      ]
     },
     {
