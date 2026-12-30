@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-30T22:29:19.623Z",
+ "generatedAt": "2026-12-30T23:19:04.713Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 522,
+   "items": 526,
    "byType": {
-    "digest": 99,
-    "quote": 423
+    "digest": 100,
+    "quote": 426
    },
-   "latestTimestamp": "2026-12-30T21:28:03.000Z",
-   "updatedAt": "2026-12-30T22:29:19.623Z"
+   "latestTimestamp": "2026-12-30T22:49:42.032Z",
+   "updatedAt": "2026-12-30T23:19:04.713Z"
   },
   {
    "key": "instagram",
@@ -220,6 +220,48 @@
  ],
  "latest": [
   {
+   "id": "digest-30f800266c0501",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2849",
+   "player": "L. Musetti",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-30T22:49:42.032Z",
+   "members": [
+    "quote-822ec5d13530fe",
+    "quote-af34c80163524c"
+   ],
+   "memberHash": "149f32fd58e0f13a",
+   "digestedAt": "2026-12-30T22:52:25.573Z",
+   "blocks": [
+    {
+     "label": "on playing the best tennis of his life",
+     "text": "I came here as an underdog. Tonight I played the best tennis of my life, especially the first two sets.",
+     "from": [
+      "quote-822ec5d13530fe"
+     ]
+    },
+    {
+     "label": "on Djokovic as his inspiration for next season",
+     "text": "I take him, Djokovic, as an inspiration for next season.",
+     "from": [
+      "quote-af34c80163524c"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "0b85eaf1c07688e9",
+   "publishedAt": "2026-12-30T23:19:04.713Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "digest-6f0605d7cb5c3b",
    "type": "digest",
    "version": 1,
@@ -233,66 +275,157 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-30T21:28:03.000Z",
+   "timestamp": "2026-12-30T22:49:42.032Z",
    "members": [
     "quote-29639f86edcca7",
     "quote-3c5294236442f3",
     "quote-499a3b458f0b13",
     "quote-5336cca8e41393",
     "quote-64b1ac94e00f02",
+    "quote-cc4e370c786722",
     "quote-fc7705acac7af6"
    ],
-   "memberHash": "7e9e47cf2237f23a",
-   "digestedAt": "2026-12-30T21:52:21.072Z",
+   "memberHash": "bdf3cab853509040",
+   "digestedAt": "2026-12-30T22:52:25.573Z",
    "blocks": [
     {
-     "label": "on facing Musetti in the Six Kings Slam final",
-     "text": "It will be a tough challenge, Musetti has great qualities.",
+     "label": "after his Six Kings slam final loss",
+     "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We played almost three hours; it felt like a Grand Slam final, to be honest. He played some terrific tennis, particularly when it mattered.",
+     "from": [
+      "quote-cc4e370c786722"
+     ]
+    },
+    {
+     "label": "on Sinner's knee injury and comeback",
+     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back. Marco knows my body well; we are friends.",
+     "from": [
+      "quote-499a3b458f0b13",
+      "quote-5336cca8e41393"
+     ]
+    },
+    {
+     "label": "on his schedule for the coming season",
+     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels. I can't wait to get back on the courts.",
+     "from": [
+      "quote-64b1ac94e00f02",
+      "quote-29639f86edcca7"
+     ]
+    },
+    {
+     "label": "on facing Musetti in the Six Kings slam final",
+     "text": "It will be a tough challenge. Musetti has great qualities.",
      "from": [
       "quote-fc7705acac7af6"
      ]
     },
     {
-     "label": "on the Six Kings Slam winner's prize money",
+     "label": "on the Six Kings slam prize money",
      "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
      "from": [
       "quote-3c5294236442f3"
      ]
-    },
-    {
-     "label": "on Jannik Sinner's knee injury",
-     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding.",
-     "from": [
-      "quote-499a3b458f0b13"
-     ]
-    },
-    {
-     "label": "on Sinner's comeback and reuniting with Marco Panichi",
-     "text": "For Jannik it will be a big challenge to come back. Marco knows my body well, we are friends.",
-     "from": [
-      "quote-5336cca8e41393"
-     ]
-    },
-    {
-     "label": "on his playing schedule for the coming season",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
-     "from": [
-      "quote-64b1ac94e00f02"
-     ]
-    },
-    {
-     "label": "on starting his 2027 season in Adelaide",
-     "text": "I can't wait to get back on the courts.",
-     "from": [
-      "quote-29639f86edcca7"
-     ]
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "d81074d7f233457b",
+   "sourceHash": "123a94b2a7356dca",
    "publishedAt": "2026-12-30T12:44:18.747Z",
-   "revisedAt": "2026-12-30T22:29:19.623Z",
-   "revision": 4,
+   "revisedAt": "2026-12-30T23:19:04.713Z",
+   "revision": 5,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-822ec5d13530fe",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:49:42.032Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I came here as an underdog. Tonight I played the best tennis of my life, especially the first two sets,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "BBC Sport",
+   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "c9be13c3504ed4f7",
+   "publishedAt": "2026-12-30T23:19:04.713Z",
+   "topic": "On playing the best tennis of his life",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-af34c80163524c",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:49:42.032Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I take him (Djokovic) as an inspiration for next season.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "BBC Sport",
+   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Djokovic as his inspiration for next season",
+   "setting": "after beating Djokovic in the Six Kings Slam final in Riyadh",
+   "sourceHash": "74631812a66a6169",
+   "publishedAt": "2026-12-30T23:19:04.713Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-cc4e370c786722",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:49:42.032Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We almost played three hours, it felt like a grand slam final to be honest. He played some terrific tennis, particularly when it mattered.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "BBC Sport",
+   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his Six Kings Slam final loss",
+   "setting": "after losing to Musetti in the Six Kings Slam final",
+   "sourceHash": "0a107c0463399ab3",
+   "publishedAt": "2026-12-30T23:19:04.713Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1434,147 +1567,6 @@
    "setting": "after beating Zverev in the Six Kings Slam semifinal",
    "sourceHash": "270deb47bf8a63c6",
    "publishedAt": "2026-12-28T22:03:54.372Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "artfact-1980-will-start-his-season-at-brisbane",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "schedule",
-   "playerId": "1980",
-   "player": "zverev",
-   "timestamp": "2026-12-28T20:37:14.000Z",
-   "timestampKind": "published (first article)",
-   "text": "zverev will start his season at Brisbane.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/zverev-loses-to-djokovic-again-the-serbian-beats-the-world-no-1-and-meets-musetti-in-the-six-kings-slam-final-868563.html",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "6dc6d75c26ceae3d",
-   "publishedAt": "2026-12-28T21:40:50.205Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "quote-9300337beb2566",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-28T20:37:14.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "These kind of performances against the number one in the world and the best players in the world are some of the greatest reasons why I still keep on competing, … I’m still pushing myself. Performances like this give me more food, give me more fuel, and remind me of the good old days, and the good new days.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/zverev-loses-to-djokovic-again-the-serbian-beats-the-world-no-1-and-meets-musetti-in-the-six-kings-slam-final-868563.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On why wins over top players keep him competing",
-   "setting": "in his on-court interview after beating Zverev in Riyadh",
-   "sourceHash": "589435cbfb68adb7",
-   "publishedAt": "2026-12-28T21:40:50.205Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18195315589410641",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "412",
-   "player": "De Jong",
-   "timestamp": "2026-12-28T19:20:34+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Highest high and lowest low of my career in '26. See you soon 27",
-   "originalText": "Highest high and lowest low of my career in ‘26. See you soon 27 😁😁😁\n\nbabolat asicstennis mollie ziggosport doubleupsportsmanagement",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhgPWrAFr9U/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "2b2d61ea45dbd83f",
-   "publishedAt": "2026-12-28T22:03:54.372Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-45d071d4976d0d",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2849",
-   "player": "L. Musetti",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-28T18:46:22.000Z",
-   "members": [
-    "quote-1daa97f1114460",
-    "quote-316e4a11bff48f",
-    "quote-6cf55793f4677b",
-    "quote-74475a7af99cbd",
-    "quote-df5f5400bd96ee"
-   ],
-   "memberHash": "aecfd62e4f0a1552",
-   "digestedAt": "2026-12-28T18:55:02.719Z",
-   "blocks": [
-    {
-     "label": "after his win over Medvedev in Riyadh",
-     "text": "It's an honor to be here and compete with the best in the world. I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win.",
-     "from": [
-      "quote-6cf55793f4677b"
-     ]
-    },
-    {
-     "label": "on facing the aura of Alcaraz, Sinner and Djokovic",
-     "text": "When you play a player like Carlos, you feel like on the other side of the net you have someone with an aura. The same if you play against Jannik or Novak: you feel that you have someone who can do everything. So you have to be really careful with the choices you make.",
-     "from": [
-      "quote-df5f5400bd96ee",
-      "quote-74475a7af99cbd"
-     ]
-    },
-    {
-     "label": "on his ambition to beat the top players",
-     "text": "I'm an ambitious guy and an ambitious tennis player who wants to reach more and more. If you want to reach the top, you have to beat the top players, starting from today and starting from this competition.",
-     "from": [
-      "quote-1daa97f1114460"
-     ]
-    },
-    {
-     "label": "on his focus and work on his serve",
-     "text": "Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did. I'm working a lot on my serve. I'm trying to get angles.",
-     "from": [
-      "quote-74475a7af99cbd"
-     ]
-    },
-    {
-     "label": "on the belief his Davis Cup win gave him",
-     "text": "The best thing that I received from the Davis Cup last month is the trust and belief in my game. It doesn't make any sense for me to change my game drastically, because I think my game is tough to play against.",
-     "from": [
-      "quote-316e4a11bff48f"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "acdf95e6e630a822",
-   "publishedAt": "2026-12-28T07:49:55.606Z",
-   "revisedAt": "2026-12-28T19:40:32.607Z",
-   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   }
  ]
