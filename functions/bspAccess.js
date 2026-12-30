@@ -2,9 +2,8 @@
 
 // Keep independent paid terms in a server-only collection. The website and app
 // both consume the same materialized users/{uid}.plan and accessUntil.
-const {planRank: rank} = require('./permissions');
-const tiers = {platinum:'platinum', goldSharp:'sharp', goldSharp90:'sharp'};
-const sameBspPlan = (a,b) => rank(a,'bsp') > 0 && rank(a,'bsp') === rank(b,'bsp');
+const {rank,tiers}=require('./permissions');
+const sameBspPlan=(a,b)=>rank(a,'bsp')>0 && rank(a,'bsp')===rank(b,'bsp');
 const millis = t => t?.toMillis?.() ?? (t instanceof Date ? +t : t);
 const validOwner = owner => typeof owner==='string' && /^[a-zA-Z0-9_-]{1,128}$/.test(owner);
 const validRevision = n => Number.isSafeInteger(n) && n>0;
@@ -24,7 +23,7 @@ function choose(sources, now) {
     (b.end ?? Infinity)-(a.end ?? Infinity) || Number(sa==='bsp')-Number(sb==='bsp'));
   const [source, best] = active[0] || ['free',{plan:'free',end:null}];
   const fallback = best.end && active.slice(1).some(([,s])=>s.end===null || s.end>best.end);
-  return {source, ...best, revisit:fallback ? best.end : null};
+  return {source:source.startsWith('whop_')?'whop':source, ...best, revisit:fallback ? best.end : null};
 }
 function validOrder(data, now) {
   return data && typeof data.program==='string' && Object.hasOwn(tiers,data.program) &&
@@ -36,23 +35,31 @@ function validOrder(data, now) {
 }
 function mergeGrants(existing, profile, event, now) {
   const sources = {...existing?.sources};
+  if(sources.whop && validOwner(profile.whopMembershipId)){
+    sources['whop_'+profile.whopMembershipId]=sources.whop;
+    delete sources.whop;
+  }
+  if (sources.bsp?.plan==='pro') sources.bsp={...sources.bsp,plan:'platinum'};
   // Import any pre-existing Whop, manual or higher-tier access once.
-  if (!existing && profile.planSource!=='bsp' && rank(profile.plan,profile.planSource)) {
-    const key=profile.planSource==='whop' ? 'whop' : 'direct';
+  if (!existing && profile.planSource!=='bsp' && rank(profile.plan)) {
+    const key=profile.planSource==='whop' ?
+      (validOwner(profile.whopMembershipId) ? 'whop_'+profile.whopMembershipId : 'whop') : 'direct';
     sources[key]={plan:profile.plan,end:millis(profile.accessUntil)??null,billing:profile.billing||null};
   }
   if (event.kind==='bsp') {
     const old=sources.bsp;
     // Ordered changes can shorten a term or move from Sharp+ to Sharp.
     // Older, unversioned payments can only increase access.
-    if (event.revision || !old || old.end<event.end || (old.end===event.end && rank(event.plan,'bsp')>rank(old.plan,'bsp'))) {
+    if (event.revision || !old || old.end<event.end || (old.end===event.end && rank(event.plan)>rank(old.plan))) {
       sources.bsp={plan:event.plan,end:event.end,billing:event.billing||'yearly'};
     }
   }
   if (event.kind==='revoke') delete sources.bsp;
   if (event.kind==='whop') {
-    if(event.active) sources.whop={plan:event.plan,end:event.end,billing:event.billing||null};
-    else delete sources.whop;
+    const key=event.membershipId && validOwner(event.membershipId) ? 'whop_'+event.membershipId : 'whop';
+    if(event.active && Number.isSafeInteger(event.end)) sources[key]={plan:event.plan,end:event.end,billing:event.billing||null,variant:event.variant||null,
+      ...(event.cancelAtPeriodEnd?{cancelAtPeriodEnd:true}:{})};
+    else delete sources[key];
   }
   const effective=choose(sources,now);
   return {sources,effective};
@@ -61,6 +68,12 @@ async function sync(db, admin, uid, event, other={}, now=Date.now()) {
   const revoking=event.kind==='revoke';
   const owner=event.kind==='bsp' || revoking ? db.collection('bspBindings').doc(event.owner) : null;
   return db.runTransaction(async tx=>{
+    const whop=event.kind==='whop' && validOwner(event.membershipId) ?
+      db.collection('whopBindings').doc(event.membershipId) : null;
+    const binding=whop && await tx.get(whop);
+    const whopOwner=binding && binding.get('uid');
+    if(binding && event.updatedAt && binding.get('updatedAt')>event.updatedAt) return {status:'stale'};
+    if(whopOwner && whopOwner!==uid) return {status:'review'};
     const bound=owner && await tx.get(owner);
     if (bound && outdated(bound,event.revision,revoking)) return {status:'stale'};
     const linked=bound?.get('uid');
@@ -89,6 +102,23 @@ async function sync(db, admin, uid, event, other={}, now=Date.now()) {
     }
     const {sources,effective}=mergeGrants(old,member.data()||{},event,now);
     const del=admin.firestore.FieldValue.delete();
+    if(whop) {
+      tx.set(whop,{uid:target,updatedAt:event.updatedAt||binding.get('updatedAt')||0});
+    }
+    // A canceled quarterly term can outlast a shortened annual term. Keep
+    // paid access through the longer term, but show the renewing subscription.
+    const primary=Object.entries(sources).filter(([k,v])=>k.startsWith('whop_') && v?.end>now && rank(v.plan)>0)
+      .sort(([,a],[,b])=>rank(b.plan)-rank(a.plan) ||
+        Number(!!a.cancelAtPeriodEnd)-Number(!!b.cancelAtPeriodEnd) || b.end-a.end)[0];
+    if(primary) {
+      const [key,term]=primary,mid=key.slice(5);
+      if(whop && mid!==event.membershipId) other={whopMembershipId:mid};
+      else other={...other,whopMembershipId:mid};
+      if(effective.source==='whop' && rank(term.plan)===rank(effective.plan)){
+        effective.billing=term.billing;
+        if(term.end<effective.end)effective.revisit=Math.min(term.end,effective.revisit??Infinity);
+      }
+    }
     if(owner) tx.set(owner,{uid:target,...(event.revision ? {revision:event.revision,revoked:revoking} : {})});
     tx.set(access,{sources,owner:event.owner||old?.owner||null,revisit:effective.revisit});
     if (revoking && !member.exists) return {status:'revoked'};

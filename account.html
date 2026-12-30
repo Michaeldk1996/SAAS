@@ -208,6 +208,13 @@
   .btn.neutral:hover{ border-color:var(--sf-border-hover); }
   .btn.danger{ color:var(--sf-neg); border-color:var(--sf-neg); }
   .btn.danger:hover{ background:color-mix(in srgb, var(--neg) 8%, transparent); }
+  #planActs{flex-wrap:wrap;gap:8px}
+  #changeReview{border-top:1px solid var(--edge-6);margin-top:16px;padding-top:16px;font-size:14px;line-height:1.6}
+  #changeReview p{margin:12px 0;max-width:60ch}
+  #changeReview .btn{margin:4px 8px 4px 0;white-space:normal}
+  .change-summary{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:12px 0;font-variant-numeric:tabular-nums}
+  .change-summary dd{text-align:right;margin:0;font-weight:650}
+  @media(max-width:520px){#planActs .btn{width:100%;white-space:normal} .change-summary{font-size:13px}}
   .btn:disabled{ opacity:0.42; cursor:not-allowed; }
   .btn:disabled:hover{ border-color:var(--edge-6); background:transparent; }
   .btn.danger:disabled:hover{ border-color:var(--sf-neg); }
@@ -488,6 +495,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       </div>
       <div class="plan-acts" id="planActs"></div>
     </div>
+    <div id="changeReview" hidden aria-live="polite"></div>
   </div>
 
   <!-- PREFERENCES -->
@@ -549,14 +557,14 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   </div>
 
   <div class="ac-two">
-  <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp+ — the member's bookmakers and drop size, sent to his Telegram -->
+  <!-- DROPPING ODDS ALERTS (owner 2026-12-07): Sharp — the member's bookmakers and drop size, sent to his Telegram -->
   <div class="card blk tile" id="dropCard">
     <div class="card-h">Dropping odds alerts</div>
     <div id="dropBody"></div>
     <div class="msg" id="dropMsg"></div>
   </div>
 
-  <!-- MTO ALERTS (owner 2026-12-07): Sharp+ — each medical timeout for the tours the member ticks, sent by the same bot -->
+  <!-- MTO ALERTS (owner 2026-12-07): Sharp — each medical timeout for the tours the member ticks, sent by the same bot -->
   <div class="card blk tile" id="mtoCard">
     <div class="card-h">MTO alerts</div>
     <div id="mtoBody"></div>
@@ -638,7 +646,8 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
 <script src="sharp-drops-core.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=plans5"></script>
+<script src="./member-change.js?v=credit6"></script>
 <script>
 (function(){
   var user = null;
@@ -651,10 +660,11 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     }
   });
   var PLAN_META = {
-    platinum: { label:'BSP Platinum', desc:'All 10 Sharp tools, Live Momentum Board and Daily Trading Sheet.' },
-    free: { label:'Free plan', desc:'Live odds and completed results. Sharp includes 10 tools. Syndicate includes all 14, including the Stennisfy Model and Value Bets.' },
-    edge: { label:'Sharp',  desc:'Full access to Stennisfy: daily value picks, sharp-money alerts and the complete Stennisfy model.' },
-    pro:  { label:'Syndicate', desc:'All 14 tools, including the Stennisfy Model and Value Bets.' }
+    free: {label:'Free plan',desc:'Choose Sharp or Syndicate to access the research tools.'},
+    edge: {label:'Sharp',desc:'10 tools including research, intelligence and Telegram alerts.'},
+    platinum: {label:'BSP Platinum',desc:'12 tools including the Live Momentum Board and Daily Trading Sheet.'},
+    syndicate: {label:'Syndicate',desc:'All 14 tools including the Stennisfy Model and Model Value Bets.'},
+    pro: {label:'Syndicate',desc:'All 14 tools including the Stennisfy Model and Model Value Bets.'}
   };
 
   var NOTIF_DEFS = [
@@ -729,8 +739,23 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
       : PLAN_META[user.tier || user.plan] || PLAN_META.free;
     $('planName').textContent = pm.label; $('whoPlan').textContent = pm.label;
     var until = user.accessUntil ? new Date(user.accessUntil).toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) : '';
-    var tier = user.tier || user.plan, ups = user.planSource === 'bsp' || ['pro','platinum'].includes(tier) ? [] : tier === 'edge' ? ['Syndicate'] : ['Sharp', 'Syndicate'];
-    $('planActs').innerHTML = ups.map(function(n, i){ return '<a class="btn'+(i === ups.length-1 ? ' pro' : '')+'" href="https://stennisfy.com/#plans">Upgrade to '+n+'</a>'; }).join('');
+    const actions=$('planActs');
+    window.renderMemberChanges(user,actions,$('changeReview'));
+    if(user.profileLoadFailed || (user.plan==='free' && new URLSearchParams(location.search).get('purchase')==='check')){
+      $('planName').textContent='Check your membership';
+      $('planDesc').textContent=user.profileLoadFailed
+        ? 'We could not load your plan. Check again before starting a payment.'
+        : 'We have not confirmed access yet. Sign in with the email on your Whop receipt. If you have a receipt, please do not pay again.';
+      const retry=document.createElement('button');
+      retry.type='button';retry.className='btn pro';retry.textContent='Check again';
+      retry.onclick=()=>location.reload();actions.append(retry);
+      return;
+    }
+    if(user.plan==='free'){
+      const link=document.createElement('a');
+      link.className='btn pro';link.href='https://stennisfy.com/#plans';link.textContent='See Sharp and Syndicate';
+      actions.append(link);
+    }
     $('planDesc').textContent = pm.desc + (until ? ' Access until ' + until + (user.billing ? ' (' + user.billing + ' plan).' : '.') : '');
   }
 
@@ -1025,7 +1050,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   window.addEventListener('hashchange', function(){ showSec(location.hash); });
 
   /* ---------- boot (protected route) ---------- */
-  Stennisfy.requireAuth('auth.html').then(function(u){
+  const returningFromCheckout=new URLSearchParams(location.search).get('purchase')==='check';
+  const planLink=returningFromCheckout || location.hash==='#sec-plan' || new URLSearchParams(location.search).has('change');
+  const loginPage=planLink ? 'auth.html?return='+(returningFromCheckout?'purchase':'plan') : 'auth.html';
+  Stennisfy.requireAuth(loginPage).then(function(u){
     if(!u) return;
     user = u;
     $('loadwrap').style.display='none';
@@ -1033,12 +1061,22 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     paintChip();
     renderProfile();
     renderPlan();
+    // A payment may finish in a different tab without changing the tier.
+    Stennisfy.onAuthChange(function(next){
+      if(!next || next.uid!==user.uid){ location.reload();return; }
+      if(next.billing!==user.billing || next.planSource!==user.planSource ||
+          next.accessUntil!==user.accessUntil || next.tier!==user.tier){
+        user=next;
+        renderPlan();
+      }
+    });
     renderOdds();
     renderTz();
     renderNotif();
     renderDrop();
     renderMto();
     showSec(location.hash);
+    if(location.hash==='#sec-plan')$('sec-plan').scrollIntoView({block:'center'});
     // Password last-changed: Firebase exposes no password-change timestamp, so
     // the sublabel renders an em dash (never the export's standby "3 months ago").
   });

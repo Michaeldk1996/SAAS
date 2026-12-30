@@ -14,7 +14,7 @@ SITE="$(cd "$SITE" && pwd)"   # absolute: the copies below run from <src>
 cd "$SRC"
 cp bsp-consult-dashboard.html "$SITE/index.html"
 cp bsp-consult-dashboard.html "$SITE/bsp-consult-dashboard.html"
-cp auth.html bsp-login.html account.html funnel.html verify.html auth.js analytics.js "$SITE/"
+cp auth.html bsp-login.html account.html funnel.html verify.html auth.js member-change.js analytics.js "$SITE/"
 mkdir -p "$SITE/assets" && cp assets/logo-dark-transparent.png assets/ring-transparent.png "$SITE/assets/" && cp assets/signin-board.jpg "$SITE/assets/"
 mkdir -p "$SITE/assets/brand" && cp assets/brand/google-g.svg assets/brand/apple-white.png assets/brand/app-store-badge.svg assets/brand/google-play-badge.png "$SITE/assets/brand/"
 mkdir -p "$SITE/assets/books" && cp assets/books/pinnacle.svg assets/books/bet365.svg assets/books/polymarket.png assets/books/bet105.png assets/books/kalshi.png assets/books/superbet.png "$SITE/assets/books/"

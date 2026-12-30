@@ -213,6 +213,21 @@
 
     function qp(name){ var m=new RegExp('[?&]'+name+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1]):null; }
 
+    // The email page lives on a different origin. Remember only a fixed
+    // destination for this tab, never an arbitrary return URL or payment.
+    var planReturn = 'sf-plan-return';
+    function afterCode(){
+      try {
+        var saved = JSON.parse(sessionStorage.getItem(planReturn));
+        sessionStorage.removeItem(planReturn);
+        if (saved && saved.until > Date.now()) {
+          if (saved.view==='purchase') return 'account.html?purchase=check#sec-plan';
+          if (saved.view==='plan') return 'account.html#sec-plan';
+        }
+      } catch (_) {}
+      return './';
+    }
+
     // The email step is the website's sign-in page (founder 2026-11-28; owner 2026-12-12: the old form is deleted, so
     // every host goes there). localhost:8850 serves a copy of the site's pages under /www/.
     var NEW_SIGNIN = location.host === 'localhost:8850' ? '/www/' : 'https://stennisfy.com/';
@@ -282,7 +297,7 @@
       btn.disabled = true; btn.classList.add('loading');
       note.style.color = ''; note.textContent = '';
       Stennisfy.signInWithCode(currentEmail, code)
-        .then(function(){ location.href = './'; })
+        .then(function(){ location.href = afterCode(); })
         .catch(function(err){
           btn.classList.remove('loading'); updateVerify();
           codeInputs().forEach(function(i){ i.classList.add('err'); });
@@ -300,6 +315,10 @@
 
     /* ---------------- init ---------------- */
     (function init(){
+      var view = qp('return');
+      if (view==='plan' || view==='purchase') {
+        try { sessionStorage.setItem(planReturn,JSON.stringify({view:view,until:Date.now()+15*60000})); } catch (_) {}
+      }
       var qe = qp('email'); if (qe) currentEmail = qe;
       goStep(qp('step') === 'code' ? 'code' : 'email');   // owner 2026-12-12: the password step is deleted
     })();

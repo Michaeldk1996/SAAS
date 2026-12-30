@@ -227,7 +227,7 @@
                 if (!_cachedUser || _cachedUser.uid !== fbUser.uid || snap.metadata?.fromCache || snap.metadata?.hasPendingWrites) return;
                 var next = publicUser(fbUser, snap.exists ? snap.data() : {});
                 if (next.tier !== _cachedUser.tier) { global.location.reload(); return; }
-                if (next.accessUntil !== _cachedUser.accessUntil || next.planSource !== _cachedUser.planSource) {
+                if (next.accessUntil !== _cachedUser.accessUntil || next.planSource !== _cachedUser.planSource || next.billing !== _cachedUser.billing) {
                   _cachedUser = next;
                   notifyAuth(next);
                 }
@@ -289,6 +289,7 @@
   }
   function activeRank(data, now) {
     const source = data.planSource, raw = data.accessUntil;
+    if(source==='free')return 0;
     if (raw == null) {
       if (source === 'bsp' || source === 'whop') return 0;
     } else {
@@ -583,6 +584,22 @@
     // currentUser() -> publicUser | null (synchronous; may be null before the
     // first auth-state resolution — use whenAuthReady()/onAuthChange() to await).
     currentUser: function () { return _cachedUser; },
+
+    membershipChange: async function(body,expectedUid) {
+      const user=_auth.currentUser;
+      if(!user || !_cachedUser || _cachedUser.uid!==user.uid || expectedUid&&expectedUid!==user.uid)throw Error('Sign in again to continue.');
+      if(!user.emailVerified)throw Error('Verify your email before changing plans.');
+      const token=await user.getIdToken();
+      if (_auth.currentUser!==user)throw Error('Account changed.');
+      const res=await fetch('https://us-central1-tennis-edge-75cd9.cloudfunctions.net/changeMembership',{
+        method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+        cache:'no-store',redirect:'error',body:JSON.stringify(body)
+      });
+      const reply=await res.json();
+      if(!res.ok)throw Object.assign(Error(reply.error||'Cannot confirm your plan right now.'),{status:res.status});
+      if (_auth.currentUser!==user)throw Error('Account changed.');
+      return reply;
+    },
 
     // authResolved() -> bool: has the first auth-state settled yet?
     authResolved: function () { return _authResolved; },

@@ -13,6 +13,7 @@ function planRank(plan, source) {
 }
 function activeRank(data, now) {
   const source = data.planSource, raw = data.accessUntil;
+  if(source==='free')return 0;
   if (raw == null) {
     if (source === 'bsp' || source === 'whop') return 0;
   } else {
@@ -29,4 +30,5 @@ const plans = [[],sharp,platinum,syndicate].map(Object.freeze);
 function features(data, now=Date.now()) {
   return plans[activeRank(data || {}, now)];
 }
-module.exports={planRank,activeRank,features};
+const tiers=Object.freeze({goldSharp:'sharp',goldSharp90:'sharp',platinum:'platinum'});
+module.exports={planRank,rank:planRank,activeRank,features,tools:plans[3],tiers};
