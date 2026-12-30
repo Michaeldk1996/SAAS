@@ -136,7 +136,9 @@ check('CONTROL: Sharp and legacy Sharp+ both qualify',
 // Account settings card (owner 2026-12-07): wiring, no browser
 const acct = fs.readFileSync(new URL('../account.html', import.meta.url), 'utf8');
 check('account.html loads the core before auth.js (auth.js cleans the save with it)',
-  acct.indexOf('<script src="sharp-drops-core.js"></script>') > 0 && acct.indexOf('<script src="sharp-drops-core.js"></script>') < acct.indexOf('<script src="auth.js"></script>'));
+  acct.indexOf('<script src="sharp-drops-core.js"></script>') > 0 && acct.indexOf('<script src="sharp-drops-core.js"></script>') < acct.search(/<script src="auth\.js(?:\?v=[a-zA-Z0-9_-]+)?"><\/script>/));
+check('account loads payment review after auth.js',
+  acct.search(/<script src="\.\/member-change\.js(?:\?v=[a-zA-Z0-9_-]+)?"><\/script>/) > acct.search(/<script src="auth\.js(?:\?v=[a-zA-Z0-9_-]+)?"><\/script>/));
 check('the card sits after Notifications and is drawn at boot', acct.indexOf('id="notifList"') < acct.indexOf('id="dropCard"') && /renderNotif\(\);\s*renderDrop\(\);/.test(acct));
 check('the card is for all paid tiers and admins', acct.includes("['edge','platinum'].includes(user.tier)") && /user\.tier === 'pro' \|\| \(cfg\.ADMIN_UIDS \|\| \[\]\)\.indexOf\(user\.uid\) >= 0/.test(acct));
 check('the card lists the core’s books and levels, never its own list', /DC\.DROP_BOOKS/.test(acct) && /DC\.DROP_TIERS/.test(acct));
