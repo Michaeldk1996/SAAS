@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-30T18:25:23.444Z",
+ "generatedAt": "2026-12-30T19:56:32.357Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 520,
+   "items": 521,
    "byType": {
     "digest": 99,
-    "quote": 421
+    "quote": 422
    },
-   "latestTimestamp": "2026-12-30T17:43:18.000Z",
-   "updatedAt": "2026-12-30T18:25:23.444Z"
+   "latestTimestamp": "2026-12-30T18:49:00.000Z",
+   "updatedAt": "2026-12-30T19:56:32.357Z"
   },
   {
    "key": "instagram",
@@ -48,7 +48,7 @@
     "status": 13
    },
    "latestTimestamp": "2026-12-29T01:30:00.000Z",
-   "updatedAt": "2026-12-30T11:15:46.722Z"
+   "updatedAt": "2026-12-30T19:56:32.357Z"
   },
   {
    "key": "8455",
@@ -220,6 +220,90 @@
  ],
  "latest": [
   {
+   "id": "digest-e09832fb7518b1",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-30T18:49:00.000Z",
+   "members": [
+    "quote-3f11f22d647fa6",
+    "quote-989abf929729e4",
+    "quote-e058238569d8c8"
+   ],
+   "memberHash": "17e6ec23283699bd",
+   "digestedAt": "2026-12-30T19:21:23.211Z",
+   "blocks": [
+    {
+     "label": "on how his wrist injury made him better",
+     "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: Let's go, but above all, let's enjoy it. I would say that I am more mature.",
+     "from": [
+      "quote-e058238569d8c8"
+     ]
+    },
+    {
+     "label": "on skipping tournaments to avoid injuries",
+     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
+     "from": [
+      "quote-3f11f22d647fa6"
+     ]
+    },
+    {
+     "label": "on his right knee concern",
+     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
+     "from": [
+      "quote-989abf929729e4"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "606d2176a14616aa",
+   "publishedAt": "2026-12-30T17:40:10.727Z",
+   "revisedAt": "2026-12-30T19:56:32.357Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-e058238569d8c8",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T18:49:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: \"Let's go, but above all, let's enjoy it.\" I would say that I am more mature",
+   "originalText": "Je suis un meilleur joueur qu’a­vant ma bles­sure. Cette bles­sure m’a permis de prendre conscience de ce qui compte vrai­ment pour moi : être en bonne santé, monter sur le terrain et disputer des matchs. L’état d’esprit que j’essaie d’adopter avant chaque match, c’est : « On y va, mais surtout, on va prendre du plaisir’. Je dirais que je suis plus mature",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/carlos-alcaraz-ecrase-alexander-zverev-et-envoie-un-serieux-message-au-reste-du-circuit-je-suis-un-meilleur-joueur-quavant-ma-blessure",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how his wrist injury made him better",
+   "setting": "after beating Zverev in the Six Kings Slam third-place match",
+   "sourceHash": "db1beefb5cae60df",
+   "publishedAt": "2026-12-30T19:56:32.357Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "digest-6f0605d7cb5c3b",
    "type": "digest",
    "version": 1,
@@ -311,48 +395,6 @@
    "settingTried": true,
    "sourceHash": "c36ec9db9ba7d8b5",
    "publishedAt": "2026-12-30T18:25:23.444Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-e09832fb7518b1",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-30T17:03:41.000Z",
-   "members": [
-    "quote-3f11f22d647fa6",
-    "quote-989abf929729e4"
-   ],
-   "memberHash": "afad03b8a70d1cb3",
-   "digestedAt": "2026-12-30T17:19:39.037Z",
-   "blocks": [
-    {
-     "label": "on skipping tournaments to avoid injuries",
-     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
-     "from": [
-      "quote-3f11f22d647fa6"
-     ]
-    },
-    {
-     "label": "on his right knee concern",
-     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
-     "from": [
-      "quote-989abf929729e4"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "1f1c52cb24a8d518",
-   "publishedAt": "2026-12-30T17:40:10.727Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1013,7 +1055,7 @@
     "quote-73d9b6dafa01ca+quote-b7fe4694c49380+quote-510440afcf0a7f+quote-1fcd31b2b90e0e+quote-9fca65db4bd3d1+quote-e01cc88ccf3df9+quote-fd6595077d0123+quote-d52414308975d4+quote-f61adebbdbbe0f+quote-01c122a6ef801f+quote-c4990284beea40+quote-c19f1599437899+quote-23c258e915dd45",
     "mto-12179696-2026-11-18T13:57:32+00:00",
     "quote-0e43b6dd312cfe",
-    "quote-c44df677d11720+quote-6f0911f0accad7+quote-989abf929729e4"
+    "quote-c44df677d11720+quote-6f0911f0accad7+quote-989abf929729e4+quote-e058238569d8c8"
    ],
    "head": "Injury watch, Alcaraz: 4 signs in 6 weeks",
    "lines": [
@@ -1027,10 +1069,10 @@
    "sourceName": "Stennisfy",
    "language": "en",
    "translated": false,
-   "sourceHash": "565437fc9cbbe410",
+   "sourceHash": "bd3f9ebd781ec3a8",
    "publishedAt": "2026-12-09T02:09:32.260Z",
-   "revisedAt": "2026-12-30T11:15:46.722Z",
-   "revision": 4,
+   "revisedAt": "2026-12-30T19:56:32.357Z",
+   "revision": 5,
    "file": "news-ticker/injuries-2026.json"
   },
   {
@@ -1514,38 +1556,6 @@
    "topic": "On facing top players like Alcaraz",
    "setting": "in his on-court interview after beating Alcaraz in Riyadh",
    "sourceHash": "c2f5de17813294e3",
-   "publishedAt": "2026-12-28T19:40:32.607Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-74475a7af99cbd",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-28T18:31:47.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "When you play against someone like Carlos , you feel that on the other side of the net there's someone with an aura, like when you play against Jannik or Novak , someone who can do everything. You have to be careful with the decisions you make. Today I didn't worry at any point, I was focused on what I had to do and on serving well, which is what I did … I'm working a lot on my serve. I'm trying to get angles",
-   "originalText": "Cuando juegas con alguien como Carlos , sientes que al otro lado de la red hay alguien con un aura, como cuando juegas con Jannik o Novak , que lo puede hacer todo. Hay que tener cuidado con las decisiones que tomas. Hoy no me he preocupado en ningún punto, estaba centrado en lo que tenía que hacer y en sacar bien, que es lo que he hecho … Estoy trabajando mucho en el saque. Intento conseguir ángulos",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "AS (Diario AS)",
-   "sourceUrl": "https://as.com/tenis/mas_tenis/tropiezo-millonario-f202612-n/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On facing Alcaraz's aura and his serve",
-   "settingTried": true,
-   "sourceHash": "3a5de2d23b168ae8",
    "publishedAt": "2026-12-28T19:40:32.607Z",
    "file": "news-ticker/tour-2026.json"
   }
