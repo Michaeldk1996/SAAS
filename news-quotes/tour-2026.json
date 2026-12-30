@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T22:52:25.573Z",
+ "updatedAt": "2026-12-30T23:22:38.207Z",
  "items": [
   {
    "id": "quote-822ec5d13530fe",
@@ -95,6 +95,113 @@
    "setting": "after losing to Musetti in the Six Kings Slam final",
    "sourceHash": "0a107c0463399ab3",
    "publishedAt": "2026-12-30T22:52:25.573Z"
+  },
+  {
+   "id": "quote-08d65d9b681ba7",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We almost played three hours; it felt like a Grand Slam final, to be honest. He played some terrific tennis, particularly when it mattered.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Sky Sports",
+   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13628653/six-kings-slam-lorenzo-musetti-beats-novak-djokovic-in-three-set-final-to-win-lucrative-exhibition-event-in-saudi-arabia",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his Six Kings Slam final loss to Musetti",
+   "setting": "after losing the Six Kings Slam final in Saudi Arabia",
+   "alsoReportedBy": [
+    {
+     "sourceName": "BBC Sport",
+     "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
+     "language": "en"
+    }
+   ],
+   "sourceHash": "896f410f47e89cd4",
+   "publishedAt": "2026-12-30T23:22:38.207Z"
+  },
+  {
+   "id": "quote-8d51752f5b9716",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I take him [Djokovic] as an inspiration for next season. I'm not a guy who likes to make predictions; you have to create your own future. He's someone I've faced many times and the score speaks for itself - we are 10-1 to this guy. I learn so much playing against him.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Sky Sports",
+   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13628653/six-kings-slam-lorenzo-musetti-beats-novak-djokovic-in-three-set-final-to-win-lucrative-exhibition-event-in-saudi-arabia",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Djokovic as inspiration for next season",
+   "setting": "after beating Djokovic in the Six Kings Slam final",
+   "sourceHash": "ef53c088873e076d",
+   "publishedAt": "2026-12-30T23:22:38.207Z"
+  },
+  {
+   "id": "quote-e290b8497c5822",
+   "type": "quote",
+   "playerId": "2849",
+   "opponentId": null,
+   "player": "L. Musetti",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T22:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I came here as an underdog. Tonight [Wednesday] I played the best tennis of my life, especially the first two sets,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Sky Sports",
+   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13628653/six-kings-slam-lorenzo-musetti-beats-novak-djokovic-in-three-set-final-to-win-lucrative-exhibition-event-in-saudi-arabia",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his Six Kings Slam final win over Djokovic",
+   "setting": "after beating Djokovic in the Six Kings Slam final",
+   "alsoReportedBy": [
+    {
+     "sourceName": "BBC Sport",
+     "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
+     "language": "en"
+    }
+   ],
+   "sourceHash": "1127cba28163b518",
+   "publishedAt": "2026-12-30T23:22:38.207Z"
   },
   {
    "id": "quote-29639f86edcca7",
@@ -13257,22 +13364,26 @@
    "timestamp": "2026-12-30T22:49:42.032Z",
    "members": [
     "quote-822ec5d13530fe",
-    "quote-af34c80163524c"
+    "quote-8d51752f5b9716",
+    "quote-af34c80163524c",
+    "quote-e290b8497c5822"
    ],
-   "memberHash": "149f32fd58e0f13a",
-   "digestedAt": "2026-12-30T22:52:25.573Z",
+   "memberHash": "39237cadc6e60b98",
+   "digestedAt": "2026-12-30T23:22:38.207Z",
    "blocks": [
     {
-     "label": "on playing the best tennis of his life",
+     "label": "after playing the best tennis of his life",
      "text": "I came here as an underdog. Tonight I played the best tennis of my life, especially the first two sets.",
      "from": [
+      "quote-e290b8497c5822",
       "quote-822ec5d13530fe"
      ]
     },
     {
      "label": "on Djokovic as his inspiration for next season",
-     "text": "I take him, Djokovic, as an inspiration for next season.",
+     "text": "I take him as an inspiration for next season. I'm not a guy who likes to make predictions; you have to create your own future. He's someone I've faced many times and the score speaks for itself: we are 10-1 to this guy. I learn so much playing against him.",
      "from": [
+      "quote-8d51752f5b9716",
       "quote-af34c80163524c"
      ]
     }
@@ -13295,6 +13406,7 @@
    "category": "Quotes",
    "timestamp": "2026-12-30T22:49:42.032Z",
    "members": [
+    "quote-08d65d9b681ba7",
     "quote-29639f86edcca7",
     "quote-3c5294236442f3",
     "quote-499a3b458f0b13",
@@ -13303,26 +13415,33 @@
     "quote-cc4e370c786722",
     "quote-fc7705acac7af6"
    ],
-   "memberHash": "bdf3cab853509040",
-   "digestedAt": "2026-12-30T22:52:25.573Z",
+   "memberHash": "2562af8214b83465",
+   "digestedAt": "2026-12-30T23:22:38.207Z",
    "blocks": [
     {
-     "label": "after his Six Kings slam final loss",
-     "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We played almost three hours; it felt like a Grand Slam final, to be honest. He played some terrific tennis, particularly when it mattered.",
+     "label": "after his Six Kings Slam final loss to Musetti",
+     "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We almost played three hours; it felt like a Grand Slam final, to be honest. He played some terrific tennis, particularly when it mattered.",
      "from": [
+      "quote-08d65d9b681ba7",
       "quote-cc4e370c786722"
      ]
     },
     {
-     "label": "on Sinner's knee injury and comeback",
-     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back. Marco knows my body well; we are friends.",
+     "label": "on facing Musetti in the Six Kings Slam final",
+     "text": "It will be a tough challenge. Musetti has great qualities.",
      "from": [
-      "quote-499a3b458f0b13",
-      "quote-5336cca8e41393"
+      "quote-fc7705acac7af6"
      ]
     },
     {
-     "label": "on his schedule for the coming season",
+     "label": "on the Six Kings Slam winner's prize money",
+     "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
+     "from": [
+      "quote-3c5294236442f3"
+     ]
+    },
+    {
+     "label": "on his schedule and starting the season in Adelaide",
      "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels. I can't wait to get back on the courts.",
      "from": [
       "quote-64b1ac94e00f02",
@@ -13330,17 +13449,18 @@
      ]
     },
     {
-     "label": "on facing Musetti in the Six Kings slam final",
-     "text": "It will be a tough challenge. Musetti has great qualities.",
+     "label": "on Sinner's knee injury and comeback",
+     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back.",
      "from": [
-      "quote-fc7705acac7af6"
+      "quote-499a3b458f0b13",
+      "quote-5336cca8e41393"
      ]
     },
     {
-     "label": "on the Six Kings slam prize money",
-     "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
+     "label": "on reuniting with Marco Panichi",
+     "text": "Marco knows my body well. We are friends.",
      "from": [
-      "quote-3c5294236442f3"
+      "quote-5336cca8e41393"
      ]
     }
    ],
