@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-30T04:32:54.767Z",
+ "generatedAt": "2026-12-30T08:42:18.066Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 510,
+   "byType": {
+    "quote": 413,
+    "digest": 97
+   },
+   "latestTimestamp": "2026-12-30T07:50:52.141Z",
+   "updatedAt": "2026-12-30T08:42:18.066Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -11,19 +24,6 @@
     "instagram": 90
    },
    "latestTimestamp": "2026-12-30T02:33:50+0000",
-   "updatedAt": "2026-12-30T04:32:54.767Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 509,
-   "byType": {
-    "digest": 97,
-    "quote": 412
-   },
-   "latestTimestamp": "2026-12-29T15:46:00.000Z",
    "updatedAt": "2026-12-30T04:32:54.767Z"
   },
   {
@@ -219,6 +219,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-3c5294236442f3",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T07:50:52.141Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize",
+   "originalText": "Det er en stor turnering for alle os deltagere, og naturligvis vil vi alle gerne have fingrene i den store præmie",
+   "language": "da",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "TV 2 Sport",
+   "sourceUrl": "https://sport.tv2.dk/tennis/2026-12-30-i-aften-kan-djokovic-vinde-karrierens-stoerste-pengepraemie",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the Six Kings Slam winner's prize money",
+   "setting": "in his on-court interview after beating Zverev in Riyadh",
+   "sourceHash": "6d00bef9b3d8269b",
+   "publishedAt": "2026-12-30T08:42:18.066Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-18661762972063090",
    "type": "instagram",
@@ -1531,38 +1563,6 @@
    ],
    "model": "claude-opus-5-5",
    "sourceHash": "dd4570ef112ba412",
-   "publishedAt": "2026-12-27T22:20:54.745Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-bb747192874abe",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-27T21:28:42.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I haven’t played him that much, … I played him once this year and he beat me in Beijing.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/zverev-beats-ruud-and-sets-up-six-kings-slam-semi-final-with-djokovic-868544.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his record against Novak Djokovic",
-   "setting": "after beating Ruud at the Six Kings Slam in Riyadh",
-   "sourceHash": "1258593b6194f52f",
    "publishedAt": "2026-12-27T22:20:54.745Z",
    "file": "news-ticker/tour-2026.json"
   }
