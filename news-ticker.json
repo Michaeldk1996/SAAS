@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-30T12:44:18.747Z",
+ "generatedAt": "2026-12-30T13:09:12.235Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 513,
+   "items": 514,
    "byType": {
     "digest": 98,
-    "quote": 415
+    "quote": 416
    },
-   "latestTimestamp": "2026-12-30T11:50:00.000Z",
-   "updatedAt": "2026-12-30T12:44:18.747Z"
+   "latestTimestamp": "2026-12-30T12:37:54.000Z",
+   "updatedAt": "2026-12-30T13:09:12.235Z"
   },
   {
    "key": "instagram",
@@ -233,19 +233,34 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-30T11:50:00.000Z",
+   "timestamp": "2026-12-30T12:37:54.000Z",
    "members": [
     "quote-3c5294236442f3",
+    "quote-5336cca8e41393",
     "quote-64b1ac94e00f02"
    ],
-   "memberHash": "9c9767adb980a0e9",
-   "digestedAt": "2026-12-30T12:17:20.817Z",
+   "memberHash": "1f4da008a469d0b0",
+   "digestedAt": "2026-12-30T12:47:28.097Z",
    "blocks": [
     {
      "label": "on his playing schedule for the coming season",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
+     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events … I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
      "from": [
       "quote-64b1ac94e00f02"
+     ]
+    },
+    {
+     "label": "on the challenge for Jannik to come back",
+     "text": "For Jannik it will be a big challenge to come back.",
+     "from": [
+      "quote-5336cca8e41393"
+     ]
+    },
+    {
+     "label": "on Marco knowing his body",
+     "text": "Marco knows my body well, we are friends.",
+     "from": [
+      "quote-5336cca8e41393"
      ]
     },
     {
@@ -257,8 +272,41 @@
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "e145e77414de1fc3",
+   "sourceHash": "8c062375e7735a4d",
    "publishedAt": "2026-12-30T12:44:18.747Z",
+   "revisedAt": "2026-12-30T13:09:12.235Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-5336cca8e41393",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T12:37:54.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "For Jannik it will be a big challenge to come back … Marco knows my body well, we are friends",
+   "originalText": "Per Jannik sarà una grande sfida tornare … Marco conosce bene il mio corpo, siamo amici",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/30/djokovic-musetti-ha-grande-qualita-sinner-sono-sicuro-che-quando-tornera/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "42fd3ad42370eef5",
+   "publishedAt": "2026-12-30T13:09:12.235Z",
+   "topicTried": true,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1497,38 +1545,6 @@
    "topic": "On his ambition to beat the top players",
    "settingTried": true,
    "sourceHash": "034f087638570f37",
-   "publishedAt": "2026-12-28T07:49:55.606Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-6cf55793f4677b",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-28T06:58:05.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It's an honor to be here and compete with the best in the world … I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy about the win",
-   "originalText": "Es un honor estar aquí y competir con los mejores del mundo … He hecho un buen partido, sólido, ante Medvedev que siempre es peligroso . Pero he sacado bien y mi actitud ha sido muy buena. Estoy feliz por la victoria",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Mundo Deportivo",
-   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261228/1004267355/musetti-millonario-duelo-alcaraz-arabia-partido-duro-carlos-demostrado-mejor-jugador-ultimos-meses-bonito-jugar-leyenda-amigo.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his win over Medvedev in Riyadh",
-   "settingTried": true,
-   "sourceHash": "77425565a3032ad9",
    "publishedAt": "2026-12-28T07:49:55.606Z",
    "file": "news-ticker/tour-2026.json"
   }
