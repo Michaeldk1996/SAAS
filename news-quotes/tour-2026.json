@@ -2,8 +2,39 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T17:50:06.256Z",
+ "updatedAt": "2026-12-30T19:21:23.211Z",
  "items": [
+  {
+   "id": "quote-e058238569d8c8",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T18:49:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: \"Let's go, but above all, let's enjoy it.\" I would say that I am more mature",
+   "originalText": "Je suis un meilleur joueur qu’a­vant ma bles­sure. Cette bles­sure m’a permis de prendre conscience de ce qui compte vrai­ment pour moi : être en bonne santé, monter sur le terrain et disputer des matchs. L’état d’esprit que j’essaie d’adopter avant chaque match, c’est : « On y va, mais surtout, on va prendre du plaisir’. Je dirais que je suis plus mature",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/carlos-alcaraz-ecrase-alexander-zverev-et-envoie-un-serieux-message-au-reste-du-circuit-je-suis-un-meilleur-joueur-quavant-ma-blessure",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how his wrist injury made him better",
+   "setting": "after beating Zverev in the Six Kings Slam third-place match",
+   "sourceHash": "db1beefb5cae60df",
+   "publishedAt": "2026-12-30T19:21:23.211Z"
+  },
   {
    "id": "quote-fc7705acac7af6",
    "type": "quote",
@@ -13104,6 +13135,53 @@
    "topic": "On arriving in Turin after his Paris week"
   },
   {
+   "id": "digest-e09832fb7518b1",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-30T18:49:00.000Z",
+   "members": [
+    "quote-3f11f22d647fa6",
+    "quote-989abf929729e4",
+    "quote-e058238569d8c8"
+   ],
+   "memberHash": "17e6ec23283699bd",
+   "digestedAt": "2026-12-30T19:21:23.211Z",
+   "blocks": [
+    {
+     "label": "on how his wrist injury made him better",
+     "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: Let's go, but above all, let's enjoy it. I would say that I am more mature.",
+     "from": [
+      "quote-e058238569d8c8"
+     ]
+    },
+    {
+     "label": "on skipping tournaments to avoid injuries",
+     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
+     "from": [
+      "quote-3f11f22d647fa6"
+     ]
+    },
+    {
+     "label": "on his right knee concern",
+     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
+     "from": [
+      "quote-989abf929729e4"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
+  },
+  {
    "id": "digest-6f0605d7cb5c3b",
    "type": "digest",
    "version": 1,
@@ -13155,45 +13233,6 @@
      "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events... I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
      "from": [
       "quote-64b1ac94e00f02"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5"
-  },
-  {
-   "id": "digest-e09832fb7518b1",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-30T17:03:41.000Z",
-   "members": [
-    "quote-3f11f22d647fa6",
-    "quote-989abf929729e4"
-   ],
-   "memberHash": "afad03b8a70d1cb3",
-   "digestedAt": "2026-12-30T17:19:39.037Z",
-   "blocks": [
-    {
-     "label": "on skipping tournaments to avoid injuries",
-     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
-     "from": [
-      "quote-3f11f22d647fa6"
-     ]
-    },
-    {
-     "label": "on his right knee concern",
-     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
-     "from": [
-      "quote-989abf929729e4"
      ]
     }
    ],
