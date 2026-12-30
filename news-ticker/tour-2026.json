@@ -2,8 +2,116 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T20:37:52.896Z",
+ "updatedAt": "2026-12-30T22:29:19.623Z",
  "items": [
+  {
+   "id": "digest-6f0605d7cb5c3b",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1905",
+   "player": "N. Djokovic",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-30T21:28:03.000Z",
+   "members": [
+    "quote-29639f86edcca7",
+    "quote-3c5294236442f3",
+    "quote-499a3b458f0b13",
+    "quote-5336cca8e41393",
+    "quote-64b1ac94e00f02",
+    "quote-fc7705acac7af6"
+   ],
+   "memberHash": "7e9e47cf2237f23a",
+   "digestedAt": "2026-12-30T21:52:21.072Z",
+   "blocks": [
+    {
+     "label": "on facing Musetti in the Six Kings Slam final",
+     "text": "It will be a tough challenge, Musetti has great qualities.",
+     "from": [
+      "quote-fc7705acac7af6"
+     ]
+    },
+    {
+     "label": "on the Six Kings Slam winner's prize money",
+     "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
+     "from": [
+      "quote-3c5294236442f3"
+     ]
+    },
+    {
+     "label": "on Jannik Sinner's knee injury",
+     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding.",
+     "from": [
+      "quote-499a3b458f0b13"
+     ]
+    },
+    {
+     "label": "on Sinner's comeback and reuniting with Marco Panichi",
+     "text": "For Jannik it will be a big challenge to come back. Marco knows my body well, we are friends.",
+     "from": [
+      "quote-5336cca8e41393"
+     ]
+    },
+    {
+     "label": "on his playing schedule for the coming season",
+     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
+     "from": [
+      "quote-64b1ac94e00f02"
+     ]
+    },
+    {
+     "label": "on starting his 2027 season in Adelaide",
+     "text": "I can't wait to get back on the courts.",
+     "from": [
+      "quote-29639f86edcca7"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "d81074d7f233457b",
+   "publishedAt": "2026-12-30T12:44:18.747Z",
+   "revisedAt": "2026-12-30T22:29:19.623Z",
+   "revision": 4
+  },
+  {
+   "id": "quote-29639f86edcca7",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T21:28:03.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "can't wait to get back on the courts",
+   "originalText": "hâte de retrouver les courts",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "RTS Sport",
+   "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/lorenzo-musetti-a-remporte-a-riyad-le-tournoi-exhibition-du-six-kings-slam-il-a-battu-novak-djokovic-en-finale-s-adjugeant-la-somme-de-six-millions-de-dollars-29462824.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On starting his 2027 season in Adelaide",
+   "settingTried": true,
+   "sourceHash": "77a30fe9a85afa4c",
+   "publishedAt": "2026-12-18T13:03:53.682Z",
+   "revisedAt": "2026-12-30T22:29:19.623Z",
+   "revision": 2
+  },
   {
    "id": "digest-e09832fb7518b1",
    "type": "digest",
@@ -118,67 +226,6 @@
    "setting": "after beating Zverev in the Six Kings Slam third-place match",
    "sourceHash": "db1beefb5cae60df",
    "publishedAt": "2026-12-30T19:56:32.357Z"
-  },
-  {
-   "id": "digest-6f0605d7cb5c3b",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1905",
-   "player": "N. Djokovic",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-30T17:43:18.000Z",
-   "members": [
-    "quote-3c5294236442f3",
-    "quote-499a3b458f0b13",
-    "quote-5336cca8e41393",
-    "quote-64b1ac94e00f02",
-    "quote-fc7705acac7af6"
-   ],
-   "memberHash": "5616c66e2e318e98",
-   "digestedAt": "2026-12-30T17:50:06.256Z",
-   "blocks": [
-    {
-     "label": "on facing Musetti at the Six Kings Slam",
-     "text": "It will be a tough challenge, Musetti has great qualities.",
-     "from": [
-      "quote-fc7705acac7af6"
-     ]
-    },
-    {
-     "label": "on the Six Kings Slam prize money",
-     "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
-     "from": [
-      "quote-3c5294236442f3"
-     ]
-    },
-    {
-     "label": "on Sinner's knee injury and comeback",
-     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction... We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back... Marco knows my body well, we are friends.",
-     "from": [
-      "quote-499a3b458f0b13",
-      "quote-5336cca8e41393"
-     ]
-    },
-    {
-     "label": "on his schedule for the coming season",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events... I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
-     "from": [
-      "quote-64b1ac94e00f02"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "05b270dfcfa28cdd",
-   "publishedAt": "2026-12-30T12:44:18.747Z",
-   "revisedAt": "2026-12-30T18:25:23.444Z",
-   "revision": 3
   },
   {
    "id": "quote-fc7705acac7af6",
@@ -3352,56 +3399,6 @@
    "setting": "in an interview after his first full ATP season",
    "sourceHash": "65500a409344d037",
    "publishedAt": "2026-12-20T08:23:35.060Z"
-  },
-  {
-   "id": "quote-29639f86edcca7",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-19T22:21:18.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "can't wait to get back on the courts",
-   "originalText": "hâte de retrouver les courts",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "RTS Sport",
-   "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/stan-wawrinka-41-ans-bien-sonnes-a-pour-de-bon-range-sa-raquette-samedi-soir-a-geneve-apres-une-soiree-hommage-qu-il-voulait-tant-partager-avec-ses-fans-et-ses-amis-29453746.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On starting his 2027 season in Adelaide",
-   "settingTried": true,
-   "alsoReportedBy": [
-    {
-     "sourceName": "RTS Sport",
-     "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/stan-wawrinka-a-vecu-sa-derniere-soiree-a-geneve-dans-une-halle-de-palexpo-bondee-entoure-par-certains-de-ses-compagnons-d-aventure-roger-federer-gael-monfils-et-andy-murray-29453750.html",
-     "language": "fr"
-    },
-    {
-     "sourceName": "RTS Sport",
-     "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/stan-wawrinka-a-vecu-sa-derniere-soiree-a-geneve-dans-une-halle-de-palexpo-bondee-entoure-par-certains-de-ses-compagnons-d-aventure-roger-federer-gael-monfils-et-andy-murray-29453750.html",
-     "language": "fr"
-    },
-    {
-     "sourceName": "RTS Sport",
-     "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/stan-wawrinka-a-vecu-sa-derniere-soiree-a-geneve-dans-une-halle-de-palexpo-bondee-entoure-par-certains-de-ses-compagnons-d-aventure-roger-federer-gael-monfils-et-andy-murray-29453750.html",
-     "language": "fr"
-    }
-   ],
-   "sourceHash": "629a7b3985fd0db0",
-   "publishedAt": "2026-12-18T13:03:53.682Z",
-   "revisedAt": "2026-12-19T23:16:01.053Z",
-   "revision": 1
   },
   {
    "id": "quote-45d4ba64d49a20",
