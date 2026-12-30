@@ -2,8 +2,39 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T19:21:23.211Z",
+ "updatedAt": "2026-12-30T20:21:41.059Z",
  "items": [
+  {
+   "id": "quote-1cda69d3a41c72",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T19:45:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I’m trying to be positive all the time. And the injury made me realise what’s important. And when I get back from the injury, competing again, I know that the most important thing for me is to be healthy,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/im-probably-even-better-carlos-alcaraz-sends-ominous-message-to-rivals-after-dismantling-zverev",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On what his injury taught him",
+   "settingTried": true,
+   "sourceHash": "6a9752d0df385f04",
+   "publishedAt": "2026-12-30T20:21:41.059Z"
+  },
   {
    "id": "quote-e058238569d8c8",
    "type": "quote",
@@ -13148,19 +13179,21 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-30T18:49:00.000Z",
+   "timestamp": "2026-12-30T19:45:00.000Z",
    "members": [
+    "quote-1cda69d3a41c72",
     "quote-3f11f22d647fa6",
     "quote-989abf929729e4",
     "quote-e058238569d8c8"
    ],
-   "memberHash": "17e6ec23283699bd",
-   "digestedAt": "2026-12-30T19:21:23.211Z",
+   "memberHash": "c503c31940a5e381",
+   "digestedAt": "2026-12-30T20:21:41.059Z",
    "blocks": [
     {
-     "label": "on how his wrist injury made him better",
-     "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: Let's go, but above all, let's enjoy it. I would say that I am more mature.",
+     "label": "on how his injury made him a better player",
+     "text": "I'm trying to be positive all the time. I am a better player than before my injury. This injury made me realise what really matters to me: being healthy, stepping onto the court and playing matches. When I get back from the injury, competing again, I know that the most important thing for me is to be healthy. The mindset I try to adopt before every match is: Let's go, but above all, let's enjoy it. I would say that I am more mature.",
      "from": [
+      "quote-1cda69d3a41c72",
       "quote-e058238569d8c8"
      ]
     },
