@@ -2,8 +2,80 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T14:41:52.465Z",
+ "updatedAt": "2026-12-30T17:40:10.727Z",
  "items": [
+  {
+   "id": "digest-e09832fb7518b1",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-30T17:03:41.000Z",
+   "members": [
+    "quote-3f11f22d647fa6",
+    "quote-989abf929729e4"
+   ],
+   "memberHash": "afad03b8a70d1cb3",
+   "digestedAt": "2026-12-30T17:19:39.037Z",
+   "blocks": [
+    {
+     "label": "on skipping tournaments to avoid injuries",
+     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
+     "from": [
+      "quote-3f11f22d647fa6"
+     ]
+    },
+    {
+     "label": "on his right knee concern",
+     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
+     "from": [
+      "quote-989abf929729e4"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "1f1c52cb24a8d518",
+   "publishedAt": "2026-12-30T17:40:10.727Z"
+  },
+  {
+   "id": "quote-3f11f22d647fa6",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-30T17:03:41.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
+   "originalText": "voy a escuchar a mi cuerpo y también a mi mente, y ya veremos. Pero sí, si necesito recuperarme o alejarme un poco del tenis y saltarme algunos torneos, lo haré . No dudo en hacerlo, así que ya veremos cómo va a ser la próxima temporada",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "RedGol",
+   "sourceUrl": "https://redgol.cl/tenis/el-plan-de-carlos-alcaraz-para-prevenir-lesiones-en-la-atp-podria-saltarme-torneos",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On skipping tournaments to avoid injuries",
+   "settingTried": true,
+   "sourceHash": "a8dcef348cbfef57",
+   "publishedAt": "2026-12-30T17:40:10.727Z"
+  },
   {
    "id": "digest-6f0605d7cb5c3b",
    "type": "digest",
