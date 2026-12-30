@@ -6059,7 +6059,7 @@
     },
     "12187635": {
       "fixtureId": "id1203834177364168",
-      "mappedAt": "2026-12-29T10:12:20Z",
+      "mappedAt": "2026-12-30T23:01:27Z",
       "orient": "same",
       "p1": "A. Blockx",
       "p2": "T. M. Etcheverry",
@@ -6068,7 +6068,7 @@
     },
     "12187650": {
       "fixtureId": "id1203834177333956",
-      "mappedAt": "2026-12-29T10:12:20Z",
+      "mappedAt": "2026-12-30T23:01:27Z",
       "orient": "same",
       "p1": "Y. Hanfmann",
       "p2": "J. Kym",
@@ -6077,7 +6077,7 @@
     },
     "12187651": {
       "fixtureId": "id1203834177364108",
-      "mappedAt": "2026-12-29T10:12:20Z",
+      "mappedAt": "2026-12-30T23:01:27Z",
       "orient": "same",
       "p1": "R. Hijikata",
       "p2": "A. Fery",
@@ -6086,7 +6086,7 @@
     },
     "12187652": {
       "fixtureId": "id1203834177332294",
-      "mappedAt": "2026-12-29T10:12:20Z",
+      "mappedAt": "2026-12-30T23:01:27Z",
       "orient": "same",
       "p1": "F. Auger-Aliassime",
       "p2": "F. Cobolli",
@@ -6140,23 +6140,12 @@
       "observedSpanDays": 78.95,
       "projectedTtlUnitsPerDay": 0.7,
       "runs": 400,
-      "spentRuns": 137,
+      "spentRuns": 138,
       "ttlBitRuns": 53,
       "ttlBitShare": 0.133,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-12T23:19:35Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 6
-      },
       {
         "at": "2026-10-13T00:15:50Z",
         "fixturesUnitsSpent": 0,
@@ -10545,9 +10534,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 14
+      },
+      {
+        "at": "2026-12-30T23:01:27Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 4,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 4,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 14
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-30T12:33:32Z"
+  "updatedAt": "2026-12-30T23:01:27Z"
 }
