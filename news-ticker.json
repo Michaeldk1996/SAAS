@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-30T11:15:46.722Z",
+ "generatedAt": "2026-12-30T11:38:19.915Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 91,
+   "byType": {
+    "instagram": 91
+   },
+   "latestTimestamp": "2026-12-30T10:55:48+0000",
+   "updatedAt": "2026-12-30T11:38:19.915Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-30T10:29:05.000Z",
    "updatedAt": "2026-12-30T11:15:46.722Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 90,
-   "byType": {
-    "instagram": 90
-   },
-   "latestTimestamp": "2026-12-30T02:33:50+0000",
-   "updatedAt": "2026-12-30T04:32:54.767Z"
   },
   {
    "key": "injuries",
@@ -219,6 +219,25 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18425279107084660",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "10148",
+   "player": "Marozsan",
+   "timestamp": "2026-12-30T10:55:48+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Feels so good to be back in Australia",
+   "translated": false,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhkfLdEAMZ2/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "9ac5bb5ffbf0f032",
+   "publishedAt": "2026-12-30T11:38:19.915Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "quote-989abf929729e4",
    "type": "quote",
@@ -1521,38 +1540,6 @@
    ],
    "model": "claude-opus-5-5",
    "sourceHash": "61e1a2e37f845837",
-   "publishedAt": "2026-12-27T20:34:28.208Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-2615b534a2152c",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-27T22:40:17.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "It's an honor to be here and compete with the best in the world … I played a good, solid match against Medvedev, who is always dangerous. But I served well and my attitude was very good. I'm happy with the win",
-   "originalText": "Es un honor estar aquí y competir con los mejores del mundo … He hecho un buen partido, sólido, ante Medvedev que siempre es peligroso. Pero he sacado bien y mi actitud ha sido muy buena. Estoy feliz por la victoria",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "ABC Color",
-   "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/27/musetti-carlos-alcaraz-ha-sido-el-mejor-de-los-ultimos-meses/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his win over Medvedev in Riyadh",
-   "settingTried": true,
-   "sourceHash": "b16c91713536a688",
    "publishedAt": "2026-12-27T20:34:28.208Z",
    "file": "news-ticker/tour-2026.json"
   }
