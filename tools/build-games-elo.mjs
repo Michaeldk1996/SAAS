@@ -16,6 +16,7 @@
 // shortcut: players are keyed surname|initial, a key idle for 3+ years starts again as a new player; upgrade to real
 // player ids if two active players ever share a key.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import identities from './elo-identities.cjs';
 import { join, dirname } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -244,8 +245,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     count: res.count, elo: res.elo, bySurnameElo: res.bySurnameElo, names: res.names,
   }));
   console.log(`build-games-elo: ${res.count} players from ${rows.length} matches, through ${res.through}.`);
-  const mix = buildEloMix(rows, existsSync(curFile) ? JSON.parse(readFileSync(curFile, 'utf8')) : null);
+  const weekly = existsSync(curFile) ? JSON.parse(readFileSync(curFile, 'utf8')) : null;
+  const mix = buildEloMix(rows, weekly);
   if (mix) {
+    const profiles = identities.readProfiles(join(ROOT, 'splits-matches'));
+    mix.ambiguous = weekly.ambiguous || [];
+    mix.playerKeys = identities.playerKeys(weekly, profiles);
+    console.log('Elo player IDs:', Object.keys(mix.playerKeys).length, 'matched.');
+    if (!Object.keys(mix.playerKeys).length && profiles.length) throw Error('Empty Elo player ID index');
     writeFileSync(join(ROOT, 'elo-mix.json'), JSON.stringify({ generatedAt: new Date().toISOString(),
       method: 'Tennis Abstract’s weekly Elo, moved after every match played since that list (same Elo step); updated daily', ...mix }));
     console.log(`build-games-elo: Elo mix on the ${mix.taLastUpdate} list, ${mix.moved} matches since, through ${mix.through}.`);

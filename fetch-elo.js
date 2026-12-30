@@ -130,6 +130,7 @@ async function main() {
   const elo = {};                     // "lastToken|firstInitial" -> {all,hard,clay,grass}: {rating,rank}
   const tokCount = {};                // lastToken -> count (for unique fallback)
   const keyCount = {};                // TEN-263: "lastToken|firstInitial" -> players sharing it
+  const taIds = {};                   // Stable player.cgi IDs from the same row as each Elo.
   const names = {};                   // TEN-263: key -> the report's full name (who the key is)
   const tokElo = {};                  // lastToken -> overall elo (last seen)
   const tokSurface = {};              // lastToken -> surface record (last seen)
@@ -159,7 +160,7 @@ async function main() {
       peak:  peakRating == null ? null : { rating: peakRating, month: m[12] || null },
     };
     const k = eloKey(name);
-    if (k) { ratings[k] = Math.round(overall); elo[k] = rec; names[k] = name; keyCount[k] = (keyCount[k] || 0) + 1; }
+    if (k) { taIds[k] = m[1]; ratings[k] = Math.round(overall); elo[k] = rec; names[k] = name; keyCount[k] = (keyCount[k] || 0) + 1; }
     const t = lastToken(name);
     if (t) { tokCount[t] = (tokCount[t] || 0) + 1; tokElo[t] = Math.round(overall); tokSurface[t] = rec; }
   }
@@ -200,6 +201,7 @@ async function main() {
     ambiguous: Object.keys(keyCount).filter(k => keyCount[k] > 1).sort(),
     // TEN-263 (2026-09-24): the report's full name per key, so a join by name can check WHO it is.
     names,
+    taIds,
     bySurnameElo,  // fallback: unique last-token -> {all,hard,clay,grass,peak}
   };
   let prev = null;
