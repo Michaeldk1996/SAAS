@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T14:18:57.753Z",
+ "generatedAt": "2026-12-30T14:41:52.465Z",
  "tournaments": [
   {
    "key": "article-facts",
@@ -18,13 +18,13 @@
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 515,
+   "items": 516,
    "byType": {
     "digest": 98,
-    "quote": 417
+    "quote": 418
    },
    "latestTimestamp": "2026-12-30T13:13:48.000Z",
-   "updatedAt": "2026-12-30T14:18:57.753Z"
+   "updatedAt": "2026-12-30T14:41:52.465Z"
   },
   {
    "key": "instagram",
@@ -515,38 +515,72 @@
    "eventKey": null,
    "context": null,
    "category": "Quotes",
-   "timestamp": "2026-12-29T15:46:00.000Z",
+   "timestamp": "2026-12-29T16:15:00.000Z",
    "members": [
     "quote-09aa99f10e4e8d",
     "quote-8899d3be964a0e",
     "quote-bbedd4cd65ee3e",
-    "quote-cf93e080136596"
+    "quote-cf93e080136596",
+    "quote-e7615c328fc9b8"
    ],
-   "memberHash": "e79b9b58fda84379",
-   "digestedAt": "2026-12-29T16:36:44.607Z",
+   "memberHash": "d1470696be588ea5",
+   "digestedAt": "2026-12-30T14:18:23.467Z",
    "blocks": [
     {
-     "label": "on Jannik Sinner's comeback from knee surgery",
-     "text": "It's a long absence, nearly a year. I'm not sure how serious the injury really is, and that's information only they know. From what I see on the Internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back. A knee injury is a delicate thing, especially in a dynamic sport like tennis, where you often change direction.",
+     "label": "on Zverev deserving the world number one ranking",
+     "text": "I see that there is a debate about whether he is a worthy number one. He has played exceptional tennis over the last twelve months and deserves to be world number one. Please, drop this discussion. He is number one for a reason. He has won two Grand Slam titles, he is there and he deserves to be there.",
+     "from": [
+      "quote-e7615c328fc9b8",
+      "quote-cf93e080136596",
+      "quote-09aa99f10e4e8d"
+     ]
+    },
+    {
+     "label": "on Sinner's comeback from knee surgery",
+     "text": "It's a long absence, nearly a year. I'm not sure how serious the injury really is, and that's information only they know. From what I see on the internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back. A knee injury is a delicate thing, especially in a dynamic sport like tennis, where you often change direction.",
      "from": [
       "quote-bbedd4cd65ee3e",
       "quote-8899d3be964a0e"
      ]
-    },
-    {
-     "label": "on Zverev deserving the world number one ranking",
-     "text": "He has played exceptional tennis over the last twelve months and deserves to be world number one. Please, drop this discussion. He is number one for a reason. He has won two Grand Slam titles, he is there and he deserves to be there.",
-     "from": [
-      "quote-cf93e080136596",
-      "quote-09aa99f10e4e8d"
-     ]
     }
    ],
    "model": "claude-opus-5-5",
-   "sourceHash": "782b887a56ff8e4e",
+   "sourceHash": "343daeac0f0becbc",
    "publishedAt": "2026-12-29T14:42:46.399Z",
-   "revisedAt": "2026-12-29T17:03:37.870Z",
-   "revision": 2,
+   "revisedAt": "2026-12-30T14:41:52.465Z",
+   "revision": 3,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-e7615c328fc9b8",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-29T16:15:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I see that there is a debate about whether he is a worthy number one",
+   "originalText": "Ich sehe, dass es eine Debatte darüber gibt, ob er eine würdige Nummer eins ist",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/atp-holpriger-neustart-zverevs-daempfer-mit-geringer-aussagekraft",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On whether Zverev is a worthy world number one",
+   "settingTried": true,
+   "sourceHash": "48bf4bb36572d862",
+   "publishedAt": "2026-12-30T14:41:52.465Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1507,38 +1541,6 @@
    "settingTried": true,
    "sourceHash": "1c71a7f84e770f75",
    "publishedAt": "2026-12-28T14:53:32.978Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d669ca83dd893d",
-   "type": "quote",
-   "playerId": "430",
-   "opponentId": null,
-   "player": "C. Ruud",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-28T09:01:55.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I have to accept the fact that the other players have improved a lot, and I haven’t been able to maintain the level I produced for several years during my career,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.net/2026/12/casper-rudd-makes-stark-admission-after-losing-six-kings-match-to-no-1-zverev/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his decline and rivals' improvement",
-   "setting": "after his loss to Zverev at the Six Kings Slam",
-   "sourceHash": "e82777c2a3806280",
-   "publishedAt": "2026-12-28T09:40:50.359Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
