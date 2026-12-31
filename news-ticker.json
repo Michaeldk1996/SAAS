@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-31T08:27:16.356Z",
+ "generatedAt": "2026-12-31T08:52:50.504Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 536,
+   "items": 539,
    "byType": {
-    "digest": 102,
-    "quote": 434
+    "digest": 103,
+    "quote": 436
    },
-   "latestTimestamp": "2026-12-31T07:19:50.000Z",
-   "updatedAt": "2026-12-31T08:27:16.356Z"
+   "latestTimestamp": "2026-12-31T08:11:00.000Z",
+   "updatedAt": "2026-12-31T08:52:50.504Z"
   },
   {
    "key": "injuries",
@@ -220,6 +220,112 @@
  ],
  "latest": [
   {
+   "id": "digest-56a53a567f813b",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1905",
+   "player": "N. Djokovic",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-31T08:11:00.000Z",
+   "members": [
+    "quote-7ef15f1824f2ac",
+    "quote-c352b9c89a89fc"
+   ],
+   "memberHash": "6fba0272685cfecc",
+   "digestedAt": "2026-12-31T08:27:31.883Z",
+   "blocks": [
+    {
+     "label": "on his exhaustion after a near three-hour final",
+     "text": "Honestly, I just want to go to bed right now; I'm so tired.",
+     "from": [
+      "quote-7ef15f1824f2ac"
+     ]
+    },
+    {
+     "label": "on the Saudi crowd at the Six Kings Slam",
+     "text": "But of course I need to acknowledge, first of all, the crowd. The Saudi people have shown their love for tennis once more. Thank you so much. I hope you guys enjoyed it. We almost played three hours, and it felt like a Grand Slam final, to be honest.",
+     "from": [
+      "quote-c352b9c89a89fc"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "64bfa50edef194fd",
+   "publishedAt": "2026-12-31T08:52:50.504Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-7ef15f1824f2ac",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T08:11:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Honestly, I just want to go to bed right now; I'm so tired,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/i-really-look-forward-to-come-back-next-year-novak-djokovic-drops-fresh-retirement-hint",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his exhaustion after a near three-hour final",
+   "setting": "in his runner-up speech after losing the Six Kings Slam final",
+   "sourceHash": "89271b80639ef3c3",
+   "publishedAt": "2026-12-31T08:52:50.504Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-c352b9c89a89fc",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T08:11:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "But of course I need to acknowledge, first of all, the crowd. The Saudi people that have showed the love to tennis once more. Thank you so much. I mean, I hope you guys enjoyed. You know, we almost played three hours, and it felt like a Grand Slam final, to be honest.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/i-really-look-forward-to-come-back-next-year-novak-djokovic-drops-fresh-retirement-hint",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the Saudi crowd at the Six Kings Slam",
+   "setting": "in his runner-up speech after losing the Six Kings Slam final",
+   "sourceHash": "d88fa5af55c6bbe5",
+   "publishedAt": "2026-12-31T08:52:50.504Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
    "id": "digest-6c61b42c16dd21",
    "type": "digest",
    "version": 1,
@@ -287,9 +393,12 @@
    "sourceUrl": "https://www.mundodeportivo.com/tenis/20261231/1004268555/musetti-quitarle-djokovic-mayor-premio-historia-tenis-me-casa-diciendo-llevarme-6-millones-dolares.html",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "8d721ec1fc41ee8c",
-   "publishedAt": "2026-12-31T08:27:16.356Z",
    "topic": "On playing one of his best matches ever",
+   "setting": "in his press conference after winning the Six Kings Slam",
+   "sourceHash": "47257e72350caece",
+   "publishedAt": "2026-12-31T08:27:16.356Z",
+   "revisedAt": "2026-12-31T08:52:50.504Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1497,112 +1606,6 @@
    "setting": "after beating Zverev in the Six Kings Slam semifinals",
    "sourceHash": "8b8eac9bfc050d4e",
    "publishedAt": "2026-12-29T14:42:46.399Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-c783e6c302ba66",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-29T12:18:10.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "We had little time to train … It wasn't easy to find the motivation. Happy to have changed the schedule",
-   "originalText": "Abbiamo avuto poco tempo per allenarci … Non è stato semplice trovare la voglia. Contento di aver cambiato il programma",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/29/six-kings-slam-musetti-djokovic-voglio-la-rivincita-in-australia/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "eaa961c74589ebc3",
-   "publishedAt": "2026-12-29T13:05:31.001Z",
-   "topic": "On his limited training and changed schedule",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-0fa61c7f0bcbad",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-29T10:59:24.000Z",
-   "members": [
-    "quote-6f0911f0accad7",
-    "quote-c44df677d11720"
-   ],
-   "memberHash": "046d32c856ba50fe",
-   "digestedAt": "2026-12-29T11:03:36.970Z",
-   "blocks": [
-    {
-     "label": "after his loss to Musetti",
-     "text": "Musetti played brilliantly, and I didn't find the right opportunities to attack.",
-     "from": [
-      "quote-c44df677d11720"
-     ]
-    },
-    {
-     "label": "on his right knee concerns",
-     "text": "After my holidays, I had a couple of treatments on my right knee. I wasn't able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today. The right knee concerns me a little bit, but it wasn't the reason that I lost today. I hope my knee will feel better in the coming days.",
-     "from": [
-      "quote-6f0911f0accad7",
-      "quote-c44df677d11720"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "b5cfdd6921741ffe",
-   "publishedAt": "2026-12-29T11:40:53.114Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-6f0911f0accad7",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-29T10:59:24.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "After my holidays, I had a couple of treatments on my right knee. I wasn’t able to practice a lot before coming to this tournament. I tried to be the most competitive that I could today, … The right knee concerns me a little bit; but it wasn’t the reason that I lost today.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/the-right-knee-concerns-me-a-little-bit-alcaraz-reveals-knee-treatment-ahead-of-his-australian-open-title-defence-868573.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his right knee treatment after holidays",
-   "setting": "in comments after losing to Musetti at the Six Kings Slam",
-   "sourceHash": "4269df0f9355735d",
-   "publishedAt": "2026-12-29T11:40:53.114Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
