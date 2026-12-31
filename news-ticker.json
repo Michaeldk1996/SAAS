@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-31T10:51:31.328Z",
+ "generatedAt": "2026-12-31T13:05:03.895Z",
  "tournaments": [
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 542,
+   "items": 543,
    "byType": {
     "digest": 104,
-    "quote": 438
+    "quote": 439
    },
    "latestTimestamp": "2026-12-31T12:15:05.000Z",
-   "updatedAt": "2026-12-31T10:51:31.328Z"
+   "updatedAt": "2026-12-31T13:05:03.895Z"
   },
   {
    "key": "instagram",
@@ -294,6 +294,38 @@
    "settingTried": true,
    "sourceHash": "29cea6de9bb7f53f",
    "publishedAt": "2026-12-31T10:30:57.476Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-111c6187a42020",
+   "type": "quote",
+   "playerId": "38264",
+   "opponentId": null,
+   "player": "F. Cina",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T12:02:43.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "NextGen ATP Finals not a very lucky experience … Getting into the top 100 means raising the bar",
+   "originalText": "NextGen ATP Finals esperienza non troppo fortunata … Entrare in top 100 significa alzare l'asticella",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/31/cina-sogni-top-100-e-australian-open-aver-giocato-con-musetti-e-medvedev-mi-ha-fatto-crescere-molto/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his NextGen Finals and top 100 goal",
+   "setting": "in an interview after the NextGen ATP Finals",
+   "sourceHash": "0339ba1bde86605d",
+   "publishedAt": "2026-12-31T13:05:03.895Z",
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1547,26 +1579,6 @@
    "sourceHash": "6d00bef9b3d8269b",
    "publishedAt": "2026-12-30T08:42:18.066Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18661762972063090",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "schedule",
-   "playerId": "1972",
-   "player": "Nishioka",
-   "timestamp": "2026-12-30T02:33:50+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Thank you for giving wildcards to players every year. Last year I earned ATP points in doubles, so this year I want to do it in singles too!!",
-   "originalText": "uchiyama_cup yasutaka0805 yoshiscup \n毎年選手へのWCありがとうございます😊昨年はダブルスでATPポイントを獲得したので、今年はシングルスでも！！\n#uchiyamacup #内山靖崇　#yoshiscup #西岡良仁",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhjliPBuuzS/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "59f9c3026a127bc1",
-   "publishedAt": "2026-12-30T04:32:54.767Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }
