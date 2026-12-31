@@ -6023,7 +6023,7 @@
     },
     "12187631": {
       "fixtureId": "id1203834177363972",
-      "mappedAt": "2026-12-29T13:31:04Z",
+      "mappedAt": "2026-12-31T01:31:29Z",
       "orient": "same",
       "p1": "A. Fils",
       "p2": "A. Fery",
@@ -6032,7 +6032,7 @@
     },
     "12187632": {
       "fixtureId": "id1203834177331880",
-      "mappedAt": "2026-12-29T13:31:04Z",
+      "mappedAt": "2026-12-31T01:31:29Z",
       "orient": "same",
       "p1": "F. Cobolli",
       "p2": "H. Rune",
@@ -6041,7 +6041,7 @@
     },
     "12187633": {
       "fixtureId": "id1203834177363802",
-      "mappedAt": "2026-12-29T13:31:04Z",
+      "mappedAt": "2026-12-31T01:31:29Z",
       "orient": "same",
       "p1": "J. Lehecka",
       "p2": "S. Tsitsipas",
@@ -6050,7 +6050,7 @@
     },
     "12187634": {
       "fixtureId": "id1203834177330482",
-      "mappedAt": "2026-12-29T13:31:04Z",
+      "mappedAt": "2026-12-31T01:31:29Z",
       "orient": "same",
       "p1": "B. Shelton",
       "p2": "A. Shevchenko",
@@ -6128,6 +6128,33 @@
       "p2": "D. Prizmic",
       "startTime": "2027-01-04T09:00:00.000Z",
       "tournamentId": 38341
+    },
+    "12187746": {
+      "fixtureId": "id1203834177363910",
+      "mappedAt": "2026-12-31T01:31:29Z",
+      "orient": "same",
+      "p1": "S. Tsitsipas",
+      "p2": "F. Marozsan",
+      "startTime": "2027-01-05T00:40:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187747": {
+      "fixtureId": "id1203834177332740",
+      "mappedAt": "2026-12-31T01:31:29Z",
+      "orient": "same",
+      "p1": "F. Auger-Aliassime",
+      "p2": "H. Rune",
+      "startTime": "2027-01-05T03:10:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187748": {
+      "fixtureId": "id1203834177364142",
+      "mappedAt": "2026-12-31T01:31:29Z",
+      "orient": "same",
+      "p1": "A. Fils",
+      "p2": "R. Hijikata",
+      "startTime": "2027-01-05T08:00:00.000Z",
+      "tournamentId": 38341
     }
   },
   "missAudit": {
@@ -6137,26 +6164,15 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.92,
+      "observedSpanDays": 78.93,
       "projectedTtlUnitsPerDay": 0.7,
       "runs": 400,
-      "spentRuns": 138,
+      "spentRuns": 139,
       "ttlBitRuns": 53,
       "ttlBitShare": 0.133,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-13T02:15:54Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 6
-      },
       {
         "at": "2026-10-13T03:15:47Z",
         "fixturesUnitsSpent": 0,
@@ -10545,9 +10561,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 14
+      },
+      {
+        "at": "2026-12-31T01:31:29Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 4,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 7,
+        "ttlBit": false,
+        "unmapped": 3,
+        "upcoming": 17
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-30T23:01:27Z"
+  "updatedAt": "2026-12-31T01:31:29Z"
 }
