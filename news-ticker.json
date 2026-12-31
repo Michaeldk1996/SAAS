@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-31T21:33:21.895Z",
+ "generatedAt": "2026-12-31T21:58:12.092Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 553,
+   "byType": {
+    "digest": 106,
+    "quote": 447
+   },
+   "latestTimestamp": "2026-12-31T21:30:00.000Z",
+   "updatedAt": "2026-12-31T21:58:12.092Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-31T19:14:13+0000",
    "updatedAt": "2026-12-31T21:33:21.895Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 551,
-   "byType": {
-    "digest": 106,
-    "quote": 445
-   },
-   "latestTimestamp": "2026-12-31T16:30:02.000Z",
-   "updatedAt": "2026-12-31T17:02:22.464Z"
   },
   {
    "key": "article-facts",
@@ -219,6 +219,124 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-e3396d70d1e748",
+   "type": "digest",
+   "version": 1,
+   "playerId": "427",
+   "player": "T. Griekspoor",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-31T21:30:00.000Z",
+   "members": [
+    "quote-7197fb775e521f",
+    "quote-a8499ad9695304",
+    "quote-b9716d947ccee4",
+    "quote-e3097afb79f2c4"
+   ],
+   "memberHash": "0a1bed56d19da6ff",
+   "digestedAt": "2026-12-31T21:33:49.120Z",
+   "blocks": [
+    {
+     "label": "on his injury and withdrawal from the Dubai final",
+     "text": "In Dubai I was perhaps playing the best tennis of my career and gave myself a good chance at the title. It hit me hard that I got injured then. I would have loved to show that form afterwards at the big tournaments of Indian Wells and Miami. Afterwards, I really struggled with that mentally.",
+     "from": [
+      "quote-a8499ad9695304",
+      "quote-7197fb775e521f"
+     ]
+    },
+    {
+     "label": "on how his nephew helped him through slumps",
+     "text": "I was having such a hard time, but when I saw that video of my nephew, I forgot everything. That's worth so much more than that one defeat or a string of bad matches.",
+     "from": [
+      "quote-b9716d947ccee4"
+     ]
+    },
+    {
+     "label": "on his coach's advice to be kinder to himself",
+     "text": "My coach said: of course we want to win those matches, and we're doing everything we can to do that, but be a little kinder to yourself as well. Enjoy the good things away from the court, and you'll automatically start enjoying your tennis more too.",
+     "from": [
+      "quote-e3097afb79f2c4"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "c1563ead1687ca2d",
+   "publishedAt": "2026-12-31T13:24:34.031Z",
+   "revisedAt": "2026-12-31T21:58:12.092Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-b9716d947ccee4",
+   "type": "quote",
+   "playerId": "427",
+   "opponentId": null,
+   "player": "T. Griekspoor",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T21:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I was having such a hard time, but when I saw that video of my nephew, I forgot everything. That's worth so much more than that one defeat or a string of bad matches,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/tennis-news/tallon-griekspoor-reveals-painful-truth-behind-anastasia-potapova-breakup-i-do-regret-that",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On how his nephew helped him through slumps",
+   "settingTried": true,
+   "sourceHash": "7a8dfb5f1b25a7d7",
+   "publishedAt": "2026-12-31T21:58:12.092Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-e3097afb79f2c4",
+   "type": "quote",
+   "playerId": "427",
+   "opponentId": null,
+   "player": "T. Griekspoor",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T21:30:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "My coach said, 'Of course we want to win those matches, and we're doing everything we can to do that, but be a little kinder to yourself as well. Enjoy the good things away from the court, and you'll automatically start enjoying your tennis more too.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/tennis-news/tallon-griekspoor-reveals-painful-truth-behind-anastasia-potapova-breakup-i-do-regret-that",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his coach's advice to be kinder to himself",
+   "setting": "in an end-of-season interview looking back on his 2026 season",
+   "sourceHash": "d251596b4c602b3a",
+   "publishedAt": "2026-12-31T21:58:12.092Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-18061572695588430",
    "type": "instagram",
@@ -460,42 +578,6 @@
    "sourceHash": "d8a43903fb760bfd",
    "publishedAt": "2026-12-31T14:12:38.711Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-e3396d70d1e748",
-   "type": "digest",
-   "version": 1,
-   "playerId": "427",
-   "player": "T. Griekspoor",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T12:41:40.000Z",
-   "members": [
-    "quote-7197fb775e521f",
-    "quote-a8499ad9695304"
-   ],
-   "memberHash": "b0758c24bbf903ae",
-   "digestedAt": "2026-12-31T13:00:14.454Z",
-   "blocks": [
-    {
-     "label": "on his injury at the Dubai tournament",
-     "text": "In Dubai I was perhaps playing the best tennis of my career and gave myself a good chance at the title. It hit me hard that I got injured then. I would have loved to show that form afterwards at the big tournaments of Indian Wells and Miami. Afterwards, I really struggled with that mentally.",
-     "from": [
-      "quote-a8499ad9695304",
-      "quote-7197fb775e521f"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "b3628eafdc4e2d51",
-   "publishedAt": "2026-12-31T13:24:34.031Z",
-   "file": "news-ticker/tour-2026.json"
   },
   {
    "id": "quote-7197fb775e521f",
@@ -1485,94 +1567,6 @@
    ],
    "sourceHash": "1127cba28163b518",
    "publishedAt": "2026-12-30T23:43:48.005Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-29639f86edcca7",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T21:28:03.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "can't wait to get back on the courts",
-   "originalText": "hâte de retrouver les courts",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "RTS Sport",
-   "sourceUrl": "https://www.rts.ch/sport/tennis/2026/depeche/lorenzo-musetti-a-remporte-a-riyad-le-tournoi-exhibition-du-six-kings-slam-il-a-battu-novak-djokovic-en-finale-s-adjugeant-la-somme-de-six-millions-de-dollars-29462824.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On starting his 2027 season in Adelaide",
-   "settingTried": true,
-   "sourceHash": "77a30fe9a85afa4c",
-   "publishedAt": "2026-12-18T13:03:53.682Z",
-   "revisedAt": "2026-12-30T22:29:19.623Z",
-   "revision": 2,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-e09832fb7518b1",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2382",
-   "player": "C. Alcaraz",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-30T19:45:00.000Z",
-   "members": [
-    "quote-1cda69d3a41c72",
-    "quote-3f11f22d647fa6",
-    "quote-989abf929729e4",
-    "quote-e058238569d8c8"
-   ],
-   "memberHash": "c503c31940a5e381",
-   "digestedAt": "2026-12-30T20:21:41.059Z",
-   "blocks": [
-    {
-     "label": "on how his injury made him a better player",
-     "text": "I'm trying to be positive all the time. I am a better player than before my injury. This injury made me realise what really matters to me: being healthy, stepping onto the court and playing matches. When I get back from the injury, competing again, I know that the most important thing for me is to be healthy. The mindset I try to adopt before every match is: Let's go, but above all, let's enjoy it. I would say that I am more mature.",
-     "from": [
-      "quote-1cda69d3a41c72",
-      "quote-e058238569d8c8"
-     ]
-    },
-    {
-     "label": "on skipping tournaments to avoid injuries",
-     "text": "I'm going to listen to my body and also to my mind, and we'll see. But yes, if I need to recover or step away from tennis a bit and skip some tournaments, I will. I don't hesitate to do it, so we'll see how next season is going to be.",
-     "from": [
-      "quote-3f11f22d647fa6"
-     ]
-    },
-    {
-     "label": "on his right knee concern",
-     "text": "I felt a bit of concern about my right knee and I got treatment when I came back from vacation.",
-     "from": [
-      "quote-989abf929729e4"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "a5465a3746245dee",
-   "publishedAt": "2026-12-30T17:40:10.727Z",
-   "revisedAt": "2026-12-30T20:37:52.896Z",
-   "revision": 2,
    "file": "news-ticker/tour-2026.json"
   }
  ]
