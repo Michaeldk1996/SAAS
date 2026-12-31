@@ -1,6 +1,19 @@
 {
- "generatedAt": "2026-12-31T15:49:46.388Z",
+ "generatedAt": "2026-12-31T16:40:22.162Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2026",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2026.json",
+   "items": 548,
+   "byType": {
+    "quote": 443,
+    "digest": 105
+   },
+   "latestTimestamp": "2026-12-31T15:57:00.000Z",
+   "updatedAt": "2026-12-31T16:40:22.162Z"
+  },
   {
    "key": "instagram",
    "season": "2026",
@@ -12,19 +25,6 @@
    },
    "latestTimestamp": "2026-12-31T13:31:21+0000",
    "updatedAt": "2026-12-31T15:49:46.388Z"
-  },
-  {
-   "key": "tour",
-   "season": "2026",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2026.json",
-   "items": 546,
-   "byType": {
-    "digest": 105,
-    "quote": 441
-   },
-   "latestTimestamp": "2026-12-31T12:41:40.000Z",
-   "updatedAt": "2026-12-31T14:12:38.711Z"
   },
   {
    "key": "article-facts",
@@ -48,7 +48,7 @@
     "status": 13
    },
    "latestTimestamp": "2026-12-31T05:58:00.000Z",
-   "updatedAt": "2026-12-31T06:55:16.201Z"
+   "updatedAt": "2026-12-31T16:40:22.162Z"
   },
   {
    "key": "8455",
@@ -219,6 +219,70 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-bbd4d655c83471",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T15:57:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I was not quite ready to play at this high of a level yet. I am doing a lot more physical training than some other tennis players do in the off-season,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/tennis-wise-i-wasnt-there-this-week-world-no-1-zverev-explains-djokovic-and-alcaraz-defeats-at-six-kings-slam",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his lack of match readiness in the off-season",
+   "settingTried": true,
+   "sourceHash": "b212e8db4f12116c",
+   "publishedAt": "2026-12-31T16:40:22.162Z",
+   "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-6e5b1d92874d51",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T15:55:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I always try to be positive. My injury made me realize what was important. Since my return to competition, the most important thing for me is being healthy. It's a gift to be able to walk onto a court and play a match. This realization allowed me to come back even stronger. Before every match, my mindset is to give everything, to stay healthy and above all to enjoy being healthy and being able to play. I'm more mature because I think about all of this. I play well because I smile. You saw it in Paris, because against Fritz, I was very nervous, but I started smiling and I played great tennis",
+   "originalText": "J’essaie toujours d’être positif. Ma bles­sure m’a fait prendre conscience de ce qui était impor­tant. Depuis mon retour à la compé­ti­tion, l’es­sen­tiel pour moi est d’être en bonne santé. C’est un cadeau de pouvoir entrer sur un court et disputer un match. Cette prise de conscience m’a permis de revenir encore plus fort. Avant chaque match, mon état d’es­prit est de tout donner, de rester en bonne santé et surtout de profiter du fait d’être en bonne santé et de pouvoir jouer. Je suis plus mature parce que je pense à tout cela. Je joue bien parce que je souris. On l’a vu à Paris, car face à Fritz, j’étais très nerveux, mais j’ai commencé à sourire et j’ai joué un grand tennis",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/alcaraz-je-joue-bien-parce-que-je-souris-a-paris-contre-fritz-jetais-tres-nerveux-puis-jai-commence-a-sourire-et-jai-joue-un-grand-tennis",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On enjoying tennis and staying healthy after injury",
+   "setting": "in a press conference at the Six Kings Slam",
+   "sourceHash": "ef1fdd38a152b75b",
+   "publishedAt": "2026-12-31T16:40:22.162Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "ig-18144331279728857",
    "type": "instagram",
@@ -1519,58 +1583,6 @@
    "sourceHash": "043273795056cb64",
    "publishedAt": "2026-12-30T17:40:10.727Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "artfact-2072-will-miss-us-open",
-   "type": "status",
-   "category": "Tour News",
-   "kind": "schedule",
-   "playerId": "2072",
-   "player": "sinner",
-   "timestamp": "2026-12-30T13:13:48.000Z",
-   "timestampKind": "published (first article)",
-   "text": "sinner will miss US Open.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/his-return-will-certainly-be-a-great-challenge-djokovic-worried-about-sinners-knee-calls-for-a-calendar-review-868586.html",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "b6a83ff77eb1a2c2",
-   "publishedAt": "2026-12-30T13:55:33.855Z",
-   "file": "news-ticker/article-facts-2026.json"
-  },
-  {
-   "id": "quote-499a3b458f0b13",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T13:13:48.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction, … We are talking about one of the most important joints in our body. And today’s tennis is very physical, extremely demanding.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Tennis Majors",
-   "sourceUrl": "https://www.tennismajors.com/atp/his-return-will-certainly-be-a-great-challenge-djokovic-worried-about-sinners-knee-calls-for-a-calendar-review-868586.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Jannik Sinner's knee injury",
-   "setting": "in a video at the Six Kings Slam in Riyadh",
-   "sourceHash": "29b35f1600907e27",
-   "publishedAt": "2026-12-30T13:55:33.855Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
