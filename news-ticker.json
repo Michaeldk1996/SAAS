@@ -1,18 +1,30 @@
 {
- "generatedAt": "2026-12-31T06:30:09.488Z",
+ "generatedAt": "2026-12-31T06:55:16.201Z",
  "tournaments": [
+  {
+   "key": "injuries",
+   "season": "2026",
+   "name": "Injury watch",
+   "file": "news-ticker/injuries-2026.json",
+   "items": 13,
+   "byType": {
+    "status": 13
+   },
+   "latestTimestamp": "2026-12-31T05:58:00.000Z",
+   "updatedAt": "2026-12-31T06:55:16.201Z"
+  },
   {
    "key": "tour",
    "season": "2026",
    "name": "ATP Tour",
    "file": "news-ticker/tour-2026.json",
-   "items": 532,
+   "items": 533,
    "byType": {
-    "digest": 101,
-    "quote": 431
+    "quote": 432,
+    "digest": 101
    },
-   "latestTimestamp": "2026-12-31T05:44:59.000Z",
-   "updatedAt": "2026-12-31T06:30:09.488Z"
+   "latestTimestamp": "2026-12-31T05:58:00.000Z",
+   "updatedAt": "2026-12-31T06:55:16.201Z"
   },
   {
    "key": "instagram",
@@ -37,18 +49,6 @@
    },
    "latestTimestamp": "2026-12-30T13:13:48.000Z",
    "updatedAt": "2026-12-30T13:55:33.855Z"
-  },
-  {
-   "key": "injuries",
-   "season": "2026",
-   "name": "Injury watch",
-   "file": "news-ticker/injuries-2026.json",
-   "items": 13,
-   "byType": {
-    "status": 13
-   },
-   "latestTimestamp": "2026-12-29T01:30:00.000Z",
-   "updatedAt": "2026-12-30T20:37:52.896Z"
   },
   {
    "key": "8455",
@@ -219,6 +219,76 @@
   }
  ],
  "latest": [
+  {
+   "id": "injury-2072-2026-11-11",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Sinner",
+   "playerId": "2072",
+   "players": [
+    {
+     "key": "2072",
+     "name": "Sinner"
+    }
+   ],
+   "timestamp": "2026-12-31T05:58:00.000Z",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "quote-3013a557e31a78+quote-a733179800055d+quote-3d6b11f3aa06d9",
+    "quote-0dd111a4c2b22d+quote-a28aa374c90e43+quote-25cc3c4ae15565+quote-5d6a8ef4cb8ee0+quote-bf5398d6e15566+quote-3df7ed26bb8b09+quote-64a9642ea4ec54+quote-154b51d19041e6+quote-18b69e30cb96c6",
+    "ig-18143646601616596",
+    "quote-a43182845f7387"
+   ],
+   "head": "Injury watch, Sinner: 4 signs in 7 weeks",
+   "lines": [
+    "11 Nov: spoke about it on 3 days (11–16 Nov), first about travelling to Lyon for knee checks.",
+    "24 Nov: spoke about it on 2 days (24–26 Nov), first about trying to treat his injury without surgery.",
+    "24 Nov: wrote on Instagram: \"Over the past few months, together with my team we've tried everything to treat my injury without surgery\".",
+    "31 Dec: spoke about his right knee injury."
+   ],
+   "text": "Injury watch, Sinner: 4 signs in 7 weeks. 11 Nov: spoke about it on 3 days (11–16 Nov), first about travelling to Lyon for knee checks. 24 Nov: spoke about it on 2 days (24–26 Nov), first about trying to treat his injury without surgery. 24 Nov: wrote on Instagram: \"Over the past few months, together with my team we've tried everything to treat my injury without surgery\". 31 Dec: spoke about his right knee injury.",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "6f04531a0c49cb7a",
+   "publishedAt": "2026-12-09T02:09:32.260Z",
+   "revisedAt": "2026-12-31T06:55:16.201Z",
+   "revision": 3,
+   "file": "news-ticker/injuries-2026.json"
+  },
+  {
+   "id": "quote-a43182845f7387",
+   "type": "quote",
+   "playerId": "2072",
+   "opponentId": null,
+   "player": "J. Sinner",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T05:58:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "My knee is not yet where I would like it to be",
+   "originalText": "Il mio ginocchio non è ancora dove vorrei che fosse",
+   "language": "it",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/31/sinner-una-mezza-stagione-in-ginocchio/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his right knee injury",
+   "settingTried": true,
+   "sourceHash": "b48c04f3c33eea1d",
+   "publishedAt": "2026-12-31T06:55:16.201Z",
+   "file": "news-ticker/tour-2026.json"
+  },
   {
    "id": "digest-773cab46b7d2cf",
    "type": "digest",
@@ -1519,68 +1589,6 @@
    "revisedAt": "2026-12-30T20:37:52.896Z",
    "revision": 6,
    "file": "news-ticker/injuries-2026.json"
-  },
-  {
-   "id": "quote-c44df677d11720",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-29T01:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I had a few concerns about my right knee and I went through treatment sessions during the off-season, but that is not the reason I lost today, … Musetti played brilliantly, and I didn't find the right opportunities to attack. I hope my knee will feel better in the coming days.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/i-wont-hesitate-to-take-a-break-carlos-alcaraz-raises-knee-concerns-ahead-of-australian-open",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his right knee and loss to Musetti",
-   "setting": "after losing to Musetti at the Six Kings Slam in Riyadh",
-   "sourceHash": "d8db140e28a854b8",
-   "publishedAt": "2026-12-29T02:22:22.840Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "type": "status",
-   "category": "Returning",
-   "tournament": "United Cup",
-   "tournamentKey": "8455",
-   "season": "2027",
-   "eventKey": "12187635",
-   "player": "Blockx",
-   "playerId": "39913",
-   "opponent": "Etcheverry",
-   "opponentId": "1777",
-   "timestampKind": "first seen on the board",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "id": "return-39913-12187635",
-   "timestamp": "2026-12-29T00:29:00.956Z",
-   "text": "Back from a right ankle injury after 12 weeks: Blockx plays his first match since Shanghai on 9 Oct 2026, against Etcheverry at the United Cup. Last on file from his time away: 2 Nov, Paris, withdrew (right ankle).",
-   "lastMatch": {
-    "date": "2026-10-09",
-    "tournament": "ATP Shanghai",
-    "level": "atp"
-   },
-   "absenceDays": 86,
-   "seasonDaysAway": 48,
-   "basis": "career history (his last played match) and the injury watch signs",
-   "sourceHash": "4abccf8f987b33fa",
-   "publishedAt": "2026-12-29T00:29:00.956Z",
-   "file": "news-ticker/8455-2027.json"
   }
  ]
 }
