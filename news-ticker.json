@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-31T13:24:34.031Z",
+ "generatedAt": "2026-12-31T14:12:38.711Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 95,
+   "byType": {
+    "instagram": 95
+   },
+   "latestTimestamp": "2026-12-31T13:26:59+0000",
+   "updatedAt": "2026-12-31T14:12:38.711Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -12,19 +24,7 @@
     "quote": 441
    },
    "latestTimestamp": "2026-12-31T12:41:40.000Z",
-   "updatedAt": "2026-12-31T13:24:34.031Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 94,
-   "byType": {
-    "instagram": 94
-   },
-   "latestTimestamp": "2026-12-31T09:26:21+0000",
-   "updatedAt": "2026-12-31T10:30:57.476Z"
+   "updatedAt": "2026-12-31T14:12:38.711Z"
   },
   {
    "key": "article-facts",
@@ -220,6 +220,26 @@
  ],
  "latest": [
   {
+   "id": "ig-18105245213400260",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "40058",
+   "player": "Fonseca",
+   "timestamp": "2026-12-31T13:26:59+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "2026 was a challenging year, full of firsts and lessons. Happy with what I've achieved and excited for what's ahead. Thanks for the support, and let's go for more in 2027!",
+   "originalText": "2026 foi um ano desafiador, de muitos primeiros e aprendizados. Feliz pelo que conquistei e animado para o que vem por aí. Obrigado pelo apoio e vamos por mais em 2027!\n\n2026 was a challenging year, full of firsts and lessons. Happy with what I've achieved and excited for what's ahead. Thanks for the support, and let's go for more in 2027!\n\n📽️: atptour",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/reel/DhnT88AoJb9/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "d8a43903fb760bfd",
+   "publishedAt": "2026-12-31T14:12:38.711Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
+  {
    "id": "digest-e3396d70d1e748",
    "type": "digest",
    "version": 1,
@@ -313,9 +333,12 @@
    "sourceUrl": "https://nos.nl/artikel/2645993-nieuw-tennisracket-moet-griekspoor-in-2027-meer-hulp-geven-na-moeizaam-jaar",
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "58dd2cf71b547332",
-   "publishedAt": "2026-12-31T13:24:34.031Z",
    "topic": "On his injury at the Dubai tournament",
+   "setting": "in an interview",
+   "sourceHash": "362a8270c309bfda",
+   "publishedAt": "2026-12-31T13:24:34.031Z",
+   "revisedAt": "2026-12-31T14:12:38.711Z",
+   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   },
   {
@@ -1562,38 +1585,6 @@
    "publishedAt": "2026-12-30T13:09:12.235Z",
    "revisedAt": "2026-12-30T14:18:57.753Z",
    "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-64b1ac94e00f02",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T11:50:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events … I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels.",
-   "originalText": "Ich werde mich hauptsächlich auf die Grand-Slam-Turniere und einige andere große Veranstaltungen konzentrieren … Ich habe keinen klar festgelegten Kalender für die nächsten zwölf Monate. Ich weiß, wo ich in den nächsten vier Monaten spielen möchte, aber danach werden wir sehen, wie sich die Dinge entwickeln und wie sich mein Körper anfühlt.",
-   "language": "de",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "tennisnet.com",
-   "sourceUrl": "https://www.tennisnet.com/news/novak-djokovic-hat-den-rekord-von-jimmy-connors-im-kopf",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his playing schedule for the coming season",
-   "settingTried": true,
-   "sourceHash": "202df2fe88dd4734",
-   "publishedAt": "2026-12-30T12:44:18.747Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
