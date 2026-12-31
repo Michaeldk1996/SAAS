@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-31T14:12:38.711Z",
+ "generatedAt": "2026-12-31T15:49:46.388Z",
  "tournaments": [
   {
    "key": "instagram",
    "season": "2026",
    "name": "Instagram",
    "file": "news-ticker/instagram-2026.json",
-   "items": 95,
+   "items": 96,
    "byType": {
-    "instagram": 95
+    "instagram": 96
    },
-   "latestTimestamp": "2026-12-31T13:26:59+0000",
-   "updatedAt": "2026-12-31T14:12:38.711Z"
+   "latestTimestamp": "2026-12-31T13:31:21+0000",
+   "updatedAt": "2026-12-31T15:49:46.388Z"
   },
   {
    "key": "tour",
@@ -219,6 +219,25 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18144331279728857",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "2831",
+   "player": "Struff",
+   "timestamp": "2026-12-31T13:31:21+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "My Highlight of the year? Reaching the Wimbledon quarterfinals! My full 2026 recap is out now in my year-end interview – link in bio and in my story. Huge thanks for all the love and support this season. Wishing you a great start to the new year!",
+   "translated": false,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhnVxlNJB02/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "25ad413bab716baf",
+   "publishedAt": "2026-12-31T15:49:46.388Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "ig-18105245213400260",
    "type": "instagram",
@@ -1551,40 +1570,6 @@
    "setting": "in a video at the Six Kings Slam in Riyadh",
    "sourceHash": "29b35f1600907e27",
    "publishedAt": "2026-12-30T13:55:33.855Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-5336cca8e41393",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T12:37:54.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "For Jannik it will be a big challenge to come back … Marco knows my body well, we are friends",
-   "originalText": "Per Jannik sarà una grande sfida tornare … Marco conosce bene il mio corpo, siamo amici",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/30/djokovic-musetti-ha-grande-qualita-sinner-sono-sicuro-che-quando-tornera/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Sinner's comeback and reuniting with Marco Panichi",
-   "settingTried": true,
-   "sourceHash": "22d8eb9684f812a3",
-   "publishedAt": "2026-12-30T13:09:12.235Z",
-   "revisedAt": "2026-12-30T14:18:57.753Z",
-   "revision": 1,
    "file": "news-ticker/tour-2026.json"
   }
  ]
