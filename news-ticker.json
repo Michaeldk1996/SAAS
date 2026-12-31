@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-31T19:03:26.083Z",
+ "generatedAt": "2026-12-31T21:33:21.895Z",
  "tournaments": [
   {
    "key": "instagram",
    "season": "2026",
    "name": "Instagram",
    "file": "news-ticker/instagram-2026.json",
-   "items": 97,
+   "items": 98,
    "byType": {
-    "instagram": 97
+    "instagram": 98
    },
-   "latestTimestamp": "2026-12-31T16:45:47+0000",
-   "updatedAt": "2026-12-31T19:03:26.083Z"
+   "latestTimestamp": "2026-12-31T19:14:13+0000",
+   "updatedAt": "2026-12-31T21:33:21.895Z"
   },
   {
    "key": "tour",
@@ -219,6 +219,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18061572695588430",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "9035",
+   "player": "Soto",
+   "timestamp": "2026-12-31T19:14:13+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "2026, a year of a lot of learning, defeats that hurt and victories I will never forget.",
+   "originalText": "2026 un año de mucho aprendizaje, derrotas que dolieron y victorias que nunca voy a olvidar. \n\n#Bienvenido2027 🎾",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/reel/Dhn84BZzjHc/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "f7e7fbe5fec800bb",
+   "publishedAt": "2026-12-31T21:33:21.895Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "ig-18105075230445792",
    "type": "instagram",
@@ -1553,38 +1573,6 @@
    "publishedAt": "2026-12-30T17:40:10.727Z",
    "revisedAt": "2026-12-30T20:37:52.896Z",
    "revision": 2,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-1cda69d3a41c72",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T19:45:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I’m trying to be positive all the time. And the injury made me realise what’s important. And when I get back from the injury, competing again, I know that the most important thing for me is to be healthy,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/im-probably-even-better-carlos-alcaraz-sends-ominous-message-to-rivals-after-dismantling-zverev",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On what his injury taught him",
-   "settingTried": true,
-   "sourceHash": "6a9752d0df385f04",
-   "publishedAt": "2026-12-30T20:37:52.896Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
