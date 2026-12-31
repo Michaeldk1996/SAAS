@@ -2,8 +2,69 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-30T23:22:38.207Z",
+ "updatedAt": "2026-12-31T05:56:17.345Z",
  "items": [
+  {
+   "id": "quote-8df70a0e236eff",
+   "type": "quote",
+   "playerId": "1906",
+   "opponentId": null,
+   "player": "S. Tsitsipas",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T05:44:59.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "There was a time a few weeks ago that it wasn’t at its best, but I’ve recovered much better, … I am here, obviously, because I also feel like I can compete and play.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/tsitsipas-united-cup-2027-shoulder-return-868631.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his recovery from a shoulder injury",
+   "setting": "in Sydney on Wednesday, ahead of his United Cup return",
+   "sourceHash": "9dee1f1a16e17078",
+   "publishedAt": "2026-12-31T05:56:17.345Z"
+  },
+  {
+   "id": "quote-d5bb52489d130c",
+   "type": "quote",
+   "playerId": "1906",
+   "opponentId": null,
+   "player": "S. Tsitsipas",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T05:44:59.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "We have a warrior mentality in our team, and that’s what separates us, … We don’t have a lot of places that we can call home, and Australia would definitely be one of those.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/tsitsipas-united-cup-2027-shoulder-return-868631.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "sourceHash": "ea4f41470864d446",
+   "publishedAt": "2026-12-31T05:56:17.345Z",
+   "topicTried": true
+  },
   {
    "id": "quote-822ec5d13530fe",
    "type": "quote",
@@ -13346,6 +13407,45 @@
    "sourceHash": "6096397dac18fc86",
    "publishedAt": "2026-11-12T02:55:58.268Z",
    "topic": "On arriving in Turin after his Paris week"
+  },
+  {
+   "id": "digest-773cab46b7d2cf",
+   "type": "digest",
+   "version": 1,
+   "playerId": "1906",
+   "player": "S. Tsitsipas",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-31T05:44:59.000Z",
+   "members": [
+    "quote-8df70a0e236eff",
+    "quote-d5bb52489d130c"
+   ],
+   "memberHash": "3804def86a8dee73",
+   "digestedAt": "2026-12-31T05:56:17.345Z",
+   "blocks": [
+    {
+     "label": "on his recovery from a shoulder injury",
+     "text": "There was a time a few weeks ago that it wasn't at its best, but I've recovered much better. I am here, obviously, because I also feel like I can compete and play.",
+     "from": [
+      "quote-8df70a0e236eff"
+     ]
+    },
+    {
+     "label": "on his team's warrior mentality and Australia",
+     "text": "We have a warrior mentality in our team, and that's what separates us. We don't have a lot of places that we can call home, and Australia would definitely be one of those.",
+     "from": [
+      "quote-d5bb52489d130c"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-30f800266c0501",
