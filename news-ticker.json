@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-31T08:52:50.504Z",
+ "generatedAt": "2026-12-31T09:12:54.409Z",
  "tournaments": [
+  {
+   "key": "article-facts",
+   "season": "2026",
+   "name": "Facts from articles",
+   "file": "news-ticker/article-facts-2026.json",
+   "items": 8,
+   "byType": {
+    "status": 8
+   },
+   "latestTimestamp": "2026-12-31T08:48:25.000Z",
+   "updatedAt": "2026-12-31T09:12:54.409Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -37,18 +49,6 @@
    },
    "latestTimestamp": "2026-12-30T16:48:41+0000",
    "updatedAt": "2026-12-30T17:40:10.727Z"
-  },
-  {
-   "key": "article-facts",
-   "season": "2026",
-   "name": "Facts from articles",
-   "file": "news-ticker/article-facts-2026.json",
-   "items": 7,
-   "byType": {
-    "status": 7
-   },
-   "latestTimestamp": "2026-12-30T13:13:48.000Z",
-   "updatedAt": "2026-12-30T13:55:33.855Z"
   },
   {
    "key": "8455",
@@ -219,6 +219,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "artfact-2072-had-surgery-on-his-knee",
+   "type": "status",
+   "category": "Injuries",
+   "kind": "surgery",
+   "playerId": "2072",
+   "player": "sinner",
+   "timestamp": "2026-12-31T08:48:25.000Z",
+   "timestampKind": "published (first article)",
+   "text": "sinner had surgery on his knee.",
+   "sources": 1,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "Gulf News",
+   "sourceUrl": "https://gulfnews.com/sport/new-world-no-1s-in-a-year-marked-by-ealas-rise-1.500801504",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "ff007d20628cd552",
+   "publishedAt": "2026-12-31T09:12:54.409Z",
+   "file": "news-ticker/article-facts-2026.json"
+  },
   {
    "id": "digest-56a53a567f813b",
    "type": "digest",
@@ -1574,38 +1594,6 @@
    "setting": "after beating Zverev in the Six Kings Slam semifinal",
    "sourceHash": "01ec5b1e55403a8c",
    "publishedAt": "2026-12-29T16:20:12.938Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-8899d3be964a0e",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-29T13:40:09.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I'm not sure how serious the injury really is, and that's information only they know. From what I see on the internet, there's a lot of speculation, but it will undoubtedly be very difficult for him to come back",
-   "originalText": "No estoy seguro de la gravedad real de la lesión, y esa es información que solo ellos conocen. Por lo que veo en internet, hay mucha especulación, pero sin duda será muy difícil para él regresar",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Marca",
-   "sourceUrl": "https://www.marca.com/tenis/2026/12/29/djokovic-preocupa-rodilla-sinner-defiende-numero-1-zverev.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Sinner's right knee surgery and comeback",
-   "setting": "after beating Zverev in the Six Kings Slam semifinals",
-   "sourceHash": "8b8eac9bfc050d4e",
-   "publishedAt": "2026-12-29T14:42:46.399Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
