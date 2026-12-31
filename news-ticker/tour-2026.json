@@ -2,8 +2,80 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-31T08:52:50.504Z",
+ "updatedAt": "2026-12-31T10:30:57.476Z",
  "items": [
+  {
+   "id": "digest-ee86f723d16419",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2072",
+   "player": "J. Sinner",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2026-12-31T12:15:05.000Z",
+   "members": [
+    "quote-46573088dcd52f",
+    "quote-a43182845f7387"
+   ],
+   "memberHash": "9f0fa1a9f2d31918",
+   "digestedAt": "2026-12-31T09:58:13.111Z",
+   "blocks": [
+    {
+     "label": "on looking back on his 2026 season",
+     "text": "What a year it has been! I am very grateful for all the memories I have been able to create with my team and for everything we have achieved together. Although the second half of 2026 didn't go quite as we had hoped, I still feel incredibly fortunate and grateful for the journey, the people around me, and all the moments that have made this year special.",
+     "from": [
+      "quote-46573088dcd52f"
+     ]
+    },
+    {
+     "label": "on his right knee injury",
+     "text": "My knee is not yet where I would like it to be.",
+     "from": [
+      "quote-a43182845f7387"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "a76a35748a618b61",
+   "publishedAt": "2026-12-31T10:30:57.476Z"
+  },
+  {
+   "id": "quote-46573088dcd52f",
+   "type": "quote",
+   "playerId": "2072",
+   "opponentId": null,
+   "player": "J. Sinner",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T12:15:05.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "What a year it has been! I am very grateful for all the memories I have been able to create with my team and for everything we have achieved together. Although the second half of 2026 didn't go quite as we had hoped, I still feel incredibly fortunate and grateful for the journey, the people around me, and all the moments that have made this year special",
+   "originalText": "¡Qué año ha sido! Estoy muy agradecido por todos los recuerdos que he podido crear junto a mi equipo y por todo lo que hemos logrado juntos. Aunque la segunda mitad de 2026 no salió del todo como esperábamos, sigo sintiéndome increíblemente afortunado y agradecido por el camino recorrido, las personas que me rodean y todos los momentos que han hecho especial este año",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "ABC Color",
+   "sourceUrl": "https://www.abc.com.py/deportes/tenis/2026/12/31/sinner-aunque-la-segunda-mitad-de-2026-no-salio-como-esperaba-sigo-siendo-afortunado/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On looking back on his 2026 season",
+   "settingTried": true,
+   "sourceHash": "29cea6de9bb7f53f",
+   "publishedAt": "2026-12-31T10:30:57.476Z"
+  },
   {
    "id": "digest-56a53a567f813b",
    "type": "digest",
