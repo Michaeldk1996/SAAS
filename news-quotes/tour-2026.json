@@ -2,7 +2,7 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2026",
- "updatedAt": "2026-12-31T09:58:13.111Z",
+ "updatedAt": "2026-12-31T10:28:42.482Z",
  "items": [
   {
    "id": "quote-46573088dcd52f",
@@ -34,6 +34,37 @@
    "settingTried": true,
    "sourceHash": "29cea6de9bb7f53f",
    "publishedAt": "2026-12-31T09:58:13.111Z"
+  },
+  {
+   "id": "quote-acc45a7868f300",
+   "type": "quote",
+   "playerId": "2072",
+   "opponentId": null,
+   "player": "J. Sinner",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2026",
+   "round": null,
+   "timestamp": "2026-12-31T09:31:26.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "What a year it has been! I'm very grateful for all the memories I've been able to create with my team and for everything we've achieved together. Although the second half of 2026 didn't go entirely as we hoped, I still feel incredibly lucky and grateful for the journey, the people around me and all the moments that have made this year special",
+   "originalText": "¡Qué año ha sido! Estoy muy agradecido por todos los recuerdos que he podido crear junto a mi equipo y por todo lo que hemos logrado juntos. Aunque la segunda mitad de 2026 no salió del todo como esperábamos, sigo sintiéndome increíblemente afortunado y agradecido por el camino recorrido , las personas que me rodean y todos los momentos que han hecho especial este año",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261231/1004268590/sinner-sigo-sintiendome-increiblemente-afortunado-agradecido-camino-recorrido-personas-me-rodean-todos-momentos-han-hecho-especial-ano.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On looking back on his 2026 season",
+   "setting": "in a social media post at the end of 2026",
+   "sourceHash": "8ab8ecc5560bf1e8",
+   "publishedAt": "2026-12-31T10:28:42.482Z"
   },
   {
    "id": "quote-7ef15f1824f2ac",
@@ -13613,14 +13644,15 @@
    "timestamp": "2026-12-31T12:15:05.000Z",
    "members": [
     "quote-46573088dcd52f",
-    "quote-a43182845f7387"
+    "quote-a43182845f7387",
+    "quote-acc45a7868f300"
    ],
-   "memberHash": "9f0fa1a9f2d31918",
-   "digestedAt": "2026-12-31T09:58:13.111Z",
+   "memberHash": "4177a3ed167bdc4e",
+   "digestedAt": "2026-12-31T10:28:42.482Z",
    "blocks": [
     {
      "label": "on looking back on his 2026 season",
-     "text": "What a year it has been! I am very grateful for all the memories I have been able to create with my team and for everything we have achieved together. Although the second half of 2026 didn't go quite as we had hoped, I still feel incredibly fortunate and grateful for the journey, the people around me, and all the moments that have made this year special.",
+     "text": "What a year it has been! I am very grateful for all the memories I have been able to create with my team and for everything we have achieved together. Although the second half of 2026 didn't go quite as we had hoped, I still feel incredibly fortunate and grateful for the journey, the people around me and all the moments that have made this year special.",
      "from": [
       "quote-46573088dcd52f"
      ]
