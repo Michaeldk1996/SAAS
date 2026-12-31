@@ -1,6 +1,18 @@
 {
- "generatedAt": "2026-12-31T17:02:22.464Z",
+ "generatedAt": "2026-12-31T19:03:26.083Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 97,
+   "byType": {
+    "instagram": 97
+   },
+   "latestTimestamp": "2026-12-31T16:45:47+0000",
+   "updatedAt": "2026-12-31T19:03:26.083Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -13,18 +25,6 @@
    },
    "latestTimestamp": "2026-12-31T16:30:02.000Z",
    "updatedAt": "2026-12-31T17:02:22.464Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 96,
-   "byType": {
-    "instagram": 96
-   },
-   "latestTimestamp": "2026-12-31T13:31:21+0000",
-   "updatedAt": "2026-12-31T15:49:46.388Z"
   },
   {
    "key": "article-facts",
@@ -219,6 +219,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18105075230445792",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "2168",
+   "player": "Wawrinka",
+   "timestamp": "2026-12-31T16:45:47+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Nobody ever tells you what to do when the dream you've been chasing your whole life comes true. I guess it's time to dream again. Done playing. Not done dreaming. Hello 2027",
+   "originalText": "Nobody ever tells you what to do when the dream you’ve been chasing your whole life comes true 🙌🏻🎾\nI guess it’s time to dream again 🙏🏻✨🤍\nDone playing ✅\nNot done dreaming ✨🧩\nHello 2027 ❤️",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhnsBpOgKtV/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "f7c46d934a125426",
+   "publishedAt": "2026-12-31T19:03:26.083Z",
+   "file": "news-ticker/instagram-2026.json"
+  },
   {
    "id": "digest-f240dba690af46",
    "type": "digest",
@@ -1565,38 +1585,6 @@
    "settingTried": true,
    "sourceHash": "6a9752d0df385f04",
    "publishedAt": "2026-12-30T20:37:52.896Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-e058238569d8c8",
-   "type": "quote",
-   "playerId": "2382",
-   "opponentId": null,
-   "player": "C. Alcaraz",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T18:49:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I am a better player than before my injury. This injury made me realize what really matters to me: being healthy, stepping onto the court and playing matches. The mindset I try to adopt before every match is: \"Let's go, but above all, let's enjoy it.\" I would say that I am more mature",
-   "originalText": "Je suis un meilleur joueur qu’a­vant ma bles­sure. Cette bles­sure m’a permis de prendre conscience de ce qui compte vrai­ment pour moi : être en bonne santé, monter sur le terrain et disputer des matchs. L’état d’esprit que j’essaie d’adopter avant chaque match, c’est : « On y va, mais surtout, on va prendre du plaisir’. Je dirais que je suis plus mature",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "We Love Tennis",
-   "sourceUrl": "https://www.welovetennis.fr/atp/carlos-alcaraz-ecrase-alexander-zverev-et-envoie-un-serieux-message-au-reste-du-circuit-je-suis-un-meilleur-joueur-quavant-ma-blessure",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On how his wrist injury made him better",
-   "setting": "after beating Zverev in the Six Kings Slam third-place match",
-   "sourceHash": "db1beefb5cae60df",
-   "publishedAt": "2026-12-30T19:56:32.357Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
