@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:12:54.409Z",
+ "generatedAt": "2026-12-31T10:05:23.972Z",
  "tournaments": [
   {
    "key": "article-facts",
@@ -12,6 +12,18 @@
    },
    "latestTimestamp": "2026-12-31T08:48:25.000Z",
    "updatedAt": "2026-12-31T09:12:54.409Z"
+  },
+  {
+   "key": "instagram",
+   "season": "2026",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2026.json",
+   "items": 93,
+   "byType": {
+    "instagram": 93
+   },
+   "latestTimestamp": "2026-12-31T08:11:24+0000",
+   "updatedAt": "2026-12-31T10:05:23.972Z"
   },
   {
    "key": "tour",
@@ -37,18 +49,6 @@
    },
    "latestTimestamp": "2026-12-31T05:58:00.000Z",
    "updatedAt": "2026-12-31T06:55:16.201Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2026",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2026.json",
-   "items": 92,
-   "byType": {
-    "instagram": 92
-   },
-   "latestTimestamp": "2026-12-30T16:48:41+0000",
-   "updatedAt": "2026-12-30T17:40:10.727Z"
   },
   {
    "key": "8455",
@@ -238,6 +238,26 @@
    "sourceHash": "ff007d20628cd552",
    "publishedAt": "2026-12-31T09:12:54.409Z",
    "file": "news-ticker/article-facts-2026.json"
+  },
+  {
+   "id": "ig-18118419094896367",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "season",
+   "playerId": "2072",
+   "player": "Sinner",
+   "timestamp": "2026-12-31T08:11:24+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "What a year it has been! I'm truly grateful for all the memories I've been able to make alongside my team and for everything we've achieved together. Although the second half of 2026 didn't quite turn out the way we had hoped, I still feel incredibly blessed and thankful for the journey, the people around me, and all the moments that made this year special. Happy New Year, everyone! Wishing you all health, happiness, and plenty of good luck in 2027.",
+   "originalText": "What a year it has been! I’m truly grateful for all the memories I’ve been able to make alongside my team and for everything we’ve achieved together. Although the second half of 2026 didn’t quite turn out the way we had hoped, I still feel incredibly blessed and thankful for the journey, the people around me, and all the moments that made this year special. 🧡 Happy New Year, everyone! Wishing you all health, happiness, and plenty of good luck in 2027. 🍀",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhmxKNuF3wj/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "730fe4fd44f585bb",
+   "publishedAt": "2026-12-31T10:05:23.972Z",
+   "file": "news-ticker/instagram-2026.json"
   },
   {
    "id": "digest-56a53a567f813b",
@@ -1562,38 +1582,6 @@
    "setting": "in his press conference after beating Zverev at Six Kings Slam",
    "sourceHash": "39c90b8bbe7162bb",
    "publishedAt": "2026-12-29T17:03:37.870Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-cf93e080136596",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-29T15:20:05.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "He has played exceptional tennis over the last twelve months and deserves to be world number one. Please, drop this discussion. He is number one for a reason",
-   "originalText": "Han har spelat exceptionell tennis de senaste tolv månaderna och förtjänar att vara världsetta. Snälla, lägg ner den här diskussionen. Han är etta av en anledning",
-   "language": "sv",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "SVT Sport",
-   "sourceUrl": "https://www.svt.se/sport/tennis/novak-djokovic-far-en-staende-ovation-efter-lobben-galet",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Zverev deserving the world number one ranking",
-   "setting": "after beating Zverev in the Six Kings Slam semifinal",
-   "sourceHash": "01ec5b1e55403a8c",
-   "publishedAt": "2026-12-29T16:20:12.938Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
