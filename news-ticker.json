@@ -1,6 +1,20 @@
 {
- "generatedAt": "2027-01-01T11:06:01.843Z",
+ "generatedAt": "2027-01-01T11:30:17.328Z",
  "tournaments": [
+  {
+   "key": "8455",
+   "season": "2027",
+   "name": "United Cup",
+   "file": "news-ticker/8455-2027.json",
+   "items": 20,
+   "byType": {
+    "digest": 3,
+    "quote": 15,
+    "status": 2
+   },
+   "latestTimestamp": "2027-01-01T10:47:48.000Z",
+   "updatedAt": "2027-01-01T11:30:17.328Z"
+  },
   {
    "key": "article-facts",
    "season": "2027",
@@ -48,20 +62,6 @@
    },
    "latestTimestamp": "2027-01-01T07:21:25.000Z",
    "updatedAt": "2027-01-01T08:15:45.105Z"
-  },
-  {
-   "key": "8455",
-   "season": "2027",
-   "name": "United Cup",
-   "file": "news-ticker/8455-2027.json",
-   "items": 17,
-   "byType": {
-    "quote": 13,
-    "status": 2,
-    "digest": 2
-   },
-   "latestTimestamp": "2027-01-01T01:30:00.000Z",
-   "updatedAt": "2027-01-01T06:26:40.903Z"
   },
   {
    "key": "tour",
@@ -269,6 +269,120 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-5563b7fa0b43f0",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2973",
+   "player": "B. Shelton",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "members": [
+    "quote-29b2abd2aeeb14",
+    "quote-dce7378eeb4c1d",
+    "quote-dffd8d9cd04da0"
+   ],
+   "memberHash": "a8cfe0d891e71648",
+   "digestedAt": "2027-01-01T11:08:39.718Z",
+   "blocks": [
+    {
+     "label": "on his strong season",
+     "text": "It was a good year for me.",
+     "from": [
+      "quote-dce7378eeb4c1d"
+     ]
+    },
+    {
+     "label": "on the parts of his game he is improving",
+     "text": "I think my movement, my ground strokes in general, my tactics from the baseline, my return of serve, my play at the net and touch shots are all areas that I continue to work on improving. Tennis is a complex game with a lot of facets, and you have to be willing to constantly improve.",
+     "from": [
+      "quote-29b2abd2aeeb14"
+     ]
+    },
+    {
+     "label": "on his off-season work paying off",
+     "text": "Like Coco said, the results will come.",
+     "from": [
+      "quote-dffd8d9cd04da0"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "1d0200dce5a25320",
+   "publishedAt": "2027-01-01T11:30:17.328Z",
+   "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "quote-dce7378eeb4c1d",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It was a good year for me,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2027/01/united-cup-team-mates-coco-gauff-ben-shelton-target-success-in-2027/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his strong 2026 season",
+   "setting": "at the United Cup before his first match",
+   "sourceHash": "f00fb37b874ed2e3",
+   "publishedAt": "2027-01-01T11:30:17.328Z",
+   "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "quote-dffd8d9cd04da0",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Like Coco said, the results will come.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2027/01/united-cup-team-mates-coco-gauff-ben-shelton-target-success-in-2027/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his off-season work to improve his game",
+   "setting": "before the United Cup, speaking alongside teammate Coco Gauff",
+   "sourceHash": "a1cd0e9c5a293d72",
+   "publishedAt": "2027-01-01T11:30:17.328Z",
+   "file": "news-ticker/8455-2027.json"
+  },
   {
    "id": "artfact-1105-has-a-new-coach-greg-rusedski",
    "type": "status",
@@ -1409,108 +1523,6 @@
    "publishedAt": "2026-12-31T08:27:16.356Z",
    "revisedAt": "2026-12-31T08:52:50.504Z",
    "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-d4d621a494c2a0",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T07:19:50.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I left home saying: 'come on, I'm going to take the 6 million dollars'",
-   "originalText": "Me fui de casa diciendo: 'vamos, voy a llevarme los 6 millones de dólares'",
-   "language": "es",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Mundo Deportivo",
-   "sourceUrl": "https://www.mundodeportivo.com/tenis/20261231/1004268555/musetti-quitarle-djokovic-mayor-premio-historia-tenis-me-casa-diciendo-llevarme-6-millones-dolares.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On the 6 million dollar Six Kings Slam prize",
-   "setting": "after beating Djokovic in the Six Kings Slam final",
-   "sourceHash": "4bcf6ed830a76511",
-   "publishedAt": "2026-12-31T08:27:16.356Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "injury-2072-2026-11-11",
-   "type": "status",
-   "category": "Injuries",
-   "player": "Sinner",
-   "playerId": "2072",
-   "players": [
-    {
-     "key": "2072",
-     "name": "Sinner"
-    }
-   ],
-   "timestamp": "2026-12-31T05:58:00.000Z",
-   "timestampKind": "observed (latest sign)",
-   "signs": [
-    "quote-3013a557e31a78+quote-a733179800055d+quote-3d6b11f3aa06d9",
-    "quote-0dd111a4c2b22d+quote-a28aa374c90e43+quote-25cc3c4ae15565+quote-5d6a8ef4cb8ee0+quote-bf5398d6e15566+quote-3df7ed26bb8b09+quote-64a9642ea4ec54+quote-154b51d19041e6+quote-18b69e30cb96c6",
-    "ig-18143646601616596",
-    "quote-a43182845f7387"
-   ],
-   "head": "Injury watch, Sinner: 4 signs in 7 weeks",
-   "lines": [
-    "11 Nov: spoke about it on 3 days (11–16 Nov), first about travelling to Lyon for knee checks.",
-    "24 Nov: spoke about it on 2 days (24–26 Nov), first about trying to treat his injury without surgery.",
-    "24 Nov: wrote on Instagram: \"Over the past few months, together with my team we've tried everything to treat my injury without surgery\".",
-    "31 Dec: spoke about his right knee injury."
-   ],
-   "text": "Injury watch, Sinner: 4 signs in 7 weeks. 11 Nov: spoke about it on 3 days (11–16 Nov), first about travelling to Lyon for knee checks. 24 Nov: spoke about it on 2 days (24–26 Nov), first about trying to treat his injury without surgery. 24 Nov: wrote on Instagram: \"Over the past few months, together with my team we've tried everything to treat my injury without surgery\". 31 Dec: spoke about his right knee injury.",
-   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "6f04531a0c49cb7a",
-   "publishedAt": "2026-12-09T02:09:32.260Z",
-   "revisedAt": "2026-12-31T06:55:16.201Z",
-   "revision": 3,
-   "file": "news-ticker/injuries-2026.json"
-  },
-  {
-   "id": "quote-a43182845f7387",
-   "type": "quote",
-   "playerId": "2072",
-   "opponentId": null,
-   "player": "J. Sinner",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T05:58:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Injuries",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "My knee is not yet where I would like it to be",
-   "originalText": "Il mio ginocchio non è ancora dove vorrei che fosse",
-   "language": "it",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "Ubitennis",
-   "sourceUrl": "https://www.ubitennis.com/blog/2026/12/31/sinner-una-mezza-stagione-in-ginocchio/",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his right knee injury",
-   "settingTried": true,
-   "sourceHash": "b48c04f3c33eea1d",
-   "publishedAt": "2026-12-31T06:55:16.201Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
