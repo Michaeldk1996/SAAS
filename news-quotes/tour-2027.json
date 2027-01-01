@@ -2,8 +2,70 @@
  "tournament": "ATP Tour",
  "tournamentKey": "tour",
  "season": "2027",
- "updatedAt": "2027-01-01T17:40:49.673Z",
+ "updatedAt": "2027-01-01T23:42:52.290Z",
  "items": [
+  {
+   "id": "quote-969fbd26f66410",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T23:23:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "What helped me personally was doing things. I spent a lot of time with my family and friends. I made plans and went on trips,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/carlos-alcaraz-offers-jannik-sinner-personal-advice-after-experiencing-his-own-injury-nightmare",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On advice for Sinner during his injury absence",
+   "settingTried": true,
+   "sourceHash": "b563b622cfb588d6",
+   "publishedAt": "2027-01-01T23:42:52.290Z"
+  },
+  {
+   "id": "quote-e0b7db45a1cc57",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T23:23:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Obviously, he's someone the tour needs, and I think we all miss him to also have that motivation to be better,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "TennisUpToDate",
+   "sourceUrl": "https://tennisuptodate.com/atp/carlos-alcaraz-offers-jannik-sinner-personal-advice-after-experiencing-his-own-injury-nightmare",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On Jannik Sinner's absence from the tour",
+   "settingTried": true,
+   "sourceHash": "9f450103d3600558",
+   "publishedAt": "2027-01-01T23:42:52.290Z"
+  },
   {
    "id": "quote-29639f86edcca7",
    "type": "quote",
@@ -96,6 +158,45 @@
    "setting": "in an interview looking back on his 2026 season",
    "sourceHash": "761f4ccee09c6867",
    "publishedAt": "2027-01-01T07:37:30.271Z"
+  },
+  {
+   "id": "digest-fa6e9d7cc34655",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2382",
+   "player": "C. Alcaraz",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2027-01-01T23:23:00.000Z",
+   "members": [
+    "quote-969fbd26f66410",
+    "quote-e0b7db45a1cc57"
+   ],
+   "memberHash": "53a333b75937dbd9",
+   "digestedAt": "2027-01-01T23:42:52.290Z",
+   "blocks": [
+    {
+     "label": "on Jannik Sinner's absence from the tour",
+     "text": "Obviously, he's someone the tour needs, and I think we all miss him to also have that motivation to be better.",
+     "from": [
+      "quote-e0b7db45a1cc57"
+     ]
+    },
+    {
+     "label": "on advice for Sinner during his absence",
+     "text": "What helped me personally was doing things. I spent a lot of time with my family and friends. I made plans and went on trips.",
+     "from": [
+      "quote-969fbd26f66410"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   }
  ]
 }
