@@ -4625,12 +4625,23 @@ mustFail('the strip-agreement check would catch a rate taken over the wrong set'
 // H / A orientation. Founder ruling 1: H is the SUBJECT product-wide. The shard
 // is subject-relative, so H must be `price` and A `oppPrice` — never reversed.
 check('the ledger H column is the subject price and A the opponent price', () => {
-  // The number of priced rows changes with the season. Check both pinned
-  // players, require comparable prices from each and retain the sample floor.
+  // Keep Djokovic and select the second player by data coverage alone.
+  // Never look at whether prices agree when choosing the sample.
+  const primary = fixturePlayer(FIXTURE_KEYS.djokovic);
+  let second = null, coverage = 0;
+  for (const p of Object.values(PLAYERS)) {
+    if (String(p.key) === String(primary.key) || !(p.recentForm || {}).matches) continue;
+    const shard = MARKET[String(p.key)];
+    if (!shard) continue;
+    const counts = new Map();
+    for (const m of shard.matches || []) counts.set(m.date, (counts.get(m.date) || 0) + 1);
+    const n = I.ledgerRows(p).filter(x => x.price != null && x.oppPrice != null && counts.get(x.m.date) === 1).length;
+    if (n > coverage) { second = p; coverage = n; }
+  }
+  assert(second, 'no second player with unambiguous ledger prices');
   let agree = 0, ambiguous = 0;
-  for (const key of [FIXTURE_KEYS.djokovic, FIXTURE_KEYS.alcaraz]) {
+  for (const p of [primary, second]) {
     const before = agree;
-    const p = fixturePlayer(key);
     const rows = I.ledgerRows(p).filter(x => x.price != null && x.oppPrice != null);
     assert(rows.length > 0, 'no priced ledger rows for the orientation check');
     const shard = MARKET[String(p.key)];
@@ -4651,7 +4662,7 @@ check('the ledger H column is the subject price and A the opponent price', () =>
       assert.strictEqual(x.oppPrice, src.oppPrice, `${x.m.date}: A is not the opponent price`);
       agree++;
     }
-    assert(agree > before, `no unambiguous priced rows for player ${key}`);
+    assert(agree > before, `no unambiguous priced rows for player ${p.key}`);
   }
   assert(agree >= 15, `only ${agree} unambiguous priced rows (${ambiguous} ambiguous days) — too few to orient`);
   console.log(`        ${agree} priced rows oriented subject-first (${ambiguous} ambiguous days skipped)`);
