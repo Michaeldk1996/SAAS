@@ -1,6 +1,18 @@
 {
- "generatedAt": "2027-01-01T14:15:18.122Z",
+ "generatedAt": "2027-01-01T14:44:25.794Z",
  "tournaments": [
+  {
+   "key": "article-facts",
+   "season": "2027",
+   "name": "Facts from articles",
+   "file": "news-ticker/article-facts-2027.json",
+   "items": 2,
+   "byType": {
+    "status": 2
+   },
+   "latestTimestamp": "2027-01-01T14:00:01.000Z",
+   "updatedAt": "2027-01-01T14:44:25.794Z"
+  },
   {
    "key": "mto",
    "season": "2027",
@@ -38,18 +50,6 @@
    },
    "latestTimestamp": "2027-01-01T10:47:48.000Z",
    "updatedAt": "2027-01-01T11:30:17.328Z"
-  },
-  {
-   "key": "article-facts",
-   "season": "2027",
-   "name": "Facts from articles",
-   "file": "news-ticker/article-facts-2027.json",
-   "items": 1,
-   "byType": {
-    "status": 1
-   },
-   "latestTimestamp": "2027-01-01T10:16:28.000Z",
-   "updatedAt": "2027-01-01T11:06:01.843Z"
   },
   {
    "key": "1804",
@@ -281,6 +281,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "artfact-2072-had-surgery-on-his-knee",
+   "type": "status",
+   "category": "Injuries",
+   "kind": "surgery",
+   "playerId": "2072",
+   "player": "sinner",
+   "timestamp": "2027-01-01T14:00:01.000Z",
+   "timestampKind": "published (first article)",
+   "text": "sinner had surgery on his knee.",
+   "sources": 1,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "Tennis365",
+   "sourceUrl": "https://www.tennis365.com/tennis-news/carlos-alcaraz-no1-novak-djokovic-record-alexander-zverev-rankings",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e8b4c40c05b0ec75",
+   "publishedAt": "2027-01-01T14:44:25.794Z",
+   "file": "news-ticker/article-facts-2027.json"
+  },
   {
    "id": "mto-day-2027-01-01",
    "type": "status",
@@ -1458,38 +1478,6 @@
    ],
    "model": "claude-opus-5-5",
    "sourceHash": "64bfa50edef194fd",
-   "publishedAt": "2026-12-31T08:52:50.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-7ef15f1824f2ac",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T08:11:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "Honestly, I just want to go to bed right now; I'm so tired,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/i-really-look-forward-to-come-back-next-year-novak-djokovic-drops-fresh-retirement-hint",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his exhaustion after a near three-hour final",
-   "setting": "in his runner-up speech after losing the Six Kings Slam final",
-   "sourceHash": "89271b80639ef3c3",
    "publishedAt": "2026-12-31T08:52:50.504Z",
    "file": "news-ticker/tour-2026.json"
   }
