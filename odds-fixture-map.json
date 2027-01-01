@@ -6059,7 +6059,7 @@
     },
     "12187635": {
       "fixtureId": "id1203834177364168",
-      "mappedAt": "2026-12-30T23:01:27Z",
+      "mappedAt": "2027-01-01T11:33:56Z",
       "orient": "same",
       "p1": "A. Blockx",
       "p2": "T. M. Etcheverry",
@@ -6068,7 +6068,7 @@
     },
     "12187650": {
       "fixtureId": "id1203834177333956",
-      "mappedAt": "2026-12-30T23:01:27Z",
+      "mappedAt": "2027-01-01T11:33:56Z",
       "orient": "same",
       "p1": "Y. Hanfmann",
       "p2": "J. Kym",
@@ -6077,7 +6077,7 @@
     },
     "12187651": {
       "fixtureId": "id1203834177364108",
-      "mappedAt": "2026-12-30T23:01:27Z",
+      "mappedAt": "2027-01-01T11:33:56Z",
       "orient": "same",
       "p1": "R. Hijikata",
       "p2": "A. Fery",
@@ -6086,7 +6086,7 @@
     },
     "12187652": {
       "fixtureId": "id1203834177332294",
-      "mappedAt": "2026-12-30T23:01:27Z",
+      "mappedAt": "2027-01-01T11:33:56Z",
       "orient": "same",
       "p1": "F. Auger-Aliassime",
       "p2": "F. Cobolli",
@@ -6380,26 +6380,15 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.95,
+      "observedSpanDays": 78.94,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
-      "spentRuns": 129,
+      "spentRuns": 130,
       "ttlBitRuns": 46,
       "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-14T11:47:33Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 5
-      },
       {
         "at": "2026-10-14T13:01:42Z",
         "fixturesUnitsSpent": 0,
@@ -10788,9 +10777,20 @@
         "ttlBit": false,
         "unmapped": 12,
         "upcoming": 40
+      },
+      {
+        "at": "2027-01-01T11:33:56Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 4,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 4,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 40
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-01T10:32:46Z"
+  "updatedAt": "2027-01-01T11:33:56Z"
 }
