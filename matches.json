@@ -2339,11 +2339,27 @@
     "venue": null,
     "courtSpeed": null,
     "weather": null,
-    "live": false,
-    "liveStatus": null,
-    "liveScore": null,
-    "liveGameScore": null,
-    "liveServer": null,
+    "live": true,
+    "liveStatus": "Set 3",
+    "liveScore": [
+      {
+        "set": 1,
+        "p1": 4,
+        "p2": 6
+      },
+      {
+        "set": 2,
+        "p1": 6,
+        "p2": 3
+      },
+      {
+        "set": 3,
+        "p1": 1,
+        "p2": 1
+      }
+    ],
+    "liveGameScore": "15 - 15",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/10869_d-prizmic.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/566_a-shevchenko.jpg",
     "tournamentKey": "8455",
@@ -3237,7 +3253,10 @@
       "edgeVsPinnacleP1": -0.043,
       "edgeVsPinnacleP2": 0.043,
       "ts": "2026-12-31T01:27:41.787Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12187600",
@@ -6514,13 +6533,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.2,
+      "p2": 4.5,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.23,
+        "bookmaker": "Pncl"
+      },
+      "p2": {
+        "price": 4.77,
+        "bookmaker": "Pncl"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -8979,13 +9004,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 2.2,
+      "p2": 1.66,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 2.24,
+        "bookmaker": "Pncl"
+      },
+      "p2": {
+        "price": 1.73,
+        "bookmaker": "WilliamHill"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -11299,13 +11330,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.57,
+      "p2": 2.37,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.62,
+        "bookmaker": "Betfair"
+      },
+      "p2": {
+        "price": 2.55,
+        "bookmaker": "Pncl"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -14711,13 +14748,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.19,
+      "p2": 4.75,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.2,
+        "bookmaker": "Betfair"
+      },
+      "p2": {
+        "price": 6.89,
+        "bookmaker": "Pncl"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -17401,13 +17444,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.61,
+      "p2": 2.3,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.62,
+        "bookmaker": "Pncl"
+      },
+      "p2": {
+        "price": 2.47,
+        "bookmaker": "Pncl"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
