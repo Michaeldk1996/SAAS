@@ -623,7 +623,18 @@
     requireVerified: function (loginTo, verifyTo) {
       return Stennisfy.whenAuthReady().then(function (u) {
         if (!u) { global.location.replace(loginTo || 'auth.html'); return null; }
-        if (!u.emailVerified) { global.location.replace(verifyTo || 'verify.html'); return null; }
+        if (!u.emailVerified) {
+          // A scoped BSP sign-in does not verify a mailbox or authorize billing changes.
+          var member = _auth && _auth.currentUser;
+          if (member && member.uid === u.uid && u.planSource === 'bsp' && u.tier === 'platinum' && u.accessUntil > Date.now()) {
+            return member.getIdTokenResult().then(function (result) {
+              if (_auth.currentUser === member && result.signInProvider === 'custom' &&
+                  result.claims.bspMobileUntil > Date.now()) return u;
+              global.location.replace(verifyTo || 'verify.html'); return null;
+            });
+          }
+          global.location.replace(verifyTo || 'verify.html'); return null;
+        }
         return u;
       }).catch(function () {
         global.location.replace(loginTo || 'auth.html');

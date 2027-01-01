@@ -232,3 +232,46 @@ test('legacy BSP pro and a new named Platinum order identify the same subscripti
   assert.equal((await session(db,admin,{...order,action:'verification'},now)).status,'active');
   assert.equal(features(rows.get('users/t1'),now).length,12);
 });
+
+test('one-tap access requires the same verified Platinum binding and 12 tools',async()=>{
+  const {session}=require('../bspAccess');
+  const {db,admin,users,rows}=fixture();
+  const auth=admin.auth();
+  const user={uid:'linked',email:order.email,emailVerified:true};
+  users.set(order.email,user);
+  auth.getUser=async()=>user;
+  let issued=0;
+  auth.createCustomToken=async uid=>{assert.equal(uid,user.uid);issued++;return 'mock'};
+  const run=(action='mobileSession',destination=user.uid)=>session(db,admin,{...order,action,destination,bspVerified:true},now);
+  assert.equal((await run()).status,'review');
+  await accept(db,admin,order,now);
+  assert.equal(require('../permissions').features(rows.get('users/linked'),now).length,12);
+  assert.deepEqual(await run('mobileCheck'),{status:'active',uid:user.uid});
+  assert.equal(issued,0);
+  assert.equal((await run()).token,'mock');
+  assert.equal((await run('mobileSession','another')).status,'review');
+  for(const patch of [{emailVerified:false},{disabled:true},{multiFactor:{enrolledFactors:[{}]}}]){
+    Object.assign(user,patch);
+    assert.equal((await run()).status,'review');
+    Object.assign(user,{emailVerified:true,disabled:false,multiFactor:null});
+  }
+  rows.get('bspBindings/u1').revoked=true;
+  assert.equal((await run()).status,'review');
+  assert.equal(issued,1);
+});
+test('only a provisioned, single-source Platinum UID gets a scoped session', async()=>{
+ const {db,admin,users,rows}=fixture();
+ const {session}=require('../bspAccess');
+ await accept(db,admin,order,now);
+ const user=users.get(order.email);
+ const auth=admin.auth();
+ auth.getUser=async()=>user;
+ auth.createCustomToken=async(uid,claims)=>{assert.equal(uid,user.uid);assert.equal(claims.bspMobileUntil,order.paidThrough);return 'mock'};
+ const run=()=>session(db,admin,{...order,action:'mobileSession',destination:user.uid,bspVerified:false},now);
+ assert.equal((await run()).token,'mock');
+ user.emailVerified=true;assert.equal((await run()).status,'review');user.emailVerified=false;
+ user.providerData=[{}];assert.equal((await run()).status,'review');user.providerData=[];
+ const sources=rows.get('subscriptionSources/'+user.uid).sources;
+ sources.direct={};assert.equal((await run()).status,'review');delete sources.direct;
+ delete rows.get('bspBindings/u1').mobileOrigin;assert.equal((await run()).status,'review');
+});

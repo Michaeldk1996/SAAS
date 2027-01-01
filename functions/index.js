@@ -352,7 +352,7 @@ exports.bspMembership = onRequest({
   try {
     res.set('Cache-Control','no-store');
     const action=req.body?.action;
-    const checking = action==='session' || action==='verification';
+    const checking = ['session','verification','mobileCheck','mobileSession'].includes(action);
     if (action!==undefined && !checking && action!=='revoke') return res.sendStatus(400);
     const handler=checking ? access.session : action==='revoke' ? access.revoke : access.accept;
     const result=await handler(db,admin,req.body);

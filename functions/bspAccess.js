@@ -119,7 +119,9 @@ async function sync(db, admin, uid, event, other={}, now=Date.now()) {
         if(term.end<effective.end)effective.revisit=Math.min(term.end,effective.revisit??Infinity);
       }
     }
-    if(owner) tx.set(owner,{uid:target,...(event.revision ? {revision:event.revision,revoked:revoking} : {})});
+    // Preserve origin only when BSP itself created this exact Firebase identity.
+    const provisioned = event.createdForBsp===true || bound?.get('mobileOrigin')===target;
+    if(owner) tx.set(owner,{uid:target,...(provisioned ? {mobileOrigin:target}:{}),...(event.revision ? {revision:event.revision,revoked:revoking} : {})});
     tx.set(access,{sources,owner:event.owner||old?.owner||null,revisit:effective.revisit});
     if (revoking && !member.exists) return {status:'revoked'};
     tx.set(profile,{...other,plan:effective.plan,planSource:effective.source,
@@ -134,19 +136,19 @@ async function accept(db,admin,data,now=Date.now()) {
   if(outdated(binding,data.revision)) return {status:'stale'};
   const email=data.email.toLowerCase();
   const auth=admin.auth();
-  let user;
+  let user,createdForBsp=false;
   try { user=await auth.getUserByEmail(email); }
   catch(e) {
     if(e.code!=='auth/user-not-found') throw e;
     if(binding.get('uid')) return {status:'review'};
-    try { user=await auth.createUser({email}); }
+    try { user=await auth.createUser({email}); createdForBsp=true; }
     catch(error) {
       if(error.code!=='auth/email-already-exists') throw error;
       user=await auth.getUserByEmail(email);
     }
   }
   if(user.disabled || user.email?.toLowerCase()!==email) return {status:'review'};
-  const result=await sync(db,admin,user.uid,{kind:'bsp',owner:data.owner,
+  const result=await sync(db,admin,user.uid,{kind:'bsp',owner:data.owner,createdForBsp,
     plan:tiers[data.program],billing:data.program==='goldSharp90'?'90-day pass':'yearly',end:data.paidThrough,revision:data.revision},{},now);
   return {status:result.status,paidThrough:data.paidThrough};
 }
@@ -160,8 +162,10 @@ async function revoke(db,admin,data,now=Date.now()) {
 // IAM-only sign-in. A session request must never create a user or extend a grant.
 async function session(db,admin,data,now=Date.now()) {
   const denied={status:'review'};
-  if (!validOrder(data,now) || !['session','verification'].includes(data.action)) return denied;
-  const uid=(await db.collection('bspBindings').doc(data.owner).get()).get('uid');
+  if (!validOrder(data,now) || !['session','verification','mobileCheck','mobileSession'].includes(data.action)) return denied;
+  const binding=await db.collection('bspBindings').doc(data.owner).get();
+  if(data.action.startsWith('mobile') && binding.get('revoked')) return denied;
+  const uid=binding.get('uid');
   if (!uid) return denied;
   const [record,profile,user]=await Promise.all([
     db.collection('subscriptionSources').doc(uid).get(),
@@ -175,6 +179,20 @@ async function session(db,admin,data,now=Date.now()) {
       record.get('owner')!==data.owner || !sameBspPlan(grant?.plan,tiers[data.program]) ||
       grant.end!==data.paidThrough || rank(profile.get('plan'),profile.get('planSource'))<rank(grant.plan,'bsp') ||
       (expiry==null ? ['bsp','whop'].includes(profile.get('planSource')) : !(expiry>now))) return denied;
+  if (data.action==='mobileCheck' || data.action==='mobileSession') {
+    // An independent account requires both verified addresses. For a BSP-created
+    // identity, authenticate the bound UID only while BSP remains its sole source.
+    const dedicated = binding.get('mobileOrigin')===uid && !user.emailVerified &&
+      !user.providerData?.length && !user.phoneNumber && !user.passwordHash &&
+      profile.get('planSource')==='bsp' && Object.keys(record.get('sources')).length===1;
+    const verified = user.emailVerified===true && data.bspVerified===true;
+    if(data.program!=='platinum' || user.uid!==uid || !(verified || dedicated) ||
+       require('./permissions').features(profile.data(),now).length<12) return denied;
+    if(data.action==='mobileCheck') return {status:'active',uid};
+    if(data.destination!==uid) return denied;
+    const claims=dedicated ? {bspMobileUntil:grant.end} : undefined;
+    return {status:'active',uid,token:await admin.auth().createCustomToken(uid,claims)};
+  }
   // Native status checks must never mint a sign-in token or verify an address.
   if (data.action==='verification') {
     return {status:'active',emailVerified:user.emailVerified===true};

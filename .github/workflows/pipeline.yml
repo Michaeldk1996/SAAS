@@ -966,7 +966,7 @@ jobs:
           # The auth pages link to the dashboard by its repo filename, so publish
           # it under that name too, not just as index.html.
           cp bsp-consult-dashboard.html _site/bsp-consult-dashboard.html
-          cp auth.html bsp-login.html account.html funnel.html verify.html auth.js member-change.js analytics.js _site/
+          cp auth.html bsp-login.html bsp-mobile.html account.html funnel.html verify.html auth.js member-change.js analytics.js _site/
           # TEN-285: the 12a logo (sidebar) and ring mark (icon-only slots). Required.
           mkdir -p _site/assets && cp assets/logo-dark-transparent.png assets/ring-transparent.png _site/assets/ && cp assets/signin-board.jpg _site/assets/
           # TEN-376 U4: official provider marks, unmodified (auth page). Assets, not UI code: no colour lint here.
@@ -1423,7 +1423,7 @@ jobs:
           # will fetch a single form shard, so if it 404s the tab is empty for
           # every match and nothing else complains. bsp-pipeline.js writes it on
           # every run alongside matches.json.
-          for f in index.html bsp-consult-dashboard.html auth.html bsp-login.html auth.js member-change.js analytics.js account.html funnel.html verify.html \
+          for f in index.html bsp-consult-dashboard.html auth.html bsp-login.html bsp-mobile.html auth.js member-change.js analytics.js account.html funnel.html verify.html \
                    live-tab.js live-moments.js kibl-now-stream.js price-history-box.js house-ratings.js line-prices.js \
                    holdbreak-heatmap.js player-profile-v2.js settlement.js market-edge-core.js devig.js tournament-identity.js h2h-core.js wue-sheet.js draw-view.js \
                    esc-nav.js pbp-integrity.js \
