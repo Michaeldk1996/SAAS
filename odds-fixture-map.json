@@ -6023,7 +6023,7 @@
     },
     "12187631": {
       "fixtureId": "id1203834177363972",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "A. Fils",
       "p2": "A. Fery",
@@ -6032,7 +6032,7 @@
     },
     "12187632": {
       "fixtureId": "id1203834177331880",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "F. Cobolli",
       "p2": "H. Rune",
@@ -6041,7 +6041,7 @@
     },
     "12187633": {
       "fixtureId": "id1203834177363802",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "J. Lehecka",
       "p2": "S. Tsitsipas",
@@ -6050,7 +6050,7 @@
     },
     "12187634": {
       "fixtureId": "id1203834177330482",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "B. Shelton",
       "p2": "A. Shevchenko",
@@ -6131,7 +6131,7 @@
     },
     "12187746": {
       "fixtureId": "id1203834177363910",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "S. Tsitsipas",
       "p2": "F. Marozsan",
@@ -6140,7 +6140,7 @@
     },
     "12187747": {
       "fixtureId": "id1203834177332740",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "F. Auger-Aliassime",
       "p2": "H. Rune",
@@ -6149,7 +6149,7 @@
     },
     "12187748": {
       "fixtureId": "id1203834177364142",
-      "mappedAt": "2026-12-31T01:31:29Z",
+      "mappedAt": "2027-01-01T13:48:56Z",
       "orient": "same",
       "p1": "A. Fils",
       "p2": "R. Hijikata",
@@ -6383,23 +6383,12 @@
       "observedSpanDays": 78.91,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
-      "spentRuns": 130,
+      "spentRuns": 131,
       "ttlBitRuns": 46,
       "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-14T15:00:26Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 3
-      },
       {
         "at": "2026-10-14T16:00:29Z",
         "fixturesUnitsSpent": 1,
@@ -10788,9 +10777,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 40
+      },
+      {
+        "at": "2027-01-01T13:48:56Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 7,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 7,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 40
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-01T11:33:56Z"
+  "updatedAt": "2027-01-01T13:48:56Z"
 }
