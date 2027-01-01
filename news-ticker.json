@@ -1,17 +1,17 @@
 {
- "generatedAt": "2027-01-01T13:18:03.364Z",
+ "generatedAt": "2027-01-01T13:46:32.262Z",
  "tournaments": [
   {
    "key": "instagram",
    "season": "2027",
    "name": "Instagram",
    "file": "news-ticker/instagram-2027.json",
-   "items": 2,
+   "items": 3,
    "byType": {
-    "instagram": 2
+    "instagram": 3
    },
-   "latestTimestamp": "2027-01-01T10:58:50+0000",
-   "updatedAt": "2027-01-01T13:18:03.364Z"
+   "latestTimestamp": "2027-01-01T13:07:25+0000",
+   "updatedAt": "2027-01-01T13:46:32.262Z"
   },
   {
    "key": "8455",
@@ -269,6 +269,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-17891544858628827",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "comeback",
+   "playerId": "884",
+   "player": "Uchiyama",
+   "timestamp": "2027-01-01T13:07:25+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Happy New Year! This year I will do my very best to make a full comeback from injury and make it a fulfilling year! I appreciate your continued support! Yasutaka Uchiyama",
+   "originalText": "明けましておめでとうございます！\n今年は怪我から完全復活して、充実した1年にできるように精一杯頑張ります！\n\nuchiyama_cup courtside_cafe_tennis 共々応援のほど、よろしくお願い致します！\n\n積水化学工業所属　内山靖崇",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/Dhp3SzIstrv/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "6d26ef87a2c363b6",
+   "publishedAt": "2027-01-01T13:46:32.262Z",
+   "file": "news-ticker/instagram-2027.json"
+  },
   {
    "id": "ig-17881018236584860",
    "type": "instagram",
@@ -1467,48 +1487,6 @@
    "setting": "in his runner-up speech after losing the Six Kings Slam final",
    "sourceHash": "d88fa5af55c6bbe5",
    "publishedAt": "2026-12-31T08:52:50.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-6c61b42c16dd21",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2849",
-   "player": "L. Musetti",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T07:19:50.000Z",
-   "members": [
-    "quote-44379f23ba658f",
-    "quote-d4d621a494c2a0"
-   ],
-   "memberHash": "28898f76263dde8b",
-   "digestedAt": "2026-12-31T07:57:05.076Z",
-   "blocks": [
-    {
-     "label": "on playing one of his best matches ever",
-     "text": "I feel that today I played one of the best matches of my life. I was feeling the ball very well, and the thing I've improved most, besides the serve, is that I know myself better and I know when to hit a slice and when to play deeper, when to change, to calibrate. I now feel much more confident with my forehand and I managed to move the players around better.",
-     "from": [
-      "quote-44379f23ba658f"
-     ]
-    },
-    {
-     "label": "on the 6 million dollar Six Kings Slam prize",
-     "text": "I left home saying: come on, I'm going to take the 6 million dollars.",
-     "from": [
-      "quote-d4d621a494c2a0"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "a8abd09c3e2f2870",
-   "publishedAt": "2026-12-31T08:27:16.356Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
