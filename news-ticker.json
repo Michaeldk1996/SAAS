@@ -1,19 +1,31 @@
 {
- "generatedAt": "2027-01-01T02:10:22.612Z",
+ "generatedAt": "2027-01-01T05:40:06.414Z",
  "tournaments": [
+  {
+   "key": "1804",
+   "season": "2027",
+   "name": "Brisbane",
+   "file": "news-ticker/1804-2027.json",
+   "items": 1,
+   "byType": {
+    "status": 1
+   },
+   "latestTimestamp": "2027-01-01T05:40:06.414Z",
+   "updatedAt": "2027-01-01T05:40:06.414Z"
+  },
   {
    "key": "8455",
    "season": "2027",
    "name": "United Cup",
    "file": "news-ticker/8455-2027.json",
-   "items": 16,
+   "items": 17,
    "byType": {
-    "quote": 12,
+    "quote": 13,
     "status": 2,
     "digest": 2
    },
    "latestTimestamp": "2027-01-01T01:30:00.000Z",
-   "updatedAt": "2027-01-01T02:10:22.612Z"
+   "updatedAt": "2027-01-01T05:40:06.414Z"
   },
   {
    "key": "tour",
@@ -222,6 +234,36 @@
  ],
  "latest": [
   {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Brisbane",
+   "tournamentKey": "1804",
+   "season": "2027",
+   "eventKey": "12187940",
+   "player": "Popyrin",
+   "playerId": "1926",
+   "opponent": "Fritz",
+   "opponentId": "2832",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-1926-12187940",
+   "timestamp": "2027-01-01T05:40:06.414Z",
+   "text": "Back after 17 weeks: Popyrin plays his first match since US Open on 3 Sept 2026, against Fritz in Brisbane.",
+   "lastMatch": {
+    "date": "2026-09-03",
+    "tournament": "ATP US Open",
+    "level": "atp"
+   },
+   "absenceDays": 122,
+   "seasonDaysAway": 84,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "bf3133ea95276112",
+   "publishedAt": "2027-01-01T05:40:06.414Z",
+   "file": "news-ticker/1804-2027.json"
+  },
+  {
    "id": "quote-29b2abd2aeeb14",
    "type": "quote",
    "playerId": "2973",
@@ -281,6 +323,37 @@
    "basis": "career history (his last played match) and the injury watch signs",
    "sourceHash": "a4088fd8daa65b5b",
    "publishedAt": "2027-01-01T00:35:03.320Z",
+   "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "quote-eaf9d59306b8b9",
+   "type": "quote",
+   "playerId": "10869",
+   "opponentId": null,
+   "player": "D. Prizmic",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I played very well and also the conditions are super hard. I tried my best. In the first set, I wanted to feel the ball more on my racquet. In the second and third, I felt it very well and I’m very happy about my performance.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/croatia-kazakhstan-united-cup-2027-friday",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his performance in difficult conditions",
+   "sourceHash": "51be8c5af5bc2d47",
+   "publishedAt": "2027-01-01T05:40:06.414Z",
    "file": "news-ticker/8455-2027.json"
   },
   {
@@ -1439,118 +1512,6 @@
    "publishedAt": "2026-12-30T23:19:04.713Z",
    "revisedAt": "2026-12-30T23:43:48.005Z",
    "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-6f0605d7cb5c3b",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1905",
-   "player": "N. Djokovic",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-30T22:49:42.032Z",
-   "members": [
-    "quote-08d65d9b681ba7",
-    "quote-29639f86edcca7",
-    "quote-3c5294236442f3",
-    "quote-499a3b458f0b13",
-    "quote-5336cca8e41393",
-    "quote-64b1ac94e00f02",
-    "quote-cc4e370c786722",
-    "quote-fc7705acac7af6"
-   ],
-   "memberHash": "2562af8214b83465",
-   "digestedAt": "2026-12-30T23:22:38.207Z",
-   "blocks": [
-    {
-     "label": "after his Six Kings Slam final loss to Musetti",
-     "text": "Wherever I play, whatever I play in, I always try and leave it all out there. We almost played three hours; it felt like a Grand Slam final, to be honest. He played some terrific tennis, particularly when it mattered.",
-     "from": [
-      "quote-08d65d9b681ba7",
-      "quote-cc4e370c786722"
-     ]
-    },
-    {
-     "label": "on facing Musetti in the Six Kings Slam final",
-     "text": "It will be a tough challenge. Musetti has great qualities.",
-     "from": [
-      "quote-fc7705acac7af6"
-     ]
-    },
-    {
-     "label": "on the Six Kings Slam winner's prize money",
-     "text": "It's a big tournament for all of us participants, and naturally we would all like to get our hands on the big prize.",
-     "from": [
-      "quote-3c5294236442f3"
-     ]
-    },
-    {
-     "label": "on his schedule and starting the season in Adelaide",
-     "text": "I'll mainly focus on the Grand Slam tournaments and a few other big events. I don't have a clearly set calendar for the next twelve months. I know where I want to play in the next four months, but after that we'll see how things develop and how my body feels. I can't wait to get back on the courts.",
-     "from": [
-      "quote-64b1ac94e00f02",
-      "quote-29639f86edcca7"
-     ]
-    },
-    {
-     "label": "on Sinner's knee injury and comeback",
-     "text": "A knee injury is very delicate, especially in a sport as dynamic as tennis, where you are constantly changing direction. We are talking about one of the most important joints in our body. And today's tennis is very physical, extremely demanding. For Jannik it will be a big challenge to come back.",
-     "from": [
-      "quote-499a3b458f0b13",
-      "quote-5336cca8e41393"
-     ]
-    },
-    {
-     "label": "on reuniting with Marco Panichi",
-     "text": "Marco knows my body well. We are friends.",
-     "from": [
-      "quote-5336cca8e41393"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "610d820494b10e4a",
-   "publishedAt": "2026-12-30T12:44:18.747Z",
-   "revisedAt": "2026-12-30T23:43:48.005Z",
-   "revision": 6,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-822ec5d13530fe",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T22:49:42.032Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I came here as an underdog. Tonight I played the best tennis of my life, especially the first two sets,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "BBC Sport",
-   "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "sourceHash": "c9be13c3504ed4f7",
-   "publishedAt": "2026-12-30T23:19:04.713Z",
-   "topic": "On playing the best tennis of his life",
    "file": "news-ticker/tour-2026.json"
   }
  ]
