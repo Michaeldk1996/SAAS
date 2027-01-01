@@ -4625,30 +4625,34 @@ mustFail('the strip-agreement check would catch a rate taken over the wrong set'
 // H / A orientation. Founder ruling 1: H is the SUBJECT product-wide. The shard
 // is subject-relative, so H must be `price` and A `oppPrice` — never reversed.
 check('the ledger H column is the subject price and A the opponent price', () => {
-  const p = fixturePlayer(FIXTURE_KEYS.djokovic);
-  const rows = I.ledgerRows(p).filter(x => x.price != null && x.oppPrice != null);
-  assert(rows.length > 0, 'no priced ledger rows for the orientation check');
-  const shard = MARKET[String(p.key)];
-  const byDate = {};
-  (shard.matches || []).forEach(m => {
-    if (byDate[m.date] === undefined) byDate[m.date] = m; else byDate[m.date] = null;
-  });
-  // A DAY, not a match, is the join key here, so a day carrying two matches
-  // cannot be resolved by date alone — byDate deliberately nulls it. Treating
-  // that as a failure made the probe red on the deployed store (Djokovic,
-  // 2026-08-31) for a limitation of the probe, not a defect in the page. Skip
-  // the ambiguous days and FLOOR the resolved count, so the check can never
-  // quietly degrade to "nothing was comparable, therefore green".
+  // The number of priced rows changes with the season. Check both pinned
+  // players, require comparable prices from each and retain the sample floor.
   let agree = 0, ambiguous = 0;
-  for (const x of rows) {
-    const src = byDate[x.m.date];
-    if (!src) { ambiguous++; continue; }
-    assert.strictEqual(x.price, src.price, `${x.m.date}: H is not the subject price`);
-    assert.strictEqual(x.oppPrice, src.oppPrice, `${x.m.date}: A is not the opponent price`);
-    agree++;
+  for (const key of [FIXTURE_KEYS.djokovic, FIXTURE_KEYS.alcaraz]) {
+    const before = agree;
+    const p = fixturePlayer(key);
+    const rows = I.ledgerRows(p).filter(x => x.price != null && x.oppPrice != null);
+    assert(rows.length > 0, 'no priced ledger rows for the orientation check');
+    const shard = MARKET[String(p.key)];
+    const byDate = {};
+    (shard.matches || []).forEach(m => {
+      if (byDate[m.date] === undefined) byDate[m.date] = m; else byDate[m.date] = null;
+    });
+    // A DAY, not a match, is the join key here, so a day carrying two matches
+    // cannot be resolved by date alone — byDate deliberately nulls it. Treating
+    // that as a failure made the probe red on the deployed store (Djokovic,
+    // 2026-08-31) for a limitation of the probe, not a defect in the page. Skip
+    // the ambiguous days and FLOOR the resolved count, so the check can never
+    // quietly degrade to "nothing was comparable, therefore green".
+    for (const x of rows) {
+      const src = byDate[x.m.date];
+      if (!src) { ambiguous++; continue; }
+      assert.strictEqual(x.price, src.price, `${x.m.date}: H is not the subject price`);
+      assert.strictEqual(x.oppPrice, src.oppPrice, `${x.m.date}: A is not the opponent price`);
+      agree++;
+    }
+    assert(agree > before, `no unambiguous priced rows for player ${key}`);
   }
-  // 15, not 20: the subject holds 18 unambiguous priced rows today. A floor
-  // above the real population is not a stronger check, it is a broken one.
   assert(agree >= 15, `only ${agree} unambiguous priced rows (${ambiguous} ambiguous days) — too few to orient`);
   console.log(`        ${agree} priced rows oriented subject-first (${ambiguous} ambiguous days skipped)`);
 });
