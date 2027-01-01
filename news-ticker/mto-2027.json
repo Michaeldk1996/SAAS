@@ -1,0 +1,31 @@
+{
+ "tournament": "Medical timeouts",
+ "tournamentKey": "mto",
+ "season": "2027",
+ "updatedAt": "2027-01-01T14:15:18.122Z",
+ "items": [
+  {
+   "id": "mto-day-2027-01-01",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2027-01-01T13:57:07+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Hurkacz",
+   "playerId": "2841",
+   "players": [
+    {
+     "key": "2841",
+     "name": "Hurkacz"
+    }
+   ],
+   "text": "Medical timeouts on 1 Jan: Hurkacz, 2–1 in set 3.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e1466a09b400d6aa",
+   "publishedAt": "2027-01-01T14:15:18.122Z"
+  }
+ ]
+}

@@ -1,6 +1,18 @@
 {
- "generatedAt": "2027-01-01T13:46:32.262Z",
+ "generatedAt": "2027-01-01T14:15:18.122Z",
  "tournaments": [
+  {
+   "key": "mto",
+   "season": "2027",
+   "name": "Medical timeouts",
+   "file": "news-ticker/mto-2027.json",
+   "items": 1,
+   "byType": {
+    "status": 1
+   },
+   "latestTimestamp": "2027-01-01T13:57:07+00:00",
+   "updatedAt": "2027-01-01T14:15:18.122Z"
+  },
   {
    "key": "instagram",
    "season": "2027",
@@ -269,6 +281,30 @@
   }
  ],
  "latest": [
+  {
+   "id": "mto-day-2027-01-01",
+   "type": "status",
+   "category": "Injuries",
+   "timestamp": "2027-01-01T13:57:07+00:00",
+   "timestampKind": "observed (last call of the day)",
+   "player": "Hurkacz",
+   "playerId": "2841",
+   "players": [
+    {
+     "key": "2841",
+     "name": "Hurkacz"
+    }
+   ],
+   "text": "Medical timeouts on 1 Jan: Hurkacz, 2–1 in set 3.",
+   "basis": "MTO archive (live calls)",
+   "sourceName": "Stennisfy MTO archive",
+   "sourceUrl": "mto-matches.json",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "e1466a09b400d6aa",
+   "publishedAt": "2027-01-01T14:15:18.122Z",
+   "file": "news-ticker/mto-2027.json"
+  },
   {
    "id": "ig-17891544858628827",
    "type": "instagram",
@@ -1454,38 +1490,6 @@
    "topic": "On his exhaustion after a near three-hour final",
    "setting": "in his runner-up speech after losing the Six Kings Slam final",
    "sourceHash": "89271b80639ef3c3",
-   "publishedAt": "2026-12-31T08:52:50.504Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-c352b9c89a89fc",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T08:11:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "But of course I need to acknowledge, first of all, the crowd. The Saudi people that have showed the love to tennis once more. Thank you so much. I mean, I hope you guys enjoyed. You know, we almost played three hours, and it felt like a Grand Slam final, to be honest.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/i-really-look-forward-to-come-back-next-year-novak-djokovic-drops-fresh-retirement-hint",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On the Saudi crowd at the Six Kings Slam",
-   "setting": "in his runner-up speech after losing the Six Kings Slam final",
-   "sourceHash": "d88fa5af55c6bbe5",
    "publishedAt": "2026-12-31T08:52:50.504Z",
    "file": "news-ticker/tour-2026.json"
   }
