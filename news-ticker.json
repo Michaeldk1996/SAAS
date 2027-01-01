@@ -1,6 +1,20 @@
 {
- "generatedAt": "2026-12-31T21:58:12.092Z",
+ "generatedAt": "2027-01-01T00:35:03.320Z",
  "tournaments": [
+  {
+   "key": "8455",
+   "season": "2027",
+   "name": "United Cup",
+   "file": "news-ticker/8455-2027.json",
+   "items": 13,
+   "byType": {
+    "status": 2,
+    "quote": 9,
+    "digest": 2
+   },
+   "latestTimestamp": "2027-01-01T00:35:03.320Z",
+   "updatedAt": "2027-01-01T00:35:03.320Z"
+  },
   {
    "key": "tour",
    "season": "2026",
@@ -49,18 +63,6 @@
    },
    "latestTimestamp": "2026-12-31T05:58:00.000Z",
    "updatedAt": "2026-12-31T16:40:22.162Z"
-  },
-  {
-   "key": "8455",
-   "season": "2027",
-   "name": "United Cup",
-   "file": "news-ticker/8455-2027.json",
-   "items": 1,
-   "byType": {
-    "status": 1
-   },
-   "latestTimestamp": "2026-12-29T00:29:00.956Z",
-   "updatedAt": "2026-12-29T00:29:00.956Z"
   },
   {
    "key": "2793",
@@ -219,6 +221,36 @@
   }
  ],
  "latest": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": "12187768",
+   "player": "Blockx",
+   "playerId": "39913",
+   "opponent": "Jodar",
+   "opponentId": "50323",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-39913-12187768",
+   "timestamp": "2027-01-01T00:35:03.320Z",
+   "text": "Back from a right ankle injury after 12 weeks: Blockx plays his first match since Shanghai on 9 Oct 2026, against Jodar at the United Cup. Last on file from his time away: 2 Nov, Paris, withdrew (right ankle).",
+   "lastMatch": {
+    "date": "2026-10-09",
+    "tournament": "ATP Shanghai",
+    "level": "atp"
+   },
+   "absenceDays": 89,
+   "seasonDaysAway": 51,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "a4088fd8daa65b5b",
+   "publishedAt": "2027-01-01T00:35:03.320Z",
+   "file": "news-ticker/8455-2027.json"
+  },
   {
    "id": "digest-e3396d70d1e748",
    "type": "digest",
@@ -539,6 +571,38 @@
    "sourceHash": "ef1fdd38a152b75b",
    "publishedAt": "2026-12-31T16:40:22.162Z",
    "file": "news-ticker/tour-2026.json"
+  },
+  {
+   "id": "quote-26814afaf3213c",
+   "type": "quote",
+   "playerId": "437",
+   "opponentId": null,
+   "player": "H. Rune",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2026-12-31T14:07:29.960Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I have a feeling that it's going to look good. I usually achieve what I set out to do, so that's also the plan in 2027",
+   "originalText": "Jeg har en fornemmelse af, at det kommer til at se godt ud. Jeg opnår som regel det, jeg sætter mig for, så det er også planen i 2027",
+   "language": "da",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "TV 2 Sport",
+   "sourceUrl": "https://sport.tv2.dk/tennis/2026-12-16-rune-lejren-planlaegger-2027-med-et-centralt-maal",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his ambitions for the 2027 season",
+   "setting": "in an interview in December ahead",
+   "sourceHash": "f2db2102cbc14c76",
+   "publishedAt": "2027-01-01T00:35:03.320Z",
+   "file": "news-ticker/8455-2027.json"
   },
   {
    "id": "ig-18144331279728857",
@@ -1495,77 +1559,6 @@
     }
    ],
    "sourceHash": "896f410f47e89cd4",
-   "publishedAt": "2026-12-30T23:43:48.005Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-8d51752f5b9716",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T22:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I take him [Djokovic] as an inspiration for next season. I'm not a guy who likes to make predictions; you have to create your own future. He's someone I've faced many times and the score speaks for itself - we are 10-1 to this guy. I learn so much playing against him.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Sky Sports",
-   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13628653/six-kings-slam-lorenzo-musetti-beats-novak-djokovic-in-three-set-final-to-win-lucrative-exhibition-event-in-saudi-arabia",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On Djokovic as inspiration for next season",
-   "setting": "after beating Djokovic in the Six Kings Slam final",
-   "sourceHash": "ef53c088873e076d",
-   "publishedAt": "2026-12-30T23:43:48.005Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-e290b8497c5822",
-   "type": "quote",
-   "playerId": "2849",
-   "opponentId": null,
-   "player": "L. Musetti",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-30T22:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I came here as an underdog. Tonight [Wednesday] I played the best tennis of my life, especially the first two sets,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "Sky Sports",
-   "sourceUrl": "https://www.skysports.com/tennis/news/12110/13628653/six-kings-slam-lorenzo-musetti-beats-novak-djokovic-in-three-set-final-to-win-lucrative-exhibition-event-in-saudi-arabia",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his Six Kings Slam final win over Djokovic",
-   "setting": "after beating Djokovic in the Six Kings Slam final",
-   "alsoReportedBy": [
-    {
-     "sourceName": "BBC Sport",
-     "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqevvdxd3719o?at_medium=RSS&at_campaign=rss",
-     "language": "en"
-    }
-   ],
-   "sourceHash": "1127cba28163b518",
    "publishedAt": "2026-12-30T23:43:48.005Z",
    "file": "news-ticker/tour-2026.json"
   }
