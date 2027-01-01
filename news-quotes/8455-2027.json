@@ -2,8 +2,70 @@
  "tournament": "United Cup",
  "tournamentKey": "8455",
  "season": "2027",
- "updatedAt": "2027-01-01T06:07:03.977Z",
+ "updatedAt": "2027-01-01T11:08:39.718Z",
  "items": [
+  {
+   "id": "quote-dce7378eeb4c1d",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It was a good year for me,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2027/01/united-cup-team-mates-coco-gauff-ben-shelton-target-success-in-2027/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his strong 2026 season",
+   "setting": "at the United Cup before his first match",
+   "sourceHash": "f00fb37b874ed2e3",
+   "publishedAt": "2027-01-01T11:08:39.718Z"
+  },
+  {
+   "id": "quote-dffd8d9cd04da0",
+   "type": "quote",
+   "playerId": "2973",
+   "opponentId": null,
+   "player": "B. Shelton",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Like Coco said, the results will come.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "Ubitennis",
+   "sourceUrl": "https://www.ubitennis.net/2027/01/united-cup-team-mates-coco-gauff-ben-shelton-target-success-in-2027/",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his off-season work to improve his game",
+   "setting": "before the United Cup, speaking alongside teammate Coco Gauff",
+   "sourceHash": "a1cd0e9c5a293d72",
+   "publishedAt": "2027-01-01T11:08:39.718Z"
+  },
   {
    "id": "quote-29b2abd2aeeb14",
    "type": "quote",
@@ -401,6 +463,53 @@
    "topic": "On becoming world number one",
    "sourceHash": "46428603d8805fb8",
    "publishedAt": "2027-01-01T00:05:03.274Z"
+  },
+  {
+   "id": "digest-5563b7fa0b43f0",
+   "type": "digest",
+   "version": 1,
+   "playerId": "2973",
+   "player": "B. Shelton",
+   "opponentId": null,
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": null,
+   "context": null,
+   "category": "Quotes",
+   "timestamp": "2027-01-01T10:47:48.000Z",
+   "members": [
+    "quote-29b2abd2aeeb14",
+    "quote-dce7378eeb4c1d",
+    "quote-dffd8d9cd04da0"
+   ],
+   "memberHash": "a8cfe0d891e71648",
+   "digestedAt": "2027-01-01T11:08:39.718Z",
+   "blocks": [
+    {
+     "label": "on his strong season",
+     "text": "It was a good year for me.",
+     "from": [
+      "quote-dce7378eeb4c1d"
+     ]
+    },
+    {
+     "label": "on the parts of his game he is improving",
+     "text": "I think my movement, my ground strokes in general, my tactics from the baseline, my return of serve, my play at the net and touch shots are all areas that I continue to work on improving. Tennis is a complex game with a lot of facets, and you have to be willing to constantly improve.",
+     "from": [
+      "quote-29b2abd2aeeb14"
+     ]
+    },
+    {
+     "label": "on his off-season work paying off",
+     "text": "Like Coco said, the results will come.",
+     "from": [
+      "quote-dffd8d9cd04da0"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "digest-e805d61badc37e",
