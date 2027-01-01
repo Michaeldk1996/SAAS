@@ -245,6 +245,22 @@ try:
     rc, out = q("select sharp_bot.load_ticks(now() - interval '12 hours', now()) - sharp_bot.load_ticks(now() - interval '1 hour', now())")
     check('CONTROL: a 1-hour load drops exactly the two 2.5-hour-old prices (what the 45-minute window missed)', out.split('\n')[0] == '2', repr(out))
     rc, out = q("select sharp_bot.report(48)"); check('report', rc == 0 and '"graded": 3' in out, out)
+    # A partial run cannot silence other members. A complete snapshot must
+    # retire a missing profile without erasing an existing member's link.
+    def sync(payload):
+        return q("select public.sharp_members_upsert($j$" + json.dumps(payload) + "$j$::jsonb)", 'service_role')
+    row = {'uid':'expiry', 'accessUntil':'2030-01-01T00:00:00Z', 'mtoEnabled':True, 'dropEnabled':True}
+    rc, out = sync([row])
+    check('first sync stores the exact deadline', rc == 0 and q("select access_until = '2030-01-01T00:00:00Z' from sharp_bot.members where uid='expiry'")[1] == 't', out)
+    q("update sharp_bot.members set chat_id=90123 where uid='expiry'")
+    sync([])
+    check('empty partial sync keeps access', q("select drop_enabled and mto_enabled from sharp_bot.members where uid='expiry'")[1] == 't')
+    rc, out = sync({'fullSnapshot': True, 'rows': []})
+    check('deleted profile stops receiving all alerts', rc == 0 and q("select not (enabled or drop_enabled or mto_enabled) from sharp_bot.members where uid='expiry'")[1] == 't', out)
+    row['accessUntil'] = '2031-01-01T00:00:00Z'
+    rc, out = sync({'fullSnapshot': True, 'rows': [row]})
+    check('renewal updates deadline and retains the chat', rc == 0 and q("select chat_id=90123 and mto_enabled and drop_enabled and access_until = '2031-01-01T00:00:00Z' from sharp_bot.members where uid='expiry'")[1] == 't', out)
+
 finally:
     pg.close()
 print(f'test-sharp-drops-sql: {passed} passed, {failed} failed')

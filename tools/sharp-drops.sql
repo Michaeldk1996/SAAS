@@ -60,6 +60,7 @@ create table if not exists sharp_bot.members (
     linked_at    timestamptz,
     tg_paused    boolean not null default false
 );
+alter table sharp_bot.members add column if not exists access_until timestamptz;
 -- Book drops (owner 2026-12-07; tools/sharp-book-drops.sql): the member's own bookmakers, drop size and levels.
 -- drop_enabled is already "switched on AND Sharp+ or admin": the member sync decides it (tools/sharp-members-sync.mjs).
 alter table sharp_bot.members add column if not exists drop_enabled  boolean not null default false;
@@ -437,6 +438,7 @@ begin
         continue when today >= m.daily_cap;
       end if;
       msg := sharp_bot.render(a, m);
+      continue when m.access_until <= greatest(p_now, clock_timestamp());
       rid := case when cfg.live then sharp_bot.tg_send(m.chat_id, msg) end;
       insert into sharp_bot.deliveries (alert_id, uid, chat_id, status, message, net_request_id)
       values (a.id, m.uid, m.chat_id,
@@ -600,9 +602,21 @@ create or replace function public.sharp_members_upsert(p_rows jsonb) returns jso
 language plpgsql security definer set search_path = public, sharp_bot as $$
 declare r jsonb; n integer := 0; out jsonb := '[]'::jsonb;
 begin
+  -- Only an explicit, complete member sync may retire missing profiles.
+  -- Legacy arrays and admin-only beta runs remain partial updates.
+  if p_rows -> 'fullSnapshot' = 'true'::jsonb then
+    if jsonb_typeof(p_rows -> 'rows') is distinct from 'array' then
+      raise exception 'Invalid alert snapshot';
+    end if;
+    p_rows := p_rows -> 'rows';
+    update sharp_bot.members m set enabled = false, drop_enabled = false, mto_enabled = false,
+      link_code = null, access_until = '-infinity'
+      where not exists (select 1 from jsonb_array_elements(p_rows) e where e ->> 'uid' = m.uid);
+  end if;
   for r in select * from jsonb_array_elements(coalesce(p_rows, '[]'::jsonb)) loop
     -- update first, insert when new (no upsert in this file: the archive guard scans every file that reads the archive)
     update sharp_bot.members set name = r ->> 'name', admin = coalesce((r ->> 'admin')::boolean, false),
+        access_until = case when r ? 'accessUntil' then (r ->> 'accessUntil')::timestamptz else access_until end,
         enabled = coalesce((r ->> 'enabled')::boolean, true), link_code = upper(nullif(r ->> 'linkCode', '')),
         levels = coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'levels') x), '{ATP,ATP Q,CH,CH Q}'),
         drop_min = coalesce((r ->> 'dropMin')::numeric, 2), drop_max = (r ->> 'dropMax')::numeric,
@@ -620,11 +634,11 @@ begin
         odds_format = case when r ->> 'oddsFormat' in ('fractional', 'american') then r ->> 'oddsFormat' else 'decimal' end
      where uid = r ->> 'uid';
     if not found then
-      insert into sharp_bot.members (uid, name, admin, enabled, link_code, levels, drop_min, drop_max, price_min, price_max,
+      insert into sharp_bot.members (uid, name, admin, enabled, access_until, link_code, levels, drop_min, drop_max, price_min, price_max,
           window_min, steps_only, books, daily_cap, quiet_from, quiet_to, tz, updated_at,
           drop_enabled, drop_books, book_drop_min, drop_tiers, mto_enabled, mto_tours, odds_format)
       values (r ->> 'uid', r ->> 'name', coalesce((r ->> 'admin')::boolean, false), coalesce((r ->> 'enabled')::boolean, true),
-          upper(nullif(r ->> 'linkCode', '')),
+          (r ->> 'accessUntil')::timestamptz, upper(nullif(r ->> 'linkCode', '')),
           coalesce((select array_agg(x) from jsonb_array_elements_text(r -> 'levels') x), '{ATP,ATP Q,CH,CH Q}'),
           coalesce((r ->> 'dropMin')::numeric, 2), (r ->> 'dropMax')::numeric,
           coalesce((r ->> 'priceMin')::numeric, 1.01), (r ->> 'priceMax')::numeric,

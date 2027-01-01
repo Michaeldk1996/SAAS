@@ -2,6 +2,7 @@ name: sharp-drops
 # Sharp drop alerts (founder 2026-11-14) — tools/sharp-drops.sql, rules in .claude/rules/sharp-drops.md.
 #   sync      (every 10 min) members' settings Firestore → sharp_bot.members; Telegram link state back to Firestore.
 #             Beta: admins only (SHARP_BETA=1).
+#   expiry    patch the existing member RPC and dispatchers, sync, then verify. No vault or cron changes.
 #   install   the throwaway-Postgres test first; apply tools/sharp-drops.sql (additive, idempotent, schema sharp_bot);
 #             schedule sharp-bot-tick (20 s) and sharp-bot-grade (15 min); the read-back. Sends nothing: config.live stays false.
 #             Book drops (owner 2026-12-07): also applies tools/sharp-book-drops.sql and schedules sharp-book-drops (30 s).
@@ -17,7 +18,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [report, sync, install, live-on, live-off, open, close, rollback]
+        options: [report, sync, expiry, install, live-on, live-off, open, close, rollback]
         default: report
 permissions:
   contents: read
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
       - name: SQL test (throwaway Postgres)
-        if: env.MODE == 'install'
+        if: env.MODE == 'install' || env.MODE == 'expiry'
         run: python3 tools/test-sharp-drops-sql.py && python3 tools/test-sharp-book-drops-sql.py && python3 tools/test-sharp-odds-format-sql.py && python3 tools/test-sharp-mto-sql.py && python3 tools/test-sharp-sync-pinger-sql.py
       - name: Apply / switch / roll back
         if: env.MODE != 'report' && env.MODE != 'sync'
@@ -56,6 +57,23 @@ jobs:
                   with urllib.request.urlopen(req, timeout=120) as r: return r.status, json.loads(r.read() or b'null')
               except urllib.error.HTTPError as e: return e.code, e.read()[:600].decode('utf8', 'replace')
           mode = os.environ['MODE']
+          if mode == 'expiry':
+              # Replace only existing functions, retaining their ownership and grants.
+              ddl = ["set local lock_timeout = '5s';",
+                     "alter table sharp_bot.members add column if not exists access_until timestamptz;"]
+              for file, name, arg in [
+                  ('sharp-drops', 'public.sharp_members_upsert', 'jsonb'),
+                  ('sharp-drops', 'sharp_bot.deliver', 'timestamptz'),
+                  ('sharp-book-drops', 'sharp_bot.deliver_book_drops', 'timestamptz'),
+                  ('sharp-mto', 'sharp_bot.deliver_mto', 'timestamptz')]:
+                  source = open('tools/' + file + '.sql').read()
+                  start = source.index('create or replace function ' + name + '(')
+                  end = source.index('end $$;', start) + len('end $$;')
+                  ddl.extend(["select '" + name + "(" + arg + ")'::regprocedure;", source[start:end]])
+              st, result = sql('begin;\n' + '\n'.join(ddl) + '\ncommit;')
+              print('Alert expiry migration HTTP', st)
+              if st >= 400: print(result); sys.exit(1)
+              sys.exit(0)
           if mode == 'rollback':
               st, r = sql("select cron.unschedule(jobname) from cron.job where jobname in ('sharp-bot-tick', 'sharp-bot-grade', 'sharp-book-drops', 'sharp-bot-mto', 'sharp-bot-sync')")
               print('rollback HTTP', st, r if st >= 400 else ''); sys.exit(1 if st >= 400 else 0)
@@ -98,7 +116,7 @@ jobs:
           if st >= 400: sys.exit(1)
           PY
       - name: Member sync
-        if: env.MODE == 'sync' || env.MODE == 'install'
+        if: env.MODE == 'sync' || env.MODE == 'install' || env.MODE == 'expiry'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -118,6 +136,15 @@ jobs:
           ref = re.sub(r'^https://([^.]+)\..*$', r'\1', os.environ['SUPABASE_URL'].strip())
           q = ("select sharp_bot.report(24) r, sharp_bot.book_report(24) book_drops, sharp_bot.mto_report(24) mto_alerts, sharp_bot.sync_dispatch_report() sync_dispatches, (select coalesce(json_agg(json_build_object('job', jobname, 'active', active)), '[]') "
                "from cron.job where jobname like 'sharp-bo%') cron")
+          if os.environ['MODE'] == 'expiry':
+              q = ("select count(*) as functions_checked, "
+                   "bool_and(position('access_until' in p.prosrc) > 0) as deadlines, "
+                   "(select count(*) from sharp_bot.members where access_until <= now() and "
+                   "(enabled or drop_enabled or mto_enabled)) as past_deadline, "
+                   "(select count(*) from cron.job where jobname like 'sharp-bo%' and active) as active_jobs "
+                   "from pg_proc p where p.oid in ('public.sharp_members_upsert(jsonb)'::regprocedure, "
+                   "'sharp_bot.deliver(timestamptz)'::regprocedure, 'sharp_bot.deliver_mto(timestamptz)'::regprocedure, "
+                   "'sharp_bot.deliver_book_drops(timestamptz)'::regprocedure)")
           req = urllib.request.Request(f'https://api.supabase.com/v1/projects/{ref}/database/query',
               data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'],
               'Content-Type': 'application/json', 'User-Agent': 'sharp-drops'})
@@ -125,6 +152,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=120) as r: row = json.loads(r.read())[0]
           except urllib.error.HTTPError as e: print('read-back HTTP', e.code, e.read()[:400].decode('utf8', 'replace')); sys.exit(1)
           print(json.dumps(row, indent=1))
+          if os.environ['MODE'] == 'expiry' and (row['functions_checked'] != 4 or not row['deadlines'] or row['active_jobs'] != 5):
+              sys.exit('Expiry migration read-back failed')
           if os.environ['MODE'] == 'install' and len([j for j in (row.get('cron') or []) if j.get('active')]) != 5:
               print('::error::sharp jobs not all five active'); sys.exit(1)
           PY

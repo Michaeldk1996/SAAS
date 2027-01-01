@@ -6087,8 +6087,8 @@
       var yearCan = cellCan(g.total);
       var cellsHtml = HEADS.slice(1).map(function (h) {
         var r = g[h.id];
-        var txt = r ? recordText(r.won, r.lost) : DASH;
         var can = cellCan(r);
+        var txt = can ? recordText(r.won, r.lost) : DASH;
         var on = openCell === (h.id === 'total' ? '' : h.id);
         var isTot = h.id === 'total';
         return '<div' + cellAttrs(can, yearStr + '|' + (isTot ? '' : h.id)) +

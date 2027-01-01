@@ -157,7 +157,7 @@ const FX = { key: 'fx1', name: 'F. Ixture', careerByYear: [
     atp: { total: wl(28, 32), clay: wl(10, 7), hard: wl(17, 22), grass: wl(1, 3), indoor: { total: wl(9, 8), clay: null, hard: wl(9, 8), grass: null } },
     chitf: { total: wl(6, 3), clay: wl(3, 1), hard: wl(3, 2), grass: null, indoor: null } },
   // indoor matches with no surface (Indoors 8-5 > indoor Hard 6-4) and a residual
-  { year: '2024', allTier: true, total: wl(30, 20), clay: wl(10, 5), hard: wl(12, 10), grass: null, indoor: { total: wl(8, 5), clay: null, hard: wl(6, 4), grass: null },
+  { year: '2024', allTier: true, total: wl(30, 20), clay: wl(10, 5), hard: wl(12, 10), grass: wl(0, 0), indoor: { total: wl(8, 5), clay: null, hard: wl(6, 4), grass: null },
     atp: { total: wl(4, 6), clay: wl(1, 2), hard: wl(3, 4), grass: null, indoor: null },
     chitf: { total: wl(26, 14), clay: wl(9, 3), hard: wl(9, 6), grass: null, indoor: { total: wl(8, 5), clay: null, hard: wl(6, 4), grass: null } } },
   // a pre-2021 aggregate: no tier split, no court type

@@ -122,7 +122,13 @@ try:
 
     event(1, 'Halys, Quentin', 'Fery, Arthur'); drop(1, 'Superbet', 2.50, 2.35)            # −6.0%
     event(2, 'Tien, Learner', 'Opelka, Reilly', 'Challenger'); drop(2, 'Superbet', 3.00, 2.82)   # −6.0%, Challenger
+    # Both members are linked and enabled. The deadline alone must suppress delivery.
+    member('ended', ['Superbet'], admin=False, chat=990)
+    rc, result = q("""select public.sharp_members_upsert('[{"uid":"ended","accessUntil":"2020-01-01T00:00:00Z","dropEnabled":true,"dropBooks":["Superbet"],"dropTiers":["ATP"]}]'::jsonb)""", 'service_role')
+    check('expired member still linked and enabled before dispatch', rc == 0 and q("select count(*) from sharp_bot.members where uid = 'ended' and access_until < now() and drop_enabled and chat_id = 990")[1] == '1', result)
     n = tick()
+    check('no delivery after expiry before a sync', 'ended:' not in got() and q("select count(*) from net.sent where body->>'chat_id' = '990'")[1] == '0')
+    q("delete from sharp_bot.members where uid = 'ended'")
     check('a 6% Superbet drop: the 5% member gets both matches, the ATP-only member the ATP one; nobody else',
           got() == 'atponly:Superbet:1,five:Superbet:1,five:Superbet:2' and n == '3', (n, got()))
     rc, out = q("select count(*) from net.sent where url like '%sendMessage%'"); check('three messages posted to Telegram', out == '3', out)

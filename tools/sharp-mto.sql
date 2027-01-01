@@ -177,6 +177,7 @@ begin
                 and coalesce(a.tour, 'ATP') = any(x.mto_tours)
                 and not exists (select 1 from sharp_bot.mto_deliveries d where d.archive_id = a.id and d.uid = x.uid) loop
       msg := coalesce(msg, mto.render(a));
+      continue when m.access_until <= greatest(p_now, clock_timestamp());
       rid := case when cfg.live then sharp_bot.tg_send_html(m.mto_chat_id, msg) end;
       insert into sharp_bot.mto_deliveries (archive_id, uid, chat_id, status, message, net_request_id)
       values (a.id, m.uid, m.mto_chat_id,

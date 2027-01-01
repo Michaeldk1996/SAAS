@@ -169,6 +169,7 @@ begin
                              where d.book = a.book and d.alert_id = a.alert_id and d.uid = m.uid);
       msg := sharp_bot.render_book_drop(a.book, a.tier, a.player_a, a.player_b, a.side_player, a.ref_price, a.cur_price,
                                         a.pct, a.start_at, p_now, m.odds_format);
+      continue when m.access_until <= greatest(p_now, clock_timestamp());
       rid := case when cfg.live then sharp_bot.tg_send(m.chat_id, msg) end;
       insert into sharp_bot.book_deliveries (book, alert_id, uid, chat_id, status, message, net_request_id)
       values (a.book, a.alert_id, m.uid, m.chat_id,

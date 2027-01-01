@@ -85,9 +85,28 @@ check('no level ticked = ATP only (owner 2026-12-10); an unknown level dropped',
 check('on only when enabled is exactly true', Core.normalizeDropAlerts({ enabled: 'yes' }).enabled === false && Core.normalizeDropAlerts({ enabled: true }).enabled === true);
 check('book drops: garbage never throws', (() => { try { Core.normalizeDropAlerts('x'); Core.normalizeDropAlerts(null); return true; } catch { return false; } })());
 const authSrc = fs.readFileSync(new URL('../auth.js', import.meta.url), 'utf8');
-check('auth.js saves dropAlerts through the core and keeps the part the patch does not carry',
-  /dropAlerts:\s*global\.SharpDropsCore\.normalizeDropAlerts\(/.test(authSrc) && /patch\.sharpDrops\.settings\s*\|\|\s*prevSd\.settings/.test(authSrc)
-  && /patch\.sharpDrops\.dropAlerts\s*\|\|\s*prevSd\.dropAlerts/.test(authSrc));
+// Exercise the actual account write with an in-memory compat SDK.
+const {runInNewContext} = await import('node:vm');
+const profile = {sharpDrops:{settings:{enabled:true}, dropAlerts:{enabled:true}, mtoAlerts:{enabled:true}}};
+let written;
+const user = {uid:'fixture'};
+const auth = {currentUser:user, setPersistence:async()=>{}, onAuthStateChanged:cb=>cb(user)};
+const ref = {get:async()=>({exists:true,data:()=>profile}),set:async(patch, opts)=>{ written={patch,opts}; }};
+const window = {
+  document:{createElement:()=>({}),head:{appendChild:s=>s.onload()}},
+  SharpDropsCore:Core, __stennisfyFirebaseApp:true,
+  firebase:{
+    auth:Object.assign(()=>auth,{Auth:{Persistence:{LOCAL:'local'}}}),
+    firestore:Object.assign(()=>({collection:()=>({doc:()=>ref})}),{FieldValue:{serverTimestamp:()=>1}})
+  }
+};
+runInNewContext(authSrc, {window, setTimeout, clearTimeout});
+await window.Stennisfy.whenAuthReady();
+await window.Stennisfy.updateProfile({sharpDrops:{dropAlerts:{minDrop:3.3}}});
+const drops = written.patch.sharpDrops;
+check('drop size is normalized without overwriting other switches or settings',
+  written.opts.merge && drops.dropAlerts.minDrop===3.5 && !('enabled' in drops.dropAlerts)
+  && !('settings' in drops) && !('mtoAlerts' in drops));
 
 // member sync: who gets book drops
 const NOW_MS = Date.UTC(2026, 11, 7);
@@ -126,8 +145,11 @@ check('Sharp includes MTO alerts, an expired member loses them', rowFor('someone
   && rowFor('someone', mt({ plan: 'pro', accessUntil: new Date(NOW_MS - 1).toISOString() }, { enabled: true }), admins, false, NOW_MS).mtoEnabled === false);
 check('an admin gets MTO alerts without a plan; switched off = off', rowFor(admins[0], mt({}, { enabled: true }), admins, true, NOW_MS).mtoEnabled === true
   && rowFor(admins[0], mt({}, { enabled: false }), admins, true, NOW_MS).mtoEnabled === false);
-check('auth.js keeps mtoAlerts through the core when a patch does not carry them',
-  /mtoAlerts:\s*global\.SharpDropsCore\.normalizeMtoAlerts\(patch\.sharpDrops\.mtoAlerts\s*\|\|\s*prevSd\.mtoAlerts\)/.test(authSrc));
+await window.Stennisfy.updateProfile({sharpDrops:{mtoAlerts:{tours:['ATP','ITF']}}});
+const medical = written.patch.sharpDrops;
+check('medical tours are normalized without overwriting the other alert fields',
+  written.opts.merge && medical.mtoAlerts.tours.join()==='ATP' && !('enabled' in medical.mtoAlerts)
+  && !('dropAlerts' in medical) && !('settings' in medical));
 check('book drops switched off by the member stay off', rowFor('someone', { plan: 'pro', sharpDrops: { v: 1, dropAlerts: { enabled: false, books: ['Superbet'] } } }, admins, false, NOW_MS).dropEnabled === false);
 // CONTROL: the plan is what decides (same document, plan changed)
 check('CONTROL: Sharp and legacy Sharp+ both qualify',

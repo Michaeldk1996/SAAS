@@ -124,6 +124,7 @@
     if (u && u.timezoneMode === 'manual' && isValidIana(u.timezone)) {
       return { zone: u.timezone, mode: 'manual' };
     }
+    if (u) return { zone: detectDeviceTz(), mode: 'auto' };
     try {
       var lm = global.localStorage.getItem(TZ_MANUAL_KEY);
       if (isValidIana(lm)) return { zone: lm, mode: 'manual' };
@@ -223,14 +224,11 @@
               // A purchase in a different tab changes the same Firebase user.
               // Rebuild the dashboard on a tier change so stale tools are removed.
               var ref = _db.collection('users').doc(fbUser.uid);
-              if (typeof ref.onSnapshot === 'function') stopPlanWatch = ref.onSnapshot(function (snap) {
+              if (typeof ref.onSnapshot === 'function') stopPlanWatch = ref.onSnapshot({includeMetadataChanges:true}, function (snap) {
                 if (!_cachedUser || _cachedUser.uid !== fbUser.uid || snap.metadata?.fromCache || snap.metadata?.hasPendingWrites) return;
                 var next = publicUser(fbUser, snap.exists ? snap.data() : {});
                 if (next.tier !== _cachedUser.tier) { global.location.reload(); return; }
-                if (next.accessUntil !== _cachedUser.accessUntil || next.planSource !== _cachedUser.planSource || next.billing !== _cachedUser.billing) {
-                  _cachedUser = next;
-                  notifyAuth(next);
-                }
+                acceptProfile(next);
               }, function () { /* existing expiry timer still applies */ });
             }).catch(function () {
               // TEN-403: flag the empty fallback so nothing treats it as the stored profile (favourites would be overwritten)
@@ -343,6 +341,20 @@
       notifications: notif,
       createdAt: data.createdAt || null
     };
+  }
+
+  // Keep account controls current without restarting dashboard auth handlers on each edit.
+  function acceptProfile(next) {
+    var prev = _cachedUser;
+    if (!prev || prev.uid !== next.uid || _auth.currentUser?.uid !== next.uid) return;
+    _cachedUser = next;
+    if (prev.timezone !== next.timezone || prev.timezoneMode !== next.timezoneMode) syncActiveTimezone();
+    if (prev.oddsFormat !== next.oddsFormat) syncOddsFormat();
+    if (next.accessUntil !== prev.accessUntil || next.planSource !== prev.planSource || next.billing !== prev.billing) {
+      notifyAuth(next);
+    } else if (typeof global.CustomEvent === 'function' && global.dispatchEvent) {
+      global.dispatchEvent(new global.CustomEvent('stennisfy:profile'));
+    }
   }
 
   var paidExpiry;
@@ -712,30 +724,49 @@
         // Sharp drop alerts (founder 2026-11-14): settings cleaned by the one core (sharp-drops-core.js), a link code of the
         // core's shape, an IANA zone. The bot's own link state (sharpDrops.telegram) is written only by the server sync.
         if (patch.sharpDrops && typeof patch.sharpDrops === 'object' && global.SharpDropsCore) {
-          var prevSd = (_cachedUser && _cachedUser.sharpDrops) || {};
-          var sd = { v: 1, settings: global.SharpDropsCore.normalize(patch.sharpDrops.settings || prevSd.settings),
-                     dropAlerts: global.SharpDropsCore.normalizeDropAlerts(patch.sharpDrops.dropAlerts || prevSd.dropAlerts),
-                     mtoAlerts: global.SharpDropsCore.normalizeMtoAlerts(patch.sharpDrops.mtoAlerts || prevSd.mtoAlerts),
-                     updatedAt: global.firebase.firestore.FieldValue.serverTimestamp() };
-          // the link code and zone a patch does not carry are kept (the Account card saves only dropAlerts)
-          var sdCode = patch.sharpDrops.linkCode || prevSd.linkCode, sdTz = patch.sharpDrops.tz || prevSd.tz;
-          if (typeof sdCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(sdCode)) sd.linkCode = sdCode;
-          if (isValidIana(sdTz)) sd.tz = sdTz;
+          var input = patch.sharpDrops, core = global.SharpDropsCore;
+          var sd = { v: 1, updatedAt: global.firebase.firestore.FieldValue.serverTimestamp() };
+          if (input.settings) sd.settings = core.normalize(input.settings);
+          // Firestore merge preserves sibling fields, including the bot's own status.
+          function changed(key, normalize) {
+            if (!input[key]) return;
+            var clean = normalize(input[key]), fields = {};
+            Object.keys(clean).forEach(function(k) {
+              if (Object.prototype.hasOwnProperty.call(input[key], k)) fields[k] = clean[k];
+            });
+            if (Object.keys(fields).length) sd[key] = fields;
+          }
+          changed('dropAlerts', core.normalizeDropAlerts);
+          changed('mtoAlerts', core.normalizeMtoAlerts);
+          if (typeof input.linkCode === 'string' && /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(input.linkCode)) sd.linkCode = input.linkCode;
+          if (isValidIana(input.tz)) sd.tz = input.tz;
           updates.sharpDrops = sd;
         }
         if (patch.notifications && typeof patch.notifications === 'object') {
-          var merged = Object.assign({}, (_cachedUser && _cachedUser.notifications) || defaultNotif());
+          var merged = {};
           NOTIF_KEYS.forEach(function (k) {
             if (typeof patch.notifications[k] === 'boolean') merged[k] = patch.notifications[k];
           });
-          updates.notifications = merged;
+          if (Object.keys(merged).length) updates.notifications = merged;
         }
 
         return chain.then(function () {
           if (Object.keys(updates).length === 0) return _cachedUser;
-          return _db.collection('users').doc(user.uid).set(updates, { merge: true }).then(function () {
+          var ref = _db.collection('users').doc(user.uid);
+          var write = updates.sharpDrops && patch.sharpDrops.ensureCode
+            ? _db.runTransaction(function(tx) {
+                return tx.get(ref).then(function(snapshot) {
+                  var existing = snapshot.data()?.sharpDrops || {};
+                  if (existing.blocked) throw new Error('Alerts are disabled.');
+                  var alerts = Object.assign({}, updates.sharpDrops);
+                  if (!/^SFY-[A-HJ-NP-Z2-9]{6}$/.test(existing.linkCode || '')) alerts.linkCode = global.SharpDropsCore.newCode();
+                  tx.set(ref, Object.assign({}, updates, {sharpDrops:alerts}), {merge:true});
+                });
+              })
+            : ref.set(updates, {merge:true});
+          return write.then(function () {
             return loadProfile(user);
-          }).then(function (u) { _cachedUser = u; syncOddsFormat(); return u; });
+          }).then(function (u) { acceptProfile(u); return u; });
         });
       }).catch(function (err) { throw mapAuthError(err); });
     },

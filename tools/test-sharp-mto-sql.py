@@ -90,7 +90,13 @@ try:
     check('a member with no tours sent gets ATP (the default)', (q("select public.sharp_members_upsert($j$[{\"uid\":\"dflt\",\"mtoEnabled\":true}]$j$::jsonb)", 'service_role'), one("select array_to_string(mto_tours, '+') from sharp_bot.members where uid = 'dflt'"))[1] == 'ATP')
 
     a1 = mto('ATP'); c1 = mto('Challenger'); old = mto(None)
+    # Both members are linked and enabled. The deadline alone must suppress delivery.
+    member('ended', ['ATP'], admin=False, chat=990)
+    rc, result = q("""select public.sharp_members_upsert('[{"uid":"ended","accessUntil":"2020-01-01T00:00:00Z","mtoEnabled":true,"mtoTours":["ATP"]}]'::jsonb)""", 'service_role')
+    check('expired member still linked and enabled before dispatch', rc == 0 and q("select count(*) from sharp_bot.members where uid = 'ended' and access_until < now() and mto_enabled and mto_chat_id = 990")[1] == '1', result)
     n = tick()
+    check('no delivery after expiry before a sync', 'ended:' not in got() and q("select count(*) from net.sent where body->>'chat_id' = '990'")[1] == '0')
+    q("delete from sharp_bot.members where uid = 'ended'")
     check('ATP to the ATP and both members, Challenger to the Challenger and both members; a row with no tour counts as ATP',
           got() == f'atp:{a1},atp:{old},both:{a1},both:{c1},both:{old},ch:{c1}', got())
     check('…never to a member with alerts off, unlinked or paused', all(u not in got() for u in ('off:', 'nolink:', 'paused:')), got())

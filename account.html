@@ -646,7 +646,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
 <!-- the admin uid list (admin-config.js): the rail's Pro lock lets the admin through (founder 2026-10-28) -->
 <script src="admin-config.js"></script>
 <script src="sharp-drops-core.js"></script>
-<script src="auth.js?v=plans5"></script>
+<script src="auth.js?v=accountsync1"></script>
 <script src="./member-change.js?v=credit6"></script>
 <script>
 (function(){
@@ -726,7 +726,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     var name=$('inName').value.trim();
     if(!name){ setMsg('profMsg','Please enter your full name.',false); return; }
     setMsg('profMsg','Saving…',true);
-    var patch={ name:name }; if(picNext !== null) patch.photo = picNext;
+    var patch={}; if(name!==user.name) patch.name=name; if(picNext !== null) patch.photo = picNext;
     Stennisfy.updateProfile(patch).then(function(u){
       user=u; renderProfile(); paintChip(); openEdit(false); toast('Profile saved');
     }).catch(function(err){ setMsg('profMsg', err.message||'Could not save.', false); });
@@ -856,10 +856,13 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   }
   function toggleNotif(key, sw){
     var next = !(user.notifications && user.notifications[key]);
+    if (sw.dataset.pending) return;
+    sw.dataset.pending='1';
     sw.classList.toggle('on', next);
+    sw.setAttribute('aria-checked', String(next));
     var patch={}; patch[key]=next;
-    Stennisfy.setNotifications(patch).then(function(u){ user=u; })
-      .catch(function(err){ sw.classList.toggle('on', !next); setMsg('notifMsg', err.message||'Could not save.', false); });
+    Stennisfy.setNotifications(patch).then(function(u){ user=u; renderNotif(); })
+      .catch(function(err){ renderNotif(); setMsg('notifMsg', err.message||'Could not save.', false); });
   }
 
   /* ---------- security ---------- */
@@ -907,11 +910,18 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     return user.tier === 'pro' || (cfg.ADMIN_UIDS || []).indexOf(user.uid) >= 0;
   }
   function dropSet(){ return DC.normalizeDropAlerts(user.sharpDrops && user.sharpDrops.dropAlerts); }
-  function dropCode(){ return (user.sharpDrops && user.sharpDrops.linkCode) || null; }
+  function dropCode(){ var code = user.sharpDrops && user.sharpDrops.linkCode; return /^SFY-[A-HJ-NP-Z2-9]{6}$/.test(code || '') ? code : null; }
   function dropZone(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch(e){ return 'UTC'; } }
+  function changedFields(before, next) {
+    var patch = {};
+    Object.keys(next).forEach(function(k) {
+      if (JSON.stringify(before[k]) !== JSON.stringify(next[k])) patch[k] = next[k];
+    });
+    return patch;
+  }
   function dropSave(next, open){   // open = the id of a menu to leave open after the save
     setMsg('dropMsg', 'Saving…', true);
-    return Stennisfy.updateProfile({ sharpDrops: { dropAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+    return Stennisfy.updateProfile({ sharpDrops: { dropAlerts: changedFields(dropSet(), next), ensureCode: !dropCode(), tz: dropZone() } })
       .then(function(u){ user = u; renderDrop(open); setMsg('dropMsg', 'Saved. The bot follows within 10 minutes.', true); })
       .catch(function(err){ renderDrop(open); setMsg('dropMsg', (err && err.message) || 'Could not save.', false); });
   }
@@ -947,10 +957,10 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
-    if(user.sharpDrops && user.sharpDrops.blocked) sdBlocked = true;
+    sdBlocked = !!(user.sharpDrops && user.sharpDrops.blocked);
     if(sdBlocked){ $('dropBody').innerHTML = blockedRow(); return; }
     var st = dropSet(), c = dropCode();
-    if(user.sharpDrops && user.sharpDrops.telegram) dropTg = user.sharpDrops.telegram;   // a save returns the account without the bot's link state
+    dropTg = user.sharpDrops && user.sharpDrops.telegram;
     var tg = dropTg || {};
     var showCode = !tg.linked || relink.drop;
     var state = relink.drop ? 'New code. Send it to @'+ALERTS_BOT+' from the Telegram account that should get the alerts. It works once.' : tg.linked ? (tg.paused ? 'Paused: send /start to @'+ALERTS_BOT+' to resume.' : 'Linked to @'+ALERTS_BOT+'. Send /stop to the bot to pause.')
@@ -993,7 +1003,7 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
   function mtoSet(){ return DC.normalizeMtoAlerts(user.sharpDrops && user.sharpDrops.mtoAlerts); }
   function mtoSave(next, open){
     setMsg('mtoMsg', 'Saving…', true);
-    return Stennisfy.updateProfile({ sharpDrops: { mtoAlerts: next, linkCode: dropCode() || DC.newCode(), tz: dropZone() } })
+    return Stennisfy.updateProfile({ sharpDrops: { mtoAlerts: changedFields(mtoSet(), next), ensureCode: !dropCode(), tz: dropZone() } })
       .then(function(u){ user = u; renderMto(open); setMsg('mtoMsg', 'Saved. The bot follows within 5 minutes.', true); })
       .catch(function(err){ renderMto(open); setMsg('mtoMsg', (err && err.message) || 'Could not save.', false); });
   }
@@ -1004,9 +1014,9 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
         '<a class="btn" href="https://stennisfy.com/#plans">See plans</a>');
       return;
     }
-    if(user.sharpDrops && user.sharpDrops.blocked) sdBlocked = true;
+    sdBlocked = !!(user.sharpDrops && user.sharpDrops.blocked);
     if(sdBlocked){ $('mtoBody').innerHTML = blockedRow(); return; }
-    if(user.sharpDrops && user.sharpDrops.telegramMto) mtoTg = user.sharpDrops.telegramMto;   // a save returns the account without it
+    mtoTg = user.sharpDrops && user.sharpDrops.telegramMto;
     var st = mtoSet(), tg = mtoTg || {}, c = dropCode();
     // the same layout as the Dropping odds card (owner: uniform cards), its own bot
     $('mtoBody').innerHTML =
@@ -1061,15 +1071,33 @@ window.sfPlanLocks(null);   // locked until the account says Edge / Pro: no unlo
     paintChip();
     renderProfile();
     renderPlan();
-    // A payment may finish in a different tab without changing the tier.
-    Stennisfy.onAuthChange(function(next){
+    function refresh(next) {
       if(!next || next.uid!==user.uid){ location.reload();return; }
-      if(next.billing!==user.billing || next.planSource!==user.planSource ||
-          next.accessUntil!==user.accessUntil || next.tier!==user.tier){
-        user=next;
-        renderPlan();
+      var prev=user;
+      user=next;
+      if(next.billing!==prev.billing || next.planSource!==prev.planSource ||
+          next.accessUntil!==prev.accessUntil || next.tier!==prev.tier) renderPlan();
+      if(next.name!==prev.name || next.email!==prev.email || next.photoURL!==prev.photoURL) {
+        var editing=$('editFields').classList.contains('open');
+        var name=$('inName').value, pic=picNext;
+        renderProfile(); paintChip();
+        if(editing && name!==prev.name) $('inName').value=name;
+        if(editing && pic!==null) {
+          picNext=pic; picPreview(pic); $('picRemove').style.display=pic?'':'none';
+        }
       }
-    });
+      if(next.oddsFormat!==prev.oddsFormat) renderOdds();
+      if(next.timezone!==prev.timezone || next.timezoneMode!==prev.timezoneMode) renderTz();
+      if(next.notifications.valuePicks!==prev.notifications.valuePicks) renderNotif();
+      if(JSON.stringify(prev.sharpDrops)!==JSON.stringify(next.sharpDrops)) {
+        var before=prev.sharpDrops||{}, after=next.sharpDrops||{};
+        if(JSON.stringify(before.telegram)!==JSON.stringify(after.telegram)) relink.drop=false;
+        if(JSON.stringify(before.telegramMto)!==JSON.stringify(after.telegramMto)) relink.mto=false;
+        renderDrop(); renderMto();
+      }
+    }
+    Stennisfy.onAuthChange(refresh);
+    window.addEventListener('stennisfy:profile',function(){ refresh(Stennisfy.currentUser()); });
     renderOdds();
     renderTz();
     renderNotif();

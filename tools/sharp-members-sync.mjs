@@ -22,6 +22,10 @@ export function rowFor(uid, data, admins, beta, now = Date.now(), blocked = fals
   const admin = admins.includes(uid);
   if (beta && !admin) return null;
   const tools = features(data, now);
+  // Forward the actual deadline so dispatch does not depend on the next sync.
+  const raw = data.accessUntil;
+  const until = raw == null ? null : (typeof raw.toMillis === 'function' ? raw.toMillis() : +new Date(raw));
+  const accessUntil = admin || until == null ? null : new Date(Number.isFinite(until) ? until : 0).toISOString();
   const may = !blocked && (admin || tools.includes('moneyAlerts'));
   const mayMto = !blocked && (admin || tools.includes('medicalAlerts'));
   const s = Core.normalize(sd.settings || sd);
@@ -29,7 +33,7 @@ export function rowFor(uid, data, admins, beta, now = Date.now(), blocked = fals
   const ma = Core.normalizeMtoAlerts(sd.mtoAlerts);     // MTO alerts (owner 2026-12-07): all paid tiers and admins
   const code = typeof sd.linkCode === 'string' && /^SFY-[A-Z0-9]{6}$/.test(sd.linkCode) ? sd.linkCode : null;
   // Do not enable alerts for free, expired or blocked profiles.
-  return { uid, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled && may, linkCode: code,
+  return { uid, accessUntil, name: (data.displayName || data.name || '').slice(0, 60), admin, enabled: s.enabled && may, linkCode: code,
            levels: s.levels, dropMin: s.dropMin, dropMax: s.dropMax, priceMin: s.priceMin, priceMax: s.priceMax,
            windowMin: s.windowMin, stepsOnly: s.stepsOnly, books: s.books, dailyCap: s.dailyCap,
            dropEnabled: da.enabled && may, dropBooks: da.books, bookDropMin: da.minDrop, dropTiers: da.tiers,
@@ -60,29 +64,38 @@ async function main() {
   snap.forEach((d) => { const r = rowFor(d.id, d.data(), admins, beta, Date.now(), !!blocks[d.id]); if (r) rows.push(r); });
   const url = process.env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/sharp_members_upsert';
   const key = process.env.SUPABASE_SECRET_KEY;
-  const res = await fetch(url, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-                                 body: JSON.stringify({ p_rows: rows }), signal: AbortSignal.timeout(30000) });
+  const send = p_rows => fetch(url, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+                                 body: JSON.stringify({ p_rows }), signal: AbortSignal.timeout(30000) });
+  let res = await send(beta ? rows : { fullSnapshot: true, rows });
+  // A scheduled run can start between publishing this code and migrating the RPC.
+  if (!beta && res.status === 400 && (await res.clone().text()).includes('cannot extract elements from an object')) {
+    console.log('::warning::Pre-migration alert RPC, using legacy array for this sync');
+    res = await send(rows);
+  }
   if (!res.ok) { console.log(`::error::sharp-members-sync: upsert HTTP ${res.status}`); return 1; }
   const out = await res.json();
+  if (out.upserted !== rows.length) throw new Error('Incomplete member sync');
   let back = 0;
   for (const m of out.members || []) {
-    const ref = db.collection('users').doc(m.uid);
-    const cur = (snap.docs.find((d) => d.id === m.uid)?.data()?.sharpDrops?.telegram) || {};
+    const doc = snap.docs.find(d => d.id === m.uid);
+    if (!doc) continue;
+    const ref = doc.ref;
+    const cur = (doc.data().sharpDrops?.telegram) || {};
     const next = { linked: !!m.linked, paused: !!m.paused, linkedAt: m.linkedAt || null };
     if (cur.linked !== next.linked || cur.paused !== next.paused || (cur.linkedAt || null) !== next.linkedAt) {
-      await ref.set({ sharpDrops: { telegram: next } }, { merge: true }); back++;
+      await ref.update({ 'sharpDrops.telegram': next }); back++;
     }
     // MTO alerts have their own bot (@StennisfyMTOBot, owner 2026-12-09): its link state goes to sharpDrops.telegramMto
-    const curM = (snap.docs.find((d) => d.id === m.uid)?.data()?.sharpDrops?.telegramMto) || {};
+    const curM = (doc.data().sharpDrops?.telegramMto) || {};
     const nextM = { linked: !!m.mtoLinked, paused: !!m.mtoPaused, linkedAt: m.mtoLinkedAt || null };
     if (curM.linked !== nextM.linked || curM.paused !== nextM.paused || (curM.linkedAt || null) !== nextM.linkedAt) {
-      await ref.set({ sharpDrops: { telegramMto: nextM } }, { merge: true }); back++;
+      await ref.update({ 'sharpDrops.telegramMto': nextM }); back++;
     }
   }
   // the member's page says so when the founder blocked his alerts (display only: the block itself is the list above)
   for (const d of snap.docs) {
     const was = !!(d.data().sharpDrops || {}).blocked, is = !!blocks[d.id];
-    if (was !== is) { await d.ref.set({ sharpDrops: { blocked: is } }, { merge: true }); back++; }
+    if (was !== is) { await d.ref.update({ 'sharpDrops.blocked': is }); back++; }
   }
   // the admin tracker (owner 2026-12-24): who uses the bots, read by the founder only (admin/alertTracker)
   const tr = await fetch(url.replace('sharp_members_upsert', 'sharp_tracker'), { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(30000) });
