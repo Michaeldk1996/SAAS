@@ -6005,7 +6005,7 @@
     },
     "12187599": {
       "fixtureId": "id1203834177329636",
-      "mappedAt": "2026-12-30T12:33:32Z",
+      "mappedAt": "2027-01-01T00:46:46Z",
       "orient": "same",
       "p1": "D. Prizmic",
       "p2": "A. Shevchenko",
@@ -6014,7 +6014,7 @@
     },
     "12187600": {
       "fixtureId": "id1203834177333472",
-      "mappedAt": "2026-12-30T12:33:32Z",
+      "mappedAt": "2027-01-01T00:46:46Z",
       "orient": "same",
       "p1": "H. Hurkacz",
       "p2": "J. Kym",
@@ -6168,22 +6168,11 @@
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
       "spentRuns": 131,
-      "ttlBitRuns": 50,
-      "ttlBitShare": 0.125,
+      "ttlBitRuns": 49,
+      "ttlBitShare": 0.122,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-14T02:00:34Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 0,
-        "missExpired": 2,
-        "openMisses": 2,
-        "stale": 2,
-        "ttlBit": true,
-        "unmapped": 0,
-        "upcoming": 6
-      },
       {
         "at": "2026-10-14T03:00:33Z",
         "fixturesUnitsSpent": 0,
@@ -10572,9 +10561,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 17
+      },
+      {
+        "at": "2027-01-01T00:46:46Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 2,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 2,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 17
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2026-12-31T15:53:04Z"
+  "updatedAt": "2027-01-01T00:46:46Z"
 }
