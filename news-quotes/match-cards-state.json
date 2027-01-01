@@ -1,10 +1,18 @@
 {
  "handle": "ATP_Entry",
- "lastSeenId": "2132183195625869416",
+ "lastSeenId": "2138937683401412651",
  "note": "seeded 2026-11-13 from a one-page read; only newer posts are ever read",
- "postsRead": 315,
- "pending": [],
- "updatedAt": "2027-01-01T03:17:43.968Z",
+ "postsRead": 318,
+ "pending": [
+  {
+   "id": "2138937193678647403",
+   "at": "2027-01-01T09:55:41.000Z",
+   "text": "Putinstseva 🇰🇿 75 63 Vekic 🇭🇷 (M. Mrozinska 🇵🇱) #UnitedCup https://t.co/NlmXHdNLf0",
+   "image": "https://pbs.twimg.com/media/Ha8ICZeXYAA78f_.jpg",
+   "tries": 1
+  }
+ ],
+ "updatedAt": "2027-01-01T11:26:17.922Z",
  "rejected": [
   {
    "id": "2125693469549064563",
@@ -65,6 +73,11 @@
    "id": "2130716983440073123",
    "at": "2026-12-09T17:31:30.000Z",
    "why": "break points differ for J. Kumstat (card 4/6, ours 4/7)"
+  },
+  {
+   "id": "2138936711954534486",
+   "at": "2027-01-01T09:53:46.000Z",
+   "why": "not-card"
   }
  ]
 }
