@@ -1,16 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-31T23:58:33.559Z",
+ "updated": "2027-01-01T05:48:24.642Z",
  "runs": [
-  {
-   "ts": "2026-11-22T13:03:16.238Z",
-   "run": "45023461108",
-   "priced": 7,
-   "logged": 1575,
-   "flagged": 7,
-   "newlyLogged": 0,
-   "newlyFrozen": 0
-  },
   {
    "ts": "2026-11-22T13:26:13.494Z",
    "run": "45025138218",
@@ -18001,6 +17992,15 @@
    "flagged": 2,
    "newlyLogged": 0,
    "newlyFrozen": 0
+  },
+  {
+   "ts": "2027-01-01T05:48:24.642Z",
+   "run": "53093706154",
+   "priced": 29,
+   "logged": 1627,
+   "flagged": 7,
+   "newlyLogged": 12,
+   "newlyFrozen": 5
   }
  ],
  "flags": {
@@ -41793,8 +41793,8 @@
     "ts": "2026-12-31T01:06:19.444Z"
    },
    "firstSeen": "2026-12-27T00:38:10.844Z",
-   "status": "upcoming",
-   "finalScore": null,
+   "status": "finished",
+   "finalScore": "4-6, 6-3, 6-4",
    "modelFairLast": 0.5735,
    "modelLast": {
     "state": 2,
@@ -41840,7 +41840,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187600": {
    "key": "12187600",
@@ -41860,20 +41860,16 @@
    "firstSeen": "2026-12-27T00:38:10.844Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.6687,
+   "modelFairLast": 0.6675,
    "modelLast": {
     "state": 2,
     "book": "Pinnacle",
     "base": 0.6886,
-    "adjusted": 0.7136,
+    "adjusted": 0.7121,
     "layers": [
      [
       1,
       0.015
-     ],
-     [
-      2,
-      0.0015
      ],
      [
       4,
@@ -41905,7 +41901,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187631": {
    "key": "12187631",
@@ -41915,32 +41911,34 @@
    "surface": "hard",
    "tour": "ATP United Cup",
    "modelFairEntry": 0.7707,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.7631,
+    "fairP2": 0.2369,
+    "edgeVsPinnacleP1": -0.0319,
+    "edgeVsPinnacleP2": 0.0319,
+    "ts": "2027-01-01T05:23:35.937Z"
+   },
    "firstSeen": "2026-12-28T00:34:31.056Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.7767,
+   "modelFairLast": 0.7631,
    "modelLast": {
-    "state": 1,
-    "book": "Bet105",
-    "base": 0.7814,
-    "adjusted": 0.8349,
+    "state": 2,
+    "book": "Pinnacle",
+    "base": 0.7801,
+    "adjusted": 0.8206,
     "layers": [
      [
       1,
       -0.002
      ],
      [
-      2,
-      0.0045
-     ],
-     [
       4,
-      0.0169
+      0.0121
      ],
      [
       7,
-      0.0012
+      0.0009
      ],
      [
       8,
@@ -41948,11 +41946,11 @@
      ],
      [
       9,
-      0.0099
+      0.0071
      ],
      [
       10,
-      0.002
+      0.0014
      ],
      [
       15,
@@ -41960,7 +41958,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187632": {
    "key": "12187632",
@@ -41970,16 +41968,22 @@
    "surface": "hard",
    "tour": "ATP United Cup",
    "modelFairEntry": 0.4777,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.4562,
+    "fairP2": 0.5438,
+    "edgeVsPinnacleP1": 0.0204,
+    "edgeVsPinnacleP2": -0.0204,
+    "ts": "2027-01-01T05:23:35.937Z"
+   },
    "firstSeen": "2026-12-28T00:34:31.056Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.4542,
+   "modelFairLast": 0.4562,
    "modelLast": {
-    "state": 1,
-    "book": "Bet105",
-    "base": 0.4764,
-    "adjusted": 0.4406,
+    "state": 2,
+    "book": "Pinnacle",
+    "base": 0.4745,
+    "adjusted": 0.4431,
     "layers": [
      [
       3,
@@ -41987,11 +41991,11 @@
      ],
      [
       4,
-      0.0048
+      0.0035
      ],
      [
       7,
-      -0.0041
+      -0.0029
      ],
      [
       8,
@@ -41999,11 +42003,11 @@
      ],
      [
       9,
-      -0.0135
+      -0.0096
      ],
      [
       10,
-      -0.0022
+      -0.0016
      ],
      [
       15,
@@ -42011,7 +42015,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187633": {
    "key": "12187633",
@@ -42021,16 +42025,22 @@
    "surface": "hard",
    "tour": "ATP United Cup",
    "modelFairEntry": 0.5622,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.5799,
+    "fairP2": 0.4201,
+    "edgeVsPinnacleP1": -0.0375,
+    "edgeVsPinnacleP2": 0.0375,
+    "ts": "2027-01-01T05:23:35.937Z"
+   },
    "firstSeen": "2026-12-28T00:34:31.056Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.5501,
+   "modelFairLast": 0.5799,
    "modelLast": {
-    "state": 1,
-    "book": "Bet105",
-    "base": 0.5647,
-    "adjusted": 0.565,
+    "state": 2,
+    "book": "Pinnacle",
+    "base": 0.6048,
+    "adjusted": 0.6033,
     "layers": [
      [
       1,
@@ -42046,7 +42056,7 @@
      ],
      [
       4,
-      0.0041
+      0.0029
      ],
      [
       7,
@@ -42058,11 +42068,11 @@
      ],
      [
       9,
-      -0.001
+      -0.0007
      ],
      [
       10,
-      0.0033
+      0.0024
      ],
      [
       17,
@@ -42070,7 +42080,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187634": {
    "key": "12187634",
@@ -42080,15 +42090,21 @@
    "surface": "hard",
    "tour": "ATP United Cup",
    "modelFairEntry": 0.9,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.9,
+    "fairP2": 0.1,
+    "edgeVsPinnacleP1": 0.0409,
+    "edgeVsPinnacleP2": -0.0409,
+    "ts": "2027-01-01T05:23:35.937Z"
+   },
    "firstSeen": "2026-12-28T00:34:31.056Z",
    "status": "upcoming",
    "finalScore": null,
    "modelFairLast": 0.9,
    "modelLast": {
-    "state": 1,
-    "book": "Bet105",
-    "base": 0.8667,
+    "state": 2,
+    "book": "Pinnacle",
+    "base": 0.8663,
     "adjusted": 0.9,
     "layers": [
      [
@@ -42097,7 +42113,7 @@
      ],
      [
       2,
-      0.003
+      0.0045
      ],
      [
       3,
@@ -42105,11 +42121,15 @@
      ],
      [
       4,
-      0.0169
+      0.0121
+     ],
+     [
+      5,
+      0.0001
      ],
      [
       7,
-      0.0063
+      0.0045
      ],
      [
       8,
@@ -42117,11 +42137,15 @@
      ],
      [
       9,
-      0.0175
+      0.0125
      ],
      [
       10,
-      0.0036
+      0.0026
+     ],
+     [
+      11,
+      0.01
      ],
      [
       15,
@@ -42129,7 +42153,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187635": {
    "key": "12187635",
@@ -42139,16 +42163,22 @@
    "surface": "hard",
    "tour": "ATP United Cup",
    "modelFairEntry": 0.6039,
-   "valueSnapshot": null,
+   "valueSnapshot": {
+    "fairP1": 0.6071,
+    "fairP2": 0.3929,
+    "edgeVsPinnacleP1": 0.0031,
+    "edgeVsPinnacleP2": -0.0031,
+    "ts": "2027-01-01T05:23:35.937Z"
+   },
    "firstSeen": "2026-12-29T00:35:52.653Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.597,
+   "modelFairLast": 0.6071,
    "modelLast": {
-    "state": 1,
-    "book": "Bet105",
-    "base": 0.5899,
-    "adjusted": 0.625,
+    "state": 2,
+    "book": "Pinnacle",
+    "base": 0.6023,
+    "adjusted": 0.6377,
     "layers": [
      [
       1,
@@ -42160,11 +42190,11 @@
      ],
      [
       4,
-      -0.0087
+      -0.0062
      ],
      [
       7,
-      0.0062
+      0.0045
      ],
      [
       8,
@@ -42172,11 +42202,11 @@
      ],
      [
       9,
-      0.0006
+      0.0005
      ],
      [
       10,
-      0.0016
+      0.0012
      ],
      [
       15,
@@ -42188,7 +42218,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187650": {
    "key": "12187650",
@@ -42235,7 +42265,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187651": {
    "key": "12187651",
@@ -42286,7 +42316,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187652": {
    "key": "12187652",
@@ -42300,12 +42330,12 @@
    "firstSeen": "2026-12-29T00:35:52.653Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.7033,
+   "modelFairLast": 0.7049,
    "modelLast": {
     "state": 3,
     "book": null,
     "base": 0.693,
-    "adjusted": 0.7544,
+    "adjusted": 0.7562,
     "layers": [
      [
       1,
@@ -42317,7 +42347,7 @@
      ],
      [
       4,
-      0.0064
+      0.0082
      ],
      [
       7,
@@ -42341,7 +42371,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187653": {
    "key": "12187653",
@@ -42396,7 +42426,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187662": {
    "key": "12187662",
@@ -42410,20 +42440,16 @@
    "firstSeen": "2026-12-30T00:42:03.886Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.7271,
+   "modelFairLast": 0.7244,
    "modelLast": {
     "state": 3,
     "book": null,
     "base": 0.6838,
-    "adjusted": 0.7814,
+    "adjusted": 0.7784,
     "layers": [
      [
       1,
       0.015
-     ],
-     [
-      2,
-      0.003
      ],
      [
       3,
@@ -42455,7 +42481,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187663": {
    "key": "12187663",
@@ -42510,7 +42536,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187664": {
    "key": "12187664",
@@ -42548,6 +42574,10 @@
       0.0362
      ],
      [
+      5,
+      -0.0023
+     ],
+     [
       7,
       0.0044
      ],
@@ -42564,12 +42594,16 @@
       -0.0026
      ],
      [
+      11,
+      0.01
+     ],
+     [
       15,
       0.0175
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187746": {
    "key": "12187746",
@@ -42624,7 +42658,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187747": {
    "key": "12187747",
@@ -42638,12 +42672,12 @@
    "firstSeen": "2026-12-31T00:38:37.091Z",
    "status": "upcoming",
    "finalScore": null,
-   "modelFairLast": 0.6631,
+   "modelFairLast": 0.6646,
    "modelLast": {
     "state": 3,
     "book": null,
     "base": 0.7043,
-    "adjusted": 0.7069,
+    "adjusted": 0.7087,
     "layers": [
      [
       1,
@@ -42651,7 +42685,7 @@
      ],
      [
       4,
-      0.0133
+      0.0151
      ],
      [
       7,
@@ -42675,7 +42709,7 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "12187748": {
    "key": "12187748",
@@ -42722,7 +42756,647 @@
      ]
     ]
    },
-   "lastSeen": "2026-12-31T23:58:33.559Z"
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187768": {
+   "key": "12187768",
+   "date": "2027-01-06",
+   "p1": "A. Blockx",
+   "p2": "R. Jodar",
+   "surface": "hard",
+   "tour": "ATP United Cup",
+   "modelFairEntry": 0.3878,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.3878,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.3587,
+    "adjusted": 0.3559,
+    "layers": [
+     [
+      1,
+      0.012
+     ],
+     [
+      4,
+      -0.0203
+     ],
+     [
+      7,
+      -0.0005
+     ],
+     [
+      8,
+      0.02
+     ],
+     [
+      9,
+      0.0102
+     ],
+     [
+      10,
+      -0.0122
+     ],
+     [
+      15,
+      -0.012
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187937": {
+   "key": "12187937",
+   "date": "2027-01-03",
+   "p1": "N. Borges",
+   "p2": "S. Baez",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.6819,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.6819,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.7019,
+    "adjusted": 0.7293,
+    "layers": [
+     [
+      1,
+      -0.001
+     ],
+     [
+      3,
+      -0.0025
+     ],
+     [
+      4,
+      0.0067
+     ],
+     [
+      7,
+      0.0025
+     ],
+     [
+      8,
+      0.0144
+     ],
+     [
+      9,
+      0.0169
+     ],
+     [
+      10,
+      -0.0164
+     ],
+     [
+      15,
+      0.0068
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187938": {
+   "key": "12187938",
+   "date": "2027-01-03",
+   "p1": "D. Dedura",
+   "p2": "J. Faria",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.2588,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.2588,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.2127,
+    "adjusted": 0.203,
+    "layers": [
+     [
+      4,
+      0.0126
+     ],
+     [
+      7,
+      0.004
+     ],
+     [
+      8,
+      -0.0147
+     ],
+     [
+      9,
+      0.006
+     ],
+     [
+      10,
+      -0.0175
+     ],
+     [
+      15,
+      -0.0001
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187939": {
+   "key": "12187939",
+   "date": "2027-01-03",
+   "p1": "F. Diaz Acosta",
+   "p2": "A. Mannarino",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.3488,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.3488,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.3595,
+    "adjusted": 0.3076,
+    "layers": [
+     [
+      1,
+      -0.002
+     ],
+     [
+      4,
+      -0.05
+     ],
+     [
+      7,
+      0.0051
+     ],
+     [
+      8,
+      0.0134
+     ],
+     [
+      9,
+      0.0001
+     ],
+     [
+      10,
+      -0.0116
+     ],
+     [
+      15,
+      -0.0069
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187940": {
+   "key": "12187940",
+   "date": "2027-01-03",
+   "p1": "T. Fritz",
+   "p2": "A. Popyrin",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.811,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.811,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.7977,
+    "adjusted": 0.8692,
+    "layers": [
+     [
+      1,
+      0.015
+     ],
+     [
+      3,
+      -0.001
+     ],
+     [
+      4,
+      0.0165
+     ],
+     [
+      7,
+      -0.0007
+     ],
+     [
+      8,
+      0.0188
+     ],
+     [
+      9,
+      0.0033
+     ],
+     [
+      10,
+      0.0114
+     ],
+     [
+      15,
+      0.0082
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187941": {
+   "key": "12187941",
+   "date": "2027-01-03",
+   "p1": "Q. Halys",
+   "p2": "A. Rinderknech",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.4912,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.4912,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5151,
+    "adjusted": 0.4886,
+    "layers": [
+     [
+      3,
+      -0.002
+     ],
+     [
+      4,
+      -0.0016
+     ],
+     [
+      7,
+      -0.0062
+     ],
+     [
+      8,
+      -0.012
+     ],
+     [
+      9,
+      -0.0023
+     ],
+     [
+      10,
+      0.0035
+     ],
+     [
+      15,
+      -0.0059
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187942": {
+   "key": "12187942",
+   "date": "2027-01-03",
+   "p1": "U. Humbert",
+   "p2": "I. Buse",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.558,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.558,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.5812,
+    "adjusted": 0.5752,
+    "layers": [
+     [
+      3,
+      -0.0015
+     ],
+     [
+      4,
+      -0.0043
+     ],
+     [
+      7,
+      -0.0048
+     ],
+     [
+      8,
+      -0.0015
+     ],
+     [
+      9,
+      0.0213
+     ],
+     [
+      10,
+      -0.0168
+     ],
+     [
+      15,
+      0.0016
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187943": {
+   "key": "12187943",
+   "date": "2027-01-03",
+   "p1": "T. Machac",
+   "p2": "L. Tien",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.3877,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.3877,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.364,
+    "adjusted": 0.3558,
+    "layers": [
+     [
+      1,
+      -0.002
+     ],
+     [
+      3,
+      0.0025
+     ],
+     [
+      4,
+      -0.0077
+     ],
+     [
+      7,
+      0.0017
+     ],
+     [
+      8,
+      0.0106
+     ],
+     [
+      9,
+      0.0009
+     ],
+     [
+      10,
+      -0.0097
+     ],
+     [
+      15,
+      -0.0045
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187944": {
+   "key": "12187944",
+   "date": "2027-01-03",
+   "p1": "B. Nakashima",
+   "p2": "J. Duckworth",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.9,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.9,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.8034,
+    "adjusted": 0.9,
+    "layers": [
+     [
+      1,
+      0.009
+     ],
+     [
+      2,
+      0.003
+     ],
+     [
+      4,
+      0.035
+     ],
+     [
+      7,
+      0.001
+     ],
+     [
+      8,
+      0.02
+     ],
+     [
+      9,
+      0.025
+     ],
+     [
+      10,
+      0.0017
+     ],
+     [
+      15,
+      0.0032
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187945": {
+   "key": "12187945",
+   "date": "2027-01-03",
+   "p1": "D. Shapovalov",
+   "p2": "D. Medvedev",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.2547,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.2547,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.2701,
+    "adjusted": 0.1985,
+    "layers": [
+     [
+      1,
+      -0.001
+     ],
+     [
+      2,
+      -0.003
+     ],
+     [
+      3,
+      -0.0008
+     ],
+     [
+      4,
+      -0.0073
+     ],
+     [
+      7,
+      -0.0048
+     ],
+     [
+      8,
+      -0.02
+     ],
+     [
+      9,
+      -0.0147
+     ],
+     [
+      10,
+      -0.0146
+     ],
+     [
+      15,
+      -0.0054
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187946": {
+   "key": "12187946",
+   "date": "2027-01-03",
+   "p1": "T. A. Tirante",
+   "p2": "A. De Minaur",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.2399,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.2399,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.2079,
+    "adjusted": 0.1826,
+    "layers": [
+     [
+      1,
+      -0.002
+     ],
+     [
+      3,
+      -0.0025
+     ],
+     [
+      4,
+      -0.007
+     ],
+     [
+      7,
+      -0.0007
+     ],
+     [
+      8,
+      0.0108
+     ],
+     [
+      9,
+      0.001
+     ],
+     [
+      10,
+      -0.0165
+     ],
+     [
+      15,
+      -0.0084
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
+  },
+  "12187947": {
+   "key": "12187947",
+   "date": "2027-01-03",
+   "p1": "A. Zverev",
+   "p2": "D. Vallejo",
+   "surface": "hard",
+   "tour": "ATP Brisbane",
+   "modelFairEntry": 0.9,
+   "valueSnapshot": null,
+   "firstSeen": "2027-01-01T05:48:24.642Z",
+   "status": "upcoming",
+   "finalScore": null,
+   "modelFairLast": 0.9,
+   "modelLast": {
+    "state": 3,
+    "book": null,
+    "base": 0.908,
+    "adjusted": 0.9,
+    "layers": [
+     [
+      1,
+      0.0096
+     ],
+     [
+      2,
+      0.0045
+     ],
+     [
+      4,
+      0.0223
+     ],
+     [
+      7,
+      -0.0008
+     ],
+     [
+      8,
+      0.02
+     ],
+     [
+      9,
+      0.025
+     ],
+     [
+      10,
+      -0.0028
+     ],
+     [
+      15,
+      0.0172
+     ]
+    ]
+   },
+   "lastSeen": "2027-01-01T05:48:24.642Z"
   },
   "e81136d8af2867898952ce896f71662f": {
    "key": "e81136d8af2867898952ce896f71662f",
