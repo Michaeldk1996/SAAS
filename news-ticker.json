@@ -1,19 +1,31 @@
 {
- "generatedAt": "2027-01-01T16:07:43.222Z",
+ "generatedAt": "2027-01-01T17:28:04.542Z",
  "tournaments": [
+  {
+   "key": "instagram",
+   "season": "2027",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2027.json",
+   "items": 4,
+   "byType": {
+    "instagram": 4
+   },
+   "latestTimestamp": "2027-01-01T17:10:05+0000",
+   "updatedAt": "2027-01-01T17:28:04.542Z"
+  },
   {
    "key": "8455",
    "season": "2027",
    "name": "United Cup",
    "file": "news-ticker/8455-2027.json",
-   "items": 21,
+   "items": 22,
    "byType": {
+    "quote": 17,
     "digest": 3,
-    "quote": 16,
     "status": 2
    },
-   "latestTimestamp": "2027-01-01T15:16:00.000Z",
-   "updatedAt": "2027-01-01T16:07:43.222Z"
+   "latestTimestamp": "2027-01-01T16:57:19.000Z",
+   "updatedAt": "2027-01-01T17:28:04.542Z"
   },
   {
    "key": "tour",
@@ -50,18 +62,6 @@
    },
    "latestTimestamp": "2027-01-01T13:57:07+00:00",
    "updatedAt": "2027-01-01T14:15:18.122Z"
-  },
-  {
-   "key": "instagram",
-   "season": "2027",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2027.json",
-   "items": 3,
-   "byType": {
-    "instagram": 3
-   },
-   "latestTimestamp": "2027-01-01T13:07:25+0000",
-   "updatedAt": "2027-01-01T13:46:32.262Z"
   },
   {
    "key": "1804",
@@ -281,6 +281,58 @@
   }
  ],
  "latest": [
+  {
+   "id": "ig-18228383452355382",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "team",
+   "playerId": "954",
+   "player": "Royer",
+   "timestamp": "2027-01-01T17:10:05+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "The chapter comes to an end after over 10 years together. What a journey… I'm truly grateful to everyone who has supported me, helped me grow and been part of this adventure along the way. Thank you for your trust, your support and for believing in me from day one. I'll always be grateful for these years together.",
+   "originalText": "The Babolat chapter comes to an end after over 10 years together. What a journey…\n\nI’m truly grateful to everyone who has supported me, helped me grow and been part of this adventure along the way.\n\nThank you for your trust, your support and for believing in me from day one. I’ll always be grateful for these years together.\n\nBabolat | Babolat_France",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhqTmjdljI_/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "362229d90f95ea4c",
+   "publishedAt": "2027-01-01T17:28:04.542Z",
+   "file": "news-ticker/instagram-2027.json"
+  },
+  {
+   "id": "quote-462416e2eae61c",
+   "type": "quote",
+   "playerId": "437",
+   "opponentId": null,
+   "player": "H. Rune",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T16:57:19.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "It's always nice when people are there for you in difficult times. Most people are there for you when you're successful and everything is going well, but it's when you're going through a tough period that you see who really believes in you and who can recognize your potential",
+   "originalText": "C’est toujours agréable quand les gens sont là pour toi dans les moments diffi­ciles. La plupart des gens sont là pour toi quand tu réussis et que tout va bien, mais c’est quand tu traverses une période diffi­cile que tu vois qui croit vrai­ment en toi et qui sait recon­naître ton poten­tiel",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "We Love Tennis",
+   "sourceUrl": "https://www.welovetennis.fr/atp/la-reaction-de-rune-apres-avoir-quitte-nike-pour-signer-un-enorme-contrat-la-plupart-des-gens-sont-la-pour-toi-quand-tu-reussis-et-que-tout-va-bien-mais-cest-quand-tu-traverses-une-perio",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his new sponsorship deal with Fila",
+   "setting": "at the United Cup in Perth, after signing with Fila",
+   "sourceHash": "d2384d62418f0566",
+   "publishedAt": "2027-01-01T17:28:04.542Z",
+   "file": "news-ticker/8455-2027.json"
+  },
   {
    "id": "digest-5563b7fa0b43f0",
    "type": "digest",
@@ -1440,46 +1492,6 @@
    "sourceHash": "8ab8ecc5560bf1e8",
    "publishedAt": "2026-12-31T10:51:31.328Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-17937233829163141",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "1748",
-   "player": "Herbert",
-   "timestamp": "2026-12-31T09:26:21+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Goodbye 2026! A year in which I searched for myself a lot on the court and questioned myself a lot off it. A superb Roland-Garros, a doubles title with Quentin Halys at the Paris Masters, good matches and lots of fun in the Davis Cup. One more year alongside Julia, the kids growing up and in good health. Thank you to those who supported me throughout the year, Nicolas Renavand, Frank Eicher. Thank you for all the support, and on to 2027. For now I am still a tennis player and I feel lucky to be able to face the challenges of this coming year.",
-   "originalText": "Au revoir 2026 !\n\nUne année où je me suis beaucoup cherché sur le terrain et beaucoup questionné en dehors. \n\nUn superbe rolandgarros, un titre en double avec quentinhalys au rolexparismasters, des bons matchs et du kiff en Coupe Davis.\n\nUne année de plus aux côtés langjulia ♥️, les enfants qui grandissent et sont en bonne santé 🙏\n\nMerci à ceux qui m’ont accompagné tout au long de l’année nicorenav, eicherfrank 👊🏻\n\nMerci pour tout le soutien et place à 2027. \n\nPour l’instant je suis encore joueur de tennis et je me sens chanceux de pouvoir affronter les challenges de cette prochaine année 💪🏻🫡",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/Dhm5vHdI4_z/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "d837c76bc72ba302",
-   "publishedAt": "2026-12-31T10:30:57.476Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "artfact-2072-had-surgery-on-his-knee",
-   "type": "status",
-   "category": "Injuries",
-   "kind": "surgery",
-   "playerId": "2072",
-   "player": "sinner",
-   "timestamp": "2026-12-31T08:48:25.000Z",
-   "timestampKind": "published (first article)",
-   "text": "sinner had surgery on his knee.",
-   "sources": 1,
-   "basis": "stated in the press (one sentence, read by our article reader)",
-   "sourceName": "Gulf News",
-   "sourceUrl": "https://gulfnews.com/sport/new-world-no-1s-in-a-year-marked-by-ealas-rise-1.500801504",
-   "language": "en",
-   "translated": false,
-   "sourceHash": "ff007d20628cd552",
-   "publishedAt": "2026-12-31T09:12:54.409Z",
-   "file": "news-ticker/article-facts-2026.json"
   }
  ]
 }
