@@ -1,29 +1,29 @@
 {
- "generatedAt": "2027-01-01T06:17:10.824Z",
+ "generatedAt": "2027-01-01T12:11:20.493Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "557fdc14411333b089b247991858e97bea166798",
-  "at": "2027-01-01T06:01:51Z"
+  "commit": "5cf8c04a691b283989e62fda4d8833485226d5ed",
+  "at": "2027-01-01T12:03:58Z"
  },
- "commitsScanned": 7397,
+ "commitsScanned": 7412,
  "lastRun": {
-  "from": "2027-01-01T05:17:54Z",
-  "snapshots": 5,
-  "added": 0,
+  "from": "2027-01-01T06:01:51Z",
+  "snapshots": 16,
+  "added": 1,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
   "series": 8,
-  "kept": 1,
+  "kept": 2,
   "bySource": {
-   "bet105-switch": 1
+   "bet105-switch": 2
   },
   "byBook": {
-   "Pinnacle +30s": 1
+   "Pinnacle +30s": 2
   },
   "dropped": {
-   "noStart": 7
+   "noStart": 6
   }
  },
  "stats": {
@@ -17128,6 +17128,28 @@
    "oAt": "2026-12-25T19:56:20.248Z",
    "winner": "p1",
    "seenAt": "2026-12-31T23:30:00.000Z"
+  },
+  {
+   "eventKey": 12187600,
+   "date": "2027-01-01",
+   "p1Key": 2841,
+   "p2Key": 1304,
+   "p1Name": "H. Hurkacz",
+   "p2Name": "J. Kym",
+   "p1": 1.381,
+   "p2": 3.32,
+   "at": "2027-01-01T07:15:56.587Z",
+   "trueStart": "2027-01-01T11:16:06.000Z",
+   "startSource": "bet105-switch",
+   "book": "Pinnacle +30s",
+   "round": "",
+   "qualifying": false,
+   "event": "ATP United Cup",
+   "o1": 1.448,
+   "o2": 2.95,
+   "oAt": "2026-12-27T10:27:34.610Z",
+   "winner": null,
+   "seenAt": "2027-01-01T08:15:01.000Z"
   }
  ]
 }
