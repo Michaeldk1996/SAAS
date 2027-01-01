@@ -1,6 +1,18 @@
 {
- "generatedAt": "2027-01-01T14:44:25.794Z",
+ "generatedAt": "2027-01-01T15:37:36.373Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2027",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2027.json",
+   "items": 2,
+   "byType": {
+    "quote": 2
+   },
+   "latestTimestamp": "2027-01-01T14:47:00.000Z",
+   "updatedAt": "2027-01-01T15:37:36.373Z"
+  },
   {
    "key": "article-facts",
    "season": "2027",
@@ -62,18 +74,6 @@
    },
    "latestTimestamp": "2027-01-01T09:30:41.056Z",
    "updatedAt": "2027-01-01T10:42:53.712Z"
-  },
-  {
-   "key": "tour",
-   "season": "2027",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2027.json",
-   "items": 1,
-   "byType": {
-    "quote": 1
-   },
-   "latestTimestamp": "2027-01-01T07:21:25.000Z",
-   "updatedAt": "2027-01-01T08:15:45.105Z"
   },
   {
    "key": "tour",
@@ -281,6 +281,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-26a23f79c8990c",
+   "type": "quote",
+   "playerId": "1980",
+   "opponentId": null,
+   "player": "A. Zverev",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-01T14:47:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "Let the tournament begin",
+   "originalText": "Lasst das Turnier beginnen",
+   "language": "de",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "tennisnet.com",
+   "sourceUrl": "https://www.tennisnet.com/news/hungriger-gejagter-zverev-will-weitermachen",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On the start of the Brisbane tournament",
+   "setting": "after arriving in Brisbane before his 2027 season start",
+   "sourceHash": "312ec6b34f2ccb39",
+   "publishedAt": "2027-01-01T15:37:36.373Z",
+   "file": "news-ticker/tour-2027.json"
+  },
   {
    "id": "artfact-2072-had-surgery-on-his-knee",
    "type": "status",
@@ -1438,48 +1470,6 @@
    "sourceHash": "730fe4fd44f585bb",
    "publishedAt": "2026-12-31T10:05:23.972Z",
    "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-56a53a567f813b",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1905",
-   "player": "N. Djokovic",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T08:11:00.000Z",
-   "members": [
-    "quote-7ef15f1824f2ac",
-    "quote-c352b9c89a89fc"
-   ],
-   "memberHash": "6fba0272685cfecc",
-   "digestedAt": "2026-12-31T08:27:31.883Z",
-   "blocks": [
-    {
-     "label": "on his exhaustion after a near three-hour final",
-     "text": "Honestly, I just want to go to bed right now; I'm so tired.",
-     "from": [
-      "quote-7ef15f1824f2ac"
-     ]
-    },
-    {
-     "label": "on the Saudi crowd at the Six Kings Slam",
-     "text": "But of course I need to acknowledge, first of all, the crowd. The Saudi people have shown their love for tennis once more. Thank you so much. I hope you guys enjoyed it. We almost played three hours, and it felt like a Grand Slam final, to be honest.",
-     "from": [
-      "quote-c352b9c89a89fc"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "64bfa50edef194fd",
-   "publishedAt": "2026-12-31T08:52:50.504Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
