@@ -210,6 +210,13 @@ test('xTrAgg (group mode): two events, the window cut by EXACT date — W–L, s
   assert.equal(A.units, priced.reduce((t, r) => t + core.plCents(r), 0) / 100, 'flat 1% stake over exactly those rows');
   assert.equal(Math.round(A.units * 100), 50 + 30 - 100, '+0.50 + 0.30 − 1.00');
   assert.deepEqual(J(A.eds.map(e => e.ev.name + ' ' + e.year)), ['Basel ' + yr(iso(day0 - 20)), 'Shanghai ' + yr(inWin)], 'grouped per tournament and year, newest first');
+  // At New Year the two moving samples can straddle years. Also test a
+  // fixed midyear boundary so a season-only comparison always fails.
+  const june = tmk('2025-06-30', false, 'R16', 'A. Zverev');
+  const july = tmk('2025-07-01', true, 'QF', 'T. Fritz');
+  const fixed = { ev: basel.ev, P: { eds: [{ year: '2025', rows: [july, june] }] } };
+  const exact = h.call(h.xTrAgg, [fixed], '2025-07-01', true);
+  assert.deepEqual(J(exact.rows.map(r => r.date)), ['2025-07-01']);
   // control: with no window the old row counts and its loss lowers the record
   const C = h.call(h.xTrAgg, [basel, shang], null, true);
   assert.deepEqual([C.W, C.L, C.priced.length], [3, 2, 4]);
