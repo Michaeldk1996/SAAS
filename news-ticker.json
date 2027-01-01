@@ -1,6 +1,18 @@
 {
- "generatedAt": "2027-01-01T10:42:53.712Z",
+ "generatedAt": "2027-01-01T11:06:01.843Z",
  "tournaments": [
+  {
+   "key": "article-facts",
+   "season": "2027",
+   "name": "Facts from articles",
+   "file": "news-ticker/article-facts-2027.json",
+   "items": 1,
+   "byType": {
+    "status": 1
+   },
+   "latestTimestamp": "2027-01-01T10:16:28.000Z",
+   "updatedAt": "2027-01-01T11:06:01.843Z"
+  },
   {
    "key": "1804",
    "season": "2027",
@@ -257,6 +269,26 @@
   }
  ],
  "latest": [
+  {
+   "id": "artfact-1105-has-a-new-coach-greg-rusedski",
+   "type": "status",
+   "category": "Tour News",
+   "kind": "coach",
+   "playerId": "1105",
+   "player": "humbert",
+   "timestamp": "2027-01-01T10:16:28.000Z",
+   "timestampKind": "published (first article)",
+   "text": "humbert has a new coach, Greg Rusedski.",
+   "sources": 1,
+   "basis": "stated in the press (one sentence, read by our article reader)",
+   "sourceName": "Tennis Majors",
+   "sourceUrl": "https://www.tennismajors.com/atp/brisbane-international-atp-250/brisbane-atp-draw-zverev-starts-with-vallejo-halys-faces-rinderknech-in-round-one-868723.html",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "ff69b729b2cd2abd",
+   "publishedAt": "2027-01-01T11:06:01.843Z",
+   "file": "news-ticker/article-facts-2027.json"
+  },
   {
    "type": "status",
    "category": "Returning",
@@ -1479,48 +1511,6 @@
    "settingTried": true,
    "sourceHash": "b48c04f3c33eea1d",
    "publishedAt": "2026-12-31T06:55:16.201Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "digest-773cab46b7d2cf",
-   "type": "digest",
-   "version": 1,
-   "playerId": "1906",
-   "player": "S. Tsitsipas",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T05:44:59.000Z",
-   "members": [
-    "quote-8df70a0e236eff",
-    "quote-d5bb52489d130c"
-   ],
-   "memberHash": "3804def86a8dee73",
-   "digestedAt": "2026-12-31T05:56:17.345Z",
-   "blocks": [
-    {
-     "label": "on his recovery from a shoulder injury",
-     "text": "There was a time a few weeks ago that it wasn't at its best, but I've recovered much better. I am here, obviously, because I also feel like I can compete and play.",
-     "from": [
-      "quote-8df70a0e236eff"
-     ]
-    },
-    {
-     "label": "on his team's warrior mentality and Australia",
-     "text": "We have a warrior mentality in our team, and that's what separates us. We don't have a lot of places that we can call home, and Australia would definitely be one of those.",
-     "from": [
-      "quote-d5bb52489d130c"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "e01d6bb1d4720a59",
-   "publishedAt": "2026-12-31T06:30:09.488Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
