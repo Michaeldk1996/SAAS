@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T05:40:06.414Z",
+ "generatedAt": "2027-01-01T06:26:40.903Z",
  "tournaments": [
   {
    "key": "1804",
@@ -25,7 +25,7 @@
     "digest": 2
    },
    "latestTimestamp": "2027-01-01T01:30:00.000Z",
-   "updatedAt": "2027-01-01T05:40:06.414Z"
+   "updatedAt": "2027-01-01T06:26:40.903Z"
   },
   {
    "key": "tour",
@@ -329,19 +329,19 @@
    "id": "quote-eaf9d59306b8b9",
    "type": "quote",
    "playerId": "10869",
-   "opponentId": null,
+   "opponentId": "566",
    "player": "D. Prizmic",
-   "opponent": null,
+   "opponent": "A. Shevchenko",
    "tournament": "United Cup",
    "tournamentKey": "8455",
    "season": "2027",
    "round": null,
    "timestamp": "2027-01-01T00:00:00.000Z",
    "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
+   "category": "Quotes",
+   "context": "after beating A. Shevchenko",
+   "eventKey": "12187599",
+   "won": true,
    "text": "I played very well and also the conditions are super hard. I tried my best. In the first set, I wanted to feel the ball more on my racquet. In the second and third, I felt it very well and I’m very happy about my performance.",
    "originalText": null,
    "language": "en",
@@ -352,8 +352,10 @@
    "verbatimCheck": "passed",
    "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
    "topic": "On his performance in difficult conditions",
-   "sourceHash": "51be8c5af5bc2d47",
+   "sourceHash": "593b85a450826d2d",
    "publishedAt": "2027-01-01T05:40:06.414Z",
+   "revisedAt": "2027-01-01T06:26:40.903Z",
+   "revision": 1,
    "file": "news-ticker/8455-2027.json"
   },
   {
