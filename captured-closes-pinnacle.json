@@ -1,29 +1,30 @@
 {
- "generatedAt": "2026-12-14T00:47:48.269Z",
+ "generatedAt": "2027-01-01T05:26:34.652Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "08ec14e24a3b94dd5ea61f2dfe46c82c39e7eb61",
-  "at": "2026-12-14T00:29:29Z"
+  "commit": "2e9176efb67b866798b25ce5b5541bf5dba0c23f",
+  "at": "2027-01-01T05:17:54Z"
  },
- "commitsScanned": 7366,
+ "commitsScanned": 7393,
  "lastRun": {
-  "from": "2026-12-13T07:17:51Z",
-  "snapshots": 4,
+  "from": "2026-12-14T00:29:29Z",
+  "snapshots": 27,
   "added": 1,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
-  "series": 11,
-  "kept": 11,
+  "series": 8,
+  "kept": 1,
   "bySource": {
-   "oddspapi": 5,
-   "bet105-switch": 6
+   "bet105-switch": 1
   },
   "byBook": {
-   "Pinnacle +30s": 11
+   "Pinnacle +30s": 1
   },
-  "dropped": {}
+  "dropped": {
+   "noStart": 7
+  }
  },
  "stats": {
   "series": 467,
@@ -17105,6 +17106,28 @@
    "o2": 3.52,
    "oAt": "2026-12-13T00:30:28.870Z",
    "winner": "p1"
+  },
+  {
+   "eventKey": 12187599,
+   "date": "2027-01-01",
+   "p1Key": 10869,
+   "p2Key": 566,
+   "p1Name": "D. Prizmic",
+   "p2Name": "A. Shevchenko",
+   "p1": 1.641,
+   "p2": 2.41,
+   "at": "2026-12-31T19:52:43.979Z",
+   "trueStart": "2026-12-31T23:37:33.000Z",
+   "startSource": "bet105-switch",
+   "book": "Pinnacle +30s",
+   "round": "",
+   "qualifying": false,
+   "event": "ATP United Cup",
+   "o1": 1.568,
+   "o2": 2.59,
+   "oAt": "2026-12-25T19:56:20.248Z",
+   "winner": null,
+   "seenAt": "2026-12-31T23:30:00.000Z"
   }
  ]
 }
