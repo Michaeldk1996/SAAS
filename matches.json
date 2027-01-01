@@ -2332,7 +2332,7 @@
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -4089,19 +4089,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -4170,7 +4170,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -6041,19 +6041,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -6122,7 +6122,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -8698,19 +8698,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -8779,7 +8779,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -10570,25 +10570,25 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -12226,28 +12226,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:29.799Z",
+                1.35
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:29.799Z",
+                2.95
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -14223,28 +14242,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:26.152Z",
+                1.12
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:26.152Z",
+                5.3
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -16407,28 +16445,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:01.765Z",
+                2.65
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:01.765Z",
+                1.43
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -17631,28 +17688,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:19.733Z",
+                3.2
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:19.733Z",
+                1.31
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -19537,28 +19613,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:44:53.039Z",
+                1.62
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:44:53.039Z",
+                2.2
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -21680,28 +21775,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:04.985Z",
+                2.62
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:04.985Z",
+                1.44
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -22748,28 +22862,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:46:55.194Z",
+                1.14
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:46:55.194Z",
+                4.85
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -24925,28 +25058,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:47:06.260Z",
+                1.31
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:47:06.260Z",
+                3.15
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -26630,28 +26782,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:44:45.416Z",
+                3.3
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:44:45.416Z",
+                1.28
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -29578,28 +29749,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:08.526Z",
+                2.1
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:08.526Z",
+                1.68
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -31599,28 +31789,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:44:49.495Z",
+                3.15
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:44:49.495Z",
+                1.31
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -33844,28 +34053,47 @@
     "tournamentKey": "1804",
     "oddsMovement": {
       "chart": {
-        "books": {},
+        "books": {
+          "Superbet": {
+            "p1": [
+              [
+                "2027-01-01T10:45:23.051Z",
+                3.2
+              ]
+            ],
+            "p2": [
+              [
+                "2027-01-01T10:45:23.051Z",
+                1.31
+              ]
+            ]
+          }
+        },
         "meta": {
+          "Pinnacle +30s": {
+            "source": "Oddspapi",
+            "group": "sharp",
+            "clock": "book tick",
+            "checkedAt": "2027-01-01T10:45:00.000Z"
+          },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -35786,19 +36014,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -35867,7 +36095,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -38294,25 +38522,25 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -39896,28 +40124,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -41865,28 +42093,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -43952,6 +44180,10 @@
               [
                 "2027-01-01T10:15:56.586Z",
                 1.24
+              ],
+              [
+                "2027-01-01T10:41:55.252Z",
+                1.23
               ]
             ],
             "p2": [
@@ -43978,6 +44210,10 @@
               [
                 "2027-01-01T10:15:56.586Z",
                 3.7
+              ],
+              [
+                "2027-01-01T10:41:55.252Z",
+                3.75
               ]
             ]
           },
@@ -44001,20 +44237,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -44083,7 +44319,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -45333,6 +45569,14 @@
               [
                 "2027-01-01T06:03:01.002Z",
                 2.92
+              ],
+              [
+                "2027-01-01T10:46:08.167Z",
+                3.05
+              ],
+              [
+                "2027-01-01T10:48:08.610Z",
+                3.1
               ]
             ],
             "p2": [
@@ -45355,6 +45599,14 @@
               [
                 "2027-01-01T06:03:01.002Z",
                 1.36
+              ],
+              [
+                "2027-01-01T10:46:08.167Z",
+                1.33
+              ],
+              [
+                "2027-01-01T10:48:08.610Z",
+                1.32
               ]
             ]
           },
@@ -45378,20 +45630,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -45460,7 +45712,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -48465,20 +48717,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -48547,7 +48799,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -51083,6 +51335,10 @@
               [
                 "2027-01-01T08:45:06.883Z",
                 1.12
+              ],
+              [
+                "2027-01-01T10:46:12.494Z",
+                1.13
               ]
             ],
             "p2": [
@@ -51101,6 +51357,10 @@
               [
                 "2027-01-01T08:45:40.277Z",
                 5.15
+              ],
+              [
+                "2027-01-01T10:46:12.494Z",
+                5.1
               ]
             ]
           },
@@ -51124,20 +51384,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -51206,7 +51466,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -54117,20 +54377,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -54199,7 +54459,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -56191,20 +56451,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -56273,7 +56533,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -58012,20 +58272,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -58094,7 +58354,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -61037,20 +61297,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -61119,7 +61379,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -63861,20 +64121,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -63943,7 +64203,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -66021,20 +66281,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -66103,7 +66363,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -68145,20 +68405,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -68227,7 +68487,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           }
         }
       }
@@ -69919,28 +70179,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -72649,28 +72909,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -74021,28 +74281,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -75248,28 +75508,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -77237,28 +77497,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -79070,28 +79330,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -80598,28 +80858,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -81694,28 +81954,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-01T10:30:00.000Z"
+            "checkedAt": "2027-01-01T10:45:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-01T10:32:09.726Z"
+            "checkedAt": "2027-01-01T10:48:40.671Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-01T10:32:01.000Z"
+            "checkedAt": "2027-01-01T10:47:35.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
