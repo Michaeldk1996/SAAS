@@ -6155,6 +6155,114 @@
       "p2": "R. Hijikata",
       "startTime": "2027-01-05T08:00:00.000Z",
       "tournamentId": 38341
+    },
+    "12187768": {
+      "fixtureId": "id1203834177364230",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "A. Blockx",
+      "p2": "R. Jodar",
+      "startTime": "2027-01-06T00:40:00.000Z",
+      "tournamentId": 38341
+    },
+    "12187937": {
+      "fixtureId": "id1200261978347514",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "N. Borges",
+      "p2": "S. Baez",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187938": {
+      "fixtureId": "id1200261978347526",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "D. Dedura",
+      "p2": "J. Faria",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187939": {
+      "fixtureId": "id1200261978347520",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "F. Diaz Acosta",
+      "p2": "A. Mannarino",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187940": {
+      "fixtureId": "id1200261978347528",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "T. Fritz",
+      "p2": "A. Popyrin",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187941": {
+      "fixtureId": "id1200261978347524",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "Q. Halys",
+      "p2": "A. Rinderknech",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187942": {
+      "fixtureId": "id1200261978347530",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "U. Humbert",
+      "p2": "I. Buse",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187943": {
+      "fixtureId": "id1200261978347522",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "T. Machac",
+      "p2": "L. Tien",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187944": {
+      "fixtureId": "id1200261978347516",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "B. Nakashima",
+      "p2": "J. Duckworth",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187945": {
+      "fixtureId": "id1200261978347512",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "D. Shapovalov",
+      "p2": "D. Medvedev",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187946": {
+      "fixtureId": "id1200261978347518",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "T. A. Tirante",
+      "p2": "A. De Minaur",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
+    },
+    "12187947": {
+      "fixtureId": "id1200261978347532",
+      "mappedAt": "2027-01-01T06:01:45Z",
+      "orient": "same",
+      "p1": "A. Zverev",
+      "p2": "D. Vallejo",
+      "startTime": "2027-01-03T01:00:00.000Z",
+      "tournamentId": 2619
     }
   },
   "missAudit": {
@@ -6164,26 +6272,15 @@
       "missResolutionHoursP50": 39.92,
       "missResolutionsMeasured": 203,
       "note": "ttlBitRuns counts runs where an expired MISS was the ONLY reason a billable /v4/fixtures call was made. projectedTtlUnitsPerDay uses the MEASURED run rate (measuredRunsPerDay), not an assumed 24/day; it is null until observedSpanDays is wide enough to measure one. Compare it against the <=24/day ceiling the TTL was chosen against. openMisses counts only fixtures still on the board.",
-      "observedSpanDays": 78.9,
+      "observedSpanDays": 78.89,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
       "spentRuns": 129,
-      "ttlBitRuns": 47,
-      "ttlBitShare": 0.117,
+      "ttlBitRuns": 46,
+      "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-14T07:30:20Z",
-        "fixturesUnitsSpent": 1,
-        "hitExpired": 0,
-        "missExpired": 2,
-        "openMisses": 2,
-        "stale": 2,
-        "ttlBit": true,
-        "unmapped": 0,
-        "upcoming": 5
-      },
       {
         "at": "2026-10-14T08:45:31Z",
         "fixturesUnitsSpent": 0,
@@ -10572,9 +10669,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 17
+      },
+      {
+        "at": "2027-01-01T06:01:45Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 12,
+        "ttlBit": false,
+        "unmapped": 12,
+        "upcoming": 28
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-01T00:46:46Z"
+  "updatedAt": "2027-01-01T06:01:45Z"
 }
