@@ -1,6 +1,20 @@
 {
- "generatedAt": "2027-01-02T00:24:28.102Z",
+ "generatedAt": "2027-01-02T02:14:36.687Z",
  "tournaments": [
+  {
+   "key": "8455",
+   "season": "2027",
+   "name": "United Cup",
+   "file": "news-ticker/8455-2027.json",
+   "items": 26,
+   "byType": {
+    "status": 3,
+    "digest": 4,
+    "quote": 19
+   },
+   "latestTimestamp": "2027-01-02T02:14:36.687Z",
+   "updatedAt": "2027-01-02T02:14:36.687Z"
+  },
   {
    "key": "tour",
    "season": "2027",
@@ -13,20 +27,6 @@
    },
    "latestTimestamp": "2027-01-01T23:23:00.000Z",
    "updatedAt": "2027-01-02T00:24:28.102Z"
-  },
-  {
-   "key": "8455",
-   "season": "2027",
-   "name": "United Cup",
-   "file": "news-ticker/8455-2027.json",
-   "items": 25,
-   "byType": {
-    "digest": 4,
-    "quote": 19,
-    "status": 2
-   },
-   "latestTimestamp": "2027-01-01T18:58:00.000Z",
-   "updatedAt": "2027-01-01T21:48:04.669Z"
   },
   {
    "key": "instagram",
@@ -282,6 +282,39 @@
   }
  ],
  "latest": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": "12188008",
+   "player": "Blancaneaux",
+   "playerId": "409",
+   "opponent": "Fery",
+   "opponentId": "8174",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-409-12188008",
+   "timestamp": "2027-01-02T02:14:36.687Z",
+   "text": "Back on the ATP Tour after 46 months: Blancaneaux plays his first tour-level match since Marseille on 21 Feb 2023, against Fery at the United Cup. Since then he has played 247 matches at Challenger, ITF or qualifying level (114–133).",
+   "lastTourMatch": {
+    "date": "2023-02-21",
+    "tournament": "Marseille"
+   },
+   "tourAbsenceDays": 1411,
+   "lowerSince": {
+    "matches": 247,
+    "won": 114,
+    "lost": 133
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "5ae4708ebfdff937",
+   "publishedAt": "2027-01-02T02:14:36.687Z",
+   "file": "news-ticker/8455-2027.json"
+  },
   {
    "id": "digest-fa6e9d7cc34655",
    "type": "digest",
@@ -1484,25 +1517,6 @@
    "sourceHash": "f2db2102cbc14c76",
    "publishedAt": "2027-01-01T00:35:03.320Z",
    "file": "news-ticker/8455-2027.json"
-  },
-  {
-   "id": "ig-18144331279728857",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "2831",
-   "player": "Struff",
-   "timestamp": "2026-12-31T13:31:21+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "My Highlight of the year? Reaching the Wimbledon quarterfinals! My full 2026 recap is out now in my year-end interview – link in bio and in my story. Huge thanks for all the love and support this season. Wishing you a great start to the new year!",
-   "translated": false,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhnVxlNJB02/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "25ad413bab716baf",
-   "publishedAt": "2026-12-31T15:49:46.388Z",
-   "file": "news-ticker/instagram-2026.json"
   }
  ]
 }

@@ -2,8 +2,40 @@
  "tournament": "United Cup",
  "tournamentKey": "8455",
  "season": "2027",
- "updatedAt": "2027-01-01T21:48:04.669Z",
+ "updatedAt": "2027-01-02T02:14:36.687Z",
  "items": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": "12188008",
+   "player": "Blancaneaux",
+   "playerId": "409",
+   "opponent": "Fery",
+   "opponentId": "8174",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-409-12188008",
+   "timestamp": "2027-01-02T02:14:36.687Z",
+   "text": "Back on the ATP Tour after 46 months: Blancaneaux plays his first tour-level match since Marseille on 21 Feb 2023, against Fery at the United Cup. Since then he has played 247 matches at Challenger, ITF or qualifying level (114–133).",
+   "lastTourMatch": {
+    "date": "2023-02-21",
+    "tournament": "Marseille"
+   },
+   "tourAbsenceDays": 1411,
+   "lowerSince": {
+    "matches": 247,
+    "won": 114,
+    "lost": 133
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "5ae4708ebfdff937",
+   "publishedAt": "2027-01-02T02:14:36.687Z"
+  },
   {
    "id": "digest-f9661dcf02798c",
    "type": "digest",
