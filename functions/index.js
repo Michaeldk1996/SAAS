@@ -38,6 +38,8 @@ function whopScope() {
   const override=process.env.STENNISFY_WHOP_V3_IDS;
   if(override) {
     const live=JSON.parse(override);
+    // Previously pinned standard prices may omit the new founding price.
+    for(const key of ['sharpFounding90','sharpFounding365'])if(!Object.hasOwn(live,key))live[key]=ids[key];
     whopCatalog.checkIds(live);
     if(Object.keys(ids).some(k=>ids[k]!==live[k])) throw Error('Unexpected Whop environment');
   }
@@ -288,7 +290,7 @@ async function handleEvent(action, data) {
   const del = admin.firestore.FieldValue.delete();
   const effective = await access.sync(db,admin,uid,{
     kind:'whop', membershipId:m.id, cancelAtPeriodEnd:m.cancel_at_period_end===true||a.status==='canceling',
-    variant:offer ? scope.ids[offer.product+offer.days] : null, updatedAt:toDate(m.updated_at)?.getTime() || null, active:a.active, plan:a.tier, end:a.accessUntil?.getTime() ?? null, billing:a.billing,
+    variant:offer ? scope.ids[whopCatalog.offerKey(offer)] : null, updatedAt:toDate(m.updated_at)?.getTime() || null, active:a.active, plan:a.tier, end:a.accessUntil?.getTime() ?? null, billing:a.billing,
   },{
     whopMembershipId:m.id, whopStatus:a.status || del,
     paymentIssue:a.status==='past_due' ? true : del,
@@ -378,6 +380,7 @@ function changeService(){
   const key=sandbox?process.env.WHOP_SANDBOX_API_KEY:process.env.STENNISFY_WHOP_CHANGE_KEY;
   if(!key)return null;
   return changes.service({db,scope,api:changes.client(scope,key),
+    onDelay:info=>logger.warn('Whop upgrade pending for five minutes',info),
     sync:async(id,uid)=>{
       const result=await handleEvent('membership.updated',{id});
       if(result.status!=='ok'||result.uid!==uid)throw Error('Membership confirmation pending');

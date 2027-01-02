@@ -2,9 +2,11 @@
 // All prices are integer euro cents. The browser selects a destination, never
 // a customer, payment method, credit, current plan, renewal date or charge.
 const {randomUUID}=require('node:crypto');
-const {offers,match}=require('./whopCatalog');
+const {offers,match,offerKey}=require('./whopCatalog');
 const routes=Object.freeze({
-  sharp90:['syndicate90','sharp365','syndicate365'],
+  sharpFounding90:['syndicate90','sharpFounding365','syndicate365'],
+  sharp90:['syndicate90','sharpFounding365','syndicate365'],
+  sharpFounding365:['syndicate365'],
   sharp365:['syndicate365'],syndicate90:['syndicate365'],syndicate365:[]
 });
 const day=86400000;
@@ -31,11 +33,13 @@ function identify(m,scope){
   if(!offer||!id(m.id,'mem_')||!id(m.member_id,'mber_')||
     (m.account_id||m.account?.id)!==scope.account||euros(m.renewal_price)!==offer.amount*100||
     Number(m.billing_period_days)!==offer.days)reject();
-  return offer.product+offer.days;
+  return offerKey(offer);
 }
 const receipt=o=>({id:o.id,state:o.state,expires:o.expires,...o.terms,
+  ...(o.legacySharpLabel?{to:'sharp365'}:{}),
+  ...(o.delayedAt&&o.state==='processing'?{delayed:true}:{}),
   ...(o.unavailable?{unavailable:true}:{})});
-function service({db,scope,api,sync,clock=Date.now}){
+function service({db,scope,api,sync,onDelay=()=>{},clock=Date.now}){
   const orders=db.collection('whopChanges');
   const read=mid=>api('memberships/'+mid);
   const write=(path,body,key,method='POST')=>api(path,{method,body,key});
@@ -72,8 +76,11 @@ function service({db,scope,api,sync,clock=Date.now}){
     const open=(await ref.get()).data();
     if(open && ['processing','review'].includes(open.state))return receipt(open);
     const source=await current(uid,email),now=clock();
-    const terms=price(source.from,to,source.start,source.end,now);
-    const o={uid,id:randomUUID(),state:'quoted',source,terms,created:now,expires:now+120000};
+    // The existing account page recognizes only the original yearly label.
+    // The stored target, consent amount and Whop variant use the founding offer.
+    const legacySharpLabel=to==='sharp365';
+    const terms=price(source.from,legacySharpLabel?'sharpFounding365':to,source.start,source.end,now);
+    const o={uid,id:randomUUID(),state:'quoted',source,terms,legacySharpLabel,created:now,expires:now+120000};
     return db.runTransaction(async tx=>{
       const last=(await tx.get(ref)).data();
       if(last&&['processing','review'].includes(last.state))return receipt(last);
@@ -195,8 +202,17 @@ function service({db,scope,api,sync,clock=Date.now}){
   async function settle(o){
     const {mid,member,end}=o.source;
     const paid=o.terms.due;
-    const pending=async()=>receipt(await update(o,clock()-o.started>86400000?
-      {state:'review',retryAt:null}:{retryAt:clock()+60000}));
+    // Poll the original payment only. A slow response is never permission to resubmit.
+    const pending=async()=>{
+      const now=clock(),elapsed=now-o.started;
+      const delayed=elapsed>=5*60000&&!o.delayedAt;
+      const next=await update(o,{
+        ...(delayed?{delayedAt:now}:{}),
+        ...(elapsed>=day?{state:'review',retryAt:null}:{retryAt:now+60000})
+      });
+      if(delayed&&next.delayedAt===now)onDelay({order:o.id,payment:o.payment||null});
+      return receipt(next);
+    };
     const failed=async()=>receipt(await update(o,{state:'failed',retryAt:null}));
     try{
       const old=await read(mid);

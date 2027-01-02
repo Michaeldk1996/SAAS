@@ -22,3 +22,12 @@ test('the sandbox accepts only matching sandbox product, account, variant and te
    assert.equal(catalog.match({...m,...bad},ids,scope),null);
  }
 });
+test('existing sandbox without founding pricing still recognizes standard Sharp',()=>{
+ const {sharpFounding90,sharpFounding365,...standard}=ids;
+ const scope=settings({...env,WHOP_SANDBOX_CATALOG:JSON.stringify({...config,ids:standard})});
+ const m={variant_id:standard.sharp90,product_id:config.products.sharp,account_id:config.account,billing_period:90};
+ assert.equal(catalog.match(m,standard,scope).amount,237);
+ assert.equal(catalog.match({...m,variant_id:sharpFounding90},standard,scope),null);
+ assert.equal(catalog.match({...m,variant_id:undefined},standard,scope),null);
+ assert.throws(()=>catalog.link(standard,'sharpFounding90'));
+});

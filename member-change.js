@@ -1,7 +1,7 @@
 // Signed-in members review a server quote before any subscription change.
 (function(){
   'use strict';
-  const labels={sharp365:'Sharp yearly',syndicate90:'Syndicate every 90 days',syndicate365:'Syndicate yearly'};
+  const labels={sharp365:'Sharp yearly',sharpFounding365:'Sharp yearly',syndicate90:'Syndicate per 3 months',syndicate365:'Syndicate yearly'};
   const money=cents=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(cents/100);
   const date=ts=>new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   function item(type,text,cls){
@@ -24,7 +24,7 @@
     if(user.planSource!=='whop')return;
     const tier=user.tier==='pro'?'syndicate':user.tier;
     const choices=tier==='edge'
-      ? user.billing==='quarterly'?['syndicate90','sharp365','syndicate365']:['syndicate365']
+      ? user.billing==='quarterly'?['syndicate90','sharpFounding365','syndicate365']:['syndicate365']
       : tier==='syndicate'&&user.billing==='quarterly'?['syndicate365']:[];
     let busy=false,timer,retired=false;
     instances.set(panel,()=>{retired=true;clearTimeout(timer);});
@@ -75,7 +75,10 @@
           button('Refresh my account',()=>location.reload(),true));
       }else if(q.state==='processing'){
         remember(q.id);lock(true);
-        show(item('p','Whop is confirming your payment. Do not pay again.'),button('Check status',()=>run({action:'status',id:q.id})));
+        const message=q.delayed
+          ? 'Your upgrade is taking longer than expected. We’ll keep checking. Please don’t pay again. For help, email management@stennisfy.com with reference '+q.id+'.'
+          : 'Whop is confirming your payment. Do not pay again.';
+        show(item('p',message),button('Check status',()=>run({action:'status',id:q.id})));
         timer=setTimeout(()=>run({action:'status',id:q.id}),15000);
       }else if(q.state==='review'){
         remember(q.id);lock(true);
