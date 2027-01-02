@@ -49,9 +49,10 @@ const S = new Function(`
   function ensureStyleMeetings(m){ return Promise.resolve(m); } function ensurePsMatrix(){ return Promise.resolve(); }
   function ppStyleFor(){ return null; } function psArchFor(){ return null; } function styleMeetRowsFor(){ return []; }
   function openPlayerProfileFromMatch(){} function aGoTab(){}
+  function _mcNowPair(m){ return (m && m.cardNow) || null; }   // the match card's own pair (founder 2027-01-02: Today reads it)
   const HouseRatings = (function(){ const window = {}; ${HOUSE_RATINGS_SRC}; return window.HouseRatings; })();
   ${PS_TOUR_META_SRC}
-  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch'].map(slice).join('\n')}
+  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch'].map(slice).join('\n')}
   ${block()}
   function aBuilt(){ return false; }
   const __MA2_ROOT = Object.create(globalThis);
@@ -149,18 +150,18 @@ test('N2: every meeting a walkover → the card reads 0–0 and the w/o rows are
 test('price header: today\'s Bet365 price is named only where it is drawn (the range marker, n ≥ 2)', () => {
   const m = nMeet(3, () => true);
   m._fhCloses = [{ rows: [{ date: d(0), opp: 'Alcaraz C.', won: true, P: [1.8, 2.0], B: null, oppKey: '2' }], cap: [] }, null];
-  m.bet365Now = { p1: 1.7, p2: 2.1 };
+  m.cardNow = { p1: 1.7, p2: 2.1, book: 'bet365' };
   assert.ok(build(m).includes('>Closing odds · Pinnacle<'), 'n = 1: no Today marker, so today\'s book is not named');
   m._fhCloses[0].rows.push({ date: d(1), opp: 'Alcaraz C.', won: true, P: [1.9, 1.95], B: null, oppKey: '2' });
   assert.ok(build(m).includes('Pinnacle, Bet365 where missing (today)'), 'control: n = 2 draws Today, so its book is named');
 });
 // Mutations 'today: the dash loses its reason', 'text: the section loses its design ink (inherits the page)'
-test('Today with no Pinnacle / Bet365 price: a dash with its reason; the section\'s own ink is the design token', () => {
+test('Today with no price on the match card: a dash with its reason; the section\'s own ink is the design token', () => {
   const m = nMeet(3, () => true);
   m._fhCloses = [{ rows: [0, 1].map(i => ({ date: d(i), opp: 'Alcaraz C.', won: true, P: [1.8 + i / 10, 2.0], B: null, oppKey: '2' })), cap: [] }, null];
   m.bookNow = { Betano: { p1: 1.12, p2: 6.2 } }; m.bestOdds = { p1: { price: 1.12 }, p2: { price: 6.2 } };
   const h = build(m);
-  assert.match(h, />Today<\/span><span title="No Pinnacle or Bet365 price for today on record[^"]*"[^>]*>—</, 'Betano / bestOdds never stand in');
+  assert.match(h, />Today<\/span><span title="No price for this match today: the match card has none[^"]*"[^>]*>—</, 'Betano / bestOdds never stand in');
   assert.ok(!h.includes('>1.12<'));
   assert.match(h, /^<div class="fh-h2wrap h2wrap" style="[^"]*color:var\(--ma2-text\);">/, 'uncoloured text takes the design ink token (re-themes Night / Day)');
 });

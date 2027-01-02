@@ -79,7 +79,7 @@ const S = new Function('CORE', `
   ${ODDS_CONSTS.map(n => constSrc(n, html)).join('\n')}
   ${['escapeHtml', 'psShortName', 'psCellFor', 'psMirrorN', 'psSurfaceCellFor', 'psArchIndex', 'psArchFor', 'psFmtMeetDate', 'psRoundAbbr', 'psNormTour', 'psTourMeta',
      'psGroupMeetings', 'styleMeetRowsFor', 'ppCleanTournamentName', 'surnameFirstName', 'formIni', 'eventKeyOfMatch',
-     'apiStartMs', 'h2hRoundLabel', 'maRoundName', 'trEditionsOf', 'trRoundWords', 'trClean', 'trName', 'trIsRG', 'trSpeedNote', 'trHoldOf', 'trHoldTip', 'trHoldHtml',
+     'apiStartMs', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'trEditionsOf', 'trRoundWords', 'trClean', 'trName', 'trIsRG', 'trSpeedNote', 'trHoldOf', 'trHoldTip', 'trHoldHtml',
      'trKeyOf', 'trMarketFor', 'trArchiveNames', 'trSameEvent', 'trRowOf', 'trModelOf', 'newsParseTs', 'aNewsFeedOk', 'aNewsArticlesFor', 'aNewsStoryKey',
      'progressionByesCredible', 'mxBookLabel', 'mxOddsTxt', 'edgePredOf', 'edgeNoVig', 'edgeGapOf', 'openEdgeModelFromMatch'].map(slice).join('\n')}
   ${['TR_RG_NOTE', 'TR_NO_SPEED', 'TR_RESULT', 'TR_MONO', 'TR_BEST_RANK'].map(n => constSrc(n, html)).join('\n')}

@@ -43,7 +43,7 @@ const S = new Function(`
   function aAvatarHtml(name, key){ return '<AV ' + name + '|' + key + '>'; }
   function formPanelHtml(){ return ''; } function ensureFormRows(m){ return Promise.resolve(m); } function loadCareerHistory(){ return Promise.resolve([]); }
   const HouseRatings = (function(){ const window = {}; ${HOUSE_RATINGS_SRC}; return window.HouseRatings; })();
-  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch'].map(slice).join('\n')}
+  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch'].map(slice).join('\n')}
   ${sliceBlock()}
   return { fhSheetModel, fhSheetKeyModel, fhSheetKeyHtml, fhSheetStatsHtml, fhSheetHeadHtml, fhSheetTabs, MA_SHEET_NA, fhSheetRowMa2 };
 `)();
@@ -159,8 +159,8 @@ test('the Match Stats tab renders THE sheet inline for a finished match, filled 
   // paints the carry-over view of m (pbpLiveView: m itself unless a just-finished match's live row supplies the result)
   assert.match(html, /  matchstats\(m\)\{[\s\S]{0,700}?const mv = pbpLiveView\(m\);\n    aPaint\('aSectionMatchStats', buildMatchStatsSection\(mv\)\); maMsSheetInit\(mv\);/);
   // ruling 5 (founder 2026-10-17): the header prices are the master's join (sfDbPxRows); the card close never stands in
-  const mk = px => new Function('eventKeyOfMatch', 'h2hRoundLabel', 'maRoundName', '_mcCardCloseOf', 'sfDbPxRows', `${slice('fhSurfName')}; ${slice('maMsSheetEntry')}; return maMsSheetEntry;`)(
-    () => 99, x => x, x => x, (m, w) => (w === 'p1' ? 9.99 : 9.99), px);
+  const mk = px => new Function('eventKeyOfMatch', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', '_mcCardCloseOf', 'sfDbPxRows', `${slice('fhSurfName')}; ${slice('maMsSheetEntry')}; return maMsSheetEntry;`)(
+    () => 99, x => x, x => x, m => m.tournamentRound, (m, w) => (w === 'p1' ? 9.99 : 9.99), px);
   const entry = mk(() => [{ price: 1.54, oppPrice: 2.62, book: 'P', src: 'td', srcLabel: 'Pinnacle close · Tennis-Data' }]);
   const none = mk(() => [null])({ p1: 'A', p1Key: 1, p2: 'B', p2Key: 2, tour: 'ATP X', finalScore: { sets: [{ p1: 6, p2: 4 }], p1Sets: 1, p2Sets: 0, winner: 'p1' } });
   assert.deepEqual([none.r.price, none.r.oppPrice], [null, null], 'no join row: a dash, never the card close');
@@ -264,8 +264,8 @@ test('review item 5: rounds in our words on the subtitle and the sheet; a ratio 
   const R = new Function(`${slice('h2hRoundLabel')}; ${slice('maRoundName')}; return maRoundName;`)();
   assert.deepEqual(['ATP Tokyo - 1/16-finals', '1/8-finals', 'ATP Tokyo - 1/4-finals', '1/2-finals', 'Final', '1/32-finals', 'Qualification'].map(R),
     ['R32', 'R16', 'Quarter-finals', 'Semi-finals', 'Final', 'R64', 'Qualification']);
-  assert.match(slice('maMsSheetEntry'), /round: maRoundName\(m\.tournamentRound\)/, 'the sheet');
-  assert.match(slice('openAnalysisModal'), /const roundText = maRoundName\(m\.tournamentRound\);/, 'the subtitle');
+  assert.match(slice('maMsSheetEntry'), /round: maRoundOf\(m\)/, 'the sheet');
+  assert.match(slice('openAnalysisModal'), /const roundText = maRoundOf\(m\);/, 'the subtitle');
   // the page's own width rule and constants (never a stub: the stub is what hid the old "ratio = no bar" rule)
   const K = n => { const m = new RegExp(`\\nconst ${n} = ([^;]*);`).exec(html); assert.ok(m, `const ${n} on the page`); return m[0]; };
   const { row, width, CAP, SCALE } = new Function('FH_MONO', 'MA_GREY', 'FH_DASH', 'fhEsc', `${K('FH_BAR_CAP')}${K('FH_RATIO_SCALE')}

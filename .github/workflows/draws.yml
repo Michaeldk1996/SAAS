@@ -54,11 +54,19 @@ jobs:
           curl -sfL -o board.json "https://app.stennisfy.com/matches.json?_=$(date +%s)"
           # finished results for the archive (founder 2026-11-15); unreadable → no file → nothing archived, nothing pruned
           curl -sfL -o progression.json "https://app.stennisfy.com/tournament-progression.json?_=$(date +%s)" || rm -f progression.json
+      # Wikipedia creates a season's event articles as the year goes (2 Jan 2027: 4 of ~50 events had an id), so the
+      # season's calendar is re-read every run on top of the committed one: rows on file are never dropped, a failed read
+      # keeps the committed file. Not committed (tools/ is code); a board event the calendar still lacks fails F1 below.
+      - name: Refresh the season calendar (best-effort)
+        if: steps.gate.outputs.go == '1'
+        env:
+          CALENDAR_UA: ${{ vars.CALENDAR_UA }}
+        run: node tools/draws/build-calendar.mjs || echo "::warning title=draws::calendar refresh failed — the committed calendar is used"
       - name: Build draws.json (fail-closed parser)
         id: build
         if: steps.gate.outputs.go == '1'
         run: python3 tools/draws/build-draws.py --roster player-index.json --progression progression.json
-      - name: Staleness check (F1–F4) — a red run, never a green badge on empty data
+      - name: Staleness check (F0–F4) — a red run, never a green badge on empty data
         if: steps.gate.outputs.go == '1'
         run: python3 tools/draws/check-draws.py --board board.json
       # Runs even when the staleness check is red (the red run stays visible): a failed CHECK must never throw away a good
@@ -66,6 +74,7 @@ jobs:
       - name: Commit draws.json (+ draws-archive.json) on a content change only
         if: always() && steps.gate.outputs.go == '1' && steps.build.outcome == 'success'
         run: |
+          git checkout -q -- tools/draws    # the refreshed calendar is run-time only: a dirty tree would stop the rebase
           git add draws.json draws-archive.json 2>/dev/null || true
           if git diff --cached --quiet -- draws.json draws-archive.json; then echo "draws.json / draws-archive.json unchanged — nothing to commit"; exit 0; fi
           git -c user.name='BSP Draws Bot' -c user.email='bot@bspconsult.local' commit -q -m "chore(draws): official draw content changed [skip ci]"

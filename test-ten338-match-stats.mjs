@@ -50,7 +50,7 @@ const S = new Function(`
   function aAvatarHtml(n){ return '<i>' + n + '</i>'; } function _mcCardCloseOf(m, w){ return m.closingOdds ? m.closingOdds[w] : null; } function _mcCloseOf(m, w){ return m.closingOdds ? m.closingOdds[w] : null; }
   const HouseRatings = (function(){ const window = {}; ${HOUSE_RATINGS_SRC}; return window.HouseRatings; })();
   ${PS_TOUR_META_SRC}
-  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch',
+  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch',
      'pbpParseScore', 'pbpSplitSet'].map(slice).join('\n')}
   ${block()}
   ${consts(/const MA_MS_NOT_PLAYED = [^\n]*\n/)}${consts(/const MA_MS_NOT_PLAYED_SUB = [^\n]*\n/)}

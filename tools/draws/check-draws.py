@@ -5,7 +5,9 @@
                                        [--last-fetch-run ISO]   # when the draw fetcher last ran successfully
 
 A board tournament is ACTIVE when today falls inside its calendar week (start − 2 days … end). For each one:
-  F1  no ATP id in the calendar                                   → fail ("no id")
+  F0  no calendar file for the season a draw window can open in (today + 9 days) → fail, board or no board
+  F1  no ATP id in the calendar, or the calendar has the event but not in this week (an old season's file: on 2 Jan
+      2027 the board had Brisbane, the only calendar was 2026's, and the run skipped green)      → fail
   F2  main-draw matches have started on the board but draws.json has no posted main draw → fail
   F3  the draw's content has not changed for 24 h while the board shows a main-draw match completed AFTER that change
       → fail ("source stopped updating, or the fetcher is not running")
@@ -19,6 +21,8 @@ import argparse, datetime, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import season_calendar  # noqa: E402
 STALE_H = 24
 FETCH_STALE_H = 6
 # Events the calendar leaves out on purpose (build-calendar.mjs NOT_EVENTS): round robins and team events have no
@@ -73,12 +77,20 @@ def completed_at(m):
 def run(board, draws, cal, now, last_fetch_run=None):
     today = now.date()
     fails, notes, active = [], [], []
+    seasons = cal.get("seasons") or [cal.get("season")]
+    need = season_calendar.season_needed(today)
+    if need not in seasons:
+        fails.append(f"F0 no calendar file for season {need} (on file: {seasons}) — run: node tools/draws/build-calendar.mjs {need}")
     for name, ms in sorted(board_tournaments(board).items()):
         if NO_DRAW_SHEET.search(name):
             notes.append(f"{name}: no knockout draw sheet (round robin / team event) — not checked")
             continue
         t = calendar_for(cal, name, today)
         if t == "inactive":
+            # A past edition in the calendar is no cover for a match still to be played.
+            if any(m.get("date") and datetime.date.fromisoformat(m["date"]) >= today for m in ms):
+                fails.append(f"F1 {name}: main-draw matches on the board today or later, but the calendar has no event "
+                             f"for it this week (seasons on file: {seasons}) — rebuild the calendar")
             continue
         if t is None:
             # Only an event actually in play this week can fail for a missing id.
@@ -111,13 +123,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--board", required=True)
     ap.add_argument("--draws", default=os.path.join(REPO, "draws.json"))
-    ap.add_argument("--calendar", default=os.path.join(HERE, "calendar-2026.json"))
+    ap.add_argument("--calendar", help="one calendar file; default: every calendar-<season>.json")
     ap.add_argument("--now")
     ap.add_argument("--last-fetch-run")
     a = ap.parse_args()
     now = iso(a.now) if a.now else datetime.datetime.now(datetime.timezone.utc)
     draws = json.load(open(a.draws)) if os.path.exists(a.draws) else {"tournaments": {}}
-    active, fails, notes = run(json.load(open(a.board)), draws, json.load(open(a.calendar)), now, iso(a.last_fetch_run))
+    active, fails, notes = run(json.load(open(a.board)), draws, season_calendar.load(a.calendar), now, iso(a.last_fetch_run))
     if not active and not fails:
         print("SKIP: no board tournament is in an active week — nothing to check")
         return 0

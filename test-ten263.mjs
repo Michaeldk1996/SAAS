@@ -49,7 +49,7 @@ const PS_TOUR_META_SRC = /const PS_TOUR_META = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.
 assert.ok(PS_TOUR_META_SRC, 'PS_TOUR_META not found');
 
 const HELPERS = ['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName',
-  'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch'];
+  'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch'];
 // hotlines-mtb (2026-10-24): fhEligible reads Derived lines' match-tiebreak rule from the REAL player-profile-v2.js
 // (PlayerProfileV2._internals.lineFormatOf); without it every games-based Hot line fails closed. The sliced page code
 // below resolves `window` to this global.
@@ -72,6 +72,7 @@ function sandbox() {
     function ensureFormRows(m){ return Promise.resolve(m); }
     function loadCareerHistory(){ return Promise.resolve([]); }
     function careerHistoryIdOf(){ return null; }   // TEN-437 D3: no shard id in these fixtures
+    function _mcNowPair(m){ return (m && m.cardNow) || null; }   // the match card's own pair (fixture field)
     function ensureStyleMeetings(m){ return Promise.resolve(m); }
     function ensurePsMatrix(){ return Promise.resolve(); }
     function ppStyleFor(){ return null; }
@@ -636,14 +637,13 @@ test('closing join: TD by opponent key (name only when the key is unknown), capt
   const dup = shard(sh.rows.concat([{ date: '2025-10-13', opp: 'Alcaraz C.', won: true, P: PIN, B: null, oppKey: '6' }]), []);
   assert.equal(S.fhCloseFor(dup, '2025-10-12', 'C. Alcaraz', true, 6, 8), null, 'two candidates = no join');
 });
-test("Today's price: Pinnacle current, else Bet365 current, else none — never bestOdds", () => {
+test("Today's price = the match card's own pair (founder 2027-01-02), never another book, never bestOdds", () => {
   const best = { p1: { price: 9.9, bookmaker: 'Betfair' }, p2: { price: 9.9, bookmaker: 'Sbo' } };
-  assert.deepEqual(pick(S.fhTodayPair({ bookNow: { Pncl: { p1: 1.7, p2: 2.2 }, bet365: { p1: 1.8, p2: 2.0 } }, bet365Now: { p1: 1.75, p2: 2.05 }, bestOdds: best })),
-    ['P:cap', 1.7, 2.2]);
-  assert.deepEqual(pick(S.fhTodayPair({ bookNow: { Pncl: { p1: 1.7 } }, bet365Now: { p1: 1.75, p2: 2.05 }, bestOdds: best })),
-    ['B:cap', 1.75, 2.05], 'one-sided Pinnacle falls through to Bet365');
-  assert.equal(S.fhTodayPair({ bestOdds: best }), null, 'bestOdds alone is never a price here');
-  assert.equal(S.fhTodayPair({ finalScore: '2-0', bookNow: { Pncl: { p1: 1.7, p2: 2.2 } } }), null, 'no Today after the match');
+  const other = { bookNow: { Pncl: { p1: 1.58, p2: 2.55 }, bet365: { p1: 1.8, p2: 2.0 } }, bet365Now: { p1: 1.75, p2: 2.05 }, bestOdds: best };
+  assert.deepEqual(pick(S.fhTodayPair({ ...other, cardNow: { p1: 1.53, p2: 2.5, book: 'bet365' } })), ['B:card', 1.53, 2.5], 'the card pair (its book), not Pinnacle current');
+  assert.equal(S.fhTodayPair(other), null, 'no card pair = a dash, even with a Pinnacle quote on file');
+  assert.equal(S.fhTodayPair({ ...other, cardNow: { p1: 1.53, p2: 1.0 } }), null, 'a leg under 1.01 is no price');
+  assert.equal(S.fhTodayPair({ finalScore: '2-0', cardNow: { p1: 1.53, p2: 2.5 } }), null, 'no Today after the match');
   const block = html.slice(html.indexOf('TEN-263 '), html.indexOf('/* ---------- TOURNAMENT SUB-TAB'));
   assert.ok(!/bestOdds\s*[.[]/.test(block.replace(/\/\/.*$/gm, '')), 'the block reads m.bestOdds');
   assert.ok(!/\|\|\s*1\.54|\|\|\s*2\.62/.test(block), 'the sample price fallback is in the shipped block');

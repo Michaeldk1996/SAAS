@@ -15,8 +15,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SEASON = process.argv[2] || '2026';
-const UA = 'StennisfyCalendar/1.0 (micha.dekegel@hotmail.com)';
+// default: the season a draw window can open in (a window opens 9 days before an event starts) — never a fixed year
+const SEASON = process.argv[2] || String(new Date(Date.now() + 9 * 86400000).getUTCFullYear());
+// Wikipedia asks bots for a contact: the owner sets it in CALENDAR_UA; the default names no one.
+const UA = process.env.CALENDAR_UA || 'season-calendar-builder/1.0';
 const API = 'https://en.wikipedia.org/w/api.php?';
 const OUT = path.join(ROOT, 'tools', 'draws', `calendar-${SEASON}.json`);
 
@@ -33,19 +35,22 @@ const VERIFIED = {
 // Header-verified events whose Wikipedia article carries no atptour link (Shanghai, Lyon): the article is still the
 // source of the dates; the id comes from the verified sheet.
 const ID_BY_ARTICLE = {
-  '2026 Rolex Shanghai Masters': 5014,
-  '2026 Grand Prix Auvergne-Rhône-Alpes': 496,
+  'Rolex Shanghai Masters': 5014,
+  'Grand Prix Auvergne-Rhône-Alpes': 496,
 };
 // Events whose Wikipedia article carries no atptour link: the id is read LIVE from the tournament's Wikidata item,
 // property P3456 "Association of Tennis Professionals tennis tournament ID" (formatter atptour.com/en/tournaments/-/$1).
 // Added 2026-10-20 for next week (founder brief): both ids also answer protennislive's 2026 "not yet posted" placeholder
 // (a bogus id answers 404), so the 2026 folder exists; `verified` flips only when a posted sheet prints the header.
 const WIKIDATA_SERIES = {
-  '2026 Erste Bank Open': 'Q300007',   // Vienna
-  '2026 Swiss Indoors': 'Q299174',     // Basel
-  '2026 Stockholm Open': 'Q299745',    // Stockholm (P3456 = 429; added 2026-11-15: no id in the article, so the draw
+  'Erste Bank Open': 'Q300007',   // Vienna
+  'Swiss Indoors': 'Q299174',     // Basel
+  'Stockholm Open': 'Q299745',    // Stockholm (P3456 = 429; added 2026-11-15: no id in the article, so the draw
                                        // check failed F1 every run from 8 Nov and draws.json stopped committing)
 };
+// Both tables above are keyed by the article title WITHOUT its season (an ATP id belongs to the tournament, not the
+// year): keyed '2026 …' they matched nothing in the 2027 calendar.
+const bare = (title) => title.replace(/^\d{4} /, '');
 const NOT_EVENTS = /–|ATP Tour|ATP Challenger|WTA|Davis Cup|United Cup|Laver Cup|Next Gen|ATP Finals|in tennis|ITF|Billie Jean King|Masters 1000 tournaments/;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -67,7 +72,10 @@ function infobox(wt) {
 // "19–25 October" / "28 September – 4 October" / "13–19 January" → ISO start/end in SEASON
 export function parseDates(s, season = SEASON) {
   if (!s) return null;
-  const t = s.replace(/&ndash;|&nbsp;/g, (m) => (m === '&ndash;' ? '–' : ' ')).replace(/[−—]/g, '–').replace(/,\s*\d{4}/g, '').replace(/\s+/g, ' ').trim();
+  let t = s.replace(/&ndash;|&nbsp;/g, (m) => (m === '&ndash;' ? '–' : ' ')).replace(/[−—]/g, '–').replace(/,\s*\d{4}/g, '').replace(/\s+/g, ' ').trim();
+  // a combined event printing both weeks ("4–10 January (women) 11–16 January (men)", 2027 ASB Classic): the men's
+  const men = t.match(/([^()]*)\(men\)/i);
+  if (men) t = men[1].trim();
   const iso = (d, mi) => `${season}-${String(mi + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const mi = (w) => MONTHS.indexOf(String(w).toLowerCase());
   let m = t.match(/^(\d{1,2})\s*[–-]\s*(\d{1,2})\s+([A-Za-z]+)/);
@@ -80,6 +88,19 @@ export function parseDates(s, season = SEASON) {
   m = t.match(/^([A-Za-z]+)\s+(\d{1,2})\s*[–-]\s*([A-Za-z]+)\s+(\d{1,2})$/);
   if (m && mi(m[1]) >= 0 && mi(m[3]) >= 0) return { start: iso(+m[2], mi(m[1])), end: iso(+m[4], mi(m[3])) };
   return null;
+}
+
+// A rebuild never makes the calendar thinner: a row on file that this read did not return stays, a hand-added field
+// (feedCity) stays, and dates on file stay when this read parsed none.
+export function mergeHeld(rows, file = OUT) {
+  let held = [];
+  try { held = JSON.parse(fs.readFileSync(file, 'utf8')).tournaments || []; } catch { return rows; }
+  for (const h of held) {
+    const r = rows.find((x) => x.atpId === h.atpId);
+    if (!r) { rows.push(h); continue; }
+    for (const [k, v] of Object.entries(h)) if (r[k] == null && v != null) r[k] = v;
+  }
+  return rows;
 }
 
 async function main() {
@@ -114,8 +135,9 @@ async function main() {
     const box = infobox(p.wt);
     if (!/ATP|Masters|Grand Slam/i.test(box.category || '') && !/Open|Championships/.test(title)) continue;   // non-ATP pages
     let ids = p.ids;
-    if (ID_BY_ARTICLE[title]) ids = [ID_BY_ARTICLE[title]];
-    else if (!ids.length && wdIds[title]) ids = [wdIds[title].id];
+    const wd = wdIds[bare(title)], pinned = ID_BY_ARTICLE[bare(title)];
+    if (pinned) ids = [pinned];
+    else if (!ids.length && wd) ids = [wd.id];
     if (ids.length === 0) { noId.push(title); continue; }
     if (ids.length > 1) { ambiguous.push(`${title}: ${ids.join(', ')}`); continue; }
     const dates = parseDates(box.date);
@@ -124,10 +146,13 @@ async function main() {
       atpId: id, article: title, category: box.category || null, city: box.location ? box.location.split(',')[0].trim() : null,
       location: box.location || null, surface: box.surface || null,
       startDate: dates ? dates.start : null, endDate: dates ? dates.end : null,
-      idSource: ID_BY_ARTICLE[title] ? 'protennislive-header' : wdIds[title] && ids[0] === wdIds[title].id ? `wikidata-P3456 (${wdIds[title].q})` : 'wikipedia-atptour-link',
-      verified: !!VERIFIED[id], verifiedBy: VERIFIED[id] ? VERIFIED[id].header : null,
+      idSource: pinned ? 'protennislive-header' : wd && ids[0] === wd.id ? `wikidata-P3456 (${wd.q})` : 'wikipedia-atptour-link',
+      // VERIFIED is evidence from 2026 sheets: another season's folder is unverified until its own sheet is read
+      verified: SEASON === '2026' && !!VERIFIED[id], verifiedBy: SEASON === '2026' && VERIFIED[id] ? VERIFIED[id].header : null,
     });
   }
+  mergeHeld(rows);
+  if (!rows.length) throw new Error(`calendar-${SEASON}: 0 events with an id — nothing written`);   // never an empty calendar
   rows.sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)) || a.atpId - b.atpId);
   const out = {
     season: Number(SEASON), builtAt: new Date().toISOString(),

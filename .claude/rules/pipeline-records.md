@@ -51,23 +51,24 @@ Where this file conflicts with `modal-analysis.md` (TEN-312, 2026-09-28), that f
     is counted, with the round disagreement on it. A qualifying and a main-draw match against the same opponent in one
     week stay two matches (Stakhovsky, Marseille 2019; Arguello, Buenos Aires 2013). **Test:** `test-ten443-te-ingest.js`
     "one match = one row, TE side" (both cases fail without the guard).
-  - **For a player joined to TE on his date of birth, the record counts the rows TE lists, plus our api-tennis rows
-    dated on or after the day we read his TE current-season page (provisional)** (founder TEN-449, 2026-10-19;
-    provisional counting amends ruling 2A, founder 2026-10-19). **Test:** with `PROVISIONAL` on, an api-tennis row TE
-    does not list counts, flagged `provisional`, iff it is dated on or after his store record's `readAt` day (Berlin
-    calendar day; `te-join.js` `isProvisional`) and at most 14 days after it (`PROVISIONAL_MAX_DAYS`: a stalled refresh
-    cannot keep a row counted), it is not a junior, women's-event, walkover, exhibition, national
-    championship or pro-series row, and — if dated on the read day itself — the store has no unpaired TE row for him
-    within ±3 days, whatever its result; an exact duplicate (same day, opponent, result) counts once. Every other row of ours TE does not list (an earlier one, one more than 14 days after the read day, an excluded
-    one, any row of a store record with no `readAt`, every row with `PROVISIONAL` off) stays in his season drill, marked "not in
-    Tennis Explorer, not counted", and is in no cell. Once TE lists the match, the pairing makes it one TE-corrected
-    row; if TE never lists it, the refresh moves `readAt` past it and it goes back to not counted. The flag lives only
-    in `career-record/<key>.json`; the drill marks it "· provisional · api-tennis, not yet in Tennis Explorer (read
-    <d Mon>)". `readAt` is written by `tools/te-build-history.mjs` (the later cache fetch time of his latest season page and his profile page; none if the profile shows a newer season) and
-    `tools/te-refresh.mjs` (on each read), and never goes backwards, equals its index entry and is never in the future (`tools/te-history-guard.mjs`).
+  - **For a player joined to TE on his date of birth, the record counts the rows TE listed up to its last update, then
+    our api-tennis rows, permanently** (founder 2027-01-02: "Tennis explorer doesn't exist anymore ... we need to fill
+    that gap"; replaces the provisional counting of 2026-10-19 and its 14-day cap). **Test:** with `PROVISIONAL` on, an
+    api-tennis row TE does not list counts iff it is dated on or after his store record's `readAt` day (Berlin calendar
+    day, never later than `TE_LAST_UPDATE` = 15 Dec 2026, TE's last complete refresh; `te-join.js` `isProvisional`), it is
+    not a junior, women's-event, walkover, exhibition, national championship or pro-series row, and — if dated on the read
+    day itself — the store has no unpaired TE row for him within ±3 days, whatever its result; an exact duplicate (same
+    day, opponent, result) counts once. There is no age limit: a 2 Jan 2027 row counts, in season 2027, and stays counted.
+    Every other row of ours TE does not list (one dated before the read day, an excluded one, any row of a store record
+    with no `readAt`, every row with `PROVISIONAL` off) stays in his season drill, marked "not in Tennis Explorer, not
+    counted", and is in no cell. Everything TE listed stays exactly as it is. The record file flags such a row with the
+    read day under the old field name `provisional` (`career-record/<key>.json` only, never a shared row); no page text
+    says a match is waiting for Tennis Explorer. A re-read of TE's frozen pages must never un-count a match: a `readAt`
+    later than `TE_LAST_UPDATE` is read as that day. *Open (founder):* such a row's season is its match date's year; TE's
+    edition-year rule (a late-December tie of a next-year event counts in the next season) applied only to rows TE listed.
     *Exception:* a player joined without a DOB (only Z. Svajda, below; `te-join.js` `NO_DOB_EXCEPTION`, by key and TE page)
-    keeps counting our rows TE lacks (never flagged provisional). The eight near-miss DOB joins (below, `NEAR_MISS_DOB`)
-    are DOB-joined players: TE's rows count, plus provisional ones. A store record without a DOB, or with a DOB that is
+    keeps counting our rows TE lacks (never flagged). The eight near-miss DOB joins (below, `NEAR_MISS_DOB`)
+    are DOB-joined players: TE's rows count, plus ours after TE's last update. A store record without a DOB, or with a DOB that is
     not a valid yyyymmdd date, for any other key stops the run.
   - **"Surface not known" column** (founder TEN-449, 2026-10-19, option C of the `set-repair-notset` report;
     replaces Option A of TEN-442): the Record-by-season table carries a sixth column = the season's Total less
@@ -119,7 +120,7 @@ Where this file conflicts with `modal-analysis.md` (TEN-312, 2026-09-28), that f
     and the files H2H, Lines and the model read are unchanged (`test-ten332-tournament.mjs` "option A", mutants in
     `tools/test-ten332-mutants.js`).
   - **Three switches, each rolled back alone:** `TE_INGEST` (the record), `SET_REPAIR` (the dropped sets) and
-    `PROVISIONAL` (provisional counting, above; acts only inside the TE merge, off = the record without it) are the
+    `PROVISIONAL` (counting our rows after TE's last update, above; acts only inside the TE merge, off = none of them counts; must stay on — founder 2027-01-02) are the
     repository variables `vars.TE_INGEST` / `vars.SET_REPAIR` / `vars.PROVISIONAL` (`.github/workflows/pipeline.yml`,
     passed through `env:`); the first two read
     from the private store repo `michaeldk1996/stennisfy-te-store` (`te-history/`, `set-repairs.json`), never from
@@ -130,8 +131,8 @@ Where this file conflicts with `modal-analysis.md` (TEN-312, 2026-09-28), that f
     weekly TE refresh first runs (`career-record-index.json` `meta.refreshedAt` null) it adds "Tennis Explorer data
     as of <asOf>" — the UTC date of the stalest current-season page in the store (17 Oct for the first store: 226 of 623
     players' pages were read on 17 Oct, 397 on 18 Oct); `tools/te-refresh.mjs` sets `refreshedAt` only when every part of one week's weekly run has completed (not on a re-read
-    slice or one part alone), and the clause goes by itself. When he has N > 0 provisional rows it adds "Includes N
-    matches since <d Mon> from api-tennis, provisional until Tennis Explorer lists them." H2H
+    slice or one part alone), and the clause goes by itself. When N > 0 api-tennis rows count after TE's last update it adds "Includes N
+    matches from api-tennis, played since Tennis Explorer's last update (<d Mon>)." (founder 2027-01-02). H2H
     (ATP rules) and Form keep their own notes.
   - *Exceptions:* the Match analysis **Tournament tab** W–L stays **main draw only** (TEN-312 N7,
     2026-09-28). Provider-aggregate stats (career/surface win %) and Tennis-Abstract career splits are separate

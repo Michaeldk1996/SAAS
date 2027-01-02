@@ -5,6 +5,14 @@ Scrapes per-tournament ATP acceptance lists (main-draw + qualifying singles)
 from protennislive.com, parses them into a stable JSON schema, and publishes
 `entry_lists.json` at the repo root — but only if a fail-closed QA gate passes.
 
+## Advance lists (`build-entry-lists-advance.mjs`, the only half still running — entry-lists-advance.yml)
+
+Source: `https://entries.ticktocktennis.com/data-atp.js`, the data file of the `/atp` page:
+`window.TTT_LISTS.atp = {updated, updatedText, weeks:[{label, date, tiers:{gs, atp1000, atp500, atp250, atp125, itf}}]}`
+(pure JSON; rows `[rank|"", name, ioc, flag?]` under `main` / `wc` / `qual` / `qnext`). Until 23 Dec 2026 the page
+embedded `atpData.weekN` literals instead; that shape is gone. Any other shape = "structure changed": the last list is
+carried forward flagged stale and the run goes red. The protennislive half below is RETIRED (draws.json replaced it).
+
 ## Run
 
 ```bash

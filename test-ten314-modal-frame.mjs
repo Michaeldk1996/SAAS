@@ -186,7 +186,7 @@ function modalVM(opts = {}) {
     ensureStyleMeetings: rec('load:style-meetings'), ensureMatchDna: rec('load:dna'), ensureNewsData: rec('load:news'),
     tourxFetchMarket: rec('load:tournament-market'), pgEnsureData: rec('load:progression'), kfEnsureNews: rec('load:news-kf'), kfEnsureMarketEdge: rec('load:market-edge-kf'),
     syncAnalysisLiveBar: () => {}, fhCloseSheet: () => {}, aHeaderOdds: () => ({ p1: '1.54', p2: '2.62' }), aAvatarHtml: () => '', profileLinkAttrs: () => '', openPlayerProfileFromMatch: () => {},
-    h2hRoundLabel: () => 'Quarter-finals', maRoundName: () => 'Quarter-finals', _mcCardCloseOf: () => null, aContextLine: () => 'ATP Washington · Quarter-finals', formatLiveScore: () => '', progressionRoundState: () => ({ state: 'shown' }),
+    h2hRoundLabel: () => 'Quarter-finals', maRoundName: () => 'Quarter-finals', maRoundOf: () => 'Quarter-finals', _mcCardCloseOf: () => null, aContextLine: () => 'ATP Washington · Quarter-finals', formatLiveScore: () => '', progressionRoundState: () => ({ state: 'shown' }),
     teTrack: undefined,
     maApplyTheme: () => 'night',   // the Night / Day / Auto writer (match-analysis-tokens.css); not under test here
     // PBP carry-over (2026-10-23): not a candidate, no live row, the view is the match itself; not under test here

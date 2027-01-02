@@ -20,7 +20,7 @@
  *   --draws PATH                default <repo>/draws.json        (protennislive sheets; slots carry api-tennis playerKey)
  *   --entry PATH                default <repo>/entry_lists_advance.json (ticktock acceptance lists)
  *   --entry-history DIR         optional: older entry_lists_advance.json versions (*.json) to union (backfill)
- *   --calendar PATH             default <repo>/tools/draws/calendar-2026.json
+ *   --calendar PATH             default every <repo>/tools/draws/calendar-<season>.json
  *   --prev PATH                 default = --out (the previous output: entry-list memory + frozen statuses)
  *   --fixtures-dir DIR          offline: api-tennis fixtures as <tournament_key>-<season>.json ({result:[...]})
  *   --cache-dir DIR             online: where fetched fixtures are written (default: os.tmpdir())
@@ -351,7 +351,13 @@ function main() {
   const draws = readJson(arg('draws', path.join(ROOT, 'draws.json')), null);
   const archive = readJson(arg('draws-archive', path.join(ROOT, 'draws-archive.json')), null);
   const entry = readJson(arg('entry', path.join(ROOT, 'entry_lists_advance.json')), null);
-  const calendar = readJson(arg('calendar', path.join(ROOT, 'tools', 'draws', 'calendar-2026.json')), null);
+  // founder 2027-01-02: every season's calendar (tools/draws/calendar-<season>.json), the events' own dates decide —
+  // the default was pinned to calendar-2026.json and went blind on 1 Jan. --calendar PATH still reads one file.
+  const calDir = path.join(ROOT, 'tools', 'draws');
+  const calendar = arg('calendar', null) ? readJson(arg('calendar', null), null)
+    : !fs.existsSync(calDir) ? null   // no calendar folder (a bare copy of the tools): no calendar, as a missing file was
+    : { tournaments: fs.readdirSync(calDir).filter(f => /^calendar-\d{4}\.json$/.test(f)).sort()
+        .flatMap(f => ((readJson(path.join(calDir, f), null) || {}).tournaments) || []) };
   const prev = readJson(arg('prev', out), null);
   const tierMap = readJson(path.join(PAR, 'atp-tier-map-v1.json'));
   const pointsTable = readJson(path.join(PAR, 'atp-points-table-v1.json'));

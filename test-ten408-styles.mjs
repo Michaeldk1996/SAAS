@@ -536,3 +536,15 @@ test('founder R2: "Styles are each player\'s current label." after the en-dash r
   assert.ok(checkR2(mut("if (/^[A-Z][A-Za-z-]*[.．]$/.test(p[0])) return s;", "if (/^[A-Z][.．]$/.test(p[0])) return s;")), 'mutant: shortOf re-cuts "Dar."');
   assert.ok(checkR2(mut(". Styles are each player\\'s current label. Laver Cup", ". Laver Cup")), 'mutant: no current-label sentence');
 });
+
+// Founder 2027-01-02 (thin profiles): the Elo list spells two players another way; the page's Elo lookup meets them
+// through hand-checked aliases (Y. Bu = "Bu Yunchaokete", D. Dedura = "Diego Dedura Palomero"), nobody else.
+test('Elo aliases: Y. Bu and D. Dedura read their Elo; the mutant without the aliases reads none', () => {
+  const load = h => new Function(`${['psEloNorm', 'psEloFor'].map(n => slice(h, n)).join('\n')}; return psEloFor;`)();
+  const elo = { ratings: { 'yunchaokete|b': 1729, 'palomero|d': 1518, 'zverev|a': 2100 }, bySurname: {} };
+  const f = load(HTML);
+  assert.deepEqual([f(elo, 'Y. Bu'), f(elo, 'D. Dedura'), f(elo, 'A. Zverev'), f(elo, 'X. Nobody')], [1729, 1518, 2100, null]);
+  const mut = HTML.replace("key = PS_ELO_ALIASES[k0] || k0", 'key = k0');
+  assert.notEqual(mut, HTML);
+  assert.equal(load(mut)(elo, 'Y. Bu'), null, 'without the alias Bu has no Elo (the pre-fix page)');
+});

@@ -38,7 +38,7 @@ const { ma2Src } = (await import('node:module')).createRequire(import.meta.url)(
 const MA2 = ma2Src(process.env.TEN350_MA2 || join(HERE, 'match-analysis-v2.js'));
 const MA2_CSS = readFileSync(join(HERE, 'match-analysis-v2.css'), 'utf8');
 const PS_TOUR_META_SRC = /const PS_TOUR_META = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.exec(html)[0];
-const HELPERS = ['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch'];
+const HELPERS = ['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch'];
 // The page's own code with its outside world stubbed (as test-ten263.mjs); `doc` = a document stub for node, '' in Chrome.
 const code = doc => `${doc}
   const playerProfiles = {};

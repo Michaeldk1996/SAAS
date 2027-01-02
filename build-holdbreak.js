@@ -96,6 +96,15 @@ try {
     if (Number.isFinite(n) && n > 0) RANK_MAP.set(String(k), n);
   }
 } catch (_) { /* no profiles -> rank clause simply never fires; >=150 clause still applies */ }
+// Founder 2027-01-02 (thin profiles): live ranks (deployed player-index.json) replace the July 2026 fossil's where the
+// index can be read — 15 of the top 200 were missing from the shard on the old ranks. Unreadable -> the ranks above.
+if (!process.env.HB_COMMITTED_ROSTER) {
+  try {
+    const idx = require('./tools/deployed-store.js').fetchJson('player-index.json', { maxAgeMs: 0 });
+    const rows = ((idx && idx.players) || []).filter(p => p && p.hasProfile && p.key != null);
+    if (rows.length >= 300) { RANK_MAP = new Map(); for (const p of rows) { const n = Number(p.rank); if (Number.isFinite(n) && n > 0) RANK_MAP.set(String(p.key), n); } }
+  } catch (e) { console.warn('build-holdbreak: deployed player-index.json unreadable, using the committed ranks: ' + e.message); }
+}
 
 // Total tiebreak-fixed service games a player served in-window = sum of n over the
 // SERVE 'all' surface across every set and ordinal row. Used by the roster rule.

@@ -61,7 +61,7 @@ const S = new Function('window', `
   const TOURX_KNOB_PAD = 0.08;
   ${constSrc('SURFACE_CLAUSE')}
   ${constSrc('SPEED_CLAUSE')}
-  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName',
+  ${['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf',
      'eventKeyOfMatch', 'courtSpeedCategory', 'tourxKnobPct', 'tourxConditionRegistry', 'speedDescription'].map(slice).join('\n')}
   ${between('/* =====================================================================\n   TEN-263 ', '// Extra stats tab REMOVED (TEN-8 Item 5)')}
   const __MA2 = (function(){ const window = globalThis; const fetch = () => Promise.resolve({ ok: false }); ${MA2_SRC}; return window; })();

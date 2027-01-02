@@ -243,9 +243,10 @@ results mode, 3+ ranked). **Test:** `test-h2h-1117.mjs` "ruling 3" (2 meetings r
 - **A walkover** is listed (marked "w/o") and enters no count, record, tally, line or price (N2); the list header says
   "k w/o not counted"; a surface whose only meetings are walkovers still opens (count 0). Every meeting a walkover → the
   card (0–0) and the list only (DESIGN GAP G11). A retirement's set scores end " ret.".
-- **Price range header:** today's book is counted only where today's price is drawn (the range marker, n ≥ 2). No
-  Pinnacle / Bet365 price for today → "Today —" with the reason on hover (`FH_TODAY_NONE`); `m.bestOdds` / other books never
-  stand in (measured 2026-09-29: 1 of 26 upcoming board matches carried a Pinnacle now-price).
+- **Today's price = the match card's own pair** (founder 2027-01-02, one price per match on every page; replaces the
+  Pinnacle-else-Bet365 current rule): `fhTodayPair` = `_mcNowPair`, the pair the modal header prints. **Test:** the H2H
+  tab's "Today" equals the header pills and the card (Lehecka read 1.53 on the card, 1.58 here). No card pair → "Today —"
+  with the reason on hover (`FH_TODAY_NONE`); `m.bestOdds` / other books never stand in. `test-ten263.mjs` "Today's price".
 - **An empty drawer** (no tiebreak / no decider in these meetings) opens with the file's empty-line pattern and says why
   (DESIGN GAP G10 — the file opens nothing).
 - **0 and 1 meeting:** 0 → the empty-state card and its two style tiles on `--edge-6`; 1 → the full layout with its n=1

@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import draw_parser  # noqa: E402
+import season_calendar  # noqa: E402
 
 BASE = "https://www.protennislive.com/posting/{season}/{tid}/{typ}.pdf"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"
@@ -256,17 +257,36 @@ def archive_and_prune(out, archive, prog, today, now):
         e = out["tournaments"][k]
         if not (e.get("endDate") and datetime.date.fromisoformat(e["endDate"]) < today - datetime.timedelta(days=14)):
             continue
-        if k in archive["tournaments"]:
+        # the same ATP id a season later (Stockholm 429 in 2026 and 2027) gets its own key: the older draw is never
+        # replaced, and the newer one is no longer dropped as "already archived"
+        held_as = archive["tournaments"].get(k)
+        ak = f"{k}-{e['startDate'][:4]}" if held_as and held_as.get("startDate") != e.get("startDate") else k
+        if ak in archive["tournaments"]:
             del out["tournaments"][k]; continue
         if (e.get("main") or {}).get("status") != "posted":
             del out["tournaments"][k]; continue        # never posted: nothing to show, nothing to archive
         res = results_for(prog, e)
         if not res:
             held.append(k); continue
-        archive["tournaments"][k] = {**e, "results": res, "archivedAt": now}
-        moved.append(k)
+        archive["tournaments"][ak] = {**e, "results": res, "archivedAt": now}
+        moved.append(ak)
         del out["tournaments"][k]
     return moved, held
+
+
+def feed_cities(path=os.path.join(REPO, "tools", "points-at-risk", "atp-tier-map-v1.json")):
+    """ATP id → the event's feed name (api-tennis / the board: "Brisbane"), from our own tier map; {} when unreadable.
+    Wikipedia's infobox names the venue suburb ("Tennyson" for Brisbane, "Memorial Drive Tennis Centre" for Adelaide),
+    which joins no board match and no result."""
+    by = {}
+    try:
+        for name, e in json.load(open(path))["events"].items():
+            m = re.search(r"/tournaments/[^/]+/(\d+)/", str(e.get("source_url") or ""))
+            if m:
+                by.setdefault(m.group(1), []).append(name)
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {k: v[0] for k, v in by.items() if len(v) == 1}
 
 
 def write_json(path, obj):
@@ -279,7 +299,7 @@ def write_json(path, obj):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--calendar", default=os.path.join(HERE, "calendar-2026.json"))
+    ap.add_argument("--calendar", help="one calendar file (tests / probes); default: every calendar-<season>.json")
     ap.add_argument("--roster", required=True)
     ap.add_argument("--out", default=os.path.join(REPO, "draws.json"))
     ap.add_argument("--today")
@@ -289,14 +309,20 @@ def main():
     ap.add_argument("--only", help="comma-separated ATP ids (tests / probes)")
     a = ap.parse_args()
     today = datetime.date.fromisoformat(a.today) if a.today else datetime.datetime.now(datetime.timezone.utc).date()
-    cal = json.load(open(a.calendar))
+    cal = season_calendar.load(a.calendar)
+    season = season_calendar.season_needed(today)
+    if season not in cal["seasons"]:
+        # said out loud here, failed by check-draws.py (F0): the build still runs so a finished draw is archived
+        print(f"::warning title=draws::no tools/draws/calendar-{season}.json — no {season} event can be fetched "
+              f"(run: node tools/draws/build-calendar.mjs {season})")
+    feed = feed_cities()
     index = build_roster_index(json.load(open(a.roster)))
     prev = json.load(open(a.out)) if os.path.exists(a.out) else {"tournaments": {}}
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     only = set(a.only.split(",")) if a.only else None
     events = [t for t in cal["tournaments"] if (str(t["atpId"]) in only if only else
                                                active(t, today) or backfill(t, today, prev))]
-    out = {"season": cal["season"], "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying, mdd = doubles notes)",
+    out = {"season": season, "source": "protennislive.com official ATP draw sheets (mds = main draw, qs = qualifying, mdd = doubles notes)",
            "tournaments": {}}
     # keep previous entries for events still in their window (a later, failed run never erases a good draw)
     for k, v in prev.get("tournaments", {}).items():
@@ -307,11 +333,11 @@ def main():
         # feedCity: the name api-tennis, the board and tournament-progression use when the calendar names the venue city
         # ("Nanterre" for the 2026 Paris Masters, api-tennis "ATP Paris") — the Draw tab and W/UE sheet join on it.
         entry = {"atpId": t["atpId"], "article": t.get("article"), "city": t.get("city"), "category": t.get("category"),
-                 **({"feedCity": t["feedCity"]} if t.get("feedCity") else {}),
+                 **({"feedCity": fc} if (fc := t.get("feedCity") or feed.get(tid)) and fc != t.get("city") else {}),
                  "startDate": t.get("startDate"), "endDate": t.get("endDate"), "idVerified": t.get("verified", False)}
         try:
             for typ, field in (("mds", "main"), ("qs", "qualifying")):
-                status, b, lm = fetch(cal["season"], tid, typ, a.pdf_dir)
+                status, b, lm = fetch(t["season"], tid, typ, a.pdf_dir)
                 if status != "posted":
                     entry[field] = {"status": status}
                     continue
@@ -326,7 +352,7 @@ def main():
             continue                                  # previous entry (if any) stays; this run fails below
         # the doubles sheet's notes (founder 2026-12-09): best-effort, never fails the run; a failed read keeps the last
         try:
-            status, b, lm = fetch(cal["season"], tid, "mdd", a.pdf_dir)
+            status, b, lm = fetch(t["season"], tid, "mdd", a.pdf_dir)
             if status == "posted":
                 entry["doubles"] = {"status": "posted", **draw_parser.parse_doubles_notes(b)}
             else:
@@ -344,7 +370,7 @@ def main():
     # events whose window closed more than 14 days ago move to the archive with their final results (draws.json stays
     # a working set; the archive keeps every finished draw of the season)
     prog = json.load(open(a.progression)) if a.progression and os.path.exists(a.progression) else None
-    archive = json.load(open(a.archive)) if os.path.exists(a.archive) else {"season": cal["season"], "tournaments": {}}
+    archive = json.load(open(a.archive)) if os.path.exists(a.archive) else {"season": season, "tournaments": {}}
     n_arch = len(archive["tournaments"])
     moved, held = archive_and_prune(out, archive, prog, today, now)
     filled = backfill_players(archive, load_boxscores)

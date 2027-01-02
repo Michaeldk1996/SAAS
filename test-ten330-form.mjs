@@ -31,7 +31,7 @@ function constSrc(name) {
   if (/;\s*(\/\/.*)?$/.test(line)) return line;                       // one line (a trailing comment allowed)
   return html.slice(start, html.indexOf(';\n', start) + 1);
 }
-const FNS = ['escapeHtml', 'fhEsc', 'fhSafeId', 'ppCleanTournamentName', 'fhTournClean', 'fhSurfName', 'h2hRoundLabel', 'maRoundName', 'psRoundAbbr', 'fhRoundCode',
+const FNS = ['escapeHtml', 'fhEsc', 'fhSafeId', 'ppCleanTournamentName', 'fhTournClean', 'fhSurfName', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'psRoundAbbr', 'fhRoundCode',
   'fhSetsFrom', 'psNormTour', 'fhBestOf', 'fhSetDone', 'fhFinishRow', 'fhRowFromForm', 'fhDayNum', 'fhDDMM', 'fhLongDate', 'fhIsInitial', 'fhNameKey',
   'fhPickBook', 'fhCloseFor', 'fhEloKey', 'fhEloKeyOwners', 'fhEloAt', 'fhRefDay', 'tourxSampleGate', 'maGate', 'maGateBar', 'maSmallNote', 'fhMedian',
   'fhOdd', 'fhSigned', 'fhSourceNote', 'fhB365Approx', 'fhPxMark', 'fhSrcTitle', 'fhScoreText', 'fhEligible', 'fhMtbOf', 'fhIneligibleWhy', 'fhScoreLines', 'fhHotLineRank', 'fhFamOf',

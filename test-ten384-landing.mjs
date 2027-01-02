@@ -62,6 +62,8 @@ function runLanding(matches, profiles, progression = { tournaments: {} }, indexR
     const pgEloFor = () => 2141;
     const loadPlayerCardLookups = () => {};
     const mxOddsUpdatedAt = () => null;
+    const _mcNowPair = m => (m && m.cardNow) || null;   // the match card's own pair (founder 2027-01-02: the chip reads it)
+    ${constLine('MC_BOOK_NAMES')}
     ${src}
     renderPlayers('');
     return els;`;
@@ -70,7 +72,9 @@ function runLanding(matches, profiles, progression = { tournaments: {} }, indexR
 const M = (p1, k1, r1, p2, k2, r2, tour, category, extra = {}) => Object.assign({
   p1, p1Key: k1, p1Rank: r1, p2, p2Key: k2, p2Rank: r2, tour, surface: 'hard', live: false, finalScore: null,
   venue: category ? { category } : undefined,
-  bestOdds: { p1: { price: 1.11, bookmaker: 'Pncl' }, p2: { price: 6.7, bookmaker: 'bet365' } },
+  // the chip = the card's pair; bestOdds carries another price and book, so a card reading it turns the checks red
+  cardNow: { p1: 1.11, p2: 6.7, book: 'Pncl' },
+  bestOdds: { p1: { price: 9.91, bookmaker: 'Betano' }, p2: { price: 9.92, bookmaker: 'Betano' } },
 }, extra);
 
 // TEN-403: the header card is the shared 35b page header (.sfh; values locked in test-ten403-header.mjs). The caps
@@ -142,7 +146,7 @@ test('item 8: the legacy renderer is retired (2026-10-21) and the removed market
 });
 
 test('ruling Q9: whole draw per event, losers kept, ordered by rank, header = whole draw + events', () => {
-  const done = { finalScore: '6-3 6-4', bestOdds: { p1: { price: 1.5, bookmaker: 'Pncl' }, p2: { price: 2.6, bookmaker: 'Pncl' } } };
+  const done = { finalScore: '6-3 6-4', cardNow: { p1: 1.5, p2: 2.6, book: 'Pncl' } };
   const rows = [
     M('C. Alcaraz', 2382, 3, 'T. Fritz', 50, 5, 'ATP Tokyo', 'ATP 500'),                // pending
     M('T. Fritz', 50, 5, 'L. Darderi', 51, 30, 'ATP Tokyo', 'ATP 500', done),         // finished: Darderi lost today
@@ -213,7 +217,7 @@ const BOOKS_SEEN = {
 test('item 6: every measured bookmaker identifier renders in the house style on the Players card', () => {
   const ids = Object.keys(BOOKS_SEEN).filter(b => b !== 'PINNCL');
   const rows = ids.map((b, i) => M(`A. P${i}`, 7000 + 2 * i, 1 + i, `B. Q${i}`, 7001 + 2 * i, 500 + i, 'ATP Tokyo', 'ATP 500',
-    { bestOdds: { p1: { price: 1.5, bookmaker: b }, p2: { price: 2.5, bookmaker: b } } }));
+    { cardNow: { p1: 1.5, p2: 2.5, book: b } }));
   const { playerGroups: g } = runLanding(rows, {});
   const books = new Map();
   for (const c of g.innerHTML.split('class="playercard"').slice(1)) {
@@ -227,6 +231,6 @@ test('item 6: every measured bookmaker identifier renders in the house style on 
   assert.ok(!/pc-book">(Pncl|WilliamHill|Sbo|888Sport|Marathon Bet|bet365)</.test(g.innerHTML), 'no feed spelling reaches a card');
   // An unknown book is printed verbatim — the map relabels known spellings, it never invents a name.
   const u = runLanding([M('A. X', 1, 1, 'B. Y', 2, 2, 'ATP Tokyo', 'ATP 500',
-    { bestOdds: { p1: { price: 1.5, bookmaker: 'PINNCL' }, p2: null } })], {}).playerGroups.innerHTML;
+    { cardNow: { p1: 1.5, p2: 2.5, book: 'PINNCL' } })], {}).playerGroups.innerHTML;
   assert.match(u, /pc-book">PINNCL</);
 });

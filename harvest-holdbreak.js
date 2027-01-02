@@ -57,9 +57,24 @@ function rollingStart(dateStopISO, months) {
 }
 
 // Roster: numeric key, rank <= RANK_MAX. NO TML-qualified exclusion (by design).
+// Founder 2027-01-02 (thin profiles): the roster is every player the SITE serves a profile for, at his LIVE rank
+// (deployed player-index.json). The committed player-profiles.json is a July 2026 fossil: 15 of the top 200 were
+// not in it and so were never harvested. It stays the fallback when the deployed index cannot be read (and the
+// source of a clean display name: the standings scramble multi-part names).
+function liveRoster(committed) {
+  if (process.env.HB_COMMITTED_ROSTER) return null;
+  try {
+    const idx = require('./tools/deployed-store.js').fetchJson('player-index.json', { maxAgeMs: 0 });
+    const rows = ((idx && idx.players) || []).filter(p => p && p.hasProfile && p.key != null);
+    if (rows.length < 300) return null;
+    const out = {};
+    for (const p of rows) out[String(p.key)] = { key: p.key, rank: p.rank, name: (committed[String(p.key)] && committed[String(p.key)].name) || p.name };
+    return out;
+  } catch (e) { console.warn('harvest-holdbreak: deployed player-index.json unreadable, using the committed roster: ' + e.message); return null; }
+}
 function loadRoster() {
   const pp = JSON.parse(fs.readFileSync(PROFILES, 'utf8'));
-  const players = pp.players || {};
+  const players = liveRoster(pp.players || {}) || pp.players || {};
   const seen = new Set();
   const out = [];
   for (const [k, p] of Object.entries(players)) {

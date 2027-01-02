@@ -134,6 +134,37 @@ check('MUTANT caught: the round slot keeps the feed word ("SF") on a qualifying 
   assert.notStrictEqual(mut, HTML); assert.throws(() => checkC(page(mut)));
 });
 
+// Founder 2027-01-02: the Match analysis header + match-stats sheet (maRoundOf), the Tournament tab's Round cell
+// (trRoundWords), Progression (pgModel) and Live (roundOf) name a qualifying match as qualifying — Brisbane qualifying
+// read "Semi-finals" / "Road to the semi-final" on all four (the feed's word for a qualifying round).
+const modal = (html) => new Function(`
+  const roundBadgeText = r => (/semi-finals/i.test(r || '') ? 'SF' : r ? 'R' : '');
+  const maRoundName = r => String(r || '').split(' - ').pop();
+  const TR_RESULT = {}, psRoundAbbr = r => r;
+  const has = () => true;
+  ${['mxIsQual', 'mxRoundLabel', 'maRoundOf', 'trRoundWords'].map(n => fn(n, html)).join('\n')}
+  ${(html.match(/\n  (function roundOf\(f\) \{[^\n]*)/) || [])[1] || 'function roundOf(){ throw new Error("roundOf not found"); }'}
+  return { maRoundOf, trRoundWords, roundOf };`)();
+function checkC2(html) {
+  const api = modal(html);
+  const q = { tour: 'ATP Brisbane', boardQualifying: true, qualifyingRound: null, tournamentRound: 'ATP Brisbane - Semi-finals' };
+  const q2 = Object.assign({}, q, { qualifyingRound: 'Q2', tournamentRound: 'ATP Brisbane - Final' });
+  const main = { tour: 'ATP Brisbane', boardQualifying: false, tournamentRound: 'ATP Brisbane - Semi-finals' };
+  assert.deepStrictEqual([q, q2, main].map(api.maRoundOf), ['Qualifying', 'Q2', 'Semi-finals'], 'modal header / sheet');
+  assert.deepStrictEqual([q, q2, main].map(api.trRoundWords), ['Qualifying', 'Q2', 'Semi-finals'], 'Tournament tab Round');
+  assert.strictEqual(api.roundOf({ tournament_round: 'ATP Brisbane - Semi-finals', event_qualification: 'True' }), 'Qualifying', 'Live card');
+  assert.strictEqual(api.roundOf({ tournament_round: 'ATP Brisbane - Semi-finals', event_qualification: 'False' }), 'Semi-finals', 'Live main-draw control');
+  assert.ok(html.includes('round: maRoundOf(m), date: m.date,') && html.includes('const roundText = maRoundOf(m);'), 'the header and the sheet read maRoundOf');
+  assert.ok(/let fi = \(typeof mxIsQual === 'function' && mxIsQual\(m\)\) \? -1 : pgRoundIdx\(m\.tournamentRound\);/.test(html), 'Progression: a qualifying round is no main-draw round');
+}
+check('a qualifying match reads Qualifying / Q2 in the modal header, the sheet, the Tournament tab and Live; main draw keeps its round', () => checkC2(HTML));
+for (const [name, from, to] of [
+  ['the modal header keeps the feed word', "function maRoundOf(m){ return (m && typeof mxIsQual === 'function' && mxIsQual(m)) ? mxRoundLabel(m) : maRoundName(m && m.tournamentRound); }", "function maRoundOf(m){ return maRoundName(m && m.tournamentRound); }"],
+  ['the Tournament tab keeps the feed word', "  if (typeof mxIsQual === 'function' && mxIsQual(m)) return mxRoundLabel(m);", ''],
+  ['Live keeps the feed word', "if (String(f.event_qualification) === 'True') return 'Qualifying';", ''],
+  ['Progression treats qualifying as a main-draw round', "(typeof mxIsQual === 'function' && mxIsQual(m)) ? -1 : pgRoundIdx(m.tournamentRound)", 'pgRoundIdx(m.tournamentRound)'],
+]) check('MUTANT caught: ' + name, () => { const mut = HTML.replace(from, to); assert.notStrictEqual(mut, HTML); assert.throws(() => checkC2(mut)); });
+
 // Founder 2026-10-31 ("Yes, card them"): a FINISHED qualifying match is a Completed card too. The Completed builder's
 // filter is evaluated as shipped on a flagged, finished Paris qualifier (Carreno-Busta v Bellucci, 12176007) and a
 // main-draw control; the Upsets tile names the round through the same label as the card.

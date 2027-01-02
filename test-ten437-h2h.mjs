@@ -84,7 +84,7 @@ function block() {
   return html.slice(a, b);
 }
 const PS_TOUR_META_SRC = /const PS_TOUR_META = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.exec(html)[0];
-const HELPERS = ['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'eventKeyOfMatch'];
+const HELPERS = ['escapeHtml', 'surnameFirstName', 'psShortName', 'formIni', 'ppCleanTournamentName', 'psNormTour', 'psTourMeta', 'psRoundAbbr', 'h2hRoundLabel', 'maRoundName', 'maRoundOf', 'eventKeyOfMatch'];
 // Match analysis rebuild (2026-11-23): the H2H tab is drawn by match-analysis-v2.js (maH2HV2, h2List) over this data
 // layer; its source runs in the same scope. TEN437_MA2 = a mutated copy (tools/test-ten437-mutants.js).
 const { ma2Src } = require(join(HERE, 'tools', 'ma2-test-load.cjs'));

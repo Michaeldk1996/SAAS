@@ -130,8 +130,8 @@ Applies to the TEN-310 block in `bsp-consult-dashboard.html` (`me*` functions, `
   "—"; W–L (the pop-up Record) and 1u stay (1u is a sum). **n 5–9 → greyed + "small sample" note** via `tourxSampleGate` (TEN-312 D2, 2026-09-28). n = 0 → not clickable, Won "—", 1u "—". **Test:** a 1–0 band prints "—".
 - **Pill = "CLOSING ODDS"**, hover = Pinnacle / Bet365 split + latest match date in scope. "SAMPLE DATA" never
   renders. **Test:** `test-ten310-market-edge.mjs` finds no "sample data" in the tab or its pop-ups.
-- **Today's price = the modal header's price** (`aHeaderOdds`, best across books), not the Form/H2H
-  Pinnacle-else-Bet365 current price. Exception inline: the Form/H2H tabs keep their own today rule.
+- **Today's price = the modal header's price** (`aHeaderOdds` = the match card's pair). The H2H tab reads the same pair
+  since founder 2027-01-02 (`modal-form-h2h.md`).
 - **Retirements settle at the listed price** (TEN-312 retirement ruling A, founder 2026-09-28; supersedes "Retirements
   are not settled"): an in-match retirement is a priced match — a win at the winner's close, a loss at the retiree's —
   in the Match winner view (bands, Won, Yield, 1u, legend n, profit chart), the band pop-up, the player-profile Market

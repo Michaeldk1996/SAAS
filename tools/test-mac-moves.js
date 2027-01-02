@@ -82,5 +82,35 @@ check('draws.yml: every step after the gate is conditional on it', (() => { cons
 check('draws.yml: the gate\'s sparse checkout has its own path (.gate) — a root sparse checkout left the full checkout without build-draws.py (19:40/19:45Z runs)',
   /path: \.gate, sparse-checkout: tools\/draws\/last-fetch-run\.py/.test(dy) && /python3 \.gate\/tools\/draws\/last-fetch-run\.py/.test(dy)
   && (() => { const full = dy.split('\n      - ').filter(x => /uses: actions\/checkout@v4/.test(x) && !/path: \.gate/.test(x)); return full.length === 1 && !/sparse-checkout/.test(full[0]); })());
+
+// ── the advance source after ticktocktennis's redesign (lists frozen 23 Dec 2026 → 2 Jan 2027: "0 data blocks vs 0
+//    week tabs" on eight runs in a row). The page now loads data-atp.js: `window.TTT_LISTS.atp = {…JSON…}`. Rows below
+//    are real ones from the file as served on 2 Jan 2027. ──
+const advSrc = fs.readFileSync(path.join(ROOT, 'tools', 'entry-lists', 'build-entry-lists-advance.mjs'), 'utf8');
+const advRun = body => {
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e',
+    `import { parseLists } from ${JSON.stringify('file://' + path.join(ROOT, 'tools', 'entry-lists', 'build-entry-lists-advance.mjs'))};
+     try { console.log(JSON.stringify({ ok: parseLists(${JSON.stringify(body)}) })); } catch (e) { console.log(JSON.stringify({ err: e.message })); }`],
+    { encoding: 'utf8', env: { ...process.env, ENTRY_LISTS_OUT: path.join(os.tmpdir(), 'never-written.json') } });
+  try { return JSON.parse(r.stdout); } catch { return { crash: (r.stderr || r.stdout).slice(0, 300) }; }
+};
+const advData = weeks => 'window.TTT_LISTS = window.TTT_LISTS || {};\nwindow.TTT_LISTS.atp = ' + JSON.stringify({ tour: 'atp', updated: '2027-01-01T11:34:00-05:00', updatedText: 'Jan 1, 11:34 AM EST', weeks }) + ';\n';
+const advWeek = { label: 'Jan 4', date: '2027-01-04', tiers: { gs: [], atp250: [{ name: 'Brisbane - Hardcourt', main: [[4, 'Ben Shelton', 'USA'], ['', 'Christian Harrison', 'USA']], wc: [], qual: [[88, 'Dino Prižmić', 'CRO', 'WC']], qnext: [] }] } };
+const adv1 = advRun(advData([advWeek]));
+check('advance source: the new data file parses — week Monday from its own date, the source\'s stamp in UTC',
+  adv1.ok && adv1.ok.weeks.length === 1 && adv1.ok.weeks[0].weekStart === '2027-01-04' && adv1.ok.weeks[0].label === 'Jan 4'
+  && adv1.ok.weeks[0].tiers.atp250[0].main.length === 2 && adv1.ok.pub.iso === '2027-01-01T16:34:00Z' && adv1.ok.pub.raw === 'Jan 1, 11:34 AM EST', JSON.stringify(adv1));
+check('advance source: the old page (atpData.weekN literals, no TTT_LISTS) is "structure changed", never an empty list',
+  /structure changed/.test((advRun('<script>atpData.week1 = {"atp250":[]};</script>') || {}).err || ''));
+check('advance source: 0 weeks, a week without a date, and a tier bucket we do not know each stop the read (fail-closed)',
+  /0 weeks/.test(advRun(advData([])).err || '') && /no date/.test(advRun(advData([{ label: 'Jan 4', tiers: {} }])).err || '')
+  && /unknown tier bucket atp2000/.test(advRun(advData([{ ...advWeek, tiers: { atp2000: [] } }])).err || ''));
+check('advance source: one GET of the data file, parsed as JSON — remote content is never eval\'d',
+  /fetch\(DATA_URL/.test(advSrc) && /data-atp\.js/.test(advSrc) && !/Function\(/.test(advSrc) && !/fetch\(SOURCE_URL/.test(advSrc));
+check('advance source: every write is temp file + rename (a killed run never leaves half a shard)',
+  !/writeFileSync\(OUT_JSON/.test(advSrc) && /renameSync\(tmp, OUT_JSON\)/.test(advSrc));
+check('draws.yml: the season calendar is refreshed before the build, and the run-time copy is dropped before the rebase',
+  dy.indexOf('node tools/draws/build-calendar.mjs') > 0 && dy.indexOf('node tools/draws/build-calendar.mjs') < dy.indexOf('tools/draws/build-draws.py --roster')
+  && /git checkout -q -- tools\/draws/.test(dy));
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -242,26 +242,26 @@ function teIdentityRefusal(rec) {
   return null;
 }
 
-// TEN-449 provisional counting (founder ruling 2026-10-19, amends 2A; behind PROVISIONAL). A DOB-joined player's
-// api-tennis row TE does not list counts PROVISIONALLY when it is dated on or after the day we read his TE
-// current-season page (`readAt`, Berlin calendar day: api-tennis dates are Berlin wall dates). Exclusions first: a junior,
-// women's-event, walkover, exhibition, national-championship or pro-series row is never provisional. On the read day the
-// row counts only if TE has no unpaired row within ±3 days with the same result (TE may list it under a name we fail to
-// pair). A store record with no readAt has no provisional rows (fail-safe: today's behaviour).
-// Review 2026-10-20 (lean to under-counting): the read-day guard needs no result match (any unpaired TE row within ±3
-// days); a row counts only within PROVISIONAL_MAX_DAYS after the read day (a stalled refresh cannot keep rows counted);
-// exact duplicates (same day, opponent surname, result) count once. The event type is not on career-history rows —
-// isCountedSinglesFixture drops api-tennis "Exhibition"/women's/junior types before a row exists; the name test below
-// is the second line.
+// Counting after Tennis Explorer's last update (founder ruling 2027-01-02: "Tennis explorer doesn't exist anymore ... we
+// need to fill that gap"; replaces the TEN-449 provisional counting of 2026-10-19 and its 14-day cap; behind PROVISIONAL).
+// TE will list no new match, so a DOB-joined player's api-tennis row TE does not list counts PERMANENTLY when it is dated
+// on or after the day we last read his TE current-season page (`readAt`, Berlin calendar day: api-tennis dates are Berlin
+// wall dates). Exclusions first: a junior, women's-event, walkover, exhibition, national-championship or pro-series row
+// never counts. On the read day the row counts only if TE has no unpaired row within +-3 days (TE may list it under a
+// name we fail to pair). A store record with no readAt counts none (fail-safe). Exact duplicates (same day, opponent
+// surname, result) count once. The event type is not on career-history rows - isCountedSinglesFixture drops api-tennis
+// "Exhibition"/women's/junior types before a row exists; the name test below is the second line.
+// The flag keeps its old name (`provisional` = the read day) because the record file and the page already read it;
+// it now means "counted from api-tennis, after TE's last update", never "waiting for TE".
 const { berlinOffsetMs } = require('./berlin-time.js');
 const NEVER_PROVISIONAL = /\bwomen\b|\bW\d{2,3}\b|\bwta\b|exhibition|\bexh\b|\butr\b|pro (tennis )?series|boodles|hurlingham|adria tour|ultimate tennis showdown|diriyah|six kings|6 kings|kooyong|mubadala|tie break tens|bundesliga|interclub|\bliga\b|\bleague\b|championships?$|national/i;
 function readDayOf(readAt) {
   const ms = Date.parse(readAt || '');
   return Number.isFinite(ms) ? new Date(ms + berlinOffsetMs(ms)).toISOString().slice(0, 10) : null;
 }
-const PROVISIONAL_MAX_DAYS = 14;
+const TE_LAST_UPDATE = '2026-12-15';   // the last complete weekly TE refresh (career-record-index meta.refreshedAt), Berlin day
 function isProvisional(r, readDay, teOnly) {
-  if (!readDay || r.src !== 'fixtures' || !r.date || r.date < readDay || days(r.date, readDay) > PROVISIONAL_MAX_DAYS) return false;
+  if (!readDay || r.src !== 'fixtures' || !r.date || r.date < readDay) return false;
   if (r.walkover || isJuniorRow(r) || NEVER_PROVISIONAL.test(r.tournament || '')) return false;
   if (r.date === readDay && teOnly.some((t) => t.date && Math.abs(days(t.date, r.date)) <= 3)) return false;
   return true;
@@ -344,8 +344,11 @@ function applyTeHistory(rows, teRec, opts = {}) {
   const refusal = teIdentityRefusal(teRec);
   if (refusal) throw new Error(refusal);
   const teOnlyCounts = !!teRec.dob;
-  const readDay = opts.provisional ? readDayOf(teRec.readAt) : null;   // TEN-449 provisional: off, or no readAt -> none
-  const provKeys = new Set();   // an exact duplicate of a provisional row (same day, opponent, result) counts once
+  // switch off, or no readAt -> none of ours counts. Never later than TE's last complete refresh: a later re-read of TE's
+  // frozen pages must not move the day forward and un-count the matches in between.
+  const rd = opts.provisional ? readDayOf(teRec.readAt) : null;
+  const readDay = rd && rd > TE_LAST_UPDATE ? TE_LAST_UPDATE : rd;
+  const provKeys = new Set();   // an exact duplicate of a row counted after TE's last update counts once
   for (const r of oursOnly) {
     if (pairedKey.has(`${r.date}|${ourSurname(r.opponent)}|${!!r.won}`)) { out.set(orig.get(r), 'duplicate'); diag.duplicatesDropped = (diag.duplicatesDropped || 0) + 1; continue; }
     if (r.walkover) continue;   // a walkover row of ours: listed in the record, counted nowhere (careerByYearFromRows)
@@ -432,7 +435,8 @@ function fillTeamSurfaces(rows, table, key, diag) {
 //   out   [[i, reason]]  — matches[i] is not in the record (reasons above)
 //   add   [row]          — TE-only rows, in the career-history row shape (src 'te')
 // The page's season drill applies it (player-profile-v2.js recordRowsOf); nothing else reads it.
-// `provisional` (TEN-449): the read day of a row counted provisionally — in the overlay only, never on a shared row
+// `provisional`: the TE read day of an api-tennis row counted after TE's last update (founder 2027-01-02) — in the
+// overlay only, never on a shared row
 const RECORD_FIELDS = ['year', 'surface', 'indoor', 'won', 'conflicts', 'provisional', 'sets'];
 function recordLayer(matches, m) {
   const over = [], outL = [];
@@ -483,4 +487,4 @@ function careerByYearFromRows(rows) {
   });
 }
 
-module.exports = { fillTeamSurfaces, pairRows, conflictsOf, teRowsOf, applyTeHistory, recordLayer, careerByYearFromRows, teOnlyRow, isJuniorRow, ourSurname, teSurname, similar, OTHER_COUNTED, NO_DOB_EXCEPTION, NEAR_MISS_DOB, teIdentityRefusal, readDayOf, PROVISIONAL_MAX_DAYS };
+module.exports = { fillTeamSurfaces, pairRows, conflictsOf, teRowsOf, applyTeHistory, recordLayer, careerByYearFromRows, teOnlyRow, isJuniorRow, ourSurname, teSurname, similar, OTHER_COUNTED, NO_DOB_EXCEPTION, NEAR_MISS_DOB, teIdentityRefusal, readDayOf, TE_LAST_UPDATE };

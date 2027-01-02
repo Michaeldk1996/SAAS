@@ -7569,10 +7569,13 @@ function psEloNorm(name){
     .toLowerCase().replace(/['’]/g, '').replace(/[.\-]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function psEloFor(elo, name){
+  const PS_ELO_ALIASES = { 'bu|y': 'yunchaokete|b', 'dedura|d': 'palomero|d' };
   if (!elo) return null;
   const p = psEloNorm(name).split(' ').filter(Boolean);
   if (p.length < 2) return null;
-  const key = p[p.length - 1] + '|' + p[0][0], tok = p[p.length - 1];
+  // founder 2027-01-02 (thin profiles): the Elo list spells two players another way ("Bu Yunchaokete", "Diego Dedura
+  // Palomero"); identity aliases, checked by hand, as the model's ELO_ALIASES (h2h-model/data.js).
+  const k0 = p[p.length - 1] + '|' + p[0][0], key = PS_ELO_ALIASES[k0] || k0, tok = p[p.length - 1];
   if (elo.ratings && elo.ratings[key] != null) return elo.ratings[key];
   if (elo.bySurname && elo.bySurname[tok] != null) return elo.bySurname[tok];
   return null;
@@ -15311,6 +15314,9 @@ function maRoundName(round){
   const n = +m[1];
   return n === 4 ? 'Quarter-finals' : n === 2 ? 'Semi-finals' : n >= 8 ? 'R' + (n * 2) : l;
 }
+// Founder 2027-01-02: a qualifying match is named as qualifying everywhere the modal, its sheets and Live print a round
+// (the feed calls qualifying rounds "Semi-finals" / "Final"); the board card's own label (mxRoundLabel) decides.
+function maRoundOf(m){ return (m && typeof mxIsQual === 'function' && mxIsQual(m)) ? mxRoundLabel(m) : maRoundName(m && m.tournamentRound); }
 // TEN-263: the H2H tab is rebuilt from the design handoff — see maH2HV2 (match-analysis-v2.js).
 function buildH2HSection(m){ return maH2HV2(m); }
 
@@ -16061,26 +16067,18 @@ function fhCloseFor(cl, date, oppName, won, oppKey, ek){
   if (pick && pick.book === 'P' && pick.src === 'cap' && capLabel) pick.srcLabel = capLabel;
   return pick;
 }
-// Today's price (Price range dot): Pinnacle current (api-tennis multibook "Pncl"),
-// else Bet365 current (bet365 stream, then api-tennis's bet365, then m.odds when it
-// is bet365), else a dash. Only while the match has not started. Both sides from
-// one book, and a suspended/sentinel pair is no price (the board's mxRealPair guard).
+// Today's price (Price range dot) = the match card's own pair, the one the modal header prints (_mcNowPair) — founder
+// 2027-01-02, one price per match on every page: Lehecka read 1.53 on the card and 1.58 here under the old
+// Pinnacle-else-Bet365 rule. Only while the match has not started; no card pair = a dash, as the header; a
+// suspended/sentinel pair is no price (the board's mxRealPair guard).
 function fhTodayPair(m){
   const upcoming = !m.finalScore && !(m.interrupted && m.partialScore) && !(m.live && (m.liveScore || []).length);
   if (!upcoming) return null;
-  const real = (p1, p2, book) => {
-    const a = Number(p1), b = Number(p2);
-    if (!(a >= 1.01 && b >= 1.01)) return null;
-    if (typeof mxRealPair === 'function' && !mxRealPair({ p1: a, p2: b, book }, 'fh.today.' + book, m.id)) return null;
-    return [a, b];
-  };
-  const bn = m.bookNow || {};
-  const P = bn.Pncl ? real(bn.Pncl.p1, bn.Pncl.p2, 'Pncl') : null;
-  let B = null;
-  if (m.bet365Now) B = real(m.bet365Now.p1, m.bet365Now.p2, 'bet365');
-  if (!B && bn.bet365) B = real(bn.bet365.p1, bn.bet365.p2, 'bet365');
-  if (!B && m.odds && String(m.odds.bookmaker || '').toLowerCase() === 'bet365') B = real(m.odds.p1, m.odds.p2, 'bet365');
-  return fhPickBook({ Pcap: P, Bcap: B });           // current prices (no close yet)
+  let np = null; try { np = _mcNowPair(m); } catch (e) { np = null; }
+  const a = np ? Number(np.p1) : NaN, b = np ? Number(np.p2) : NaN;
+  if (!(a >= 1.01 && b >= 1.01)) return null;
+  if (typeof mxRealPair === 'function' && !mxRealPair({ p1: a, p2: b, book: np.book || 'card' }, 'fh.today.card', m.id)) return null;
+  return { price: a, oppPrice: b, book: /365/.test(String(np.book || '')) ? 'B' : 'P', src: 'card' };   // the range header names Bet365 when today's price is its
 }
 // "B365" tag (the old ELO tag's style) on any row priced from Bet365.
 // Row tooltip: which book and which source priced this row.
@@ -16875,7 +16873,7 @@ function fhH2hGapNote(m){
   return one.length ? ' No match history on file for ' + one.join(' and ') + ': meetings are read from the other player\'s history alone.' : '';
 }
 // Today's price on the range: Pinnacle, else Bet365 (one book, FH_BOOK_ORDER) — never another book's price.
-const FH_TODAY_NONE = 'No Pinnacle or Bet365 price for today on record (one book per match: another book\'s price is never shown here)';
+const FH_TODAY_NONE = 'No price for this match today: the match card has none (one price per match: another book\'s price is never shown here)';
 // Set scores as the H2H list prints them (DF L4479: "6-7(4), 7-6(5)"); a retirement adds " ret." (N2), a walkover
 // reads "w/o" and is counted nowhere.
 function fhH2hSetScores(r){
@@ -18069,6 +18067,7 @@ function trSameEvent(t, names){
 function trEditionsOf(hist){ return ((hist && hist.years) || []).filter(y => !y.withdrew); }
 // This match's round in the feed's words (DF "Quarter-finals"); "1/16-finals" → "Round of 32". Tournament tab + Key factors.
 function trRoundWords(m){
+  if (typeof mxIsQual === 'function' && mxIsQual(m)) return mxRoundLabel(m);   // founder 2027-01-02: never the feed's "Semi-finals" on a qualifying match
   const rdRaw = m.tournamentRound ? (m.tournamentRound.includes(' - ') ? m.tournamentRound.split(' - ').pop().trim() : m.tournamentRound) : '';
   return /^1\/\d+-finals$/i.test(rdRaw) ? (TR_RESULT[psRoundAbbr(rdRaw)] || rdRaw) : rdRaw;
 }
@@ -18786,7 +18785,7 @@ function maMsSheetEntry(m){
   return { e: { aName: m.p1, aKey: m.p1Key, bName: m.p2, bKey: m.p2Key },
     r: { ek: String(eventKeyOfMatch(m) || ''), sets, pS, oS, won, ret: !!m.retired, wo: !!m.walkover, price: d ? d.price : null, oppPrice: d ? d.oppPrice : null,
       book: d ? d.book : null, src: d ? d.src : null, srcLabel: d ? d.srcLabel : null,
-      tourn: m.tour, surface: fhSurfName(m.surface), round: maRoundName(m.tournamentRound), date: m.date,
+      tourn: m.tour, surface: fhSurfName(m.surface), round: maRoundOf(m), date: m.date,
       inline: { match: j(m.matchStats), sets: setJ && Object.keys(setJ).length ? setJ : null } } };
 }
 function maMsSheetHtml(m){
@@ -20365,7 +20364,7 @@ function openAnalysisModal(matchId, tab){
   document.getElementById('aP2Avatar').innerHTML = aAvatarHtml(m.p2, m.p2Key);
   document.getElementById('aMatchup').classList.remove('done');   // TEN-380 review item 5: the strip shows on every match
 
-  const roundText = maRoundName(m.tournamentRound);
+  const roundText = maRoundOf(m);
   // TEN-304 ruling: the subtitle carries the start time in the viewer's zone (cardFmtStart, newsTz),
   // written as the ruling's example reads: "ATP Chengdu · Quarter-finals · 18:00". No instant → no time.
   { const ctx = document.getElementById('aContext'); ctx.textContent = aContextLine(m, roundText); ctx.title = ctx.textContent; }
@@ -20844,8 +20843,12 @@ function getPlayersFromMatches(){
     // pipeline. No usable start instant → still pre-match (never a guess).
     const startMs = cardStartMs(m);
     const pre = !(m.live || m.finalScore != null) && !(isFinite(startMs) && nowMs >= startMs);
-    [{name:m.p1, key:m.p1Key, odds:m.bestOdds?.p1 || null, rank:m.p1Rank},
-     {name:m.p2, key:m.p2Key, odds:m.bestOdds?.p2 || null, rank:m.p2Rank}].forEach(p => {
+    // Founder 2027-01-02 (one price per match on every page): the chip is the match card's own pair and book
+    // (_mcNowPair), never matches.json's best-of-books bestOdds — Lehecka read 1.53 on the card and 1.58 here.
+    let np = null; try { np = pre ? _mcNowPair(m) : null; } catch (e) { np = null; }
+    const chip = v => (np && Number(v) >= 1.01 ? { price: Number(v), bookmaker: (np.book && MC_BOOK_NAMES[String(np.book).toLowerCase()]) || np.book || null } : null);
+    [{name:m.p1, key:m.p1Key, odds:chip(np && np.p1), rank:m.p1Rank},
+     {name:m.p2, key:m.p2Key, odds:chip(np && np.p2), rank:m.p2Rank}].forEach(p => {
       const rec = upsert(p, ev);
       if (pre && !rec.odds && p.odds && p.odds.price) rec.odds = p.odds;
     });
@@ -25269,7 +25272,7 @@ function pgModel(m){
   const aS = last(m.p1), bS = last(m.p2);
   const t = (tournamentProgression && tournamentProgression.tournaments || {})[tourn] || null;
   const rr = pgIsRR(m), RDS = rr ? PG_RR_RDS : PG_RDS;
-  let fi = pgRoundIdx(m.tournamentRound);
+  let fi = (typeof mxIsQual === 'function' && mxIsQual(m)) ? -1 : pgRoundIdx(m.tournamentRound);   // founder 2027-01-02: a qualifying round is no main-draw round
   const seen = D.sides.flatMap(s => s.rows.map(r => r.ri));
   // a group match is the next group slot of the player further through the group (one with a hole still faces it)
   if (rr) fi = fi === 5 ? 3 : fi === 6 ? 4 : Math.min(2, Math.max(0, ...D.sides.map(s => s.rows.filter(r => r.ri < 3).length)));
@@ -35751,7 +35754,7 @@ window.DatabaseTab = (function(){
   const LM = () => window.LiveMoments;
   const setNo = s => LM().setNo(s), side = v => LM().side(v), ptState = s => LM().ptState(s);
   // the site's own round names (R16, Quarter-finals), never the feed's "1/8-finals" (polish 2026-12-16)
-  function roundOf(f) { const r = String(f.tournament_round || ''); const i = r.lastIndexOf(' - '); const w = (i >= 0 ? r.slice(i + 3) : r).trim(); return w && has('maRoundName') ? (maRoundName(w) || w) : w; }
+  function roundOf(f) { if (String(f.event_qualification) === 'True') return 'Qualifying';   /* founder 2027-01-02: the feed names qualifying rounds "Semi-finals" */ const r = String(f.tournament_round || ''); const i = r.lastIndexOf(' - '); const w = (i >= 0 ? r.slice(i + 3) : r).trim(); return w && has('maRoundName') ? (maRoundName(w) || w) : w; }
   function tourOf(f) {
     const raw = String(f.tournament_name || '').trim();
     return has('sfEventName') ? (sfEventName(raw) || raw) : raw;

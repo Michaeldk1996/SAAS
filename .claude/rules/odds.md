@@ -184,6 +184,9 @@ SBOBET, Marathon and BetVictor rank **below every unlisted book** — SBOBET car
 ## Price guards
 
 - **Missing = dash.** Never zero, never a plausible default, never a price from another book.
+- **An upcoming match shows the card's pair on every page** (founder 2027-01-02): the Players card chip, the modal header
+  and the H2H tab's Today all read `_mcNowPair` (price and book), never `m.bestOdds`. **Test:** `test-ten384-landing.mjs`
+  (the chip ignores a different `bestOdds`), `test-ten263.mjs`.
 - **Suspended market:** overround > 20% suppresses and falls through the ladder. Dash only if every book is suspended.
 - **Price floor:** strictly below **1.01** is suppressed. 1.01 itself is a real book minimum (1xBet, and a bet365 open). Marathon's 1.00 is a placeholder. bet365's 1.001–1.008 are genuine but extreme.
 - **A 0% move requires two real observations.** A single sighting rendered twice is not a flat market.

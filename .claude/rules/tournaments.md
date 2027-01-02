@@ -375,3 +375,20 @@ Rationale: `BUILD-NOTES.md` "2026-11-15 — Tournaments tab rebuild".
   jumped to (Head to Head, Tournaments, the Model) and names where it returns; never on the profile (own link), never after
   the reader's own menu click. Every jump must `SfNav.push(dest)` (Reports, Draw, profile → Head to Head do). `SfNav.topDest()`
   asks without dropping the trail. **Tests:** `tools/test-tt-reports.mjs`, `tools/test-esc-nav.js`.
+
+## Draw and entry-list sources follow the season (2 Jan 2027: no 2027 draws, entry lists frozen since 23 Dec)
+- **The draw calendar is every `tools/draws/calendar-<season>.json` on file; dates pick the events, never a file name**
+  (`season_calendar.py`, read by `build-draws.py` and `check-draws.py`). **Test:** on 26 Dec 2026 Brisbane 2027 is in its
+  window with no `--calendar` argument. `draws.yml` re-reads the season's calendar from Wikipedia every run (articles
+  appear through the year); the run-time copy is never committed and never drops a row on file.
+- **A week with nothing to read is red, never a green skip.** `check-draws.py` **F0**: no calendar file for the season
+  of today + 9 days. **F1** also fires when the board holds a main-draw match today or later and the calendar has the
+  event only in another week or season. **Test:** `tools/test-draws.py` "the state of 2 Jan 2027".
+- **An event is named by its feed name** (`feedCity` from `tools/points-at-risk/atp-tier-map-v1.json` by ATP id) when
+  the infobox names the venue suburb (Brisbane, not "Tennyson").
+- **The archive keeps every season:** a draw whose ATP id is already archived from another season is stored under
+  `<id>-<season>`; the older draw is never replaced. *Known limit:* the page's readers look an archived draw up by city,
+  so two seasons of one event need a reader change before Oct 2027.
+- **Advance entry lists** = ticktocktennis's data file `data-atp.js` (`window.TTT_LISTS.atp`, JSON: `weeks[].date`,
+  `tiers`), one GET, parsed with `JSON.parse`. Any other shape ("structure changed") carries the last list forward
+  flagged stale and turns the run red. **Test:** `tools/test-mac-moves.js` "advance source".

@@ -3393,6 +3393,9 @@
     var p = players[String(key)];
     if (!p || !p.name) return null;
     var rec = styleIndex()[p.name];
+    // founder 2027-01-02 (thin profiles): an exact-name miss falls back to the host's ONE style lookup (ppStyleFor:
+    // surname + initial, refused on a clashing given name) — "M. Lajal" never met his row "Mark Lajal".
+    if (!rec && typeof window.ppStyleFor === 'function') { try { rec = window.ppStyleFor(p.name, key); } catch (e) { rec = null; } }
     if (!rec) return null;
     // v5.1 labels verbatim — no renaming, no "Pure"/"High-Risk" qualifiers
     // (those appear only in the README and do not exist in the taxonomy).
@@ -6189,11 +6192,12 @@
     var lay = ((typeof window !== 'undefined' && window.careerRecord) || {})[String(p.key)] || null;
     if (!lay) return '';
     var meta = (typeof window !== 'undefined' && window.careerRecordMeta) || null;
-    // TEN-449 provisional · only when he has provisional rows (N > 0): how many, and since which read day
+    // founder 2027-01-02 (Tennis Explorer has stopped) · only when api-tennis rows count after his last TE read (N > 0):
+    // how many, and the read day. The overlay field is still named `provisional`; nothing waits for TE any more.
     var pv = (lay.over || []).filter(function (e) { return e[1] && e[1].provisional; });
     var since = pv.map(function (e) { return e[1].provisional; }).sort()[0];
-    var prov = pv.length ? ' Includes ' + pv.length + ' match' + (pv.length === 1 ? '' : 'es') + ' since ' + fmtDayMonth(since) +
-      ' from api-tennis, provisional until Tennis Explorer lists them.' : '';
+    var prov = pv.length ? ' Includes ' + pv.length + ' match' + (pv.length === 1 ? '' : 'es') +
+      ' from api-tennis, played since Tennis Explorer\'s last update (' + fmtDayMonth(since) + ').' : '';
     if (!meta || meta.refreshedAt || !meta.asOf) return RECORD_SOURCE_NOTE + prov;
     var d = new Date(meta.asOf + 'T00:00:00Z');
     if (!isFinite(d.getTime())) return RECORD_SOURCE_NOTE + prov;
@@ -11041,7 +11045,7 @@
         mon: parseInt(r.date.slice(5, 7), 10) - 1,
         won: !!r.won,
         notCounted: r.notCounted || null,
-        provisional: r.provisional || null,   // TEN-449 · counted provisionally (the TE read day), until TE lists it
+        provisional: r.provisional || null,   // counted from api-tennis after TE's last update (the TE read day; founder 2027-01-02)
         teOnly: r.src === 'te',      // TEN-449 · a Tennis Explorer row with no feed match behind it
         surface: r.surface ? String(r.surface).toLowerCase() : null,
         court: hit ? (hit.court || null) : null,

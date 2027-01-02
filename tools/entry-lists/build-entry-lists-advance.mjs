@@ -2,9 +2,10 @@
 /**
  * TEN-150 Entry-Lists ADVANCE source  (ticktocktennis.com).
  *
- * Fetches the ATP entry-list page at https://entries.ticktocktennis.com/atp,
- * parses the entry data the page embeds server-side (four `atpData.week1 = {...}`
- * object literals, one per upcoming week), normalises it onto our schema, matches
+ * Fetches the data file of the ATP entry-list page (https://entries.ticktocktennis.com/atp
+ * loads data-atp.js: `window.TTT_LISTS.atp = {updated, weeks:[{label, date, tiers}]}`, pure
+ * JSON — the site's redesign of late Dec 2026; before it the page embedded four
+ * `atpData.weekN = {...}` literals), normalises it onto our schema, matches
  * player names onto our internal player keys, and writes entry_lists_advance.json
  * -- but ONLY after the fail-closed QA gate passes.
  *
@@ -36,8 +37,9 @@ import { fileURLToPath } from "url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..", "..");
 const PROFILES_JSON = path.join(REPO_ROOT, "player-profiles.json");
-const OUT_JSON = path.join(REPO_ROOT, "entry_lists_advance.json");
-const SOURCE_URL = "https://entries.ticktocktennis.com/atp";
+const OUT_JSON = process.env.ENTRY_LISTS_OUT || path.join(REPO_ROOT, "entry_lists_advance.json");   // env: tests / probes
+const SOURCE_URL = "https://entries.ticktocktennis.com/atp";          // the page (the shard's sourceUrl)
+const DATA_URL = "https://entries.ticktocktennis.com/data-atp.js";    // the one file fetched: the page's data
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
   "(KHTML, like Gecko) Chrome/128.0 Safari/537.36";
@@ -52,11 +54,6 @@ const TIER_MAP = {
   itf: "ITF",
 };
 const TIERS = Object.keys(TIER_MAP);
-
-const MONTHS = {
-  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
-};
 
 const IOC_TO_COUNTRY = {
   ARG: "Argentina", AUS: "Australia", AUT: "Austria", BEL: "Belgium",
@@ -93,8 +90,8 @@ async function fetchPage() {
     try {
       const ctrl = new AbortController();
       const to = setTimeout(() => ctrl.abort(), 30000);
-      const res = await fetch(SOURCE_URL, {
-        headers: { "User-Agent": UA, "Accept": "text/html" },
+      const res = await fetch(DATA_URL, {
+        headers: { "User-Agent": UA, "Accept": "*/*" },
         signal: ctrl.signal,
       });
       clearTimeout(to);
@@ -115,97 +112,29 @@ async function fetchPage() {
   return { html: null, status: 0, error: lastErr };
 }
 
-// The embedded data is pure object/array/string/number literals. Before we
-// Function()-eval remote content (this runs in the cron, which holds a git push
-// credential), reject anything that could execute code: any call/grouping
-// parenthesis, arrow, template expression, statement separator, or a dangerous
-// identifier. String contents are blanked first so player names with punctuation
-// never trip the check. A failed check throws -> caller carries the prior shard
-// forward as stale (fail-loud), never eval'ing a mutated payload.
-function assertSafeLiteral(lit) {
-  const stripped = lit.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
-  if (/[()`;]|=>|\$\{|\b(function|import|require|process|globalThis|eval|constructor|new)\b/
-      .test(stripped)) {
-    throw new Error("unsafe token in embedded literal — refusing to eval");
-  }
-}
-
-// --- parse the embedded `atpData.weekN = {...}` object literals (one/week) -----
-function extractWeekLiterals(src) {
-  const objs = [];
-  const re = /atpData\.week\d+\s*=\s*/g;
-  let m;
-  while ((m = re.exec(src))) {
-    let i = src.indexOf("{", m.index);
-    if (i < 0) continue;
-    let depth = 0, inStr = false, q = "", esc = false, end = -1;
-    for (let j = i; j < src.length; j++) {
-      const c = src[j];
-      if (inStr) {
-        if (esc) esc = false;
-        else if (c === "\\") esc = true;
-        else if (c === q) inStr = false;
-        continue;
-      }
-      if (c === '"' || c === "'" || c === "`") { inStr = true; q = c; continue; }
-      if (c === "{") depth++;
-      else if (c === "}") { depth--; if (depth === 0) { end = j; break; } }
-    }
-    if (end < 0) throw new Error("unbalanced braces in an atpData literal");
-    const lit = src.slice(i, end + 1);
-    assertSafeLiteral(lit);
-    // eslint-disable-next-line no-new-func
-    objs.push(Function('"use strict";return (' + lit + ")")());
-  }
-  return objs;
-}
-
-// tab labels ("Sep 7", ...) -> ISO Monday weekStart. The i-th literal pairs with
-// the i-th tab (verified: assign -> render -> tab order all agree).
-function extractTabWeekStarts(src) {
-  const tabs = [...src.matchAll(
-    /week-tab[^"]*"\s*onclick="showWeek\('week\d+'[^>]*>([^<]+)</g
-  )].map((m) => m[1].trim());
-  const updM = src.match(/updated\s+([A-Za-z]{3})\s+\d{1,2},\s+(\d{4})/i);
-  const year = updM ? parseInt(updM[2], 10) : new Date().getUTCFullYear();
-  const updMon = updM && (updM[1] in MONTHS) ? MONTHS[updM[1]] : null;
-  return tabs.map((label) => {
-    const mm = label.match(/([A-Za-z]{3})\s+(\d{1,2})/);
-    if (!mm || !(mm[1] in MONTHS)) return { label, weekStart: null };
-    // Tabs run forward from the "updated" date. Across a Dec->Jan boundary a
-    // January tab belongs to the next year, so bump the year when the tab month
-    // is earlier than the update month.
-    const monIdx = MONTHS[mm[1]];
-    const ty = (updMon != null && monIdx < updMon) ? year + 1 : year;
-    // tab shows the Monday date already; snap to ISO Monday defensively.
-    const d = new Date(Date.UTC(ty, monIdx, parseInt(mm[2], 10)));
-    const back = (d.getUTCDay() + 6) % 7;
-    d.setUTCDate(d.getUTCDate() - back);
-    return { label, weekStart: d.toISOString().slice(0, 10) };
+// --- parse the data file -------------------------------------------------------
+// `window.TTT_LISTS.atp = {"tour":"atp","updated":"2027-01-01T11:34:00-05:00","updatedText":"Jan 1, 11:34 AM EST",
+//  "weeks":[{"label":"Jan 4","date":"2027-01-04","tiers":{"gs":[…],"atp250":[{name, main, wc, qual, qnext}]}}]};`
+// Pure JSON, so it is JSON.parse'd: remote content is never eval'd (this runs in the cron, which holds a push
+// credential). Anything that is not this shape throws -> the caller carries the prior shard forward as stale.
+export function parseLists(src) {
+  const m = src.match(/TTT_LISTS\.atp\s*=\s*/);
+  if (!m) throw new Error("structure changed: no TTT_LISTS.atp in the data file");
+  const d = JSON.parse(src.slice(m.index + m[0].length, src.lastIndexOf("}") + 1));
+  if (!Array.isArray(d.weeks) || !d.weeks.length) throw new Error("structure changed: 0 weeks in the data file");
+  const weeks = d.weeks.map((w) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w.date || "") || !w.tiers || typeof w.tiers !== "object")
+      throw new Error(`structure changed: week ${JSON.stringify(w.label)} has no date or no tiers`);
+    // a bucket we do not know would drop its tournaments without a word
+    const unknown = Object.keys(w.tiers).filter((k) => !TIERS.includes(k));
+    if (unknown.length) throw new Error(`structure changed: unknown tier bucket ${unknown.join(", ")}`);
+    // the date is the week's Monday already; snap to ISO Monday defensively.
+    const day = new Date(w.date + "T00:00:00Z");
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+    return { label: w.label || w.date, weekStart: day.toISOString().slice(0, 10), tiers: w.tiers };
   });
-}
-
-// "updated Sep 4, 2026 at 10:35 AM EST" -> {raw, iso}. Eastern in September is
-// EDT (UTC-4); ticktock writes "EST" but we convert with the real seasonal
-// offset rather than trusting the literal abbreviation.
-function extractSourcePublished(src) {
-  const m = src.match(
-    /updated\s+([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})\s+at\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i
-  );
-  if (!m) return { raw: null, iso: null };
-  const raw = m[0].replace(/\s+/g, " ").replace(/^updated\s+/i, "");
-  const [, mon, day, year, hhStr, mmStr, ap] = m;
-  if (!(mon in MONTHS)) return { raw, iso: null };
-  let hh = parseInt(hhStr, 10) % 12;
-  if (/pm/i.test(ap)) hh += 12;
-  const monIdx = MONTHS[mon];
-  // Eastern DST runs Mar->Nov; Sep is always EDT (UTC-4).
-  const offset = monIdx >= 2 && monIdx <= 10 ? 4 : 5;
-  const utc = new Date(Date.UTC(
-    parseInt(year, 10), monIdx, parseInt(day, 10),
-    hh + offset, parseInt(mmStr, 10)
-  ));
-  return { raw, iso: utc.toISOString().replace(/\.\d{3}Z$/, "Z") };
+  const t = Date.parse(d.updated);   // the source's own ISO stamp with its offset
+  return { weeks, pub: { raw: d.updatedText || null, iso: Number.isNaN(t) ? null : new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z") } };
 }
 
 // --- player-key normalisation -------------------------------------------------
@@ -282,7 +211,8 @@ function shapePlayer(row, section, idx) {
   else if (section === "qual") status = "Q";
   else status = "DA";
   // an eligibility flag (PR/NG/JR/protected) overrides the plain DA/Q label.
-  if (flag && ["PR", "NG", "JR", "SE", "LL", "CO"].includes(flag)) status = flag;
+  // "WC" on a qualifying row = a qualifying wild card (its own `qualWc` list before the Dec 2026 redesign).
+  if (flag && ["PR", "NG", "JR", "SE", "LL", "CO", "WC"].includes(flag)) status = flag;
   return {
     name,
     rank: Number.isInteger(rank) ? rank : (typeof rank === "number" ? rank : null),
@@ -414,6 +344,25 @@ function readPrior() {
   }
 }
 
+function writeAtomic(obj) {
+  const tmp = OUT_JSON + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(obj, null, 2));
+  fs.renameSync(tmp, OUT_JSON);
+}
+
+// The source could not be read: carry the last-known shard forward, flagged stale (the page says it could not
+// update; the workflow's last step turns the run red). With no prior shard, publish nothing (exit 1).
+function carryStale(reason, nowIso) {
+  log("SOURCE NOT READ:", reason);
+  const prior = readPrior();
+  if (!prior) { log("no prior shard to carry forward -> publishing nothing (exit 1)"); process.exit(1); }
+  prior.fetchStatus = "stale";
+  prior.fetchedAt = nowIso;
+  prior.fetchError = reason;
+  writeAtomic(prior);
+  log(`carried prior shard forward as STALE (data from ${prior.generatedAt}).`);
+}
+
 async function main() {
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const profiles = JSON.parse(fs.readFileSync(PROFILES_JSON, "utf8"));
@@ -422,61 +371,18 @@ async function main() {
 
   const { html, status, error } = await fetchPage();
 
-  // ---- fetch failure: carry the last-known shard forward, flagged stale ----
-  if (!html) {
-    const reason = `fetch failed (${error || "status " + status})`;
-    log("FETCH FAILED:", reason);
-    const prior = readPrior();
-    if (!prior) {
-      log("no prior shard to carry forward -> publishing nothing (exit 1)");
-      process.exit(1);
-    }
-    prior.fetchStatus = "stale";
-    prior.fetchedAt = nowIso;
-    prior.fetchError = reason;
-    fs.writeFileSync(OUT_JSON, JSON.stringify(prior, null, 2));
-    log(`carried prior shard forward as STALE (data from ${prior.generatedAt}); page will show it could not update.`);
-    // stale-but-carried is a controlled state, not a crash: exit 0 so the
-    // wrapper still commits the advanced age. The page reads fetchStatus.
-    return;
-  }
-
-  // ---- parse ----
-  let weeks, tabs, pub;
+  if (!html) return carryStale(`fetch failed (${error || "status " + status})`, nowIso);
+  let weeks, pub;
   try {
-    weeks = extractWeekLiterals(html);
-    tabs = extractTabWeekStarts(html);
-    pub = extractSourcePublished(html);
+    ({ weeks, pub } = parseLists(html));
   } catch (e) {
-    log("PARSE FAILED:", String(e));
-    const prior = readPrior();
-    if (!prior) process.exit(1);
-    prior.fetchStatus = "stale";
-    prior.fetchedAt = nowIso;
-    prior.fetchError = "parse failed: " + String(e && e.message ? e.message : e);
-    fs.writeFileSync(OUT_JSON, JSON.stringify(prior, null, 2));
-    log("carried prior shard forward as STALE after parse failure.");
-    return;
-  }
-
-  if (!weeks.length || weeks.length !== tabs.length) {
-    const reason = `structure changed: ${weeks.length} data blocks vs ${tabs.length} week tabs`;
-    log("SHAPE MISMATCH:", reason);
-    const prior = readPrior();
-    if (!prior) process.exit(1);
-    prior.fetchStatus = "stale";
-    prior.fetchedAt = nowIso;
-    prior.fetchError = reason;
-    fs.writeFileSync(OUT_JSON, JSON.stringify(prior, null, 2));
-    return;
+    return carryStale("parse failed: " + String(e && e.message ? e.message : e), nowIso);
   }
 
   const tournaments = [];
-  weeks.forEach((wk, wi) => {
-    const { weekStart, label } = tabs[wi];
-    if (!weekStart) return;
+  weeks.forEach(({ weekStart, label, tiers }) => {
     for (const tier of TIERS) {
-      for (const t of wk[tier] || []) {
+      for (const t of tiers[tier] || []) {
         tournaments.push(
           shapeTournament(t, tier, weekStart, label, pub.iso, idx)
         );
@@ -505,7 +411,7 @@ async function main() {
     process.exit(1);
   }
 
-  fs.writeFileSync(OUT_JSON, JSON.stringify(shard, null, 2));
+  writeAtomic(shard);
   const players = tournaments.reduce(
     (n, t) => n + (t.sections || []).reduce((m, s) => m + s.players.length, 0), 0);
   const byTier = {};
@@ -517,4 +423,5 @@ async function main() {
   log(`  sourcePublished: ${pub.raw} (${pub.iso})`);
 }
 
-main().catch((e) => { log("FATAL", e); process.exit(1); });
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]))
+  main().catch((e) => { log("FATAL", e); process.exit(1); });

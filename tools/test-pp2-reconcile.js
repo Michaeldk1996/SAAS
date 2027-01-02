@@ -4044,6 +4044,9 @@ check('the all-stores table covers every data store the module reads', () => {
     'trPxAfterOfEdition',
     // TEN-402 r3: the page's one event name (sfEventName — Record per tournament prints it) — a display function, no rows
     'sfEventName',
+    // founder 2027-01-02: the host's one style lookup (ppStyleFor), the fallback when the exact-name read of
+    // playing-styles.json (already covered) misses — a lookup function over that same store, no new rows
+    'ppStyleFor',
     // founder 2026-11-14: the profile's event names also read the Database page's sponsor → city map (sfSponsorCity over
     // DatabaseTab.tdCity, a static name table) and the site event key (sfEventKey) — name lookups, no rows
     'sfSponsorCity', 'sfEventKey',

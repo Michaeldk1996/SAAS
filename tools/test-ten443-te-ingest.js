@@ -665,9 +665,10 @@ const yr = (p, y) => p.careerByYear.find((r) => String(r.year) === y);
       assert.ok(!/not yet in Tennis Explorer/.test(html), 'the provisional text is still on a row');
       assert.ok((html.match(/data-pp2-drill-row="[WL]"/g) || []).length >= 2, 'the provisional rows left the drill');
       const NOTE = 'Counted as Tennis Explorer counts, minus exhibitions, club matches, national championships and pro series.';
-      assert.strictEqual(I.recordSourceNote({ key: KEY }), NOTE + ' Tennis Explorer data as of 17 Oct. Includes 2 matches since 18 Oct from api-tennis, provisional until Tennis Explorer lists them.');
+      assert.strictEqual(I.recordSourceNote({ key: KEY }), NOTE + ' Tennis Explorer data as of 17 Oct. Includes 2 matches from api-tennis, played since Tennis Explorer\'s last update (18 Oct).');
       sb.careerRecordMeta = { asOf: '2026-10-17', refreshedAt: '2026-10-26T05:00:00.000Z' };
-      assert.strictEqual(I.recordSourceNote({ key: KEY }), NOTE + ' Includes 2 matches since 18 Oct from api-tennis, provisional until Tennis Explorer lists them.');
+      assert.strictEqual(I.recordSourceNote({ key: KEY }), NOTE + ' Includes 2 matches from api-tennis, played since Tennis Explorer\'s last update (18 Oct).');
+      assert.ok(!/provisional|until Tennis Explorer|not yet in Tennis Explorer/i.test(I.recordSourceNote({ key: KEY }) + html), 'founder 2027-01-02: nothing waits for Tennis Explorer');
       sb.careerRecord[KEY] = pOff.recFile.record;
       assert.strictEqual(I.recordSourceNote({ key: KEY }), NOTE, 'N = 0: no clause');
     });
@@ -717,10 +718,21 @@ const yr = (p, y) => p.careerByYear.find((r) => String(r.year) === y);
       const far = [R(2026, '2026-10-14', 'Kazakhstan Open', 'ATP qual', 'Q-2R', 'hard', 'indoor', 'Smith Z.', true, '6-4, 7-6')];
       assert.strictEqual(merge([WALTON()], far, '2026-10-18T07:43:00Z').st('A. Walton'), 'prov:2026-10-18', '4 days away: counts');
     });
-    check('provisional · age cap: counts up to 14 days after the read day, not after (a stalled refresh reverts it)', () => {
-      assert.strictEqual(TJ.PROVISIONAL_MAX_DAYS, 14);
-      assert.strictEqual(merge([fx('2026-11-01', 'M. Cilic', 'Paris', true)], [], '2026-10-18T07:43:00Z').st('M. Cilic'), 'prov:2026-10-18', '14 days');
-      assert.strictEqual(merge([fx('2026-11-02', 'M. Cilic', 'Paris', true)], [], '2026-10-18T07:43:00Z').st('M. Cilic'), 'not-in-te', '15 days');
+    check('after TE\'s last update (founder 2027-01-02) · no age cap: a row 15 days, 18 days or a year after the read day still counts; one before it never', () => {
+      assert.strictEqual(TJ.PROVISIONAL_MAX_DAYS, undefined, 'the 14-day cap is back');
+      assert.strictEqual(merge([fx('2026-11-02', 'M. Cilic', 'Paris', true)], [], '2026-10-18T07:43:00Z').st('M. Cilic'), 'prov:2026-10-18', '15 days');
+      // the live case: TE last read 15 Dec 2026, Brisbane qualifying 2 Jan 2027 (18 days) -> counted, in season 2027
+      const x = merge([fx('2027-01-02', 'A. Muller', 'ATP Brisbane', true), fx('2026-12-10', 'B. Before', 'Helsinki', true)], [], '2026-12-15T08:24:00Z');
+      assert.strictEqual(x.st('A. Muller'), 'prov:2026-12-15'); assert.strictEqual(x.st('B. Before'), 'not-in-te', 'before the read day: unchanged');
+      const y27 = TJ.careerByYearFromRows(x.m.rows).find((y) => y.year === '2027');
+      assert.deepStrictEqual(y27 && y27.total, { won: 1, lost: 0 }, 'the 2027 season row');
+      assert.strictEqual(merge([fx('2027-10-18', 'M. Cilic', 'Almaty', false)], [], '2026-10-18T07:43:00Z').st('M. Cilic'), 'prov:2026-10-18', 'a year on');
+      // a later re-read of TE's frozen pages (readAt after its last complete refresh) must not un-count the gap
+      assert.strictEqual(TJ.TE_LAST_UPDATE, '2026-12-15');
+      assert.strictEqual(merge([fx('2027-01-02', 'A. Muller', 'ATP Brisbane', true)], [], '2027-01-10T06:00:00Z').st('A. Muller'), 'prov:2026-12-15', 'readAt moved past the match');
+      // control: the pre-fix rule (14-day cap) leaves the Brisbane row out
+      const capped = (r, readDay) => r.date >= readDay && Math.round((Date.parse(r.date) - Date.parse(readDay)) / 864e5) <= 14;
+      assert.strictEqual(capped({ date: '2027-01-02' }, '2026-12-15'), false, 'control: the old cap would drop it');
     });
     check('provisional · an exact duplicate api-tennis row (same day, opponent, result) counts once', () => {
       const a = fx('2026-10-19', 'A. Aubriot', 'Almaty', true), b = fx('2026-10-19', 'A. Aubriot', 'Almaty', true, { round: 'Qualifying' });

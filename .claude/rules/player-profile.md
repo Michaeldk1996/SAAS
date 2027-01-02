@@ -981,3 +981,11 @@ An archetype he has not faced in the window is left out of the table (founder 20
     count note, an X): the four tiles, then the list scrolling under them. The three rows stay rows (no open state, no
     turned chevron). Every tile is ONE line under its figure: "ROI +4% · 303 priced", "61% won · 111–36 straight sets". The X, Esc and a click outside close it; a click inside never does. One band at a time; all
     closed by default; a thin band never opens. **Test:** `tools/test-pp4-speed.js` 6–7.
+
+- **Thin profiles — three join fixes (founder 2027-01-02, "players below rank ~130 are missing … ratings and styles").**
+  Hold/break (`harvest-holdbreak.js`, `build-holdbreak.js`) takes its roster and ranks from the deployed
+  `player-index.json` (players with a profile), never the committed July `player-profiles.json` (15 of the top 200 were
+  never harvested); the ruled roster rule (rank ≤ 400 or ≥ 150 service games) is unchanged. The profile's archetype
+  (`archetypeFor`) falls back to the host's one style lookup (`ppStyleFor`) on an exact-name miss. The page's Elo lookup
+  (`psEloFor`) meets Y. Bu and D. Dedura through two hand-checked aliases. **Test:** `test-ten408-styles.mjs` "Elo
+  aliases". Not changed (ruled gates): surface ratings and DNA need 11 tour matches; style labels are the board's list.

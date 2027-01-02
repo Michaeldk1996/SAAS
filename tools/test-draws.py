@@ -311,5 +311,71 @@ check("doubles notes: Retirements/W.O. pairs; the draw's player lines end the bl
 check("doubles notes: an empty block (Basel: Withdrawals followed straight by Retirements/W.O.) is no pair",
       _dp._pairs_after("Withdrawals\nRetirements/W.O.\nK. Krawietz\n", "Withdrawals") == [])
 
+# ── the season rolls over (2 Jan 2027: both scripts defaulted to calendar-2026.json, draws.json sat at
+#    `season 2026, tournaments {}` with Brisbane on the board, and every run was green) ──
+import season_calendar as SC
+allcal = SC.load()
+check("calendar: every season file is read — 2026 and 2027 on file, each event tagged with its season",
+      {2026, 2027} <= set(allcal["seasons"]) and all(t["season"] == int(t["article"][:4]) for t in allcal["tournaments"] if t["article"][:4].isdigit()))
+check("calendar: the season needed is the one a draw window can open in (start − 9 days): 22 Dec 2026 → 2026, 23 Dec → 2027",
+      SC.season_needed(_dt.date(2026, 12, 22)) == 2026 and SC.season_needed(_dt.date(2026, 12, 23)) == 2027)
+c27 = {t["atpId"]: t for t in json.load(open(os.path.join(ROOT, "tools", "draws", "calendar-2027.json")))["tournaments"]}
+check("calendar-2027: Brisbane 339 (3–10 Jan 2027) and Hong Kong 336 (4–10 Jan 2027), ids from the articles' atptour links",
+      c27.get(339, {}).get("startDate") == "2027-01-03" and c27.get(336, {}).get("startDate") == "2027-01-04"
+      and all(c27[i]["idSource"] == "wikipedia-atptour-link" and not c27[i]["verified"] for i in (339, 336)), c27.get(339))
+pd27 = os.path.join(tmp, "pdfs27"); os.makedirs(pd27)
+shutil.copy(os.path.join(FX, "9410-mds.pdf"), os.path.join(pd27, "339-mds.pdf"))      # any real sheet, under Brisbane's id
+out27 = os.path.join(tmp, "draws27.json")
+run27 = lambda *extra: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "draws", "build-draws.py"), "--roster", rost, "--pdf-dir", pd27,
+                                       "--today", "2026-12-26", "--out", out27, "--archive", os.path.join(tmp, "arch27.json"), *extra], capture_output=True, text=True)
+r27 = run27()
+d27 = json.load(open(out27)) if os.path.exists(out27) else {"tournaments": {}}
+check("builder, no --calendar, 26 Dec 2026: Brisbane 2027 is already in its window, posted, season 2027",
+      r27.returncode == 0 and d27.get("season") == 2027 and (d27["tournaments"].get("339") or {}).get("startDate") == "2027-01-03"
+      and d27["tournaments"]["339"]["main"]["status"] == "posted", r27.stdout + r27.stderr)
+check("builder: the feed name from our tier map — Brisbane, not the infobox suburb (Tennyson joins no board match, no result)",
+      (d27["tournaments"].get("339") or {}).get("city") == "Tennyson" and d27["tournaments"]["339"].get("feedCity") == "Brisbane", d27["tournaments"].get("339", {}).get("feedCity"))
+os.remove(out27)
+r26 = run27("--calendar", cal)
+check("CONTROL: the same day on the 2026 calendar alone reads 0 events — and now says so (a warning naming the missing season)",
+      "0 event(s) in window" in r26.stdout and "::warning title=draws::no tools/draws/calendar-2027.json" in r26.stdout, r26.stdout)
+bris = [{"id": "upcoming-5", "tour": "ATP Brisbane", "date": "2027-01-03"}, {"id": "upcoming-6", "tour": "ATP United Cup", "date": "2027-01-02"}]
+jan2 = C.iso("2027-01-02T08:00:00Z")
+only26 = SC.load(cal)
+f26 = C.run(bris, {"tournaments": {}}, only26, jan2)
+check("staleness, the state of 2 Jan 2027 (2026 calendar, empty draws.json, Brisbane on the board): F0 + F1, never a green SKIP",
+      any(f.startswith("F0 no calendar file for season 2027") for f in f26[1]) and any(f.startswith("F1 Brisbane") for f in f26[1]), f26)
+f27 = C.run(bris, {"tournaments": {}}, allcal, jan2)
+check("…with the 2027 calendar: Brisbane is active (no F0, no F1; an empty draws.json is F4, as before)",
+      f27[0] == ["Brisbane"] and [f[:2] for f in f27[1]] == ["F4"], f27)
+f27b = C.run([{**bris[0], "id": "past-5", "finalScore": {"display": "6-4 6-4"}}], {"tournaments": {}}, allcal, C.iso("2027-01-03T08:00:00Z"))
+check("…and once a main-draw match has been played with no draw posted: F2 + F4", any(f.startswith("F2 Brisbane (339)") for f in f27b[1]) and any(f.startswith("F4") for f in f27b[1]), f27b)
+done = [{"id": "past-7", "tour": "ATP Almaty", "date": "2026-10-25", "finalScore": {"display": "6-4 6-4"}}]
+check("a finished event still on the board after its week is not an F1 (only a match still to be played is)",
+      not any(f.startswith("F1") for f in C.run(done, good, calj, C.iso("2026-10-27T08:00:00Z"))[1]))
+# the same ATP id a season later never collides with the archived draw (Stockholm 429: 2026 archived, 2027 to come)
+a5 = {"tournaments": {"429": {**_ev("Stockholm", "2026-11-14"), "startDate": "2026-11-08", "results": {"matches": ["2026"]}}}}
+o5 = {"tournaments": {"429": {**_ev("Stockholm", "2027-11-13"), "startDate": "2027-11-07"}}}
+m5, _h5 = B.archive_and_prune(o5, a5, {"drawResults": {"Stockholm": FIN}}, _dt.date(2027, 12, 1), "x")
+check("archive: next season's draw of the same ATP id is archived under its own key; the 2026 draw is untouched",
+      m5 == ["429-2027"] and a5["tournaments"]["429"]["results"]["matches"] == ["2026"]
+      and a5["tournaments"]["429-2027"]["startDate"] == "2027-11-07" and "429" not in o5["tournaments"], (m5, list(a5["tournaments"])))
+# build-calendar.mjs (pure parts; no network)
+_held = os.path.join(tmp, "held-cal.json")
+json.dump({"tournaments": [{"atpId": 352, "city": "Nanterre", "feedCity": "Paris", "startDate": "2026-11-02"}, {"atpId": 9, "city": "Gone"}]}, open(_held, "w"))
+_js = ("import { parseDates, mergeHeld } from " + json.dumps("file://" + os.path.join(ROOT, "tools", "draws", "build-calendar.mjs")) + ";"
+       "console.log(JSON.stringify({ men: parseDates('4–10 January (women)  11–16 January (men)', '2027'), plain: parseDates('3–10 January', '2027'),"
+       " merged: mergeHeld([{ atpId: 352, city: 'Nanterre', startDate: null }, { atpId: 1, city: 'New' }], " + json.dumps(_held) + ") }))")
+_r = subprocess.run(["node", "--input-type=module", "-e", _js], capture_output=True, text=True)
+_j = json.loads(_r.stdout) if _r.returncode == 0 and _r.stdout.strip() else {}
+check("calendar builder: a combined event printing both weeks takes the men's (2027 ASB Classic: 11–16 January)",
+      _j.get("men") == {"start": "2027-01-11", "end": "2027-01-16"} and _j.get("plain") == {"start": "2027-01-03", "end": "2027-01-10"}, _r.stdout + _r.stderr)
+_mg = {r["atpId"]: r for r in _j.get("merged", [])}
+check("calendar builder: a rebuild never thins the file — a row it did not read stays, a hand-added feedCity stays, dates on file stay",
+      set(_mg) == {352, 1, 9} and _mg[352].get("feedCity") == "Paris" and _mg[352].get("startDate") == "2026-11-02", _mg)
+_bc = open(os.path.join(ROOT, "tools", "draws", "build-calendar.mjs")).read()
+check("calendar builder: no fixed season — the default follows the date, and the id tables are keyed without a year",
+      "|| '2026'" not in _bc and "'2026 Stockholm Open'" not in _bc and "'Stockholm Open': 'Q299745'" in _bc and "bare(title)" in _bc)
+
 print(f"\n{P} passed, {F} failed")
 sys.exit(1 if F else 0)

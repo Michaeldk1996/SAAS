@@ -133,6 +133,11 @@ this file wins.
 - **Round names are ours** (review item 5): the subtitle and the match stats sheet read `maRoundName` — 1/16-finals → R32,
   1/8-finals → R16, 1/4 → Quarter-finals, 1/2 → Semi-finals; anything else as the feed writes it. **Test:**
   `test-ten314-sheet.mjs` "review item 5".
+- **A qualifying match is named as qualifying everywhere** (founder 2027-01-02): the feed calls qualifying rounds
+  "Semi-finals" / "Final", so the modal subtitle and the match stats sheet (`maRoundOf`), the Tournament tab's Round cell
+  (`trRoundWords`), Progression (`pgModel`: no main-draw road) and Live (`roundOf`, the feed's own flag) print the board
+  card's label (`mxRoundLabel`: Q1 / Q2 / Qualifying). **Test:** is a feed round word shown on a qualifying match? Then it
+  is wrong — `tools/test-board-qualifying.js` (four mutants).
 - **No footer line.** "All stats are updated live…" is removed (it isn't true and isn't in the design). If a real data
   timestamp exists for the open match, show "Updated X min ago"; otherwise show nothing. **Test:** the modal contains no
   "All stats are updated live" text.
