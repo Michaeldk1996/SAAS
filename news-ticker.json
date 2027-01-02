@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T02:14:36.687Z",
+ "generatedAt": "2027-01-02T02:39:19.978Z",
  "tournaments": [
   {
    "key": "8455",
@@ -14,6 +14,18 @@
    },
    "latestTimestamp": "2027-01-02T02:14:36.687Z",
    "updatedAt": "2027-01-02T02:14:36.687Z"
+  },
+  {
+   "key": "withdrawals",
+   "season": "2027",
+   "name": "Withdrawals",
+   "file": "news-ticker/withdrawals-2027.json",
+   "items": 1,
+   "byType": {
+    "status": 1
+   },
+   "latestTimestamp": "2027-01-02T01:55:56Z",
+   "updatedAt": "2027-01-02T02:39:19.978Z"
   },
   {
    "key": "tour",
@@ -314,6 +326,28 @@
    "sourceHash": "5ae4708ebfdff937",
    "publishedAt": "2027-01-02T02:14:36.687Z",
    "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "wd-2027-brisbane-1103",
+   "type": "status",
+   "playerId": "1103",
+   "player": "Norrie",
+   "tournament": "Brisbane",
+   "city": "Brisbane",
+   "timestamp": "2027-01-02T01:55:56Z",
+   "timestampKind": "observed (first sighting)",
+   "category": "Withdrawals",
+   "text": "Norrie withdrew from Brisbane. No reason given.",
+   "reason": null,
+   "basis": "reported (unofficial account, not yet on the official draw sheet)",
+   "official": false,
+   "sourceName": "X @EntryLists",
+   "sourceUrl": "https://x.com/EntryLists/status/2139178850701472019",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "4a749382af6c0d8e",
+   "publishedAt": "2027-01-02T02:39:19.978Z",
+   "file": "news-ticker/withdrawals-2027.json"
   },
   {
    "id": "digest-fa6e9d7cc34655",
@@ -1485,38 +1519,6 @@
    "sourceHash": "ef1fdd38a152b75b",
    "publishedAt": "2026-12-31T16:40:22.162Z",
    "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-26814afaf3213c",
-   "type": "quote",
-   "playerId": "437",
-   "opponentId": null,
-   "player": "H. Rune",
-   "opponent": null,
-   "tournament": "United Cup",
-   "tournamentKey": "8455",
-   "season": "2027",
-   "round": null,
-   "timestamp": "2026-12-31T14:07:29.960Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I have a feeling that it's going to look good. I usually achieve what I set out to do, so that's also the plan in 2027",
-   "originalText": "Jeg har en fornemmelse af, at det kommer til at se godt ud. Jeg opnår som regel det, jeg sætter mig for, så det er også planen i 2027",
-   "language": "da",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "TV 2 Sport",
-   "sourceUrl": "https://sport.tv2.dk/tennis/2026-12-16-rune-lejren-planlaegger-2027-med-et-centralt-maal",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his ambitions for the 2027 season",
-   "setting": "in an interview in December ahead",
-   "sourceHash": "f2db2102cbc14c76",
-   "publishedAt": "2027-01-01T00:35:03.320Z",
-   "file": "news-ticker/8455-2027.json"
   }
  ]
 }
