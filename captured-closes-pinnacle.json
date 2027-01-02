@@ -1,30 +1,30 @@
 {
- "generatedAt": "2027-01-02T08:11:21.932Z",
+ "generatedAt": "2027-01-02T08:40:59.416Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "237b7bcdb2c08d6b42571dd28956f8969c906c51",
-  "at": "2027-01-02T08:02:47Z"
+  "commit": "b4b850a9af942349c5dc10b81cd859e17f563925",
+  "at": "2027-01-02T08:32:57Z"
  },
- "commitsScanned": 7489,
+ "commitsScanned": 7492,
  "lastRun": {
-  "from": "2027-01-02T07:32:56Z",
-  "snapshots": 5,
-  "added": 0,
+  "from": "2027-01-02T08:02:47Z",
+  "snapshots": 4,
+  "added": 1,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
-  "series": 20,
-  "kept": 7,
+  "series": 22,
+  "kept": 8,
   "bySource": {
-   "first-point": 6,
+   "first-point": 7,
    "bet105-switch": 1
   },
   "byBook": {
-   "Pinnacle +30s": 7
+   "Pinnacle +30s": 8
   },
   "dropped": {
-   "noStart": 13
+   "noStart": 14
   }
  },
  "stats": {
@@ -17172,6 +17172,28 @@
    "o2": 1.769,
    "oAt": "2026-12-27T10:28:12.385Z",
    "winner": null
+  },
+  {
+   "eventKey": 12187959,
+   "date": "2027-01-02",
+   "p1Key": 8926,
+   "p2Key": 3316,
+   "p1Name": "T. Droguet",
+   "p2Name": "P. Sekulic",
+   "p1": 1.256,
+   "p2": 4.04,
+   "at": "2027-01-01T22:10:48.549Z",
+   "trueStart": "2027-01-02T07:59:47.000Z",
+   "startSource": "first-point",
+   "book": "Pinnacle +30s",
+   "round": "ATP Brisbane - Semi-finals",
+   "qualifying": true,
+   "event": "ATP Brisbane",
+   "o1": 1.39,
+   "o2": 3.28,
+   "oAt": "2027-01-01T15:30:51.840Z",
+   "winner": null,
+   "seenAt": "2027-01-01T23:45:00.000Z"
   },
   {
    "eventKey": 12187960,
