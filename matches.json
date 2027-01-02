@@ -15,7 +15,7 @@
       "p1": 1.53,
       "p2": 2.5,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -23,10 +23,10 @@
         "bookmaker": "Pncl"
       },
       "p2": {
-        "price": 2.55,
+        "price": 2.56,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -2481,7 +2481,7 @@
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -2614,55 +2614,55 @@
       "WilliamHill": {
         "p1": 1.57,
         "p2": 2.38,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "bet365": {
         "p1": 1.53,
         "p2": 2.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T22:56:54.547Z"
       },
       "Marathon": {
-        "p1": 1.55,
-        "p2": 2.43,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T04:53:19.912Z"
+        "p1": 1.54,
+        "p2": 2.46,
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T07:40:35.959Z"
       },
       "Betfair": {
         "p1": 1.53,
         "p2": 2.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T22:56:54.547Z"
       },
       "BetVictor": {
         "p1": 1.53,
         "p2": 2.38,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "Pncl": {
         "p1": 1.58,
-        "p2": 2.55,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T05:23:36.041Z"
+        "p2": 2.56,
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T07:40:35.959Z"
       },
       "Sbo": {
         "p1": 1.5,
         "p2": 2.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "1xBet": {
-        "p1": 1.57,
-        "p2": 2.4,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T04:53:19.912Z"
+        "p1": 1.56,
+        "p2": 2.43,
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T07:40:35.959Z"
       },
       "Betano": {
         "p1": 1.55,
         "p2": 2.45,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T04:53:19.912Z"
       }
     },
@@ -2714,6 +2714,30 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-02T08:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": {
+        "p1": 1.53,
+        "p2": 2.5,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -2732,18 +2756,18 @@
       "p1": 1.11,
       "p2": 6.5,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 1.14,
-        "bookmaker": "Betano"
+        "price": 1.13,
+        "bookmaker": "Betfair"
       },
       "p2": {
         "price": 6.89,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -4507,25 +4531,25 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -4652,56 +4676,56 @@
       "WilliamHill": {
         "p1": 1.12,
         "p2": 6,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "bet365": {
         "p1": 1.11,
         "p2": 6.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Marathon": {
         "p1": 1.12,
         "p2": 6.1,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T22:56:54.547Z"
       },
       "Betfair": {
         "p1": 1.13,
         "p2": 6,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "BetVictor": {
         "p1": 1.12,
         "p2": 5.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Pncl": {
         "p1": 1.13,
         "p2": 6.89,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "Sbo": {
         "p1": 1.09,
         "p2": 5.34,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "1xBet": {
         "p1": 1.12,
         "p2": 6.1,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T22:56:54.547Z"
       },
       "Betano": {
-        "p1": 1.14,
-        "p2": 5.9,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T22:56:54.547Z"
+        "p1": 1.12,
+        "p2": 6.3,
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T07:40:35.959Z"
       }
     },
     "pinnacleOpen": {
@@ -4752,13 +4776,54 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-02T10:30:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 1.1269586179188429,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-30T00:01:16.455+00:00",
+          "nowTs": "2026-12-31T23:41:43.092+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2026-12-30T11:04:51+00:00"
+        },
+        "p2": {
+          "open": 6.910405785456006,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-30T00:01:16.455+00:00",
+          "nowTs": "2026-12-31T23:41:43.092+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2026-12-30T11:04:51+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
     "id": "upcoming-12187959",
     "day": "today",
     "date": "2027-01-02",
-    "time": "08:20",
+    "time": "08:40",
     "p1": "T. Droguet",
     "p2": "P. Sekulic",
     "tour": "ATP Brisbane",
@@ -4770,7 +4835,7 @@
       "p1": 1.25,
       "p2": 3.75,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -4781,7 +4846,7 @@
         "price": 4.13,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -6714,7 +6779,7 @@
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -6841,55 +6906,55 @@
       "WilliamHill": {
         "p1": 1.29,
         "p2": 3.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "bet365": {
         "p1": 1.25,
         "p2": 3.75,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T03:19:22.276Z"
       },
       "Marathon": {
         "p1": 1.24,
         "p2": 3.56,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Betfair": {
         "p1": 1.25,
         "p2": 3.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T04:53:19.912Z"
       },
       "BetVictor": {
         "p1": 1.25,
         "p2": 3.6,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-01T21:04:40.482Z"
       },
       "Pncl": {
         "p1": 1.26,
         "p2": 4.13,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T03:19:22.276Z"
       },
       "Sbo": {
         "p1": 1.21,
         "p2": 3.77,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.959Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "1xBet": {
         "p1": 1.24,
         "p2": 3.64,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T04:53:19.912Z"
       },
       "Betano": {
         "p1": 1.27,
         "p2": 3.55,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.959Z",
         "since": "2027-01-02T04:10:45.821Z"
       }
     },
@@ -6941,6 +7006,60 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-02T07:40:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": {
+        "p1": 1.254519887505022,
+        "p2": 4.128163921253516,
+        "book": "bet105",
+        "at": "2027-01-02T07:10:24.368+00:00",
+        "src": "ocs"
+      },
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 1.371032543190036,
+          "now": 1.254519887505022,
+          "close": null,
+          "openTs": "2027-01-01T15:30:26.728+00:00",
+          "nowTs": "2027-01-02T07:10:24.368+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2027-01-01T15:47:53+00:00"
+        },
+        "p2": {
+          "open": 3.1739654479710726,
+          "now": 4.128163921253516,
+          "close": null,
+          "openTs": "2027-01-01T15:30:26.728+00:00",
+          "nowTs": "2027-01-02T07:10:24.368+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2027-01-01T15:47:53+00:00"
+        }
+      },
+      "move": {
+        "who": "p1",
+        "o": 1.371032543190036,
+        "c": 1.254519887505022,
+        "v": -8.8,
+        "score": 30.3,
+        "text": "−8.8%"
+      },
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -6959,7 +7078,7 @@
       "p1": 2.2,
       "p2": 1.61,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -6970,7 +7089,7 @@
         "price": 1.67,
         "bookmaker": "WilliamHill"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -8756,59 +8875,59 @@
         "p1": {
           "matchCount": 17,
           "stats": {
-            "Service:Aces": 9.5,
+            "Service:Aces": 9.7,
             "Service:Double Faults": 2.5,
-            "Service:1st Serve Points Won": 78.5,
-            "Service:2nd Serve Points Won": 43.1,
-            "Service:Break Points Saved": 67.1,
+            "Service:1st Serve Points Won": 78.3,
+            "Service:2nd Serve Points Won": 42.9,
+            "Service:Break Points Saved": 65.9,
             "Return:Break Points Converted": 38.3,
             "Points:Winners": 23,
             "Points:Unforced Errors": 23.3,
-            "Points:Service Points Won": 67,
-            "Points:Return Points Won": 33.9,
-            "Points:Total Points Won": 51.2
+            "Points:Service Points Won": 66.7,
+            "Points:Return Points Won": 33.7,
+            "Points:Total Points Won": 50.9
           },
           "samples": {
             "Service:Aces": 17,
             "Service:Double Faults": 17,
-            "Service:1st Serve Points Won": 796,
-            "Service:2nd Serve Points Won": 385,
-            "Service:Break Points Saved": 82,
+            "Service:1st Serve Points Won": 806,
+            "Service:2nd Serve Points Won": 392,
+            "Service:Break Points Saved": 85,
             "Return:Break Points Converted": 60,
             "Points:Winners": 13,
             "Points:Unforced Errors": 13,
-            "Points:Service Points Won": 1182,
-            "Points:Return Points Won": 1085,
-            "Points:Total Points Won": 2267
+            "Points:Service Points Won": 1197,
+            "Points:Return Points Won": 1099,
+            "Points:Total Points Won": 2296
           }
         },
         "p2": {
           "matchCount": 28,
           "stats": {
-            "Service:Aces": 10,
-            "Service:Double Faults": 3.9,
-            "Service:1st Serve Points Won": 73.9,
-            "Service:2nd Serve Points Won": 51.1,
+            "Service:Aces": 10.2,
+            "Service:Double Faults": 4,
+            "Service:1st Serve Points Won": 74,
+            "Service:2nd Serve Points Won": 51.2,
             "Service:Break Points Saved": 68.8,
-            "Return:Break Points Converted": 37.6,
+            "Return:Break Points Converted": 38.3,
             "Points:Winners": 35.6,
             "Points:Unforced Errors": 35.4,
-            "Points:Service Points Won": 64.3,
-            "Points:Return Points Won": 34.6,
-            "Points:Total Points Won": 49.4
+            "Points:Service Points Won": 64.4,
+            "Points:Return Points Won": 34.7,
+            "Points:Total Points Won": 49.5
           },
           "samples": {
             "Service:Aces": 28,
             "Service:Double Faults": 28,
-            "Service:1st Serve Points Won": 1431,
-            "Service:2nd Serve Points Won": 987,
+            "Service:1st Serve Points Won": 1441,
+            "Service:2nd Serve Points Won": 991,
             "Service:Break Points Saved": 138,
-            "Return:Break Points Converted": 125,
+            "Return:Break Points Converted": 128,
             "Points:Winners": 22,
             "Points:Unforced Errors": 22,
-            "Points:Service Points Won": 2426,
-            "Points:Return Points Won": 2444,
-            "Points:Total Points Won": 4870
+            "Points:Service Points Won": 2440,
+            "Points:Return Points Won": 2459,
+            "Points:Total Points Won": 4899
           }
         }
       },
@@ -8816,59 +8935,59 @@
         "p1": {
           "matchCount": 11,
           "stats": {
-            "Service:Aces": 10.2,
+            "Service:Aces": 10.5,
             "Service:Double Faults": 1.9,
-            "Service:1st Serve Points Won": 78.4,
-            "Service:2nd Serve Points Won": 40.8,
-            "Service:Break Points Saved": 68,
+            "Service:1st Serve Points Won": 78.1,
+            "Service:2nd Serve Points Won": 40.4,
+            "Service:Break Points Saved": 66,
             "Return:Break Points Converted": 39,
             "Points:Winners": 23.4,
             "Points:Unforced Errors": 23.6,
-            "Points:Service Points Won": 67.4,
-            "Points:Return Points Won": 34.5,
-            "Points:Total Points Won": 51.7
+            "Points:Service Points Won": 66.8,
+            "Points:Return Points Won": 34.1,
+            "Points:Total Points Won": 51.2
           },
           "samples": {
             "Service:Aces": 11,
             "Service:Double Faults": 11,
-            "Service:1st Serve Points Won": 533,
-            "Service:2nd Serve Points Won": 223,
-            "Service:Break Points Saved": 50,
+            "Service:1st Serve Points Won": 543,
+            "Service:2nd Serve Points Won": 230,
+            "Service:Break Points Saved": 53,
             "Return:Break Points Converted": 41,
             "Points:Winners": 7,
             "Points:Unforced Errors": 7,
-            "Points:Service Points Won": 757,
-            "Points:Return Points Won": 690,
-            "Points:Total Points Won": 1447
+            "Points:Service Points Won": 772,
+            "Points:Return Points Won": 704,
+            "Points:Total Points Won": 1476
           }
         },
         "p2": {
           "matchCount": 13,
           "stats": {
-            "Service:Aces": 11.8,
-            "Service:Double Faults": 4,
-            "Service:1st Serve Points Won": 74,
-            "Service:2nd Serve Points Won": 51.6,
+            "Service:Aces": 12.2,
+            "Service:Double Faults": 4.1,
+            "Service:1st Serve Points Won": 74.2,
+            "Service:2nd Serve Points Won": 51.8,
             "Service:Break Points Saved": 70.7,
-            "Return:Break Points Converted": 37.2,
+            "Return:Break Points Converted": 38.3,
             "Points:Winners": 31.2,
             "Points:Unforced Errors": 30.8,
-            "Points:Service Points Won": 64.4,
-            "Points:Return Points Won": 34.9,
-            "Points:Total Points Won": 49.9
+            "Points:Service Points Won": 64.7,
+            "Points:Return Points Won": 35.3,
+            "Points:Total Points Won": 50.2
           },
           "samples": {
             "Service:Aces": 13,
             "Service:Double Faults": 13,
-            "Service:1st Serve Points Won": 607,
-            "Service:2nd Serve Points Won": 405,
+            "Service:1st Serve Points Won": 617,
+            "Service:2nd Serve Points Won": 409,
             "Service:Break Points Saved": 82,
-            "Return:Break Points Converted": 78,
+            "Return:Break Points Converted": 81,
             "Points:Winners": 9,
             "Points:Unforced Errors": 9,
-            "Points:Service Points Won": 1021,
-            "Points:Return Points Won": 991,
-            "Points:Total Points Won": 2012
+            "Points:Service Points Won": 1035,
+            "Points:Return Points Won": 1006,
+            "Points:Total Points Won": 2041
           }
         }
       },
@@ -9036,15 +9155,20 @@
       ]
     },
     "live": true,
-    "liveStatus": "Set 1",
+    "liveStatus": "Set 2",
     "liveScore": [
       {
         "set": 1,
-        "p1": 3,
-        "p2": 3
+        "p1": 4,
+        "p2": 6
+      },
+      {
+        "set": 2,
+        "p1": 0,
+        "p2": 2
       }
     ],
-    "liveGameScore": "0 - 15",
+    "liveGameScore": "15 - 0",
     "liveServer": "p1",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/377_b-gojo.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/767_o-virtanen.jpg",
@@ -9719,55 +9843,55 @@
       "WilliamHill": {
         "p1": 2.1,
         "p2": 1.67,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "bet365": {
         "p1": 2.2,
         "p2": 1.61,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Marathon": {
         "p1": 2.13,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Betfair": {
         "p1": 2.2,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "BetVictor": {
         "p1": 2.2,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Pncl": {
         "p1": 2.28,
         "p2": 1.67,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T03:19:22.276Z"
       },
       "Sbo": {
         "p1": 2.16,
         "p2": 1.63,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "1xBet": {
         "p1": 2.13,
         "p2": 1.64,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Betano": {
         "p1": 2.15,
         "p2": 1.65,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       }
     },
@@ -9819,6 +9943,47 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "live",
+      "start": "2027-01-02T07:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": "2027-01-02T06:58:50+00:00",
+        "p1": {
+          "open": 2.420650863800723,
+          "now": null,
+          "close": 2.239855363599839,
+          "openTs": "2027-01-01T15:20:33.933+00:00",
+          "nowTs": null,
+          "closeTs": "2027-01-02T06:58:50+00:00",
+          "nowObs": null,
+          "openObs": "2027-01-01T15:22:31+00:00"
+        },
+        "p2": {
+          "open": 1.5920048212133386,
+          "now": null,
+          "close": 1.6874246685415828,
+          "openTs": "2027-01-01T15:20:33.933+00:00",
+          "nowTs": null,
+          "closeTs": "2027-01-02T06:58:50+00:00",
+          "nowObs": null,
+          "openObs": "2027-01-01T15:22:31+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -9837,7 +10002,7 @@
       "p1": 3.75,
       "p2": 1.25,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -9848,7 +10013,7 @@
         "price": 1.33,
         "bookmaker": "WilliamHill"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -11155,10 +11320,10 @@
         "p1": {
           "matchCount": 41,
           "stats": {
-            "Service:Aces": 6.1,
+            "Service:Aces": 6.2,
             "Service:Double Faults": 3,
             "Service:1st Serve Points Won": 73.4,
-            "Service:2nd Serve Points Won": 53.1,
+            "Service:2nd Serve Points Won": 53.2,
             "Service:Break Points Saved": 60.1,
             "Return:Break Points Converted": 39.4,
             "Points:Winners": 27.5,
@@ -11170,44 +11335,44 @@
           "samples": {
             "Service:Aces": 41,
             "Service:Double Faults": 41,
-            "Service:1st Serve Points Won": 1670,
-            "Service:2nd Serve Points Won": 1262,
+            "Service:1st Serve Points Won": 1683,
+            "Service:2nd Serve Points Won": 1268,
             "Service:Break Points Saved": 213,
             "Return:Break Points Converted": 216,
             "Points:Winners": 30,
             "Points:Unforced Errors": 30,
-            "Points:Service Points Won": 2923,
-            "Points:Return Points Won": 2931,
-            "Points:Total Points Won": 5854
+            "Points:Service Points Won": 2942,
+            "Points:Return Points Won": 2946,
+            "Points:Total Points Won": 5888
           }
         },
         "p2": {
           "matchCount": 24,
           "stats": {
-            "Service:Aces": 5.9,
+            "Service:Aces": 6,
             "Service:Double Faults": 4.2,
-            "Service:1st Serve Points Won": 73.8,
-            "Service:2nd Serve Points Won": 53,
+            "Service:1st Serve Points Won": 74,
+            "Service:2nd Serve Points Won": 53.1,
             "Service:Break Points Saved": 71.4,
             "Return:Break Points Converted": 37.1,
             "Points:Winners": 31.3,
             "Points:Unforced Errors": 28.1,
-            "Points:Service Points Won": 64.6,
-            "Points:Return Points Won": 36.2,
+            "Points:Service Points Won": 64.7,
+            "Points:Return Points Won": 36.1,
             "Points:Total Points Won": 50.7
           },
           "samples": {
             "Service:Aces": 24,
             "Service:Double Faults": 24,
-            "Service:1st Serve Points Won": 1106,
-            "Service:2nd Serve Points Won": 877,
+            "Service:1st Serve Points Won": 1121,
+            "Service:2nd Serve Points Won": 882,
             "Service:Break Points Saved": 133,
             "Return:Break Points Converted": 140,
             "Points:Winners": 21,
             "Points:Unforced Errors": 21,
-            "Points:Service Points Won": 1990,
-            "Points:Return Points Won": 1918,
-            "Points:Total Points Won": 3908
+            "Points:Service Points Won": 2005,
+            "Points:Return Points Won": 1937,
+            "Points:Total Points Won": 3942
           }
         }
       },
@@ -11215,59 +11380,59 @@
         "p1": {
           "matchCount": 32,
           "stats": {
-            "Service:Aces": 5.8,
+            "Service:Aces": 5.9,
             "Service:Double Faults": 2.9,
             "Service:1st Serve Points Won": 71.7,
-            "Service:2nd Serve Points Won": 52.5,
+            "Service:2nd Serve Points Won": 52.6,
             "Service:Break Points Saved": 59.9,
             "Return:Break Points Converted": 40.3,
             "Points:Winners": 26.2,
             "Points:Unforced Errors": 29.3,
-            "Points:Service Points Won": 63.4,
-            "Points:Return Points Won": 34.9,
+            "Points:Service Points Won": 63.5,
+            "Points:Return Points Won": 34.8,
             "Points:Total Points Won": 49.4
           },
           "samples": {
             "Service:Aces": 32,
             "Service:Double Faults": 32,
-            "Service:1st Serve Points Won": 1268,
-            "Service:2nd Serve Points Won": 947,
+            "Service:1st Serve Points Won": 1281,
+            "Service:2nd Serve Points Won": 953,
             "Service:Break Points Saved": 167,
             "Return:Break Points Converted": 159,
             "Points:Winners": 23,
             "Points:Unforced Errors": 23,
-            "Points:Service Points Won": 2216,
-            "Points:Return Points Won": 2143,
-            "Points:Total Points Won": 4359
+            "Points:Service Points Won": 2235,
+            "Points:Return Points Won": 2158,
+            "Points:Total Points Won": 4393
           }
         },
         "p2": {
           "matchCount": 17,
           "stats": {
-            "Service:Aces": 7,
+            "Service:Aces": 7.1,
             "Service:Double Faults": 4.2,
-            "Service:1st Serve Points Won": 75.1,
+            "Service:1st Serve Points Won": 75.3,
             "Service:2nd Serve Points Won": 53.6,
             "Service:Break Points Saved": 73.6,
             "Return:Break Points Converted": 34.6,
             "Points:Winners": 31.6,
             "Points:Unforced Errors": 26.7,
-            "Points:Service Points Won": 65.6,
-            "Points:Return Points Won": 36,
+            "Points:Service Points Won": 65.7,
+            "Points:Return Points Won": 35.8,
             "Points:Total Points Won": 50.9
           },
           "samples": {
             "Service:Aces": 17,
             "Service:Double Faults": 17,
-            "Service:1st Serve Points Won": 746,
-            "Service:2nd Serve Points Won": 599,
+            "Service:1st Serve Points Won": 761,
+            "Service:2nd Serve Points Won": 604,
             "Service:Break Points Saved": 91,
             "Return:Break Points Converted": 104,
             "Points:Winners": 14,
             "Points:Unforced Errors": 14,
-            "Points:Service Points Won": 1350,
-            "Points:Return Points Won": 1326,
-            "Points:Total Points Won": 2676
+            "Points:Service Points Won": 1365,
+            "Points:Return Points Won": 1345,
+            "Points:Total Points Won": 2710
           }
         }
       },
@@ -11439,12 +11604,12 @@
     "liveScore": [
       {
         "set": 1,
-        "p1": 0,
-        "p2": 3
+        "p1": 3,
+        "p2": 5
       }
     ],
-    "liveGameScore": "40 - 0",
-    "liveServer": "p1",
+    "liveGameScore": "40 - 40",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/9608_s-shimabukuro.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/15270_n-basavareddy.jpg",
     "tournamentKey": "1804",
@@ -11978,56 +12143,56 @@
       "WilliamHill": {
         "p1": 3.25,
         "p2": 1.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "bet365": {
         "p1": 3.75,
         "p2": 1.25,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Marathon": {
         "p1": 3.26,
         "p2": 1.28,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Betfair": {
         "p1": 3.2,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T21:04:40.482Z"
       },
       "BetVictor": {
         "p1": 3.2,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Pncl": {
         "p1": 3.48,
         "p2": 1.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Sbo": {
         "p1": 3.22,
         "p2": 1.28,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "1xBet": {
         "p1": 3.27,
         "p2": 1.29,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       },
       "Betano": {
         "p1": 3.4,
         "p2": 1.29,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.962Z"
       }
     },
     "pinnacleOpen": {
@@ -12078,6 +12243,47 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "live",
+      "start": "2027-01-02T07:05:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": "2027-01-02T07:02:50+00:00",
+        "p1": {
+          "open": 3.776617115307352,
+          "now": null,
+          "close": 3.4752912816392123,
+          "openTs": "2027-01-01T15:29:23.012+00:00",
+          "nowTs": null,
+          "closeTs": "2027-01-02T07:02:50+00:00",
+          "nowObs": null,
+          "openObs": "2027-01-01T15:47:53+00:00"
+        },
+        "p2": {
+          "open": 1.2836480514262756,
+          "now": null,
+          "close": 1.3308557653676174,
+          "openTs": "2027-01-01T15:29:23.012+00:00",
+          "nowTs": null,
+          "closeTs": "2027-01-02T07:02:50+00:00",
+          "nowObs": null,
+          "openObs": "2027-01-01T15:47:53+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -12096,7 +12302,7 @@
       "p1": 1.57,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -12107,7 +12313,7 @@
         "price": 2.47,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -13952,19 +14158,19 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -14033,7 +14239,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -14097,55 +14303,55 @@
       "WilliamHill": {
         "p1": 1.57,
         "p2": 2.38,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T05:23:36.041Z"
       },
       "bet365": {
         "p1": 1.57,
         "p2": 2.37,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Marathon": {
         "p1": 1.57,
         "p2": 2.39,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T19:24:20.784Z"
       },
       "Betfair": {
         "p1": 1.57,
         "p2": 2.38,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T13:04:48.604Z"
       },
       "BetVictor": {
         "p1": 1.53,
         "p2": 2.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T14:53:45.782Z"
       },
       "Pncl": {
         "p1": 1.61,
         "p2": 2.47,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "Sbo": {
         "p1": 1.53,
         "p2": 2.26,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T14:53:45.782Z"
       },
       "1xBet": {
         "p1": 1.59,
         "p2": 2.36,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "Betano": {
         "p1": 1.6,
         "p2": 2.37,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       }
     },
@@ -14197,6 +14403,47 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-02T23:30:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 1.6783848935315386,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-28T00:34:50.587+00:00",
+          "nowTs": "2026-12-31T23:37:03.281+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2026-12-30T23:33:04+00:00"
+        },
+        "p2": {
+          "open": 2.3101647247890718,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-28T00:34:50.587+00:00",
+          "nowTs": "2026-12-31T23:37:03.281+00:00",
+          "closeTs": null,
+          "nowObs": "2027-01-02T07:19:36+00:00",
+          "openObs": "2026-12-30T23:33:04+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -14215,7 +14462,7 @@
       "p1": 2.2,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -14226,7 +14473,7 @@
         "price": 1.79,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -16582,25 +16829,25 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -16722,49 +16969,49 @@
       "Sbo": {
         "p1": 2.05,
         "p2": 1.68,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T00:34:30.317Z"
       },
       "bet365": {
         "p1": 2.2,
         "p2": 1.66,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "Marathon": {
         "p1": 2.14,
         "p2": 1.7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "Betfair": {
         "p1": 2.1,
         "p2": 1.73,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "Pncl": {
         "p1": 2.15,
         "p2": 1.79,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "1xBet": {
         "p1": 2.12,
         "p2": 1.72,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "Betano": {
         "p1": 2.12,
         "p2": 1.72,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "WilliamHill": {
         "p1": 2.1,
         "p2": 1.73,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:53:19.913Z"
       }
     },
@@ -16816,6 +17063,30 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": null,
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": null,
+      "quote": {
+        "p1": 2.2,
+        "p2": 1.66,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -18341,28 +18612,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -18453,6 +18724,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T08:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -20342,28 +20631,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -20454,6 +20743,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T10:30:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -20472,7 +20779,7 @@
       "p1": 1.33,
       "p2": 3.4,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -20483,7 +20790,7 @@
         "price": 3.53,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -22550,20 +22857,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -22632,7 +22939,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -22684,57 +22991,57 @@
       "BetVictor": {
         "p1": 1.3,
         "p2": 3.2,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.3,
         "p2": 3.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T20:15:44.645Z"
       },
       "bet365": {
         "p1": 1.33,
         "p2": 3.4,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T20:15:44.645Z"
       },
       "Marathon": {
         "p1": 1.3,
         "p2": 3.48,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       },
       "Sbo": {
         "p1": 1.28,
         "p2": 3.08,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T20:15:44.645Z"
       },
       "1xBet": {
         "p1": 1.32,
         "p2": 3.53,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       },
       "Betano": {
         "p1": 1.35,
         "p2": 3.25,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T00:34:30.317Z"
       },
       "Betfair": {
         "p1": 1.3,
         "p2": 3.4,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T20:15:44.645Z"
       },
       "BetVictor": {
         "p1": 1.3,
         "p2": 3.2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -22766,6 +23073,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.33,
+        "p2": 3.4,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.25,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:41+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:41+00:00"
+        },
+        "p2": {
+          "open": 4,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:41+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:41+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -22784,7 +23138,7 @@
       "p1": 3.5,
       "p2": 1.3,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -22795,7 +23149,7 @@
         "price": 1.34,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -24051,20 +24405,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -24133,7 +24487,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -24187,43 +24541,43 @@
       "WilliamHill": {
         "p1": 3.3,
         "p2": 1.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T12:08:23.887Z"
       },
       "bet365": {
         "p1": 3.5,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T12:08:23.887Z"
       },
       "Marathon": {
         "p1": 3.34,
         "p2": 1.32,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:10:45.821Z"
       },
       "Betfair": {
         "p1": 3.25,
         "p2": 1.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T21:59:05.990Z"
       },
       "Sbo": {
         "p1": 3.17,
         "p2": 1.27,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T18:32:36.335Z"
       },
       "1xBet": {
         "p1": 3.38,
         "p2": 1.34,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:10:45.821Z"
       },
       "Betano": {
         "p1": 3.4,
         "p2": 1.32,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:10:45.821Z"
       }
     },
@@ -24244,6 +24598,53 @@
         "surface": null,
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T04:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 3.5,
+        "p2": 1.3,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 3,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:43+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:43+00:00"
+        },
+        "p2": {
+          "open": 1.4,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:43+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:43+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -24262,7 +24663,7 @@
       "p1": 2.1,
       "p2": 1.72,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -24273,7 +24674,7 @@
         "price": 1.78,
         "bookmaker": "Betano"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -27175,20 +27576,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -27257,7 +27658,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -27309,57 +27710,57 @@
       "BetVictor": {
         "p1": 2.05,
         "p2": 1.7,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 2.1,
         "p2": 1.73,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 2.1,
         "p2": 1.72,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 2.11,
         "p2": 1.72,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       },
       "Sbo": {
         "p1": 2.05,
         "p2": 1.68,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       },
       "1xBet": {
         "p1": 2.14,
         "p2": 1.74,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       },
       "Betano": {
         "p1": 2.05,
         "p2": 1.78,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T20:15:44.645Z"
       },
       "Betfair": {
         "p1": 2.1,
         "p2": 1.73,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
         "p1": 2.05,
         "p2": 1.7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -27391,6 +27792,30 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 2.1,
+        "p2": 1.72,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -27409,18 +27834,18 @@
       "p1": 1.14,
       "p2": 5.5,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 1.19,
-        "bookmaker": "Betano"
-      },
-      "p2": {
-        "price": 5.63,
+        "price": 1.16,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "p2": {
+        "price": 5.68,
+        "bookmaker": "1xBet"
+      },
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -29902,20 +30327,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -29984,7 +30409,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -30036,57 +30461,57 @@
       "BetVictor": {
         "p1": 1.14,
         "p2": 5,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.14,
         "p2": 5.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T12:08:23.887Z"
       },
       "bet365": {
         "p1": 1.14,
         "p2": 5.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
-        "p1": 1.14,
-        "p2": 5.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T01:30:47.508Z"
+        "p1": 1.15,
+        "p2": 5.45,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Sbo": {
-        "p1": 1.13,
+        "p1": 1.12,
         "p2": 4.7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "1xBet": {
         "p1": 1.16,
-        "p2": 5.63,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T04:10:45.821Z"
+        "p2": 5.68,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betano": {
-        "p1": 1.19,
-        "p2": 4.8,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T13:57:35.269Z"
+        "p1": 1.16,
+        "p2": 5.4,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betfair": {
         "p1": 1.14,
         "p2": 5.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
         "p1": 1.14,
         "p2": 5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -30118,6 +30543,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.14,
+        "p2": 5.5,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.14,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:47+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:47+00:00"
+        },
+        "p2": {
+          "open": 5.5,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:47+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:47+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -30136,7 +30608,7 @@
       "p1": 1.8,
       "p2": 2,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -30147,7 +30619,7 @@
         "price": 2.05,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -32963,20 +33435,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -33045,7 +33517,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -33097,57 +33569,57 @@
       "BetVictor": {
         "p1": 1.75,
         "p2": 1.95,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.8,
         "p2": 2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 1.8,
         "p2": 2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 1.78,
         "p2": 2.02,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T03:19:22.276Z"
       },
       "Sbo": {
         "p1": 1.75,
         "p2": 1.98,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "1xBet": {
         "p1": 1.81,
         "p2": 2.05,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T03:19:22.276Z"
       },
       "Betano": {
         "p1": 1.78,
         "p2": 2.05,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Betfair": {
         "p1": 1.8,
         "p2": 2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
         "p1": 1.75,
         "p2": 1.95,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -33179,6 +33651,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.8,
+        "p2": 2,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.8,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:50+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:50+00:00"
+        },
+        "p2": {
+          "open": 2,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:50+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:50+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -33197,7 +33716,7 @@
       "p1": 1.44,
       "p2": 2.75,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -33205,10 +33724,10 @@
         "bookmaker": "Betfair"
       },
       "p2": {
-        "price": 2.84,
+        "price": 2.88,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -35121,20 +35640,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -35203,7 +35722,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -35255,57 +35774,57 @@
       "BetVictor": {
         "p1": 1.4,
         "p2": 2.75,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.44,
         "p2": 2.75,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "bet365": {
         "p1": 1.44,
         "p2": 2.75,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "Marathon": {
-        "p1": 1.43,
-        "p2": 2.8,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "p1": 1.42,
+        "p2": 2.84,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Sbo": {
         "p1": 1.38,
         "p2": 2.63,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "1xBet": {
-        "p1": 1.45,
-        "p2": 2.84,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "p1": 1.44,
+        "p2": 2.88,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betano": {
         "p1": 1.44,
         "p2": 2.8,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T02:27:01.343Z"
       },
       "Betfair": {
         "p1": 1.53,
         "p2": 2.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:10:45.821Z"
       },
       "BetVictor": {
         "p1": 1.4,
         "p2": 2.75,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -35337,6 +35856,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.44,
+        "p2": 2.75,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.4,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:52+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:52+00:00"
+        },
+        "p2": {
+          "open": 3,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:52+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:52+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -35355,7 +35921,7 @@
       "p1": 2.2,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -35366,7 +35932,7 @@
         "price": 1.67,
         "bookmaker": "WilliamHill"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -37014,20 +37580,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -37096,7 +37662,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -37148,57 +37714,57 @@
       "BetVictor": {
         "p1": 2.2,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 2.2,
         "p2": 1.67,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 2.2,
         "p2": 1.66,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 2.24,
         "p2": 1.64,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "Sbo": {
         "p1": 2.12,
         "p2": 1.63,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "1xBet": {
         "p1": 2.27,
         "p2": 1.66,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "Betano": {
         "p1": 2.2,
         "p2": 1.67,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Betfair": {
         "p1": 2.25,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
         "p1": 2.2,
         "p2": 1.62,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -37230,6 +37796,30 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 2.2,
+        "p2": 1.66,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -37248,7 +37838,7 @@
       "p1": 1.22,
       "p2": 4.33,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -37259,7 +37849,7 @@
         "price": 4.33,
         "bookmaker": "bet365"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -40099,20 +40689,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -40181,7 +40771,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -40233,57 +40823,57 @@
       "BetVictor": {
         "p1": 1.22,
         "p2": 3.75,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.22,
         "p2": 4.2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 1.22,
         "p2": 4.33,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 1.23,
         "p2": 4.1,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T11:16:14.089Z"
       },
       "Sbo": {
         "p1": 1.2,
         "p2": 3.7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "1xBet": {
         "p1": 1.25,
         "p2": 4.16,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T11:16:14.089Z"
       },
       "Betano": {
-        "p1": 1.24,
-        "p2": 4.1,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T10:29:25.950Z"
+        "p1": 1.22,
+        "p2": 4.3,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betfair": {
         "p1": 1.22,
         "p2": 4,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
         "p1": 1.22,
         "p2": 3.75,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -40303,6 +40893,53 @@
         "surface": null,
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.22,
+        "p2": 4.33,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.22,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:58+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:58+00:00"
+        },
+        "p2": {
+          "open": 4.33,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:39:58+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:39:58+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -40321,18 +40958,18 @@
       "p1": 3.5,
       "p2": 1.3,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
-        "price": 3.53,
-        "bookmaker": "1xBet"
+        "price": 3.65,
+        "bookmaker": "Betano"
       },
       "p2": {
         "price": 1.32,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -42971,20 +43608,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -43053,7 +43690,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -43105,57 +43742,57 @@
       "BetVictor": {
         "p1": 3.2,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 3.5,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 3.5,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 3.48,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:53:19.913Z"
       },
       "Sbo": {
-        "p1": 3.17,
-        "p2": 1.27,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T07:40:23.426Z"
+        "p1": 3.22,
+        "p2": 1.26,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "1xBet": {
         "p1": 3.53,
         "p2": 1.32,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:53:19.913Z"
       },
       "Betano": {
-        "p1": 3.4,
-        "p2": 1.32,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T07:40:23.426Z"
+        "p1": 3.65,
+        "p2": 1.29,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betfair": {
         "p1": 3.4,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "BetVictor": {
-        "p1": 3.2,
+        "p1": 3.25,
         "p2": 1.3,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       }
     },
     "marketSignal": {
@@ -43187,6 +43824,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 3.5,
+        "p2": 1.3,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 3.5,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:00+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:00+00:00"
+        },
+        "p2": {
+          "open": 1.3,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:00+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:00+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -43205,7 +43889,7 @@
       "p1": 4.33,
       "p2": 1.22,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -43216,7 +43900,7 @@
         "price": 1.25,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -45199,20 +45883,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -45281,7 +45965,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -45333,57 +46017,57 @@
       "BetVictor": {
         "p1": 3.75,
         "p2": 1.22,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 4.2,
         "p2": 1.22,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T10:29:25.950Z"
       },
       "bet365": {
         "p1": 4.33,
         "p2": 1.22,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T07:40:23.426Z"
       },
       "Marathon": {
         "p1": 4.1,
         "p2": 1.23,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T14:53:45.782Z"
       },
       "Sbo": {
-        "p1": 3.7,
-        "p2": 1.2,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-01T21:04:40.482Z"
+        "p1": 3.77,
+        "p2": 1.19,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "1xBet": {
         "p1": 4.16,
         "p2": 1.25,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T14:53:45.782Z"
       },
       "Betano": {
-        "p1": 4.15,
-        "p2": 1.24,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T00:34:30.317Z"
+        "p1": 4.3,
+        "p2": 1.22,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betfair": {
         "p1": 4,
         "p2": 1.22,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T00:34:30.317Z"
       },
       "BetVictor": {
         "p1": 3.75,
         "p2": 1.22,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -45415,6 +46099,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 4.33,
+        "p2": 1.22,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 4.33,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:03+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:03+00:00"
+        },
+        "p2": {
+          "open": 1.22,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:03+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:03+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -45433,7 +46164,7 @@
       "p1": 1.1,
       "p2": 7,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "bestOdds": {
       "p1": {
@@ -45441,10 +46172,10 @@
         "bookmaker": "bet365"
       },
       "p2": {
-        "price": 8,
+        "price": 8.05,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:15.410Z"
+      "seenAt": "2027-01-02T07:38:35.931Z"
     },
     "tournamentRound": "ATP Brisbane - 1/16-finals",
     "qualifying": false,
@@ -47443,20 +48174,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -47525,7 +48256,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -47577,57 +48308,57 @@
       "BetVictor": {
         "p1": 1.08,
         "p2": 6.5,
-        "seenAt": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T06:52:19.963Z"
       }
     },
     "bookNow": {
       "WilliamHill": {
         "p1": 1.08,
         "p2": 7.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "bet365": {
         "p1": 1.1,
         "p2": 7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-01T23:42:44.190Z"
       },
       "Marathon": {
         "p1": 1.08,
         "p2": 7.6,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T04:53:19.913Z"
       },
       "Betfair": {
         "p1": 1.1,
         "p2": 7,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T00:34:30.317Z"
       },
       "Sbo": {
         "p1": 1.08,
         "p2": 5.76,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T01:30:47.508Z"
       },
       "1xBet": {
         "p1": 1.09,
-        "p2": 8,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "p2": 8.05,
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T07:40:35.960Z"
       },
       "Betano": {
         "p1": 1.1,
         "p2": 6.9,
-        "seenAt": "2027-01-02T07:18:58.933Z",
+        "seenAt": "2027-01-02T07:40:35.960Z",
         "since": "2027-01-02T00:34:30.317Z"
       },
       "BetVictor": {
         "p1": 1.08,
         "p2": 6.5,
-        "seenAt": "2027-01-02T07:18:58.933Z",
-        "since": "2027-01-02T07:18:58.933Z"
+        "seenAt": "2027-01-02T07:40:35.960Z",
+        "since": "2027-01-02T06:52:19.963Z"
       }
     },
     "marketSignal": {
@@ -47659,6 +48390,53 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": {
+        "p1": 1.1,
+        "p2": 7,
+        "book": "bet365",
+        "at": null,
+        "src": "feed"
+      },
+      "card": {
+        "book": "bet365",
+        "startTs": null,
+        "p1": {
+          "open": 1.06,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:05+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:05+00:00"
+        },
+        "p2": {
+          "open": 10,
+          "now": null,
+          "close": null,
+          "openTs": "2027-01-01T07:40:05+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2027-01-01T07:40:05+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -49089,20 +49867,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -49171,7 +49949,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -49180,7 +49958,13 @@
       "v": 1,
       "stage": "open",
       "pinnacle": null,
-      "book": null,
+      "book": {
+        "label": "Bet365",
+        "p1": 1.53,
+        "p2": 2.37,
+        "pct": 60.76923076923076,
+        "source": "Bet365 · first recorded price"
+      },
       "tick": null,
       "elo": {
         "overall": {
@@ -49199,6 +49983,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -51512,20 +52314,20 @@
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -51594,7 +52396,7 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           }
         }
       }
@@ -51603,13 +52405,37 @@
       "v": 1,
       "stage": "open",
       "pinnacle": null,
-      "book": null,
+      "book": {
+        "label": "Bet365",
+        "p1": 3.25,
+        "p2": 1.33,
+        "pct": 29.03930131004367,
+        "source": "Bet365 · first recorded price"
+      },
       "tick": null,
       "elo": {
         "overall": null,
         "surface": null,
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -53640,21 +54466,21 @@
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -53745,6 +54571,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -56843,21 +57687,21 @@
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -56948,6 +57792,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T00:00:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -58558,28 +59420,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -58670,6 +59532,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-03T23:30:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -61329,28 +62209,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -61441,6 +62321,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": null,
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -62734,28 +63632,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -62846,6 +63744,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-04T08:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -63994,28 +64910,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -64106,6 +65022,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-04T09:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -66016,28 +66950,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -66119,6 +67053,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-05T01:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -67881,28 +68833,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -67984,6 +68936,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-05T03:30:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -69433,28 +70403,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -69536,6 +70506,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-05T08:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -70553,28 +71541,28 @@
             "source": "Oddspapi",
             "group": "sharp",
             "clock": "book tick",
-            "checkedAt": "2027-01-02T08:00:01.000Z"
+            "checkedAt": "2027-01-02T08:15:00.000Z"
           },
           "Superbet": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -70656,6 +71644,24 @@
         },
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "upcoming",
+      "start": "2027-01-06T01:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": null,
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -70676,7 +71682,7 @@
       "p1": 1.57,
       "p2": 2.37,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:18:05.982Z"
+      "seenAt": "2027-01-02T07:39:36.740Z"
     },
     "bestOdds": {
       "p1": {
@@ -70687,7 +71693,7 @@
         "price": 2.5,
         "bookmaker": "Betfair"
       },
-      "seenAt": "2027-01-02T07:18:05.982Z"
+      "seenAt": "2027-01-02T07:39:36.740Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -73448,7 +74454,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.632,
@@ -73509,6 +74515,74 @@
         },
         "ageDays": 18
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-01T02:10:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 0,
+        "full": 0
+      },
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 1.5749296906388108,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-25T19:56:00.193+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-29T02:04:24+00:00"
+        },
+        "p2": {
+          "open": 2.5411811972679788,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-25T19:56:00.193+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-29T02:04:24+00:00"
+        }
+      },
+      "move": null,
+      "upset": {
+        "upset": false,
+        "close": 1.632,
+        "winner": "D. Prizmic",
+        "loser": "A. Shevchenko"
+      },
+      "journey": {
+        "o1": 1.568,
+        "o2": 2.59,
+        "c1": 1.632,
+        "c2": 2.42,
+        "d1": {
+          "v": 3.8,
+          "dir": "pos",
+          "text": "+3.8%"
+        },
+        "d2": {
+          "v": -6.6,
+          "dir": "neg",
+          "text": "−6.6%"
+        },
+        "mag": 6.6,
+        "moved": true,
+        "toward": "p2"
+      },
+      "right": false
     }
   },
   {
@@ -73529,7 +74603,7 @@
       "p1": 1.33,
       "p2": 3.4,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:18:05.982Z"
+      "seenAt": "2027-01-02T07:39:36.740Z"
     },
     "bestOdds": {
       "p1": {
@@ -73540,7 +74614,7 @@
         "price": 3.66,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:18:05.982Z"
+      "seenAt": "2027-01-02T07:39:36.740Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -76526,7 +77600,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.381,
@@ -76587,6 +77661,51 @@
         },
         "ageDays": 18
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-01T12:00:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": 1,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 1.4564081960626756,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-27T10:27:33.276+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-29T10:33:04+00:00"
+        },
+        "p2": {
+          "open": 2.9228605865809563,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-27T10:27:33.276+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-29T10:33:04+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -76607,7 +77726,7 @@
       "p1": 2.2,
       "p2": 1.66,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -76618,7 +77737,7 @@
         "price": 1.73,
         "bookmaker": "Betfair"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -78863,7 +79982,7 @@
         }
       }
     },
-    "finishedAt": "2027-01-02T07:18:58.846Z",
+    "finishedAt": "2027-01-02T06:52:19.877Z",
     "openingOdds": {
       "p1": 2.2,
       "p2": 1.66,
@@ -78926,7 +80045,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 2.33,
@@ -78987,6 +80106,51 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T04:45:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": 1,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "bet105",
+        "startTs": null,
+        "p1": {
+          "open": 2.2097227802330255,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-27T10:28:24.451+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-30T03:32:06+00:00"
+        },
+        "p2": {
+          "open": 1.732623543591804,
+          "now": null,
+          "close": null,
+          "openTs": "2026-12-27T10:28:24.451+00:00",
+          "nowTs": null,
+          "closeTs": null,
+          "nowObs": null,
+          "openObs": "2026-12-30T03:32:06+00:00"
+        }
+      },
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -79007,7 +80171,7 @@
       "p1": 1.28,
       "p2": 3.5,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -79018,7 +80182,7 @@
         "price": 3.5,
         "bookmaker": "bet365"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -82130,7 +83294,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.358,
@@ -82202,6 +83366,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T02:25:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 0,
+        "full": 0
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T02:24:57+00:00",
+        "p1": {
+          "open": 1.255,
+          "now": null,
+          "close": 1.358,
+          "openTs": "2027-01-01T15:06:59.498Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T02:21:08.837+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 4.059,
+          "now": null,
+          "close": 3.31,
+          "openTs": "2027-01-01T15:06:59.498Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T02:21:08.837+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p2",
+        "o": 4.059,
+        "c": 3.31,
+        "v": -18.5,
+        "score": 18.5,
+        "text": "−18.5%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.358,
+        "winner": "J. Fearnley",
+        "loser": "A. Muller"
+      },
+      "journey": {
+        "o1": 1.255,
+        "o2": 4.059,
+        "c1": 1.358,
+        "c2": 3.31,
+        "d1": {
+          "v": 8.8,
+          "dir": "pos",
+          "text": "+8.8%"
+        },
+        "d2": {
+          "v": -18.5,
+          "dir": "neg",
+          "text": "−18.5%"
+        },
+        "mag": 18.5,
+        "moved": true,
+        "toward": "p2"
+      },
+      "right": false
     }
   },
   {
@@ -82222,7 +83461,7 @@
       "p1": 3.4,
       "p2": 1.3,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -82233,7 +83472,7 @@
         "price": 1.33,
         "bookmaker": "WilliamHill"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -84651,7 +85890,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 3.6,
@@ -84711,6 +85950,81 @@
         "surface": null,
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T02:05:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": null,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T02:04:58+00:00",
+        "p1": {
+          "open": 3.44,
+          "now": null,
+          "close": 3.6,
+          "openTs": "2027-01-01T15:00:11.837Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T02:00:58.073+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 1.328,
+          "now": null,
+          "close": 1.314,
+          "openTs": "2027-01-01T15:00:11.837Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T02:00:58.073+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p2",
+        "o": 1.328,
+        "c": 1.314,
+        "v": -1.5,
+        "score": 1.5,
+        "text": "−1.5%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.314,
+        "winner": "Y. Bu",
+        "loser": "C. Hewitt"
+      },
+      "journey": {
+        "o1": 3.44,
+        "o2": 1.328,
+        "c1": 3.6,
+        "c2": 1.314,
+        "d1": {
+          "v": 4.7,
+          "dir": "pos",
+          "text": "+4.7%"
+        },
+        "d2": {
+          "v": -1.5,
+          "dir": "neg",
+          "text": "−1.5%"
+        },
+        "mag": 4.7,
+        "moved": false,
+        "toward": "p2"
+      },
+      "right": null
     }
   },
   {
@@ -84731,7 +86045,7 @@
       "p1": 1.44,
       "p2": 2.62,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -84742,7 +86056,7 @@
         "price": 3,
         "bookmaker": "Betano"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -88114,7 +89428,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.431,
@@ -88186,6 +89500,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T00:05:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 1,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T00:07:36+00:00",
+        "p1": {
+          "open": 1.534,
+          "now": null,
+          "close": 1.431,
+          "openTs": "2027-01-01T14:56:32.495Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:03:19.793+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 2.55,
+          "now": null,
+          "close": 2.95,
+          "openTs": "2027-01-01T14:56:32.495Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:03:19.793+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p1",
+        "o": 1.534,
+        "c": 1.431,
+        "v": -6.5,
+        "score": 6.5,
+        "text": "−6.5%"
+      },
+      "upset": {
+        "upset": true,
+        "close": 2.95,
+        "winner": "H. Rocha",
+        "loser": "S. Kwon"
+      },
+      "journey": {
+        "o1": 1.534,
+        "o2": 2.55,
+        "c1": 1.431,
+        "c2": 2.95,
+        "d1": {
+          "v": -6.5,
+          "dir": "neg",
+          "text": "−6.5%"
+        },
+        "d2": {
+          "v": 15.7,
+          "dir": "pos",
+          "text": "+15.7%"
+        },
+        "mag": 15.7,
+        "moved": true,
+        "toward": "p1"
+      },
+      "right": false
     }
   },
   {
@@ -88206,7 +89595,7 @@
       "p1": 2.75,
       "p2": 1.4,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -88217,7 +89606,7 @@
         "price": 1.48,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -91222,7 +92611,7 @@
         }
       }
     },
-    "finishedAt": "2027-01-02T07:18:58.846Z",
+    "finishedAt": "2027-01-02T06:52:19.877Z",
     "openingOdds": {
       "p1": 2.62,
       "p2": 1.44,
@@ -91285,7 +92674,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 2.83,
@@ -91357,6 +92746,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T05:25:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 0,
+        "full": 0
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T05:27:32+00:00",
+        "p1": {
+          "open": 2.56,
+          "now": null,
+          "close": 2.83,
+          "openTs": "2027-01-01T15:17:32.720Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:24:05.529+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 1.534,
+          "now": null,
+          "close": 1.458,
+          "openTs": "2027-01-01T15:17:32.720Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:24:05.529+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p2",
+        "o": 1.534,
+        "c": 1.458,
+        "v": -4.6,
+        "score": 4.6,
+        "text": "−4.6%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.458,
+        "winner": "B. Bonzi",
+        "loser": "A. Mayo"
+      },
+      "journey": {
+        "o1": 2.56,
+        "o2": 1.534,
+        "c1": 2.83,
+        "c2": 1.458,
+        "d1": {
+          "v": 10.5,
+          "dir": "pos",
+          "text": "+10.5%"
+        },
+        "d2": {
+          "v": -4.6,
+          "dir": "neg",
+          "text": "−4.6%"
+        },
+        "mag": 10.5,
+        "moved": true,
+        "toward": "p2"
+      },
+      "right": true
     }
   },
   {
@@ -91377,7 +92841,7 @@
       "p1": 1.36,
       "p2": 3,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -91388,7 +92852,7 @@
         "price": 3.61,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -93870,7 +95334,7 @@
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T07:31:00.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -93938,7 +95402,7 @@
         }
       }
     },
-    "finishedAt": "2027-01-02T07:18:58.846Z",
+    "finishedAt": "2027-01-02T07:40:35.867Z",
     "openingOdds": {
       "p1": 1.22,
       "p2": 4,
@@ -94001,7 +95465,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.305,
@@ -94061,6 +95525,81 @@
         "surface": null,
         "ageDays": null
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T05:45:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": null,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T05:43:58+00:00",
+        "p1": {
+          "open": 1.243,
+          "now": null,
+          "close": 1.305,
+          "openTs": "2027-01-01T15:28:33.355Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:39:54.348+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 4.54,
+          "now": null,
+          "close": 3.67,
+          "openTs": "2027-01-01T15:28:33.355Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:39:54.348+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p2",
+        "o": 4.54,
+        "c": 3.67,
+        "v": -19.2,
+        "score": 19.2,
+        "text": "−19.2%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.305,
+        "winner": "E. Quinn",
+        "loser": "C. Hoole"
+      },
+      "journey": {
+        "o1": 1.243,
+        "o2": 4.54,
+        "c1": 1.305,
+        "c2": 3.67,
+        "d1": {
+          "v": 4.8,
+          "dir": "pos",
+          "text": "+4.8%"
+        },
+        "d2": {
+          "v": -19.2,
+          "dir": "neg",
+          "text": "−19.2%"
+        },
+        "mag": 19.2,
+        "moved": true,
+        "toward": "p2"
+      },
+      "right": false
     }
   },
   {
@@ -94081,7 +95620,7 @@
       "p1": 1.28,
       "p2": 3.5,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -94092,7 +95631,7 @@
         "price": 3.51,
         "bookmaker": "Pncl"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -97207,7 +98746,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 1.298,
@@ -97279,6 +98818,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T00:10:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 1,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T00:11:09+00:00",
+        "p1": {
+          "open": 1.321,
+          "now": null,
+          "close": 1.298,
+          "openTs": "2027-01-01T14:57:02.830Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:07:07.996+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 3.49,
+          "now": null,
+          "close": 3.72,
+          "openTs": "2027-01-01T14:57:02.830Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:07:07.996+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p1",
+        "o": 1.321,
+        "c": 1.298,
+        "v": -1.5,
+        "score": 1.5,
+        "text": "−1.5%"
+      },
+      "upset": {
+        "upset": true,
+        "close": 3.72,
+        "winner": "S. Travaglia",
+        "loser": "T. Samuel"
+      },
+      "journey": {
+        "o1": 1.321,
+        "o2": 3.49,
+        "c1": 1.298,
+        "c2": 3.72,
+        "d1": {
+          "v": -1.5,
+          "dir": "neg",
+          "text": "−1.5%"
+        },
+        "d2": {
+          "v": 6.6,
+          "dir": "pos",
+          "text": "+6.6%"
+        },
+        "mag": 6.6,
+        "moved": false,
+        "toward": "p1"
+      },
+      "right": null
     }
   },
   {
@@ -97299,7 +98913,7 @@
       "p1": 2,
       "p2": 1.72,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -97310,7 +98924,7 @@
         "price": 1.78,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -101219,7 +102833,7 @@
         }
       }
     },
-    "finishedAt": "2027-01-02T07:18:58.846Z",
+    "finishedAt": "2027-01-02T06:52:19.877Z",
     "openingOdds": {
       "p1": 2.1,
       "p2": 1.66,
@@ -101282,7 +102896,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 2.11,
@@ -101354,6 +102968,74 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T03:05:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": 1,
+        "full": 1
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T03:08:08+00:00",
+        "p1": {
+          "open": 2.09,
+          "now": null,
+          "close": 2.11,
+          "openTs": "2027-01-01T15:16:12.018Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T03:03:39.818+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 1.775,
+          "now": null,
+          "close": 1.775,
+          "openTs": "2027-01-01T15:16:12.018Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T03:03:39.818+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": null,
+      "upset": {
+        "upset": false,
+        "close": 1.775,
+        "winner": "G. Dimitrov",
+        "loser": "Z. Svajda"
+      },
+      "journey": {
+        "o1": 2.09,
+        "o2": 1.775,
+        "c1": 2.11,
+        "c2": 1.775,
+        "d1": {
+          "v": 1,
+          "dir": "pos",
+          "text": "+1.0%"
+        },
+        "d2": {
+          "v": 0,
+          "dir": "",
+          "text": "±0.0%"
+        },
+        "mag": 1,
+        "moved": false,
+        "toward": "p2"
+      },
+      "right": null
     }
   },
   {
@@ -101374,7 +103056,7 @@
       "p1": 2.62,
       "p2": 1.44,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -101385,7 +103067,7 @@
         "price": 1.5,
         "bookmaker": "WilliamHill"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -104367,7 +106049,7 @@
         }
       }
     },
-    "finishedAt": "2027-01-02T07:18:58.846Z",
+    "finishedAt": "2027-01-02T07:40:35.867Z",
     "openingOdds": {
       "p1": 3.25,
       "p2": 1.33,
@@ -104425,7 +106107,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 2.66,
@@ -104497,6 +106179,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T05:25:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 1,
+        "ratings": 1,
+        "full": 1
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T05:27:21+00:00",
+        "p1": {
+          "open": 2.85,
+          "now": null,
+          "close": 2.66,
+          "openTs": "2027-01-01T15:18:21.991Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:23:08.517+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 1.444,
+          "now": null,
+          "close": 1.51,
+          "openTs": "2027-01-01T15:18:21.991Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T05:23:08.517+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p1",
+        "o": 2.85,
+        "c": 2.66,
+        "v": -6.7,
+        "score": 6.7,
+        "text": "−6.7%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.51,
+        "winner": "L. Harris",
+        "loser": "D. Sweeny"
+      },
+      "journey": {
+        "o1": 2.85,
+        "o2": 1.444,
+        "c1": 2.66,
+        "c2": 1.51,
+        "d1": {
+          "v": -6.7,
+          "dir": "neg",
+          "text": "−6.7%"
+        },
+        "d2": {
+          "v": 4.9,
+          "dir": "pos",
+          "text": "+4.9%"
+        },
+        "mag": 6.7,
+        "moved": true,
+        "toward": "p1"
+      },
+      "right": false
     }
   },
   {
@@ -104517,7 +106274,7 @@
       "p1": 2.62,
       "p2": 1.44,
       "bookmaker": "bet365",
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "bestOdds": {
       "p1": {
@@ -104528,7 +106285,7 @@
         "price": 1.48,
         "bookmaker": "1xBet"
       },
-      "seenAt": "2027-01-02T07:17:05.960Z"
+      "seenAt": "2027-01-02T07:38:24.092Z"
     },
     "tournamentRound": "ATP Brisbane - Semi-finals",
     "qualifying": true,
@@ -108122,7 +109879,7 @@
       "src": "api-tennis",
       "noTimestamp": true,
       "noLagCheck": true,
-      "seenAt": "2027-01-02T07:18:58.933Z"
+      "seenAt": "2027-01-02T07:40:35.960Z"
     },
     "pinClose": {
       "p1": 2.77,
@@ -108194,6 +109951,81 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T00:10:00.000Z",
+      "format": {
+        "bo3": true,
+        "reason": "atp-tour"
+      },
+      "modelEligible": true,
+      "best": {
+        "book": 0,
+        "ratings": 1,
+        "full": 2
+      },
+      "quote": null,
+      "card": {
+        "book": "pinnacle+30",
+        "startTs": "2027-01-02T00:09:17+00:00",
+        "p1": {
+          "open": 2.87,
+          "now": null,
+          "close": 2.77,
+          "openTs": "2027-01-01T14:48:59.314Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:05:47.898+00:00",
+          "nowObs": null,
+          "openObs": null
+        },
+        "p2": {
+          "open": 1.438,
+          "now": null,
+          "close": 1.476,
+          "openTs": "2027-01-01T14:48:59.314Z",
+          "nowTs": null,
+          "closeTs": "2027-01-02T00:05:47.898+00:00",
+          "nowObs": null,
+          "openObs": null
+        }
+      },
+      "move": {
+        "who": "p1",
+        "o": 2.87,
+        "c": 2.77,
+        "v": -3.5,
+        "score": 3.5,
+        "text": "−3.5%"
+      },
+      "upset": {
+        "upset": false,
+        "close": 1.476,
+        "winner": "M. Purcell",
+        "loser": "M. Trungelliti"
+      },
+      "journey": {
+        "o1": 2.87,
+        "o2": 1.438,
+        "c1": 2.77,
+        "c2": 1.476,
+        "d1": {
+          "v": -3.5,
+          "dir": "neg",
+          "text": "−3.5%"
+        },
+        "d2": {
+          "v": 2.8,
+          "dir": "pos",
+          "text": "+2.8%"
+        },
+        "mag": 3.5,
+        "moved": true,
+        "toward": "p1"
+      },
+      "right": false
     }
   },
   {
@@ -110400,21 +112232,21 @@
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet365 (odds-api.io)": {
             "source": "odds-api.io",
             "group": "soft",
             "clock": "vendor updatedAt",
             "note": "no recorded event matched",
-            "checkedAt": "2027-01-02T08:02:31.306Z"
+            "checkedAt": "2027-01-02T08:17:31.889Z"
           },
           "Bet105": {
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
             "note": "no Bet105 fixture matched",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
@@ -110506,6 +112338,28 @@
         },
         "ageDays": 19
       }
+    },
+    "matchFacts": {
+      "v": 1,
+      "revision": "c329006eb4e23294887c",
+      "stage": "completed",
+      "start": "2027-01-02T01:50:00.000Z",
+      "format": {
+        "bo3": false,
+        "reason": "non-standard"
+      },
+      "modelEligible": false,
+      "best": {
+        "book": null,
+        "ratings": 0,
+        "full": 0
+      },
+      "quote": null,
+      "card": null,
+      "move": null,
+      "upset": null,
+      "journey": null,
+      "right": null
     }
   },
   {
@@ -112118,7 +113972,7 @@
             "source": "Kibl",
             "group": "sharp",
             "clock": "Kibl insert",
-            "checkedAt": "2027-01-02T08:01:43.000Z"
+            "checkedAt": "2027-01-02T08:17:17.000Z"
           },
           "Pinnacle (api-tennis)": {
             "source": "api-tennis",
