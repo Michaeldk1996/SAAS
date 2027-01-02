@@ -19960,16 +19960,21 @@
       ]
     },
     "live": true,
-    "liveStatus": "Set 1",
+    "liveStatus": "Set 2",
     "liveScore": [
       {
         "set": 1,
-        "p1": 3,
+        "p1": 6,
+        "p2": 4
+      },
+      {
+        "set": 2,
+        "p1": 0,
         "p2": 2
       }
     ],
-    "liveGameScore": "A - 40",
-    "liveServer": "p1",
+    "liveGameScore": "40 - 40",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/1098_s-kwon.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/827_h-rocha.jpg",
     "tournamentKey": "1804",
@@ -21071,7 +21076,10 @@
       "edgeVsPinnacleP1": -0.0115,
       "edgeVsPinnacleP2": 0.0115,
       "ts": "2027-01-01T18:32:36.255Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12187964",
@@ -27971,16 +27979,21 @@
       ]
     },
     "live": true,
-    "liveStatus": "Set 1",
+    "liveStatus": "Set 2",
     "liveScore": [
       {
         "set": 1,
         "p1": 0,
-        "p2": 5
+        "p2": 6
+      },
+      {
+        "set": 2,
+        "p1": 5,
+        "p2": 3
       }
     ],
-    "liveGameScore": "0 - 0",
-    "liveServer": "p1",
+    "liveGameScore": "15 - 15",
+    "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/15184_t-samuel.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/2672_s-travaglia.jpg",
     "tournamentKey": "1804",
@@ -28546,7 +28559,10 @@
       "edgeVsPinnacleP1": -0.0149,
       "edgeVsPinnacleP2": 0.0149,
       "ts": "2027-01-01T18:32:36.255Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12187967",
@@ -38969,15 +38985,9 @@
       ]
     },
     "live": true,
-    "liveStatus": "Set 1",
-    "liveScore": [
-      {
-        "set": 1,
-        "p1": 2,
-        "p2": 3
-      }
-    ],
-    "liveGameScore": "30 - 30",
+    "liveStatus": "Set 2",
+    "liveScore": null,
+    "liveGameScore": "0 - 0",
     "liveServer": "p2",
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/395_m-trungelliti.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/1749_m-purcell.jpg",
@@ -39860,7 +39870,10 @@
       "edgeVsPinnacleP1": 0.0472,
       "edgeVsPinnacleP2": -0.0472,
       "ts": "2027-01-01T18:32:36.255Z"
-    }
+    },
+    "interrupted": false,
+    "partialScore": null,
+    "finalScore": null
   },
   {
     "id": "upcoming-12187635",
