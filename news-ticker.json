@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T03:36:27.117Z",
+ "generatedAt": "2027-01-02T04:43:18.411Z",
  "tournaments": [
   {
    "key": "1804",
@@ -18,14 +18,14 @@
    "season": "2027",
    "name": "United Cup",
    "file": "news-ticker/8455-2027.json",
-   "items": 26,
+   "items": 27,
    "byType": {
     "status": 3,
-    "digest": 4,
-    "quote": 19
+    "quote": 20,
+    "digest": 4
    },
    "latestTimestamp": "2027-01-02T02:14:36.687Z",
-   "updatedAt": "2027-01-02T02:14:36.687Z"
+   "updatedAt": "2027-01-02T04:43:18.411Z"
   },
   {
    "key": "withdrawals",
@@ -381,6 +381,37 @@
    "sourceHash": "4a749382af6c0d8e",
    "publishedAt": "2027-01-02T02:39:19.978Z",
    "file": "news-ticker/withdrawals-2027.json"
+  },
+  {
+   "id": "quote-7183a934b5de84",
+   "type": "quote",
+   "playerId": "1764",
+   "opponentId": null,
+   "player": "Y. Hanfmann",
+   "opponent": null,
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-02T00:00:00.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "United Cup has been very fun format over the last years, … I'm a first timer here, as a few of us are. Captain Kevin [Krawietz] has been a few times. Always said it's a fun event. To kick off the season like this, it's amazing. We're going to do our best.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "ATP Tour",
+   "sourceUrl": "https://www.atptour.com/en/news/united-cup-2027-perth-media-day-2",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
+   "topic": "On his United Cup debut",
+   "sourceHash": "807f0800e7617819",
+   "publishedAt": "2027-01-02T04:43:18.411Z",
+   "file": "news-ticker/8455-2027.json"
   },
   {
    "id": "digest-fa6e9d7cc34655",
@@ -1487,38 +1518,6 @@
    "sourceHash": "8da62e675b39e62f",
    "publishedAt": "2026-12-31T17:02:22.464Z",
    "topic": "On improving his game on other surfaces",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-bbd4d655c83471",
-   "type": "quote",
-   "playerId": "1980",
-   "opponentId": null,
-   "player": "A. Zverev",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T15:57:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I was not quite ready to play at this high of a level yet. I am doing a lot more physical training than some other tennis players do in the off-season,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/tennis-wise-i-wasnt-there-this-week-world-no-1-zverev-explains-djokovic-and-alcaraz-defeats-at-six-kings-slam",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his lack of match readiness in the off-season",
-   "settingTried": true,
-   "sourceHash": "b212e8db4f12116c",
-   "publishedAt": "2026-12-31T16:40:22.162Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
