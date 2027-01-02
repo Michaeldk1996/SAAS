@@ -275,6 +275,8 @@
     return out.length > 500 ? out.slice(out.length - 500) : out;
   }
 
+  const publishedAccess = /* PUBLISHED_ACCESS */ null;
+  global.sfAccess = publishedAccess;
   // Mirrored from functions/permissions.js for the static site. Parity tested.
   function planRank(plan, source) {
     if (typeof plan !== 'string' && typeof plan !== 'number') return 0;
@@ -297,7 +299,17 @@
     return planRank(data.plan, source);
   }
   function effectivePlan(data) {
-    const level = activeRank(data,Date.now());
+    let level = activeRank(data,Date.now());
+    if (typeof publishedAccess !== 'undefined' && publishedAccess) {
+      const source = String(data.planSource || 'standard');
+      const table = Object.prototype.hasOwnProperty.call(publishedAccess.ranks, source)
+        ? publishedAccess.ranks[source] : publishedAccess.ranks.standard;
+      const raw = data.accessUntil;
+      const expires = raw == null ? null : typeof raw.toMillis === 'function' ? raw.toMillis() : +new Date(raw);
+      const valid = expires == null ? !publishedAccess.requiresDeadline.includes(source) : expires > Date.now();
+      const rank = table[String(data.plan)];
+      level = valid && Number.isInteger(rank) && (typeof data.plan==='string' || typeof data.plan==='number') ? rank : 0;
+    }
     const tier = ['free','edge','platinum','pro'][level];
     const v = data.accessUntil;
     const until = !level || v == null ? null : (typeof v.toMillis === 'function' ? v.toMillis() : +new Date(v));
@@ -468,6 +480,20 @@
 
   var Stennisfy = {
     modelData: privateModel,
+    async decisions(request) {
+      const user = _auth && _auth.currentUser;
+      if (!user || !publishedAccess?.service) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(()=>controller.abort(),5000);
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch(publishedAccess.service, {method:'POST',signal:controller.signal,
+          headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(request)});
+        if (!response.ok || user !== _auth.currentUser) return null;
+        const data = await response.json();
+        return data?.v === 1 ? data : null;
+      } finally { clearTimeout(timer); }
+    },
     /* --- lifecycle --- */
 
     // ready() -> Promise resolved once the SDK has initialised.

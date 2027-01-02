@@ -3103,6 +3103,11 @@ window.sfPlanLocks = function (u) {
   var admin = !!(u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0);
   var full = admin || !!(u && u.plan === 'pro');
   window.sfBspTab = function(tab) {
+    const name = {edge:'model',picks:'picks',trading:'trading',live:'trading'}[tab];
+    if (window.sfAccess && name && Number.isInteger(window.sfAccess.access[name])) {
+      const rank = u ? ['free','edge','platinum','pro'].indexOf(u.plan) : 0;
+      return admin || rank >= window.sfAccess.access[name];
+    }
     if (tab === 'edge' || tab === 'picks') return full;
     if (tab === 'trading' || tab === 'live') return full || !!(u && u.plan === 'platinum');
     return true;
@@ -6102,6 +6107,7 @@ function cardFmtStart(m, withDate){
 // 19–27 Sep, 771 matches.json revisions) were later revised. It is NOT a start: a card with no startTs whose start
 // is exactly 02:00:00Z has no time (header without a time; Weather tab "MATCH · TBC", dashes).
 function apiStartMs(m){
+  if (m?.matchFacts?.v === 1) return Date.parse(m.matchFacts.start || '');
   const ms = cardStartMs(m);
   if (!(m && m.startTs != null && isFinite(Date.parse(m.startTs))) && isFinite(ms) && ((ms % 86400000) + 86400000) % 86400000 === 7200000) return NaN;
   return ms;
@@ -10449,6 +10455,8 @@ function mcSigEloTitle(slot, surfCap){
   return `Tennis Abstract weekly scrape · ${slot === 'all' ? 'Elo (all surfaces)' : ({ Hard: 'hElo', Clay: 'cElo', Grass: 'gElo' }[surfCap] || 'surface Elo')}${asOf} · win % → fair odds`;
 }
 function mcSigModelP(m, completed){
+  if (m.matchFacts?.v === 1 && !m.matchFacts.modelEligible)
+    return {p:null,why:'no pre-match model snapshot stored'};
   const vs = m.valueSnapshot;
   if (!vs || !(vs.fairP1 > 0) || !(vs.fairP2 > 0)) return { p: null, why: 'no model price for this match' };
   if (completed) {
@@ -10716,7 +10724,12 @@ function mcSigBody(m){
   if (done) {
     // BEST ×2: among the two books, and among the three ratings, the source that gave the winner the highest chance.
     const pw = r => W === 'a' ? r.pa : 100 - r.pa;
-    for (const grp of [rows.slice(0, 2), rows.slice(2, 5)]) {
+    const leaders = shared && m.matchFacts?.v === 1 && m.matchFacts.best;
+    if (leaders) {
+      const i = pro ? leaders.full : leaders.ratings;
+      for (const k of [leaders.book, i == null ? null : i+2])
+        if (Number.isInteger(k) && rows[k] && !rows[k].dash && !rows[k].blur) rows[k].best = true;
+    } else for (const grp of [rows.slice(0, 2), rows.slice(2, 5)]) {
       const c = grp.filter(r => !r.dash && !r.blur);
       if (c.length) c.reduce((a, r) => pw(r) > pw(a) ? r : a, c[0]).best = true;
     }
@@ -11238,6 +11251,8 @@ function mxPinCloseW60(m){
 // within-60 Pinnacle legs and a winner); X = favourites who won. Upsets ordered by the winner's close, longest first.
 // The ruled Bet365 fallback (api-tennis) carries no timestamp, so it cannot be shown within 60 min and is not used.
 function mxUpsetOf(m){
+  if (m?.matchFacts?.v === 1 && m.finalScore && m.matchFacts.stage === 'completed')
+    return m.matchFacts.upset ? {m,...m.matchFacts.upset} : null;
   const fs = m && m.finalScore, c = mxPinCloseW60(m);
   if (!fs || (fs.winner !== 'p1' && fs.winner !== 'p2') || !c || c.p1 === c.p2) return null;
   const fav = c.p1 < c.p2 ? 'p1' : 'p2', w = fs.winner, l = w === 'p1' ? 'p2' : 'p1';
@@ -11275,6 +11290,7 @@ function mxPinOpen(m){
 }
 // Pinnacle open → Pinnacle close (both legs within 60 min of the start) — the 30-day line's basis (founder 2026-10-27).
 function mxPinJourney(m){
+  if (m?.matchFacts?.v === 1 && m.matchFacts.stage === 'completed') return m.matchFacts.journey;
   const o = mxPinOpen(m), c = mxPinCloseW60(m);
   return o && c ? mxJourneyOf(o.p1, o.p2, c.p1, c.p2) : null;
 }
@@ -11283,7 +11299,7 @@ function mxPinJourney(m){
 function mxMarketRead(list){
   const done = list.filter(m => m && m.finalScore && (m.finalScore.winner === 'p1' || m.finalScore.winner === 'p2'));
   let excluded = 0, moved = 0, won = 0, best = null;
-  const pending = done.filter(m => !m._oddsLoaded);
+  const pending = done.filter(m => !m._oddsLoaded && !(m.matchFacts?.v === 1 && m.matchFacts.stage === 'completed'));
   if (pending.length) mxEnsureShards(pending);
   done.forEach(m => {
     const j = mxPinJourney(m);
@@ -11458,6 +11474,12 @@ function mxCompletedBiggestMove(list){
   let bmv = null;
   (Array.isArray(list) ? list : []).forEach(m => {
     if (!m || !m.finalScore) return;
+    if (m.matchFacts?.v === 1 && m.matchFacts.stage === 'completed') {
+      const x=m.matchFacts.move;
+      if (x && (!bmv || x.v < bmv.d.v)) bmv={o:x.o,c:x.c,d:mxMovePct(x.o,x.c),who:x.who,
+        name:m[x.who],opp:m[x.who==='p1'?'p2':'p1'],tour:m.tour,round:mxRoundLabel(m),m};
+      return;
+    }
     ['p1', 'p2'].forEach(who => {
       const o = _openDerivedOf(m, who), c = _mcCardCloseOf(m, who);
       if (o == null || c == null || o <= 0) return;

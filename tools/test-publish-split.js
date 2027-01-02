@@ -68,8 +68,12 @@ const CASES = {
     assert.ok(dash.includes(`content="${SHA}"`));
     assert.ok(!/__SUPABASE_URL__|__SUPABASE_ANON_KEY__/.test(dash) && dash.includes('https://x.supabase.co'), 'the public Supabase config is injected');
     for (const f of ['live-tab.js', 'tokens.css', 'series.js']) assert.ok(fs.readFileSync(path.join(site, f)).equals(fs.readFileSync(path.join(ROOT, f))), f + ' = the gated code');
-    const [{ marketSignal, ...raw }] = JSON.parse(fs.readFileSync(path.join(site, 'matches.json'), 'utf8'));
+    const [{ marketSignal, matchFacts, ...raw }] = JSON.parse(fs.readFileSync(path.join(site, 'matches.json'), 'utf8'));
     assert.deepStrictEqual(raw, input);
+    const rules = JSON.parse(fs.readFileSync(path.join(site, 'product-rules.json')));
+    assert.strictEqual(matchFacts.revision, rules.revision);
+    assert.strictEqual(rules.access.trading, 2);
+    assert.ok(!fs.readFileSync(path.join(site,'auth.js'),'utf8').includes('/* PUBLISHED_ACCESS */'));
     assert.strictEqual(marketSignal.v, 1);
     assert.strictEqual(marketSignal.book.label, 'Bet365');
     const bi = JSON.parse(fs.readFileSync(path.join(site, 'build-info.json'), 'utf8'));

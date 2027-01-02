@@ -32,3 +32,6 @@ function features(data, now=Date.now()) {
 }
 const tiers=Object.freeze({goldSharp:'sharp',goldSharp90:'sharp',platinum:'platinum'});
 module.exports={planRank,rank:planRank,activeRank,features,tools:plans[3],tiers};
+
+module.exports.planCodes=['sharp','edge','8','platinum','pro','9','syndicate','10'];
+module.exports.requiresDeadline=['bsp','whop'];

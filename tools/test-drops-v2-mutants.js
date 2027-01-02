@@ -27,7 +27,7 @@ const MUTANTS = [
   ['js', 'Drops in does not reset the sort', "function () { setS({ unit: u[0], sort: 'drop' }); }; };", "function () { setS({ unit: u[0] }); }; };"],
   // Meaningful only (isMean, Bet105 counts: founder 2026-11-28)
   ['js', 'Meaningful only does not filter', "    if (S.mean && !isMean(c)) return false;", ""],
-  ['js', 'isMean without the soft-follow condition', "(sh.pts >= 2 && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes)", "(sh.pts >= 2)"],
+  ['js', 'isMean without the soft-follow condition', "(sh.pts >= MEAN_CONFIRMED && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes)", "(sh.pts >= MEAN_CONFIRMED)"],
   ['js', 'the Bet105 Pinnacle line dropped when a row meets its card', "      if (s.pin105) s.bk.Pinnacle = s.pin105; else delete s.bk.Pinnacle;", "      delete s.bk.Pinnacle;"],
   // design copy and bindings
   ['js', 'the subtitle back to "since they opened"', "Prices that have shortened since we first recorded them.", "Prices that have shortened since they opened."],

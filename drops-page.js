@@ -1213,9 +1213,10 @@
   }
   // "Meaningful only" / the Sharp move chip (the file's isMean): the sharp reading moved 5 pts implied or more, or 2 pts or
   // more with at least half of the soft books following
+  var MEAN_BIG = 5, MEAN_CONFIRMED = 2;
   function isMean(c) {
     var sh = c.sharp;
-    return sh.kind === 'drop' && (sh.pts >= 5 || (sh.pts >= 2 && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes));
+    return sh.kind === 'drop' && (sh.pts >= MEAN_BIG || (sh.pts >= MEAN_CONFIRMED && c.soft.quotes > 0 && c.soft.down * 2 >= c.soft.quotes));
   }
   // the largest single step down in a recorded series (from one recorded price to the next), or null
   function bigStep(series) {

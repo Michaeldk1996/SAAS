@@ -58,8 +58,16 @@
   // Close is "—" until the match is live (SPEC §11 / README): a posted card never shows one, whatever the row holds.
   function closeOf(p) { return p && p.status !== 'posted' && !isOutright(p) ? price(p.close_price) : null; }
   function oppCloseOf(p) { return p && p.status !== 'posted' && !isOutright(p) ? price(p.opp_close_price) : null; }
-  function clvOf(p) { return isOutright(p) ? null : clv(p.posted_price, closeOf(p), oppCloseOf(p)); }
-  function plOf(p) { return isSettled(p) ? plPct(p.status, p.posted_price, p.stake) : null; }
+  // Only accept results of a signed-in request. Never trust derived fields from Firestore.
+  const calculated = new WeakMap();
+  function acceptResults(rows, response) {
+    if (response?.v !== 1 || !Array.isArray(response.rows) || rows.length !== response.rows.length ||
+        !response.rows.every(r=>Array.isArray(r) && r.length===2 && r.every(x=>x===null||Number.isFinite(x)))) return;
+    rows.forEach((p,i)=>calculated.set(p,response.rows[i]));
+    calculated.set(rows,response);
+  }
+  function clvOf(p) { if (calculated.has(p)) return calculated.get(p)[1]; return isOutright(p) ? null : clv(p.posted_price, closeOf(p), oppCloseOf(p)); }
+  function plOf(p) { if (calculated.has(p)) return calculated.get(p)[0]; return isSettled(p) ? plPct(p.status, p.posted_price, p.stake) : null; }
   // FAV = the side with the lower CURRENT price (now vs opp_now). null when either is missing or they are equal.
   function favSide(p) {
     if (!p || isOutright(p) || !p.player_b) return null;
@@ -333,6 +341,11 @@
       var c = clvOf(p); if (c != null) { withC++; clvSum += c; }
     });
     var roi = stake ? profit / stake : null, avgClv = withC ? clvSum / withC : null;
+    const reply = calculated.get(rows);
+    const sums = reply && reply.day === today && reply.periods[period];
+    if (sums && sums.n === n && sums.w === w && sums.l === l) {
+      profit = sums.profit; roi = sums.roi; avgClv = sums.avgClv; thin = sums.thin;
+    }
     var def = PERIODS[period] || PERIODS['30d'];
     return {
       period: period, title: def.title, n: n, thin: thin, rows: set, w: w, l: l, profit: n ? profit : null, roi: roi, avgClv: avgClv, withClose: withC,
@@ -376,6 +389,7 @@
   function nextSort(cur, key) { return cur && cur.key === key ? { key: key, dir: -cur.dir } : { key: key, dir: -1 }; }
 
   var api = {
+    acceptResults: acceptResults,
     DASH: DASH, MINUS: MINUS, EN: EN, THIN_N: THIN_N, PERIODS: PERIODS, SEG: SEG,
     fair: fair, clv: clv, plPct: plPct, modelFair: modelFair, isSettled: isSettled, isOutright: isOutright,
     closeOf: closeOf, oppCloseOf: oppCloseOf, clvOf: clvOf, plOf: plOf, favSide: favSide,

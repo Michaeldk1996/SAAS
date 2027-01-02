@@ -428,6 +428,11 @@ window.sfPlanLocks = function (u) {
   var admin = !!(u && window.ADMIN_CONFIG && (window.ADMIN_CONFIG.ADMIN_UIDS || []).indexOf(u.uid) >= 0);
   var full = admin || !!(u && u.plan === 'pro');
   window.sfBspTab = function(tab) {
+    const name = {edge:'model',picks:'picks',trading:'trading',live:'trading'}[tab];
+    if (window.sfAccess && name && Number.isInteger(window.sfAccess.access[name])) {
+      const rank = u ? ['free','edge','platinum','pro'].indexOf(u.plan) : 0;
+      return admin || rank >= window.sfAccess.access[name];
+    }
     if (tab === 'edge' || tab === 'picks') return full;
     if (tab === 'trading' || tab === 'live') return full || !!(u && u.plan === 'platinum');
     return true;

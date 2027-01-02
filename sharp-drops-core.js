@@ -78,6 +78,7 @@
   var DROP_BOOKS = ['Bet105', 'Polymarket', 'Kalshi'];
   var DROP_BOOK_LABEL = { Bet105: 'Pinnacle', Polymarket: 'Polymarket', Kalshi: 'Kalshi' };
   var DROP_TIERS = ['ATP', 'Challenger', 'ITF'];
+  var DROP_LIMITS = { min: 1, max: 50, step: 0.5 };
   var DROP_DEFAULTS = { enabled: false, books: ['Bet105'], minDrop: 5, tiers: ['ATP'] };   // owner 2026-12-10: only ATP on by default
   // cleaned settings: size 1–50% in steps of 0.5 (default 5), known books and levels only, none ticked = Pinnacle; never throws
   function normalizeDropAlerts(doc) {
@@ -86,7 +87,7 @@
     var size = d.minDrop == null || d.minDrop === '' ? NaN : Number(d.minDrop);
     var books = uniq(d.books, DROP_BOOKS);
     return { enabled: d.enabled === true, books: books.length ? books : DROP_DEFAULTS.books.slice(),
-             minDrop: isFinite(size) ? Math.min(50, Math.max(1, Math.round(size * 2) / 2)) : DROP_DEFAULTS.minDrop,
+             minDrop: isFinite(size) ? Math.min(DROP_LIMITS.max, Math.max(DROP_LIMITS.min, Math.round(size / DROP_LIMITS.step) * DROP_LIMITS.step)) : DROP_DEFAULTS.minDrop,
              tiers: tiers.length ? tiers : DROP_DEFAULTS.tiers.slice() };
   }
   // ── MTO alerts (owner 2026-12-07): medical timeouts sent to the member's Telegram, men's singles only ──
@@ -99,6 +100,6 @@
   }
   return { LEVELS: LEVELS, BOOKS: BOOKS, DEFAULTS: DEFAULTS, DROP_BANDS: DROP_BANDS, PRICE_BANDS: PRICE_BANDS, WINDOWS: WINDOWS,
            normalize: normalize, passes: passes, newCode: newCode,
-           DROP_BOOKS: DROP_BOOKS, DROP_BOOK_LABEL: DROP_BOOK_LABEL, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts,
+           DROP_LIMITS: DROP_LIMITS, DROP_BOOKS: DROP_BOOKS, DROP_BOOK_LABEL: DROP_BOOK_LABEL, DROP_TIERS: DROP_TIERS, DROP_DEFAULTS: DROP_DEFAULTS, normalizeDropAlerts: normalizeDropAlerts,
            MTO_TOURS: MTO_TOURS, normalizeMtoAlerts: normalizeMtoAlerts };
 });

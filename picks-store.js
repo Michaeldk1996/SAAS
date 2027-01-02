@@ -73,7 +73,17 @@
       if (!s) return [];
       // status only (no range on date: that would need a composite index); the window is cut here
       return s.db.collection('picks').where('status', 'in', SETTLED).get()
-        .then(function (q) { return q.docs.map(function (x) { return row(x); }).filter(function (r) { return !fromDay || r.date >= fromDay; }); });
+        .then(function (q) { return q.docs.map(function (x) { return row(x); }).filter(function (r) { return !fromDay || r.date >= fromDay; }); })
+        .then(async function(rows) {
+          if (!rows.length || !window.Stennisfy?.decisions || !window.PicksCore?.acceptResults) return rows;
+          const c = window.PicksCore, day = c.viewDay(new Date().toISOString());
+          try {
+            const result = await window.Stennisfy.decisions({action:'picks',day,rows:rows.map(p=>
+              [p.status,c.pickDay(p),p.stake,p.posted_price,p.close_price,p.opp_close_price,c.isOutright(p)])});
+            if (result) c.acceptResults(rows,result);
+          } catch (_) { /* the local calculator is the same version used by the service */ }
+          return rows;
+        });
     });
   }
   // Every open (posted / live) pick whatever its day (owner 2026-12-05: an outright or a typed match stays in Upcoming

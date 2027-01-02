@@ -1,6 +1,7 @@
 // Published with each board, from the gated checkout. Only public inputs go into this
 // projection. The members' model and live prediction markets have separate readers.
 import fs from 'node:fs';
+import { productRules, boardEngine } from './product-rules.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { eloKey } from './build-elo-key-conflicts.mjs';
@@ -159,14 +160,29 @@ export function publishSignals(site, rules = policy) {
     current: load('elo-ratings.json'), history: load('elo-history.json'),
     conflicts: load('elo-key-conflicts.json')?.conflicts, cards: load('odds-card-state.json')?.byKey,
   };
+  const config = productRules();
+  const facts = boardEngine(matches,inputs.cards,config);
   let count = 0;
   for (const m of matches) {
     if (!m?.p1 || !m.p2) continue;
     const key = String(m.id ?? '').replace(/^[^-]+-/, '');
-    const odds = /^\d+$/.test(key) ? load('odds/' + key + '.json') : null;
+    const odds = /^(?:\d+|[a-f0-9]{32})$/i.test(key) ? load('odds/' + key + '.json') : null;
     const chart = String(odds?.eventKey ?? key) === key ? odds?.chart : null;
     m.marketSignal = marketSignal(m, { ...inputs, chart }, rules);
+    m.matchFacts = facts(m,chart);
     count++;
+  }
+  const configPath = path.join(site,'product-rules.json');
+  fs.writeFileSync(configPath+'.tmp', JSON.stringify(config));
+  fs.renameSync(configPath+'.tmp',configPath);
+  // Inline the exact tier table for the web boot path. No extra request at login.
+  const auth = path.join(site, 'auth.js');
+  if (fs.existsSync(auth)) {
+    const src = fs.readFileSync(auth,'utf8');
+    const {ranks, access, requiresDeadline,service} = config;
+    const js = src.replace('/* PUBLISHED_ACCESS */ null', JSON.stringify({ranks, access, requiresDeadline,service}));
+    fs.writeFileSync(auth+'.tmp',js);
+    fs.renameSync(auth+'.tmp',auth);
   }
   if (!count) return;
   const target = path.join(site, 'matches.json');
