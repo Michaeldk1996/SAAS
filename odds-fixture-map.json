@@ -6446,17 +6446,6 @@
     },
     "runs": [
       {
-        "at": "2026-10-15T09:45:26Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 3
-      },
-      {
         "at": "2026-10-15T10:46:34Z",
         "fixturesUnitsSpent": 0,
         "hitExpired": 0,
@@ -10844,6 +10833,17 @@
         "ttlBit": false,
         "unmapped": 1,
         "upcoming": 32
+      },
+      {
+        "at": "2027-01-02T10:32:53Z",
+        "fixturesUnitsSpent": 0,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 1,
+        "stale": 0,
+        "ttlBit": false,
+        "unmapped": 0,
+        "upcoming": 31
       }
     ]
   },
