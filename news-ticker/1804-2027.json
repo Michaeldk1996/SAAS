@@ -2,7 +2,7 @@
  "tournament": "Brisbane",
  "tournamentKey": "1804",
  "season": "2027",
- "updatedAt": "2027-01-02T08:50:56.221Z",
+ "updatedAt": "2027-01-02T10:59:04.173Z",
  "items": [
   {
    "type": "status",
@@ -21,7 +21,7 @@
    "translated": false,
    "id": "tourback-9225-12188068",
    "timestamp": "2027-01-02T08:50:56.221Z",
-   "text": "Back on the ATP Tour after 6 months: Quinn plays his first tour-level match since Wimbledon on 1 Jul 2026, against Virtanen in Brisbane. Since then he has played 1 match at Challenger, ITF or qualifying level (1–0).",
+   "text": "Back on the ATP Tour after 6 months: Quinn plays his first tour-level match since Wimbledon on 1 Jul 2026, against Virtanen in the final in Brisbane. Since then he has played 1 match at Challenger, ITF or qualifying level (1–0).",
    "lastTourMatch": {
     "date": "2026-07-01",
     "tournament": "ATP Wimbledon"
@@ -33,8 +33,10 @@
     "lost": 0
    },
    "basis": "career history (his last tour-level match and his matches since)",
-   "sourceHash": "5d542f21905df068",
-   "publishedAt": "2027-01-02T08:50:56.221Z"
+   "sourceHash": "221e09369d39aac3",
+   "publishedAt": "2027-01-02T08:50:56.221Z",
+   "revisedAt": "2027-01-02T10:59:04.173Z",
+   "revision": 1
   },
   {
    "type": "status",
@@ -53,7 +55,7 @@
    "translated": false,
    "id": "tourback-1749-12188021",
    "timestamp": "2027-01-02T03:36:27.117Z",
-   "text": "Back on the ATP Tour after 28 months: Purcell plays his first tour-level match since US Open on 29 Aug 2024, against Rocha in Brisbane. Since then he has played 36 matches at Challenger, ITF or qualifying level (27–9).",
+   "text": "Back on the ATP Tour after 28 months: Purcell plays his first tour-level match since US Open on 29 Aug 2024, against Rocha in the final in Brisbane. Since then he has played 36 matches at Challenger, ITF or qualifying level (27–9).",
    "lastTourMatch": {
     "date": "2024-08-29",
     "tournament": "ATP US Open"
@@ -65,8 +67,10 @@
     "lost": 9
    },
    "basis": "career history (his last tour-level match and his matches since)",
-   "sourceHash": "f00234d53710b99a",
-   "publishedAt": "2027-01-02T03:36:27.117Z"
+   "sourceHash": "371d09dfbab2227f",
+   "publishedAt": "2027-01-02T03:36:27.117Z",
+   "revisedAt": "2027-01-02T10:59:04.173Z",
+   "revision": 1
   },
   {
    "type": "status",
@@ -190,13 +194,13 @@
     "tournament": "ATP US Open",
     "level": "atp"
    },
-   "absenceDays": 122,
-   "seasonDaysAway": 84,
+   "absenceDays": 123,
+   "seasonDaysAway": 85,
    "basis": "career history (his last played match) and the injury watch signs",
-   "sourceHash": "d27f1318159bc94c",
+   "sourceHash": "801c207cab6a6ddc",
    "publishedAt": "2027-01-01T05:40:06.414Z",
-   "revisedAt": "2027-01-01T10:42:53.712Z",
-   "revision": 1
+   "revisedAt": "2027-01-02T10:59:04.173Z",
+   "revision": 2
   }
  ]
 }
