@@ -6416,6 +6416,17 @@
       "p2": "L. Harris",
       "startTime": "2027-01-03T00:00:00.000Z",
       "tournamentId": 2619
+    },
+    "12188068": {
+      "fixtureId": null,
+      "mappedAt": "2027-01-02T09:32:59Z",
+      "missRuns": 1,
+      "missSince": "2027-01-02T09:32:59Z",
+      "orient": null,
+      "p1": "E. Quinn",
+      "p2": "O. Virtanen",
+      "startTime": null,
+      "tournamentId": null
     }
   },
   "missAudit": {
@@ -6428,23 +6439,12 @@
       "observedSpanDays": 78.99,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
-      "spentRuns": 134,
+      "spentRuns": 135,
       "ttlBitRuns": 46,
       "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-15T08:45:25Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 3
-      },
       {
         "at": "2026-10-15T09:45:26Z",
         "fixturesUnitsSpent": 0,
@@ -10833,9 +10833,20 @@
         "ttlBit": false,
         "unmapped": 2,
         "upcoming": 33
+      },
+      {
+        "at": "2027-01-02T09:32:59Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 1,
+        "ttlBit": false,
+        "unmapped": 1,
+        "upcoming": 32
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-02T08:32:51Z"
+  "updatedAt": "2027-01-02T09:32:59Z"
 }
