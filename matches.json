@@ -1369,22 +1369,11 @@
     "venue": null,
     "courtSpeed": null,
     "weather": null,
-    "live": true,
-    "liveStatus": "Set 2",
-    "liveScore": [
-      {
-        "set": 1,
-        "p1": 6,
-        "p2": 3
-      },
-      {
-        "set": 2,
-        "p1": 2,
-        "p2": 4
-      }
-    ],
-    "liveGameScore": "15 - 15",
-    "liveServer": "p2",
+    "live": false,
+    "liveStatus": null,
+    "liveScore": null,
+    "liveGameScore": null,
+    "liveServer": null,
     "p1PhotoUrl": "https://api.api-tennis.com/logo-tennis/2973_b-shelton.jpg",
     "p2PhotoUrl": "https://api.api-tennis.com/logo-tennis/566_a-shevchenko.jpg",
     "tournamentKey": "8455",
@@ -2115,7 +2104,31 @@
       "upset": null,
       "journey": null,
       "right": null
-    }
+    },
+    "retired": false,
+    "walkover": false,
+    "finalScore": {
+      "display": "6-3, 6-7(5), 7-5",
+      "sets": [
+        {
+          "p1": 6,
+          "p2": 3
+        },
+        {
+          "p1": 6,
+          "p2": 7
+        },
+        {
+          "p1": 7,
+          "p2": 5
+        }
+      ],
+      "p1Sets": 2,
+      "p2Sets": 1,
+      "winner": "p1"
+    },
+    "interrupted": false,
+    "partialScore": null
   },
   {
     "id": "upcoming-12187635",
@@ -6949,13 +6962,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 2.37,
+      "p2": 1.57,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 2.37,
+        "bookmaker": "bet365"
+      },
+      "p2": {
+        "price": 1.67,
+        "bookmaker": "1xBet"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -8639,13 +8658,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.57,
+      "p2": 2.37,
+      "bookmaker": "bet365"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.62,
+        "bookmaker": "Betfair"
+      },
+      "p2": {
+        "price": 2.43,
+        "bookmaker": "Marathon"
+      }
     },
     "tournamentRound": "",
     "qualifying": false,
@@ -27156,13 +27181,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 3.15,
+      "p2": 1.31,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 3.2,
+        "bookmaker": "Betfair"
+      },
+      "p2": {
+        "price": 1.36,
+        "bookmaker": "WilliamHill"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -29052,13 +29083,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.31,
+      "p2": 3.15,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.33,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 3.25,
+        "bookmaker": "WilliamHill"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -31285,13 +31322,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 2.32,
+      "p2": 1.54,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 2.33,
+        "bookmaker": "Marathon"
+      },
+      "p2": {
+        "price": 1.54,
+        "bookmaker": "1xBet"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -32463,13 +32506,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.64,
+      "p2": 2.13,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.73,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 2.13,
+        "bookmaker": "Marathon"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -34248,13 +34297,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 1.41,
+      "p2": 2.69,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 1.44,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 2.69,
+        "bookmaker": "1xBet"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -36024,13 +36079,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 2.56,
+      "p2": 1.45,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 2.56,
+        "bookmaker": "1xBet"
+      },
+      "p2": {
+        "price": 1.45,
+        "bookmaker": "1xBet"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -38101,13 +38162,19 @@
     "style": "TBD",
     "value": null,
     "odds": {
-      "p1": null,
-      "p2": null,
-      "bookmaker": null
+      "p1": 2.18,
+      "p2": 1.61,
+      "bookmaker": "1xBet"
     },
     "bestOdds": {
-      "p1": null,
-      "p2": null
+      "p1": {
+        "price": 2.2,
+        "bookmaker": "WilliamHill"
+      },
+      "p2": {
+        "price": 1.62,
+        "bookmaker": "WilliamHill"
+      }
     },
     "tournamentRound": null,
     "qualifying": false,
@@ -102511,7 +102578,7 @@
     "interrupted": false,
     "partialScore": null,
     "finalScore": {
-      "display": "6-7(5), 6-1, 4-6",
+      "display": "6-7, 6-1, 4-6",
       "sets": [
         {
           "p1": 6,
