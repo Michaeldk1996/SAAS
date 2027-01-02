@@ -2,8 +2,40 @@
  "tournament": "Brisbane",
  "tournamentKey": "1804",
  "season": "2027",
- "updatedAt": "2027-01-01T10:42:53.712Z",
+ "updatedAt": "2027-01-02T03:36:27.117Z",
  "items": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Brisbane",
+   "tournamentKey": "1804",
+   "season": "2027",
+   "eventKey": "12188021",
+   "player": "Purcell",
+   "playerId": "1749",
+   "opponent": "Rocha",
+   "opponentId": "827",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-1749-12188021",
+   "timestamp": "2027-01-02T03:36:27.117Z",
+   "text": "Back on the ATP Tour after 28 months: Purcell plays his first tour-level match since US Open on 29 Aug 2024, against Rocha in Brisbane. Since then he has played 36 matches at Challenger, ITF or qualifying level (27–9).",
+   "lastTourMatch": {
+    "date": "2024-08-29",
+    "tournament": "ATP US Open"
+   },
+   "tourAbsenceDays": 857,
+   "lowerSince": {
+    "matches": 36,
+    "won": 27,
+    "lost": 9
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "f00234d53710b99a",
+   "publishedAt": "2027-01-02T03:36:27.117Z"
+  },
   {
    "type": "status",
    "category": "Returning",
