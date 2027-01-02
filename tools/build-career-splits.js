@@ -42,7 +42,7 @@
 //   SPLITS_CACHE_TTL_HOURS (default 20).
 //   Env: SPLITS_CACHE_DIR, SPLITS_CACHE_TTL_HOURS, SPLITS_TODAY (pin fetchedAt),
 //   SPLITS_PROFILES_FILE / SPLITS_INDEX_FILE (pin the roster to a local file).
-//   Rebuilt daily by tools/refresh-career-splits.sh (launchd, residential IP),
+//   Rebuilt daily by career-splits.yml,
 //   which commits the result; pipeline.yml copies it to the live site.
 // =============================================================================
 
@@ -89,8 +89,9 @@ const MAX_PLAYERS = parseInt(process.argv[3], 10) || Infinity;
 // tennisabstract rate-limits bursts (HTTP 429), so we pace: low concurrency, a
 // base delay per request, and exponential backoff on 429. Cached pages skip the
 // network entirely, so re-runs only pay for players not yet fetched.
-const CONCURRENCY = 2;
-const BASE_DELAY_MS = 600;
+const CLOUD = process.env.BSP_CLOUD_SPLITS === '1';
+const CONCURRENCY = CLOUD ? 1 : 2;
+const BASE_DELAY_MS = CLOUD ? 3500 : 600;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // A cached page older than this is refetched. Without expiry a re-run reads
 // yesterday's HTML back and reproduces the stale file exactly, which looks like
@@ -869,6 +870,11 @@ function writePlayerFiles(dir, players) {
 
 async function main() {
   if (!fs.existsSync(CACHE)) fs.mkdirSync(CACHE, { recursive: true });
+  if (CLOUD) {
+    const test=await fetch('https://www.tennisabstract.com/cgi-bin/player-classic.cgi?p=JannikSinner',
+      {headers:{'User-Agent':'bsp-consult'},signal:AbortSignal.timeout(30000)});
+    if (!test.ok || !parseMatches(await test.text()).some(isTourLevel)) throw Error('Career preflight failed, HTTP '+test.status);
+  }
   const roster = await loadRoster();
   const index = await loadIndex();
   const indexNames = index.names;
@@ -919,7 +925,9 @@ async function main() {
 
   // One TA page, cache first (fresh within the TTL), else fetched with backoff
   // on 429, else the stale cached page. `pace` slows the retry pass down.
+  let denied = false;
   async function fetchPage(id, pace) {
+    if (denied) throw Error('Career feed unavailable from this runner');
     const cacheFile = path.join(CACHE, id + '.html');
     let html = null;
     try {
@@ -933,9 +941,19 @@ async function main() {
       for (let attempt = 0; attempt < 4 && !html; attempt++) {
         await sleep(pace * (BASE_DELAY_MS + attempt * 1200));
         let status, body;
-        try { ({ status, body } = await get(url)); } catch (e) { note(`net:${e.code || e.message}`); continue; }
+        let retryAfter=0;
+        try {
+          if (CLOUD) {
+            const response=await fetch(url,{headers:{'User-Agent':'bsp-consult'},signal:AbortSignal.timeout(30000)});
+            status=response.status;
+            const after=response.headers.get('retry-after');
+            retryAfter=Number(after)*1000 || Date.parse(after)-Date.now() || 0;
+            body=await response.text();
+          } else ({ status, body } = await get(url));
+        } catch (e) { note(`net:${e.code || e.message}`); continue; }
+        if (CLOUD && (status===403 || status===401)) { denied=true; return {html:null,final:true}; }
         if (status === 200 && body.includes('var matchmx')) { html = body; fs.writeFileSync(cacheFile, body); fetched++; }
-        else if (status === 429) { note('429'); await sleep(pace * 2500 * (attempt + 1)); }
+        else if (status === 429) { note('429'); await sleep(CLOUD ? Math.max(retryAfter,60000*2**attempt) : pace * 2500 * (attempt + 1)); }
         else { note(status === 200 ? '200-no-matchmx' : `http:${status}`); return { html: null, final: true }; } // real 404 (name mismatch) — don't hammer
       }
       // TA throttles sustained fetching, so a refetch can fail for a player
@@ -1026,6 +1044,31 @@ async function main() {
   }
   if (why.size) console.log(`Fetch failures: ${whyStr}`);
 
+  if (CLOUD) {
+    const previous=JSON.parse(fs.readFileSync(TOUR_OUT,'utf8'));
+    const keys=Object.keys(previous.pooled);
+    if (denied || roster.source!=='deployed' || !fetched || staleFallback ||
+        ok < Math.ceil(keys.length*.95) || targets.length < previous.coverage.attempted*.95 ||
+        String(previous.fetchedAt)>String(TODAY)) throw Error('Incomplete career refresh');
+    // Keep an intact, ID-linked last good pair on an isolated omission. Never replace
+    // a player with a namesake, a truncated career, or a cache-only refresh.
+    const retained=[];
+    for (const k of keys) {
+      const prior=JSON.parse(fs.readFileSync(path.join(SPLITS_DIR,k+'.json'),'utf8'));
+      const shard=JSON.parse(fs.readFileSync(path.join(SHARD_DIR,k+'.json'),'utf8'));
+      if (String(shard.key)!==k || prior.taId!==shard.taId || shard.matches.length!==prior.matchesParsed)
+        throw Error('Invalid previous career shard '+k);
+      const next=players[k];
+      if (next && (next.taId!==prior.taId || normKey(next.fullName)!==normKey(prior.fullName)))
+        throw Error('Career identity changed '+k);
+      if (next && next.matchesParsed>=prior.matchesParsed && shardMatches[k][0].d>=shard.matches[0].d) continue;
+      retained.push(k);
+      players[k]=prior; shardMatches[k]=shard.matches;
+      missing[k]='kept verified career after missing or incomplete update';
+    }
+    if (retained.length>keys.length*.05) throw Error('Excessive career fallback');
+    console.log('Career pairs retained:',retained.length);
+  }
   const pooled = {};
   for (const [k, p] of Object.entries(players)) pooled[k] = pooledRow(p);
   const tour = {

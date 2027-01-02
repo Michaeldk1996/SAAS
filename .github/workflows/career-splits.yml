@@ -16,19 +16,10 @@ name: BSP career-splits refresh
 #
 # No API key needed — the source is public HTML.
 
-# The daily schedule is DISABLED, and must stay disabled until the builder has a
-# host tennisabstract.com will actually serve.
-#
-# Measured 2026-07-17 on a GitHub-hosted runner: the static jsplayers/*.js files
-# return 200, but every cgi-bin/player-classic.cgi request returns 403 — 160 of
-# 160. The same requests, same User-Agent, return 200 from a residential IP, so
-# TA blocks datacenter ranges on its dynamic endpoint on purpose. Re-enabling the
-# cron here just fails at 06:30 daily; the fix is to run the builder somewhere TA
-# serves, not to retry harder or disguise the requests.
 on:
-  # schedule:
-  #   - cron: '30 6 * * *'    # daily, 06:30 UTC — re-enable only once TA serves this runner
-  workflow_dispatch:         # manual "Run workflow" only, so the 403 is reproducible on demand
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
 
 # Never let two builds overlap — they both write/push career-splits.json.
 concurrency:
@@ -41,7 +32,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60      # a local 160-player run took ~15 min; TA throttles partway through, so leave headroom
+    timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,19 +42,6 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Restore the Tennis Abstract page cache
-        # TA throttles sustained fetching, so a cold cache is both slow and
-        # lossy: a player whose fetch keeps failing would be dropped from the
-        # file. Carrying yesterday's pages over lets the builder serve a stale
-        # page for anyone it can't refetch, so a throttled run degrades to
-        # slightly-old numbers instead of missing players. The daily TTL still
-        # forces a refetch attempt for everyone.
-        uses: actions/cache@v4
-        with:
-          path: /tmp/ta-cache
-          key: ta-pages-${{ github.run_id }}   # unique per run => always saved back
-          restore-keys: ta-pages-              # => restores the most recent previous run
-
       - name: Record the committed file's player count
         # Captured before the rebuild overwrites it, so the next step can tell a
         # real refresh from a build that quietly lost players to a TA outage.
@@ -71,9 +49,8 @@ jobs:
           echo "PREV_PLAYERS=$(node -e 'console.log(Object.keys(require("./tools/career-splits-store").loadAll().players).length)')" >> "$GITHUB_ENV"
 
       - name: Rebuild career splits
-        # Every restored page is past its TTL by the next daily run, so all 160
-        # are refetched; anyone TA refuses falls back to his cached page. The
-        # builder exits non-zero if it ingested nobody at all.
+        env:
+          BSP_CLOUD_SPLITS: '1'
         run: node tools/build-career-splits.js
 
       - name: Sanity-check the rebuilt file
@@ -92,6 +69,7 @@ jobs:
           '
 
       - name: Commit refreshed career splits
+        if: github.ref == 'refs/heads/main'
         # In practice this commits every day even when no player's splits moved,
         # because `fetchedAt` carries the run date — which is what makes the
         # file's freshness auditable from the repo. The guard below is just a
