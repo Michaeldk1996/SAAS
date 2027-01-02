@@ -6095,7 +6095,7 @@
     },
     "12187653": {
       "fixtureId": "id1203834177363842",
-      "mappedAt": "2026-12-31T15:53:04Z",
+      "mappedAt": "2027-01-02T04:17:40Z",
       "orient": "same",
       "p1": "J. Lehecka",
       "p2": "F. Marozsan",
@@ -6104,7 +6104,7 @@
     },
     "12187662": {
       "fixtureId": "id1203834177334416",
-      "mappedAt": "2026-12-31T15:53:04Z",
+      "mappedAt": "2027-01-02T04:17:40Z",
       "orient": "same",
       "p1": "H. Hurkacz",
       "p2": "Y. Hanfmann",
@@ -6113,7 +6113,7 @@
     },
     "12187663": {
       "fixtureId": "id1203834177364210",
-      "mappedAt": "2026-12-31T15:53:04Z",
+      "mappedAt": "2027-01-02T04:17:40Z",
       "orient": "same",
       "p1": "R. Jodar",
       "p2": "T. M. Etcheverry",
@@ -6122,7 +6122,7 @@
     },
     "12187664": {
       "fixtureId": "id1203834177331016",
-      "mappedAt": "2026-12-31T15:53:04Z",
+      "mappedAt": "2027-01-02T04:17:40Z",
       "orient": "same",
       "p1": "B. Shelton",
       "p2": "D. Prizmic",
@@ -6380,6 +6380,15 @@
       "p2": "A. Fery",
       "startTime": "2027-01-02T01:40:00.000Z",
       "tournamentId": 38341
+    },
+    "12188021": {
+      "fixtureId": "id1200261978371204",
+      "mappedAt": "2027-01-02T04:17:40Z",
+      "orient": "same",
+      "p1": "M. Purcell",
+      "p2": "H. Rocha",
+      "startTime": "2027-01-03T00:00:00.000Z",
+      "tournamentId": 2619
     }
   },
   "missAudit": {
@@ -6392,23 +6401,12 @@
       "observedSpanDays": 78.94,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
-      "spentRuns": 131,
+      "spentRuns": 132,
       "ttlBitRuns": 46,
       "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-15T04:45:59Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 4
-      },
       {
         "at": "2026-10-15T05:45:42Z",
         "fixturesUnitsSpent": 0,
@@ -10797,9 +10795,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 38
+      },
+      {
+        "at": "2027-01-02T04:17:40Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 4,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 5,
+        "ttlBit": false,
+        "unmapped": 1,
+        "upcoming": 36
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-02T02:47:39Z"
+  "updatedAt": "2027-01-02T04:17:40Z"
 }
