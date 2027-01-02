@@ -2,8 +2,40 @@
  "tournament": "Brisbane",
  "tournamentKey": "1804",
  "season": "2027",
- "updatedAt": "2027-01-02T03:36:27.117Z",
+ "updatedAt": "2027-01-02T08:50:56.221Z",
  "items": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Brisbane",
+   "tournamentKey": "1804",
+   "season": "2027",
+   "eventKey": "12188068",
+   "player": "Quinn",
+   "playerId": "9225",
+   "opponent": "Virtanen",
+   "opponentId": "767",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-9225-12188068",
+   "timestamp": "2027-01-02T08:50:56.221Z",
+   "text": "Back on the ATP Tour after 6 months: Quinn plays his first tour-level match since Wimbledon on 1 Jul 2026, against Virtanen in Brisbane. Since then he has played 1 match at Challenger, ITF or qualifying level (1–0).",
+   "lastTourMatch": {
+    "date": "2026-07-01",
+    "tournament": "ATP Wimbledon"
+   },
+   "tourAbsenceDays": 186,
+   "lowerSince": {
+    "matches": 1,
+    "won": 1,
+    "lost": 0
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "5d542f21905df068",
+   "publishedAt": "2027-01-02T08:50:56.221Z"
+  },
   {
    "type": "status",
    "category": "Returning",
