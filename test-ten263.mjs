@@ -959,19 +959,21 @@ test('market-edge per run: a player already published but off the board roster i
 });
 
 // ── Ruling D-12: the dated Elo store is append-only and never invents a snapshot ──
-// Fix 3c (TEN-263 follow-up): fetch-elo.js must parse a row whose Age cell is blank. Two
-// real rows copied verbatim from the Tennis Abstract report (2026-09-24): Sinner (age 24.8)
-// and Jack Kennedy (Age blank). The REAL regex is sliced out of fetch-elo.js and run.
+// Reproduce both original age cases using the paginated report's current column layout.
+const sampleEloPage = () => '<p>Updated Sep 21, 2026. Sorted by Elo.</p>' +
+  '<span>1&ndash;2 of 1600</span><a rel="next" href="?t=atp&amp;v=elo&amp;page=2">Next</a>' +
+  '<table><tr><th>hElo Rank hElo cElo Rank cElo gElo Rank gElo Peak Elo Peak Month</th></tr>' +
+  [[1,'JannikSinner','Jannik&nbsp;Sinner','24.8',2296.9,1,2234.3,1,2186.8,1,2100.5,2339.8,'May 2026',1,0],
+   [2,'JackKennedy','Jack&nbsp;Kennedy','',1508.9,337,1395.9,203,1519.8,258,1454.4,1633.6,'Jun 2026',388,-0.39]]
+    .map(([rank,id,name,...cells])=>'<tr>'+[rank,'<a href="https://www.tennisabstract.com/cgi-bin/player.cgi?p='+id+'">'+name+'</a>',...cells]
+       .map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
 test('fetch-elo.js: a report row with a blank Age cell is parsed (Jack Kennedy), not dropped', () => {
-  const src = readFileSync(join(HERE, 'fetch-elo.js'), 'utf8');
-  const lit = /const re = (\/player\\\.cgi.*\/g);/.exec(src);
-  assert.ok(lit, 'row regex not found in fetch-elo.js');
-  const re = new Function('return ' + lit[1])();
-  const fixture = '<table>' +
-    '<tr><td align="right">1</td><td><a href="https://www.tennisabstract.com/cgi-bin/player.cgi?p=JannikSinner">Jannik&nbsp;Sinner</a></td><td align="right">24.8</td><td align="right">2296.9</td><td></td><td align="right">1</td><td align="right">2234.3</td><td align="right">1</td><td align="right">2186.8</td><td align="right">1</td><td align="right">2100.5</td><td></td><td align="right">2339.8</td><td align="right">2026-05</td><td></td><td align="right">1</td><td align="right">0</td></tr>' +
-    '<tr><td align="right">263</td><td><a href="https://www.tennisabstract.com/cgi-bin/player.cgi?p=JackKennedy">Jack&nbsp;Kennedy</a></td><td align="right"></td><td align="right">1508.9</td><td></td><td align="right">337</td><td align="right">1395.9</td><td align="right">203</td><td align="right">1519.8</td><td align="right">258</td><td align="right">1454.4</td><td></td><td align="right">1633.6</td><td align="right">2026-06</td><td></td><td align="right">388</td><td align="right">-0.39</td></tr>' +
-    '</table>';
-  const rows = [...fixture.matchAll(re)].map(m => ({ name: m[2].replace(/&nbsp;/g, ' '), age: m[3], elo: m[4], hard: m[6], peak: m[11], month: m[12] }));
+  const {parse} = require('./tools/ta-weekly.cjs');
+  const fixture = sampleEloPage();
+  const result = parse(fixture);
+  assert.deepEqual(result.rows.map(m=>m[1]), ['JannikSinner','JackKennedy']);
+  assert.throws(()=>parse(fixture.replace('<td>1508.9</td>','<td></td>')),/Incomplete Elo row/);
+  const rows = result.rows.map(m => ({ name: m[2], age: m[3], elo: m[4], hard: m[6], peak: m[11], month: m[12] }));
   assert.deepEqual(rows.map(r => r.name), ['Jannik Sinner', 'Jack Kennedy'], 'both rows parse');
   assert.deepEqual([rows[0].age, rows[0].elo, rows[0].hard, rows[0].peak, rows[0].month], ['24.8', '2296.9', '2234.3', '2339.8', '2026-05'], 'control: a row with an age parses as before');
   assert.deepEqual([rows[1].age, rows[1].elo, rows[1].hard, rows[1].peak], ['', '1508.9', '1395.9', '1633.6'], 'blank age: every other column still lands in its group');
@@ -1055,16 +1057,18 @@ test('elo staleness check (ruled 2026-09-24): warn at 8 days, red at 15', async 
   assert.equal(m.eloStaleness('2026-10-06', h).level, 'red', '15 days: red');
   assert.equal(m.eloStaleness('2026-10-06', h, 8, 15).level, 'red', 'once a red threshold is set, reaching it is red');
 });
-test('elo.yml: daily cron, a gate that fetches on Monday or a retry day, commit only on a new report, staleness check every day', () => {
+test('elo.yml: daily cron, a gate that fetches on Monday or a retry day, append only a new report and replay daily, staleness check every day', () => {
   const y = readFileSync(join(HERE, '.github/workflows/elo.yml'), 'utf8');
   assert.match(y, /cron: '0 20 \* \* \*'/, 'fires daily');
   assert.match(y, /--should-fetch/);
-  assert.equal((y.match(/if: steps\.gate\.outputs\.fetch == 'true'/g) || []).length, 3, 'fetch, append and commit are gated');
-  assert.match(y, /git diff --quiet -- elo-history\.json;/, 'commits only when a new report was stored');
+  const weekly = y.slice(y.indexOf('id: weekly'),y.indexOf('- name: Replay daily'));
+  assert.match(weekly, /if: steps\.gate\.outputs\.fetch == 'true'[\s\S]*node fetch-elo\.js[\s\S]*node tools\/build-elo-history\.mjs --append/, 'fetch and append are gated together');
+  assert.match(y, /if \[ "\$RESULT" != success \] \|\| git diff --quiet -- elo-history\.json; then\s+git restore --source=HEAD -- elo-ratings\.json elo-history\.json\s+fi\s+node tools\/refresh-bsp-elo\.cjs/, 'no new edition or a failed fetch keeps both weekly files intact and replays daily');
+  assert.match(y, /if: steps\.weekly\.outcome == 'failure'\s+run: exit 1/, 'replay cannot mask weekly failure');
   assert.match(y, /if: always\(\)\n\s+run: node tools\/build-elo-history\.mjs --check-stale/);
   const src = readFileSync(join(HERE, 'fetch-elo.js'), 'utf8');
-  const re = new RegExp(/const lu = \/(.+)\/\.exec\(html\);/.exec(src)[1]);
-  assert.equal(re.exec('<p>Last update: 2026-09-21</p>')[1], '2026-09-21', 'the scraper reads TA\'s printed label');
+  assert.equal(require('./tools/ta-weekly.cjs').parse(sampleEloPage()).date, '2026-09-21', 'read the printed report date');
+  assert.match(src, /date:taLastUpdate, rows:records.*provider\.report\(\)/);
   assert.match(src, /\n\s+taLastUpdate,\n/, 'and writes it to elo-ratings.json');
 });
 test('elo-history.json (committed): schema, strictly increasing asOf, overall ratings only', () => {
@@ -1080,7 +1084,7 @@ test('elo-history.json (committed): schema, strictly increasing asOf, overall ra
   wb.forEach(x => { assert.equal(x.source, 'wayback'); assert.equal(x.asOf, `${x.captureTimestamp.slice(0, 4)}-${x.captureTimestamp.slice(4, 6)}-${x.captureTimestamp.slice(6, 8)}`);
     assert.ok(x.taLastUpdate <= x.asOf, 'a report is never used before it provably existed'); assert.match(x.captureUrl, /^https:\/\/web\.archive\.org\/web\/\d{14}/); assert.ok(x.players > 0); });
   assert.match(readFileSync(join(HERE, 'fetch-elo.js'), 'utf8'), /ambiguous: Object\.keys\(keyCount\)\.filter\(k => keyCount\[k\] > 1\)/, 'the scraper records its key collisions');
-  assert.match(readFileSync(join(HERE, '.github/workflows/elo.yml'), 'utf8'), /node tools\/build-elo-history\.mjs --append[\s\S]*git add elo-ratings\.json elo-history\.json/, 'the weekly job appends and commits');
+  assert.match(readFileSync(join(HERE, '.github/workflows/elo.yml'), 'utf8'), /node tools\/build-elo-history\.mjs --append[\s\S]*git add -- elo-ratings\.json elo-history\.json elo-mix\.json/, 'the weekly job appends and commits');
   assert.match(readFileSync(join(HERE, '.github/workflows/pipeline.yml'), 'utf8'), /cp elo-history\.json _site\//, 'the deploy ships it');
 });
 test('elo-key-conflicts: a name key two feed players share is listed (J. D. Silva / J. Reis Da Silva); one owner is not', async () => {
