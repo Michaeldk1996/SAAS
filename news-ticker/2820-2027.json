@@ -1,0 +1,98 @@
+{
+ "tournament": "Hong Kong",
+ "tournamentKey": "2820",
+ "season": "2027",
+ "updatedAt": "2027-01-02T11:56:17.559Z",
+ "items": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188148",
+   "player": "Korda",
+   "playerId": "2840",
+   "opponent": "Van De Zandschulp",
+   "opponentId": "2972",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-2840-12188148",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back after 9 months: Korda plays his first match since Miami on 24 Mar 2026, against Van De Zandschulp in the round of 32 in Hong Kong.",
+   "lastMatch": {
+    "date": "2026-03-24",
+    "tournament": "Miami",
+    "level": "atp"
+   },
+   "absenceDays": 286,
+   "seasonDaysAway": 248,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "89091332f688242a",
+   "publishedAt": "2027-01-02T11:56:17.559Z"
+  },
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188123",
+   "player": "Burruchaga",
+   "playerId": "9596",
+   "opponent": "Dietrich",
+   "opponentId": "10865",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-9596-12188123",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back after 17 weeks: Burruchaga plays his first match since US Open on 31 Aug 2026, against Dietrich in Hong Kong.",
+   "lastMatch": {
+    "date": "2026-08-31",
+    "tournament": "ATP US Open",
+    "level": "atp"
+   },
+   "absenceDays": 125,
+   "seasonDaysAway": 87,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "deec769b06a0ab68",
+   "publishedAt": "2027-01-02T11:56:17.559Z"
+  },
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188122",
+   "player": "Mmoh",
+   "playerId": "439",
+   "opponent": "Brooksby",
+   "opponentId": "2169",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-439-12188122",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back on the ATP Tour after 11 months: Mmoh plays his first tour-level match since Hong Kong on 9 Jan 2026, against Brooksby in Hong Kong. Since then he has played 53 matches at Challenger, ITF or qualifying level (30–23).",
+   "lastTourMatch": {
+    "date": "2026-01-09",
+    "tournament": "Hong Kong"
+   },
+   "tourAbsenceDays": 359,
+   "lowerSince": {
+    "matches": 53,
+    "won": 30,
+    "lost": 23
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "b938d59eb7fce42c",
+   "publishedAt": "2027-01-02T11:56:17.559Z"
+  }
+ ]
+}

@@ -1,6 +1,18 @@
 {
- "generatedAt": "2027-01-02T11:24:08.862Z",
+ "generatedAt": "2027-01-02T11:56:17.559Z",
  "tournaments": [
+  {
+   "key": "2820",
+   "season": "2027",
+   "name": "Hong Kong",
+   "file": "news-ticker/2820-2027.json",
+   "items": 3,
+   "byType": {
+    "status": 3
+   },
+   "latestTimestamp": "2027-01-02T11:56:17.559Z",
+   "updatedAt": "2027-01-02T11:56:17.559Z"
+  },
   {
    "key": "8455",
    "season": "2027",
@@ -294,6 +306,99 @@
   }
  ],
  "latest": [
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188148",
+   "player": "Korda",
+   "playerId": "2840",
+   "opponent": "Van De Zandschulp",
+   "opponentId": "2972",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-2840-12188148",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back after 9 months: Korda plays his first match since Miami on 24 Mar 2026, against Van De Zandschulp in the round of 32 in Hong Kong.",
+   "lastMatch": {
+    "date": "2026-03-24",
+    "tournament": "Miami",
+    "level": "atp"
+   },
+   "absenceDays": 286,
+   "seasonDaysAway": 248,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "89091332f688242a",
+   "publishedAt": "2027-01-02T11:56:17.559Z",
+   "file": "news-ticker/2820-2027.json"
+  },
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188123",
+   "player": "Burruchaga",
+   "playerId": "9596",
+   "opponent": "Dietrich",
+   "opponentId": "10865",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "return-9596-12188123",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back after 17 weeks: Burruchaga plays his first match since US Open on 31 Aug 2026, against Dietrich in Hong Kong.",
+   "lastMatch": {
+    "date": "2026-08-31",
+    "tournament": "ATP US Open",
+    "level": "atp"
+   },
+   "absenceDays": 125,
+   "seasonDaysAway": 87,
+   "basis": "career history (his last played match) and the injury watch signs",
+   "sourceHash": "deec769b06a0ab68",
+   "publishedAt": "2027-01-02T11:56:17.559Z",
+   "file": "news-ticker/2820-2027.json"
+  },
+  {
+   "type": "status",
+   "category": "Returning",
+   "tournament": "Hong Kong",
+   "tournamentKey": "2820",
+   "season": "2027",
+   "eventKey": "12188122",
+   "player": "Mmoh",
+   "playerId": "439",
+   "opponent": "Brooksby",
+   "opponentId": "2169",
+   "timestampKind": "first seen on the board",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "id": "tourback-439-12188122",
+   "timestamp": "2027-01-02T11:56:17.559Z",
+   "text": "Back on the ATP Tour after 11 months: Mmoh plays his first tour-level match since Hong Kong on 9 Jan 2026, against Brooksby in Hong Kong. Since then he has played 53 matches at Challenger, ITF or qualifying level (30–23).",
+   "lastTourMatch": {
+    "date": "2026-01-09",
+    "tournament": "Hong Kong"
+   },
+   "tourAbsenceDays": 359,
+   "lowerSince": {
+    "matches": 53,
+    "won": 30,
+    "lost": 23
+   },
+   "basis": "career history (his last tour-level match and his matches since)",
+   "sourceHash": "b938d59eb7fce42c",
+   "publishedAt": "2027-01-02T11:56:17.559Z",
+   "file": "news-ticker/2820-2027.json"
+  },
   {
    "id": "digest-f311750a175dda",
    "type": "digest",
@@ -1439,124 +1544,6 @@
    "revisedAt": "2027-01-01T06:26:40.903Z",
    "revision": 1,
    "file": "news-ticker/8455-2027.json"
-  },
-  {
-   "id": "digest-e3396d70d1e748",
-   "type": "digest",
-   "version": 1,
-   "playerId": "427",
-   "player": "T. Griekspoor",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T21:30:00.000Z",
-   "members": [
-    "quote-7197fb775e521f",
-    "quote-a8499ad9695304",
-    "quote-b9716d947ccee4",
-    "quote-e3097afb79f2c4"
-   ],
-   "memberHash": "0a1bed56d19da6ff",
-   "digestedAt": "2026-12-31T21:33:49.120Z",
-   "blocks": [
-    {
-     "label": "on his injury and withdrawal from the Dubai final",
-     "text": "In Dubai I was perhaps playing the best tennis of my career and gave myself a good chance at the title. It hit me hard that I got injured then. I would have loved to show that form afterwards at the big tournaments of Indian Wells and Miami. Afterwards, I really struggled with that mentally.",
-     "from": [
-      "quote-a8499ad9695304",
-      "quote-7197fb775e521f"
-     ]
-    },
-    {
-     "label": "on how his nephew helped him through slumps",
-     "text": "I was having such a hard time, but when I saw that video of my nephew, I forgot everything. That's worth so much more than that one defeat or a string of bad matches.",
-     "from": [
-      "quote-b9716d947ccee4"
-     ]
-    },
-    {
-     "label": "on his coach's advice to be kinder to himself",
-     "text": "My coach said: of course we want to win those matches, and we're doing everything we can to do that, but be a little kinder to yourself as well. Enjoy the good things away from the court, and you'll automatically start enjoying your tennis more too.",
-     "from": [
-      "quote-e3097afb79f2c4"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "c1563ead1687ca2d",
-   "publishedAt": "2026-12-31T13:24:34.031Z",
-   "revisedAt": "2026-12-31T21:58:12.092Z",
-   "revision": 1,
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-b9716d947ccee4",
-   "type": "quote",
-   "playerId": "427",
-   "opponentId": null,
-   "player": "T. Griekspoor",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T21:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I was having such a hard time, but when I saw that video of my nephew, I forgot everything. That's worth so much more than that one defeat or a string of bad matches,",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/tennis-news/tallon-griekspoor-reveals-painful-truth-behind-anastasia-potapova-breakup-i-do-regret-that",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On how his nephew helped him through slumps",
-   "settingTried": true,
-   "sourceHash": "7a8dfb5f1b25a7d7",
-   "publishedAt": "2026-12-31T21:58:12.092Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "quote-e3097afb79f2c4",
-   "type": "quote",
-   "playerId": "427",
-   "opponentId": null,
-   "player": "T. Griekspoor",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "round": null,
-   "timestamp": "2026-12-31T21:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "My coach said, 'Of course we want to win those matches, and we're doing everything we can to do that, but be a little kinder to yourself as well. Enjoy the good things away from the court, and you'll automatically start enjoying your tennis more too.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/tennis-news/tallon-griekspoor-reveals-painful-truth-behind-anastasia-potapova-breakup-i-do-regret-that",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On his coach's advice to be kinder to himself",
-   "setting": "in an end-of-season interview looking back on his 2026 season",
-   "sourceHash": "d251596b4c602b3a",
-   "publishedAt": "2026-12-31T21:58:12.092Z",
-   "file": "news-ticker/tour-2026.json"
   }
  ]
 }
