@@ -1,6 +1,20 @@
 {
- "generatedAt": "2027-01-02T10:59:04.173Z",
+ "generatedAt": "2027-01-02T11:24:08.862Z",
  "tournaments": [
+  {
+   "key": "8455",
+   "season": "2027",
+   "name": "United Cup",
+   "file": "news-ticker/8455-2027.json",
+   "items": 31,
+   "byType": {
+    "digest": 5,
+    "quote": 23,
+    "status": 3
+   },
+   "latestTimestamp": "2027-01-02T10:20:34.000Z",
+   "updatedAt": "2027-01-02T11:24:08.862Z"
+  },
   {
    "key": "tour",
    "season": "2027",
@@ -25,20 +39,6 @@
    },
    "latestTimestamp": "2027-01-02T08:50:56.221Z",
    "updatedAt": "2027-01-02T10:59:04.173Z"
-  },
-  {
-   "key": "8455",
-   "season": "2027",
-   "name": "United Cup",
-   "file": "news-ticker/8455-2027.json",
-   "items": 28,
-   "byType": {
-    "quote": 21,
-    "status": 3,
-    "digest": 4
-   },
-   "latestTimestamp": "2027-01-02T07:39:30.000Z",
-   "updatedAt": "2027-01-02T08:50:56.221Z"
   },
   {
    "key": "withdrawals",
@@ -294,6 +294,112 @@
   }
  ],
  "latest": [
+  {
+   "id": "digest-f311750a175dda",
+   "type": "digest",
+   "version": 1,
+   "playerId": "8174",
+   "player": "A. Fery",
+   "opponentId": "409",
+   "opponent": "G. Blancaneaux",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "eventKey": "12188008",
+   "context": "after beating G. Blancaneaux",
+   "category": "Quotes",
+   "timestamp": "2027-01-02T10:20:34.000Z",
+   "members": [
+    "quote-067505fe1271cc",
+    "quote-6354b0c43c443c"
+   ],
+   "memberHash": "c9c0a0ff29e5d455",
+   "digestedAt": "2027-01-02T10:47:23.379Z",
+   "blocks": [
+    {
+     "label": "after his win over Blancaneaux at the United Cup",
+     "text": "Really happy to help Team Great Britain to win this tie and it's awesome to be playing in this incredible arena.",
+     "from": [
+      "quote-6354b0c43c443c"
+     ]
+    },
+    {
+     "label": "on facing Blancaneaux after Fils withdrew ill",
+     "text": "It was a bit of a surprise not to play Arthur, but nothing really changed for me.",
+     "from": [
+      "quote-067505fe1271cc"
+     ]
+    }
+   ],
+   "model": "claude-opus-5-5",
+   "sourceHash": "b2ce0322071b7cce",
+   "publishedAt": "2027-01-02T11:24:08.862Z",
+   "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "quote-067505fe1271cc",
+   "type": "quote",
+   "playerId": "8174",
+   "opponentId": "409",
+   "player": "A. Fery",
+   "opponent": "G. Blancaneaux",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-02T10:20:34.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating G. Blancaneaux",
+   "eventKey": "12188008",
+   "won": true,
+   "text": "It was a bit of a surprise not to play Arthur, but nothing really changed for me,",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "LTA",
+   "sourceUrl": "https://www.lta.org.uk/fan-zone/united-cup/2027-great-britain-sweep-aside-france-as-emma-raducanu-and-arthur-fery-win",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On facing Blancaneaux after Fils withdrew ill",
+   "setting": "after beating Blancaneaux at the United Cup in Sydney",
+   "sourceHash": "9e6b2e7c38031e7e",
+   "publishedAt": "2027-01-02T11:24:08.862Z",
+   "file": "news-ticker/8455-2027.json"
+  },
+  {
+   "id": "quote-6354b0c43c443c",
+   "type": "quote",
+   "playerId": "8174",
+   "opponentId": "409",
+   "player": "A. Fery",
+   "opponent": "G. Blancaneaux",
+   "tournament": "United Cup",
+   "tournamentKey": "8455",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-02T10:20:34.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Quotes",
+   "context": "after beating G. Blancaneaux",
+   "eventKey": "12188008",
+   "won": true,
+   "text": "Really happy to help Team Great Britain to win this tie and it's awesome to be playing in this incredible arena.",
+   "originalText": null,
+   "language": "en",
+   "translated": false,
+   "translationModel": null,
+   "sourceName": "LTA",
+   "sourceUrl": "https://www.lta.org.uk/fan-zone/united-cup/2027-great-britain-sweep-aside-france-as-emma-raducanu-and-arthur-fery-win",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On helping Britain beat France at United Cup",
+   "setting": "after his win over Blancaneaux at the United Cup in Sydney",
+   "sourceHash": "54a243bc6d6b7577",
+   "publishedAt": "2027-01-02T11:24:08.862Z",
+   "file": "news-ticker/8455-2027.json"
+  },
   {
    "id": "quote-29639f86edcca7",
    "type": "quote",
@@ -1450,82 +1556,6 @@
    "setting": "in an end-of-season interview looking back on his 2026 season",
    "sourceHash": "d251596b4c602b3a",
    "publishedAt": "2026-12-31T21:58:12.092Z",
-   "file": "news-ticker/tour-2026.json"
-  },
-  {
-   "id": "ig-18061572695588430",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "9035",
-   "player": "Soto",
-   "timestamp": "2026-12-31T19:14:13+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "2026, a year of a lot of learning, defeats that hurt and victories I will never forget.",
-   "originalText": "2026 un año de mucho aprendizaje, derrotas que dolieron y victorias que nunca voy a olvidar. \n\n#Bienvenido2027 🎾",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/reel/Dhn84BZzjHc/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "f7e7fbe5fec800bb",
-   "publishedAt": "2026-12-31T21:33:21.895Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "ig-18105075230445792",
-   "type": "instagram",
-   "category": "Tour News",
-   "topic": "season",
-   "playerId": "2168",
-   "player": "Wawrinka",
-   "timestamp": "2026-12-31T16:45:47+0000",
-   "timestampKind": "posted (Instagram)",
-   "text": "Nobody ever tells you what to do when the dream you've been chasing your whole life comes true. I guess it's time to dream again. Done playing. Not done dreaming. Hello 2027",
-   "originalText": "Nobody ever tells you what to do when the dream you’ve been chasing your whole life comes true 🙌🏻🎾\nI guess it’s time to dream again 🙏🏻✨🤍\nDone playing ✅\nNot done dreaming ✨🧩\nHello 2027 ❤️",
-   "translated": true,
-   "sourceName": "Instagram",
-   "sourceUrl": "https://www.instagram.com/p/DhnsBpOgKtV/",
-   "basis": "the player's own Instagram post, read through Meta's official API",
-   "language": "en",
-   "sourceHash": "f7c46d934a125426",
-   "publishedAt": "2026-12-31T19:03:26.083Z",
-   "file": "news-ticker/instagram-2026.json"
-  },
-  {
-   "id": "digest-f240dba690af46",
-   "type": "digest",
-   "version": 1,
-   "playerId": "2973",
-   "player": "B. Shelton",
-   "opponentId": null,
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2026",
-   "eventKey": null,
-   "context": null,
-   "category": "Quotes",
-   "timestamp": "2026-12-31T16:30:02.000Z",
-   "members": [
-    "quote-29b2abd2aeeb14",
-    "quote-5db100b1c1ecd6"
-   ],
-   "memberHash": "8b7c7bd53135742f",
-   "digestedAt": "2026-12-31T16:31:11.702Z",
-   "blocks": [
-    {
-     "label": "on the parts of his game he must improve",
-     "text": "I think my movement, my ground strokes in general, my tactics from the baseline, my return of serve, my play at the net and touch shots are all areas that I continue to work on improving. Tennis is a complex game with a lot of facets, and you have to be willing to constantly improve. I think there are so many improvements I can make on the other surfaces, with my groundstrokes, technically, strategically as well.",
-     "from": [
-      "quote-29b2abd2aeeb14",
-      "quote-5db100b1c1ecd6"
-     ]
-    }
-   ],
-   "model": "claude-opus-5-5",
-   "sourceHash": "ba035aaa2fc48ca1",
-   "publishedAt": "2026-12-31T17:02:22.464Z",
    "file": "news-ticker/tour-2026.json"
   }
  ]
