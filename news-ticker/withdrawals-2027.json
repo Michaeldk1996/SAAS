@@ -2,7 +2,7 @@
  "tournament": "Withdrawals",
  "tournamentKey": "withdrawals",
  "season": "2027",
- "updatedAt": "2027-01-02T02:39:19.978Z",
+ "updatedAt": "2027-01-02T13:40:03.079Z",
  "items": [
   {
    "id": "wd-2027-brisbane-1103",
@@ -24,6 +24,28 @@
    "translated": false,
    "sourceHash": "4a749382af6c0d8e",
    "publishedAt": "2027-01-02T02:39:19.978Z"
+  },
+  {
+   "id": "wd-2027-brisbane-international-1103",
+   "type": "status",
+   "playerId": "1103",
+   "player": "Norrie",
+   "tournament": "Brisbane International",
+   "city": "Brisbane",
+   "timestamp": "2027-01-02T01:55:56Z",
+   "timestampKind": "observed (first sighting)",
+   "category": "Withdrawals",
+   "text": "Norrie withdrew from Brisbane International. Reason given: back.",
+   "reason": "back",
+   "reasonBasis": "official ATP draw sheet",
+   "basis": "official ATP draw sheet",
+   "official": true,
+   "sourceName": "ATP draw sheet",
+   "sourceUrl": "https://x.com/EntryLists/status/2139178850701472019",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "7c955ccec964a72b",
+   "publishedAt": "2027-01-02T13:40:03.079Z"
   }
  ]
 }

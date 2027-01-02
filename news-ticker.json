@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T11:56:17.559Z",
+ "generatedAt": "2027-01-02T13:40:03.079Z",
  "tournaments": [
   {
    "key": "2820",
@@ -12,6 +12,18 @@
    },
    "latestTimestamp": "2027-01-02T11:56:17.559Z",
    "updatedAt": "2027-01-02T11:56:17.559Z"
+  },
+  {
+   "key": "instagram",
+   "season": "2027",
+   "name": "Instagram",
+   "file": "news-ticker/instagram-2027.json",
+   "items": 5,
+   "byType": {
+    "instagram": 5
+   },
+   "latestTimestamp": "2027-01-02T11:36:20+0000",
+   "updatedAt": "2027-01-02T13:40:03.079Z"
   },
   {
    "key": "8455",
@@ -53,28 +65,28 @@
    "updatedAt": "2027-01-02T10:59:04.173Z"
   },
   {
-   "key": "withdrawals",
+   "key": "injuries",
    "season": "2027",
-   "name": "Withdrawals",
-   "file": "news-ticker/withdrawals-2027.json",
+   "name": "Injury watch",
+   "file": "news-ticker/injuries-2027.json",
    "items": 1,
    "byType": {
     "status": 1
    },
    "latestTimestamp": "2027-01-02T01:55:56Z",
-   "updatedAt": "2027-01-02T02:39:19.978Z"
+   "updatedAt": "2027-01-02T13:40:03.079Z"
   },
   {
-   "key": "instagram",
+   "key": "withdrawals",
    "season": "2027",
-   "name": "Instagram",
-   "file": "news-ticker/instagram-2027.json",
-   "items": 4,
+   "name": "Withdrawals",
+   "file": "news-ticker/withdrawals-2027.json",
+   "items": 2,
    "byType": {
-    "instagram": 4
+    "status": 2
    },
-   "latestTimestamp": "2027-01-01T17:10:05+0000",
-   "updatedAt": "2027-01-01T17:28:04.542Z"
+   "latestTimestamp": "2027-01-02T01:55:56Z",
+   "updatedAt": "2027-01-02T13:40:03.079Z"
   },
   {
    "key": "article-facts",
@@ -400,6 +412,26 @@
    "file": "news-ticker/2820-2027.json"
   },
   {
+   "id": "ig-18122929715326843",
+   "type": "instagram",
+   "category": "Tour News",
+   "topic": "schedule",
+   "playerId": "50323",
+   "player": "Jodar",
+   "timestamp": "2027-01-02T11:36:20+0000",
+   "timestampKind": "posted (Instagram)",
+   "text": "Here we go, United Cup.",
+   "originalText": "Here we go unitedcuptennis 💪🇪🇸",
+   "translated": true,
+   "sourceName": "Instagram",
+   "sourceUrl": "https://www.instagram.com/p/DhsSM4-DXhI/",
+   "basis": "the player's own Instagram post, read through Meta's official API",
+   "language": "en",
+   "sourceHash": "b0adecc617ea1369",
+   "publishedAt": "2027-01-02T13:40:03.079Z",
+   "file": "news-ticker/instagram-2027.json"
+  },
+  {
    "id": "digest-f311750a175dda",
    "type": "digest",
    "version": 1,
@@ -675,6 +707,38 @@
    "file": "news-ticker/8455-2027.json"
   },
   {
+   "id": "injury-1103-2027-01-02",
+   "type": "status",
+   "category": "Injuries",
+   "player": "Norrie",
+   "playerId": "1103",
+   "players": [
+    {
+     "key": "1103",
+     "name": "Norrie"
+    }
+   ],
+   "timestamp": "2027-01-02T01:55:56Z",
+   "timestampKind": "observed (latest sign)",
+   "signs": [
+    "wd-2027-brisbane-1103",
+    "wd-2027-brisbane-international-1103"
+   ],
+   "head": "Injury watch, Norrie: 2 signs in a week",
+   "lines": [
+    "2 Jan, Brisbane: withdrew (no reason given).",
+    "2 Jan, Brisbane: withdrew (back)."
+   ],
+   "text": "Injury watch, Norrie: 2 signs in a week. 2 Jan, Brisbane: withdrew (no reason given). 2 Jan, Brisbane: withdrew (back).",
+   "basis": "our own items: MTO archive, withdrawals, fixture status, injury quotes",
+   "sourceName": "Stennisfy",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "a89d86587d25c7dd",
+   "publishedAt": "2027-01-02T13:40:03.079Z",
+   "file": "news-ticker/injuries-2027.json"
+  },
+  {
    "id": "wd-2027-brisbane-1103",
    "type": "status",
    "playerId": "1103",
@@ -694,6 +758,29 @@
    "translated": false,
    "sourceHash": "4a749382af6c0d8e",
    "publishedAt": "2027-01-02T02:39:19.978Z",
+   "file": "news-ticker/withdrawals-2027.json"
+  },
+  {
+   "id": "wd-2027-brisbane-international-1103",
+   "type": "status",
+   "playerId": "1103",
+   "player": "Norrie",
+   "tournament": "Brisbane International",
+   "city": "Brisbane",
+   "timestamp": "2027-01-02T01:55:56Z",
+   "timestampKind": "observed (first sighting)",
+   "category": "Withdrawals",
+   "text": "Norrie withdrew from Brisbane International. Reason given: back.",
+   "reason": "back",
+   "reasonBasis": "official ATP draw sheet",
+   "basis": "official ATP draw sheet",
+   "official": true,
+   "sourceName": "ATP draw sheet",
+   "sourceUrl": "https://x.com/EntryLists/status/2139178850701472019",
+   "language": "en",
+   "translated": false,
+   "sourceHash": "7c955ccec964a72b",
+   "publishedAt": "2027-01-02T13:40:03.079Z",
    "file": "news-ticker/withdrawals-2027.json"
   },
   {
@@ -1449,101 +1536,6 @@
    "revisedAt": "2027-01-02T10:59:04.173Z",
    "revision": 2,
    "file": "news-ticker/1804-2027.json"
-  },
-  {
-   "id": "quote-29b2abd2aeeb14",
-   "type": "quote",
-   "playerId": "2973",
-   "opponentId": null,
-   "player": "B. Shelton",
-   "opponent": null,
-   "tournament": "United Cup",
-   "tournamentKey": "8455",
-   "season": "2027",
-   "round": null,
-   "timestamp": "2027-01-01T01:30:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "I think my movement, my ground strokes in general, my tactics from the baseline, my return of serve, my play at the net and touch shots are all areas that I continue to work on improving, … Tennis is a complex game with a lot of facets, and you have to be willing to constantly improve.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "TennisUpToDate",
-   "sourceUrl": "https://tennisuptodate.com/atp/i-just-got-off-a-25-hour-travel-trip-ben-shelton-laughs-off-question-about-winning-a-grand-slam",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On the parts of his game he is improving",
-   "setting": "in his media duties before his United Cup debut in Australia",
-   "sourceHash": "b5dc6526d4de8a00",
-   "publishedAt": "2027-01-01T02:10:22.612Z",
-   "file": "news-ticker/8455-2027.json"
-  },
-  {
-   "type": "status",
-   "category": "Returning",
-   "tournament": "United Cup",
-   "tournamentKey": "8455",
-   "season": "2027",
-   "eventKey": "12187768",
-   "player": "Blockx",
-   "playerId": "39913",
-   "opponent": "Jodar",
-   "opponentId": "50323",
-   "timestampKind": "first seen on the board",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "id": "return-39913-12187768",
-   "timestamp": "2027-01-01T00:35:03.320Z",
-   "text": "Back from a right ankle injury after 12 weeks: Blockx plays his first match since Shanghai on 9 Oct 2026, against Jodar at the United Cup. Last on file from his time away: 2 Nov, Paris, withdrew (right ankle).",
-   "lastMatch": {
-    "date": "2026-10-09",
-    "tournament": "ATP Shanghai",
-    "level": "atp"
-   },
-   "absenceDays": 89,
-   "seasonDaysAway": 51,
-   "basis": "career history (his last played match) and the injury watch signs",
-   "sourceHash": "a4088fd8daa65b5b",
-   "publishedAt": "2027-01-01T00:35:03.320Z",
-   "file": "news-ticker/8455-2027.json"
-  },
-  {
-   "id": "quote-eaf9d59306b8b9",
-   "type": "quote",
-   "playerId": "10869",
-   "opponentId": "566",
-   "player": "D. Prizmic",
-   "opponent": "A. Shevchenko",
-   "tournament": "United Cup",
-   "tournamentKey": "8455",
-   "season": "2027",
-   "round": null,
-   "timestamp": "2027-01-01T00:00:00.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Quotes",
-   "context": "after beating A. Shevchenko",
-   "eventKey": "12187599",
-   "won": true,
-   "text": "I played very well and also the conditions are super hard. I tried my best. In the first set, I wanted to feel the ball more on my racquet. In the second and third, I felt it very well and I’m very happy about my performance.",
-   "originalText": null,
-   "language": "en",
-   "translated": false,
-   "translationModel": null,
-   "sourceName": "ATP Tour",
-   "sourceUrl": "https://www.atptour.com/en/news/croatia-kazakhstan-united-cup-2027-friday",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the fetched ATP page, by the ATP reader",
-   "topic": "On his performance in difficult conditions",
-   "sourceHash": "593b85a450826d2d",
-   "publishedAt": "2027-01-01T05:40:06.414Z",
-   "revisedAt": "2027-01-01T06:26:40.903Z",
-   "revision": 1,
-   "file": "news-ticker/8455-2027.json"
   }
  ]
 }
