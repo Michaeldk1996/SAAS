@@ -1,6 +1,19 @@
 {
- "generatedAt": "2027-01-02T13:40:03.079Z",
+ "generatedAt": "2027-01-02T16:41:43.121Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2027",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2027.json",
+   "items": 7,
+   "byType": {
+    "quote": 6,
+    "digest": 1
+   },
+   "latestTimestamp": "2027-01-02T15:48:55.000Z",
+   "updatedAt": "2027-01-02T16:41:43.121Z"
+  },
   {
    "key": "2820",
    "season": "2027",
@@ -38,19 +51,6 @@
    },
    "latestTimestamp": "2027-01-02T10:20:34.000Z",
    "updatedAt": "2027-01-02T11:24:08.862Z"
-  },
-  {
-   "key": "tour",
-   "season": "2027",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2027.json",
-   "items": 6,
-   "byType": {
-    "quote": 5,
-    "digest": 1
-   },
-   "latestTimestamp": "2027-01-02T09:11:32.000Z",
-   "updatedAt": "2027-01-02T10:31:46.876Z"
   },
   {
    "key": "1804",
@@ -159,7 +159,7 @@
     "status": 13
    },
    "latestTimestamp": "2026-12-31T05:58:00.000Z",
-   "updatedAt": "2026-12-31T16:40:22.162Z"
+   "updatedAt": "2027-01-02T16:41:43.121Z"
   },
   {
    "key": "2793",
@@ -318,6 +318,38 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-eb528af1d35aa3",
+   "type": "quote",
+   "playerId": "2382",
+   "opponentId": null,
+   "player": "C. Alcaraz",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-02T15:48:55.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Injuries",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "I hope my knee gets better in the next few days",
+   "originalText": "Espero que la rodilla mejore en los próximos días",
+   "language": "es",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "Mundo Deportivo",
+   "sourceUrl": "https://www.mundodeportivo.com/tenis/20270102/1004269181/carlos-alcaraz-disputa-primer-entrenamiento-ano-proteccion-rodilla.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On his right knee ahead of the Australian Open",
+   "settingTried": true,
+   "sourceHash": "226c1bf4571d8997",
+   "publishedAt": "2027-01-02T16:41:43.121Z",
+   "file": "news-ticker/tour-2027.json"
+  },
   {
    "type": "status",
    "category": "Returning",
@@ -1504,38 +1536,6 @@
    "sourceHash": "761f4ccee09c6867",
    "publishedAt": "2027-01-01T08:15:45.105Z",
    "file": "news-ticker/tour-2027.json"
-  },
-  {
-   "type": "status",
-   "category": "Returning",
-   "tournament": "Brisbane",
-   "tournamentKey": "1804",
-   "season": "2027",
-   "eventKey": "12187940",
-   "player": "Popyrin",
-   "playerId": "1926",
-   "opponent": "Fritz",
-   "opponentId": "2832",
-   "timestampKind": "first seen on the board",
-   "sourceName": "Stennisfy",
-   "language": "en",
-   "translated": false,
-   "id": "return-1926-12187940",
-   "timestamp": "2027-01-01T05:40:06.414Z",
-   "text": "Back after 17 weeks: Popyrin plays his first match since US Open on 3 Sept 2026, against Fritz in the round of 32 in Brisbane.",
-   "lastMatch": {
-    "date": "2026-09-03",
-    "tournament": "ATP US Open",
-    "level": "atp"
-   },
-   "absenceDays": 123,
-   "seasonDaysAway": 85,
-   "basis": "career history (his last played match) and the injury watch signs",
-   "sourceHash": "801c207cab6a6ddc",
-   "publishedAt": "2027-01-01T05:40:06.414Z",
-   "revisedAt": "2027-01-02T10:59:04.173Z",
-   "revision": 2,
-   "file": "news-ticker/1804-2027.json"
   }
  ]
 }
