@@ -1639,6 +1639,19 @@ check('SWITCH: the last stream price before Bet105\'s 0.000 at 11:57 is the clos
       sorted(r['close_price'] for r in _b) == [1.40, 3.00] and all(r['start_ts'] == K.iso(_E(T % (11, 57))) and r['start_ts_source'] == K.INPLAY_SRC_SWITCH for r in _b),
       [(r['close_price'], r['start_ts'], r['start_ts_source']) for r in _b])
 check('...counted as cut at the switch', _bst['close_cut_bet105-switch'] == 1, dict(_bst))
+# A suspension outside the existing five-minute window cannot certify its own close.
+for seconds, allowed in [(300, True), (301, False), (104000, False)]:
+    play = _ipx[_KEY]['play']
+    switch = play - seconds
+    ticks = [{'price_decimal': 2.23, 'inserted_on': K.iso(switch - 100)},
+             {'price_decimal': 0, 'inserted_on': K.iso(switch)}]
+    cut = K.inplay_cut(ticks, [], _ipx[_KEY])
+    check(f'suspension {seconds}s before play', cut == ((switch, K.INPLAY_SRC_SWITCH) if allowed else (play, K.INPLAY_SRC_POINT)), cut)
+check('a flag without a point does not validate an old suspension',
+      K.inplay_cut(ticks, [], {'flag': play, 'play': None})[0] is None)
+_early, _, _, _ = _ip(_ipobs(T % (11, 54)), {k: v[:1] for k, v in _ipst.items()})
+check('a stale marker with no resumption leaves both prices blank, even on the stream',
+      len(_early) == 2 and all(r['start_ts_source'] == K.INPLAY_SRC_POINT and r['close_price'] is None for r in _early), _early)
 _late = {k: v + [(_E(T % (12, 3)), (1.30 if k[1] == 'alcaraz' else 3.60))] for k, v in _ipst.items()}
 _b, _bst, _, _ = _ip(_ipobs(T % (12, 10)), _late)
 check('FIRST POINT: Bet105 suspends only at 12:10, after the first point (12:01) — cut at the first point, and the 12:03 '
@@ -1656,7 +1669,7 @@ check('a mid-day pause the market came back from is not the switch (the switch i
       all(r['start_ts_source'] == K.INPLAY_SRC_POINT for r in _b), [r['start_ts_source'] for r in _b])
 _src = open(K.__file__).read()
 _M = types.ModuleType('M'); _M.__file__ = K.__file__
-exec(compile(_src.replace("if switch is not None and (play is None or switch <= play):", "if switch is not None:"), K.__file__, 'exec'), _M.__dict__)
+exec(compile(_src.replace("if at_off(switch, play):", "if switch is not None:"), K.__file__, 'exec'), _M.__dict__)
 _b, _, _, _ = _ip(_ipobs(T % (12, 10)), _late, mod=_M)
 check('MUTANT caught: without the first-point cap the in-play 12:03 price becomes the close',
       sorted(r['close_price'] for r in _b) != [1.40, 3.00], [r['close_price'] for r in _b])

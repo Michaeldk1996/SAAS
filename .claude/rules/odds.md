@@ -665,6 +665,12 @@ the book closing at the off, so the last price is the close, sighted AT the susp
 Lehecka v Struff 149 s, Zverev v De Minaur 218 s). **Test:** `test-ten225-kibl-card-state.py` "SUSPENSION AT THE OFF" (120 s
 kept and stamped at the suspension; 360 s and 600 s dashed; mutant: the rule removed dashes the 120 s case).
 
+**Bet105 switch validation (2027-01-02).** Across all tournaments, a suspension can set the close clock only
+from 0 through 300 seconds before observed play. An earlier suspension cannot verify its own timestamp. Use the
+first observed point as the upper bound and apply the existing suspension and resumption rules. No play evidence
+means use the independent start ladder. Check legacy switches against unique play records before preserving a
+published close. The mobile Upcoming fallback remains a pre-match quote and never becomes a verified close.
+
 **Kibl Close = the last price SEEN before the actual start** (TEN-253 Fix 1, founder 2026-09-23). A row competes only if it is a real price (≥ 1.01), was **inserted before the start**, and **Kibl marks it `is_current`**. The winner is the one with the latest `min(last_seen_at, start)`, ties to the later insert; `close_ts` is that capped clock — **our** sweep clock, not Kibl's insert time, so it is published with `closeTsKind: 'sighting'` and never labelled vendor-insert. Test: a price still listed at the off closes at lag 0; a price never re-seen closes at its own sighting time.
 - **Never a superseded row.** Kibl keeps superseded prices listed — the opener for the life of the fixture, and superseded non-openers after replacement (10 of 22 re-seen after a later row replaced them, run `35827198225`). Such a row caps to a perfect-looking lag 0 and would put an earlier price in the Close column. Exception: an opener that is **still** current (opened, never moved) competes normally.
 - `inserted_on` is never the Close clock (it is Kibl's first-saved time). It survives only as the control arm `close_of_inserted_on()`.

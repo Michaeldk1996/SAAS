@@ -293,6 +293,41 @@ _src = open(P.__file__).read()
 check('main() guards the projection with carry_over before publishing, and refuses when the old file is unreadable',
       'cst = carry_over(by_key, prev, today, window)' in _src and 'no real close can be guarded this run; not publishing' in _src)
 
+# Previously a bogus switch had zero lag against itself and was kept forever.
+key = '2027-01-02|cobolli|rune'
+flip = {'event_date': '2027-01-02', 'first_player': 'F. Cobolli', 'second_player': 'H. Rune',
+        'play_seen_at': '2027-01-02T04:49:35Z'}
+def switch_entry(at):
+    e = _e(at, at, src='bet105-switch')
+    e['sides'] = dict(zip(('cobolli', 'rune'), e['sides'].values()))
+    return e
+
+stale = switch_entry('2026-12-31T23:36:47Z')
+ok = switch_entry('2027-01-02T04:44:35Z')
+before = {key: stale}
+after = {key: ok}
+checked = P.check_switches(after, before, [flip])
+P.carry_over(after, before, '2027-01-10')
+check('stale switch cannot override a corrected close even after the freeze',
+      checked['invalid_switch_previous'] == 1 and after[key] == ok and P.real_close(ok)
+      and ok['startTs'] == '2027-01-02T04:44:35Z' and not before)
+before = {key: stale}
+after = {}
+P.check_switches(after, before, [flip])
+P.carry_over(after, before, '2027-01-02')
+check('missing entry cannot resurrect stale close', not after)
+after = {key: switch_entry('2027-01-02T04:44:34Z')}
+P.check_switches(after, {}, [dict(flip, event_date='2027-01-01')])
+check('301s on adjacent day: void stale current pair and timestamp but retain Open',
+      all(s['close'] is None and s['closeTs'] is None and s['open'] for s in after[key]['sides'].values())
+      and 'startTs' not in after[key])
+before = {key: stale}
+P.check_switches({}, before, [flip, flip])
+check('ambiguous evidence does not rewrite history', key in before)
+check('no extra read without switches', P.read_switch_flips('', '', {}, {}) == [])
+check('new and carried clocks checked before the freeze',
+      _src.index('st.update(check_switches(') < _src.index('cst = carry_over('))
+
 print()
 if FAILED:
     print(f'FAILED {len(FAILED)}: {", ".join(FAILED)}')

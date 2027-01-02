@@ -68,6 +68,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'ten225-kibl-card-state.json')
 
 from ten225_names import match_key as mk_of, name_key, initials_conflict  # noqa: E402
+from ten225_switch import at_off, SUSPEND_AT_OFF_S
 import ten225_orientation as ORI  # noqa: E402
 import ten225_names as NAMES  # noqa: E402
 import ten225_apitennis_odds as AT  # noqa: E402
@@ -523,7 +524,7 @@ def first_suspension(obs_list, change_ts, start_ts):
 # Medvedev v Alcaraz 61 s, Lehecka v Struff 149 s, Zverev v De Minaur 218 s before the verified start). A suspension
 # within this many seconds of the verified start is the book closing at the off: the last price stood until the
 # suspension, so it is kept as the close, sighted AT the suspension. An earlier suspension is still no close (a dash).
-SUSPEND_AT_OFF_S = 300
+
 
 # FOUNDER RULING 2026-11-03 — WHAT A CLOSING PRICE IS (.claude/rules/odds.md "What a closing price is"): the close is the
 # book's last pre-match quote before its market goes in-play; the warm-up is pre-match. Bet105's switch is the first
@@ -568,11 +569,13 @@ def inplay_cut(obs, stream_series, rec):
            and last is not None and epoch(o['inserted_on']) > last]
     switch = min(sus) if sus else None
     play = rec.get('play')
-    if switch is not None and (play is None or switch <= play):
+    # A zero can be an overnight market pause, even when the fixture
+    # eventually goes live. Never use the pause itself as proof of freshness.
+    if at_off(switch, play):
         return switch, INPLAY_SRC_SWITCH
     if play is not None:
         return play, INPLAY_SRC_POINT
-    return None, 'no switch and no first point seen'
+    return None, 'no first point seen'
 
 
 def close_time(obs, start_ts):
