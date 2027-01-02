@@ -1,30 +1,30 @@
 {
- "generatedAt": "2027-01-02T06:10:22.109Z",
+ "generatedAt": "2027-01-02T07:21:17.940Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
   "commit": "625dff27f3d8aac196069e3f3496261cc6988218",
   "at": "2027-01-02T05:32:52Z"
  },
- "commitsScanned": 7481,
+ "commitsScanned": 7482,
  "lastRun": {
   "from": "2027-01-02T05:32:52Z",
   "snapshots": 2,
-  "added": 1,
+  "added": 2,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
   "series": 20,
-  "kept": 12,
+  "kept": 7,
   "bySource": {
-   "bet105-switch": 8,
-   "first-point": 4
+   "first-point": 6,
+   "bet105-switch": 1
   },
   "byBook": {
-   "Pinnacle +30s": 12
+   "Pinnacle +30s": 7
   },
   "dropped": {
-   "noStart": 8
+   "noStart": 13
   }
  },
  "stats": {
@@ -17196,6 +17196,28 @@
    "seenAt": "2027-01-01T23:45:00.000Z"
   },
   {
+   "eventKey": 12187961,
+   "date": "2027-01-02",
+   "p1Key": 377,
+   "p2Key": 767,
+   "p1Name": "B. Gojo",
+   "p2Name": "O. Virtanen",
+   "p1": 2.26,
+   "p2": 1.662,
+   "at": "2027-01-01T22:38:28.509Z",
+   "trueStart": "2027-01-02T06:58:50.000Z",
+   "startSource": "first-point",
+   "book": "Pinnacle +30s",
+   "round": "ATP Brisbane - Semi-finals",
+   "qualifying": true,
+   "event": "ATP Brisbane",
+   "o1": 2.42,
+   "o2": 1.591,
+   "oAt": "2027-01-01T15:20:59.788Z",
+   "winner": null,
+   "seenAt": "2027-01-01T23:45:00.000Z"
+  },
+  {
    "eventKey": 12187962,
    "date": "2027-01-02",
    "p1Key": 76018,
@@ -17303,6 +17325,28 @@
    "o2": 3.49,
    "oAt": "2027-01-01T14:57:02.830Z",
    "winner": "p2",
+   "seenAt": "2027-01-01T23:45:00.000Z"
+  },
+  {
+   "eventKey": 12187967,
+   "date": "2027-01-02",
+   "p1Key": 9608,
+   "p2Key": 15270,
+   "p1Name": "S. Shimabukuro",
+   "p2Name": "N. Basavareddy",
+   "p1": 3.74,
+   "p2": 1.288,
+   "at": "2027-01-01T21:51:48.361Z",
+   "trueStart": "2027-01-02T07:02:50.000Z",
+   "startSource": "first-point",
+   "book": "Pinnacle +30s",
+   "round": "ATP Brisbane - Semi-finals",
+   "qualifying": true,
+   "event": "ATP Brisbane",
+   "o1": 3.78,
+   "o2": 1.284,
+   "oAt": "2027-01-01T15:29:49.399Z",
+   "winner": null,
    "seenAt": "2027-01-01T23:45:00.000Z"
   },
   {
