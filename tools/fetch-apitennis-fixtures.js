@@ -62,6 +62,8 @@ async function fetchWindow(startStr, stopStr) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${startStr}..${stopStr}`);
   const j = await r.json();
+  if (process.argv.includes('--strict') && (Number(j.success)!==1 || !Array.isArray(j.result)))
+    throw Error('Invalid API-Tennis fixture response');
   return Array.isArray(j.result) ? j.result : [];
 }
 

@@ -1,20 +1,7 @@
 name: BSP weekly Elo refresh
 
-# Refreshes elo-ratings.json from the Tennis Abstract ATP Elo report, which
-# itself updates weekly (Mondays). fetch-elo.js downloads + parses + caches the
-# ratings locally so the dashboard never hits tennisabstract.com at runtime; it
-# then commits elo-ratings.json back so the Playing Styles page shows current
-# Elo on its next publish. No API keys or npm dependencies (uses Node's built-in
-# fetch + fs).
-#
-# Cadence: Monday evening UTC, after Tennis Abstract has posted the week's update.
-# Adjust the cron if the source's timing drifts. workflow_dispatch allows a manual
-# refresh from the Actions tab any time.
-
-# TEN-263 (founder ruling 2026-09-24): the Monday run stays. If Tennis Abstract's printed
-# "Last update" has not moved, the job retries the next day, and daily until a new report is
-# stored, then stops until next Monday. So the cron fires daily and the first step decides
-# (tools/build-elo-history.mjs shouldFetch); a manual dispatch always fetches.
+# Single writer for both files. Fetch the weekly report on Monday, retry daily
+# until its printed date advances, and replay from the weekly baseline every day.
 on:
   schedule:
     - cron: '0 20 * * *'    # daily 20:00 UTC; fetches on Monday, and on retry days only
@@ -30,7 +17,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,42 +36,44 @@ jobs:
             node tools/build-elo-history.mjs --should-fetch
           fi
 
-      - name: Fetch + parse Tennis Abstract Elo
+      - name: Validate weekly report and append only a new edition
+        id: weekly
         if: steps.gate.outputs.fetch == 'true'
-        run: node fetch-elo.js
-
-      # TEN-263 (founder ruling 2026-09-24): the Form tab reads Elo AT THE MATCH DATE, so every
-      # new weekly report is appended to elo-history.json (append-only; unchanged ratings add
-      # nothing). A failure here fails the job, so the history never silently stops growing.
-      - name: Append to elo-history.json
-        if: steps.gate.outputs.fetch == 'true'
-        run: node tools/build-elo-history.mjs --append
-
-      # A day with no new report commits nothing: elo-ratings.json would differ only in generatedAt.
-      - name: Commit refreshed elo-ratings.json (only if a new report was stored)
-        if: steps.gate.outputs.fetch == 'true'
+        continue-on-error: true
         run: |
-          if git diff --quiet -- elo-history.json; then
-            echo "No new Tennis Abstract report; nothing to commit."
-            exit 0
+          node fetch-elo.js
+          node tools/test-elo-store-shape.js
+          node tools/build-elo-history.mjs --append
+
+      - name: Replay daily matches on the accepted weekly edition
+        env:
+          API_TENNIS_KEY: ${{ secrets.API_TENNIS_KEY }}
+          RESULT: ${{ steps.weekly.outcome }}
+        run: |
+          if [ "$RESULT" != success ] || git diff --quiet -- elo-history.json; then
+            git restore --source=HEAD -- elo-ratings.json elo-history.json
           fi
-          git config user.name  "bsp-elo-bot"
+          node tools/refresh-bsp-elo.cjs
+          node tools/test-elo-identities.cjs
+          node tools/test-games-elo.mjs
+
+      - name: Publish one coherent weekly and daily snapshot
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "bsp-elo-bot"
           git config user.email "bsp-elo-bot@users.noreply.github.com"
-          git add elo-ratings.json elo-history.json
-          git commit -m "chore(elo): weekly Tennis Abstract Elo refresh [skip ci]"
+          git add -- elo-ratings.json elo-history.json elo-mix.json
+          git commit -m "chore(elo): verified weekly baseline and daily replay [skip ci]"
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
-              echo "Pushed elo-ratings.json on attempt $attempt."
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt) — rebasing on origin/main and retrying."
-            git pull --rebase origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
           done
-          echo "::error::Could not push elo-ratings.json after 3 attempts."
           exit 1
 
-      # Warn when the newest stored report is ELO_STALE_WARN_DAYS (8) or more days old; red at
-      # ELO_STALE_RED_DAYS (15), ruled 2026-09-24. Runs every day.
+      - name: Surface a rejected weekly refresh even if the daily replay worked
+        if: steps.weekly.outcome == 'failure'
+        run: exit 1
+
       - name: Elo staleness check
         if: always()
         run: node tools/build-elo-history.mjs --check-stale

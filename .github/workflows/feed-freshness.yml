@@ -1,6 +1,4 @@
-# Mac-only feeds must fail VISIBLY when their output stops updating (founder ruling 2026-10-20). career-splits is the one
-# Mac job that cannot move to GitHub Actions (Tennis Abstract answers GitHub's runners 403). The site shows "Data paused"
-# for it by the same rule (2+ days since its last build). This workflow never touches data — it only goes red.
+# Monitor the cloud jobs independently of the model service.
 name: feed-freshness
 on:
   schedule:
@@ -18,3 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
       - run: node tools/check-feed-freshness.mjs
+
+  bsp-v3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check model refresh, input ages and expiration margin
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 25 https://bsp-model-api.fly.dev/refresh-health |
+            node -e "if(JSON.parse(require('node:fs').readFileSync(0,'utf8')).ok!==true) process.exit(1)"

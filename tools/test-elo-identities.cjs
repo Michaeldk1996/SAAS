@@ -39,13 +39,47 @@ test('weekly parser takes the provider ID from the player link even when the vis
   const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'elo-id-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   fs.copyFileSync(path.join(__dirname,'../fetch-elo.js'), path.join(dir,'fetch-elo.js'));
-  fs.mkdirSync(path.join(dir,'tml-cache'));
-  const fixture = 'Last update: 2026-12-14<a href="player.cgi?p=AlexanderShevchenko">Changed Name</a></td>'
-      + '<td>26</td><td>1662</td><td></td><td>13</td><td>1623</td><td>17</td><td>1632</td><td>19</td><td>1455</td>';
-  fs.writeFileSync(path.join(dir,'tml-cache/atp_elo.html'),fixture);
-  fs.writeFileSync(path.join(dir,'offline.cjs'),'global.fetch = async () => null;');
+  fs.mkdirSync(path.join(dir,'tools'));
+  fs.copyFileSync(path.join(__dirname,'ta-weekly.cjs'),path.join(dir,'tools/ta-weekly.cjs'));
+  const fixture = weeklyPage(1,300);
+  fs.writeFileSync(path.join(dir,'offline.cjs'),'global.fetch = async () => new Response('+JSON.stringify(fixture)+');');
   require('node:child_process').execFileSync(process.execPath,['-r','./offline.cjs','./fetch-elo.js'],{cwd:dir});
   const feed = JSON.parse(fs.readFileSync(path.join(dir,'elo-ratings.json'),'utf8'));
   assert.equal(feed.taIds['name|c'], 'AlexanderShevchenko');
   assert.equal(playerKeys(feed,rows)['566'],'name|c');
+});
+function weeklyPage(a,b,date='Dec 14, 2026'){
+  let data='<span>Updated '+date+'. Sorted by Elo.</span><span>'+a+'&ndash;'+b+' of 300</span>'+
+    '<table><tr><th>hElo Rank hElo cElo Rank cElo gElo Rank gElo Peak Elo Peak Month</th></tr>';
+  for(let n=a;n<=b;n++){
+    const player=n===1?'AlexanderShevchenko':'Id'+n;
+    const row=[n,'<a href="player.cgi?p='+player+'">'+(n===1?'Changed Name':'Other Name'+n)+'</a>',
+      26,1890-n,13,1623,17,1632,19,1455,1900,'May 2026',10,0];
+    data+='<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  }
+  return data+'</table>'+(b<300?'<a rel="next" href="?t=atp&amp;v=elo&amp;page=2">Next</a>':'');
+}
+test('reports require one date, every page and every unique provider row',async()=>{
+  const {report}=require('./ta-weekly.cjs');
+  const get=second=>report(async url=>new Response(url.includes('page=2')?second:weeklyPage(1,150)),async()=>{});
+  const result=await get(weeklyPage(151,300));
+  assert.equal(result.rows.length,300);
+  assert.equal(result.rows[0][12],'2026-05');
+  await assert.rejects(get(weeklyPage(151,300,'Dec 21, 2026')),/Mixed/);
+  await assert.rejects(get(weeklyPage(152,300)),/Mixed/);
+  await assert.rejects(get(weeklyPage(151,300).replace('Id151','Id150')),/Duplicate/);
+  await assert.rejects(report(async()=>new Response('Access denied',{status:403})),/403/);
+});
+test('same-initial evidence is separate and never assigns an ambiguous result',()=>{
+  const {resolve}=require('./bsp-elo-owners.cjs'),k='smith|a';
+  const base={ambiguous:[k],taLastUpdate:'2026-12-14',collisions:{[k]:[
+    {name:'Ann Smith',taId:'AnnSmith',ratings:{all:{rating:1600}}},
+    {name:'Amy Smith',taId:'AmySmith',ratings:{all:{rating:1400}}}]}};
+  const profiles=[{key:'1',fullName:'Ann Smith',taId:'AnnSmith'}], entries={1:{profile:{name:'A. Smith'}}};
+  const get=pool=>resolve(base,profiles,entries,pool,(_,b)=>b);
+  assert.equal(get([])['1'].daily.all.rating,1600);
+  assert.deepEqual(get([{date:'2026-12-16',w:'A. Smith',l:'B. Doe'}]),{});
+  entries[2]={profile:{name:'A. Smith'}};
+  assert.deepEqual(get([]),{});
+  assert.deepEqual(base.ambiguous,[k]);
 });

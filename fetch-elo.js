@@ -12,8 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC = 'https://tennisabstract.com/reports/atp_elo_ratings.html';
-const CACHE = path.join(__dirname, 'tml-cache', 'atp_elo.html');
+const provider = require('./tools/ta-weekly.cjs');
 const OUT = path.join(__dirname, 'elo-ratings.json');
 
 // Shared with the dashboard's lookup — keep the two in sync.
@@ -74,69 +73,19 @@ function carryLastKnown(prev, out, nowMs) {
 }
 
 async function main() {
-  let html;
-  const res = await fetch(SRC, { headers: { 'User-Agent': 'bsp-consult' } }).catch(e => null);
-  if (res && res.ok) {
-    html = await res.text();
-    if (html && html.length > 5000) {
-      fs.mkdirSync(path.dirname(CACHE), { recursive: true });
-      fs.writeFileSync(CACHE, html);
-      console.log(`Fetched ${SRC} (${html.length} bytes), cached.`);
-    } else { html = null; }
-  }
-  if (!html) {
-    if (fs.existsSync(CACHE)) { html = fs.readFileSync(CACHE, 'utf8'); console.log('Fetch failed — using cached copy.'); }
-    else { console.error('Fetch failed and no cache available. Aborting.'); process.exit(1); }
-  }
-
-  // Row shape (columns in order): ...player.cgi?p=ID">First&nbsp;Last</a></td>
-  //   <td>AGE</td><td>ELO</td><td></td>       (overall Elo, then a spacer cell)
-  //   <td>hRank</td><td>hElo</td>             (hard Elo rank + rating)
-  //   <td>cRank</td><td>cElo</td>             (clay Elo rank + rating)
-  //   <td>gRank</td><td>gElo</td>             (grass Elo rank + rating)
-  // The report is sorted by overall Elo descending, so overall rank == row order.
-  //
-  // ─── FULL ROW SHAPE, verified cell by cell against the live page 2026-09-21 ──
-  // 17 <td>s. The comment above described only as far as this parse reached; the
-  // page publishes more, and the founder asked for the column-by-column read:
-  //
-  //    0 Elo Rank  · 1 Player · 2 Age · 3 Elo · 4 (spacer)
-  //    5 hElo Rank · 6 hElo · 7 cElo Rank · 8 cElo · 9 gElo Rank · 10 gElo
-  //   11 (spacer)  · 12 Peak Elo · 13 Peak Month · 14 (spacer) · 15 ATP Rank · 16 Log diff
-  //
-  // Sinner's row: 1 · Jannik Sinner · 24.8 · 2321.9 · · 1 · 2259.3 · 1 · 2211.8 ·
-  // 1 · 2125.5 · · 2339.8 · 2026-05 · · 1 · 0.
-  //
-  //   TAKEN            Player, Elo, hElo/cElo/gElo and all three ranks (these
-  //                    were ALREADY taken, not added now), Peak Elo, Peak Month.
-  //   CAPTURED, UNUSED Age (group 3) — nothing on the site reads it and the
-  //                    profile already carries an age from the feed.
-  //   NOT READ         Elo Rank (col 0), which we instead infer from row order
-  //                    below — equivalent while the report stays sorted by Elo
-  //                    descending; ATP Rank and Log diff, which nothing asks for.
-  //
-  // THE PEAK TAIL IS OPTIONAL ON PURPOSE. Measured today: 550 of 550 rows carry
-  // both Peak cells, so a REQUIRED tail would also match 550 and look identical.
-  // But if the page ever blanks one cell, a required tail stops matching that row
-  // and drops the PLAYER from the scrape entirely — trading a cosmetic gap for a
-  // silent coverage loss. Optional means a missing peak is a dash on one column,
-  // which is the standing rule.
-  const re = /player\.cgi\?p=([^"]+)">([^<]+)<\/a><\/td><td[^>]*>([\d.]*)<\/td><td[^>]*>([\d.]+)<\/td><td>\s*<\/td><td[^>]*>(\d+)<\/td><td[^>]*>([\d.]+)<\/td><td[^>]*>(\d+)<\/td><td[^>]*>([\d.]+)<\/td><td[^>]*>(\d+)<\/td><td[^>]*>([\d.]+)<\/td>(?:<td>\s*<\/td><td[^>]*>([\d.]*)<\/td><td[^>]*>(\d{4}-\d{2})<\/td>)?/g;
-  // AGE MAY BE BLANK (TEN-263 follow-up, 2026-09-24): the report prints an empty Age cell
-  // for a few players (Jack Kennedy, Jamie Mackenzie, Carlos Maria Zarate). A required
-  // Age dropped those players from the scrape entirely AND shifted every later player's
-  // row-order rank up by one; group 3 is therefore `[\d.]*`. Age is not read (see above).
+  const {date:taLastUpdate, rows:records} = await provider.report();
   const ratings = {};                 // "lastToken|firstInitial" -> overall elo (back-compat)
   const elo = {};                     // "lastToken|firstInitial" -> {all,hard,clay,grass}: {rating,rank}
   const tokCount = {};                // lastToken -> count (for unique fallback)
   const keyCount = {};                // TEN-263: "lastToken|firstInitial" -> players sharing it
+  const recordsByKey = new Map();
   const taIds = {};                   // Stable player.cgi IDs from the same row as each Elo.
   const names = {};                   // TEN-263: key -> the report's full name (who the key is)
   const tokElo = {};                  // lastToken -> overall elo (last seen)
   const tokSurface = {};              // lastToken -> surface record (last seen)
-  let m, rows = 0;
+  let rows = 0;
   const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? Math.round(n) : null; };
-  while ((m = re.exec(html))) {
+  for (const m of records) {
     const name = m[2].replace(/&nbsp;/g, ' ').trim();
     const overall = parseFloat(m[4]);
     if (!Number.isFinite(overall)) continue;
@@ -160,6 +109,10 @@ async function main() {
       peak:  peakRating == null ? null : { rating: peakRating, month: m[12] || null },
     };
     const k = eloKey(name);
+    if (k) {
+      if (!recordsByKey.has(k)) recordsByKey.set(k,[]);
+      recordsByKey.get(k).push({taId:m[1],name,ratings:rec});
+    }
     if (k) { taIds[k] = m[1]; ratings[k] = Math.round(overall); elo[k] = rec; names[k] = name; keyCount[k] = (keyCount[k] || 0) + 1; }
     const t = lastToken(name);
     if (t) { tokCount[t] = (tokCount[t] || 0) + 1; tokElo[t] = Math.round(overall); tokSurface[t] = rec; }
@@ -170,8 +123,6 @@ async function main() {
 
   // TEN-263 (founder 2026-09-24): TA's own printed "Last update: YYYY-MM-DD". elo-history.json stores it
   // beside our asOf (the fetch day) and uses it to tell a new report from an unchanged one. Absent = null.
-  const lu = /Last update:\s*(\d{4}-\d{2}-\d{2})/.exec(html);
-  const taLastUpdate = lu ? lu[1] : null;
   console.log(`  Tennis Abstract "Last update": ${taLastUpdate || 'not printed'}.`);
   const withPeak = Object.values(elo).filter(r => r.peak).length;
   console.log(`Parsed ${rows} Elo rows -> ${Object.keys(ratings).length} keyed (overall + surface), ${Object.keys(bySurname).length} unique-token fallbacks.`);
@@ -181,7 +132,7 @@ async function main() {
 
   const out = {
     generatedAt: new Date().toISOString(),
-    source: 'tennisabstract.com/reports/atp_elo_ratings.html',
+    source: provider.first,
     taLastUpdate,
     refresh: 'weekly (Mondays), retried daily until the report moves',
     count: rows,
@@ -202,10 +153,12 @@ async function main() {
     // TEN-263 (2026-09-24): the report's full name per key, so a join by name can check WHO it is.
     names,
     taIds,
+    collisions: Object.fromEntries([...recordsByKey].filter(([,group])=>group.length>1)),
     bySurnameElo,  // fallback: unique last-token -> {all,hard,clay,grass,peak}
   };
   let prev = null;
   try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { prev = null; }
+  if (prev && (taLastUpdate < prev.taLastUpdate || rows < 0.8*prev.count)) throw Error('Weekly report regressed');
   out.lastKnown = carryLastKnown(prev, out, Date.now());
   console.log(`  lastKnown: ${Object.keys(out.lastKnown).length} players dropped from the report keep their last record.`);
   const tmp = OUT + '.tmp';
@@ -215,4 +168,4 @@ async function main() {
 }
 
 if (require.main === module) main();
-module.exports = { carryLastKnown, LAST_KNOWN_MAX_DAYS };
+module.exports = { eloKey, eloNorm, carryLastKnown, LAST_KNOWN_MAX_DAYS };
