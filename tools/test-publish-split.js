@@ -43,7 +43,7 @@ const CASES = {
     assert.strictEqual(got.dataArtifactId, 2); assert.strictEqual(got.dataRunId, 20);
     assert.strictEqual(M.pickData([]), null);
   },
-  'publish-site: the code files are the gated checkout\'s, the data is untouched, and the stamp names both': async (S) => {
+  'publish-site: the code files are the gated checkout\'s, match inputs survive the gated projection, and the stamp names both': async (S) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pubsplit-site-'));
     const site = path.join(dir, '_site');
     fs.mkdirSync(site);
@@ -51,7 +51,8 @@ const CASES = {
     for(const f of ['board','draw','player_358']) fs.writeFileSync(path.join(site,'member-data',f+'.bin'), Buffer.alloc(65, 7));
     fs.writeFileSync(path.join(site,'draw-matches.json'), JSON.stringify({matches:{}}));
     fs.writeFileSync(path.join(site,'pair-prices-index.json'), JSON.stringify({players:['358']}));
-    fs.writeFileSync(path.join(site, 'matches.json'), '[{"data":1}]');
+    const input = { id: 'upcoming-1', p1: 'A. First', p2: 'B. Second', bookOpens: { bet365: { p1: 1.8, p2: 2.1 } } };
+    fs.writeFileSync(path.join(site, 'matches.json'), JSON.stringify([input]));
     fs.writeFileSync(path.join(site, 'index.html'), 'OLD CODE');   // the pipeline's copy of older code
     fs.writeFileSync(path.join(site, 'build-info.json'), JSON.stringify({ commit: 'f'.repeat(40), runId: '123', builtAt: '2026-10-12T01:00:00Z' }));
     const tool = path.join(dir, 'tools'); fs.mkdirSync(tool);
@@ -67,7 +68,10 @@ const CASES = {
     assert.ok(dash.includes(`content="${SHA}"`));
     assert.ok(!/__SUPABASE_URL__|__SUPABASE_ANON_KEY__/.test(dash) && dash.includes('https://x.supabase.co'), 'the public Supabase config is injected');
     for (const f of ['live-tab.js', 'tokens.css', 'series.js']) assert.ok(fs.readFileSync(path.join(site, f)).equals(fs.readFileSync(path.join(ROOT, f))), f + ' = the gated code');
-    assert.strictEqual(fs.readFileSync(path.join(site, 'matches.json'), 'utf8'), '[{"data":1}]', 'data untouched');
+    const [{ marketSignal, ...raw }] = JSON.parse(fs.readFileSync(path.join(site, 'matches.json'), 'utf8'));
+    assert.deepStrictEqual(raw, input);
+    assert.strictEqual(marketSignal.v, 1);
+    assert.strictEqual(marketSignal.book.label, 'Bet365');
     const bi = JSON.parse(fs.readFileSync(path.join(site, 'build-info.json'), 'utf8'));
     assert.strictEqual(bi.commit, SHA); assert.deepStrictEqual(bi.data, { runId: '123', commit: 'f'.repeat(40), builtAt: '2026-10-12T01:00:00Z' });
     assert.strictEqual(info.commit, SHA);

@@ -129,29 +129,19 @@ except where a ruling below says otherwise. Colours are foundation tokens (`foun
 - **Market Signal drawer (review):** no explainer paragraph; a source without data is not drawn (no "—" rows, no empty bars);
   a group with no rows is not drawn; nothing at all → one grey line `No market signal for this match yet`. Caret ▾ closed /
   ▴ open (180° turn), white, font stack `'Hanken Grotesk', sans-serif` (system-ui drew a dot).
-- **Market Signal ledger (founder design 2026-11-07, `design_handoff_todays_matches` CHANGES_2026-11-07 §2–§3; replaces
-  the same morning's three-group build and the Completed "Price on {winner}" grid):** ONE ledger, eight rows in fixed order —
-  Pinnacle · Bet105 · Bet365 | Elo Overall · Elo {surface} · Stennisfy Model | Kalshi · Polymarket — a `--sig-rule`
-  hairline only before Elo Overall and before Kalshi; no group heads. Header = SOURCE (Completed "SOURCE · AT CLOSE") and
-  each player's last name token centred over his two columns (Completed: winner `--text`, loser grey, "| = Pinnacle close"
-  over the bar). A missing source is a dash row with its reason in the hover. **Upcoming:** the books' opens, Elo / model
-  fair odds, the venue's current mid; the leaning side (≥ 50%) white 700. **Completed (founder 2026-11-12: "add all values
-  as they are in upcoming", every row filled where a source exists):** closes; Bet105 = the card close when Bet105 is the
-  card's book, else the Kibl series' last price at or before our live sighting (the card state's `startTs`); with no live
-  sighting, the series' last price (the series is pre-match only), its hover "not a confirmed close" — never a scheduled
-  cut; a dash only when Kibl recorded no Bet105 price; Elo / Elo {surface} = the weekly Tennis Abstract report dated strictly before the match
-  day, at most 7 days old (`fhEloAt`, the Form tab's rule; overall from `elo-history.json`, the surface rating from that
-  report's own `surface` map — stored by `tools/build-elo-history.mjs` from 12 Nov 2026, and filled once for the reports
-  of 29 Sep – 10 Nov from the stored copy of `elo-ratings.json` with the same label and identical overall ratings — else from `elo-ratings.json`
-  only when it is the same report, same `taLastUpdate`; a name whose initial key the report lacks takes the report's only player of that surname (the Upcoming
-  row's fallback; two or more → dash); a player that report no longer lists takes his last record
-  (`lastKnown`, the Upcoming rule) only when that record's report is dated before the match day, marked stale in the
-  hover; anything else is a dash with its reason, never today's rating for
-  a past match); the model only from a read frozen before the start; a prediction row only from a read the database froze
-  before the start; the drawer is `--card`, the Upcoming drawer's tone (founder 2026-11-12, replacing `--sig-done-panel`);
-  **Test:** `test-ten377-todays-matches.mjs` "Market Signal = ONE ledger" (Elo from the report before the match day, the
-  match-day report never read, the later report never read for a surface, Bet105 cut at the live sighting) and "the
-  Completed Market Signal drawer takes the Upcoming drawer's tone"; the winner's side white 700; a white tick at Pinnacle's closing chance on every bar with data (none without a
+- **Market Signal ledger on Upcoming and Completed.** The gated publisher runs
+  `tools/market-signal.mjs` on every code and data publish. Edit `policy` and the selectors there for both
+  clients. `matches.json[].marketSignal` v1 contains the stage, Pinnacle, optional secondary book, marker and
+  Elo Overall / surface. Percentages are for p1. Null means no eligible source. Keep this contract compatible
+  with installed apps. Old boards without v1 use the legacy readers. Test with `tools/test-market-signal.mjs`
+  and `test-ten377-todays-matches.mjs`.
+  - Use openings for Upcoming and closes for Completed. Take Bet365 (including team cups), then Superbet
+    under its own name, then omit the secondary row. Never combine legs. The adjusted Bet105 price can fill
+    Pinnacle but cannot set a closing tick.
+  - Current Elo for Upcoming. For Completed take each player's latest eligible overall and surface ratings
+    strictly before match day, across publication breaks. Form and H2H retain their own age limits.
+  - Keep the model private and prediction markets separate. Completed uses only pre-start snapshots.
+  - Keep the one-ledger order (books, ratings/model, prediction markets), the winner's side white 700; a white tick at Pinnacle's closing chance on every bar with data (none without a
   Pinnacle close); BEST ×2 = the book and the rating that gave the winner the highest chance (never a prediction market,
   never a blurred model). **Prediction rows:** the venue's mid for both players (`market_live_current`, joined by surname,
   one each, else a dash), scaled to 100%, as fair odds; nothing under the prices and nothing under the name — ONE sentence

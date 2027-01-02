@@ -6,6 +6,8 @@
 // (owner 2026-12-07); soft = the average of the soft books with two prices.
 // A close is the last price before the VERIFIED start only (records.start_at); with none it is null, never a snapshot.
 
+// Shared by the archive and the published Market Signal. Convert before rounding.
+export const pinnacleFromBet105 = price => price / 0.9956;
 export const SOFT_BOOKS = ['Superbet', 'Napoleon Sports BE'];
 const sk = (n) => String(n || '').split(',')[0].trim().split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '');
 const r1 = (x) => Math.sign(x) * Math.round(Math.abs(x) * 10 + 1e-9) / 10;
@@ -86,7 +88,7 @@ export function summarise(rec, fixture) {
   // founder 2026-12-11: the sharp line is Pinnacle's own Oddspapi series (rec.pin, two prices or more: its real opener at
   // its real time), else Pinnacle = Bet105 / 0.9956 (owner 2026-12-07; drops-page.js PIN_LIVE). One source, never spliced.
   const pin = dropBadOpener(pts(rec.pin)), pinOwn = pin.length > 1;
-  const sharp = bookReading(pinOwn ? pin : own('Bet105').map((p) => ({ t: p.t, v: p.v / 0.9956 })), verified);
+  const sharp = bookReading(pinOwn ? pin : own('Bet105').map((p) => ({ t: p.t, v: pinnacleFromBet105(p.v) })), verified);
   const soft = SOFT_BOOKS.map((b) => ({ b, r: bookReading(own(b), verified) })).filter((x) => x.r && x.r.two);
   let softR = null;
   if (soft.length) {

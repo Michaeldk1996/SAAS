@@ -10325,6 +10325,7 @@ function mxTierTitle(m){
 // Bet105 series) and the weekly Elo history (the pre-match ratings) as Upcoming waits for its sources.
 let _mcSigEloHist;   // undefined = not asked yet · null = failed / unavailable · object = elo-history.json
 function mcSigReady(m){
+  if (m.marketSignal?.v === 1 && m.marketSignal.stage === (m.finalScore ? 'close' : 'open')) return true;
   if (m.finalScore) return !!m._oddsLoaded && _mcSigEloHist !== undefined;
   return !!(m._oddsLoaded && eloRatings && eloRatings.elo);
 }
@@ -10634,7 +10635,9 @@ function mcSigBody(m){
   const slot = String(m.surface || '').toLowerCase();
   const surfLabel = 'Elo ' + (surfCap || 'surface');
   const ch = (m.oddsMovement && m.oddsMovement.chart && m.oddsMovement.chart.books) || {};
-  const o = _ocsOf(m), ocsBook = o && o.book ? String(o.book).toLowerCase() : '';
+  // Only unversioned boards (old cached data) need the local price and Elo readers.
+  const shared = m.marketSignal?.v === 1 && m.marketSignal.stage === (m.finalScore ? 'close' : 'open') ? m.marketSignal : null;
+  const o = shared ? null : _ocsOf(m), ocsBook = o && o.book ? String(o.book).toLowerCase() : '';
   const pro = mxIsPro();
   const done = !!m.finalScore;
   const bookRow = (label, pr, src) => pr ? { label, src, dash: false, pa: mcSigImp(pr), oA: mxOddsTxt(pr.a), oB: mxOddsTxt(pr.b) } : { label, src, dash: true };
@@ -10643,9 +10646,24 @@ function mcSigBody(m){
     const st = r.stale && r.stale.length ? mcSigEloStaleText(r.stale) : '';
     return { label, src: st ? src + ' · ' + st : src, dash: false, pa: r.p, oA: mcSigFair(r.p), oB: mcSigFair(100 - r.p), stale: st };
   };
-  let rows, W = null;
-  if (done) {
-    W = m.finalScore.winner === 'p2' ? 'b' : 'a';
+  let rows;
+  const W = done ? (m.finalScore.winner === 'p2' ? 'b' : 'a') : null;
+  if (shared) {
+    // Null is authoritative. Never refill an excluded price or rating from the raw feeds.
+    const quote = (q, label) => q
+      ? { label: q.label, src: q.source, dash: false, pa: q.pct, oA: mxOddsTxt(q.p1), oB: mxOddsTxt(q.p2) }
+      : { label, src: label + ' · no price available', dash: true };
+    const rating = (label, r) => {
+      const dates = [...new Set((r?.dates || []).filter(Boolean))].join(' / ');
+      return estRow(label, { p: r?.pct, why: 'no eligible rating' }, 'Tennis Abstract · ' + label + (dates ? ' · ' + dates : ''));
+    };
+    const model = mcSigModelP(m, done);
+    rows = [
+      quote(shared.pinnacle, 'Pinnacle'), quote(shared.book, 'Bet365'),
+      rating('Elo Overall', shared.elo.overall), rating(surfLabel, shared.elo.surface),
+      mcSigModelDress(estRow('Stennisfy Model', model, 'Stennisfy model · ' + (done ? 'stored pre-match output' : 'win % → fair odds')), m, pro),
+    ];
+  } else if (done) {
     const pin = _mcPinClose(m);
     // Bet105: the card close when Bet105 is the card's book; else the Kibl series' last price at or before our live
     // sighting (the card state's start, a verified start) — the price the Bet105 row of Upcoming would read at the off.
@@ -10703,6 +10721,10 @@ function mcSigBody(m){
       if (c.length) c.reduce((a, r) => pw(r) > pw(a) ? r : a, c[0]).best = true;
     }
     if (!rows[0].dash && rows[0].realPin) tick = rows[0].pa;   // the stored Pinnacle close only (never the Bet105-derived row), on every bar with data
+  }
+  if (shared) {
+    if (done) tick = shared.tick;
+    if (!shared.book) rows.splice(1, 1);
   }
   const eloStale = [...new Set(rows.filter(r => r.stale).map(r => r.stale))].join('; ');
   const hA = mcSigLast(mxSurname(m.p1)), hB = mcSigLast(mxSurname(m.p2));

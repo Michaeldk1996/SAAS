@@ -38,6 +38,11 @@ export function publish({ code, site, env = process.env }) {
   // while the gated code (e3cc5f0dd) predated it: every publish failed "cp: cannot stat" until the gate caught up.
   execFileSync('bash', [path.join(code, 'tools', 'site-code.sh'), code, site], { stdio: 'inherit' });
 
+  // The same gated policy on code-only and data-only publishes. Older gated
+  // checkouts have no projection and keep their original, unversioned board.
+  const signal = path.join(code, 'tools', 'market-signal.mjs');
+  if (fs.existsSync(signal)) execFileSync(process.execPath, [signal, site], { stdio: 'inherit' });
+
   // 2. public Supabase config (placeholders stay when the secrets are absent, as pipeline.yml does)
   if (env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY) {
     const url = env.SUPABASE_URL.replace(/\/+$/, '');

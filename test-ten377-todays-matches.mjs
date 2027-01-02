@@ -261,6 +261,17 @@ test('founder design 2026-11-07 (CHANGES §2–§3): Market Signal = ONE ledger,
   const done = { id: 'c1', p1: 'M. Berrettini', p2: 'T. M. Etcheverry', surface: 'hard', date: '2026-10-26', _oddsLoaded: true, finalScore: { winner: 'p1' }, __start: Date.parse('2026-10-26T12:00:00Z'),
     __pin: { p1: 1.58, p2: 2.6, source: 'Oddspapi' }, __ocs: { book: 'bet105', p1: { close: 1.575 }, p2: { close: 2.51 } }, __j: { p1: 1.53, p2: 2.5 },
     valueSnapshot: { fairP1: 0.64, fairP2: 0.36, ts: '2026-10-26T01:00:00Z' } };
+  const shared = { v: 1, stage: 'close', pinnacle: null, tick: null,
+    book: { label: 'Superbet', source: 'test', p1: 1.30, p2: 3.45, pct: 77 },
+    elo: { overall: { pct: 71, dates: ['2026-09-01', '2026-09-01'] }, surface: null } };
+  const published = S({ hist: null }).mcSigPanel({ ...done, _oddsLoaded: false, marketSignal: shared });
+  assert.match(published, /Superbet[\s\S]*?1\.30[\s\S]*?77%[\s\S]*?3\.45/);
+  assert.match(published, /2026-09-01[\s\S]*?71%/);
+  assert.doesNotMatch(published, /Bet365|Loading…|1\.58|70%/);
+  assert.match(published, /Pro only/);
+  const hidden = S().mcSigPanel({ ...up, marketSignal: { ...shared, stage: 'open', book: null } });
+  assert.doesNotMatch(hidden, /Superbet|Bet365|1\.60/);
+  assert.match(S().mcSigPanel({ ...up, marketSignal: shared }), /Bet365/, 'never use a close as an opener');
   const d = S({ plan: 'pro' }).mcSigBody(done);
   assert.match(d, /<span class="mc-sg-lc">Source · at close<\/span><span class="mc-sg-hn a win" title="M\. Berrettini">Berrettini<\/span><span class="mc-sg-tklg" title="Pinnacle closing chance · M\. Berrettini 62% · T\. M\. Etcheverry 38%">\| = Pinnacle close<\/span><span class="mc-sg-hn b lose"/);
   assert.doesNotMatch(d, /Price on|won/);
