@@ -57,6 +57,7 @@ OUT = os.path.join(HERE, 'odds-card-state.json')
 MATCHES = os.path.join(HERE, 'matches.json')
 
 sys.path.insert(0, HERE)
+from ten225_switch import at_off
 from ten225_names import match_key as mk_of, name_key  # noqa: E402
 
 MARKET = 'match winner'
@@ -440,6 +441,56 @@ def _take_close(dst, src):
                     dst['sides'][nk].pop(k, None)
 
 
+def check_switches(current, previous, flips):
+    """Guard legacy projections too: a stale switch can have a perfect zero lag
+    against itself. Only invalidate it with a unique independent play clock.
+    Preserve Open and Now. A corrected build can then replace a frozen close.
+    """
+    times = collections.defaultdict(list)
+    for row in flips:
+        k = mk_of(row.get('event_date'), row.get('first_player'), row.get('second_player'))
+        if k:
+            times[k].append(_epoch(row.get('play_seen_at')))
+    counts = collections.Counter()
+    for source, entries in [('current', current), ('previous', previous)]:
+        for k, entry in list(entries.items()):
+            if entry.get('startTsSource') != 'bet105-switch' or not entry.get('startTs'):
+                continue
+            candidates = times.get(k)
+            if not candidates:
+                day = datetime.fromisoformat(k[:10])
+                candidates = [ts for shift in (-1, 1)
+                              for ts in times.get((day + timedelta(days=shift)).date().isoformat() + k[10:], ())]
+            if len(candidates) != 1 or candidates[0] is None:
+                counts['switch_unverified'] += 1
+                continue
+            if at_off(_epoch(entry['startTs']), candidates[0]):
+                continue
+            counts['invalid_switch_' + source] += 1
+            if source == 'previous':
+                # Do not let either real_close or the three-day freeze restore it.
+                del entries[k]
+            else:
+                for field in ENTRY_CLOSE_KEYS:
+                    entry.pop(field, None)
+                entry['startTsSource'] = 'none'
+                for side in entry['sides'].values():
+                    side['close'] = side['closeTs'] = None
+                    side.pop('closeW60', None)
+    return counts
+
+
+def read_switch_flips(url, key, current, previous):
+    days = [k[:10] for doc in (current, previous) for k, entry in doc.items()
+            if entry.get('startTsSource') == 'bet105-switch' and entry.get('startTs')]
+    if not days:
+        return []
+    lo = datetime.fromisoformat(min(days)).date() - timedelta(days=1)
+    hi = datetime.fromisoformat(max(days)).date() + timedelta(days=1)
+    return fetch_all(url, key, 'live_flip_log_current', 'event_date,first_player,second_player,play_seen_at',
+                     extra=f'&event_date=gte.{lo}&event_date=lte.{hi}&order=event_key.asc')
+
+
 def carry_over(by_key, prev_by_key, today, window=(None, None), recheck_days=RECHECK_DAYS):
     """Post-match re-verification guard (founder ruling 2026-11-01), applied to the projection before it is published.
 
@@ -573,6 +624,7 @@ def main():
             return 1
     import zoneinfo
     today = datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).strftime('%Y-%m-%d')   # the board's own date
+    st.update(check_switches(by_key, prev, read_switch_flips(url, key, by_key, prev)))
     cst = carry_over(by_key, prev, today, window)
     for k2, v2 in cst.items():
         st['reverify_' + k2] = v2

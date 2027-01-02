@@ -60,3 +60,31 @@ print('UNIQUE',json.dumps({k:len(v) for k,v in matches.items()},sort_keys=True))
 print('BANDS',json.dumps({k:len(v) for k,v in bands.items()},sort_keys=True))
 for d, c in sorted(daily.items()):
     print('DAY', d, json.dumps(c,sort_keys=True))
+
+# Replay the release guard against the historical projections. The input is
+# public. Only counts are reported from the private first-point records.
+P = runpy.run_path('ten225-publish-card-state.py')
+def historical():
+    return {k: {'startTsSource':'bet105-switch','startTs':t,'sides':{}} for k,t in switches.items()}
+current,prev=historical(),historical()
+result=P['check_switches'](current,prev,[r for rs in bykey.values() for r in rs])
+assert result['invalid_switch_previous']==result['invalid_switch_current']
+assert set(prev)=={k for k,v in current.items() if v.get('startTs')}
+print('GUARD',json.dumps(result,sort_keys=True))
+distinct={}
+for k in sorted(switches):
+    hits=bykey.get(k,[]) or [r for i in [-1,1] for r in bykey.get(day(k[:10],i)+k[10:],[])]
+    if len(hits)!=1 or not hits[0]['play_seen_at']:continue
+    row=hits[0];ident=row['event_key']
+    delta=seconds(row['play_seen_at'])-seconds(switches[k])
+    if ident not in distinct or delta>distinct[ident][0]:distinct[ident]=(delta,row)
+daily=collections.defaultdict(collections.Counter)
+types=collections.Counter()
+for delta,row in distinct.values():
+    band='within' if delta<=300 else '5-15m' if delta<=900 else '15-60m' if delta<=3600 else '1-24h' if delta<=86400 else 'over 24h'
+    daily[row['event_date'][:10]][band]+=1
+    if delta>300:
+        level=str(row['event_type_type']).lower()
+        types[level if level in ('atp singles','challenger men singles','itf men singles','wta singles','itf women singles') else 'other']+=1
+print('LEVELS',json.dumps(types,sort_keys=True))
+for d,c in sorted(daily.items()):print('DISTINCT',d,json.dumps(c,sort_keys=True))
