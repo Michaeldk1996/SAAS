@@ -1,16 +1,16 @@
 {
- "generatedAt": "2027-01-02T07:21:17.940Z",
+ "generatedAt": "2027-01-02T07:43:32.417Z",
  "source": "matches.json git history: oddsMovement.books.Pinnacle (Oddspapi pinnacle, to 2026-09-02) and oddsMovement.chart.books[\"Pinnacle +30s\"] (Oddspapi pinnacle+30, from 2026-09-23)",
  "rule": "each side = last tick at or before the actual start (the earlier of Oddspapi trueStart and the card-state start: Oddspapi, the live-flip lower bound, the Bet105 switch or the first point — founder 2026-11-08; a cut at Oddspapi start before a verified start counts at the verified start only when the same tick, seen within 60 min and within 1.5pp of the Bet105 close, else it stays held back); both sides required; dropped when no unique actual start. seenAt = our last capture read before the start that confirmed the close (founder 2026-10-28); age = start - (seenAt or at)",
  "scannedThrough": {
-  "commit": "625dff27f3d8aac196069e3f3496261cc6988218",
-  "at": "2027-01-02T05:32:52Z"
+  "commit": "ab06158dd80b72b778aa1822e9a5ffc9f70cbe5f",
+  "at": "2027-01-02T07:32:56Z"
  },
- "commitsScanned": 7482,
+ "commitsScanned": 7485,
  "lastRun": {
   "from": "2027-01-02T05:32:52Z",
-  "snapshots": 2,
-  "added": 2,
+  "snapshots": 4,
+  "added": 0,
   "replaced": 0,
   "seenBackfilled": 0,
   "earlierCutBackfilled": 0,
@@ -17280,7 +17280,7 @@
    "o1": 2.56,
    "o2": 1.534,
    "oAt": "2027-01-01T15:17:32.720Z",
-   "winner": null,
+   "winner": "p2",
    "seenAt": "2027-01-01T23:45:00.000Z"
   },
   {
