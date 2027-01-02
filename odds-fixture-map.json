@@ -6371,6 +6371,15 @@
       "p2": "M. Purcell",
       "startTime": "2027-01-02T00:00:00.000Z",
       "tournamentId": 2619
+    },
+    "12188008": {
+      "fixtureId": "id1203834178368288",
+      "mappedAt": "2027-01-02T02:47:39Z",
+      "orient": "same",
+      "p1": "G. Blancaneaux",
+      "p2": "A. Fery",
+      "startTime": "2027-01-02T01:40:00.000Z",
+      "tournamentId": 38341
     }
   },
   "missAudit": {
@@ -6383,23 +6392,12 @@
       "observedSpanDays": 78.97,
       "projectedTtlUnitsPerDay": 0.6,
       "runs": 400,
-      "spentRuns": 130,
+      "spentRuns": 131,
       "ttlBitRuns": 46,
       "ttlBitShare": 0.115,
       "ttlHours": 1.0
     },
     "runs": [
-      {
-        "at": "2026-10-15T02:30:32Z",
-        "fixturesUnitsSpent": 0,
-        "hitExpired": 0,
-        "missExpired": 0,
-        "openMisses": 0,
-        "stale": 0,
-        "ttlBit": false,
-        "unmapped": 0,
-        "upcoming": 4
-      },
       {
         "at": "2026-10-15T03:32:15Z",
         "fixturesUnitsSpent": 0,
@@ -10788,9 +10786,20 @@
         "ttlBit": false,
         "unmapped": 0,
         "upcoming": 39
+      },
+      {
+        "at": "2027-01-02T02:47:39Z",
+        "fixturesUnitsSpent": 1,
+        "hitExpired": 0,
+        "missExpired": 0,
+        "openMisses": 0,
+        "stale": 1,
+        "ttlBit": false,
+        "unmapped": 1,
+        "upcoming": 40
       }
     ]
   },
   "schema": "odds-fixture-map/1",
-  "updatedAt": "2027-01-01T13:48:56Z"
+  "updatedAt": "2027-01-02T02:47:39Z"
 }
