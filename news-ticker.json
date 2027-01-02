@@ -1,6 +1,19 @@
 {
- "generatedAt": "2027-01-02T08:50:56.221Z",
+ "generatedAt": "2027-01-02T10:31:46.876Z",
  "tournaments": [
+  {
+   "key": "tour",
+   "season": "2027",
+   "name": "ATP Tour",
+   "file": "news-ticker/tour-2027.json",
+   "items": 6,
+   "byType": {
+    "quote": 5,
+    "digest": 1
+   },
+   "latestTimestamp": "2027-01-02T09:11:32.000Z",
+   "updatedAt": "2027-01-02T10:31:46.876Z"
+  },
   {
    "key": "1804",
    "season": "2027",
@@ -38,19 +51,6 @@
    },
    "latestTimestamp": "2027-01-02T01:55:56Z",
    "updatedAt": "2027-01-02T02:39:19.978Z"
-  },
-  {
-   "key": "tour",
-   "season": "2027",
-   "name": "ATP Tour",
-   "file": "news-ticker/tour-2027.json",
-   "items": 6,
-   "byType": {
-    "digest": 1,
-    "quote": 5
-   },
-   "latestTimestamp": "2027-01-01T23:23:00.000Z",
-   "updatedAt": "2027-01-02T00:24:28.102Z"
   },
   {
    "key": "instagram",
@@ -294,6 +294,40 @@
   }
  ],
  "latest": [
+  {
+   "id": "quote-29639f86edcca7",
+   "type": "quote",
+   "playerId": "1905",
+   "opponentId": null,
+   "player": "N. Djokovic",
+   "opponent": null,
+   "tournament": "ATP Tour",
+   "tournamentKey": "tour",
+   "season": "2027",
+   "round": null,
+   "timestamp": "2027-01-02T09:11:32.000Z",
+   "timestampKind": "observed (the outlet's own publication time)",
+   "category": "Interviews",
+   "context": null,
+   "eventKey": null,
+   "won": null,
+   "text": "can't wait to get back on the courts",
+   "originalText": "hâte de retrouver les courts",
+   "language": "fr",
+   "translated": true,
+   "translationModel": "claude-opus-5-5",
+   "sourceName": "RTS Sport",
+   "sourceUrl": "https://www.rts.ch/sport/tennis/2027/depeche/aryna-sabalenka-a-declare-a-brisbane-que-l-arrivee-dans-son-staff-de-severin-luthi-l-aiderait-a-avoir-plus-de-maitrise-sur-ses-emotions-29464415.html",
+   "verbatimCheck": "passed",
+   "verbatimCheckedOn": "the original-language text of the fetched page",
+   "topic": "On starting his 2027 season in Adelaide",
+   "settingTried": true,
+   "sourceHash": "c31d1e3ea70bb852",
+   "publishedAt": "2027-01-01T18:20:08.158Z",
+   "revisedAt": "2027-01-02T10:31:46.876Z",
+   "revision": 1,
+   "file": "news-ticker/tour-2027.json"
+  },
   {
    "type": "status",
    "category": "Returning",
@@ -650,38 +684,6 @@
    "sourceHash": "7d8d9b775efb2be4",
    "publishedAt": "2027-01-01T19:37:41.376Z",
    "file": "news-ticker/8455-2027.json"
-  },
-  {
-   "id": "quote-29639f86edcca7",
-   "type": "quote",
-   "playerId": "1905",
-   "opponentId": null,
-   "player": "N. Djokovic",
-   "opponent": null,
-   "tournament": "ATP Tour",
-   "tournamentKey": "tour",
-   "season": "2027",
-   "round": null,
-   "timestamp": "2027-01-01T17:13:43.000Z",
-   "timestampKind": "observed (the outlet's own publication time)",
-   "category": "Interviews",
-   "context": null,
-   "eventKey": null,
-   "won": null,
-   "text": "can't wait to get back on the courts",
-   "originalText": "hâte de retrouver les courts",
-   "language": "fr",
-   "translated": true,
-   "translationModel": "claude-opus-5-5",
-   "sourceName": "RTS Sport",
-   "sourceUrl": "https://www.rts.ch/sport/tennis/2027/depeche/la-suisse-emmenee-par-belinda-bencic-et-jerome-kym-a-bien-entame-la-united-cup-elle-a-renverse-la-pologne-malgre-la-defaite-initiale-de-la-st-galloise-a-perth-29464087.html",
-   "verbatimCheck": "passed",
-   "verbatimCheckedOn": "the original-language text of the fetched page",
-   "topic": "On starting his 2027 season in Adelaide",
-   "settingTried": true,
-   "sourceHash": "eb017016bccbeedc",
-   "publishedAt": "2027-01-01T18:20:08.158Z",
-   "file": "news-ticker/tour-2027.json"
   },
   {
    "id": "ig-18228383452355382",
